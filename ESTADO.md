@@ -26,8 +26,7 @@ TokenTapas (tokentapas.com) es la web «La IA, en raciones pequeñas»: lo que c
 7. **Tarea programada de Claude para el Vigilante** (avisos al móvil), cuando ya existan los agentes.
 
 ## Pendiente de decidir (Sergio)
-- Otras secciones para la portada: «El chivato de precios», «Gratis hoy», «La oferta de la casa» y «Pregúntale al camarero».
-- Si el Analista aplica él solo los cambios pequeños de SEO o solo los propone.
+- Nada por ahora.
 
 ## Decisiones de Sergio (no cambiar sin preguntarle)
 - Nombre TokenTapas, logo de la gilda y estilo de bar con toque humano: **que no parezca hecha con IA**.
@@ -38,6 +37,9 @@ TokenTapas (tokentapas.com) es la web «La IA, en raciones pequeñas»: lo que c
 - Todo gratis siempre que se pueda. Descartado WordPress.
 - Avisos del Vigilante **solo por Claude** (tarea programada con notificación al móvil). Ni Telegram ni correo.
 - Agente Analista: tráfico, de dónde vienen las visitas, qué páginas funcionan, SEO y mejoras.
+- **Analista sin supervisión (27 nov 2026):** hace todo lo que esté a su alcance sin que Sergio lo revise.
+- **Panel de control «La cocina» (27 nov 2026):** Sergio quiere una mesa de control total, separada de la web pública pero online, para ver cómo funciona todo y dar las órdenes. Ahí verá qué hace cada agente, las propuestas con su explicación y botones para aprobarlas o rechazarlas, las visitas, las órdenes a los agentes y los avisos del Vigilante. Sin enlaces desde la web y protegido con acceso privado. El panel lo hace Claude; la conexión de los agentes con el panel, Kilo.
+- **Portada: de momento no se añade nada más** (27 nov 2026). Descartadas por ahora «El chivato de precios», «Gratis hoy», «La oferta de la casa» y «Pregúntale al camarero».
 - Descartados: «¿está caída tal IA?», versión en catalán, fichas medias, directorio automático de IAs y basar temas en el oficio de Sergio.
 - Nunca inventar datos: si algo no está comprobado, la web pone «por confirmar».
 
