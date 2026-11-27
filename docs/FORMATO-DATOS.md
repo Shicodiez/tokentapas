@@ -1,0 +1,88 @@
+# Formato de los datos de TokenTapas (contrato web ↔ agentes)
+
+La web **solo lee** la carpeta `data/`. Los agentes (los hace Kilo) **solo escriben** en `data/`.
+Si un archivo no cumple este formato, la web no se publica (el build falla): el Revisor debe validarlo antes.
+
+## Reglas de oro
+1. **Nunca inventar datos.** Si no se ha podido comprobar algo, se deja `null` o la lista vacía. La web muestra «comprobando…».
+2. **Todo dato lleva fecha y fuente** (`actualizado` = `AAAA-MM-DD`, `fuente` = URL oficial).
+3. Precios en **euros al mes**, número con punto decimal (`22.99`). `0` = gratis.
+4. Textos en castellano, lenguaje sencillo, sin jerga.
+5. No tocar `slug` ni `orden` (los decide Sergio).
+
+## 1. `data/ias/<slug>.json` — una por cada una de las 10 IAs
+```json
+{
+  "slug": "claude",
+  "nombre": "Claude",
+  "empresa": "Anthropic",
+  "web": "https://claude.ai",
+  "orden": 2,
+  "descripcion": "Frase corta y sencilla de qué es.",
+  "verificado": true,
+  "precios": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://… (página oficial de precios para España)",
+    "planes": [
+      { "nombre": "Gratis", "precio_eur_mes": 0, "iva_incluido": true },
+      { "nombre": "Pro", "precio_eur_mes": 18.0, "iva_incluido": true, "nota": "Pago anual: 15 €/mes" }
+    ]
+  },
+  "plan_gratis": {
+    "actualizado": "2026-12-01", "fuente": "https://…",
+    "resumen": "Qué puedes hacer gratis, en una o dos frases.",
+    "limites": ["Límite 1 en lenguaje sencillo", "Límite 2"]
+  },
+  "ofertas": [
+    { "titulo": "2 meses a mitad de precio", "detalle": "Solo nuevos usuarios.", "hasta": "2026-12-31",
+      "enlace": "https://…", "afiliado": false }
+  ],
+  "privacidad": {
+    "actualizado": "2026-12-01", "fuente": "https://… (política de privacidad oficial)",
+    "resumen": "Qué hace con tus conversaciones, en una o dos frases.",
+    "puntos": ["¿Entrena con tus chats? …", "¿Se puede desactivar? …"]
+  },
+  "historico_precios": [
+    { "fecha": "2026-12-15", "plan": "Pro", "antes": 18.0, "despues": 20.0 }
+  ]
+}
+```
+- `historico_precios`: el Archivista **añade** una línea cada vez que cambia un precio. Nunca se borra.
+- `ofertas`: las caducadas (`hasta` < hoy) se quitan.
+- `afiliado: true` solo si el enlace es de un programa de afiliados (la web lo marca como tal).
+
+## 2. `data/novedades/AAAA-MM-DD-titulo-corto.md` — un archivo por novedad
+```markdown
+---
+titulo: "Gemini baja el precio de su plan Plus"
+fecha: "2026-12-02"
+resumen: "Una o dos frases que se ven en la portada."
+ia: "gemini"            # opcional: slug de una de las 10 IAs
+fuentes: ["https://…"]  # obligatorio: al menos una fuente oficial o de prensa
+---
+Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias palabras: nunca copiar la noticia).
+```
+
+## 3. `data/tematicas.json` — IAs por temática (solo enlaces)
+Lista de temáticas. Los agentes solo rellenan `herramientas`:
+```json
+{ "nombre": "Suno", "url": "https://suno.com", "frase": "Crea canciones con letra y voz a partir de una descripción.", "precio": "gratis con límites" }
+```
+`precio` solo puede ser: `"gratis"`, `"gratis con límites"` o `"de pago"`.
+No añadir temáticas nuevas ni cambiar `slug` sin permiso de Sergio.
+
+## 4. `data/tapa-del-dia.json` — La tapa del día (portada)
+Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, un uso curioso, una función recién salida que merece la pena probar… No vale repetir una ya servida (guardar las anteriores en `data/tapas-servidas.json` para no repetir), ni algo de relleno o un simple cambio de precio.
+```json
+{
+  "fecha": "2026-12-02",
+  "titulo": "Título corto y con gancho",
+  "texto": "Dos o tres frases, en lenguaje sencillo y con tus propias palabras: qué es y por qué te puede interesar.",
+  "enlace": "https://… (dónde probarlo; null si no hay)",
+  "fuentes": ["https://… (al menos una)"]
+}
+```
+Si un día no hay nada que de verdad lo merezca, se deja la del día anterior. Si el archivo no existe, la sección no aparece.
+
+## Cómo se publica
+Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).

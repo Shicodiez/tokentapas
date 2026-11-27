@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { titular, anunciosActivos } from '../../lib/titular';
+---
+<Base titulo="Política de privacidad" descripcion="Qué datos recoge TokenTapas, para qué los usa y qué derechos tienes. Explicado de forma clara y sencilla.">
+  <article class="envoltorio lectura ficha">
+    <h1>Política de privacidad</h1>
+    <h2>Responsable</h2>
+    <p>{titular.nombre ?? 'Titular pendiente de completar'}{titular.email && <>, {titular.email}</>}</p>
+    <h2>Qué datos recogemos</h2>
+    <p>TokenTapas no tiene formularios ni registro de usuarios: no te pedimos ningún dato personal.</p>
+    <p>Para saber cuántas visitas tiene la web usamos <strong>Cloudflare Web Analytics</strong>, que cuenta visitas de forma agregada, sin cookies y sin identificarte.</p>
+    {anunciosActivos ? (
+      <p>La web muestra anuncios de <strong>Google AdSense</strong>. Google puede usar cookies para mostrar anuncios; al entrar te pedimos tu consentimiento y puedes cambiarlo cuando quieras.</p>
+    ) : (
+      <p>Ahora mismo la web no muestra anuncios. Si en el futuro los muestra (Google AdSense), te pediremos antes tu consentimiento y lo explicaremos aquí.</p>
+    )}
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir acceso, rectificación o supresión de tus datos escribiendo al correo de contacto, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  </article>
+</Base>

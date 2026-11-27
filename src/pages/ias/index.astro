@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pizarra from '../../components/Pizarra.astro';
+import { ias } from '../../lib/data';
+---
+<Base titulo="La carta: lo que cuestan las 10 IAs que más se usan" descripcion="ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Mistral, Meta AI, Qwen y Kimi: cuánto cuestan con IVA, qué dan gratis y qué hacen con tus datos.">
+  <section class="envoltorio entrada">
+    <h1>La carta</h1>
+    <p>Las diez IAs que más se usan. Toca cualquiera para ver qué ofrece, lo que da gratis y qué hace con lo que le escribes.</p>
+  </section>
+  <section class="envoltorio"><Pizarra ias={ias} titulo="Las diez de la casa" /></section>
+</Base>

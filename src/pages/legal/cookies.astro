@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { anunciosActivos } from '../../lib/titular';
+---
+<Base titulo="Política de cookies" descripcion="Qué cookies usa TokenTapas y cómo puedes gestionarlas.">
+  <article class="envoltorio lectura ficha">
+    <h1>Política de cookies</h1>
+    {anunciosActivos ? (
+      <p>Usamos las cookies de Google AdSense para mostrar anuncios, solo si das tu consentimiento en el aviso que aparece al entrar.</p>
+    ) : (
+      <p>Ahora mismo TokenTapas <strong>no usa cookies</strong>. La estadística de visitas (Cloudflare Web Analytics) funciona sin cookies.</p>
+    )}
+    <p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador.</p>
+  </article>
+</Base>

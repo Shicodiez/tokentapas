@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { titular } from '../../lib/titular';
+const p = (v: string | null) => v ?? 'pendiente de completar';
+---
+<Base titulo="Aviso legal" descripcion="Aviso legal de TokenTapas: quién es el responsable de la web, condiciones de uso y responsabilidad sobre los contenidos.">
+  <article class="envoltorio lectura ficha">
+    <h1>Aviso legal</h1>
+    {!titular.nombre && <p class="aviso">Esta página se completará con los datos del titular antes del lanzamiento definitivo.</p>}
+    <h2>Responsable de la web</h2>
+    <ul>
+      <li>Titular: {p(titular.nombre)}</li>
+      <li>NIF: {p(titular.nif)}</li>
+      <li>Correo de contacto: {p(titular.email)}</li>
+      <li>Localidad: {p(titular.domicilio)}</li>
+    </ul>
+    <h2>Qué es TokenTapas</h2>
+    <p>TokenTapas es una web informativa e independiente sobre herramientas de inteligencia artificial. No pertenece ni está patrocinada por ninguna de las empresas que aparecen en ella. Los nombres y marcas citados pertenecen a sus dueños.</p>
+    <h2>Sobre la información</h2>
+    <p>Los precios, planes y condiciones se comprueban con las webs oficiales y cada dato indica su fecha y su fuente. Aun así pueden cambiar en cualquier momento: antes de contratar, confirma siempre el precio en la web oficial. Parte del contenido se prepara con ayuda de herramientas de IA y se revisa contra sus fuentes.</p>
+    <p>Las guías sobre normativa son orientativas y no son asesoramiento legal.</p>
+    <h2>Enlaces de afiliado</h2>
+    <p>Algunos enlaces pueden ser de afiliado: si contratas a través de ellos, TokenTapas puede recibir una comisión, sin coste extra para ti. Siempre se indican como tales.</p>
+  </article>
+</Base>

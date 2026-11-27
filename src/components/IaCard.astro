@@ -1,0 +1,14 @@
+---
+import { precioDesde, euros, type IA } from '../lib/data';
+interface Props { ia: IA }
+const { ia } = Astro.props;
+const desde = precioDesde(ia);
+---
+<a class="tarjeta" href={`/ia/${ia.slug}/`}>
+  <h3>{ia.nombre}</h3>
+  <div class="empresa">{ia.empresa}</div>
+  <p>{ia.descripcion}</p>
+  <div class="precio num">
+    {desde !== null ? <>Desde {euros(desde)}/mes</> : <span class="pendiente">Precio en España: comprobando…</span>}
+  </div>
+</a>

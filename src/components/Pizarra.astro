@@ -1,0 +1,22 @@
+---
+import { precioDesde, type IA } from '../lib/data';
+interface Props { ias: IA[]; titulo?: string; sub?: string; pequena?: boolean; nota?: boolean }
+const { ias, titulo = 'Hoy en la carta', sub = 'Lo que cuesta cada una, al mes', pequena = false, nota = true } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+---
+<div class:list={['pizarra', { pequena }]}>
+  <h2>{titulo}</h2>
+  <p class="sub">{sub}</p>
+  <ul class="carta">
+    {ias.map((ia) => {
+      const d = precioDesde(ia);
+      return (
+        <li><a href={`/ia/${ia.slug}/`}>
+          <span class="nombre">{ia.nombre}</span><span class="puntos" aria-hidden="true"></span>
+          {d !== null ? <span class="precio num">desde {fmt(d)}</span> : <span class="precio duda">por confirmar</span>}
+        </a></li>
+      );
+    })}
+  </ul>
+  {nota && <p class="nota">Precios con IVA, sacados de la web oficial de cada una. Si algo cambia, lo apuntamos.</p>}
+</div>

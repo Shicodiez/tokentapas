@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pizarra from '../../components/Pizarra.astro';
+import { ias, novedades, euros, fecha, type IA } from '../../lib/data';
+export function getStaticPaths() {
+  return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
+}
+const { ia } = Astro.props as { ia: IA };
+const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
+const desc = `Cuánto cuesta ${ia.nombre} al mes con IVA, qué puedes hacer gratis, ofertas activas y qué hace con tus datos. Comprobado en su web oficial.`;
+const precioTexto = (n: number | null, iva: boolean) => (n === 0 ? 'Gratis' : n === null ? 'Sin confirmar' : `${euros(n)}${iva ? '' : ' + IVA'}`);
+---
+<Base titulo={`${ia.nombre}: cuánto cuesta y qué da gratis`} descripcion={desc}>
+  <article class="envoltorio ficha">
+    <p><a href="/ias/">Volver a la carta</a></p>
+    <div class="ficha-cabeza">
+      <div class="lectura">
+        <h1>{ia.nombre}</h1>
+        <p class="de">Es de {ia.empresa}</p>
+        <p>{ia.descripcion}</p>
+        <a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a>
+      </div>
+      <Pizarra ias={[ia]} titulo="Precio" sub="Al mes, con IVA" pequena nota={false} />
+    </div>
+
+    <section class="apartado lectura">
+      <h2>Lo que cuesta</h2>
+      {ia.precios.planes.length ? (
+        <table>
+          <thead><tr><th>Plan</th><th class="num">Al mes</th></tr></thead>
+          <tbody>{ia.precios.planes.map((p) => (
+            <tr><td>{p.nombre}{p.nota && <><br /><span class="fuente">{p.nota}</span></>}</td><td class="num">{precioTexto(p.precio_eur_mes, p.iva_incluido)}</td></tr>
+          ))}</tbody>
+        </table>
+      ) : <p class="pendiente">Aún no hemos apuntado sus precios. Los copiamos de su web oficial y aquí saldrán con la fecha en que los miramos.</p>}
+      {ia.precios.actualizado && <p class="fuente">Mirado el {fecha(ia.precios.actualizado)}{ia.precios.fuente && <>, en <a href={ia.precios.fuente} rel="noopener nofollow">su página de precios</a></>}.</p>}
+    </section>
+
+    <section class="apartado lectura">
+      <h2>Lo que da gratis</h2>
+      {ia.plan_gratis.resumen ? (
+        <><p>{ia.plan_gratis.resumen}</p>{ia.plan_gratis.limites.length > 0 && <ul>{ia.plan_gratis.limites.map((l) => <li>{l}</li>)}</ul>}</>
+      ) : <p class="pendiente">Pendiente de apuntar.</p>}
+      {ia.plan_gratis.actualizado && <p class="fuente">Mirado el {fecha(ia.plan_gratis.actualizado)}{ia.plan_gratis.fuente && <>, en <a href={ia.plan_gratis.fuente} rel="noopener nofollow">su web</a></>}.</p>}
+    </section>
+
+    {ia.ofertas.length > 0 && (
+      <section class="apartado lectura">
+        <h2>Ofertas ahora mismo</h2>
+        <ul>{ia.ofertas.map((o) => (
+          <li><strong>{o.titulo}.</strong> {o.detalle}{o.hasta && <> Hasta el {fecha(o.hasta)}.</>} <a href={o.enlace} rel={o.afiliado ? 'sponsored noopener' : 'noopener nofollow'}>Ver la oferta</a>{o.afiliado && <span class="fuente"> (enlace de afiliado)</span>}</li>
+        ))}</ul>
+      </section>
+    )}
+
+    <section class="apartado lectura">
+      <h2>Qué hace con lo que le escribes</h2>
+      {ia.privacidad.resumen ? (
+        <><p>{ia.privacidad.resumen}</p>{ia.privacidad.puntos.length > 0 && <ul>{ia.privacidad.puntos.map((p) => <li>{p}</li>)}</ul>}</>
+      ) : <p class="pendiente">Estamos leyendo su política de privacidad para contártela en cristiano.</p>}
+      {ia.privacidad.actualizado && <p class="fuente">Leído el {fecha(ia.privacidad.actualizado)}{ia.privacidad.fuente && <>, en <a href={ia.privacidad.fuente} rel="noopener nofollow">su política de privacidad</a></>}.</p>}
+    </section>
+
+    {ia.slug === 'claude' && (
+      <section class="apartado lectura">
+        <h2>Claude a fondo</h2>
+        <p>Las Skills y los conectores que amplían Claude: los probamos y te decimos cuáles funcionan, para qué sirven y cuáles se han quedado abandonados.</p>
+        <p class="pendiente">Esta parte está en marcha.</p>
+      </section>
+    )}
+
+    {ia.historico_precios.length > 0 && (
+      <section class="apartado lectura">
+        <h2>Cómo ha cambiado su precio</h2>
+        <table>
+          <thead><tr><th>Cuándo</th><th>Plan</th><th class="num">Antes</th><th class="num">Ahora</th></tr></thead>
+          <tbody>{[...ia.historico_precios].reverse().map((c) => (
+            <tr><td>{fecha(c.fecha)}</td><td>{c.plan}</td><td class="num">{c.antes !== null ? euros(c.antes) : '–'}</td>
+            <td class:list={['num', { sube: c.antes !== null && c.despues !== null && c.despues > c.antes }]}>{c.despues !== null ? euros(c.despues) : '–'}</td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+    )}
+
+    {suyas.length > 0 && (
+      <section class="apartado lectura">
+        <h2>Novedades de {ia.nombre}</h2>
+        <ul>{suyas.map((n) => <li><a href={`/novedades/${n.slug}/`}>{n.titulo}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>

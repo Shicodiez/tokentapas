@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+interface Props { titulo: string; descripcion: string; noindex?: boolean }
+const { titulo, descripcion, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+const ruta = Astro.url.pathname;
+const menu = [
+  { href: '/', txt: 'Inicio' },
+  { href: '/ias/', txt: 'La carta' },
+  { href: '/novedades/', txt: 'Novedades' },
+  { href: '/tematicas/', txt: 'Por temática' },
+  { href: '/guias/', txt: 'Guías' },
+];
+// Token de Cloudflare Web Analytics (se pone como variable de entorno en Cloudflare Pages)
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TokenTapas" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FBF5EA" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap.xml" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="toldo" aria-hidden="true"></div>
+  <header class="cab">
+    <div class="envoltorio">
+      <a class="logo" href="/"><img src="/logo.svg" alt="" width="40" height="40" />TokenTapas</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          {menu.map((m) => (
+            <li><a href={m.href} aria-current={(m.href === '/' ? ruta === '/' : ruta.startsWith(m.href)) ? 'page' : undefined}>{m.txt}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <slot />
+  </main>
+  <div class="zocalo" aria-hidden="true"></div>
+  <footer class="pie">
+    <div class="envoltorio">
+      <p class="firma">TokenTapas. La IA, en raciones pequeñas.</p>
+      <p>Somos una web independiente: no trabajamos para ninguna de las empresas que salen aquí. Cada precio lleva su fecha y el enlace a la web oficial de donde lo sacamos.</p>
+      <ul>
+        <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/legal/privacidad/">Privacidad</a></li>
+        <li><a href="/legal/cookies/">Cookies</a></li>
+      </ul>
+    </div>
+  </footer>
+  {cfToken && (
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
+  )}
+</body>
+</html>

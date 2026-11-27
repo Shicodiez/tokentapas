@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { novedades, iaPorSlug, fecha } from '../../lib/data';
+export function getStaticPaths() {
+  return novedades.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+const { n } = Astro.props as any;
+const ia = n.ia ? iaPorSlug(n.ia) : undefined;
+const { Content } = n;
+---
+<Base titulo={n.titulo} descripcion={n.resumen}>
+  <article class="envoltorio lectura ficha">
+    <p><a href="/novedades/">Volver a novedades</a></p>
+    <h1>{n.titulo}</h1>
+    <p class="fuente"><time datetime={n.fecha}>{fecha(n.fecha)}</time>{ia && <>, sobre <a href={`/ia/${ia.slug}/`}>{ia.nombre}</a></>}</p>
+    <Content />
+    {n.fuentes.length > 0 && (
+      <>
+        <h2>Fuentes</h2>
+        <ul>{n.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></li>)}</ul>
+      </>
+    )}
+  </article>
+</Base>

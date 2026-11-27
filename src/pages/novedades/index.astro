@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { novedades, fecha } from '../../lib/data';
+---
+<Base titulo="Novedades de la IA, contadas fácil y con fuentes" descripcion="Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, cambios de precio y funciones nuevas, contado en pocas líneas y con enlace a la fuente.">
+  <section class="envoltorio entrada lectura">
+    <h1>Novedades</h1>
+    <p>Lo que cambia en el mundo de la IA, en pocas líneas y con el enlace a la fuente original.</p>
+    {novedades.length ? (
+      <ul class="novedades">{novedades.map((n) => (
+        <li><time datetime={n.fecha}>{fecha(n.fecha)}</time><br /><a href={`/novedades/${n.slug}/`}>{n.titulo}</a><br />{n.resumen}</li>
+      ))}</ul>
+    ) : <p class="vacio">Todavía no hay novedades publicadas.</p>}
+  </section>
+</Base>

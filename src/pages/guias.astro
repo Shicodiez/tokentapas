@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+const guias = [
+  { t: '¿Te afecta la Ley de IA?', d: 'Un test rápido para autónomos y pymes, y el texto del aviso que tendrías que poner en tu web o tu chatbot.' },
+  { t: 'Lo que cuesta usar la IA desde tu programa', d: 'El precio de las APIs pasado a euros, con una calculadora para saber cuánto gastarías.' },
+  { t: 'IA para tu negocio', d: 'Qué IA usar para cada tarea de un autónomo o una pyme, y cuánto cuesta.' },
+  { t: 'IA para estudiar y dar clase', d: 'Las más útiles para estudiantes y profesores, y lo que conviene saber antes de usarlas.' },
+  { t: 'IA gratis en tu propio ordenador', d: 'Cómo usar una IA sin pagar y sin que tus datos salgan de casa.' },
+];
+---
+<Base titulo="Guías de IA sencillas: Ley de IA, precios de APIs y más" descripcion="Guías y herramientas gratis: test de la Ley de IA para autónomos, calculadora del precio de las APIs en euros e IA para negocios, estudiantes y tu ordenador.">
+  <section class="envoltorio entrada lectura">
+    <h1>Guías</h1>
+    <p>Las estamos escribiendo. Estas son las que vienen:</p>
+    <ul class="lista-enlaces">{guias.map((g) => <li><strong>{g.t}</strong><br />{g.d}</li>)}</ul>
+  </section>
+</Base>
