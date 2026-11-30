@@ -1,0 +1,119 @@
+{
+  "slug": "claude",
+  "nombre": "Claude",
+  "empresa": "Anthropic",
+  "web": "https://claude.ai",
+  "orden": 2,
+  "descripcion": "Asistente de IA muy bueno escribiendo, con documentos largos y programando. Se puede ampliar con Skills y conectores.",
+  "verificado": false,
+  "precios": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://claude.com/pricing",
+    "cita": "Los precios mostrados no incluyen los impuestos aplicables. Los precios y planes están sujetos a cambios según el criterio de Anthropic.",
+    "planes": [
+      {
+        "nombre": "Free",
+        "precio_eur_mes": 0,
+        "iva_incluido": null,
+        "nota": "La página muestra el precio en dólares (0 $), no en euros."
+      },
+      {
+        "nombre": "Pro",
+        "precio_eur_mes": null,
+        "iva_incluido": false,
+        "nota": "La página muestra 17 $ al mes con suscripción anual (200 $ al año) o 20 $ si se paga mes a mes. Está en dólares, no en euros, y sin impuestos."
+      },
+      {
+        "nombre": "Max",
+        "precio_eur_mes": null,
+        "iva_incluido": false,
+        "nota": "La página muestra 100 $ al mes. Está en dólares, no en euros, y sin impuestos. Incluye 100 $ al mes en créditos de API."
+      },
+      {
+        "nombre": "Ultra",
+        "precio_eur_mes": null,
+        "iva_incluido": false,
+        "nota": "La página muestra 200 $ al mes. Está en dólares, no en euros, y sin impuestos. Incluye 200 $ al mes en créditos de API."
+      }
+    ],
+    "moneda": null,
+    "solo_usd": false
+  },
+  "plan_gratis": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://claude.com/pricing",
+    "cita": "Uso limitado cada 5 horas y cada semana*",
+    "resumen": "El plan Free es gratis para todos y sirve para preguntas del día a día. Tiene límites de uso que se reinician cada 5 horas y también cada semana.",
+    "limites": [
+      "Uso limitado cada 5 horas y cada semana",
+      "No incluye el modelo Opus",
+      "No incluye Claude Code",
+      "Los proyectos están limitados a 5",
+      "No incluye investigación"
+    ]
+  },
+  "ofertas": [],
+  "privacidad": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://www.anthropic.com/legal/privacy",
+    "cita": "Data that our users or crowd workers provide, including Inputs and Outputs from our Services (unless users opt out)",
+    "resumen": "Anthropic puede usar tus conversaciones (lo que escribes y lo que responde Claude) para entrenar sus modelos, salvo que lo desactives. En la tabla de precios aparece la opción de excluirse del entrenamiento en todos los planes.",
+    "puntos": [
+      "Puede entrenar con tus conversaciones si no te excluyes",
+      "Existe una opción para excluirte del entrenamiento",
+      "También usa datos públicos de internet y datos comprados a otras empresas",
+      "Recoge datos de pago, de uso y de tu dispositivo"
+    ]
+  },
+  "historico_precios": [],
+  "_meta": {
+    "agente": "explorador",
+    "estado": "ok",
+    "revisado": "2026-11-30T10:21:47.828Z",
+    "fecha": "2026-11-30",
+    "solo_usd": false,
+    "paginas": [
+      {
+        "url": "https://claude.ai",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 3341,
+        "motivo": null
+      },
+      {
+        "url": "https://claude.com/pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 10289,
+        "motivo": null
+      },
+      {
+        "url": "https://www.anthropic.com/pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 10289,
+        "motivo": null
+      },
+      {
+        "url": "https://www.anthropic.com/legal/privacy",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 40736,
+        "motivo": null
+      },
+      {
+        "url": "https://privacy.claude.com/",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 340,
+        "motivo": null
+      }
+    ],
+    "avisos": [
+      "Todos los precios de las páginas están en dólares (USD), no en euros, así que no se ha puesto ningún precio en euros.",
+      "Las páginas dicen que los precios no incluyen los impuestos aplicables.",
+      "No se ha encontrado ninguna oferta o descuento con fecha de fin.",
+      "La página de privacidad está en inglés y no habla del RGPD europeo de forma concreta."
+    ]
+  }
+}
