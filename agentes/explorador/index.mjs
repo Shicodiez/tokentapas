@@ -3,8 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cargarPagina, cerrarNavegador, hostPermitido } from './lib/paginas.mjs';
 import { preguntarDeepSeek } from './lib/deepseek.mjs';
-import { validarSalida } from './lib/validar.mjs';
-import { SISTEMA, construirUsuario } from './lib/prompt.mjs';
+import { validarSalida, validarEspecialidades } from './lib/validar.mjs';
+import { SISTEMA, SISTEMA_ESPECIALIDADES, construirUsuario, construirUsuarioEspecialidades } from './lib/prompt.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -121,6 +121,69 @@ function listaCurada(cfg, ia) {
   return items.slice(0, MAX_PAGINAS);
 }
 
+async function revisarEspecialidades({ ia, cfg, hoy }) {
+  const urls = (cfg?.paginas?.especialidades ?? []).filter((url) =>
+    hostPermitido(url, cfg?.hosts ?? []),
+  );
+  const vacio = { actualizado: hoy, fuente: null, puntos: [] };
+
+  if (urls.length === 0) {
+    return {
+      datos: vacio,
+      pagina: null,
+      fallos: [],
+      avisos: ['Especialidades: no hay página oficial configurada para esta IA.'],
+    };
+  }
+
+  const url = urls[0];
+  const pagina = await traer(url);
+  const meta = {
+    url,
+    ok: Boolean(pagina?.ok),
+    metodo: pagina?.metodo ?? null,
+    caracteres: pagina?.texto ? pagina.texto.length : 0,
+    motivo: pagina?.ok ? null : pagina?.motivo ?? 'No se pudo abrir',
+  };
+
+  if (!pagina?.ok || pagina.texto.length < 300) {
+    return {
+      datos: { actualizado: hoy, fuente: url, puntos: [] },
+      pagina: meta,
+      fallos: [
+        {
+          tipo: 'pagina',
+          url,
+          motivo: pagina?.motivo ?? 'No se pudo abrir la página de especialidades',
+        },
+      ],
+      avisos: ['Especialidades: la página no se ha podido leer.'],
+    };
+  }
+
+  try {
+    const { json, uso } = await preguntarDeepSeek({
+      sistema: SISTEMA_ESPECIALIDADES,
+      usuario: construirUsuarioEspecialidades({ ia, hoy, pagina }),
+      maxTokens: 1500,
+    });
+    if (uso) {
+      console.log(
+        `  DeepSeek especialidades: ${uso.prompt_tokens ?? '?'} entrada / ${uso.completion_tokens ?? '?'} salida`,
+      );
+    }
+    const validado = validarEspecialidades({ salida: json, pagina, hoy, fuente: url });
+    return { datos: validado.especialidades, pagina: meta, fallos: [], avisos: validado.avisos };
+  } catch (error) {
+    return {
+      datos: { actualizado: hoy, fuente: url, puntos: [] },
+      pagina: meta,
+      fallos: [],
+      avisos: [`Especialidades: DeepSeek ha fallado: ${error.message}`],
+    };
+  }
+}
+
 async function revisarIA(ia, cfg, hoy) {
   const fallos = [];
   const avisos = [];
@@ -135,6 +198,10 @@ async function revisarIA(ia, cfg, hoy) {
 
   const curadas = listaCurada(cfg, ia);
   for (const item of curadas) await intentar(item.url);
+
+  const especialidadesRes = await revisarEspecialidades({ ia, cfg, hoy });
+  fallos.push(...especialidadesRes.fallos);
+  avisos.push(...especialidadesRes.avisos);
 
   const valida = (url) => {
     const r = intentadas.get(clave(url));
@@ -209,11 +276,19 @@ async function revisarIA(ia, cfg, hoy) {
     motivo: r.ok ? null : r.motivo ?? 'No se pudo abrir',
   }));
 
+  if (
+    especialidadesRes.pagina &&
+    !metaPal.some((p) => clave(p.url) === clave(especialidadesRes.pagina.url))
+  ) {
+    metaPal.push(especialidadesRes.pagina);
+  }
+
   const datosVacios = {
     precios: { actualizado: hoy, fuente: null, cita: null, planes: [] },
     plan_gratis: { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] },
     ofertas: [],
     privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
+    especialidades: especialidadesRes.datos,
   };
 
   if (paginas.length === 0) {
@@ -241,10 +316,14 @@ async function revisarIA(ia, cfg, hoy) {
 
   const tienePrecio = precios.planes.some((p) => typeof p.precio_mes === 'number' && p.precio_mes >= 0);
   const tieneAlgo =
-    tienePrecio || Boolean(plan_gratis.resumen) || ofertas.length > 0 || Boolean(privacidad.resumen);
+    tienePrecio ||
+    Boolean(plan_gratis.resumen) ||
+    ofertas.length > 0 ||
+    Boolean(privacidad.resumen) ||
+    especialidadesRes.datos.puntos.length > 0;
 
   return {
-    datos: { precios, plan_gratis, ofertas, privacidad },
+    datos: { precios, plan_gratis, ofertas, privacidad, especialidades: especialidadesRes.datos },
     fallos,
     avisos,
     metaPal,
@@ -268,6 +347,11 @@ function resumenIA(entrada) {
   partes.push(entrada.plan_gratis ? 'con plan gratis' : 'sin datos del plan gratis');
   if (entrada.ofertas > 0) partes.push(`${entrada.ofertas} ${entrada.ofertas === 1 ? 'oferta' : 'ofertas'}`);
   partes.push(entrada.privacidad ? 'privacidad revisada' : 'privacidad sin datos');
+  if (entrada.especialidades > 0) {
+    partes.push(
+      `${entrada.especialidades} ${entrada.especialidades === 1 ? 'especialidad' : 'especialidades'}`,
+    );
+  }
 
   const frase = partes.join(', ');
   return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
@@ -285,7 +369,7 @@ async function actualizarControl(resumen, estado) {
   const fila = {
     id: 'explorador',
     nombre: 'Explorador',
-    que: 'Busca precios, plan gratis, ofertas y privacidad en las webs oficiales de las 10 IAs.',
+    que: 'Busca precios, plan gratis, ofertas, privacidad y para qué destaca cada IA en sus webs oficiales.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: proximaEjecucion(),
@@ -377,7 +461,13 @@ async function main() {
     try {
       const cfg = fuentes[ia.slug] ?? {
         hosts: [new URL(ia.web).hostname],
-        paginas: { precios: [ia.web], plan_gratis: [ia.web], ofertas: [], privacidad: [ia.web] },
+        paginas: {
+          precios: [ia.web],
+          plan_gratis: [ia.web],
+          ofertas: [],
+          privacidad: [ia.web],
+          especialidades: [ia.web],
+        },
       };
       resultado = await revisarIA(ia, cfg, hoy);
     } catch (error) {
@@ -387,6 +477,7 @@ async function main() {
           plan_gratis: { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] },
           ofertas: [],
           privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
+          especialidades: { actualizado: hoy, fuente: null, puntos: [] },
         },
         fallos: [{ tipo: 'ia', motivo: `Error inesperado: ${error.message}` }],
         avisos: [],
@@ -408,6 +499,7 @@ async function main() {
       plan_gratis: datos.plan_gratis,
       ofertas: datos.ofertas,
       privacidad: datos.privacidad,
+      especialidades: datos.especialidades,
       historico_precios: [],
       _meta: {
         agente: 'explorador',
@@ -442,6 +534,7 @@ async function main() {
       plan_gratis: Boolean(datos.plan_gratis.resumen),
       ofertas: datos.ofertas.length,
       privacidad: Boolean(datos.privacidad.resumen),
+      especialidades: datos.especialidades.puntos.length,
       estado: resultado.estado,
     };
     entrada.resumen = resumenIA(entrada);
