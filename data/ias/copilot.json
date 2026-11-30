@@ -5,24 +5,75 @@
   "web": "https://copilot.microsoft.com",
   "orden": 4,
   "descripcion": "La IA de Microsoft, integrada en Windows, Edge y Microsoft 365 (Word, Excel…).",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": null,
-    "fuente": null,
-    "planes": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
+    "planes": [
+      {
+        "nombre": "Microsoft 365 Personal",
+        "precio_mes": 10,
+        "moneda": "EUR",
+        "impuestos_incluidos": null,
+        "nota": "Oferta por tiempo limitado: 7,00 €/primer mes. Pagando el año entero: 69,00 €/primer año (antes 99,00 €/año). Incluye Copilot con chat avanzado y mayor límite de uso que la versión gratuita."
+      },
+      {
+        "nombre": "Microsoft 365 Familia",
+        "precio_mes": 13,
+        "moneda": "EUR",
+        "impuestos_incluidos": null,
+        "nota": "Pagando el año entero: 129,00 €/año. Para entre 1 y 6 usuarios (la IA solo para el propietario de la suscripción)."
+      },
+      {
+        "nombre": "Microsoft 365 Premium",
+        "precio_mes": 22,
+        "moneda": "EUR",
+        "impuestos_incluidos": null,
+        "nota": "Oferta por tiempo limitado: 15,00 €/primer mes. Pagando el año entero: 149,00 €/primer año (antes 219,00 €/año). Incluye uso amplio de IA y funciones exclusivas de Copilot."
+      }
+    ]
   },
   "plan_gratis": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "limites": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://copilot.microsoft.com",
+    "resumen": "Copilot se puede usar gratis si tienes una cuenta de Microsoft iniciada.",
+    "limites": [
+      "La versión gratuita tiene límites de uso más bajos que los planes de pago.",
+      "Algunas funciones avanzadas de Copilot solo están en los planes de pago."
+    ]
   },
-  "ofertas": [],
+  "ofertas": [
+    {
+      "titulo": "Ahorra un 30 % en Microsoft 365 Premium",
+      "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €/mes) o 149,00 € el primer año (precio normal 219,00 €/año).",
+      "hasta": null,
+      "enlace": "https://www.microsoft.com/es-es/store/b/copilotpro",
+      "afiliado": false
+    },
+    {
+      "titulo": "Ahorra un 30% y saca más partido de Microsoft 365",
+      "detalle": "Microsoft 365 Premium a 15,00 € durante el primer mes (precio normal 22,00 €/mes).",
+      "hasta": null,
+      "enlace": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
+      "afiliado": false
+    },
+    {
+      "titulo": "Oferta en Microsoft 365 Personal",
+      "detalle": "Microsoft 365 Personal a 7,00 € el primer mes (precio normal 10,00 €/mes) o 69,00 € el primer año (precio normal 99,00 €/año).",
+      "hasta": null,
+      "enlace": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
+      "afiliado": false
+    }
+  ],
   "privacidad": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "puntos": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://privacy.microsoft.com/es-es/privacystatement",
+    "resumen": "Microsoft dice que puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración también menciona que cumple con los marcos de privacidad de datos entre la UE y EE. UU.",
+    "puntos": [
+      "Microsoft puede usar tus datos para desarrollar y entrenar modelos de IA.",
+      "Puedes controlar tus datos personales y ejercer tus derechos de protección de datos.",
+      "Microsoft cumple con los marcos de privacidad de datos UE-EE. UU., Reino Unido y Suiza."
+    ]
   },
   "historico_precios": []
 }

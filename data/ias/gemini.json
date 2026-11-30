@@ -5,24 +5,45 @@
   "web": "https://gemini.google.com",
   "orden": 3,
   "descripcion": "La IA de Google, integrada con Gmail, Drive y el resto de servicios de Google.",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": null,
-    "fuente": null,
-    "planes": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://one.google.com/about/plans",
+    "planes": [
+      {
+        "nombre": "Google AI Plus (2 TB)",
+        "precio_mes": 9.99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Incluye 2 TB de almacenamiento y acceso a la app Gemini con el doble de límites de uso"
+      },
+      {
+        "nombre": "Google AI Pro (5 TB)",
+        "precio_mes": 19.99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Incluye 5 TB de almacenamiento, acceso a la app Gemini con cuatro veces más límites, YouTube Premium Lite Individual y Google Home Premium Standard"
+      }
+    ]
   },
   "plan_gratis": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "limites": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://one.google.com/about/plans",
+    "resumen": "Todas las cuentas de Google incluyen hasta 15 GB de almacenamiento gratis, pero la página no detalla qué límites tiene Gemini sin ningún plan de pago.",
+    "limites": [
+      "Hasta 15 GB de almacenamiento compartido entre Google Photos, Drive y Gmail"
+    ]
   },
   "ofertas": [],
   "privacidad": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "puntos": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
+    "resumen": "Google explica en un aviso de privacidad cómo trata tus datos cuando usas Gemini. La página incluye preguntas sobre si se usan tus conversaciones para entrenar modelos de IA y cómo controlarlo, pero el texto disponible no desarrolla las respuestas.",
+    "puntos": [
+      "Hay un aviso de privacidad específico para las aplicaciones de Gemini",
+      "En Europa y Suiza el servicio lo presta Google Ireland Limited",
+      "La página incluye preguntas sobre cómo controlar si tus conversaciones se usan para entrenar modelos de IA"
+    ]
   },
   "historico_precios": []
 }

@@ -1,14 +1,49 @@
 {
   "agente": "verificador",
   "version": 1,
-  "fecha": "2026-11-30T11:56:47.134Z",
+  "fecha": "2026-11-30T12:02:29.673Z",
   "fecha_dia": "2026-11-30",
-  "modo": "manual (claude)",
+  "modo": "programado (tras el Explorador)",
   "build": {
     "ok": true,
     "error": null
   },
   "ias": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "estado": "parcial",
+      "verificado": false,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "fallo",
+          "motivo": "la cita de precios ya no aparece literalmente en la página",
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": true
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [
+        "precios: la cita de precios ya no aparece literalmente en la página"
+      ],
+      "avisos": [
+        "Aparece la oferta «2× uso y modo rápido en ChatGPT Business»."
+      ]
+    },
     {
       "slug": "claude",
       "nombre": "Claude",
@@ -41,16 +76,297 @@
       "avisos": [
         "Pro: la cifra está confirmada en la página, pero no dentro de la cita.",
         "Max: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Ultra: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Ultra: la cifra está confirmada en la página, pero no dentro de la cita."
+      ]
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "estado": "ok",
+      "verificado": true,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "ok",
+          "motivo": null,
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [],
+      "avisos": [
+        "Google AI Pro (5 TB): la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Aparece el plan Google AI Plus (2 TB).",
+        "Aparece el plan Google AI Pro (5 TB)."
+      ]
+    },
+    {
+      "slug": "copilot",
+      "nombre": "Copilot",
+      "estado": "ok",
+      "verificado": true,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "ok",
+          "motivo": null,
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": true
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [],
+      "avisos": [
+        "Microsoft 365 Personal: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Microsoft 365 Familia: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Microsoft 365 Premium: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Aparece el plan Microsoft 365 Personal.",
+        "Aparece el plan Microsoft 365 Familia.",
+        "Aparece el plan Microsoft 365 Premium.",
+        "Aparece la oferta «Ahorra un 30 % en Microsoft 365 Premium».",
+        "Aparece la oferta «Ahorra un 30% y saca más partido de Microsoft 365».",
+        "Aparece la oferta «Oferta en Microsoft 365 Personal»."
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "nombre": "Perplexity",
+      "estado": "fallo",
+      "verificado": false,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "fallo",
+          "motivo": "sin fuente de precios",
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "fallo",
+          "motivo": "sin fuente de plan gratis"
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false
+        },
+        "privacidad": {
+          "estado": "fallo",
+          "motivo": "no se ha podido abrir la fuente de privacidad (sin texto)"
+        }
+      },
+      "motivos": [
+        "precios: sin fuente de precios",
+        "plan_gratis: sin fuente de plan gratis",
+        "privacidad: no se ha podido abrir la fuente de privacidad (sin texto)"
+      ],
+      "avisos": []
+    },
+    {
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "estado": "parcial",
+      "verificado": false,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "fallo",
+          "motivo": "sin fuente de precios",
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "fallo",
+          "motivo": "sin fuente de plan gratis"
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [
+        "precios: sin fuente de precios",
+        "plan_gratis: sin fuente de plan gratis"
+      ],
+      "avisos": []
+    },
+    {
+      "slug": "mistral",
+      "nombre": "Mistral (Le Chat)",
+      "estado": "ok",
+      "verificado": true,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "ok",
+          "motivo": null,
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": true
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [],
+      "avisos": [
+        "Team: la cifra está confirmada en la página, pero no dentro de la cita.",
         "Aparece el plan Free.",
         "Aparece el plan Pro.",
-        "Aparece el plan Max.",
-        "Aparece el plan Ultra.",
-        "Aparece la oferta «Descuento en el plan Pro pagando el año entero»."
+        "Aparece el plan Team.",
+        "Aparece la oferta «Descuento para estudiantes en Pro»."
       ]
+    },
+    {
+      "slug": "meta-ai",
+      "nombre": "Meta AI",
+      "estado": "parcial",
+      "verificado": false,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "fallo",
+          "motivo": "sin fuente de precios",
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "fallo",
+          "motivo": "sin fuente de plan gratis"
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [
+        "precios: sin fuente de precios",
+        "plan_gratis: sin fuente de plan gratis"
+      ],
+      "avisos": []
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "estado": "fallo",
+      "verificado": false,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "fallo",
+          "motivo": "sin fuente de precios",
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "fallo",
+          "motivo": "sin fuente de plan gratis"
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false
+        },
+        "privacidad": {
+          "estado": "fallo",
+          "motivo": "sin fuente de privacidad"
+        }
+      },
+      "motivos": [
+        "precios: sin fuente de precios",
+        "plan_gratis: sin fuente de plan gratis",
+        "privacidad: sin fuente de privacidad"
+      ],
+      "avisos": []
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "estado": "fallo",
+      "verificado": false,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "fallo",
+          "motivo": "sin fuente de precios",
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "fallo",
+          "motivo": "sin fuente de plan gratis"
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false
+        },
+        "privacidad": {
+          "estado": "fallo",
+          "motivo": "sin fuente de privacidad"
+        }
+      },
+      "motivos": [
+        "precios: sin fuente de precios",
+        "plan_gratis: sin fuente de plan gratis",
+        "privacidad: sin fuente de privacidad"
+      ],
+      "avisos": []
     }
   ],
-  "resumen": "Ha revisado 1 IA: 1 verificadas, 0 parciales, 0 con fallos. Se han guardado 0 IAs.",
-  "duracion_seg": 21,
+  "resumen": "Ha revisado 10 IAs: 4 verificadas, 3 parciales, 3 con fallos. Se han guardado 0 IAs.",
+  "duracion_seg": 156,
   "estado": "ok"
 }

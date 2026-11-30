@@ -5,24 +5,64 @@
   "web": "https://chat.mistral.ai",
   "orden": 7,
   "descripcion": "La IA europea, de una empresa francesa. Su asistente se llama Le Chat.",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": null,
-    "fuente": null,
-    "planes": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://mistral.ai/pricing",
+    "planes": [
+      {
+        "nombre": "Free",
+        "precio_mes": 0,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Acceso limitado en web y móvil, con mensajes y búsquedas web limitadas"
+      },
+      {
+        "nombre": "Pro",
+        "precio_mes": 14.99,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "La página dice \"Excluding taxes\" (sin impuestos)"
+      },
+      {
+        "nombre": "Team",
+        "precio_mes": 24.99,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "Precio por usuario y mes ($24.99 /user/mo). La página dice \"Excluding taxes\""
+      }
+    ]
   },
   "plan_gratis": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "limites": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://mistral.ai/pricing",
+    "resumen": "El plan Free es gratis y da acceso limitado a Vibe, con los modelos más recientes, chat, búsqueda y creación.",
+    "limites": [
+      "Mensajes y búsquedas web limitados",
+      "Sesiones de programación limitadas",
+      "Generación y edición de imágenes básicas",
+      "Bibliotecas y subida de documentos limitadas",
+      "Hasta 5 tareas programadas"
+    ]
   },
-  "ofertas": [],
+  "ofertas": [
+    {
+      "titulo": "Descuento para estudiantes en Pro",
+      "detalle": "Los estudiantes verificados pueden tener Mistral Pro por $5.99 al mes en vez de $14.99.",
+      "hasta": null,
+      "enlace": "https://mistral.ai/pricing",
+      "afiliado": false
+    }
+  ],
   "privacidad": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "puntos": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://mistral.ai/pricing",
+    "resumen": "En los planes de pago se puede desactivar el uso de tus datos para entrenar modelos (opt-out). En el plan Enterprise el opt-out es directo.",
+    "puntos": [
+      "En Pro, Team y Enterprise se puede desactivar el entrenamiento con tus datos (opt-out)",
+      "En el plan Free no aparece esa opción de desactivar el entrenamiento",
+      "La empresa es francesa y tiene sede en París"
+    ]
   },
   "historico_precios": []
 }
