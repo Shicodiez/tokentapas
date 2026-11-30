@@ -9,28 +9,21 @@
   "precios": {
     "actualizado": "2026-11-30",
     "fuente": "https://mistral.ai/pricing",
-    "cita": "$14.99 /mo Excluding taxes",
+    "cita": "Pro Education plan Full access to Vibe for all-day coding and long-running tasks. $14.99 /mo Excluding taxes",
     "planes": [
-      {
-        "nombre": "Free",
-        "precio_mes": 0,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Acceso limitado en web y móvil, con mensajes y búsquedas web limitadas"
-      },
       {
         "nombre": "Pro",
         "precio_mes": 14.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "La página dice \"Excluding taxes\" (sin impuestos)"
+        "nota": "Precio en dólares, sin impuestos. Los estudiantes verificados pueden tener un precio especial."
       },
       {
         "nombre": "Team",
         "precio_mes": 24.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Precio por usuario y mes ($24.99 /user/mo). La página dice \"Excluding taxes\""
+        "nota": "Precio por usuario y mes, sin impuestos. Incluye hasta 30 GB de almacenamiento por usuario, verificación de dominio y exportación de datos."
       }
     ]
   },
@@ -38,19 +31,19 @@
     "actualizado": "2026-11-30",
     "fuente": "https://mistral.ai/pricing",
     "cita": "Yes, Mistral’s Free plan provides limited access to Vibe, including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal.",
-    "resumen": "El plan Free es gratis y da acceso limitado a Vibe, con los modelos más recientes, chat, búsqueda y creación.",
+    "resumen": "Mistral tiene un plan gratuito para usar Vibe con acceso limitado a los modelos, el chat, la búsqueda, la creación y el código.",
     "limites": [
-      "Mensajes y búsquedas web limitados",
-      "Sesiones de programación limitadas",
-      "Generación y edición de imágenes básicas",
-      "Bibliotecas y subida de documentos limitadas",
-      "Hasta 5 tareas programadas"
+      "Mensajes y búsquedas web limitados.",
+      "Sesiones de código limitadas.",
+      "Generación y edición de imágenes básicas.",
+      "Bibliotecas y subida de documentos limitadas.",
+      "Tareas programadas hasta 5."
     ]
   },
   "ofertas": [
     {
-      "titulo": "Descuento para estudiantes en Pro",
-      "detalle": "Los estudiantes verificados pueden tener Mistral Pro por $5.99 al mes en vez de $14.99.",
+      "titulo": "Precio especial para estudiantes verificados",
+      "detalle": "Los estudiantes verificados pueden conseguir Mistral Pro por 5,99 $ al mes en lugar de 14,99 $.",
       "hasta": null,
       "enlace": "https://mistral.ai/pricing",
       "afiliado": false,
@@ -60,20 +53,22 @@
   ],
   "privacidad": {
     "actualizado": "2026-11-30",
-    "fuente": "https://mistral.ai/pricing",
-    "cita": "Model training Opt-out available Opt-out available Opt-out available Opt-out",
-    "resumen": "En los planes de pago se puede desactivar el uso de tus datos para entrenar modelos (opt-out). En el plan Enterprise el opt-out es directo.",
+    "fuente": "https://legal.mistral.ai/terms/privacy-policy",
+    "cita": "Our artificial intelligence models are trained on data that is publicly available on the Internet by third parties, which may contain personal data, even if we use good practices to filter out such personal data.",
+    "resumen": "Mistral AI es una empresa francesa y explica cómo recoge y usa tus datos. Entrena sus modelos con datos públicos de internet, no con el contenido de terceros que muestra en Vibe.",
     "puntos": [
-      "En Pro, Team y Enterprise se puede desactivar el entrenamiento con tus datos (opt-out)",
-      "En el plan Free no aparece esa opción de desactivar el entrenamiento",
-      "La empresa es francesa y tiene sede en París"
+      "Mistral AI es una empresa francesa con sede en París.",
+      "Los modelos se entrenan con datos públicos de internet de terceros.",
+      "El contenido de terceros que se muestra en Vibe no se usa para entrenar los modelos.",
+      "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias de cuenta.",
+      "Puedes desactivar la función de memoria o base de conocimiento desde los ajustes."
     ]
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T11:27:12.336Z",
+    "revisado": "2026-11-30T13:43:47.417Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
@@ -94,7 +89,7 @@
         "url": "https://mistral.ai/products/le-chat",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 6180,
+        "caracteres": 6182,
         "motivo": null
       },
       {
@@ -113,10 +108,10 @@
       }
     ],
     "avisos": [
-      "La página de precios muestra los importes en dólares (USD) y también permite verlos en euros (EUR), pero el texto no incluye las cifras en euros, así que solo se guardan las de dólares.",
-      "El plan Enterprise no tiene precio público: solo pone \"Contact Sales\".",
-      "El plan Team es por usuario y mes, no para una sola persona.",
-      "No se ha encontrado en el texto una frase clara sobre el cumplimiento del RGPD; solo se indica que la empresa está en Francia."
+      "La página de precios muestra los importes en dólares y también permite cambiar a euros, pero el texto no deja claro el precio en euros; por eso solo se guardan los precios en USD.",
+      "No se incluyen los planes Enterprise ni los precios de la API, porque no son planes mensuales para una persona.",
+      "No se ha encontrado una fecha de fin para la oferta de estudiantes.",
+      "Precios: Gratis es gratis pero la cita no dice que sea gratis (se descarta el plan)"
     ]
   }
 }

@@ -8,30 +8,76 @@
   "verificado": false,
   "precios": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "planes": []
+    "fuente": "https://www.kimi.ai/help/membership/membership-pricing",
+    "cita": "Plan Monthly billing Annual total Monthly equivalent with annual billing Plus $19/month $180/year $15/month Pro $39/month $372/year $31/month Max $99/month $948/year $79/month Ultra $199/month $1,908/year $159/month",
+    "planes": [
+      {
+        "nombre": "Plus",
+        "precio_mes": 19,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Pagando el año entero: 180 USD al año (equivale a 15 USD/mes, solo para comparar)"
+      },
+      {
+        "nombre": "Pro",
+        "precio_mes": 39,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Pagando el año entero: 372 USD al año (equivale a 31 USD/mes, solo para comparar)"
+      },
+      {
+        "nombre": "Max",
+        "precio_mes": 99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Pagando el año entero: 948 USD al año (equivale a 79 USD/mes, solo para comparar)"
+      },
+      {
+        "nombre": "Ultra",
+        "precio_mes": 199,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Pagando el año entero: 1.908 USD al año (equivale a 159 USD/mes, solo para comparar)"
+      }
+    ]
   },
   "plan_gratis": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "resumen": null,
-    "limites": []
+    "fuente": "https://www.kimi.ai/membership/pricing",
+    "cita": "Plan Annually Free $0",
+    "resumen": "Kimi tiene un plan Free que cuesta 0 dólares.",
+    "limites": [
+      "El plan Free incluye 1 tarea de agente a la vez, 2 tareas programadas, 2 tareas de widget, 2 proyectos y 500 MB de almacenamiento de proyectos."
+    ]
   },
-  "ofertas": [],
+  "ofertas": [
+    {
+      "titulo": "Ahorra hasta 480 $ al año pagando el año entero",
+      "detalle": "La página dice que pagando el año entero puedes ahorrar hasta 480 $ al año.",
+      "hasta": null,
+      "enlace": "https://www.kimi.ai/membership/pricing",
+      "afiliado": false,
+      "fuente": "https://www.kimi.ai/membership/pricing",
+      "cita": "Save up to $480"
+    }
+  ],
   "privacidad": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "resumen": null,
-    "puntos": []
+    "fuente": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
+    "cita": "We process this information to provide and improve the Services, including training and optimizing our artificial intelligence (“AI”) models.",
+    "resumen": "Kimi dice que puede usar lo que escribes y generas para entrenar y mejorar sus modelos de IA. También dice que cumple el RGPD europeo.",
+    "puntos": [
+      "Usa tus mensajes, archivos, imágenes y lo que genera la IA para entrenar y mejorar sus modelos.",
+      "Dice que cumple el Reglamento europeo de protección de datos (RGPD) si vives en Europa.",
+      "Puede usar cookies; algunas necesitan tu permiso.",
+      "Recoge datos técnicos como tu IP, el navegador y el dispositivo."
+    ]
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
-    "estado": "parcial",
-    "revisado": "2026-11-30T11:28:56.327Z",
+    "estado": "ok",
+    "revisado": "2026-11-30T13:46:42.060Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
@@ -42,19 +88,47 @@
         "motivo": null
       },
       {
-        "url": "https://platform.moonshot.ai/docs/pricing",
+        "url": "https://www.kimi.ai/membership/pricing",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 3781,
+        "caracteres": 4251,
+        "motivo": null
+      },
+      {
+        "url": "https://www.kimi.ai/help/membership/membership-pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 7498,
+        "motivo": null
+      },
+      {
+        "url": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 48980,
+        "motivo": null
+      },
+      {
+        "url": "https://www.kimi.com/en/help/membership/membership-pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 7249,
+        "motivo": null
+      },
+      {
+        "url": "https://www.kimi.com/help/membership/membership-pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 3259,
         "motivo": null
       }
     ],
     "avisos": [
-      "La única página oficial disponible es de precios de la API (por millones de tokens), no de planes mensuales para una persona.",
-      "No aparece ningún plan Gratis, Plus, Pro ni Premium con precio mensual, así que la lista de planes queda vacía.",
-      "La página dice que la API se paga por uso y no tiene plan de suscripción, y que es distinta de la membresía de Kimi, pero no da precios de esa membresía.",
-      "No hay información sobre ofertas ni sobre privacidad en el texto proporcionado.",
-      "Precios: la página no da precios claros"
+      "La página de precios muestra los planes en dólares (USD) para el mercado internacional; no se convierten monedas.",
+      "La página de ayuda en chino (kimi.com) muestra precios en yuanes (¥) para China; no se incluyen porque son de otro mercado y no se convierten.",
+      "No se indica en el texto si los precios incluyen impuestos, así que queda como null.",
+      "El plan Gratis aparece en la tabla como Free con 0 $, pero la cita literal que lo confirma es la de la tabla de planes.",
+      "Precios: Gratis es gratis pero la cita no dice que sea gratis (se descarta el plan)"
     ]
   }
 }

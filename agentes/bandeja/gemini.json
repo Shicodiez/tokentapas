@@ -23,43 +23,41 @@
         "precio_mes": 19.99,
         "moneda": "USD",
         "impuestos_incluidos": null,
-        "nota": "Incluye 5 TB de almacenamiento, acceso a la app Gemini con cuatro veces más límites, YouTube Premium Lite Individual y Google Home Premium Standard"
+        "nota": "Incluye 5 TB de almacenamiento, acceso a la app Gemini con cuatro veces más límites, YouTube Premium Lite y Google Home Premium Standard"
       }
     ]
   },
   "plan_gratis": {
     "actualizado": "2026-11-30",
-    "fuente": "https://one.google.com/about/plans",
-    "cita": "All Google accounts come with up to 15 GB of storage",
-    "resumen": "Todas las cuentas de Google incluyen hasta 15 GB de almacenamiento gratis, pero la página no detalla qué límites tiene Gemini sin ningún plan de pago.",
-    "limites": [
-      "Hasta 15 GB de almacenamiento compartido entre Google Photos, Drive y Gmail"
-    ]
+    "fuente": null,
+    "cita": null,
+    "resumen": null,
+    "limites": []
   },
   "ofertas": [],
   "privacidad": {
     "actualizado": "2026-11-30",
     "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
-    "cita": "Este aviso complementa la Política de Privacidad de Google y explica cómo trata Google tus datos cuando interactúas con Gemini",
-    "resumen": "Google explica en un aviso de privacidad cómo trata tus datos cuando usas Gemini. La página incluye preguntas sobre si se usan tus conversaciones para entrenar modelos de IA y cómo controlarlo, pero el texto disponible no desarrolla las respuestas.",
+    "cita": "¿Cómo puedo controlar si Google usa el contenido de mis conversaciones, incluidos el texto y los archivos adjuntos, para entrenar modelos de IA generativa?",
+    "resumen": "Google explica en su centro de privacidad que puedes controlar si usa tus conversaciones, texto y archivos adjuntos para entrenar modelos de IA generativa.",
     "puntos": [
-      "Hay un aviso de privacidad específico para las aplicaciones de Gemini",
-      "En Europa y Suiza el servicio lo presta Google Ireland Limited",
-      "La página incluye preguntas sobre cómo controlar si tus conversaciones se usan para entrenar modelos de IA"
+      "Hay un ajuste para decidir si Google usa tus conversaciones para entrenar modelos de IA",
+      "Puedes consultar y gestionar tu actividad guardada en tu cuenta de Google",
+      "En la Unión Europea el servicio lo presta Google Ireland Limited"
     ]
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T11:24:03.827Z",
+    "revisado": "2026-11-30T13:40:10.079Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
         "url": "https://gemini.google.com",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 537,
+        "caracteres": 443,
         "motivo": null
       },
       {
@@ -73,7 +71,7 @@
         "url": "https://policies.google.com/privacy?hl=es",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 48534,
+        "caracteres": 48604,
         "motivo": null
       },
       {
@@ -85,10 +83,10 @@
       }
     ],
     "avisos": [
-      "La página de planes no muestra un plan gratuito específico de Gemini: solo indica que toda cuenta de Google incluye hasta 15 GB de almacenamiento gratis.",
-      "No aparece ningún precio en euros ni información sobre si los precios incluyen impuestos.",
-      "No se han encontrado ofertas ni descuentos vigentes en las páginas revisadas.",
-      "El texto de la página de privacidad de Gemini solo muestra los títulos de las preguntas, no las respuestas, así que no se puede detallar si entrena con tus conversaciones ni cómo desactivarlo."
+      "La página de planes no dice claramente que la versión normal de Gemini sea gratis, así que no se ha incluido un plan Gratis.",
+      "No se indica en las páginas si los precios incluyen impuestos.",
+      "No hay ofertas ni descuentos con fecha anunciados en las páginas.",
+      "Los planes mostrados son paquetes de Google One que incluyen almacenamiento y otros servicios, no solo la IA."
     ]
   }
 }

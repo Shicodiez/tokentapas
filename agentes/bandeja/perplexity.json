@@ -22,31 +22,26 @@
   "ofertas": [],
   "privacidad": {
     "actualizado": "2026-11-30",
-    "fuente": "https://www.perplexity.ai/hub/legal/privacy-policy",
-    "cita": "We do not use the content of emails to create, train, improve, or fine-tune AI models.",
-    "resumen": "La página explica qué datos recoge Perplexity y para qué. Dice que el contenido de los correos del Asistente de Email no se usa para entrenar modelos de IA, pero no aclara si las conversaciones normales se usan para entrenar.",
+    "fuente": "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data",
+    "cita": "No, Perplexity’s agreements with third party model providers like OpenAI and Anthropic prohibit using Perplexity data for training their models.",
+    "resumen": "Perplexity dice que sus acuerdos con las empresas que le prestan modelos de IA (como OpenAI y Anthropic) prohíben usar los datos de Perplexity para entrenar sus modelos.",
     "puntos": [
-      "Recogen datos cuando creas una cuenta: nombre, contacto, usuario y contraseña.",
-      "Recogen tu ubicación aproximada a partir de la dirección IP.",
-      "Guardan tu historial de navegación en el navegador Comet según tus ajustes.",
-      "El contenido de los correos del Asistente de Email no se usa para entrenar, mejorar ni ajustar modelos de IA.",
-      "Si conectas tu cuenta de Google, usan los datos según la política de Google, incluido el uso limitado.",
-      "La página no dice claramente si las conversaciones normales se usan para entrenar ni si se pueden desactivar.",
-      "La página no menciona el RGPD ni si cumple la normativa europea."
+      "Los datos que pasan por Perplexity no se guardan ni se usan para entrenar modelos de IA externos, según sus acuerdos de protección de datos.",
+      "La página no explica si se puede desactivar algo ni habla del RGPD en este texto."
     ]
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T11:25:41.854Z",
+    "revisado": "2026-11-30T13:42:12.908Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
         "url": "https://www.perplexity.ai",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 265,
+        "caracteres": 1148,
         "motivo": null
       },
       {
@@ -57,18 +52,31 @@
         "motivo": null
       },
       {
+        "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 265,
+        "motivo": null
+      },
+      {
         "url": "https://www.perplexity.ai/hub/legal/privacy-policy",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 33748,
+        "caracteres": 265,
+        "motivo": null
+      },
+      {
+        "url": "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 2045,
         "motivo": null
       }
     ],
     "avisos": [
-      "La única página oficial disponible es la política de privacidad; no hay ninguna página de precios, así que no se puede sacar ningún plan ni precio.",
-      "No aparece ningún plan gratuito ni sus límites en el texto.",
-      "No hay ofertas ni descuentos anunciados en el texto.",
-      "La política de privacidad no aclara si se entrenan modelos con las conversaciones normales ni si se puede desactivar, y no menciona el RGPD.",
+      "Las páginas dadas no muestran ningún precio ni tabla de planes de Perplexity, así que no hay planes que guardar.",
+      "La página principal solo tiene un botón 'View plans' sin cifras, y la otra página es solo de privacidad.",
+      "No hay texto oficial en estas páginas que diga que la versión normal sea gratis, así que no se incluye plan Gratis.",
       "Precios: la página no da precios claros"
     ]
   }

@@ -8,15 +8,23 @@
   "verificado": false,
   "precios": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "planes": []
+    "fuente": "https://www.deepseek.com/en/download/",
+    "cita": "The official AI assistant from DeepSeek. Chat with leading AI models for free.",
+    "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "La app oficial de DeepSeek es gratis."
+      }
+    ]
   },
   "plan_gratis": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "resumen": null,
+    "fuente": "https://www.deepseek.com/en/download/",
+    "cita": "The official AI assistant from DeepSeek. Chat with leading AI models for free.",
+    "resumen": "DeepSeek es un asistente de IA gratuito: puedes chatear con sus modelos sin pagar.",
     "limites": []
   },
   "ofertas": [],
@@ -24,21 +32,20 @@
     "actualizado": "2026-11-30",
     "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
     "cita": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms.",
-    "resumen": "DeepSeek dice que usa tus datos (incluidas tus conversaciones) para entrenar y mejorar sus modelos de inteligencia artificial. La política no explica en este texto si puedes desactivar ese uso.",
+    "resumen": "DeepSeek dice que usa tus conversaciones y datos de uso para entrenar y mejorar sus modelos de IA. La política no explica en este texto cómo desactivarlo ni menciona el RGPD europeo.",
     "puntos": [
-      "Recoge lo que escribes: textos, voz, archivos, fotos e historial de chat.",
-      "Usa esos datos para entrenar y mejorar sus modelos.",
-      "También obtiene datos públicos de internet para entrenar sus modelos.",
-      "La empresa que presta el servicio está en China (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.).",
-      "El texto no dice si se puede desactivar el entrenamiento con tus conversaciones.",
-      "El texto no menciona el RGPD europeo."
+      "Usa tus mensajes, archivos y fotos que subes para dar respuestas.",
+      "Usa tus interacciones y datos de uso para entrenar y mejorar sus modelos.",
+      "Recoge datos del dispositivo, IP y ubicación aproximada por seguridad.",
+      "Dice que no hace perfilado ni decisiones automáticas con efectos legales sobre ti.",
+      "No está pensada para datos sensibles (salud, religión, origen, etc.)."
     ]
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T11:26:12.014Z",
+    "revisado": "2026-11-30T13:42:44.029Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
@@ -49,10 +56,10 @@
         "motivo": null
       },
       {
-        "url": "https://api-docs.deepseek.com/quick_start/pricing",
+        "url": "https://www.deepseek.com/en/download/",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 3903,
+        "caracteres": 550,
         "motivo": null
       },
       {
@@ -64,11 +71,9 @@
       }
     ],
     "avisos": [
-      "La página de precios solo muestra precios de API (por millón de tokens), no planes mensuales para una persona, así que no se ha guardado ningún plan.",
-      "La página chat.deepseek.com solo muestra una comprobación de seguridad y no enseña precios ni planes.",
-      "No hay información sobre un plan gratuito en las páginas revisadas.",
-      "No se han encontrado ofertas ni descuentos vigentes en las páginas revisadas.",
-      "Precios: la página no da precios claros"
+      "La página de chat (chat.deepseek.com) solo muestra una comprobación de seguridad y no tiene precios.",
+      "No hay página oficial con planes de pago para la app; solo se ha encontrado que la app es gratis.",
+      "La política de privacidad no indica si se puede desactivar el entrenamiento con tus conversaciones ni si cumple el RGPD."
     ]
   }
 }

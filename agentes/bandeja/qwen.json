@@ -8,15 +8,23 @@
   "verificado": false,
   "precios": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "planes": []
+    "fuente": "https://qwen.ai/",
+    "cita": "Qwen is an AI assistant for everyone, powered by the Qwen series models. It’s free to use, open to all",
+    "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "La web oficial dice que Qwen es gratis de usar y está abierto a todos."
+      }
+    ]
   },
   "plan_gratis": {
     "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "resumen": null,
+    "fuente": "https://qwen.ai/",
+    "cita": "Qwen is an AI assistant for everyone, powered by the Qwen series models. It’s free to use, open to all",
+    "resumen": "Qwen es un asistente de IA gratuito y abierto a todo el mundo, según su página oficial.",
     "limites": []
   },
   "ofertas": [],
@@ -30,8 +38,8 @@
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
-    "estado": "parcial",
-    "revisado": "2026-11-30T11:28:31.595Z",
+    "estado": "ok",
+    "revisado": "2026-11-30T13:45:16.932Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
@@ -42,10 +50,17 @@
         "motivo": null
       },
       {
-        "url": "https://www.alibabacloud.com/help/en/model-studio/models",
+        "url": "https://qwen.ai/",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 6438,
+        "caracteres": 4996,
+        "motivo": null
+      },
+      {
+        "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 64508,
         "motivo": null
       },
       {
@@ -57,11 +72,9 @@
       }
     ],
     "avisos": [
-      "La página de Qwen (chat.qwen.ai) no muestra ningún precio ni plan de pago: solo tiene botones de 'Log in' y 'Sign up'.",
-      "La página de Alibaba Cloud Model Studio solo habla de modelos y de facturación por uso (API), no de planes mensuales para una persona.",
-      "La página de privacidad solo es un índice de acuerdos legales y no explica si Qwen entrena con las conversaciones ni si cumple el RGPD.",
-      "No se ha podido rellenar ningún precio, plan gratis, oferta ni dato de privacidad porque no aparecen escritos en los textos dados.",
-      "Precios: la página no da precios claros"
+      "Las páginas de privacidad de Alibaba Cloud que se han dado solo muestran listas de acuerdos y no explican si Qwen entrena con las conversaciones ni si cumple el RGPD.",
+      "No aparece ninguna tabla de precios de pago para la app de Qwen; solo se indica que es gratis.",
+      "No se han encontrado ofertas ni descuentos vigentes en las páginas revisadas."
     ]
   }
 }
