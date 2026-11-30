@@ -3,13 +3,13 @@ import Base from '../../layouts/Base.astro';
 import { titular, anunciosActivos, ACTUALIZADO_LEGAL } from '../../lib/titular';
 const correo = titular.email;
 ---
-<Base titulo="Política de privacidad" descripcion="Qué datos recoge TokenTapas, para qué los usa y qué derechos tienes. Explicado de forma clara y sencilla.">
+<Base noindex titulo="Política de privacidad" descripcion="Qué datos recoge TokenTapas, para qué los usa y qué derechos tienes. Explicado de forma clara y sencilla.">
   <article class="envoltorio lectura ficha">
     <h1>Política de privacidad</h1>
     <p>Lo resumimos así: <strong>TokenTapas no te pide datos personales</strong>. No hay registro, ni formularios, ni boletín. Aquí te contamos lo poco que se trata y tus derechos, como pide el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
 
     <h2>Responsable</h2>
-    <p>{titular.nombre ?? 'Titular pendiente de completar'}{titular.nif && <>, NIF {titular.nif}</>}{correo && <>. Correo: <a href={`mailto:${correo}`}>{correo}</a></>}. Más datos en el <a href="/legal/aviso-legal/">aviso legal</a>.</p>
+    <p>{titular.nombre ?? 'Titular pendiente de completar'}{correo && <>. Correo: <a href={`mailto:${correo}`}>{correo}</a></>}. El resto de datos del titular están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>
 
     <h2>Qué datos se tratan y para qué</h2>
     <h3>1. Al visitar la web</h3>

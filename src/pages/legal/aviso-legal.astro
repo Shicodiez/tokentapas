@@ -3,19 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { titular, titularCompleto, ACTUALIZADO_LEGAL } from '../../lib/titular';
 const p = (v: string | null) => v ?? 'pendiente de completar';
 ---
-<Base titulo="Aviso legal" descripcion="Aviso legal de TokenTapas: quién es el responsable de la web, condiciones de uso y responsabilidad sobre los contenidos.">
+<Base noindex titulo="Aviso legal" descripcion="Aviso legal de TokenTapas: quién es el responsable de la web, condiciones de uso y responsabilidad sobre los contenidos.">
   <article class="envoltorio lectura ficha">
     <h1>Aviso legal</h1>
     {!titularCompleto && <p class="aviso">Esta página se completará con los datos del titular antes del lanzamiento definitivo.</p>}
-    <h2>Responsable de la web</h2>
-    <p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI):</p>
-    <ul>
-      <li>Titular: {p(titular.nombre)}</li>
-      <li>NIF: {p(titular.nif)}</li>
-      <li>Correo de contacto: {titular.email ? <a href={`mailto:${titular.email}`}>{titular.email}</a> : p(null)}</li>
-      <li>Localidad: {p(titular.domicilio)}</li>
-      <li>Web: tokentapas.com</li>
-    </ul>
+    <p>Aquí tienes las condiciones de uso de TokenTapas. Los <a href="#titular">datos del titular</a> están al final de esta página.</p>
 
     <h2>Qué es TokenTapas</h2>
     <p>TokenTapas es una web informativa e independiente sobre herramientas de inteligencia artificial. No pertenece ni está patrocinada por ninguna de las empresas que aparecen en ella. Los nombres y marcas citados pertenecen a sus dueños y solo se usan para identificar sus productos.</p>
@@ -41,6 +33,16 @@ const p = (v: string | null) => v ?? 'pendiente de completar';
 
     <h2>Ley aplicable</h2>
     <p>Este aviso legal se rige por la ley española. Si eres consumidor, podrás acudir a los juzgados de tu domicilio.</p>
+
+    <h2 id="titular">Datos del titular</h2>
+    <p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI):</p>
+    <ul>
+      <li>Titular: {p(titular.nombre)}</li>
+      <li>NIF: {p(titular.nif)}</li>
+      <li>Correo de contacto: {titular.email ? <a href={`mailto:${titular.email}`}>{titular.email}</a> : p(null)}</li>
+      <li>Localidad: {p(titular.domicilio)}</li>
+      <li>Web: tokentapas.com</li>
+    </ul>
 
     <p class="fuente">Última actualización: {ACTUALIZADO_LEGAL}.</p>
   </article>
