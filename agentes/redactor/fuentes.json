@@ -1,0 +1,143 @@
+{
+  "chatgpt": {
+    "nombre": "ChatGPT",
+    "empresa": "OpenAI",
+    "hosts": ["openai.com", "chatgpt.com"],
+    "novedades": ["https://openai.com/news/"],
+    "github": {
+      "org": "openai",
+      "repos": [
+        { "repo": "openai/gpt-oss", "tipo": "modelo" },
+        { "repo": "openai/openai-python", "tipo": "herramienta" }
+      ]
+    }
+  },
+  "claude": {
+    "nombre": "Claude",
+    "empresa": "Anthropic",
+    "hosts": ["anthropic.com", "claude.com", "claude.ai"],
+    "novedades": ["https://www.anthropic.com/news"],
+    "github": {
+      "org": "anthropics",
+      "repos": [{ "repo": "anthropics/claude-code", "tipo": "herramienta" }]
+    }
+  },
+  "gemini": {
+    "nombre": "Gemini",
+    "empresa": "Google",
+    "hosts": [
+      "blog.google",
+      "google.com",
+      "gemini.google",
+      "gemini.google.com",
+      "one.google.com",
+      "support.google.com",
+      "policies.google.com",
+      "deepmind.google"
+    ],
+    "novedades": ["https://blog.google/products/gemini/"],
+    "github": {
+      "org": "google-gemini",
+      "repos": [{ "repo": "google-gemini/gemini-cli", "tipo": "herramienta" }]
+    }
+  },
+  "copilot": {
+    "nombre": "Copilot",
+    "empresa": "Microsoft",
+    "hosts": [
+      "microsoft.com",
+      "copilot.microsoft.com",
+      "blogs.microsoft.com",
+      "techcommunity.microsoft.com",
+      "support.microsoft.com"
+    ],
+    "novedades": ["https://www.microsoft.com/en-us/microsoft-copilot/blog/"],
+    "github": {
+      "org": "microsoft",
+      "repos": [
+        { "repo": "microsoft/vscode-copilot-chat", "tipo": "herramienta" },
+        { "repo": "microsoft/vscode-copilot-release", "tipo": "herramienta" }
+      ]
+    }
+  },
+  "grok": {
+    "nombre": "Grok",
+    "empresa": "xAI",
+    "hosts": ["x.ai", "grok.com", "x.com", "spacexsi.com"],
+    "novedades": ["https://x.ai/news"],
+    "github": {
+      "org": "xai-org",
+      "repos": [
+        { "repo": "xai-org/grok-1", "tipo": "modelo" },
+        { "repo": "xai-org/xai-sdk-python", "tipo": "herramienta" }
+      ]
+    }
+  },
+  "deepseek": {
+    "nombre": "DeepSeek",
+    "empresa": "DeepSeek",
+    "hosts": ["deepseek.com", "api-docs.deepseek.com", "cdn.deepseek.com"],
+    "novedades": ["https://www.deepseek.com/en/news"],
+    "github": {
+      "org": "deepseek-ai",
+      "repos": [
+        { "repo": "deepseek-ai/DeepSeek-V3", "tipo": "modelo" },
+        { "repo": "deepseek-ai/DeepSeek-R1", "tipo": "modelo" }
+      ]
+    }
+  },
+  "mistral": {
+    "nombre": "Mistral (Le Chat)",
+    "empresa": "Mistral AI",
+    "hosts": ["mistral.ai", "legal.mistral.ai", "docs.mistral.ai"],
+    "novedades": ["https://mistral.ai/news"],
+    "github": {
+      "org": "mistralai",
+      "repos": [
+        { "repo": "mistralai/mistral-inference", "tipo": "modelo" },
+        { "repo": "mistralai/mistral-common", "tipo": "herramienta" }
+      ]
+    }
+  },
+  "meta-ai": {
+    "nombre": "Meta AI",
+    "empresa": "Meta",
+    "hosts": ["ai.meta.com", "meta.ai", "about.fb.com", "about.meta.com", "facebook.com", "fb.com"],
+    "novedades": ["https://ai.meta.com/blog/"],
+    "github": {
+      "org": "meta-llama",
+      "repos": [
+        { "repo": "meta-llama/llama-models", "tipo": "modelo" },
+        { "repo": "meta-llama/llama3", "tipo": "modelo" },
+        { "repo": "facebookresearch/llama", "tipo": "modelo" }
+      ]
+    }
+  },
+  "qwen": {
+    "nombre": "Qwen",
+    "empresa": "Alibaba",
+    "hosts": ["qwen.ai", "chat.qwen.ai", "qwenlm.github.io", "alibabacloud.com"],
+    "novedades": ["https://qwen.ai/blog"],
+    "github": {
+      "org": "QwenLM",
+      "repos": [
+        { "repo": "QwenLM/Qwen3", "tipo": "modelo" },
+        { "repo": "QwenLM/Qwen2.5", "tipo": "modelo" },
+        { "repo": "QwenLM/Qwen-Agent", "tipo": "herramienta" }
+      ]
+    }
+  },
+  "kimi": {
+    "nombre": "Kimi",
+    "empresa": "Moonshot AI",
+    "hosts": ["kimi.ai", "kimi.com", "moonshot.ai", "platform.moonshot.ai"],
+    "novedades": ["https://www.moonshot.ai/blog"],
+    "github": {
+      "org": "MoonshotAI",
+      "repos": [
+        { "repo": "MoonshotAI/Kimi-K2", "tipo": "modelo" },
+        { "repo": "MoonshotAI/Kimi-VL", "tipo": "modelo" }
+      ]
+    }
+  }
+}

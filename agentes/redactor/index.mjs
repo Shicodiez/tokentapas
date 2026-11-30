@@ -1,0 +1,436 @@
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { cerrarNavegador } from '../explorador/lib/paginas.mjs';
+import {
+  esFecha,
+  escribirJson,
+  existe,
+  fechaHoraMadrid,
+  hoyMadrid,
+  leerJson,
+} from './lib/comun.mjs';
+import { cargarFuentes, configDe } from './lib/fuentes.mjs';
+import {
+  cargarAnterioresDesdeGit,
+  citasDeBandeja,
+  detectarCambios,
+  leerSnapshot,
+  snapshotDe,
+} from './lib/cambios.mjs';
+import { recolectarBlog, recolectarGithub } from './lib/noticias.mjs';
+import { candidatoUtil, ordenarCandidatos } from './lib/ranking.mjs';
+import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
+import {
+  anadirUsada,
+  cargarUsadas,
+  contarBorradoresHoy,
+  estaUsada,
+  guardarUsadas,
+} from './lib/usadas.mjs';
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const RAIZ = path.resolve(AQUI, '..', '..');
+const DIR_DATOS = process.env.REDACTOR_DATOS
+  ? path.resolve(process.env.REDACTOR_DATOS)
+  : path.join(RAIZ, 'data', 'ias');
+const DIR_BANDEJA = process.env.REDACTOR_BANDEJA
+  ? path.resolve(process.env.REDACTOR_BANDEJA)
+  : path.join(RAIZ, 'agentes', 'bandeja');
+const DIR_ESTADO = process.env.REDACTOR_ESTADO
+  ? path.resolve(process.env.REDACTOR_ESTADO)
+  : path.join(AQUI, 'estado');
+const DIR_BORRADORES = process.env.REDACTOR_BORRADORES
+  ? path.resolve(process.env.REDACTOR_BORRADORES)
+  : path.join(RAIZ, 'agentes', 'borradores', 'novedades');
+const FICHERO_REGISTRO = process.env.REDACTOR_REGISTRO
+  ? path.resolve(process.env.REDACTOR_REGISTRO)
+  : path.join(RAIZ, 'agentes', 'registro', 'redactor.json');
+const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
+const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
+const FICHERO_SNAPSHOT = path.join(DIR_ESTADO, 'ias-anterior.json');
+const FICHERO_USADAS = path.join(DIR_ESTADO, 'usadas.json');
+const FICHERO_FUENTES = path.join(AQUI, 'fuentes.json');
+
+const args = process.argv.slice(2);
+const valorArg = (nombre) => {
+  const prefijo = `--${nombre}=`;
+  const encontrado = args.find((a) => a.startsWith(prefijo));
+  return encontrado ? encontrado.slice(prefijo.length).trim() : null;
+};
+
+const hoyArg = valorArg('hoy');
+if (hoyArg && esFecha(hoyArg)) process.env.REDACTOR_HOY = hoyArg;
+
+const solo = (valorArg('solo') ?? process.env.IA_SOLO ?? process.env.REDACTOR_SOLO ?? '').trim();
+const maxBruto = Number.parseInt(valorArg('max') ?? process.env.REDACTOR_MAX ?? '3', 10);
+const maxDiario = Number.isFinite(maxBruto) ? Math.max(0, Math.min(3, maxBruto)) : 3;
+const sinRobots = args.includes('--sin-robots') || process.env.REDACTOR_SIN_ROBOTS === '1';
+const sinBlog = args.includes('--sin-blog') || process.env.REDACTOR_SIN_BLOG === '1';
+const sinGithub = args.includes('--sin-github') || process.env.REDACTOR_SIN_GITHUB === '1';
+const actualizarPanel = process.env.REDACTOR_CONTROL !== '0';
+const presupuestoMin = Number.parseInt(process.env.REDACTOR_PRESUPUESTO_MIN ?? '45', 10);
+const PRESUPUESTO_MS = (Number.isFinite(presupuestoMin) ? presupuestoMin : 45) * 60 * 1000;
+const INTENTOS_MAX = 10;
+
+async function leerIAsSimple() {
+  const ficheros = (await readdir(DIR_DATOS)).filter((f) => f.endsWith('.json'));
+  const ias = [];
+  for (const fichero of ficheros) {
+    const ia = await leerJson(path.join(DIR_DATOS, fichero), null);
+    if (ia?.slug) ias.push(ia);
+    else console.warn(`[redactor] Se ignora ${fichero}: no tiene slug.`);
+  }
+  return ias.sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
+}
+
+async function cargarCitas(ias) {
+  const mapa = new Map();
+  for (const ia of ias) {
+    const bandeja = await leerJson(path.join(DIR_BANDEJA, `${ia.slug}.json`), null);
+    mapa.set(ia.slug, bandeja ? citasDeBandeja(bandeja) : {});
+  }
+  return mapa;
+}
+
+function registroBase(hoy) {
+  return {
+    agente: 'redactor',
+    version: 1,
+    fecha: new Date().toISOString(),
+    fecha_dia: hoy,
+    modo: solo
+      ? `manual (${solo})`
+      : process.env.GITHUB_ACTIONS
+        ? 'programado (tras el Verificador)'
+        : 'local',
+    fuentes_revisadas: [],
+    cambios_detectados: [],
+    candidatos: 0,
+    borradores: [],
+    descartados: [],
+    avisos: [],
+    snapshot: { anterior: null, guardado: false, fecha: hoy },
+    resumen: '',
+    duracion_seg: 0,
+    estado: 'ok',
+  };
+}
+
+async function actualizarControl(resumen, estado) {
+  let lista = [];
+  try {
+    const crudo = await leerJson(FICHERO_CONTROL, []);
+    if (Array.isArray(crudo)) lista = crudo;
+  } catch {
+    lista = [];
+  }
+
+  const fila = {
+    id: 'redactor',
+    nombre: 'Redactor',
+    que: 'Escribe hasta 3 novedades al día sobre las 10 IAs, con sus propias palabras y citas de la fuente, y las deja en borradores.',
+    estado: estado === 'ok' ? 'ok' : 'fallo',
+    ultima: fechaHoraMadrid(),
+    proxima: (() => {
+      const ahora = new Date();
+      const objetivo = new Date(`${ahora.toISOString().slice(0, 10)}T05:40:00Z`);
+      if (objetivo <= ahora) objetivo.setUTCDate(objetivo.getUTCDate() + 1);
+      return fechaHoraMadrid(objetivo);
+    })(),
+    resumen,
+  };
+
+  const indice = lista.findIndex((x) => x?.id === 'redactor');
+  if (indice === -1) lista.push(fila);
+  else lista[indice] = { ...lista[indice], ...fila };
+
+  await escribirJson(FICHERO_CONTROL, lista);
+}
+
+function resumenDe({ fuentesRevisadas, cambios, borradores, maxDiario }) {
+  const partes = [];
+  if (fuentesRevisadas.length > 0) {
+    partes.push(
+      `Ha revisado ${fuentesRevisadas.length} ${fuentesRevisadas.length === 1 ? 'fuente' : 'fuentes'} de novedades`,
+    );
+  }
+  if (cambios > 0) {
+    partes.push(`ha detectado ${cambios} ${cambios === 1 ? 'cambio' : 'cambios'} en las fichas`);
+  }
+  const inicio = partes.length ? `${partes.join(' y ')}.` : '';
+
+  if (borradores > 0) {
+    return `${inicio} Ha dejado ${borradores} ${borradores === 1 ? 'borrador' : 'borradores'}.`.trim();
+  }
+  if (maxDiario === 0) return `${inicio} No se han escrito borradores (modo de prueba).`.trim();
+  return `${inicio} No había nada que mereciera la pena hoy.`.trim();
+}
+
+async function main() {
+  const arranque = Date.now();
+
+  if (await existe(FICHERO_PARADA)) {
+    console.log('[redactor] Existe agentes/PARADA. No se hace nada.');
+    return 0;
+  }
+
+  if (maxDiario > 0 && !process.env.DEEPSEEK_API_KEY) {
+    console.error('[redactor] Falta el secreto DEEPSEEK_API_KEY. No se puede escribir.');
+    return 1;
+  }
+
+  const hoy = hoyMadrid();
+  const fuentes = await cargarFuentes(FICHERO_FUENTES);
+  const ias = await leerIAsSimple();
+  if (ias.length === 0) {
+    console.error(`[redactor] No hay fichas en ${DIR_DATOS}.`);
+    return 1;
+  }
+
+  const configuradas = ias.filter((ia) => {
+    if (configDe(fuentes, ia.slug)) return true;
+    console.warn(`[redactor] ${ia.nombre} (${ia.slug}) no está en fuentes.json; se salta.`);
+    return false;
+  });
+  const seleccion = solo ? configuradas.filter((ia) => ia.slug === solo) : configuradas;
+  if (seleccion.length === 0) {
+    console.error(`[redactor] No hay IAs que revisar${solo ? ` (buscabas "${solo}")` : ''}.`);
+    return 1;
+  }
+
+  const actuales = new Map(ias.map((ia) => [ia.slug, ia]));
+  const citasActuales = await cargarCitas(ias);
+  const usadas = await cargarUsadas({ fichero: FICHERO_USADAS, dirBorradores: DIR_BORRADORES });
+  let borradoresHoy = contarBorradoresHoy(usadas, hoy);
+
+  const registro = registroBase(hoy);
+
+  if (maxDiario > 0 && borradoresHoy >= maxDiario) {
+    registro.resumen = `Ya hay ${borradoresHoy} ${borradoresHoy === 1 ? 'borrador' : 'borradores'} de hoy; no se escribe ninguno más.`;
+    registro.borradores = [];
+    registro.estado = 'ok';
+    registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
+    if (!sinRobots && !solo && !process.env.REDACTOR_DATOS) {
+      await escribirJson(FICHERO_SNAPSHOT, snapshotDe(actuales, citasActuales, hoy));
+      registro.snapshot = { anterior: 'no se ha mirado (ya había 3)', guardado: true, fecha: hoy };
+    } else {
+      registro.snapshot = {
+        anterior: solo ? 'no se guarda en pruebas con una sola IA' : null,
+        guardado: false,
+        fecha: hoy,
+      };
+    }
+    await escribirJson(FICHERO_REGISTRO, registro);
+    if (actualizarPanel) await actualizarControl(registro.resumen, registro.estado);
+    console.log(`[redactor] ${registro.resumen}`);
+    return 0;
+  }
+
+  let anteriores = new Map();
+  let citasAnteriores = new Map();
+  let origenAnterior = null;
+
+  const snapshotCrudo = await leerJson(FICHERO_SNAPSHOT, null);
+  if (snapshotCrudo) {
+    const leido = leerSnapshot(snapshotCrudo);
+    anteriores = leido.anteriores;
+    citasAnteriores = leido.citas;
+    origenAnterior = 'snapshot';
+  } else if (!sinRobots && !process.env.REDACTOR_DATOS && process.env.REDACTOR_SIN_GIT !== '1') {
+    const desdeGit = cargarAnterioresDesdeGit({ raiz: RAIZ, hoy });
+    if (desdeGit) {
+      anteriores = desdeGit.anteriores;
+      citasAnteriores = desdeGit.citas;
+      origenAnterior = `git:${String(desdeGit.ref).slice(0, 7)}`;
+    }
+  }
+
+  let candidatosRobot = [];
+  let avisosRobot = [];
+  if (!sinRobots) {
+    const cambios = detectarCambios({
+      actuales,
+      anteriores,
+      citasActuales,
+      citasAnteriores,
+      ias: seleccion,
+      fuentes,
+      hoy,
+    });
+    candidatosRobot = cambios.candidatos;
+    avisosRobot = cambios.avisos;
+  }
+
+  const fuentesRevisadas = [];
+  const itemsExternos = [];
+  const deadline = arranque + PRESUPUESTO_MS;
+
+  for (const ia of seleccion) {
+    if (Date.now() > deadline) {
+      registro.avisos.push(`${ia.nombre}: no ha dado tiempo a revisarlo en esta pasada.`);
+      break;
+    }
+    const cfg = configDe(fuentes, ia.slug);
+    if (!cfg) continue;
+
+    if (!sinBlog) {
+      console.log(`[redactor] Blog oficial de ${ia.nombre}`);
+      const blog = await recolectarBlog({ ia, cfg, hoy, deadline });
+      itemsExternos.push(...blog.items);
+      for (const f of blog.fuentes) fuentesRevisadas.push({ ia: ia.slug, nombre: ia.nombre, ...f });
+    }
+
+    if (!sinGithub && Date.now() <= deadline) {
+      console.log(`[redactor] GitHub oficial de ${ia.nombre}`);
+      const github = await recolectarGithub({
+        ia,
+        cfg,
+        hoy,
+        deadline,
+        token: process.env.GITHUB_TOKEN,
+      });
+      itemsExternos.push(...github.items);
+      for (const f of github.fuentes) fuentesRevisadas.push({ ia: ia.slug, nombre: ia.nombre, ...f });
+    }
+  }
+
+  const todos = [...candidatosRobot, ...itemsExternos].filter(candidatoUtil);
+  const vistos = new Set();
+  const candidatos = todos.filter((c) => {
+    if (vistos.has(c.claveDedupe)) return false;
+    vistos.add(c.claveDedupe);
+    return true;
+  });
+  const ordenados = ordenarCandidatos(candidatos);
+
+  registro.fuentes_revisadas = fuentesRevisadas;
+  registro.cambios_detectados = candidatosRobot.map((c) => ({
+    ia: c.slug,
+    nombre: c.nombre,
+    tipo: c.tipo,
+    titulo: c.titulo,
+    clave: c.claveDedupe,
+  }));
+  registro.candidatos = ordenados.length;
+  registro.avisos.push(...avisosRobot);
+
+  let falloTransitorio = false;
+  let intentos = 0;
+
+  for (const candidato of ordenados) {
+    if (borradoresHoy >= maxDiario) break;
+    if (intentos >= INTENTOS_MAX) {
+      registro.avisos.push('Se han probado bastantes candidatos; el resto queda para la próxima pasada.');
+      break;
+    }
+    if (estaUsada(candidato, usadas)) {
+      registro.descartados.push({
+        ia: candidato.slug,
+        titulo: candidato.titulo,
+        origen: candidato.origen,
+        tipo: candidato.tipo,
+        motivo: 'ya se había usado antes',
+      });
+      continue;
+    }
+
+    intentos += 1;
+    console.log(`  → ${candidato.origen} ${candidato.nombre} [${candidato.tipo}] ${candidato.titulo}`);
+
+    let resultado;
+    try {
+      resultado = await redactarNovedad({ candidato, hoy });
+    } catch (error) {
+      resultado = { ok: false, transitorio: true, motivo: `Error inesperado: ${error.message}` };
+    }
+
+    if (!resultado.ok) {
+      registro.descartados.push({
+        ia: candidato.slug,
+        titulo: candidato.titulo,
+        origen: candidato.origen,
+        tipo: candidato.tipo,
+        motivo: resultado.motivo,
+      });
+      console.log(`  descartado: ${resultado.motivo}`);
+      if (resultado.transitorio && candidato.origen === 'robot') falloTransitorio = true;
+      continue;
+    }
+
+    const escrito = await escribirBorrador({
+      candidato,
+      resultado,
+      hoy,
+      dir: DIR_BORRADORES,
+    });
+
+    borradoresHoy += 1;
+    anadirUsada(usadas, { candidato, resultado, escrito, hoy });
+    await guardarUsadas(FICHERO_USADAS, usadas);
+
+    registro.borradores.push({
+      archivo: escrito.archivo,
+      archivo_citas: escrito.archivoCitas,
+      titulo: resultado.titulo,
+      ia: candidato.slug,
+      nombre: candidato.nombre,
+      tipo: resultado.tipo,
+      fuentes: candidato.urls,
+      citas: resultado.citas.length,
+      cifras_en_citas: resultado.comprobacion.cifras_en_citas === true,
+    });
+    console.log(`  borrador: ${escrito.archivo}`);
+  }
+
+  const fuentesOk = fuentesRevisadas.filter((f) => f.ok).length;
+  const totalFuentes = fuentesRevisadas.length;
+  let estado = 'ok';
+  if (falloTransitorio && registro.borradores.length === 0) estado = 'fallo';
+  else if (totalFuentes > 0 && fuentesOk === 0 && candidatosRobot.length === 0) estado = 'fallo';
+
+  let snapshotGuardado = false;
+  if (!sinRobots && !falloTransitorio && !solo && !process.env.REDACTOR_DATOS) {
+    await escribirJson(FICHERO_SNAPSHOT, snapshotDe(actuales, citasActuales, hoy));
+    snapshotGuardado = true;
+  }
+
+  registro.snapshot = {
+    anterior: origenAnterior,
+    guardado: snapshotGuardado,
+    fecha: hoy,
+  };
+  registro.estado = estado;
+  registro.resumen = resumenDe({
+    fuentesRevisadas,
+    cambios: candidatosRobot.length,
+    borradores: registro.borradores.length,
+    maxDiario,
+  });
+  registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
+
+  await escribirJson(FICHERO_REGISTRO, registro);
+  if (actualizarPanel) await actualizarControl(registro.resumen, registro.estado);
+
+  console.log(`[redactor] ${registro.resumen} (${registro.duracion_seg} s)`);
+  if (registro.descartados.length > 0) {
+    console.log('[redactor] Descartados:');
+    for (const d of registro.descartados.slice(0, 8)) {
+      console.log(`  - ${d.nombre ?? d.ia ?? '?'} [${d.tipo ?? '?'}]: ${d.motivo}`);
+    }
+  }
+
+  return registro.estado === 'ok' ? 0 : 1;
+}
+
+main()
+  .then((codigo) => {
+    process.exitCode = codigo;
+  })
+  .catch((error) => {
+    console.error('[redactor] Error grave:', error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await cerrarNavegador();
+  });
