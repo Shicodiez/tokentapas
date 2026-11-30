@@ -142,6 +142,12 @@ async function preparar() {
 
   let ficherosBandeja = await listarJson(DIR_BANDEJA);
   if (solo) ficherosBandeja = ficherosBandeja.filter((f) => path.basename(f, '.json') === solo);
+  ficherosBandeja = ficherosBandeja.filter((f) => {
+    const slug = path.basename(f, '.json');
+    if (Object.prototype.hasOwnProperty.call(fuentes, slug)) return true;
+    console.warn(`[verificador] Se ignora ${f}: ${slug} no está en fuentes.json.`);
+    return false;
+  });
 
   ficherosBandeja.sort((a, b) => {
     const sa = path.basename(a, '.json');
@@ -252,6 +258,7 @@ async function preparar() {
 
 async function confirmar() {
   const hoy = hoyMadrid();
+  const fuentes = (await leerJson(FICHERO_FUENTES, {})) ?? {};
   const registro = (await leerJson(FICHERO_REGISTRO, null)) ?? registroBase(hoy, '');
   const propuestas = await listarJson(DIR_PROPUESTA);
   const porSlug = new Map(registro.ias.map((i) => [i.slug, i]));
@@ -261,6 +268,10 @@ async function confirmar() {
   for (const fichero of propuestas) {
     const slug = path.basename(fichero, '.json');
     if (!/^[a-z0-9-]+$/.test(slug)) continue;
+    if (!Object.prototype.hasOwnProperty.call(fuentes, slug)) {
+      console.warn(`[verificador] Se ignora la propuesta ${fichero}: ${slug} no está en fuentes.json.`);
+      continue;
+    }
 
     const propuesta = await leerJson(path.join(DIR_PROPUESTA, fichero), null);
     const entrada = porSlug.get(slug) ?? { slug, nombre: slug, estado: 'fallo', verificado: false, aplicado: false, cambios: [], secciones: {}, motivos: [], avisos: [] };
@@ -300,6 +311,10 @@ async function confirmar() {
     porSlug.set(slug, entrada);
   }
 
+  for (const slug of porSlug.keys()) {
+    if (!Object.prototype.hasOwnProperty.call(fuentes, slug)) porSlug.delete(slug);
+  }
+
   registro.ias = [...porSlug.values()];
   registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
   registro.build = { ok: true, error: null };
@@ -323,7 +338,9 @@ async function confirmar() {
 
 async function falloBuild() {
   const hoy = hoyMadrid();
+  const fuentes = (await leerJson(FICHERO_FUENTES, {})) ?? {};
   const registro = (await leerJson(FICHERO_REGISTRO, null)) ?? registroBase(hoy, '');
+  registro.ias = registro.ias.filter((i) => Object.prototype.hasOwnProperty.call(fuentes, i.slug));
   const error = (process.env.VERIFICADOR_BUILD_ERROR ?? 'La web no se ha podido construir.').trim();
 
   registro.build = { ok: false, error: error || 'La web no se ha podido construir.' };

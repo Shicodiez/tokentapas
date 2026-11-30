@@ -327,7 +327,13 @@ async function main() {
   ias.sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
 
   const solo = (process.env.IA_SOLO ?? '').trim();
-  const seleccion = solo ? ias.filter((i) => i.slug === solo) : ias;
+  const configuradas = ias.filter((i) => Object.prototype.hasOwnProperty.call(fuentes, i.slug));
+  for (const ia of ias) {
+    if (!Object.prototype.hasOwnProperty.call(fuentes, ia.slug)) {
+      console.warn(`[explorador] ${ia.nombre} (${ia.slug}) no está en fuentes.json; se salta.`);
+    }
+  }
+  const seleccion = solo ? configuradas.filter((i) => i.slug === solo) : configuradas;
 
   if (seleccion.length === 0) {
     console.error(`[explorador] No hay IAs que revisar${solo ? ` (buscabas "${solo}")` : ''}.`);

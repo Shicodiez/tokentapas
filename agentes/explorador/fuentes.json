@@ -35,20 +35,15 @@
       "privacidad": ["https://privacy.microsoft.com/es-es/privacystatement"]
     }
   },
-  "perplexity": {
-    "hosts": ["perplexity.ai"],
+  "grok": {
+    "hosts": ["grok.com", "x.ai", "x.com"],
     "paginas": {
-      "precios": [
-        "https://www.perplexity.ai/pro",
-        "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
-      ],
-      "plan_gratis": [
-        "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
-      ],
-      "ofertas": ["https://www.perplexity.ai/pro"],
+      "precios": ["https://x.ai/pricing"],
+      "plan_gratis": ["https://x.ai/pricing", "https://x.ai/legal/faq"],
+      "ofertas": ["https://grok.com/plans"],
       "privacidad": [
-        "https://www.perplexity.ai/hub/legal/privacy-policy",
-        "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data"
+        "https://x.ai/legal/europe-privacy-policy-addendum",
+        "https://x.ai/legal/privacy-policy"
       ]
     }
   },

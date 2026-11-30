@@ -63,6 +63,9 @@ export function construirUsuario({ ia, hoy, paginas }) {
   if (ia.slug === 'meta-ai') {
     partes.push('Para Meta AI, incluye el plan Gratis (uso normal) y los planes de pago Meta One Core y Meta One Premium. No incluyas Instagram Plus, WhatsApp Plus ni Facebook Plus como planes de Meta AI.');
   }
+  if (ia.slug === 'grok') {
+    partes.push('Para Grok, incluye el plan Free (gratis) y los planes de pago Plus, Premium, Super y Ultra. No incluyas Teams, Enterprise ni los precios de la API.');
+  }
   partes.push('');
   partes.push('PÁGINAS OFICIALES QUE PUEDES USAR COMO "fuente" (copia la URL tal cual):');
   for (const pagina of paginas) partes.push(`- ${pagina.url}`);
