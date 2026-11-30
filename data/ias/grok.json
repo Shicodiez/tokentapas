@@ -5,24 +5,77 @@
   "web": "https://grok.com",
   "orden": 5,
   "descripcion": "La IA de xAI, la empresa de Elon Musk. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": null,
-    "fuente": null,
-    "planes": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://x.ai/pricing",
+    "planes": [
+      {
+        "nombre": "Plus",
+        "precio_mes": 8,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "Incluye acceso a la API de Grok y a Cursor"
+      },
+      {
+        "nombre": "Premium",
+        "precio_mes": 30,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "4 veces más uso que Plus"
+      },
+      {
+        "nombre": "Super",
+        "precio_mes": 100,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "15 veces más uso que Plus"
+      },
+      {
+        "nombre": "Ultra",
+        "precio_mes": 200,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "50 veces más uso que Plus"
+      }
+    ]
   },
   "plan_gratis": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "limites": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://x.ai/legal/faq",
+    "resumen": "Grok tiene una versión gratuita con acceso limitado, y también planes de pago con todas las funciones.",
+    "limites": [
+      "Peticiones de chat limitadas",
+      "Peticiones de agentes limitadas"
+    ]
   },
-  "ofertas": [],
+  "ofertas": [
+    {
+      "titulo": "Black Friday: paga 1 mes y llévate 1 gratis",
+      "detalle": "Oferta de Black Friday en la suscripción de Grok.",
+      "hasta": null,
+      "enlace": "https://grok.com/plans",
+      "afiliado": false
+    },
+    {
+      "titulo": "Oferta de Black Friday en Premium",
+      "detalle": "Premium por 30 $ durante 2 meses; después 30 $ al mes.",
+      "hasta": null,
+      "enlace": "https://grok.com/plans",
+      "afiliado": false
+    }
+  ],
   "privacidad": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
-    "puntos": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
+    "resumen": "Grok puede usar tus conversaciones para entrenar sus modelos, pero puedes oponerte en los ajustes. Para usuarios de Europa hay información adicional sobre tus derechos.",
+    "puntos": [
+      "Puedes oponerte a que usen tu información para entrenar los modelos desde los ajustes",
+      "Puedes pedir acceso, corrección, actualización o borrado de tus datos personales",
+      "Puedes pedir que se limiten o se transfieran tus datos",
+      "Puedes retirar tu consentimiento en cualquier momento",
+      "Puedes reclamar ante una autoridad de protección de datos"
+    ]
   },
   "historico_precios": []
 }
