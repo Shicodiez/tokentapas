@@ -1,0 +1,74 @@
+{
+  "slug": "deepseek",
+  "nombre": "DeepSeek",
+  "empresa": "DeepSeek",
+  "web": "https://chat.deepseek.com",
+  "orden": 6,
+  "descripcion": "IA china muy potente y barata, con modelos abiertos que también se pueden usar en tu ordenador.",
+  "verificado": false,
+  "precios": {
+    "actualizado": "2026-11-30",
+    "fuente": null,
+    "cita": null,
+    "planes": []
+  },
+  "plan_gratis": {
+    "actualizado": "2026-11-30",
+    "fuente": null,
+    "cita": null,
+    "resumen": null,
+    "limites": []
+  },
+  "ofertas": [],
+  "privacidad": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "cita": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms.",
+    "resumen": "DeepSeek dice que usa tus datos (incluidas tus conversaciones) para entrenar y mejorar sus modelos de inteligencia artificial. La política no explica en este texto si puedes desactivar ese uso.",
+    "puntos": [
+      "Recoge lo que escribes: textos, voz, archivos, fotos e historial de chat.",
+      "Usa esos datos para entrenar y mejorar sus modelos.",
+      "También obtiene datos públicos de internet para entrenar sus modelos.",
+      "La empresa que presta el servicio está en China (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.).",
+      "El texto no dice si se puede desactivar el entrenamiento con tus conversaciones.",
+      "El texto no menciona el RGPD europeo."
+    ]
+  },
+  "historico_precios": [],
+  "_meta": {
+    "agente": "explorador",
+    "estado": "ok",
+    "revisado": "2026-11-30T11:26:12.014Z",
+    "fecha": "2026-11-30",
+    "paginas": [
+      {
+        "url": "https://chat.deepseek.com",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 340,
+        "motivo": null
+      },
+      {
+        "url": "https://api-docs.deepseek.com/quick_start/pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 3903,
+        "motivo": null
+      },
+      {
+        "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 27141,
+        "motivo": null
+      }
+    ],
+    "avisos": [
+      "La página de precios solo muestra precios de API (por millón de tokens), no planes mensuales para una persona, así que no se ha guardado ningún plan.",
+      "La página chat.deepseek.com solo muestra una comprobación de seguridad y no enseña precios ni planes.",
+      "No hay información sobre un plan gratuito en las páginas revisadas.",
+      "No se han encontrado ofertas ni descuentos vigentes en las páginas revisadas.",
+      "Precios: la página no da precios claros"
+    ]
+  }
+}

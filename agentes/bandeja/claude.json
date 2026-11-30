@@ -30,14 +30,14 @@
         "precio_mes": 100,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Incluye 100 USD al mes en créditos de API. Se paga solo mes a mes."
+        "nota": "Incluye 100 USD al mes en créditos de API."
       },
       {
         "nombre": "Ultra",
         "precio_mes": 200,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Incluye 200 USD al mes en créditos de API. Se paga solo mes a mes."
+        "nota": "Incluye 200 USD al mes en créditos de API."
       }
     ]
   },
@@ -45,40 +45,49 @@
     "actualizado": "2026-11-30",
     "fuente": "https://claude.com/pricing",
     "cita": "Limited usage every 5 hours and every week*",
-    "resumen": "El plan Free es gratis para todos y sirve para preguntas del día a día. Tiene un límite de uso que se reinicia cada 5 horas y también hay un límite semanal.",
+    "resumen": "El plan Free es gratis para todos y sirve para preguntas del día a día, con un límite de uso que se reinicia cada 5 horas y también cada semana.",
     "limites": [
       "Uso limitado cada 5 horas y cada semana.",
-      "No incluye el modelo Opus.",
-      "No incluye Claude Code, Claude Science ni Claude for Microsoft 365.",
-      "Solo permite hasta 5 proyectos.",
-      "No incluye búsqueda de empresa (Enterprise search) ni investigación (Research)."
+      "No incluye Opus ni Fable.",
+      "Los proyectos están limitados a 5.",
+      "No incluye Claude Code, Claude Science ni Claude in Chrome."
     ]
   },
-  "ofertas": [],
+  "ofertas": [
+    {
+      "titulo": "Descuento en el plan Pro pagando el año entero",
+      "detalle": "El plan Pro cuesta 17 USD al mes si pagas el año entero (200 USD por adelantado), frente a 20 USD si pagas mes a mes.",
+      "hasta": null,
+      "enlace": "https://claude.com/pricing",
+      "afiliado": false,
+      "fuente": "https://claude.com/pricing",
+      "cita": "Per month with annual subscription discount ($200 billed up front). $20 if billed monthly."
+    }
+  ],
   "privacidad": {
     "actualizado": "2026-11-30",
     "fuente": "https://www.anthropic.com/legal/privacy",
     "cita": "Data that our users or crowd workers provide, including Inputs and Outputs from our Services (unless users opt out)",
-    "resumen": "Anthropic dice que puede usar lo que escribes y lo que responde Claude (las conversaciones) para entrenar sus modelos, salvo que decidas no participar (opt out). La página de precios indica que en todos los planes se puede desactivar el entrenamiento con tus datos.",
+    "resumen": "Anthropic puede usar tus conversaciones (lo que escribes y lo que responde Claude) para entrenar sus modelos, salvo que lo desactives. En la tabla de planes aparece la opción de desactivar el entrenamiento (Opt-out) en todos los planes.",
     "puntos": [
-      "Usa tus conversaciones (lo que escribes y lo que responde Claude) para entrenar sus modelos, salvo que lo desactives.",
-      "En todos los planes (Free, Pro, Max y Ultra) aparece la opción de desactivar el entrenamiento (Opt-out).",
-      "También recoge datos de la cuenta, de pago, del dispositivo y de cómo usas el servicio.",
-      "La página no dice claramente si cumple el RGPD europeo."
+      "Usa tus conversaciones para entrenar los modelos, pero puedes desactivarlo (opt out).",
+      "La tabla de precios muestra 'Opt-out' en la fila de entrenamiento de modelos para Free, Pro, Max y Ultra.",
+      "Recoge datos de pago, de uso, del dispositivo y cookies.",
+      "Tiene una política de privacidad aparte para clientes de empresa."
     ]
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T11:05:52.214Z",
+    "revisado": "2026-11-30T11:23:20.201Z",
     "fecha": "2026-11-30",
     "paginas": [
       {
         "url": "https://claude.ai",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 2871,
+        "caracteres": 2846,
         "motivo": null
       },
       {
@@ -111,11 +120,9 @@
       }
     ],
     "avisos": [
-      "El precio de Pro de 17 USD/mes es solo pagando el año entero por adelantado (200 USD); el precio mes a mes es 20 USD.",
-      "No he incluido el plan Enterprise (20 USD por asiento al mes más uso de API) porque es para empresas, no para una persona.",
-      "No he incluido precios de API por millón de tokens ni los créditos de API incluidos en Max y Ultra como si fueran planes.",
-      "La página no indica claramente si los precios llevan impuestos incluidos; solo dice que no incluyen los impuestos aplicables.",
-      "No hay ofertas ni descuentos con fecha de fin anunciados en estas páginas."
+      "No he encontrado en estas páginas ninguna mención al RGPD ni a la protección de datos europea, así que no lo he incluido.",
+      "El plan Enterprise (20 USD por asiento al mes) es para empresas y se factura anualmente, por eso no está en la lista de planes individuales.",
+      "Los precios están en dólares y la propia página dice que no incluyen impuestos."
     ]
   }
 }
