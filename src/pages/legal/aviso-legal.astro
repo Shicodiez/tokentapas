@@ -1,25 +1,45 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { titular } from '../../lib/titular';
+import { titular, titularCompleto, ACTUALIZADO_LEGAL } from '../../lib/titular';
 const p = (v: string | null) => v ?? 'pendiente de completar';
 ---
 <Base titulo="Aviso legal" descripcion="Aviso legal de TokenTapas: quién es el responsable de la web, condiciones de uso y responsabilidad sobre los contenidos.">
   <article class="envoltorio lectura ficha">
     <h1>Aviso legal</h1>
-    {!titular.nombre && <p class="aviso">Esta página se completará con los datos del titular antes del lanzamiento definitivo.</p>}
+    {!titularCompleto && <p class="aviso">Esta página se completará con los datos del titular antes del lanzamiento definitivo.</p>}
     <h2>Responsable de la web</h2>
+    <p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI):</p>
     <ul>
       <li>Titular: {p(titular.nombre)}</li>
       <li>NIF: {p(titular.nif)}</li>
-      <li>Correo de contacto: {p(titular.email)}</li>
+      <li>Correo de contacto: {titular.email ? <a href={`mailto:${titular.email}`}>{titular.email}</a> : p(null)}</li>
       <li>Localidad: {p(titular.domicilio)}</li>
+      <li>Web: tokentapas.com</li>
     </ul>
+
     <h2>Qué es TokenTapas</h2>
-    <p>TokenTapas es una web informativa e independiente sobre herramientas de inteligencia artificial. No pertenece ni está patrocinada por ninguna de las empresas que aparecen en ella. Los nombres y marcas citados pertenecen a sus dueños.</p>
+    <p>TokenTapas es una web informativa e independiente sobre herramientas de inteligencia artificial. No pertenece ni está patrocinada por ninguna de las empresas que aparecen en ella. Los nombres y marcas citados pertenecen a sus dueños y solo se usan para identificar sus productos.</p>
+
     <h2>Sobre la información</h2>
-    <p>Los precios, planes y condiciones se comprueban con las webs oficiales y cada dato indica su fecha y su fuente. Aun así pueden cambiar en cualquier momento: antes de contratar, confirma siempre el precio en la web oficial. Parte del contenido se prepara con ayuda de herramientas de IA y se revisa contra sus fuentes.</p>
-    <p>Las guías sobre normativa son orientativas y no son asesoramiento legal.</p>
-    <h2>Enlaces de afiliado</h2>
-    <p>Algunos enlaces pueden ser de afiliado: si contratas a través de ellos, TokenTapas puede recibir una comisión, sin coste extra para ti. Siempre se indican como tales.</p>
+    <p>Los precios, planes y condiciones se sacan de las webs oficiales de cada compañía, y cada dato indica su fecha y su fuente. Aun así, pueden cambiar en cualquier momento. Antes de contratar, confirma siempre el precio y las condiciones en la web oficial. TokenTapas no vende ni contrata ninguno de estos servicios.</p>
+    <p>Parte del contenido se prepara con herramientas de inteligencia artificial y se comprueba contra sus fuentes oficiales. Si ves un error, escríbenos y lo corregimos.</p>
+    <p>Las guías son orientativas y no son asesoramiento legal, fiscal ni profesional.</p>
+
+    <h2>Enlaces a otras webs</h2>
+    <p>TokenTapas enlaza a webs de terceros para que puedas comprobar la información en su origen. No controlamos esas webs ni respondemos de sus contenidos. Si una de ellas tuviera contenido ilícito y nos avisas, quitaremos el enlace.</p>
+
+    <h2>Enlaces de afiliado y publicidad</h2>
+    <p>Algunos enlaces pueden ser de afiliado: si contratas a través de ellos, TokenTapas puede recibir una comisión, sin coste extra para ti. Siempre se marcan como tales. La publicidad, si la hay, se muestra separada del contenido y nunca cambia los datos que publicamos.</p>
+
+    <h2>Propiedad intelectual</h2>
+    <p>Los textos, el diseño, el logo y las ilustraciones de TokenTapas son propios. Puedes citarlos o compartirlos enlazando a la página original. Los nombres, marcas y logotipos de las empresas pertenecen a sus dueños.</p>
+
+    <h2>Uso de la web</h2>
+    <p>Usar TokenTapas es gratis y no necesita registro. Te comprometes a usarla de forma lícita y a no intentar dañarla ni sobrecargarla.</p>
+
+    <h2>Ley aplicable</h2>
+    <p>Este aviso legal se rige por la ley española. Si eres consumidor, podrás acudir a los juzgados de tu domicilio.</p>
+
+    <p class="fuente">Última actualización: {ACTUALIZADO_LEGAL}.</p>
   </article>
 </Base>

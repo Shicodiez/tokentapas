@@ -1,21 +1,74 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { titular, anunciosActivos } from '../../lib/titular';
+import { titular, anunciosActivos, ACTUALIZADO_LEGAL } from '../../lib/titular';
+const correo = titular.email;
 ---
 <Base titulo="Política de privacidad" descripcion="Qué datos recoge TokenTapas, para qué los usa y qué derechos tienes. Explicado de forma clara y sencilla.">
   <article class="envoltorio lectura ficha">
     <h1>Política de privacidad</h1>
+    <p>Lo resumimos así: <strong>TokenTapas no te pide datos personales</strong>. No hay registro, ni formularios, ni boletín. Aquí te contamos lo poco que se trata y tus derechos, como pide el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+
     <h2>Responsable</h2>
-    <p>{titular.nombre ?? 'Titular pendiente de completar'}{titular.email && <>, {titular.email}</>}</p>
-    <h2>Qué datos recogemos</h2>
-    <p>TokenTapas no tiene formularios ni registro de usuarios: no te pedimos ningún dato personal.</p>
-    <p>Para saber cuántas visitas tiene la web usamos <strong>Cloudflare Web Analytics</strong>, que cuenta visitas de forma agregada, sin cookies y sin identificarte.</p>
+    <p>{titular.nombre ?? 'Titular pendiente de completar'}{titular.nif && <>, NIF {titular.nif}</>}{correo && <>. Correo: <a href={`mailto:${correo}`}>{correo}</a></>}. Más datos en el <a href="/legal/aviso-legal/">aviso legal</a>.</p>
+
+    <h2>Qué datos se tratan y para qué</h2>
+    <h3>1. Al visitar la web</h3>
+    <p>La web está alojada en <strong>Cloudflare</strong>. Para que funcione y protegerla de ataques, sus servidores procesan de forma técnica datos como tu dirección IP y el tipo de navegador. TokenTapas no guarda estos datos ni los usa para identificarte.</p>
+    <ul>
+      <li>Para qué: que la web funcione y sea segura.</li>
+      <li>Base legal: interés legítimo en mantener la web disponible y segura (art. 6.1.f RGPD).</li>
+    </ul>
+
+    <h3>2. Estadística de visitas</h3>
+    <p>Usamos <strong>Cloudflare Web Analytics</strong>, que cuenta visitas de forma agregada (cuántas, qué páginas, desde qué país), <strong>sin cookies</strong> y sin identificarte.</p>
+    <ul>
+      <li>Para qué: saber qué contenidos son útiles y mejorar la web.</li>
+      <li>Base legal: interés legítimo (art. 6.1.f RGPD).</li>
+    </ul>
+
+    <h3>3. Si nos escribes un correo</h3>
+    <p>Usaremos tu dirección y lo que nos cuentes solo para responderte. Lo borramos cuando el asunto está resuelto, salvo que la ley obligue a guardarlo más tiempo.</p>
+    <ul>
+      <li>Base legal: tu consentimiento al escribirnos (art. 6.1.a RGPD).</li>
+    </ul>
+
     {anunciosActivos ? (
-      <p>La web muestra anuncios de <strong>Google AdSense</strong>. Google puede usar cookies para mostrar anuncios; al entrar te pedimos tu consentimiento y puedes cambiarlo cuando quieras.</p>
+      <>
+        <h3>4. Publicidad</h3>
+        <p>La web muestra anuncios de <strong>Google AdSense</strong> (Google Ireland Limited). Google y sus socios solo usan cookies o identificadores para anuncios si das tu consentimiento en el aviso de cookies. Si no lo das, los anuncios no se personalizan. Puedes cambiar tu decisión cuando quieras desde el enlace «Configurar cookies».</p>
+        <ul>
+          <li>Base legal: tu consentimiento (art. 6.1.a RGPD).</li>
+          <li>Más información: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>.</li>
+        </ul>
+      </>
     ) : (
-      <p>Ahora mismo la web no muestra anuncios. Si en el futuro los muestra (Google AdSense), te pediremos antes tu consentimiento y lo explicaremos aquí.</p>
+      <>
+        <h3>4. Publicidad</h3>
+        <p>Ahora mismo la web <strong>no muestra anuncios</strong>. Si en el futuro los muestra, te pediremos antes tu consentimiento y lo explicaremos aquí.</p>
+      </>
     )}
+
+    <h2>Quién más recibe datos</h2>
+    <ul>
+      <li><strong>Cloudflare, Inc.</strong>, que aloja la web y cuenta las visitas, como encargado del tratamiento.</li>
+      {anunciosActivos && <li><strong>Google</strong>, para los anuncios, solo si das tu consentimiento.</li>}
+    </ul>
+    <p>Estas empresas pueden tratar datos fuera de la Unión Europea, por ejemplo en EE. UU. Lo hacen con las garantías que exige el RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
+    <p>No vendemos ni cedemos datos a nadie más, salvo obligación legal.</p>
+
+    <h2>Cuánto tiempo</h2>
+    <p>Solo el necesario para cada fin: los datos técnicos los gestiona Cloudflare durante poco tiempo y por seguridad; los correos, hasta resolver tu consulta.</p>
+
     <h2>Tus derechos</h2>
-    <p>Puedes pedir acceso, rectificación o supresión de tus datos escribiendo al correo de contacto, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+    <p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo, llevártelos (portabilidad) y retirar tu consentimiento, escribiendo {correo ? <a href={`mailto:${correo}`}>{correo}</a> : 'al correo de contacto'}. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+
+    <h2>Otras cosas que debes saber</h2>
+    <ul>
+      <li>No tomamos decisiones automáticas sobre ti ni hacemos perfiles.</li>
+      <li>La web no está pensada para menores de 14 años.</li>
+      <li>Si cambia esta política, lo indicaremos aquí con su fecha.</li>
+    </ul>
+
+    <p class="fuente">Última actualización: {ACTUALIZADO_LEGAL}.</p>
   </article>
 </Base>

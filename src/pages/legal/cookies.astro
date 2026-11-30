@@ -1,15 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { anunciosActivos } from '../../lib/titular';
+import { anunciosActivos, ACTUALIZADO_LEGAL } from '../../lib/titular';
 ---
 <Base titulo="Política de cookies" descripcion="Qué cookies usa TokenTapas y cómo puedes gestionarlas.">
   <article class="envoltorio lectura ficha">
     <h1>Política de cookies</h1>
+    <p>Las cookies son pequeños archivos que algunas webs guardan en tu navegador para recordar cosas o seguir lo que haces.</p>
     {anunciosActivos ? (
-      <p>Usamos las cookies de Google AdSense para mostrar anuncios, solo si das tu consentimiento en el aviso que aparece al entrar.</p>
+      <>
+        <h2>Qué cookies usamos</h2>
+        <p>Usamos cookies de <strong>Google AdSense</strong> (Google Ireland Limited) para mostrar anuncios y medir cuántas veces se ven. Son cookies de terceros y <strong>solo se instalan si las aceptas</strong> en el aviso que aparece al entrar. Puedes aceptarlas, rechazarlas o elegir por tipos, y la web funciona igual aunque las rechaces.</p>
+        <p>La lista completa de cookies, quién las pone y cuánto duran está en el panel de configuración del aviso.</p>
+        <h2>Cómo cambiar tu decisión</h2>
+        <p>Pulsa «Configurar cookies» al pie de cualquier página para aceptar, rechazar o retirar tu consentimiento cuando quieras. También puedes borrarlas desde los ajustes de tu navegador.</p>
+      </>
     ) : (
-      <p>Ahora mismo TokenTapas <strong>no usa cookies</strong>. La estadística de visitas (Cloudflare Web Analytics) funciona sin cookies.</p>
+      <>
+        <h2>Qué cookies usamos</h2>
+        <p>Ahora mismo TokenTapas <strong>no usa cookies</strong>. La estadística de visitas (Cloudflare Web Analytics) funciona sin cookies.</p>
+        <p>Si en el futuro mostramos anuncios, te pediremos antes permiso con un aviso donde podrás aceptar o rechazar con la misma facilidad, y lo explicaremos aquí.</p>
+      </>
     )}
-    <p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador.</p>
+    <p>Puedes borrar o bloquear las cookies en cualquier momento desde la configuración de tu navegador.</p>
+    <p class="fuente">Última actualización: {ACTUALIZADO_LEGAL}.</p>
   </article>
 </Base>
