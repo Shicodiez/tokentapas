@@ -1,0 +1,6 @@
+---
+// Aviso de contenido hecho con IA (Reglamento europeo de IA, art. 50.4). Decisión de Sergio, 30 nov 2026: opción A.
+interface Props { texto?: string }
+const { texto = 'Escrita con ayuda de IA y comprobada con las fuentes oficiales.' } = Astro.props;
+---
+<p class="aviso-ia"><span aria-hidden="true">✎</span> {texto} <a href="/legal/aviso-legal/#ia">Cómo lo hacemos</a></p>

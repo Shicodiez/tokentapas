@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
-interface Props { titulo: string; descripcion: string; noindex?: boolean }
-const { titulo, descripcion, noindex = false } = Astro.props;
+interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string }
+const { titulo, descripcion, noindex = false, imagen = '/og.png' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/og.png', Astro.site);
+const og = new URL(imagen, Astro.site);
 const ruta = Astro.url.pathname;
 const menu = [
   { href: '/', txt: 'Inicio' },

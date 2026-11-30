@@ -71,6 +71,11 @@ a:hover{text-decoration-thickness:2px}
 .novedades li{padding:14px 0;border-bottom:1px solid var(--linea)}
 .novedades time{color:var(--gris);font-size:.95rem}
 .novedades a{font-weight:700}
+.novedades li.con-imagen{display:flex;gap:16px;align-items:flex-start}
+.novedades .miniatura{flex:0 0 auto;line-height:0}
+.novedades .miniatura img{width:160px;height:auto;border-radius:6px;display:block}
+@media (max-width:520px){.novedades li.con-imagen{flex-direction:column}.novedades .miniatura img{width:100%}}
+.imagen-novedad{width:100%;height:auto;border-radius:8px;margin:6px 0 18px;display:block}
 .vacio{color:var(--gris)}
 
 /* La tapa del día: escrita a mano en una hoja de libreta cuadriculada arrancada */
@@ -145,3 +150,6 @@ td.num,th.num{text-align:right}
 .firma{font-family:var(--mano);font-size:1.2rem;color:var(--tinta)}
 .aviso{background:#FFF6DD;border-left:4px solid var(--albero);padding:10px 14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.aviso-ia{font-size:.9rem;color:var(--gris);margin:4px 0 14px}
+.aviso-ia a{color:inherit}
+.tapa .aviso-ia{margin:6px 0 0}

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pizarra from '../components/Pizarra.astro';
+import AvisoIA from '../components/AvisoIA.astro';
 import { ias, novedades, tematicas, fecha, tapaDelDia } from '../lib/data';
 const ultimas = novedades.slice(0, 5);
 ---
@@ -20,6 +21,7 @@ const ultimas = novedades.slice(0, 5);
         <p class="tapa-rotulo">La tapa del día</p>
         <h2 id="t-tapa">{tapaDelDia.titulo}</h2>
         <p>{tapaDelDia.texto}</p>
+        <AvisoIA />
         {tapaDelDia.enlace && <p><a href={tapaDelDia.enlace} rel="noopener nofollow" target="_blank">Probarlo</a></p>}
         {tapaDelDia.fuentes.length > 0 && <p class="fuente">Servida el {fecha(tapaDelDia.fecha)}. Fuente: {tapaDelDia.fuentes.map((f, i) => <>{i > 0 && ', '}<a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></>)}</p>}
       </div></div>

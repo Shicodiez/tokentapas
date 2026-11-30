@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pizarra from '../../components/Pizarra.astro';
+import AvisoIA from '../../components/AvisoIA.astro';
 import { ias, novedades, dinero, fecha, NOTA_IMPUESTOS, type IA, type Plan } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
@@ -17,6 +18,7 @@ const precioTexto = (p: Plan) => (p.precio_mes === 0 ? 'Gratis' : p.precio_mes =
       <div class="lectura">
         <h1>{ia.nombre}</h1>
         <p class="de">Es de {ia.empresa}</p>
+        <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA desde su web oficial." />
         <p>{ia.descripcion}</p>
         <a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a>
       </div>
