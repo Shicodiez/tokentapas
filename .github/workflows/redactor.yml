@@ -30,7 +30,7 @@ jobs:
   redactar:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
@@ -54,7 +54,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: agentes/explorador/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            agentes/explorador/package-lock.json
 
       - name: Guardar el navegador en caché
         if: steps.freno.outputs.parado == 'false'
@@ -73,7 +75,12 @@ jobs:
         working-directory: agentes/explorador
         run: npx playwright install --with-deps chromium
 
-      - name: Buscar novedades y escribir borradores
+      - name: Instalar la web (para comprobar que compila)
+        if: steps.freno.outputs.parado == 'false'
+        continue-on-error: true
+        run: npm ci --no-audit --no-fund
+
+      - name: Buscar novedades, escribir borradores y publicar el truco
         if: steps.freno.outputs.parado == 'false'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -81,7 +88,8 @@ jobs:
           IA_SOLO: ${{ inputs.solo }}
           REDACTOR_HOY: ${{ inputs.hoy }}
           REDACTOR_MAX: ${{ inputs.max }}
-          REDACTOR_PRESUPUESTO_MIN: "45"
+          REDACTOR_PRESUPUESTO_MIN: "35"
+          REDACTOR_TRUCOS_PRESUPUESTO_MIN: "15"
         run: node agentes/redactor/index.mjs
 
       - name: Apuntar el resultado en el resumen
@@ -106,6 +114,31 @@ jobs:
                 }
                 lineas.push('');
               }
+              if (r.trucos) {
+                const t = r.trucos;
+                if (t.publicados && t.publicados.length) {
+                  lineas.push('**Truco publicado:**');
+                  for (const p of t.publicados) {
+                    lineas.push('- **' + p.titulo + '** (' + p.nombre + ', ' + p.categoria + ', ' + p.dificultad + ') — ' + p.url);
+                  }
+                  lineas.push('');
+                }
+                if (t.build && t.build.ok === false) {
+                  lineas.push('**La web no compila con el truco:**');
+                  lineas.push('');
+                  lineas.push(String.fromCharCode(96, 96, 96));
+                  lineas.push(t.build.error || '');
+                  lineas.push(String.fromCharCode(96, 96, 96));
+                  lineas.push('');
+                }
+                if (t.descartados && t.descartados.length) {
+                  lineas.push('**Trucos descartados:**');
+                  for (const d of t.descartados.slice(0, 8)) {
+                    lineas.push('- ' + (d.ia || '?') + ': ' + d.motivo);
+                  }
+                  lineas.push('');
+                }
+              }
               const malas = (r.fuentes_revisadas || []).filter((f) => !f.ok);
               if (malas.length) {
                 lineas.push('**Fuentes con problemas:**');
@@ -120,7 +153,7 @@ jobs:
         run: |
           git config user.name "Redactor TokenTapas"
           git config user.email "redactor@tokentapas.com"
-          for carpeta in agentes/borradores agentes/registro control agentes/redactor/estado; do
+          for carpeta in agentes/borradores agentes/registro control agentes/redactor/estado data/trucos.json; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then
