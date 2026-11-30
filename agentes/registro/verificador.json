@@ -1,0 +1,56 @@
+{
+  "agente": "verificador",
+  "version": 1,
+  "fecha": "2026-11-30T11:56:47.134Z",
+  "fecha_dia": "2026-11-30",
+  "modo": "manual (claude)",
+  "build": {
+    "ok": true,
+    "error": null
+  },
+  "ias": [
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "estado": "ok",
+      "verificado": true,
+      "aplicado": true,
+      "cambios": [],
+      "secciones": {
+        "precios": {
+          "estado": "ok",
+          "motivo": null,
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": true
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        }
+      },
+      "motivos": [],
+      "avisos": [
+        "Pro: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Max: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Ultra: la cifra está confirmada en la página, pero no dentro de la cita.",
+        "Aparece el plan Free.",
+        "Aparece el plan Pro.",
+        "Aparece el plan Max.",
+        "Aparece el plan Ultra.",
+        "Aparece la oferta «Descuento en el plan Pro pagando el año entero»."
+      ]
+    }
+  ],
+  "resumen": "Ha revisado 1 IA: 1 verificadas, 0 parciales, 0 con fallos. Se han guardado 0 IAs.",
+  "duracion_seg": 21,
+  "estado": "ok"
+}
