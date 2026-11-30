@@ -198,11 +198,12 @@ async function preparar() {
 
     const actual = datos.get(slug) ?? null;
     const hosts = hostsDe(slug, actual, bandeja, fuentes);
+    const ofertasUrls = fuentes?.[slug]?.paginas?.ofertas ?? [];
 
     console.log(`[verificador] ${bandeja.nombre ?? slug}`);
     let resultado;
     try {
-      resultado = await verificarBandeja({ bandeja, actual, hosts, hoy, abrir });
+      resultado = await verificarBandeja({ bandeja, actual, hosts, ofertasUrls, hoy, abrir });
     } catch (error) {
       resultado = {
         slug,

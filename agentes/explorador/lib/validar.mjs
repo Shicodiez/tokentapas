@@ -150,6 +150,100 @@ function precioConMoneda(texto, precio, moneda) {
   return false;
 }
 
+function recortarCita(texto, inicio, fin) {
+  const tokens = tokensMoneda(texto);
+  let desde = inicio;
+  let minima = Infinity;
+
+  for (const token of tokens) {
+    const d = distancia(inicio, fin, token.inicio, token.fin);
+    if (d < minima) {
+      minima = d;
+      desde = Math.min(inicio, token.inicio);
+    }
+  }
+
+  let pos = fin;
+  let salida = texto.slice(desde, fin).replace(/\s+/g, ' ').trim();
+  let intentos = 0;
+  let contenido = 0;
+
+  while (pos < texto.length && (normalizar(salida).length < 10 || salida.length < 16) && intentos < 8 && contenido < 5) {
+    const siguiente = texto.indexOf('\n', pos);
+    const linea = texto.slice(pos, siguiente === -1 ? texto.length : siguiente).trim();
+    if (linea) {
+      salida += `\n${linea}`;
+      contenido += 1;
+    }
+    pos = siguiente === -1 ? texto.length : siguiente + 1;
+    intentos += 1;
+  }
+
+  const limpio = salida.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  if (limpio.length < 12) return null;
+  return limpio.length > 240 ? limpio.slice(0, 240).trimEnd() : limpio;
+}
+
+function citaCortaPrecio(texto, precio, moneda, nombre) {
+  const posiciones = apariciones(texto, precio);
+  const candidatas = [];
+  const nombrePos = [];
+
+  if (nombre) {
+    const re = new RegExp(`\\b${nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+    let m;
+    while ((m = re.exec(texto)) !== null && nombrePos.length < 100) {
+      nombrePos.push(m.index);
+      if (m[0].length === 0) re.lastIndex += 1;
+    }
+  }
+
+  for (const posicion of posiciones) {
+    const margen = 50;
+    const ventana = texto.slice(Math.max(0, posicion.inicio - margen), Math.min(texto.length, posicion.fin + margen));
+    if (!precioConMoneda(ventana, precio, moneda)) continue;
+    const cercaDelNombre = nombrePos.some((p) => p < posicion.inicio && posicion.inicio - p < 400);
+    candidatas.push({ posicion, cercaDelNombre });
+  }
+
+  candidatas.sort((a, b) => Number(b.cercaDelNombre) - Number(a.cercaDelNombre) || a.posicion.inicio - b.posicion.inicio);
+
+  for (const { posicion } of candidatas) {
+    const cita = recortarCita(texto, posicion.inicio, posicion.fin);
+    if (cita) return cita;
+  }
+
+  return null;
+}
+
+function citaCortaGratis(texto, nombre) {
+  const cero = /(?:[$€£]\s?0(?:[.,]0+)?|0(?:[.,]0+)?\s?[$€£])/i.exec(texto);
+  if (cero) {
+    let desde = cero.index;
+    const inicioVentana = Math.max(0, cero.index - 80);
+    const antes = texto.slice(inicioVentana, cero.index);
+    const libre = /\b(Free|Gratis|Gratuito)\b/i.exec(antes);
+    if (libre) {
+      const inicioLibre = inicioVentana + libre.index;
+      const finLibre = inicioLibre + libre[0].length;
+      if (!/[a-zA-ZÀ-ÿ]/.test(texto.slice(finLibre, cero.index))) desde = inicioLibre;
+    }
+    const cita = recortarCita(texto, desde, cero.index + cero[0].length);
+    if (cita) return cita;
+  }
+
+  for (const palabra of ['Free', 'Gratis', 'Gratuito', nombre]) {
+    if (!palabra) continue;
+    const re = new RegExp(`\\b${palabra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    const m = re.exec(texto);
+    if (!m) continue;
+    const cita = recortarCita(texto, m.index, m.index + m[0].length);
+    if (cita) return cita;
+  }
+
+  return null;
+}
+
 function buscarPagina(url, paginas) {
   if (typeof url !== 'string') return null;
   const limpia = (u) => u.trim().replace(/\/+$/, '').toLowerCase();
@@ -191,11 +285,13 @@ export function validarSalida({ salida, paginas, hoy }) {
     avisos.push('Precios: la página no da precios claros');
   } else if (!pagPrecios) {
     problemas.push('Precios: la fuente no es una de las páginas revisadas');
-  } else if (!citaValida(bruto.precios.cita, pagPrecios.texto)) {
-    problemas.push('Precios: la cita no aparece en la página');
   } else {
+    const citaGeneralValida = Boolean(bruto.precios.cita) && citaValida(bruto.precios.cita, pagPrecios.texto);
+    if (bruto.precios.cita && !citaGeneralValida) {
+      avisos.push('Precios: la cita general no aparece literalmente en la página; se usan las citas cortas de cada plan.');
+    }
     precios.fuente = pagPrecios.url;
-    precios.cita = limpiar(bruto.precios.cita, 300);
+    precios.cita = citaGeneralValida ? limpiar(bruto.precios.cita, 300) : null;
 
     const lista = Array.isArray(bruto.precios.planes) ? bruto.precios.planes : [];
     const vistos = new Set();
@@ -210,6 +306,12 @@ export function validarSalida({ salida, paginas, hoy }) {
       const moneda = aMoneda(plan?.moneda);
       const impuestos = typeof plan?.impuestos_incluidos === 'boolean' ? plan.impuestos_incluidos : null;
       const nota = limpiar(plan?.nota, 220);
+      const citaModelo = typeof plan?.cita === 'string' && citaValida(plan.cita, pagPrecios.texto)
+        ? limpiar(plan.cita, 300)
+        : null;
+      if (plan?.cita && !citaModelo) {
+        avisos.push(`Precios: ${nombre}: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.`);
+      }
 
       let nombreSalida = nombre;
       let monedaSalida = moneda;
@@ -224,11 +326,14 @@ export function validarSalida({ salida, paginas, hoy }) {
             `Precios: ${nombre} vale ${precio} ${moneda} pero esa cifra con su moneda no aparece literalmente en la página (se deja null)`,
           );
           precio = null;
+        } else if (citaModelo && !precioConMoneda(citaModelo, precio, moneda)) {
+          avisos.push(`Precios: ${nombre}: la cita corta no contiene la cifra y moneda exactas; se usa la página para comprobarlo.`);
         }
       } else if (precio === 0) {
-        if (!GRATIS.test(String(bruto.precios.cita ?? '')) || GRATIS_NEGADO.test(String(bruto.precios.cita ?? ''))) {
+        const evidenciaGratis = `${nombre} ${citaModelo ?? ''} ${citaGeneralValida ? bruto.precios.cita : ''}`;
+        if (!GRATIS.test(evidenciaGratis) || GRATIS_NEGADO.test(evidenciaGratis)) {
           problemas.push(
-            `Precios: ${nombre} es gratis pero la cita no dice que sea gratis (se descarta el plan)`,
+            `Precios: ${nombre} es gratis pero ni el nombre ni la cita dicen que sea gratis (se descarta el plan)`,
           );
           vistos.add(clave);
           continue;
@@ -238,14 +343,21 @@ export function validarSalida({ salida, paginas, hoy }) {
         if (/^(free|gratis|gratuito|freeplan|plangratis)$/.test(clave)) nombreSalida = 'Gratis';
       }
 
+      const citaGenerada = precio === 0
+        ? citaCortaGratis(pagPrecios.texto, nombre)
+        : (precio !== null && precio > 0 && moneda ? citaCortaPrecio(pagPrecios.texto, precio, moneda, nombre) : null);
+      const citaPlan = citaGenerada ?? citaModelo;
+
       vistos.add(clave);
       precios.planes.push({
         nombre: nombreSalida,
         precio_mes: precio,
         moneda: monedaSalida,
         impuestos_incluidos: impuestosSalida,
-        nota: nota ?? undefined,
+        ...(nota ? { nota } : {}),
+        ...(citaPlan ? { cita: citaPlan } : {}),
       });
+      if (!precios.cita && citaPlan) precios.cita = citaPlan;
     }
 
     if (precios.planes.length === 0) problemas.push('Precios: no se ha confirmado ningún plan');
@@ -259,6 +371,16 @@ export function validarSalida({ salida, paginas, hoy }) {
     planGratis.limites = limpiarLista(bruto.plan_gratis.limites, 8);
   } else if (bruto?.plan_gratis?.fuente) {
     problemas.push('Plan gratis: falta una cita válida o la fuente no es válida');
+  }
+
+  if (!planGratis.resumen) {
+    const gratis = precios.planes.find((plan) => plan.precio_mes === 0 && plan.cita);
+    if (gratis) {
+      planGratis.fuente = precios.fuente;
+      planGratis.cita = gratis.cita;
+      planGratis.resumen = `Tiene un plan ${gratis.nombre} sin coste.`;
+      planGratis.limites = [];
+    }
   }
 
   const pagPrivacidad = buscarPagina(bruto?.privacidad?.fuente, paginas);

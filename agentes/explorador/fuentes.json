@@ -18,10 +18,10 @@
     }
   },
   "gemini": {
-    "hosts": ["google.com", "gemini.google.com", "one.google.com", "support.google.com", "policies.google.com"],
+    "hosts": ["google.com", "gemini.google", "gemini.google.com", "one.google.com", "support.google.com", "policies.google.com"],
     "paginas": {
       "precios": ["https://one.google.com/about/plans", "https://gemini.google/subscriptions/"],
-      "plan_gratis": ["https://gemini.google/about/"],
+      "plan_gratis": ["https://gemini.google/subscriptions/"],
       "ofertas": ["https://one.google.com/about/plans"],
       "privacidad": ["https://policies.google.com/privacy?hl=es", "https://support.google.com/gemini/answer/13594961?hl=es"]
     }
@@ -81,8 +81,8 @@
       "plan_gratis": ["https://qwen.ai/"],
       "ofertas": [],
       "privacidad": [
-        "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
-        "https://www.alibabacloud.com/help/en/legal/latest/privacy-policy"
+        "https://qwen.ai/privacypolicy",
+        "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy"
       ]
     }
   },

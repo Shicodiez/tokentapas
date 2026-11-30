@@ -60,8 +60,9 @@ async function verificarPrecios({ seccion, hosts, hoy, abrir }) {
   if (!paginasOk(pagina)) {
     return { estado: 'fallo', motivo: `no se ha podido abrir la fuente de precios (${pagina?.motivo ?? 'sin texto'})`, datos: null, confirmados: 0, fallos: 0, nulos: 0, avisos, titulosBandeja: new Set(), planesFallidos: new Set() };
   }
-  if (!citaValida(seccion.cita, pagina.texto)) {
-    return { estado: 'fallo', motivo: 'la cita de precios ya no aparece literalmente en la página', datos: null, confirmados: 0, fallos: 0, nulos: 0, avisos, titulosBandeja: new Set(), planesFallidos: new Set() };
+  const citaGeneralValida = Boolean(seccion.cita) && citaValida(seccion.cita, pagina.texto);
+  if (seccion.cita && !citaGeneralValida) {
+    avisos.push('La cita general de precios ya no aparece literalmente; se comprueban los planes uno a uno.');
   }
   if (!Array.isArray(seccion.planes) || seccion.planes.length === 0) {
     return { estado: 'fallo', motivo: 'la sección de precios no trae planes', datos: null, confirmados: 0, fallos: 0, nulos: 0, avisos, titulosBandeja: new Set(), planesFallidos: new Set() };
@@ -74,6 +75,7 @@ async function verificarPrecios({ seccion, hosts, hoy, abrir }) {
   let confirmados = 0;
   let fallos = 0;
   let nulos = 0;
+  let citaElegida = citaGeneralValida ? seccion.cita : null;
 
   for (const bruto of seccion.planes.slice(0, 12)) {
     const nombre = limpiar(bruto?.nombre, 80);
@@ -101,6 +103,13 @@ async function verificarPrecios({ seccion, hosts, hoy, abrir }) {
 
     const impuestos = typeof bruto?.impuestos_incluidos === 'boolean' ? bruto.impuestos_incluidos : null;
     const nota = limpiar(bruto?.nota, 220);
+    const citaPlan = typeof bruto?.cita === 'string' && citaValida(bruto.cita, pagina.texto)
+      ? bruto.cita
+      : null;
+    if (bruto?.cita && !citaPlan) {
+      avisos.push(`${nombre}: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.`);
+    }
+    if (citaPlan && !citaElegida) citaElegida = citaPlan;
 
     if (precio !== null && precio > 0) {
       if (monedaInvalida || !moneda) {
@@ -109,8 +118,9 @@ async function verificarPrecios({ seccion, hosts, hoy, abrir }) {
         avisos.push(`${nombre}: el precio no lleva moneda válida, se descarta.`);
         precio = null;
       } else {
-        const enCita = precioConMoneda(seccion.cita, precio, moneda);
-        const enPagina = enCita || precioConMoneda(pagina.texto, precio, moneda);
+        const enCitaPlan = citaPlan ? precioConMoneda(citaPlan, precio, moneda) : false;
+        const enCitaGeneral = citaGeneralValida ? precioConMoneda(seccion.cita, precio, moneda) : false;
+        const enPagina = precioConMoneda(pagina.texto, precio, moneda);
         if (!enPagina) {
           fallos += 1;
           precioFallido = true;
@@ -118,7 +128,11 @@ async function verificarPrecios({ seccion, hosts, hoy, abrir }) {
           precio = null;
         } else {
           confirmados += 1;
-          if (!enCita) avisos.push(`${nombre}: la cifra está confirmada en la página, pero no dentro de la cita.`);
+          if (citaPlan && !enCitaPlan) {
+            avisos.push(`${nombre}: la cita corta no contiene la cifra y moneda exactas; se confirma con la página.`);
+          } else if (!citaPlan && !enCitaGeneral) {
+            avisos.push(`${nombre}: la cifra está confirmada en la página, pero no dentro de una cita corta.`);
+          }
         }
       }
     } else if (precio === 0) {
@@ -159,6 +173,7 @@ async function verificarPrecios({ seccion, hosts, hoy, abrir }) {
   const datos = {
     actualizado: esFecha(seccion.actualizado) ? seccion.actualizado : hoy,
     fuente: seccion.fuente,
+    ...(citaElegida ? { cita: citaElegida } : {}),
     planes,
   };
 
@@ -221,7 +236,7 @@ async function verificarTexto({ seccion, hosts, hoy, abrir, tipo }) {
   return { estado: 'ok', motivo: null, datos, avisos };
 }
 
-async function verificarOfertas({ ofertas, hosts, hoy, abrir }) {
+async function verificarOfertas({ ofertas, ofertasUrls, hosts, hoy, abrir }) {
   const avisos = [];
   const validas = [];
   const titulosBandeja = new Set();
@@ -284,6 +299,21 @@ async function verificarOfertas({ ofertas, hosts, hoy, abrir }) {
       enlace,
       afiliado: false,
     });
+  }
+
+  if (paginasLeidas.size === 0) {
+    for (const url of Array.isArray(ofertasUrls) ? ofertasUrls : []) {
+      if (!fuenteOficial(url, hosts)) continue;
+      const pagina = await abrir(url);
+      if (paginasOk(pagina)) {
+        paginasLeidas.add(url.trim().toLowerCase());
+        if (validas.length === 0) {
+          avisos.push('La página de ofertas se ha leído y no anuncia ninguna oferta ahora mismo.');
+        }
+        break;
+      }
+      avisos.push(`No se ha podido abrir la página de ofertas (${url}): ${pagina?.motivo ?? 'sin texto'}.`);
+    }
   }
 
   let estado = 'ok';
@@ -557,7 +587,7 @@ function construirPropuesta({ actual, bandeja, secciones, verificado }) {
   };
 }
 
-export async function verificarBandeja({ bandeja, actual, hosts, hoy, abrir }) {
+export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, hoy, abrir }) {
   const slug = limpiar(bandeja?.slug, 80) ?? actual?.slug ?? null;
   const nombre = bandeja?.nombre ?? actual?.nombre ?? slug;
   const avisos = [];
@@ -566,7 +596,7 @@ export async function verificarBandeja({ bandeja, actual, hosts, hoy, abrir }) {
   const [preciosRes, gratisRes, ofertasRes, privRes] = [
     await verificarPrecios({ seccion: bandeja?.precios, hosts, hoy, abrir }),
     await verificarTexto({ seccion: bandeja?.plan_gratis, hosts, hoy, abrir, tipo: 'plan gratis' }),
-    await verificarOfertas({ ofertas: bandeja?.ofertas, hosts, hoy, abrir }),
+    await verificarOfertas({ ofertas: bandeja?.ofertas, ofertasUrls, hosts, hoy, abrir }),
     await verificarTexto({ seccion: bandeja?.privacidad, hosts, hoy, abrir, tipo: 'privacidad' }),
   ];
 

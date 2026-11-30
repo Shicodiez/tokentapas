@@ -17,7 +17,8 @@ REGLAS QUE NO SE PUEDEN ROMPER
    - Aunque haya planes de pago, si la página dice que la versión normal de la IA es gratis, incluye también un plan "Gratis" a 0 con una cita literal que lo diga. Es el caso de Meta AI: el uso normal es gratis y además hay planes Meta One Core y Meta One Premium de pago.
 3. Solo planes mensuales para una persona que den acceso a la IA (Gratis, Plus, Pro, Premium…). NUNCA metas precios de API (por millón de tokens), de empresa, de publicidad, de móviles, gafas, almacenamiento en la nube ni de otros productos. La página de precios de la API es para programadores: NO es el precio de la app y no sirve para el plan Gratis ni para los planes de la persona. Si el plan es un paquete que incluye otras cosas (por ejemplo, Office), dilo en la "nota". Si la página solo tiene precios de API, deja "planes": [] y avísalo.
 4. Cada sección debe llevar "fuente": una URL EXACTA copiada de la lista de páginas que te doy (la página de donde sale el dato), y "cita": un trozo literal de esa misma página, copiado palabra por palabra, de entre 12 y 240 caracteres, sin cambiar nada y sin puntos suspensivos. Si no puedes copiar una cita literal, deja la sección en null.
-   - Para los precios, la cita tiene que contener las cifras Y el símbolo o código de moneda tal como aparecen en la página (por ejemplo "Plus 20 USD al mes" o "20 €/mes"). Cada precio que des debe aparecer así en el texto; si una cifra no aparece con su moneda, pon ese "precio_mes": null.
+   - Para los precios, además de la cita general, cada plan debe llevar su propia "cita": un trozo literal corto que contenga el precio exacto y su moneda, sin frases de marketing ni textos que cambian entre cargas. Por ejemplo: "€23 / month", "$20/month" o "From €103 / month". Si el nombre del plan y el precio no están juntos en la página, cita solo la parte del precio; el nombre ya va en "nombre". La cita general de precios puede ser una de las citas de los planes o null si no hay una que valga para todos.
+   - La cifra y la moneda de cada cita deben ser exactamente las de la página. No cambies el número, la moneda ni el orden de las cifras. Si una cifra no aparece con su moneda, pon ese "precio_mes": null.
    - Para un plan gratis (precio_mes 0), la cita tiene que decir literalmente que es gratis (por ejemplo, "free", "gratis", "sin cargos" o "免费").
 5. Ofertas: solo las que la página anuncie como oferta o descuento vigente. "hasta" solo si la página da una fecha (formato AAAA-MM-DD); si no, null. No inventes fechas ni códigos. Si una oferta enseña su precio en cualquier moneda, guárdalo tal cual, sin convertir.
 6. Privacidad: cuenta en lenguaje sencillo si entrena con las conversaciones, si se puede desactivar, si cumple el RGPD europeo y cosas así, pero SOLO si la página lo dice.
@@ -30,8 +31,8 @@ FORMATO EXACTO DE LA RESPUESTA
     "fuente": "https://... o null",
     "cita": "texto literal o null",
     "planes": [
-      { "nombre": "Gratis", "precio_mes": 0, "moneda": null, "impuestos_incluidos": null, "nota": "opcional o null" },
-      { "nombre": "Pro", "precio_mes": 20, "moneda": "USD", "impuestos_incluidos": false, "nota": "Pagando el año entero: 17 USD/mes" }
+      { "nombre": "Gratis", "precio_mes": 0, "moneda": null, "impuestos_incluidos": null, "nota": "opcional o null", "cita": "€0 / month" },
+      { "nombre": "Pro", "precio_mes": 20, "moneda": "USD", "impuestos_incluidos": false, "nota": "Pagando el año entero: 17 USD/mes", "cita": "$20 / month" }
     ]
   },
   "plan_gratis": {
