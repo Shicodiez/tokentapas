@@ -79,6 +79,23 @@ function resumenDe(ias) {
   return `Ha revisado ${total} ${total === 1 ? 'IA' : 'IAs'}: ${verificados} verificadas, ${parciales} parciales, ${fallos} con fallos.`;
 }
 
+function contarEspecialidades(ias) {
+  const conteo = { verificadas: 0, parciales: 0, fallidas: 0 };
+  for (const entrada of ias) {
+    const estado = entrada?.secciones?.especialidades?.estado;
+    if (estado === 'ok') conteo.verificadas += 1;
+    else if (estado === 'parcial') conteo.parciales += 1;
+    else if (estado === 'fallo') conteo.fallidas += 1;
+  }
+  return conteo;
+}
+
+function resumenEspecialidades(conteo) {
+  const total = conteo.verificadas + conteo.parciales + conteo.fallidas;
+  if (total === 0) return '';
+  return ` Especialidades: ${conteo.verificadas} verificadas, ${conteo.parciales} parciales, ${conteo.fallidas} fallidas.`;
+}
+
 async function actualizarControl(resumen, estado) {
   let lista = [];
   try {
@@ -91,7 +108,7 @@ async function actualizarControl(resumen, estado) {
   const fila = {
     id: 'verificador',
     nombre: 'Verificador',
-    que: 'Comprueba lo que encuentra el Explorador y solo pasa a la web los datos confirmados.',
+    que: 'Comprueba lo que encuentra el Explorador (precios, plan gratis, ofertas, privacidad y especialidades) y solo pasa a la web los datos confirmados.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: proximaEjecucion(),
@@ -119,6 +136,7 @@ function registroBase(hoy, solo) {
     fecha_dia: hoy,
     modo: solo ? `manual (${solo})` : process.env.GITHUB_ACTIONS ? 'programado (tras el Explorador)' : 'local',
     build: { ok: null, error: null },
+    especialidades: { verificadas: 0, parciales: 0, fallidas: 0 },
     ias: [],
     resumen: '',
     duracion_seg: 0,
@@ -199,11 +217,20 @@ async function preparar() {
     const actual = datos.get(slug) ?? null;
     const hosts = hostsDe(slug, actual, bandeja, fuentes);
     const ofertasUrls = fuentes?.[slug]?.paginas?.ofertas ?? [];
+    const especialidadesUrls = fuentes?.[slug]?.paginas?.especialidades ?? [];
 
     console.log(`[verificador] ${bandeja.nombre ?? slug}`);
     let resultado;
     try {
-      resultado = await verificarBandeja({ bandeja, actual, hosts, ofertasUrls, hoy, abrir });
+      resultado = await verificarBandeja({
+        bandeja,
+        actual,
+        hosts,
+        ofertasUrls,
+        especialidadesUrls,
+        hoy,
+        abrir,
+      });
     } catch (error) {
       resultado = {
         slug,
@@ -247,7 +274,8 @@ async function preparar() {
   }
 
   registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
-  registro.resumen = resumenDe(registro.ias);
+  registro.especialidades = contarEspecialidades(registro.ias);
+  registro.resumen = `${resumenDe(registro.ias)}${resumenEspecialidades(registro.especialidades)}`;
   registro.estado = registro.ias.some((i) => i.estado !== 'fallo') ? 'ok' : (registro.ias.length > 0 ? 'fallo' : 'ok');
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
 
@@ -318,6 +346,7 @@ async function confirmar() {
 
   registro.ias = [...porSlug.values()];
   registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
+  registro.especialidades = contarEspecialidades(registro.ias);
   registro.build = { ok: true, error: null };
 
   const algunaOk = registro.ias.some((i) => i.aplicado || i.estado !== 'fallo');
@@ -325,9 +354,12 @@ async function confirmar() {
   registro.estado = algunaOk || (registro.ias.length === 0 && !manualSinDatos) ? 'ok' : 'fallo';
 
   const base = resumenDe(registro.ias);
+  const especialidadesTexto = resumenEspecialidades(registro.especialidades);
   registro.resumen = propuestas.length === 0
-    ? (registro.ias.length === 0 ? (registro.resumen || 'No hay nada en la bandeja que verificar.') : 'No había datos nuevos que guardar.')
-    : `${base} Se han guardado ${guardadas} ${guardadas === 1 ? 'IA' : 'IAs'}.`;
+    ? (registro.ias.length === 0
+        ? (registro.resumen || 'No hay nada en la bandeja que verificar.')
+        : `No había datos nuevos que guardar.${especialidadesTexto}`)
+    : `${base} Se han guardado ${guardadas} ${guardadas === 1 ? 'IA' : 'IAs'}.${especialidadesTexto}`;
 
   await guardarRegistro(registro);
   await actualizarControl(registro.resumen, registro.estado);
@@ -346,13 +378,14 @@ async function falloBuild() {
 
   registro.build = { ok: false, error: error || 'La web no se ha podido construir.' };
   registro.estado = 'fallo';
+  registro.especialidades = contarEspecialidades(registro.ias);
   for (const entrada of registro.ias) {
     entrada.aplicado = false;
     if (!entrada.motivos.includes('la web no compila con estos datos, no se guarda nada')) {
       entrada.motivos.push('la web no compila con estos datos, no se guarda nada');
     }
   }
-  registro.resumen = `La web no compila: no se ha guardado nada. ${resumenDe(registro.ias)}`;
+  registro.resumen = `La web no compila: no se ha guardado nada. ${resumenDe(registro.ias)}${resumenEspecialidades(registro.especialidades)}`;
 
   await guardarRegistro(registro);
   await actualizarControl(registro.resumen, 'fallo');
