@@ -431,3 +431,75 @@ export function validarSalida({ salida, paginas, hoy }) {
 function avisosModelo(salida) {
   return limpiarLista(salida?.avisos, 6, 220);
 }
+
+function palabras(texto) {
+  return texto.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function recortarCitaEspecialidad(cita, max = 220) {
+  if (typeof cita !== 'string') return null;
+  const s = cita.replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  if (s.length <= max) return s;
+
+  const corte = s.slice(0, max);
+  const pos = Math.max(
+    corte.lastIndexOf('. '),
+    corte.lastIndexOf(', '),
+    corte.lastIndexOf('; '),
+    corte.lastIndexOf(': '),
+  );
+  if (pos < 40) return null;
+  return corte.slice(0, pos + 1).trim();
+}
+
+export function validarEspecialidades({ salida, pagina, hoy, fuente }) {
+  const problemas = [];
+  const avisos = [];
+  const puntos = [];
+  const vistos = new Set();
+
+  const especialidades = {
+    actualizado: hoy,
+    fuente: fuente ?? pagina?.url ?? null,
+    puntos: [],
+  };
+
+  if (!pagina?.ok || typeof pagina.texto !== 'string' || pagina.texto.length < 300) {
+    avisos.push('Especialidades: la página no se ha podido leer, no se saca ningún punto.');
+    return { especialidades, problemas, avisos };
+  }
+
+  const bruto = salida && typeof salida === 'object' ? salida : {};
+  avisos.push(...avisosModelo(bruto));
+
+  const lista = Array.isArray(bruto.puntos) ? bruto.puntos : [];
+  for (const item of lista.slice(0, 10)) {
+    const texto = limpiar(item?.texto, 80);
+    const cita = recortarCitaEspecialidad(item?.cita, 220);
+    if (!texto || !cita) {
+      avisos.push('Especialidades: hay un punto sin texto o sin cita, se descarta.');
+      continue;
+    }
+    if (palabras(texto) > 9) {
+      avisos.push(`Especialidades: «${texto}» tiene más de 9 palabras, se descarta.`);
+      continue;
+    }
+    if (!citaValida(cita, pagina.texto)) {
+      avisos.push(`Especialidades: la cita de «${texto}» no aparece literalmente en la página, se descarta.`);
+      continue;
+    }
+    const clave = normalizar(texto);
+    if (!clave || vistos.has(clave)) continue;
+    vistos.add(clave);
+    puntos.push({ texto, cita });
+    if (puntos.length >= 3) break;
+  }
+
+  if (puntos.length === 0) {
+    avisos.push('Especialidades: no se ha podido confirmar ningún punto con cita.');
+  }
+
+  especialidades.puntos = puntos;
+  return { especialidades, problemas, avisos };
+}

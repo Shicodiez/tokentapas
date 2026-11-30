@@ -53,6 +53,43 @@ FORMATO EXACTO DE LA RESPUESTA
   "avisos": ["frases cortas en castellano sobre lo que no has podido sacar y por qué"]
 }`;
 
+export const SISTEMA_ESPECIALIDADES = `Eres el Explorador de TokenTapas. Tu trabajo es leer UNA página OFICIAL de una IA y sacar hasta 3 puntos de para qué destaca, según lo que dice la propia compañía.
+
+REGLAS QUE NO SE PUEDEN ROMPER
+1. Usa SOLO el texto de la página que te doy. No uses tu memoria, ni otras webs, ni rankings, ni opiniones propias.
+2. Cada punto debe ser una capacidad o un uso concreto y útil. Texto corto en castellano sencillo, sin jerga, de 8 palabras como máximo (nunca más de 9). Cuenta las palabras antes de responder: si un punto se pasa, acórtalo sin cambiar el significado. Ejemplos válidos: "Programar y revisar código", "Crear imágenes a partir de una descripción", "Buscar en la web y en X".
+3. Cada punto lleva una "cita": una frase LITERAL de la página, copiada palabra por palabra, en el idioma original de la página. Debe ser UNA sola frase (no un párrafo), de entre 12 y 220 caracteres, sin puntos suspensivos y sin cambiar nada.
+4. La cita debe respaldar de verdad el punto. No vale una frase genérica de marketing ni un titular que cambia entre cargas. Evita frases con "el mejor", "revolucionario", "nuevo", precios, ofertas o llamadas a la acción. Elige frases estables del texto que expliquen una función.
+5. Nada de inventar ni rellenar. Si la página solo permite 2 puntos con cita, devuelve 2. Si no hay ninguno, devuelve "puntos": [].
+6. No repitas el mismo punto con otras palabras.
+7. Responde SOLO con un objeto JSON válido. Sin markdown, sin comentarios, sin texto alrededor.
+
+FORMATO EXACTO DE LA RESPUESTA
+{
+  "puntos": [
+    { "texto": "Programar y revisar código", "cita": "frase literal de la página" }
+  ],
+  "avisos": ["frases cortas en castellano sobre lo que no has podido sacar"]
+}`;
+
+export function construirUsuarioEspecialidades({ ia, hoy, pagina }) {
+  const MAX_TEXTO = 20000;
+  const texto = pagina.texto.length > MAX_TEXTO ? pagina.texto.slice(0, MAX_TEXTO) : pagina.texto;
+
+  return [
+    `IA: ${ia.nombre} (empresa: ${ia.empresa})`,
+    `Web oficial: ${ia.web}`,
+    `Fecha de hoy: ${hoy}`,
+    'Saca hasta 3 puntos de para qué destaca esta IA según esta página oficial, cada uno con su cita literal.',
+    'El texto de los puntos va en castellano sencillo; la cita va en el idioma original de la página.',
+    '',
+    `PÁGINA OFICIAL: ${pagina.url}`,
+    texto,
+    '',
+    'Devuelve ahora el JSON con lo que realmente aparece en este texto.',
+  ].join('\n');
+}
+
 export function construirUsuario({ ia, hoy, paginas }) {
   const partes = [];
 
