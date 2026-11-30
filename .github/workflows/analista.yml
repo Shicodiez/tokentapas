@@ -1,0 +1,72 @@
+name: Analista
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analista
+  cancel-in-progress: false
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Leer las visitas y revisar el SEO
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: node agentes/analista/index.mjs
+
+      - name: Apuntar el resultado en el resumen
+        if: always()
+        run: |
+          if [ -f control/analista.json ]; then
+            node -e "
+              const fs = require('fs');
+              const a = require('./control/analista.json');
+              const lineas = ['### Analista', '', '**' + a.estado + '**' + (a.aviso ? ': ' + a.aviso : ''), ''];
+              if (a.visitas) lineas.push('Visitas: **' + a.visitas.total + '** (antes ' + a.visitas.anterior + ').');
+              if (a.seo && a.seo.problemas && a.seo.problemas.length) {
+                lineas.push('', '**SEO:**');
+                for (const p of a.seo.problemas) lineas.push('- ' + p);
+              }
+              if (a.propuestas && a.propuestas.length) {
+                lineas.push('', '**Propuestas:**');
+                for (const p of a.propuestas) lineas.push('- **' + p.titulo + '**: ' + p.porque);
+              }
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always()
+        run: |
+          git config user.name "Analista TokenTapas"
+          git config user.email "analista@tokentapas.com"
+          for fichero in control/analista.json control/agentes.json agentes/registro/analista.json; do
+            if [ -e "$fichero" ]; then git add -A -- "$fichero"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Analista: informe del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi

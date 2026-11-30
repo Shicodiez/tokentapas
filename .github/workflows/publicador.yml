@@ -1,0 +1,84 @@
+name: Publicador
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicador
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existe el archivo agentes/PARADA, así que el Publicador no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar la web (para comprobar que compila)
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci --no-audit --no-fund
+
+      - name: Publicar las novedades aprobadas
+        if: steps.freno.outputs.parado == 'false'
+        run: node agentes/publicador/index.mjs
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/publicador.json ]; then
+            node -e "
+              const fs = require('fs');
+              const r = require('./agentes/registro/publicador.json');
+              const lineas = ['### Publicador', '', r.resumen, ''];
+              for (const p of r.publicados || []) {
+                lineas.push('- **' + p.titulo + '** (' + p.ia + ', ' + p.tipo + ') — ' + p.archivo);
+              }
+              if (r.tapa && r.tapa.actualizada) lineas.push('', '**Tapa del día:** ' + r.tapa.titulo);
+              if (r.build && r.build.ok === false) {
+                lineas.push('', '**La web no compila:**', '', '```', r.build.error || '', '```');
+              }
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git config user.name "Publicador TokenTapas"
+          git config user.email "publicador@tokentapas.com"
+          for carpeta in data/novedades data/tapa-del-dia.json data/tapas-servidas.json agentes/publicador/estado agentes/registro control; do
+            if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Publicador: novedades del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi

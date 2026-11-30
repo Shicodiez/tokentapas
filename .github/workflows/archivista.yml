@@ -1,0 +1,94 @@
+name: Archivista
+
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Slug de una sola IA para probar (vacío = todas)"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      solo:
+        description: "Slug de una sola IA para probar (vacío = todas)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archivista
+  cancel-in-progress: false
+
+jobs:
+  archivar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existe el archivo agentes/PARADA, así que el Archivista no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar la web (para comprobar que compila)
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci --no-audit --no-fund
+
+      - name: Guardar el historial de precios
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          ARCHIVISTA_SOLO: ${{ inputs.solo }}
+        run: node agentes/archivista/index.mjs
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/archivista.json ]; then
+            node -e "
+              const fs = require('fs');
+              const r = require('./agentes/registro/archivista.json');
+              const lineas = ['### Archivista', '', r.resumen, ''];
+              for (const c of r.cambios || []) lineas.push('- ' + c.texto);
+              if (r.build && r.build.ok === false) {
+                lineas.push('', '**La web no compila:**', '', '```', r.build.error || '', '```');
+              }
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git config user.name "Archivista TokenTapas"
+          git config user.email "archivista@tokentapas.com"
+          for carpeta in data/historico agentes/registro control; do
+            if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Archivista: historial de precios del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi

@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Comprobar el botón de emergencia
         id: freno

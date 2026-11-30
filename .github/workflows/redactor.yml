@@ -1,9 +1,6 @@
 name: Redactor
 
 on:
-  workflow_run:
-    workflows: ["Verificador"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       solo:
@@ -18,6 +15,23 @@ on:
         description: "Máximo de borradores en esta pasada (0-3; vacío = 3)"
         required: false
         default: ""
+  workflow_call:
+    inputs:
+      solo:
+        description: "Slug de una sola IA para probar (vacío = las 10)"
+        required: false
+        type: string
+        default: ""
+      hoy:
+        description: "Fecha de prueba AAAA-MM-DD (vacío = hoy en Madrid)"
+        required: false
+        type: string
+        default: ""
+      max:
+        description: "Máximo de borradores en esta pasada (0-3; vacío = 3)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -28,13 +42,13 @@ concurrency:
 
 jobs:
   redactar:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Comprobar el botón de emergencia

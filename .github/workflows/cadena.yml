@@ -1,0 +1,47 @@
+name: Cadena
+
+# GitHub solo permite encadenar 3 niveles de workflow_run. Para que la cadena
+# completa funcione, este workflow arranca al terminar el Verificador y llama
+# en orden a los demás (Archivista -> Redactor -> Revisor -> Publicador -> Vigilante).
+on:
+  workflow_run:
+    workflows: ["Verificador"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cadena
+  cancel-in-progress: false
+
+jobs:
+  archivista:
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/archivista.yml
+    secrets: inherit
+
+  redactor:
+    if: ${{ !cancelled() }}
+    needs: archivista
+    uses: ./.github/workflows/redactor.yml
+    secrets: inherit
+
+  revisor:
+    if: ${{ !cancelled() }}
+    needs: redactor
+    uses: ./.github/workflows/revisor.yml
+    secrets: inherit
+
+  publicador:
+    if: ${{ !cancelled() }}
+    needs: revisor
+    uses: ./.github/workflows/publicador.yml
+    secrets: inherit
+
+  vigilante:
+    if: ${{ !cancelled() }}
+    needs: publicador
+    uses: ./.github/workflows/vigilante.yml
+    secrets: inherit
