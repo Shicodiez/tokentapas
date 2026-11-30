@@ -9,9 +9,15 @@ const guias = [
 ];
 ---
 <Base titulo="Guías de IA sencillas: Ley de IA, precios de APIs y más" descripcion="Guías y herramientas gratis: test de la Ley de IA para autónomos, calculadora del precio de las APIs en euros e IA para negocios, estudiantes y tu ordenador.">
-  <section class="envoltorio entrada lectura">
-    <h1>Guías</h1>
-    <p>Las estamos escribiendo. Estas son las que vienen:</p>
-    <ul class="lista-enlaces">{guias.map((g) => <li><strong>{g.t}</strong><br />{g.d}</li>)}</ul>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Para llevar</p>
+      <h1>Guías</h1>
+      <p class="intro">Las estamos escribiendo. Estas son las que vienen:</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio bloque-portada fin-pagina">
+    <ul class="guias">{guias.map((g) => <li class="guia"><span class="chapa">En el horno</span><strong>{g.t}</strong><p>{g.d}</p></li>)}</ul>
   </section>
 </Base>

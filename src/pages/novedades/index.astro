@@ -4,9 +4,15 @@ import AvisoIA from '../../components/AvisoIA.astro';
 import { novedades, fecha, fechaCorta } from '../../lib/data';
 ---
 <Base titulo="Novedades de la IA, contadas fácil y con fuentes" descripcion="Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, cambios de precio y funciones nuevas, contado en pocas líneas y con enlace a la fuente.">
-  <section class="envoltorio entrada lectura">
-    <h1>Novedades</h1>
-    <p>Lo que cambia en el mundo de la IA, en pocas líneas y con el enlace a la fuente original.</p>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Recién salido de cocina</p>
+      <h1>Novedades</h1>
+      <p class="intro">Lo que cambia en el mundo de la IA, en pocas líneas y con el enlace a la fuente original.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio lectura bloque-portada">
     <AvisoIA texto="Las novedades se escriben con ayuda de IA y se comprueban con las fuentes oficiales." />
     {novedades.length ? (
       <ul class="comandas con-imagen">{novedades.map((n) => (

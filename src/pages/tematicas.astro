@@ -3,11 +3,15 @@ import Base from '../layouts/Base.astro';
 import { tematicas } from '../lib/data';
 ---
 <Base titulo="La IA que necesitas para cada cosa: imagen, vídeo, música y más" descripcion="IAs para crear imágenes, vídeo, música o voz, para programar o hacer presentaciones. Para qué sirve cada una y si es gratis o de pago.">
-  <section class="envoltorio entrada lectura">
-    <h1>Una IA para cada cosa</h1>
-    <p>Aparte de las diez de la carta, hay IAs que hacen una sola cosa y la hacen muy bien. Aquí las tienes por temas, con una frase de para qué sirve cada una.</p>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Por temática</p>
+      <h1>Una IA para cada cosa</h1>
+      <p class="intro">Aparte de las diez de la carta, hay IAs que hacen una sola cosa y la hacen muy bien. Aquí las tienes por temas, con una frase de para qué sirve cada una.</p>
+    </div>
   </section>
-  <nav class="envoltorio" aria-label="Temáticas">
+  <div class="led" aria-hidden="true"></div>
+  <nav class="envoltorio bloque-portada" aria-label="Temáticas">
     <ul class="placas">
       {tematicas.map((t, i) => <li><a class={`placa p${i % 4}`} href={`#${t.slug}`}>{t.nombre}</a></li>)}
     </ul>

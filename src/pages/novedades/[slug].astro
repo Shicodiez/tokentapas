@@ -10,18 +10,30 @@ const ia = n.ia ? iaPorSlug(n.ia) : undefined;
 const { Content } = n;
 ---
 <Base titulo={n.titulo} descripcion={n.resumen} imagen={`/novedades/${n.slug}/imagen.png`}>
-  <article class="envoltorio lectura ficha">
-    <p><a href="/novedades/">Volver a novedades</a></p>
-    <h1>{n.titulo}</h1>
-    <p class="fuente"><time datetime={n.fecha}>{fecha(n.fecha)}</time>{ia && <>, sobre <a href={`/ia/${ia.slug}/`}>{ia.nombre}</a></>}</p>
-    <AvisoIA />
-    <img class="imagen-novedad" src={`/novedades/${n.slug}/imagen.png`} alt="" width="1200" height="630" />
-    <Content />
-    {n.fuentes.length > 0 && (
-      <>
-        <h2>Fuentes</h2>
-        <ul>{n.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></li>)}</ul>
-      </>
-    )}
+  <article>
+    <header class="cabeza-pagina facetas">
+      <div class="envoltorio">
+        <p class="migas"><a href="/novedades/">← Volver a novedades</a></p>
+        <ul class="chapas">
+          <li class="ambar"><time datetime={n.fecha}>{fecha(n.fecha)}</time></li>
+          {ia && <li><a href={`/ia/${ia.slug}/`}>{ia.nombre}</a></li>}
+        </ul>
+        <h1>{n.titulo}</h1>
+        {n.resumen && <p class="intro">{n.resumen}</p>}
+      </div>
+    </header>
+    <div class="led" aria-hidden="true"></div>
+    <div class="envoltorio lectura novedad-cuerpo fin-pagina">
+      <AvisoIA />
+      <img class="imagen-novedad" src={`/novedades/${n.slug}/imagen.png`} alt="" width="1200" height="630" />
+      <Content />
+      {n.fuentes.length > 0 && (
+        <section class="racion fuentes-novedad" aria-labelledby="t-fuentes">
+          <span class="rotulo">De dónde sale</span>
+          <h2 id="t-fuentes">Fuentes</h2>
+          <ul>{n.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></li>)}</ul>
+        </section>
+      )}
+    </div>
   </article>
 </Base>

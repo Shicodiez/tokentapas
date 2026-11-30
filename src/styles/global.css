@@ -231,3 +231,96 @@ td.num,th.num{text-align:right}
 .aviso-ia{font-size:.9rem;color:var(--gris);margin:4px 0 14px}
 .aviso-ia a{color:inherit}
 .tapa .aviso-ia{margin:6px 0 0}
+
+/* ===== Rediseño, parte 4 (30 nov 2026): fichas y resto de páginas ===== */
+/* Cabecera de cada página: pared de facetas con luz ámbar, como la portada */
+.cabeza-pagina{padding:40px 0 48px}
+.cabeza-pagina h1{margin:0 0 12px;max-width:18ch}
+.cabeza-pagina .intro{font-size:1.15rem;color:#D9C8B2;max-width:58ch;margin:0 0 8px}
+.migas{margin:0 0 18px;font-size:.95rem}
+.migas a{color:var(--gris);text-decoration:none}
+.migas a:hover{color:var(--ambar-claro);text-decoration:underline}
+.chapas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chapas li{font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(245,233,216,.1);border:1px solid var(--linea);color:var(--crema)}
+.chapas li.ok{background:var(--oliva);border-color:var(--oliva);color:#FFF4E6}
+.chapas li.ambar{background:var(--ambar);border-color:var(--ambar);color:var(--barra)}
+.chapas li.revision{background:transparent;border-color:rgba(255,180,94,.5);color:var(--ambar-claro)}
+
+/* Ficha de cada IA */
+.ficha-top{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.ficha-texto{flex:1 1 420px;min-width:0}
+.ficha-texto > p:not(.migas):not(.antetitulo):not(.aviso-ia){max-width:60ch}
+.ficha-precio{flex:0 1 400px;min-width:0;transform:rotate(1deg)}
+.ficha-precio .tabla.pequena{max-width:none}
+.raciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;padding-top:44px}
+.racion{min-width:0;background:var(--mesa);border:1px solid rgba(255,180,94,.2);border-radius:18px;padding:22px clamp(18px,3vw,28px) 18px}
+.racion.ancha{grid-column:1/-1}
+.racion h2{margin:2px 0 14px;font-size:clamp(1.45rem,2.6vw,1.9rem)}
+.racion .rotulo{display:block;font-family:var(--mano);font-weight:700;font-size:1.15rem;color:var(--ambar);margin:0}
+.racion.oliva{border-color:rgba(169,187,92,.4)}
+.racion.oliva .rotulo{color:var(--oliva-claro)}
+.racion ul:not(.lista-precios):not(.tickets):not(.comandas){padding-left:0;list-style:none;margin:0 0 12px}
+.racion ul:not(.lista-precios):not(.tickets):not(.comandas) li{position:relative;padding:4px 0 4px 24px}
+.racion ul:not(.lista-precios):not(.tickets):not(.comandas) li::before{content:"";position:absolute;left:4px;top:.75em;width:9px;height:9px;border-radius:50%;background:var(--ambar);box-shadow:0 0 8px rgba(255,138,42,.7)}
+.racion.oliva ul li::before{background:var(--oliva-claro)!important;box-shadow:none!important}
+.racion .fuente{margin:10px 0 0}
+.racion table{max-width:none}
+/* Lo que cuesta: como una carta, con puntitos hasta el precio */
+.lista-precios{list-style:none;margin:0 0 10px;padding:0}
+.lista-precios li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 10px;padding:10px 0;border-bottom:1px dashed rgba(245,233,216,.18)}
+.lista-precios li:last-child{border-bottom:0}
+.lista-precios .plan{font-weight:700;font-size:1.1rem}
+.lista-precios .puntos{border-bottom:2px dotted rgba(245,233,216,.25);transform:translateY(-5px)}
+.lista-precios .precio{font-family:var(--mano);font-weight:700;font-size:1.4rem;color:var(--ambar);white-space:nowrap;text-align:right}
+.lista-precios .precio small{font-family:var(--texto);font-weight:400;font-size:.8rem;color:var(--gris)}
+.lista-precios .precio.gratis{color:var(--oliva-claro)}
+.lista-precios .precio.sin{font-family:var(--texto);font-size:.95rem;color:var(--gris);font-weight:400}
+.lista-precios .nota-plan{grid-column:1/-1;color:var(--gris);font-size:.92rem}
+/* Ofertas: tiques recortados */
+.tickets{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ticket{position:relative;height:100%;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(224,130,58,.22),rgba(180,85,45,.12));border:2px dashed rgba(255,180,94,.5)}
+.ticket strong{display:block;font-family:var(--titulos);font-size:1.15rem;line-height:1.2;margin-bottom:6px}
+.ticket p{margin:0 0 8px;color:#D9C8B2}
+.ticket .hasta{font-family:var(--mano);color:var(--ambar-claro)}
+.vacio-racion{color:var(--gris);margin:0 0 6px}
+
+/* La carta: todas las fichas en placas */
+.carta-fila{display:flex;flex-wrap:wrap;gap:44px;align-items:center}
+.carta-fila .carta-texto{flex:1 1 360px;min-width:0}
+.carta-fila .carta-pizarra{flex:1.3 1 460px;min-width:0}
+.fichas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.fichas a{height:100%;display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:16px;background:var(--mesa);border:1px solid rgba(255,180,94,.22);text-decoration:none;color:var(--crema)}
+.fichas a:hover{border-color:var(--ambar);color:var(--crema);transform:translateY(-2px)}
+.fichas .f-nombre{font-family:var(--titulos);font-weight:800;font-size:1.35rem;line-height:1.1}
+.fichas .f-empresa{color:var(--gris);font-size:.92rem}
+.fichas .f-precio{margin-top:auto;padding-top:8px;font-family:var(--mano);font-weight:700;font-size:1.2rem;color:var(--ambar)}
+.fichas .f-precio.gratis{color:var(--oliva-claro)}
+.fichas .f-precio.ver{color:var(--gris);font-family:var(--texto);font-weight:400;font-size:.95rem}
+@media (prefers-reduced-motion:no-preference){.fichas a{transition:transform .15s,border-color .15s}}
+
+/* Novedad: fecha en comanda y cuerpo para leer cómodo */
+.novedad-cuerpo{padding-top:36px}
+.novedad-cuerpo .imagen-novedad{box-shadow:0 0 40px rgba(255,138,42,.2),0 20px 40px rgba(0,0,0,.5)}
+.novedad-cuerpo h2{font-size:1.5rem}
+
+/* Guías: en el horno */
+.guias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.guia{height:100%;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;background:var(--mesa);border:1px solid rgba(255,180,94,.2)}
+.guia strong{font-family:var(--titulos);font-size:1.3rem;line-height:1.15}
+.guia p{margin:0;color:#D9C8B2}
+.guia .chapa{background:var(--cobre)}
+
+/* 404 */
+.cuatro{padding:80px 0 90px;text-align:center}
+.cuatro h1{margin:0 auto 10px}
+.cuatro .grande{font-family:var(--mano);font-weight:700;font-size:clamp(4rem,14vw,8rem);line-height:1;color:var(--ambar);margin:0}
+.cuatro .intro{margin:0 auto 26px}
+.cuatro .botones{justify-content:center}
+
+/* Etiquetas gratis / de pago (temáticas), en oscuro */
+.etiqueta{background:rgba(169,187,92,.2);color:var(--oliva-claro);border-radius:999px;padding:2px 10px}
+.etiqueta.pago{background:rgba(224,130,58,.2);color:var(--ambar-claro)}
+.chapas a{color:inherit;text-decoration:none}.chapas a:hover{text-decoration:underline}
+.fuentes-novedad{margin-top:32px}
+.raciones{padding-bottom:56px}
+.fin-pagina{padding-bottom:64px}

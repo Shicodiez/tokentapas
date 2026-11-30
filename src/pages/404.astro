@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base titulo="Esta página no está en la carta" descripcion="La página que buscas no existe o ha cambiado de sitio." noindex>
-  <section class="envoltorio entrada">
-    <h1>Esto no está en la carta</h1>
-    <p>La página que buscas no existe o ha cambiado de sitio.</p>
-    <a class="boton" href="/">Volver al inicio</a>
+  <section class="cabeza-pagina facetas cuatro">
+    <div class="envoltorio">
+      <p class="grande brillo" aria-hidden="true">404</p>
+      <h1>Esto no está en la carta</h1>
+      <p class="intro">La página que buscas no existe o ha cambiado de sitio.</p>
+      <p class="botones"><a class="boton" href="/">Volver al inicio</a> <a class="boton secundario" href="/ias/">Ver la carta</a></p>
+    </div>
   </section>
 </Base>
