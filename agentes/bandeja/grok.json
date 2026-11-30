@@ -1,0 +1,144 @@
+{
+  "slug": "grok",
+  "nombre": "Grok",
+  "empresa": "xAI",
+  "web": "https://grok.com",
+  "orden": 5,
+  "descripcion": "La IA de xAI, la empresa de Elon Musk. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
+  "verificado": false,
+  "precios": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://x.ai/pricing",
+    "cita": "Prices shown do not include applicable taxes or fees (e.g. VAT).",
+    "planes": [
+      {
+        "nombre": "Plus",
+        "precio_mes": 8,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "Incluye acceso a la API de Grok y a Cursor"
+      },
+      {
+        "nombre": "Premium",
+        "precio_mes": 30,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "4 veces más uso que Plus"
+      },
+      {
+        "nombre": "Super",
+        "precio_mes": 100,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "15 veces más uso que Plus"
+      },
+      {
+        "nombre": "Ultra",
+        "precio_mes": 200,
+        "moneda": "USD",
+        "impuestos_incluidos": false,
+        "nota": "50 veces más uso que Plus"
+      }
+    ]
+  },
+  "plan_gratis": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://x.ai/legal/faq",
+    "cita": "Depending on your location, limited free access and paid subscription plans with full features of Grok unlocked are available.",
+    "resumen": "Grok tiene una versión gratuita con acceso limitado, y también planes de pago con todas las funciones.",
+    "limites": [
+      "Peticiones de chat limitadas",
+      "Peticiones de agentes limitadas"
+    ]
+  },
+  "ofertas": [
+    {
+      "titulo": "Black Friday: paga 1 mes y llévate 1 gratis",
+      "detalle": "Oferta de Black Friday en la suscripción de Grok.",
+      "hasta": null,
+      "enlace": "https://grok.com/plans",
+      "afiliado": false,
+      "fuente": "https://grok.com/plans",
+      "cita": "Black Friday: Pay for 1 month, get 1 free"
+    },
+    {
+      "titulo": "Oferta de Black Friday en Premium",
+      "detalle": "Premium por 30 $ durante 2 meses; después 30 $ al mes.",
+      "hasta": null,
+      "enlace": "https://grok.com/plans",
+      "afiliado": false,
+      "fuente": "https://grok.com/plans",
+      "cita": "Black friday deal $30 $ 3 0 /2 months Then $30 monthly Claim offer"
+    }
+  ],
+  "privacidad": {
+    "actualizado": "2026-11-30",
+    "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
+    "cita": "Please note you can object to our use of your information to train our models in your settings.",
+    "resumen": "Grok puede usar tus conversaciones para entrenar sus modelos, pero puedes oponerte en los ajustes. Para usuarios de Europa hay información adicional sobre tus derechos.",
+    "puntos": [
+      "Puedes oponerte a que usen tu información para entrenar los modelos desde los ajustes",
+      "Puedes pedir acceso, corrección, actualización o borrado de tus datos personales",
+      "Puedes pedir que se limiten o se transfieran tus datos",
+      "Puedes retirar tu consentimiento en cualquier momento",
+      "Puedes reclamar ante una autoridad de protección de datos"
+    ]
+  },
+  "historico_precios": [],
+  "_meta": {
+    "agente": "explorador",
+    "estado": "ok",
+    "revisado": "2026-11-30T14:30:15.391Z",
+    "fecha": "2026-11-30",
+    "paginas": [
+      {
+        "url": "https://grok.com",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 311,
+        "motivo": null
+      },
+      {
+        "url": "https://x.ai/pricing",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 6685,
+        "motivo": null
+      },
+      {
+        "url": "https://x.ai/legal/europe-privacy-policy-addendum",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 10026,
+        "motivo": null
+      },
+      {
+        "url": "https://x.ai/legal/privacy-policy",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 27609,
+        "motivo": null
+      },
+      {
+        "url": "https://x.ai/legal/faq",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 18776,
+        "motivo": null
+      },
+      {
+        "url": "https://grok.com/plans",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 1560,
+        "motivo": null
+      }
+    ],
+    "avisos": [
+      "En la página de precios de Grok no aparece el precio del plan anual; solo se muestran los precios mensuales.",
+      "La oferta de Black Friday no indica una fecha de fin, así que se deja sin fecha.",
+      "No se incluyen los planes Teams ni Enterprise ni los precios de la API, tal como se pidió.",
+      "Precios: Free es gratis pero la cita no dice que sea gratis (se descarta el plan)"
+    ]
+  }
+}
