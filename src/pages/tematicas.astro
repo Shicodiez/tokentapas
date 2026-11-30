@@ -7,6 +7,11 @@ import { tematicas } from '../lib/data';
     <h1>Una IA para cada cosa</h1>
     <p>Aparte de las diez de la carta, hay IAs que hacen una sola cosa y la hacen muy bien. Aquí las tienes por temas, con una frase de para qué sirve cada una.</p>
   </section>
+  <nav class="envoltorio" aria-label="Temáticas">
+    <ul class="placas">
+      {tematicas.map((t, i) => <li><a class={`placa p${i % 4}`} href={`#${t.slug}`}>{t.nombre}</a></li>)}
+    </ul>
+  </nav>
   {tematicas.map((t) => (
     <section class="envoltorio lectura" id={t.slug} aria-labelledby={`t-${t.slug}`}>
       <h2 id={`t-${t.slug}`}>{t.nombre}</h2>

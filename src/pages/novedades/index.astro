@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { novedades, fecha } from '../../lib/data';
+import { novedades, fecha, fechaCorta } from '../../lib/data';
 ---
 <Base titulo="Novedades de la IA, contadas fácil y con fuentes" descripcion="Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, cambios de precio y funciones nuevas, contado en pocas líneas y con enlace a la fuente.">
   <section class="envoltorio entrada lectura">
@@ -9,8 +9,11 @@ import { novedades, fecha } from '../../lib/data';
     <p>Lo que cambia en el mundo de la IA, en pocas líneas y con el enlace a la fuente original.</p>
     <AvisoIA texto="Las novedades se escriben con ayuda de IA y se comprueban con las fuentes oficiales." />
     {novedades.length ? (
-      <ul class="novedades">{novedades.map((n) => (
-        <li class="con-imagen"><a class="miniatura" href={`/novedades/${n.slug}/`} tabindex="-1" aria-hidden="true"><img src={`/novedades/${n.slug}/imagen.png`} alt="" width="240" height="126" loading="lazy" /></a><div><time datetime={n.fecha}>{fecha(n.fecha)}</time><br /><a href={`/novedades/${n.slug}/`}>{n.titulo}</a><br />{n.resumen}</div></li>
+      <ul class="comandas con-imagen">{novedades.map((n) => (
+        <li><a href={`/novedades/${n.slug}/`}>
+          <img class="miniatura" src={`/novedades/${n.slug}/imagen.png`} alt="" width="240" height="126" loading="lazy" />
+          <span><span class="mano fecha-comanda"><time datetime={n.fecha}>{fecha(n.fecha)}</time></span><br /><strong>{n.titulo}</strong><br /><span class="comanda-resumen">{n.resumen}</span></span>
+        </a></li>
       ))}</ul>
     ) : <p class="vacio">Todavía no hay novedades publicadas.</p>}
   </section>

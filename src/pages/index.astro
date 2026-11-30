@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Pizarra from '../components/Pizarra.astro';
 import AvisoIA from '../components/AvisoIA.astro';
-import { ias, novedades, tematicas, fecha, tapaDelDia, trucos, masBarata, gratisDeVerdad, ofertaDelDia, dinero, iaPorSlug } from '../lib/data';
+import { ias, novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, masBarata, gratisDeVerdad, ofertaDelDia, dinero, iaPorSlug } from '../lib/data';
 const ultimas = novedades.slice(0, 5);
 // Trucos de la casa: el más reciente grande y 4 más al lado. Solo si hay trucos en data/trucos.json.
 const [trucoDia, ...otrosTrucos] = trucos.slice(0, 5);
@@ -83,8 +83,10 @@ const hayCazuelas = barata || gratis || oferta;
     </section>
   )}
 
+  <section class="pared">
+   <div class="envoltorio pared-fila">
   {tapaDelDia && (
-    <section class="envoltorio bloque-portada" aria-labelledby="t-tapa">
+    <div class="pared-tapa" aria-labelledby="t-tapa">
       <div class="tapa-sombra"><div class="tapa">
         <p class="tapa-rotulo">La tapa del día</p>
         <h2 id="t-tapa">{tapaDelDia.titulo}</h2>
@@ -93,25 +95,30 @@ const hayCazuelas = barata || gratis || oferta;
         {tapaDelDia.enlace && <p><a href={tapaDelDia.enlace} rel="noopener nofollow" target="_blank">Probarlo</a></p>}
         {tapaDelDia.fuentes.length > 0 && <p class="fuente">Servida el {fecha(tapaDelDia.fecha)}. Fuente: {tapaDelDia.fuentes.map((f, i) => <>{i > 0 && ', '}<a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></>)}</p>}
       </div></div>
-    </section>
+    </div>
   )}
 
-  <section class="envoltorio bloque-portada lectura" aria-labelledby="t-nov">
+  <div class="pared-nov" aria-labelledby="t-nov">
     <h2 id="t-nov">Se comenta en la barra</h2>
     {ultimas.length ? (
-      <ul class="novedades">
-        {ultimas.map((n) => (
-          <li><time datetime={n.fecha}>{fecha(n.fecha)}</time><br /><a href={`/novedades/${n.slug}/`}>{n.titulo}</a><br />{n.resumen}</li>
+      <ul class="comandas">
+        {ultimas.map((n, i) => (
+          <li><a href={`/novedades/${n.slug}/`}>
+            <span class={`comanda-fecha mano c${i % 3}`}>Comanda<br /><time datetime={n.fecha}>{fechaCorta(n.fecha)}</time></span>
+            <span><strong>{n.titulo}</strong><br /><span class="comanda-resumen">{n.resumen}</span></span>
+          </a></li>
         ))}
       </ul>
     ) : <p class="vacio">Todavía no hay novedades publicadas. La primera saldrá en cuanto haya algo que merezca la pena contar.</p>}
-    <p><a href="/novedades/">Todas las novedades</a></p>
+    <p><a class="enlace-fuerte" href="/novedades/">Todas las novedades</a></p>
+  </div>
+   </div>
   </section>
 
   <section class="envoltorio bloque-portada" aria-labelledby="t-tem">
     <h2 id="t-tem">¿Te apetece algo concreto?</h2>
-    <ul class="azulejos">
-      {tematicas.map((t) => <li><a href={`/tematicas/#${t.slug}`}>{t.nombre}</a></li>)}
+    <ul class="placas">
+      {tematicas.map((t, i) => <li><a class={`placa p${i % 4}`} href={`/tematicas/#${t.slug}`}>{t.nombre}</a></li>)}
     </ul>
   </section>
 </Base>

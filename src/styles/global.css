@@ -151,7 +151,37 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .tapa .fuente{font-family:var(--texto);font-size:.85rem;color:#5C6166;line-height:1.4}
 
 
-/* Temáticas: cada una con su azulejo */
+/* Pared de la portada: tapa del día y novedades (comandas) */
+.pared{padding:64px 0;background:conic-gradient(from 30deg at 20% 30%,#2A1F18 0 60deg,#1B1410 0 140deg,#33251B 0 220deg,#211812 0 300deg,#2C2017 0) 0 0/180px 140px,var(--barra)}
+.pared-fila{display:flex;flex-wrap:wrap;gap:44px;align-items:flex-start}
+.pared-tapa{flex:1 1 360px;min-width:0}
+.pared-tapa .tapa-sombra{margin-left:0}
+.pared-nov{flex:1.4 1 440px;min-width:0}
+.pared-nov h2{margin-top:0}
+.comandas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.comandas a{display:flex;gap:18px;align-items:center;text-decoration:none;color:var(--crema);background:var(--mesa);border:1px solid rgba(255,180,94,.27);border-radius:14px;padding:14px 18px}
+.comandas a:hover{border-color:var(--ambar);color:var(--crema)}
+.comandas strong{font-size:1.1rem;line-height:1.3}
+.comanda-resumen{color:var(--gris)}
+.comanda-fecha{flex:none;font-size:.95rem;background:var(--ambar);color:var(--barra);border-radius:10px;padding:8px 10px;text-align:center;line-height:1.15}
+.comanda-fecha.c1{background:var(--cobre)}.comanda-fecha.c2{background:var(--oliva-claro)}
+.comandas.con-imagen .miniatura{flex:0 0 auto;width:180px;height:auto;border-radius:8px}
+.fecha-comanda{color:var(--ambar)}
+@media (max-width:560px){.comandas.con-imagen a{flex-direction:column;align-items:flex-start}.comandas.con-imagen .miniatura{width:100%}}
+.enlace-fuerte{font-weight:700}
+.pared-nov > p{margin-top:16px}
+.tapa .aviso-ia,.tapa .aviso-ia a{color:#5C6166}
+.tapa-sombra{filter:drop-shadow(0 0 30px rgba(255,138,42,.25)) drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+
+/* Temáticas: placas con la esquina cortada, como las facetas de la pared */
+.placas{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.placa{min-height:104px;display:flex;align-items:flex-end;padding:18px 20px;clip-path:polygon(0 0,88% 0,100% 22%,100% 100%,0 100%);font-family:var(--titulos);font-weight:800;font-size:1.25rem;line-height:1.15;text-decoration:none;color:var(--barra);background:linear-gradient(135deg,var(--cobre),var(--terracota))}
+.placa.p1{background:linear-gradient(135deg,var(--oliva-claro),#5F7230)}
+.placa.p2{background:linear-gradient(135deg,var(--ambar-claro),var(--ambar))}
+.placa.p3{background:linear-gradient(135deg,#5A3B28,#33251B);color:var(--ambar-claro)}
+.placa:hover{color:var(--barra);filter:brightness(1.1)}.placa.p3:hover{color:var(--ambar-claro)}
+
+/* (antiguo) Temáticas: cada una con su azulejo */
 .azulejos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
 .azulejos a{display:flex;align-items:center;gap:14px;min-height:64px;color:var(--tinta);font-weight:700;text-decoration:none}
 .azulejos a::before{content:"";flex:none;width:44px;height:44px;border:1px solid var(--linea);background:
