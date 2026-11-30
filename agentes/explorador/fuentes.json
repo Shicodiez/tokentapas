@@ -38,18 +38,26 @@
   "perplexity": {
     "hosts": ["perplexity.ai"],
     "paginas": {
-      "precios": ["https://www.perplexity.ai/pro", "https://www.perplexity.ai/"],
-      "plan_gratis": ["https://www.perplexity.ai/"],
+      "precios": [
+        "https://www.perplexity.ai/pro",
+        "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
+      ],
+      "plan_gratis": [
+        "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
+      ],
       "ofertas": ["https://www.perplexity.ai/pro"],
-      "privacidad": ["https://www.perplexity.ai/hub/legal/privacy-policy"]
+      "privacidad": [
+        "https://www.perplexity.ai/hub/legal/privacy-policy",
+        "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data"
+      ]
     }
   },
   "deepseek": {
     "hosts": ["deepseek.com", "chat.deepseek.com", "api-docs.deepseek.com", "cdn.deepseek.com"],
     "paginas": {
-      "precios": ["https://api-docs.deepseek.com/quick_start/pricing", "https://chat.deepseek.com/"],
-      "plan_gratis": ["https://chat.deepseek.com/"],
-      "ofertas": ["https://chat.deepseek.com/"],
+      "precios": ["https://www.deepseek.com/en/download/"],
+      "plan_gratis": ["https://www.deepseek.com/en/download/"],
+      "ofertas": [],
       "privacidad": ["https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"]
     }
   },
@@ -63,10 +71,10 @@
     }
   },
   "meta-ai": {
-    "hosts": ["meta.ai", "meta.com", "about.meta.com", "facebook.com"],
+    "hosts": ["meta.ai", "meta.com", "about.meta.com", "facebook.com", "about.fb.com", "fb.com"],
     "paginas": {
-      "precios": ["https://www.meta.ai/", "https://about.meta.com/technologies/meta-ai/"],
-      "plan_gratis": ["https://www.meta.ai/"],
+      "precios": ["https://about.fb.com/news/2026/09/introducing-meta-one/"],
+      "plan_gratis": ["https://about.fb.com/news/2026/09/introducing-meta-one/"],
       "ofertas": [],
       "privacidad": ["https://www.facebook.com/privacy/policy/"]
     }
@@ -74,19 +82,29 @@
   "qwen": {
     "hosts": ["qwen.ai", "chat.qwen.ai", "alibabacloud.com", "qwenlm.github.io"],
     "paginas": {
-      "precios": ["https://chat.qwen.ai/", "https://www.alibabacloud.com/help/en/model-studio/models"],
-      "plan_gratis": ["https://chat.qwen.ai/"],
+      "precios": ["https://qwen.ai/"],
+      "plan_gratis": ["https://qwen.ai/"],
       "ofertas": [],
-      "privacidad": ["https://www.alibabacloud.com/help/en/legal/latest/privacy-policy"]
+      "privacidad": [
+        "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+        "https://www.alibabacloud.com/help/en/legal/latest/privacy-policy"
+      ]
     }
   },
   "kimi": {
-    "hosts": ["kimi.com", "platform.moonshot.ai", "moonshot.ai"],
+    "hosts": ["kimi.ai", "kimi.com", "platform.moonshot.ai", "moonshot.ai"],
     "paginas": {
-      "precios": ["https://www.kimi.com/", "https://platform.moonshot.ai/docs/pricing"],
-      "plan_gratis": ["https://www.kimi.com/"],
-      "ofertas": ["https://www.kimi.com/"],
-      "privacidad": ["https://www.kimi.com/"]
+      "precios": [
+        "https://www.kimi.ai/membership/pricing",
+        "https://www.kimi.ai/help/membership/membership-pricing"
+      ],
+      "plan_gratis": [
+        "https://www.kimi.com/en/help/membership/membership-pricing",
+        "https://www.kimi.com/help/membership/membership-pricing",
+        "https://www.kimi.ai/help/membership/membership-pricing"
+      ],
+      "ofertas": [],
+      "privacidad": ["https://www.kimi.ai/user/agreement/userPrivacy?version=v2"]
     }
   }
 }

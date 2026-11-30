@@ -427,7 +427,7 @@ async function main() {
     }
 
     const planesConPrecio = datos.precios.planes
-      .filter((p) => typeof p.precio_mes === 'number' && p.precio_mes > 0);
+      .filter((p) => typeof p.precio_mes === 'number' && p.precio_mes >= 0);
     const entrada = {
       slug: ia.slug,
       nombre: ia.nombre,

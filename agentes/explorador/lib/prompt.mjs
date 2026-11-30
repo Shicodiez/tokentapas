@@ -9,13 +9,16 @@ REGLAS QUE NO SE PUEDEN ROMPER
 1. Usa SOLO el texto de las páginas que te doy. No uses tu memoria, ni otras webs, ni lo que "suele" costar una IA. Si un dato no está claro en el texto, pon null (o [] si es una lista). Es mejor dejar un hueco que inventar.
 2. Cada plan tiene estos campos: "nombre", "precio_mes", "moneda", "impuestos_incluidos" y "nota".
    - "precio_mes": lo que cuesta pagando MES A MES. 0 = gratis. null si no está claro o si la página solo enseña el precio del año entero.
-   - "moneda": el código de 3 letras de la moneda tal cual aparece en la página ("USD", "EUR", "BRL"…). Si la página solo enseña un símbolo, usa el código que le corresponde ("$" → "USD", "€" → "EUR", "£" → "GBP"…).
-   - "impuestos_incluidos": true o false SOLO si la página lo dice claramente. Si no lo dice, null.
+   - "moneda": el código de 3 letras de la moneda tal cual aparece en la página ("USD", "EUR", "BRL"…). Si la página solo enseña un símbolo, usa el código que le corresponde ("$" → "USD", "€" → "EUR", "£" → "GBP"…). En un plan gratis (precio_mes 0), "moneda" va siempre a null.
+   - "impuestos_incluidos": true o false SOLO si la página lo dice claramente. Si no lo dice, null. En un plan gratis (precio_mes 0), "impuestos_incluidos" va siempre a null.
    - "nota": texto corto opcional (por ejemplo, el precio pagando el año entero, o si el plan incluye otras cosas). null si no hace falta.
    - Si la página solo enseña el precio del año entero, pon "precio_mes": null y escribe la cifra anual en "nota" (por ejemplo: "Pagando el año entero: 17 $/mes"). No la dividas para sacar el mensual.
-3. Solo planes mensuales para una persona que den acceso a la IA (Gratis, Plus, Pro, Premium…). NUNCA metas precios de API (por millón de tokens), de empresa, de publicidad, de móviles, gafas, almacenamiento en la nube ni de otros productos. Si el plan es un paquete que incluye otras cosas (por ejemplo, Office), dilo en la "nota". Si la página solo tiene precios de API, deja "planes": [] y avísalo.
+   - Si la IA es gratis y no tiene plan de pago (por ejemplo, DeepSeek o Qwen), devuelve un plan con "nombre": "Gratis", "precio_mes": 0, "moneda": null, "impuestos_incluidos": null, con una cita literal de una página oficial que diga que es gratis (por ejemplo, "free" o "sin cargos"). Si la página oficial dice que la app es gratis, ese es su plan, aunque no haya una tabla de precios. No cuentes pruebas gratuitas ni ofertas temporales como si fueran el plan Gratis.
+   - Aunque haya planes de pago, si la página dice que la versión normal de la IA es gratis, incluye también un plan "Gratis" a 0 con una cita literal que lo diga. Es el caso de Meta AI: el uso normal es gratis y además hay planes Meta One Core y Meta One Premium de pago.
+3. Solo planes mensuales para una persona que den acceso a la IA (Gratis, Plus, Pro, Premium…). NUNCA metas precios de API (por millón de tokens), de empresa, de publicidad, de móviles, gafas, almacenamiento en la nube ni de otros productos. La página de precios de la API es para programadores: NO es el precio de la app y no sirve para el plan Gratis ni para los planes de la persona. Si el plan es un paquete que incluye otras cosas (por ejemplo, Office), dilo en la "nota". Si la página solo tiene precios de API, deja "planes": [] y avísalo.
 4. Cada sección debe llevar "fuente": una URL EXACTA copiada de la lista de páginas que te doy (la página de donde sale el dato), y "cita": un trozo literal de esa misma página, copiado palabra por palabra, de entre 12 y 240 caracteres, sin cambiar nada y sin puntos suspensivos. Si no puedes copiar una cita literal, deja la sección en null.
    - Para los precios, la cita tiene que contener las cifras Y el símbolo o código de moneda tal como aparecen en la página (por ejemplo "Plus 20 USD al mes" o "20 €/mes"). Cada precio que des debe aparecer así en el texto; si una cifra no aparece con su moneda, pon ese "precio_mes": null.
+   - Para un plan gratis (precio_mes 0), la cita tiene que decir literalmente que es gratis (por ejemplo, "free", "gratis", "sin cargos" o "免费").
 5. Ofertas: solo las que la página anuncie como oferta o descuento vigente. "hasta" solo si la página da una fecha (formato AAAA-MM-DD); si no, null. No inventes fechas ni códigos. Si una oferta enseña su precio en cualquier moneda, guárdalo tal cual, sin convertir.
 6. Privacidad: cuenta en lenguaje sencillo si entrena con las conversaciones, si se puede desactivar, si cumple el RGPD europeo y cosas así, pero SOLO si la página lo dice.
 7. Textos en castellano sencillo, sin jerga, como para alguien que empieza.
@@ -27,7 +30,7 @@ FORMATO EXACTO DE LA RESPUESTA
     "fuente": "https://... o null",
     "cita": "texto literal o null",
     "planes": [
-      { "nombre": "Gratis", "precio_mes": 0, "moneda": "USD", "impuestos_incluidos": null, "nota": "opcional o null" },
+      { "nombre": "Gratis", "precio_mes": 0, "moneda": null, "impuestos_incluidos": null, "nota": "opcional o null" },
       { "nombre": "Pro", "precio_mes": 20, "moneda": "USD", "impuestos_incluidos": false, "nota": "Pagando el año entero: 17 USD/mes" }
     ]
   },
@@ -56,6 +59,10 @@ export function construirUsuario({ ia, hoy, paginas }) {
   partes.push(`Web oficial: ${ia.web}`);
   partes.push(`Fecha de hoy: ${hoy}`);
   partes.push('Precios: tal cual aparecen en las páginas, con su moneda. No conviertas monedas ni calcules impuestos.');
+  partes.push('Si la app es gratis y no tiene plan de pago, busca una página oficial que lo diga (no la de precios de la API) y devuelve un plan Gratis con precio_mes 0.');
+  if (ia.slug === 'meta-ai') {
+    partes.push('Para Meta AI, incluye el plan Gratis (uso normal) y los planes de pago Meta One Core y Meta One Premium. No incluyas Instagram Plus, WhatsApp Plus ni Facebook Plus como planes de Meta AI.');
+  }
   partes.push('');
   partes.push('PÁGINAS OFICIALES QUE PUEDES USAR COMO "fuente" (copia la URL tal cual):');
   for (const pagina of paginas) partes.push(`- ${pagina.url}`);

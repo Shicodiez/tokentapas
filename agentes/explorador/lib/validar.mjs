@@ -164,6 +164,9 @@ function citaValida(cita, texto) {
   return normalizar(texto).includes(c);
 }
 
+const GRATIS = /\bfree\b|\bgratis\b|\bgratuit[oa]s?\b|\bsin cargos?\b|\bsin coste\b|\bsin costo\b|\bno cost\b|\bfree of charge\b|免费|kostenlos/i;
+const GRATIS_NEGADO = /\b(?:not|isn'?t|no|nunca)\s+(?:free|gratis|gratuito|gratuita)\b|\bno\s+es\s+gratis\b|不是[^。]{0,12}免费|并非[^。]{0,12}免费|不免费|非免费/i;
+
 export function validarSalida({ salida, paginas, hoy }) {
   const problemas = [];
   const avisos = [];
@@ -208,6 +211,10 @@ export function validarSalida({ salida, paginas, hoy }) {
       const impuestos = typeof plan?.impuestos_incluidos === 'boolean' ? plan.impuestos_incluidos : null;
       const nota = limpiar(plan?.nota, 220);
 
+      let nombreSalida = nombre;
+      let monedaSalida = moneda;
+      let impuestosSalida = impuestos;
+
       if (precio !== null && precio > 0) {
         if (!moneda) {
           problemas.push(`Precios: ${nombre} no indica una moneda válida, se deja null`);
@@ -218,14 +225,25 @@ export function validarSalida({ salida, paginas, hoy }) {
           );
           precio = null;
         }
+      } else if (precio === 0) {
+        if (!GRATIS.test(String(bruto.precios.cita ?? '')) || GRATIS_NEGADO.test(String(bruto.precios.cita ?? ''))) {
+          problemas.push(
+            `Precios: ${nombre} es gratis pero la cita no dice que sea gratis (se descarta el plan)`,
+          );
+          vistos.add(clave);
+          continue;
+        }
+        monedaSalida = null;
+        impuestosSalida = null;
+        if (/^(free|gratis|gratuito|freeplan|plangratis)$/.test(clave)) nombreSalida = 'Gratis';
       }
 
       vistos.add(clave);
       precios.planes.push({
-        nombre,
+        nombre: nombreSalida,
         precio_mes: precio,
-        moneda,
-        impuestos_incluidos: impuestos,
+        moneda: monedaSalida,
+        impuestos_incluidos: impuestosSalida,
         nota: nota ?? undefined,
       });
     }

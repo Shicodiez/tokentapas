@@ -166,6 +166,7 @@ async function preparar() {
         estado: 'fallo',
         verificado: false,
         aplicado: false,
+        cambia: false,
         cambios: [],
         secciones: {},
         motivos: ['el archivo de la bandeja no se puede leer'],
@@ -180,6 +181,7 @@ async function preparar() {
         estado: 'fallo',
         verificado: false,
         aplicado: false,
+        cambia: false,
         cambios: [],
         secciones: {},
         motivos: [`el slug de la bandeja (${bandeja.slug}) no coincide con el nombre del archivo`],
@@ -218,13 +220,16 @@ async function preparar() {
       );
     }
 
+    const cambia = Boolean(resultado.propuesta) && (!actual || estable(actual) !== estable(resultado.propuesta));
+
     registro.ias.push({
       slug,
       nombre: resultado.nombre ?? bandeja.nombre ?? slug,
       estado: resultado.estado,
       verificado: resultado.verificado,
       aplicado: false,
-      cambios: [],
+      cambia,
+      cambios: cambia ? ['datos actualizados'] : [],
       secciones: resultado.secciones,
       motivos: resultado.motivos,
       avisos: resultado.avisos,
@@ -234,6 +239,7 @@ async function preparar() {
     console.log(`  ${nota}${resultado.motivos.length ? ` (${resultado.motivos.join('; ')})` : ''}`);
   }
 
+  registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
   registro.resumen = resumenDe(registro.ias);
   registro.estado = registro.ias.some((i) => i.estado !== 'fallo') ? 'ok' : (registro.ias.length > 0 ? 'fallo' : 'ok');
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
@@ -275,21 +281,27 @@ async function confirmar() {
 
     const ruta = path.join(DIR_DATOS, `${slug}.json`);
     const anterior = await leerJson(ruta, null);
-    const cambia = !anterior || estable(anterior) !== estable(propuesta);
+    const cambia = typeof entrada.cambia === 'boolean'
+      ? entrada.cambia
+      : (!anterior || estable(anterior) !== estable(propuesta));
+
+    await mkdir(DIR_DATOS, { recursive: true });
+    await writeFile(ruta, `${JSON.stringify(propuesta, null, 2)}\n`, 'utf8');
 
     if (cambia) {
-      await mkdir(DIR_DATOS, { recursive: true });
-      await writeFile(ruta, `${JSON.stringify(propuesta, null, 2)}\n`, 'utf8');
       guardadas += 1;
-      entrada.cambios.push('datos actualizados');
+      if (!Array.isArray(entrada.cambios)) entrada.cambios = [];
+      if (!entrada.cambios.includes('datos actualizados')) entrada.cambios.push('datos actualizados');
     }
 
+    entrada.cambia = cambia;
     entrada.aplicado = true;
     entrada.verificado = propuesta.verificado === true;
     porSlug.set(slug, entrada);
   }
 
   registro.ias = [...porSlug.values()];
+  registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
   registro.build = { ok: true, error: null };
 
   const algunaOk = registro.ias.some((i) => i.aplicado || i.estado !== 'fallo');
