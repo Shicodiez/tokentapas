@@ -1,0 +1,101 @@
+name: Explorador
+
+on:
+  schedule:
+    - cron: "10 5 * * *"
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Slug de una sola IA para probar (vacío = las 10)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: explorador
+  cancel-in-progress: false
+
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existe el archivo agentes/PARADA, así que el Explorador no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: agentes/explorador/package-lock.json
+
+      - name: Guardar el navegador en caché
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('agentes/explorador/package-lock.json') }}
+
+      - name: Instalar dependencias
+        if: steps.freno.outputs.parado == 'false'
+        working-directory: agentes/explorador
+        run: npm ci --no-audit --no-fund
+
+      - name: Instalar el navegador sin pantalla
+        if: steps.freno.outputs.parado == 'false'
+        working-directory: agentes/explorador
+        run: npx playwright install --with-deps chromium
+
+      - name: Revisar las webs
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          IA_SOLO: ${{ inputs.solo }}
+        run: node agentes/explorador/index.mjs
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/explorador.json ]; then
+            node -e "
+              const fs = require('fs');
+              const r = require('./agentes/registro/explorador.json');
+              const lineas = ['### Explorador', '', r.resumen, ''];
+              for (const e of r.encontrado || []) lineas.push('- **' + e.nombre + '**: ' + e.resumen);
+              if ((r.fallos || []).length) {
+                lineas.push('', '**Fallos:**');
+                for (const f of r.fallos) lineas.push('- ' + (f.slug || '?') + ': ' + f.motivo + (f.url ? ' (' + f.url + ')' : ''));
+              }
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git config user.name "Explorador TokenTapas"
+          git config user.email "explorador@tokentapas.com"
+          for carpeta in agentes/bandeja agentes/registro control; do
+            if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Explorador: revisión del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi
