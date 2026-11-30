@@ -26,6 +26,13 @@ export interface Tapa { fecha: string; titulo: string; texto: string; enlace?: s
 const tapaFiles = import.meta.glob<Tapa>('../../data/tapa-del-dia.json', { eager: true, import: 'default' });
 export const tapaDelDia: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 
+// Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
+export interface Truco { fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[] }
+const trucoFiles = import.meta.glob<Truco[]>('../../data/trucos.json', { eager: true, import: 'default' });
+export const trucos: Truco[] = [...(Object.values(trucoFiles)[0] ?? [])]
+  .filter((t) => t && t.titulo && t.fuentes?.length)
+  .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+
 import tematicasData from '../../data/tematicas.json';
 export const tematicas = tematicasData as Tematica[];
 
@@ -65,3 +72,29 @@ export function precioDesde(ia: IA): { precio: number; moneda: string | null } |
 
 export const NOTA_IMPUESTOS = 'Precios oficiales, tal cual los publica cada compañía. Los impuestos dependen de tu país.';
 export const fecha = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// «Para picar» (portada): tres cazuelas sacadas de los datos comprobados. Si no hay dato, esa cazuela no sale.
+const hoy = new Date().toISOString().slice(0, 10);
+const comprobadas = () => ias.filter((i) => i.verificado);
+export const esGratisSolo = (ia: IA) => ia.verificado && precioDesde(ia) === null && ia.precios.planes.some((x) => x.precio_mes === 0);
+export function masBarata(): { ia: IA; precio: number; moneda: string | null } | null {
+  // Solo se comparan precios en la misma moneda (dólares), para no mezclar.
+  const c = comprobadas().map((ia) => ({ ia, d: precioDesde(ia) })).filter((x) => x.d && x.d.moneda === 'USD');
+  if (!c.length) return null;
+  const m = c.reduce((a, b) => (b.d!.precio < a.d!.precio ? b : a));
+  return { ia: m.ia, precio: m.d!.precio, moneda: m.d!.moneda };
+}
+export const gratisDeVerdad = (): IA | null => comprobadas().find(esGratisSolo) ?? null;
+export function ofertaDelDia(): { ia: IA; ofertas: Oferta[] } | null {
+  for (const ia of comprobadas()) {
+    const vivas = ia.ofertas.filter((o) => !o.hasta || o.hasta >= hoy);
+    if (vivas.length) return { ia, ofertas: vivas };
+  }
+  return null;
+}
+// Fecha de la última revisión de precios (para la etiqueta de la pizarra)
+export function ultimaRevision(): string | null {
+  const f = ias.map((i) => i.precios.actualizado).filter(Boolean) as string[];
+  return f.length ? f.sort().at(-1)! : null;
+}
+export const fechaCorta = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });

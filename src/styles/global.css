@@ -43,32 +43,78 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .menu a:hover{color:var(--ambar-claro);background:var(--mesa)}
 .menu a[aria-current="page"]{background:var(--ambar);color:var(--barra)}
 
-/* LA PIZARRA: el único elemento llamativo de la web */
-.pizarra{
-  position:relative;color:var(--tiza);font-family:var(--mano);
-  background:
-    radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.07),transparent 45%),
-    radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.05),transparent 50%),
-    radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.25),transparent 60%),
-    var(--pizarra);
-  border:14px solid #6B4A2E;
-  border-image:linear-gradient(135deg,#7A5634,#5A3B22 40%,#80593A 60%,#4E321C) 1;
-  box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 0 40px rgba(0,0,0,.35);
-  padding:28px clamp(18px,4vw,44px) 24px;
-}
-.pizarra h2{font-family:var(--mano);font-weight:700;font-size:clamp(1.9rem,4.5vw,2.6rem);color:var(--tiza);margin:0 0 2px;text-shadow:0 0 1px rgba(241,239,230,.6)}
-.pizarra .sub{color:#C9C6B8;font-size:1.05rem;margin-bottom:18px}
-.carta{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:48px}
-.carta li{break-inside:avoid;margin-bottom:6px}
-.carta a{display:flex;align-items:baseline;gap:8px;min-height:44px;color:var(--tiza);text-decoration:none;font-size:1.35rem}
-.carta .nombre{white-space:nowrap}
-.carta .puntos{flex:1;border-bottom:2px dotted rgba(241,239,230,.45);transform:translateY(-6px)}
-.carta .precio{white-space:nowrap;color:var(--albero);font-weight:700}
-.carta .precio.duda{color:#B9B6A8;font-weight:400;font-size:1.05rem}
+/* LA PIZARRA: carta oscura sobre una tabla de madera iluminada por detrás */
+.madera{background:repeating-linear-gradient(92deg,#7A4E2C 0 7px,#6B4423 7px 15px,#83552F 15px 19px,#5E3B1E 19px 30px)}
+.tabla{position:relative;padding:14px;border-radius:18px;background:repeating-linear-gradient(92deg,#7A4E2C 0 7px,#6B4423 7px 15px,#83552F 15px 19px,#5E3B1E 19px 30px);box-shadow:0 0 60px rgba(255,138,42,.33),0 30px 60px rgba(0,0,0,.65)}
+.pegatina{position:absolute;top:-16px;right:28px;z-index:1;margin:0;background:var(--oliva);color:#FFF4E6;font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px;transform:rotate(4deg)}
+.pizarra{position:relative;color:var(--tiza);font-family:var(--mano);border-radius:10px;
+  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 50%),var(--pizarra);
+  padding:26px clamp(18px,3.5vw,32px) 20px}
+.pizarra h2{font-family:var(--mano);font-weight:700;font-size:clamp(2rem,4.5vw,2.6rem);color:var(--ambar-claro);margin:0 0 2px;letter-spacing:0}
+.pizarra .sub{font-family:var(--texto);color:var(--gris);font-size:1rem;margin-bottom:14px}
+.carta{list-style:none;margin:0;padding:0}
+.carta li{border-bottom:1px dashed rgba(245,233,216,.2)}
+.carta li:last-child{border-bottom:0}
+.carta a{display:flex;align-items:baseline;gap:8px;min-height:48px;padding:6px 0;color:var(--tiza);text-decoration:none;font-size:1.45rem}
+.carta .nombre{white-space:nowrap;font-weight:700}
+.carta .puntos{flex:1}
+.carta .precio{white-space:nowrap;color:var(--ambar);font-weight:700}
+.carta .precio.gratis{font-family:var(--texto);font-size:1rem;background:var(--oliva);color:#FFF4E6;border-radius:999px;padding:3px 14px}
 .carta a:hover .nombre{text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px}
-.pizarra .nota{margin:16px 0 0;color:#C9C6B8;font-size:1rem;border-top:1px dashed rgba(241,239,230,.25);padding-top:10px}
-.pizarra.pequena{max-width:420px;padding:18px 22px}
-.pizarra.pequena .carta{columns:1}
+.pizarra .nota{font-family:var(--texto);margin:12px 0 0;color:var(--gris);font-size:.9rem}
+.tabla.pequena{max-width:440px}
+@media (min-width:900px){.tabla:not(.pequena) .carta{columns:2 260px;column-gap:40px}.tabla:not(.pequena) .carta li{break-inside:avoid}}
+.portada-pizarra .tabla .carta{columns:1}
+
+/* Trucos de la casa (lo primero de la portada) */
+.mano{font-family:var(--mano);font-weight:700}
+.trucos{background:radial-gradient(ellipse at 20% 0%,rgba(255,138,42,.19),transparent 60%),var(--barra);padding:32px 0 26px}
+.trucos h2{margin:0 0 18px}
+.trucos h2 .mano{font-size:.7em;color:var(--ambar);letter-spacing:0}
+.trucos-fila{display:flex;flex-wrap:wrap;gap:16px}
+.truco-dia{flex:1.6 1 420px;min-width:0;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:26px;border-radius:20px;text-decoration:none;color:var(--barra);background:linear-gradient(135deg,var(--ambar-claro),var(--cobre) 70%,var(--terracota));box-shadow:0 0 40px rgba(255,138,42,.33)}
+.truco-dia:hover{color:var(--barra);transform:translateY(-2px)}
+.truco-etiqueta{align-self:flex-start;margin-bottom:auto;background:var(--barra);color:var(--ambar);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.truco-titulo{font-family:var(--titulos);font-weight:800;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.05;letter-spacing:-.02em}
+.truco-texto{max-width:46ch}
+.trucos-mini{flex:1 1 360px;min-width:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:520px){.trucos-mini{grid-template-columns:1fr}}
+.trucos-mini a{height:100%;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--mesa);border:1px solid rgba(255,180,94,.27);text-decoration:none;color:var(--crema)}
+.trucos-mini a:hover{border-color:var(--ambar);color:var(--crema)}
+.trucos-mini strong{line-height:1.25;font-size:1rem}
+.trucos-mini .mano{color:var(--ambar);margin-top:auto}
+.chapa{align-self:flex-start;color:var(--barra);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--ambar)}
+.chapa.c0{background:var(--oliva-claro)}.chapa.c2{background:var(--crema)}.chapa.c3{background:var(--cobre)}
+.trucos .aviso-ia{margin:14px 0 0}
+
+/* Entrada de la portada: titular grande y pizarra, delante de la pared de facetas */
+.facetas{background:radial-gradient(ellipse at 75% 40%,rgba(255,138,42,.25),transparent 55%),linear-gradient(135deg,transparent 0 48%,rgba(0,0,0,.33) 48% 52%,transparent 52%) 0 0/90px 90px,linear-gradient(45deg,#3B2A1E 0 25%,#2A1E15 25% 50%,#46311F 50% 75%,#241A13 75%) 0 0/90px 90px}
+.portada-entrada{padding:56px 0 64px}
+.portada-fila{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.portada-texto{flex:1 1 400px;min-width:0}
+.portada-pizarra{flex:1 1 420px;min-width:0;transform:rotate(1deg)}
+.antetitulo{margin:0 0 12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--oliva-claro)}
+.portada-texto h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.92;margin:0}
+.portada-texto h1 .mano{color:var(--ambar);letter-spacing:0}
+.entradilla{margin:24px 0 28px;font-size:1.15rem;max-width:32ch;color:#D9C8B2}
+.botones{display:flex;gap:12px;flex-wrap:wrap}
+.boton.secundario{background:transparent;border:2px solid var(--crema);color:var(--crema);box-shadow:none}
+.boton.secundario:hover{background:var(--crema);color:var(--barra)}
+
+/* Para picar: tres cazuelas de barro sobre un listón de madera */
+.para-picar{background:linear-gradient(var(--barra),var(--papel));padding-top:56px}
+.para-picar h2{margin:0 0 4px}
+.sub-seccion{color:var(--gris);margin:0 0 30px}
+.cazuelas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;justify-items:center}
+.cazuela{width:250px;height:250px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;color:#FFF4E6;padding:30px;
+  background:radial-gradient(circle at 50% 46%,#8E3E1E 0 54%,#C2643A 55% 63%,#A24A24 64% 72%,#7A3418 73%);box-shadow:0 18px 30px rgba(0,0,0,.55),inset 0 -8px 16px rgba(0,0,0,.27)}
+.cazuela:hover{color:#FFF4E6;transform:translateY(-3px)}
+.caz-rotulo{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;color:var(--ambar-claro)}
+.caz-rotulo.oliva{color:#D4E08A}
+.caz-nombre{font-family:var(--titulos);font-weight:800;font-size:1.9rem;line-height:1.05}
+.cazuela .mano{font-size:1.15rem;line-height:1.2}
+.liston{height:26px;margin-top:-4px;box-shadow:0 10px 20px rgba(0,0,0,.55)}
+@media (prefers-reduced-motion:no-preference){.truco-dia,.cazuela{transition:transform .15s}}
 
 /* Portada */
 .entrada{padding-top:40px;padding-bottom:24px}
@@ -139,16 +185,11 @@ td.num,th.num{text-align:right}
 .etiqueta{font-size:.85rem;padding:1px 8px;border-radius:3px;background:#EEF0E6;color:#3E4A1E;margin-left:6px;white-space:nowrap}
 .etiqueta.pago{background:#F6E3E4;color:var(--vermut)}
 
-/* Toques de bar modernos: cinta de arriba, tira LED y suelo hidráulico del pie */
+/* Toques de bar modernos: cinta de arriba y tiras LED (el mosaico del pie se quitó el 30 nov a petición de Sergio) */
 .cinta{background:var(--terracota);color:#FFF4E6;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;display:flex;justify-content:center;gap:6px 28px;flex-wrap:wrap;margin:0;list-style:none}
 .led{height:3px;background:var(--ambar);box-shadow:0 0 10px #FF9A3C,0 0 30px #FF8A2A,0 0 60px rgba(255,138,42,.4)}
 .brillo{text-shadow:0 0 6px var(--ambar),0 0 22px rgba(255,138,42,.6)}
-.zocalo{margin-top:64px;height:56px;background:
-  radial-gradient(circle,var(--terracota) 0 6px,transparent 7px) 0 0/56px 56px,
-  radial-gradient(circle at 0 0,var(--crema) 0 16px,transparent 17px) 0 0/56px 56px,
-  radial-gradient(circle at 100% 100%,var(--crema) 0 16px,transparent 17px) 0 0/56px 56px,
-  radial-gradient(circle at 100% 0,var(--oliva) 0 10px,transparent 11px) 0 0/56px 56px,
-  radial-gradient(circle at 0 100%,var(--oliva) 0 10px,transparent 11px) 0 0/56px 56px,var(--mesa)}
+.led-pie{margin-top:64px}
 
 /* Pie */
 .pie{background:#0F0C0A;padding:32px 0 48px;color:var(--gris);font-size:.95rem}

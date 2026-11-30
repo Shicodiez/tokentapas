@@ -97,5 +97,26 @@ Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, u
 ```
 Si un día no hay nada que de verdad lo merezca, se deja la del día anterior. Si el archivo no existe, la sección no aparece.
 
+## 5. `data/trucos.json` — Trucos de la casa (lo primero de la portada)
+Trucos prácticos para sacar más partido a las IAs: Skills, GPTs, Gems, GitHub, agentes… Cosas que una persona normal pueda hacer, explicadas fácil. Sale una lista; el más reciente es «el truco del día» (grande) y los 4 siguientes van al lado.
+```json
+[
+  {
+    "fecha": "2026-12-02",
+    "titulo": "Título corto que diga qué consigues",
+    "texto": "Una o dos frases sencillas: qué es y para qué te sirve.",
+    "categoria": "Skills",
+    "dificultad": "Fácil",
+    "ia": "claude",
+    "enlace": "https://… (guía oficial o dónde hacerlo; null si no hay)",
+    "fuentes": ["https://… (al menos una, oficial)"]
+  }
+]
+```
+- `categoria`: `Skills`, `GPTs`, `Gems`, `GitHub`, `Agentes`, `Proyectos`, `Conectores` u `Otro`.
+- `dificultad`: `Fácil`, `Medio` o `Avanzado`.
+- `ia`: el `slug` de la IA (opcional; vacío si vale para varias).
+- Nada inventado: cada truco sale de una fuente oficial (ayuda, blog o GitHub de la compañía) y se cuenta con palabras propias. Si el archivo no existe o está vacío, la sección no aparece.
+
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).

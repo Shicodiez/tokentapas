@@ -2,18 +2,86 @@
 import Base from '../layouts/Base.astro';
 import Pizarra from '../components/Pizarra.astro';
 import AvisoIA from '../components/AvisoIA.astro';
-import { ias, novedades, tematicas, fecha, tapaDelDia } from '../lib/data';
+import { ias, novedades, tematicas, fecha, tapaDelDia, trucos, masBarata, gratisDeVerdad, ofertaDelDia, dinero, iaPorSlug } from '../lib/data';
 const ultimas = novedades.slice(0, 5);
+// Trucos de la casa: el más reciente grande y 4 más al lado. Solo si hay trucos en data/trucos.json.
+const [trucoDia, ...otrosTrucos] = trucos.slice(0, 5);
+const nombreIA = (s?: string | null) => (s ? iaPorSlug(s)?.nombre : undefined);
+// Para picar: tres cazuelas con datos comprobados (la que no tenga dato, no sale).
+const barata = masBarata();
+const gratis = gratisDeVerdad();
+const oferta = ofertaDelDia();
+const hayCazuelas = barata || gratis || oferta;
 ---
-<Base titulo="TokenTapas: lo que cuesta de verdad cada IA, al mes" descripcion="Precios oficiales de ChatGPT, Claude, Gemini y otras siete IAs, qué dan gratis, ofertas y novedades. Explicado fácil y con la fuente de cada dato.">
-  <section class="envoltorio entrada">
-    <h1>La IA, en raciones pequeñas</h1>
-    <p>Cada día miramos cuánto cuestan las IAs, qué dan gratis y qué ha cambiado. Te lo contamos corto y claro, sin humo.</p>
-  </section>
+<Base titulo="TokenTapas: lo que cuesta de verdad cada IA, al mes" descripcion="Precios oficiales de ChatGPT, Claude, Gemini y otras siete IAs, qué dan gratis, ofertas, trucos y novedades. Explicado fácil y con la fuente de cada dato.">
 
-  <section class="envoltorio" aria-label="Carta de precios">
-    <Pizarra ias={ias} />
+  {trucoDia && (
+    <section class="trucos" aria-labelledby="t-trucos">
+      <div class="envoltorio">
+        <h2 id="t-trucos">Trucos de la casa <span class="brillo mano">recién salidos</span></h2>
+        <div class="trucos-fila">
+          <a class="truco-dia" href={trucoDia.enlace ?? trucoDia.fuentes[0]} rel="noopener nofollow" target="_blank">
+            <span class="truco-etiqueta">Truco del día · {trucoDia.categoria}</span>
+            <span class="truco-titulo">{trucoDia.titulo}</span>
+            <span class="truco-texto">{trucoDia.texto}</span>
+            <span class="mano">{trucoDia.dificultad}{nombreIA(trucoDia.ia) && ` · ${nombreIA(trucoDia.ia)}`}</span>
+          </a>
+          {otrosTrucos.length > 0 && (
+            <ul class="trucos-mini">
+              {otrosTrucos.map((t, i) => (
+                <li><a href={t.enlace ?? t.fuentes[0]} rel="noopener nofollow" target="_blank">
+                  <span class={`chapa c${i % 4}`}>{t.categoria}</span>
+                  <strong>{t.titulo}</strong>
+                  <span class="mano">{t.dificultad}</span>
+                </a></li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <p class="aviso-ia">Trucos sacados de las guías oficiales de cada compañía y contados con ayuda de IA. <a href="/legal/aviso-legal/#ia">Cómo lo hacemos</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="portada-entrada facetas" aria-label="Bienvenida y carta de precios">
+    <div class="envoltorio portada-fila">
+      <div class="portada-texto">
+        <p class="antetitulo">Bar de IAs · abierto cada día</p>
+        <h1>La IA,<br />en <span class="brillo mano">raciones</span><br />pequeñas.</h1>
+        <p class="entradilla">Cada mañana miramos cuánto cuestan las IAs, qué dan gratis y qué ha cambiado. Corto, claro y sin humo.</p>
+        <p class="botones"><a class="boton" href="/ias/">Ver la carta entera</a> <a class="boton secundario" href="/tematicas/">¿Para qué la quieres?</a></p>
+      </div>
+      <div class="portada-pizarra"><Pizarra ias={ias} /></div>
+    </div>
   </section>
+  <div class="led" aria-hidden="true"></div>
+
+  {hayCazuelas && (
+    <section class="para-picar" aria-labelledby="t-picar">
+      <div class="envoltorio">
+        <h2 id="t-picar">Para picar</h2>
+        <p class="sub-seccion">Lo más jugoso de hoy, en cazuelitas.</p>
+        <ul class="cazuelas">
+          {barata && <li><a class="cazuela" href={`/ia/${barata.ia.slug}/`}>
+            <span class="caz-rotulo">La más barata</span>
+            <span class="caz-nombre">{barata.ia.nombre}</span>
+            <span class="mano">{dinero(barata.precio, barata.moneda)} al mes</span>
+          </a></li>}
+          {gratis && <li><a class="cazuela" href={`/ia/${gratis.slug}/`}>
+            <span class="caz-rotulo oliva">Gratis de verdad</span>
+            <span class="caz-nombre">{gratis.nombre}</span>
+            <span class="mano">sin plan de pago</span>
+          </a></li>}
+          {oferta && <li><a class="cazuela" href={`/ia/${oferta.ia.slug}/`}>
+            <span class="caz-rotulo">Oferta del día</span>
+            <span class="caz-nombre">{oferta.ia.nombre}</span>
+            <span class="mano">{oferta.ofertas.length === 1 ? oferta.ofertas[0].titulo : `${oferta.ofertas.length} ofertas ahora`}</span>
+          </a></li>}
+        </ul>
+      </div>
+      <div class="madera liston" aria-hidden="true"></div>
+    </section>
+  )}
 
   {tapaDelDia && (
     <section class="envoltorio bloque-portada" aria-labelledby="t-tapa">
