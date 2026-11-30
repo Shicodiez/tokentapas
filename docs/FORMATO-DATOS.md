@@ -53,6 +53,7 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
 }
 ```
 - `especialidades` (opcional; decisión de Sergio, 30 nov 2026): **para qué destaca cada IA según su propia compañía**, nunca opinión propia ni rankings de terceros. **3 puntos** cortos, en lenguaje sencillo (decisión de Sergio, 30 nov 2026). Si la web oficial no da para 3, se ponen solo los que se puedan comprobar; nunca se rellena inventando. Lo busca el Explorador con cita literal y lo comprueba el Verificador; `cita` solo va en la bandeja, no en `data/`. La web lo muestra como «Para qué destaca, según su web». Si no se ha comprobado, el campo no se pone.
+- `antes_se_llamaba` (opcional; decisión de Sergio, 30 nov 2026): si la IA cambia de nombre **en su web oficial**, `nombre` pasa a ser el nuevo y aquí va el anterior (ej.: `"nombre": "Mistral Vibe"`, `"antes_se_llamaba": "Le Chat"`). Lo mismo con `empresa` si cambia de dueño (ej.: xAI → SpaceX). **Nunca se cambia el `slug`** (la dirección de la ficha se mantiene). La web muestra «Antes se llamaba…». Los agentes deben **conservar** este campo y cualquier otro que no conozcan al reescribir la ficha.
 - `historico_precios`: el Archivista **añade** una línea cada vez que cambia un precio. Nunca se borra.
 - `ofertas`: las caducadas (`hasta` < hoy) se quitan.
 - `afiliado: true` solo si el enlace es de un programa de afiliados (la web lo marca como tal).
@@ -64,10 +65,16 @@ titulo: "Gemini baja el precio de su plan Plus"
 fecha: "2026-12-02"
 resumen: "Una o dos frases que se ven en la portada."
 ia: "gemini"            # opcional: slug de una de las 10 IAs
-fuentes: ["https://…"]  # obligatorio: al menos una fuente oficial o de prensa
+tipo: "baja-precio"     # obligatorio: uno de los 9 tipos de abajo
+fuentes: ["https://…"]  # obligatorio: al menos una fuente oficial
 ---
 Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias palabras: nunca copiar la noticia).
 ```
+- `tipo` (decisión de Sergio, 30 nov 2026) decide la ilustración de bar de la novedad. Solo puede ser uno de estos 9:
+  `sube-precio` (sube de precio), `baja-precio` (baja de precio), `cambio-planes` (sale o desaparece un plan), `oferta` (descuento o prueba gratis), `gratis` (cambia lo que dan gratis), `funcion-nueva` (la IA hace algo nuevo), `modelo-nuevo` (sale una versión nueva de la IA), `privacidad` (cambia qué hacen con tus conversaciones), `otra` (lo que no encaje).
+- La imagen de cada novedad la genera la web (ilustración del tipo + título y nombre de la IA con letra de pizarra). El Redactor **no** pone imágenes.
+- Fuentes del Redactor (decisión de Sergio, 30 nov 2026): cambios que detectan los robots, blogs y páginas de novedades oficiales de las 10 compañías y su GitHub oficial. Nada de prensa ni repos de terceros. **Máximo 3 novedades al día.**
+- Mientras no existan el Revisor y el Publicador, el Redactor **no escribe en `data/novedades/`**: deja cada novedad, con este mismo formato, en `agentes/borradores/novedades/`.
 
 ## 3. `data/tematicas.json` — IAs por temática (solo enlaces)
 Lista de temáticas. Los agentes solo rellenan `herramientas`:

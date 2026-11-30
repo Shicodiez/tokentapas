@@ -5,6 +5,7 @@ export interface Oferta { titulo: string; detalle: string; hasta?: string | null
 export interface CambioPrecio { fecha: string; plan: string; moneda: string | null; antes: number | null; despues: number | null }
 export interface IA {
   slug: string; nombre: string; empresa: string; web: string; orden: number; descripcion: string;
+  antes_se_llamaba?: string | null; // nombre anterior si la IA cambió de nombre (ej.: Mistral Vibe, antes Le Chat)
   verificado: boolean;
   precios: { actualizado: string | null; fuente: string | null; planes: Plan[] };
   plan_gratis: { actualizado: string | null; fuente: string | null; resumen: string | null; limites: string[] };
