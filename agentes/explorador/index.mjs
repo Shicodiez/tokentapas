@@ -210,7 +210,7 @@ async function revisarIA(ia, cfg, hoy) {
   }));
 
   const datosVacios = {
-    precios: { actualizado: hoy, fuente: null, cita: null, planes: [], moneda: null, solo_usd: false },
+    precios: { actualizado: hoy, fuente: null, cita: null, planes: [] },
     plan_gratis: { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] },
     ofertas: [],
     privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
@@ -218,7 +218,7 @@ async function revisarIA(ia, cfg, hoy) {
 
   if (paginas.length === 0) {
     fallos.push({ tipo: 'ia', motivo: 'No se ha podido leer ninguna página oficial de esta IA' });
-    return { datos: datosVacios, fallos, avisos, metaPal, soloUsd: false, estado: 'fallo' };
+    return { datos: datosVacios, fallos, avisos, metaPal, estado: 'fallo' };
   }
 
   let validado;
@@ -231,7 +231,7 @@ async function revisarIA(ia, cfg, hoy) {
     validado = validarSalida({ salida: json, paginas, hoy });
   } catch (error) {
     fallos.push({ tipo: 'ia', motivo: `DeepSeek ha fallado: ${error.message}` });
-    return { datos: datosVacios, fallos, avisos, metaPal, soloUsd: false, estado: 'fallo' };
+    return { datos: datosVacios, fallos, avisos, metaPal, estado: 'fallo' };
   }
 
   avisos.push(...validado.avisos);
@@ -239,7 +239,7 @@ async function revisarIA(ia, cfg, hoy) {
 
   const { precios, plan_gratis, ofertas, privacidad } = validado.datos;
 
-  const tienePrecio = precios.planes.some((p) => typeof p.precio_eur_mes === 'number' && p.precio_eur_mes >= 0);
+  const tienePrecio = precios.planes.some((p) => typeof p.precio_mes === 'number' && p.precio_mes >= 0);
   const tieneAlgo =
     tienePrecio || Boolean(plan_gratis.resumen) || ofertas.length > 0 || Boolean(privacidad.resumen);
 
@@ -248,7 +248,6 @@ async function revisarIA(ia, cfg, hoy) {
     fallos,
     avisos,
     metaPal,
-    soloUsd: Boolean(precios.solo_usd),
     estado: tieneAlgo ? 'ok' : 'parcial',
   };
 }
@@ -258,11 +257,8 @@ function resumenIA(entrada) {
 
   if (entrada.planes_con_precio > 0) {
     partes.push(
-      `${entrada.planes_con_precio} ${entrada.planes_con_precio === 1 ? 'plan' : 'planes'}` +
-        (entrada.desde_eur !== null ? ` desde ${String(entrada.desde_eur).replace('.', ',')} €/mes` : ''),
+      `${entrada.planes_con_precio} ${entrada.planes_con_precio === 1 ? 'plan' : 'planes'} con precio`,
     );
-  } else if (entrada.solo_usd) {
-    partes.push('precios solo en dólares (no se usan)');
   } else if (entrada.planes > 0) {
     partes.push(`${entrada.planes} ${entrada.planes === 1 ? 'plan' : 'planes'} sin precio confirmado`);
   } else {
@@ -350,7 +346,6 @@ async function main() {
     modo: solo ? `manual (${solo})` : process.env.GITHUB_ACTIONS ? 'programado' : 'local',
     ias_revisadas: [],
     encontrado: [],
-    solo_usd: [],
     fallos: [],
     avisos: [],
     resumen: '',
@@ -382,7 +377,7 @@ async function main() {
     } catch (error) {
       resultado = {
         datos: {
-          precios: { actualizado: hoy, fuente: null, cita: null, planes: [], moneda: null, solo_usd: false },
+          precios: { actualizado: hoy, fuente: null, cita: null, planes: [] },
           plan_gratis: { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] },
           ofertas: [],
           privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
@@ -390,7 +385,6 @@ async function main() {
         fallos: [{ tipo: 'ia', motivo: `Error inesperado: ${error.message}` }],
         avisos: [],
         metaPal: [],
-        soloUsd: false,
         estado: 'fallo',
       };
     }
@@ -414,7 +408,6 @@ async function main() {
         estado: resultado.estado,
         revisado: new Date().toISOString(),
         fecha: hoy,
-        solo_usd: resultado.soloUsd,
         paginas: resultado.metaPal,
         avisos: resultado.avisos,
       },
@@ -433,19 +426,16 @@ async function main() {
       registro.avisos.push(`${ia.nombre}: ${aviso}`);
     }
 
-    const preciosValidos = datos.precios.planes
-      .map((p) => p.precio_eur_mes)
-      .filter((n) => typeof n === 'number' && n > 0);
+    const planesConPrecio = datos.precios.planes
+      .filter((p) => typeof p.precio_mes === 'number' && p.precio_mes > 0);
     const entrada = {
       slug: ia.slug,
       nombre: ia.nombre,
       planes: datos.precios.planes.length,
-      planes_con_precio: preciosValidos.length,
-      desde_eur: preciosValidos.length > 0 ? Math.min(...preciosValidos) : null,
+      planes_con_precio: planesConPrecio.length,
       plan_gratis: Boolean(datos.plan_gratis.resumen),
       ofertas: datos.ofertas.length,
       privacidad: Boolean(datos.privacidad.resumen),
-      solo_usd: resultado.soloUsd,
       estado: resultado.estado,
     };
     entrada.resumen = resumenIA(entrada);
@@ -457,8 +447,6 @@ async function main() {
   const conDatos = registro.encontrado.filter(
     (e) => e.planes_con_precio > 0 || e.plan_gratis || e.privacidad || e.ofertas > 0,
   ).length;
-  registro.solo_usd = registro.encontrado.filter((e) => e.solo_usd).map((e) => e.slug);
-  const soloUsd = registro.solo_usd.length;
   const total = registro.encontrado.length;
   const conProblemas = total - conDatos;
 
@@ -466,7 +454,6 @@ async function main() {
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
 
   const trozos = [`Ha revisado ${total} ${total === 1 ? 'IA' : 'IAs'}: ${conDatos} con datos`];
-  if (soloUsd > 0) trozos.push(`${soloUsd} solo en dólares (no se usan)`);
   if (conProblemas > 0) trozos.push(`${conProblemas} con problemas`);
   registro.resumen = `${trozos.join(', ')}.`;
 

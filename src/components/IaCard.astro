@@ -1,5 +1,5 @@
 ---
-import { precioDesde, euros, type IA } from '../lib/data';
+import { precioDesde, dinero, type IA } from '../lib/data';
 interface Props { ia: IA }
 const { ia } = Astro.props;
 const desde = precioDesde(ia);
@@ -9,6 +9,6 @@ const desde = precioDesde(ia);
   <div class="empresa">{ia.empresa}</div>
   <p>{ia.descripcion}</p>
   <div class="precio num">
-    {desde !== null ? <>Desde {euros(desde)}/mes</> : <span class="pendiente">Precio en España: comprobando…</span>}
+    {desde !== null ? <>Desde {dinero(desde.precio, desde.moneda)}/mes</> : <span class="pendiente">Precio: por confirmar</span>}
   </div>
 </a>

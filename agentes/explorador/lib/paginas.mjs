@@ -3,7 +3,6 @@ const UA =
 
 const CABECERAS = {
   'User-Agent': UA,
-  'Accept-Language': 'es-ES,es;q=0.9,en;q=0.6',
   Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
 };
 
@@ -101,52 +100,6 @@ export function hostPermitido(url, hosts) {
   });
 }
 
-async function intentarPaisEspana(pagina) {
-  const selects = pagina.locator('select');
-  const total = await selects.count().catch(() => 0);
-
-  for (let i = 0; i < total; i += 1) {
-    const select = selects.nth(i);
-    const valor = await select
-      .evaluate((el) => {
-        const opcion = [...el.options].find(
-          (o) => /^(ES|ESP)$/i.test(o.value) || /^(españa|spain)$/i.test(o.textContent.trim()),
-        );
-        return opcion ? opcion.value : null;
-      })
-      .catch(() => null);
-
-    if (!valor) continue;
-
-    const ok = await select
-      .selectOption(valor, { force: true, timeout: 5000 })
-      .then(() => true)
-      .catch(() => false);
-    if (ok) return true;
-  }
-
-  return false;
-}
-
-async function intentarMonedaEuros(pagina) {
-  const botones = pagina
-    .locator('button, [role="button"], [role="tab"], [role="radio"]')
-    .filter({ hasText: /^EUR(\s*\(€\))?$/ });
-  const total = await botones.count().catch(() => 0);
-
-  let pulsados = 0;
-  for (let i = 0; i < Math.min(total, 3); i += 1) {
-    const ok = await botones
-      .nth(i)
-      .click({ timeout: 4000, force: true })
-      .then(() => true)
-      .catch(() => false);
-    if (ok) pulsados += 1;
-  }
-
-  return pulsados;
-}
-
 let navegador = null;
 let avisoNavegador = false;
 
@@ -183,11 +136,8 @@ async function conNavegador(url) {
   let contexto;
   try {
     contexto = await n.newContext({
-      locale: 'es-ES',
-      timezoneId: 'Europe/Madrid',
       userAgent: UA,
       viewport: { width: 1366, height: 900 },
-      extraHTTPHeaders: { 'Accept-Language': 'es-ES,es;q=0.9,en;q=0.6' },
     });
     const pagina = await contexto.newPage();
     await pagina.route('**/*', (ruta) => {
@@ -229,27 +179,6 @@ async function conNavegador(url) {
       .catch(() => {});
 
     await pagina.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
-    await pagina.waitForTimeout(1000);
-
-    const paisCambiado = await intentarPaisEspana(pagina);
-    if (paisCambiado) await pagina.waitForTimeout(1500);
-    if (process.env.EXPLORADOR_DEBUG) console.log('[dbg] pais cambiado:', paisCambiado);
-
-    const hayPreciosEnEuros = () =>
-      pagina
-        .evaluate(() => /\d[\d.,\s]*\s?€|€\s?\d/.test(document.body ? document.body.innerText : ''))
-        .catch(() => false);
-
-    for (let intento = 0; intento < 4; intento += 1) {
-      const hay = await hayPreciosEnEuros();
-      if (process.env.EXPLORADOR_DEBUG) console.log(`[dbg] intento ${intento}: hay euros = ${hay}`);
-      if (hay) break;
-      const pulsados = await intentarMonedaEuros(pagina);
-      if (process.env.EXPLORADOR_DEBUG) console.log(`[dbg] intento ${intento}: pulsados = ${pulsados}`);
-      await pagina.waitForTimeout(1800);
-      if (pulsados === 0) break;
-    }
-
     await pagina.waitForTimeout(1000);
 
     const texto = await pagina.evaluate(() => (document.body ? document.body.innerText : ''));

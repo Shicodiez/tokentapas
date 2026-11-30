@@ -1,7 +1,8 @@
 // Lee los datos que genera el robot (carpeta /data). Formato: docs/FORMATO-DATOS.md
-export interface Plan { nombre: string; precio_eur_mes: number | null; iva_incluido: boolean; nota?: string }
+// Precio tal cual lo publica la compañía: cifra + moneda ("USD", "EUR"...). impuestos_incluidos: true/false según diga su web, null si no lo dice.
+export interface Plan { nombre: string; precio_mes: number | null; moneda: string | null; impuestos_incluidos: boolean | null; nota?: string }
 export interface Oferta { titulo: string; detalle: string; hasta?: string | null; enlace: string; afiliado: boolean }
-export interface CambioPrecio { fecha: string; plan: string; antes: number | null; despues: number | null }
+export interface CambioPrecio { fecha: string; plan: string; moneda: string | null; antes: number | null; despues: number | null }
 export interface IA {
   slug: string; nombre: string; empresa: string; web: string; orden: number; descripcion: string;
   verificado: boolean;
@@ -35,10 +36,22 @@ export const novedades: Novedad[] = Object.entries(mdFiles)
   }))
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
-// Precio más barato de pago (para las tarjetas)
-export function precioDesde(ia: IA): number | null {
-  const p = ia.precios.planes.map((x) => x.precio_eur_mes).filter((x): x is number => typeof x === 'number' && x > 0);
-  return p.length ? Math.min(...p) : null;
+// Precio con su moneda, tal cual: 20 $, 18 €, 9,99 £ (otras monedas, con su código: 150 CNY)
+const SIMBOLOS: Record<string, string> = { USD: '$', EUR: '€', GBP: '£' };
+export function dinero(n: number, moneda: string | null): string {
+  const cifra = n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const m = (moneda ?? '').toUpperCase();
+  return `${cifra} ${SIMBOLOS[m] ?? m}`.trim();
 }
-export const euros = (n: number) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+
+// Plan de pago más barato (para la pizarra). Solo compara planes con la misma moneda que el primero de pago.
+export function precioDesde(ia: IA): { precio: number; moneda: string | null } | null {
+  const pago = ia.precios.planes.filter((x) => typeof x.precio_mes === 'number' && x.precio_mes > 0);
+  if (!pago.length) return null;
+  const moneda = pago[0].moneda;
+  const mismos = pago.filter((x) => x.moneda === moneda);
+  return { precio: Math.min(...mismos.map((x) => x.precio_mes as number)), moneda };
+}
+
+export const NOTA_IMPUESTOS = 'Precios oficiales, tal cual los publica cada compañía. Los impuestos dependen de tu país.';
 export const fecha = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });

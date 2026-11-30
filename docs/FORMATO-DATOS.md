@@ -6,7 +6,7 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
 ## Reglas de oro
 1. **Nunca inventar datos.** Si no se ha podido comprobar algo, se deja `null` o la lista vacía. La web muestra «comprobando…».
 2. **Todo dato lleva fecha y fuente** (`actualizado` = `AAAA-MM-DD`, `fuente` = URL oficial).
-3. Precios en **euros al mes**, número con punto decimal (`22.99`). `0` = gratis.
+3. Precios **tal cual los publica la compañía** (decisión de Sergio, 30 nov 2026): la cifra al mes en `precio_mes` (número con punto decimal, `19.99`; `0` = gratis) y su moneda en `moneda` (código de 3 letras: `"USD"`, `"EUR"`…). **Nunca convertir de moneda ni sumar impuestos.** `impuestos_incluidos`: `true` o `false` según diga su web; `null` si no lo dice. La web añade siempre la nota «Los impuestos dependen de tu país».
 4. Textos en castellano, lenguaje sencillo, sin jerga.
 5. No tocar `slug` ni `orden` (los decide Sergio).
 
@@ -22,10 +22,10 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
   "verificado": true,
   "precios": {
     "actualizado": "2026-12-01",
-    "fuente": "https://… (página oficial de precios para España)",
+    "fuente": "https://… (página oficial de precios)",
     "planes": [
-      { "nombre": "Gratis", "precio_eur_mes": 0, "iva_incluido": true },
-      { "nombre": "Pro", "precio_eur_mes": 18.0, "iva_incluido": true, "nota": "Pago anual: 15 €/mes" }
+      { "nombre": "Gratis", "precio_mes": 0, "moneda": "USD", "impuestos_incluidos": null },
+      { "nombre": "Pro", "precio_mes": 20, "moneda": "USD", "impuestos_incluidos": false, "nota": "Pagando el año entero: 17 $/mes" }
     ]
   },
   "plan_gratis": {
@@ -43,7 +43,7 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
     "puntos": ["¿Entrena con tus chats? …", "¿Se puede desactivar? …"]
   },
   "historico_precios": [
-    { "fecha": "2026-12-15", "plan": "Pro", "antes": 18.0, "despues": 20.0 }
+    { "fecha": "2026-12-15", "plan": "Pro", "moneda": "USD", "antes": 20, "despues": 22 }
   ]
 }
 ```

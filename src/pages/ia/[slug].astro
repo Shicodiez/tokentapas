@@ -1,14 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pizarra from '../../components/Pizarra.astro';
-import { ias, novedades, euros, fecha, type IA } from '../../lib/data';
+import { ias, novedades, dinero, fecha, NOTA_IMPUESTOS, type IA, type Plan } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
 }
 const { ia } = Astro.props as { ia: IA };
 const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
-const desc = `Cuánto cuesta ${ia.nombre} al mes con IVA, qué puedes hacer gratis, ofertas activas y qué hace con tus datos. Comprobado en su web oficial.`;
-const precioTexto = (n: number | null, iva: boolean) => (n === 0 ? 'Gratis' : n === null ? 'Sin confirmar' : `${euros(n)}${iva ? '' : ' + IVA'}`);
+const desc = `Cuánto cuesta ${ia.nombre} al mes según su web oficial, qué puedes hacer gratis, ofertas activas y qué hace con tus datos. Comprobado en su web oficial.`;
+const precioTexto = (p: Plan) => (p.precio_mes === 0 ? 'Gratis' : p.precio_mes === null ? 'Por confirmar' : `${dinero(p.precio_mes, p.moneda)}${p.impuestos_incluidos === false ? ' + impuestos' : ''}`);
 ---
 <Base titulo={`${ia.nombre}: cuánto cuesta y qué da gratis`} descripcion={desc}>
   <article class="envoltorio ficha">
@@ -20,7 +20,7 @@ const precioTexto = (n: number | null, iva: boolean) => (n === 0 ? 'Gratis' : n 
         <p>{ia.descripcion}</p>
         <a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a>
       </div>
-      <Pizarra ias={[ia]} titulo="Precio" sub="Al mes, con IVA" pequena nota={false} />
+      <Pizarra ias={[ia]} titulo="Precio" sub="Al mes, precio oficial" pequena nota={false} />
     </div>
 
     <section class="apartado lectura">
@@ -29,10 +29,11 @@ const precioTexto = (n: number | null, iva: boolean) => (n === 0 ? 'Gratis' : n 
         <table>
           <thead><tr><th>Plan</th><th class="num">Al mes</th></tr></thead>
           <tbody>{ia.precios.planes.map((p) => (
-            <tr><td>{p.nombre}{p.nota && <><br /><span class="fuente">{p.nota}</span></>}</td><td class="num">{precioTexto(p.precio_eur_mes, p.iva_incluido)}</td></tr>
+            <tr><td>{p.nombre}{p.nota && <><br /><span class="fuente">{p.nota}</span></>}</td><td class="num">{precioTexto(p)}</td></tr>
           ))}</tbody>
         </table>
       ) : <p class="pendiente">Aún no hemos apuntado sus precios. Los copiamos de su web oficial y aquí saldrán con la fecha en que los miramos.</p>}
+      {ia.precios.planes.length > 0 && <p class="fuente">{NOTA_IMPUESTOS}</p>}
       {ia.precios.actualizado && <p class="fuente">Mirado el {fecha(ia.precios.actualizado)}{ia.precios.fuente && <>, en <a href={ia.precios.fuente} rel="noopener nofollow">su página de precios</a></>}.</p>}
     </section>
 
@@ -75,8 +76,8 @@ const precioTexto = (n: number | null, iva: boolean) => (n === 0 ? 'Gratis' : n 
         <table>
           <thead><tr><th>Cuándo</th><th>Plan</th><th class="num">Antes</th><th class="num">Ahora</th></tr></thead>
           <tbody>{[...ia.historico_precios].reverse().map((c) => (
-            <tr><td>{fecha(c.fecha)}</td><td>{c.plan}</td><td class="num">{c.antes !== null ? euros(c.antes) : '–'}</td>
-            <td class:list={['num', { sube: c.antes !== null && c.despues !== null && c.despues > c.antes }]}>{c.despues !== null ? euros(c.despues) : '–'}</td></tr>
+            <tr><td>{fecha(c.fecha)}</td><td>{c.plan}</td><td class="num">{c.antes !== null ? dinero(c.antes, c.moneda) : '–'}</td>
+            <td class:list={['num', { sube: c.antes !== null && c.despues !== null && c.despues > c.antes }]}>{c.despues !== null ? dinero(c.despues, c.moneda) : '–'}</td></tr>
           ))}</tbody>
         </table>
       </section>

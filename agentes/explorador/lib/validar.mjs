@@ -41,6 +41,17 @@ function aFecha(valor) {
   return m[0];
 }
 
+const SIMBOLOS = { '€': 'EUR', $: 'USD', '£': 'GBP', '¥': 'JPY', '₹': 'INR' };
+
+function aMoneda(valor) {
+  if (typeof valor !== 'string') return null;
+  const bruto = valor.trim();
+  if (!bruto) return null;
+  const codigo = bruto.toUpperCase();
+  if (/^[A-Z]{3}$/.test(codigo)) return codigo;
+  return SIMBOLOS[bruto] ?? null;
+}
+
 function patronNumero(n) {
   const texto = String(n);
   const [entero, decimales] = texto.split('.');
@@ -72,27 +83,71 @@ function apariciones(texto, numero) {
   return salida;
 }
 
-const EUR = /€|\bEUR\b|\beuros?\b/i;
-const USD = /\$|\bUSD\b|\bUS\s?\$|\bd[oó]lares?\b/i;
+const TOKENS_MONEDA = [
+  ['CAD', /(?:CA\s?\$|\bCAD\b)/gi],
+  ['AUD', /(?:A\s?\$|\bAUD\b)/gi],
+  ['MXN', /(?:MX\s?\$|\bMXN\b)/gi],
+  ['BRL', /(?:R\s?\$|\bBRL\b)/gi],
+  ['ARS', /\bARS\b/gi],
+  ['CLP', /\bCLP\b/gi],
+  ['COP', /\bCOP\b/gi],
+  ['PEN', /(?:S\/\.?|\bPEN\b)/gi],
+  ['USD', /(?:\bUSD\b|\bUS\s?\$|\bd[oó]lar(?:es)?\b|\bdollars?\b|(?<![A-Za-z])\$)/gi],
+  ['EUR', /(?:\bEUR\b|€|\beuros?\b)/gi],
+  ['GBP', /(?:\bGBP\b|£|\bpounds?\b|\blibras?\b)/gi],
+  ['JPY', /(?:\bJPY\b|¥|\byen\b)/gi],
+  ['CNY', /(?:\bCNY\b|\bRMB\b|\byuan\b)/gi],
+  ['INR', /(?:\bINR\b|₹|\brupees?\b)/gi],
+  ['CHF', /(?:\bCHF\b|\bfrancos?\b)/gi],
+  ['SEK', /\bSEK\b/gi],
+  ['NOK', /\bNOK\b/gi],
+  ['DKK', /\bDKK\b/gi],
+];
 
-function monedas(fragmento) {
-  return { eur: EUR.test(fragmento), usd: USD.test(fragmento) };
+function tokensMoneda(texto) {
+  const tokens = [];
+  for (const [code, re] of TOKENS_MONEDA) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(texto)) !== null) {
+      tokens.push({ code, inicio: m.index, fin: m.index + m[0].length });
+      if (m[0].length === 0) re.lastIndex += 1;
+    }
+  }
+  return tokens;
 }
 
-function clasificarMoneda(texto, posicion) {
-  const enRadio = (radio) =>
-    monedas(texto.slice(Math.max(0, posicion.inicio - radio), Math.min(texto.length, posicion.fin + radio)));
+function distancia(aInicio, aFin, bInicio, bFin) {
+  if (aFin <= bInicio) return bInicio - aFin;
+  if (bFin <= aInicio) return aInicio - bFin;
+  return 0;
+}
 
-  for (const radio of [16, 60, 160]) {
-    const m = enRadio(radio);
-    if (m.eur && !m.usd) return 'EUR';
-    if (m.usd && !m.eur) return 'USD';
+function precioConMoneda(texto, precio, moneda) {
+  const posiciones = apariciones(texto, precio);
+  if (posiciones.length === 0) return false;
+
+  const tokens = tokensMoneda(texto);
+
+  for (const posicion of posiciones) {
+    let minima = Infinity;
+    const cercanas = new Set();
+
+    for (const token of tokens) {
+      const d = distancia(posicion.inicio, posicion.fin, token.inicio, token.fin);
+      if (d < minima) {
+        minima = d;
+        cercanas.clear();
+        cercanas.add(token.code);
+      } else if (d === minima) {
+        cercanas.add(token.code);
+      }
+    }
+
+    if (minima <= 16 && cercanas.has(moneda)) return true;
   }
 
-  const pagina = monedas(texto);
-  if (pagina.eur && !pagina.usd) return 'EUR';
-  if (pagina.usd && !pagina.eur) return 'USD';
-  return null;
+  return false;
 }
 
 function buscarPagina(url, paginas) {
@@ -118,8 +173,6 @@ export function validarSalida({ salida, paginas, hoy }) {
     fuente: null,
     cita: null,
     planes: [],
-    moneda: null,
-    solo_usd: false,
   };
 
   const planGratis = { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] };
@@ -150,40 +203,34 @@ export function validarSalida({ salida, paginas, hoy }) {
       const clave = normalizar(nombre);
       if (vistos.has(clave)) continue;
 
-      let precio = aNumero(plan?.precio_eur_mes);
-      const iva = typeof plan?.iva_incluido === 'boolean' ? plan.iva_incluido : null;
+      let precio = aNumero(plan?.precio_mes);
+      const moneda = aMoneda(plan?.moneda);
+      const impuestos = typeof plan?.impuestos_incluidos === 'boolean' ? plan.impuestos_incluidos : null;
       const nota = limpiar(plan?.nota, 220);
 
       if (precio !== null && precio > 0) {
-        const posiciones = apariciones(pagPrecios.texto, precio);
-        if (posiciones.length === 0) {
-          problemas.push(`Precios: ${nombre} vale ${precio} pero esa cifra no aparece en la página (se deja null)`);
+        if (!moneda) {
+          problemas.push(`Precios: ${nombre} no indica una moneda válida, se deja null`);
           precio = null;
-        } else {
-          const clasificadas = posiciones.map((p) => clasificarMoneda(pagPrecios.texto, p));
-          if (!clasificadas.includes('EUR')) {
-            if (clasificadas.includes('USD')) {
-              precios.solo_usd = true;
-              avisos.push(`${nombre}: el precio solo aparece en dólares (no se usa)`);
-              problemas.push(`Precios: ${nombre} solo aparece en dólares, se deja null`);
-            } else {
-              problemas.push(`Precios: ${nombre} no dice en qué moneda está, se deja null`);
-            }
-            precio = null;
-          }
+        } else if (!precioConMoneda(pagPrecios.texto, precio, moneda)) {
+          problemas.push(
+            `Precios: ${nombre} vale ${precio} ${moneda} pero esa cifra con su moneda no aparece literalmente en la página (se deja null)`,
+          );
+          precio = null;
         }
       }
 
       vistos.add(clave);
-      precios.planes.push({ nombre, precio_eur_mes: precio, iva_incluido: iva, nota: nota ?? undefined });
+      precios.planes.push({
+        nombre,
+        precio_mes: precio,
+        moneda,
+        impuestos_incluidos: impuestos,
+        nota: nota ?? undefined,
+      });
     }
 
     if (precios.planes.length === 0) problemas.push('Precios: no se ha confirmado ningún plan');
-    if (precios.planes.some((p) => typeof p.precio_eur_mes === 'number' && p.precio_eur_mes > 0)) {
-      precios.moneda = 'EUR';
-    } else if (precios.solo_usd) {
-      precios.moneda = 'USD';
-    }
   }
 
   const pagGratis = buscarPagina(bruto?.plan_gratis?.fuente, paginas);

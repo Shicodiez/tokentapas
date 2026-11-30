@@ -1,20 +1,24 @@
 # TokenTapas — ESTADO DEL PROYECTO
 
-**Última actualización: 28 nov 2026 (madrugada).**
-Este archivo es la referencia del estado del proyecto. Léelo entero antes de proponer nada y actualízalo al terminar cada sesión.
+**Última actualización: 30 nov 2026.**
+Este archivo es la referencia del estado del proyecto. Léelo entero antes de proponer nada.
+
+**⚠️ SOLO CLAUDE EDITA ESTE ARCHIVO (decisión de Sergio, 30 nov 2026). Kilo puede leerlo, pero NUNCA lo modifica ni lo sobrescribe.** Si Kilo cambia algo importante, lo cuenta en su respuesta y Claude lo apunta aquí.
 
 ## Qué es
-TokenTapas (tokentapas.com) es la web «La IA, en raciones pequeñas»: lo que cuesta de verdad cada IA (al mes, con IVA, en euros), lo que dan gratis, ofertas y novedades. Todo con datos reales y actualizada sola por agentes de IA. Sergio solo pone sus datos y toma las decisiones importantes. El objetivo es que genere ingresos con anuncios (AdSense) y afiliados.
+TokenTapas (tokentapas.com) es la web «La IA, en raciones pequeñas»: lo que cuesta de verdad cada IA, según la propia compañía (precio oficial tal cual, normalmente en dólares; los impuestos dependen del país), lo que dan gratis, ofertas y novedades. Todo con datos reales y actualizada sola por agentes de IA. Sergio solo pone sus datos y toma las decisiones importantes. El objetivo es que genere ingresos con anuncios (AdSense) y afiliados.
 
 ## Ya está HECHO
 - **Web publicada** en **https://tokentapas.pages.dev** (27 nov 2026).
-- **Código en GitHub:** `Shicodiez/tokentapas` (privado). Se subió a mano desde la web de GitHub («uploading an existing file»).
+- **Código en GitHub:** `Shicodiez/tokentapas` (**público** desde el 30 nov 2026, para que GitHub Actions sea gratis y sin límite; los secretos siguen ocultos). Se subió a mano desde la web de GitHub («uploading an existing file»).
 - **Cloudflare Pages conectado al repositorio** (con el flujo «heredado» de Pages): preset Astro, comando `npm run build`, salida `dist` y variable `NODE_VERSION=22`. **Cada cambio subido a GitHub se publica solo.**
 - **Base de la web en Astro** (unas 19 páginas): portada, La carta, fichas de las 10 IAs (`/ia/<slug>/`), Novedades, Por temática, Guías (en preparación), aviso legal, privacidad, cookies, 404, sitemap.xml y robots.txt.
 - **Diseño aprobado por Sergio:** estilo de bar con toque humano. Lleva una pizarra con las 10 IAs y sus precios, un toldo verde y blanco arriba y un zócalo de azulejos azules antes del pie. Letras: Kalam (escrita a mano) y Atkinson Hyperlegible. Textos cercanos.
 - **Logo aprobado:** una gilda. Está en `public/logo.svg`, `public/favicon.svg` y `public/og.png` (la imagen para compartir en redes **ya está hecha**).
 - **«La tapa del día»** en la portada: escrita a mano en una hoja de libreta cuadriculada arrancada. Solo aparece si existe `data/tapa-del-dia.json`.
 - **Contrato de datos para los agentes:** `docs/FORMATO-DATOS.md`.
+- **Panel «La cocina» terminado** en `cocina/index.html` (28 nov 2026). Sigue en modo ejemplo (`MODO_EJEMPLO = true`): falta conectarlo a `control/agentes.json` (lo hace Claude cuando haya agentes funcionando).
+- **Explorador probado en GitHub (30 nov 2026)** con Claude: funciona (plan gratis y privacidad). Los precios salieron vacíos porque desde EE. UU. se ven en dólares → resuelto con la decisión de precios oficiales (ver abajo).
 - **Agente Explorador (27 nov 2026):** primer agente de los 8. Una vez al día (GitHub Actions, 06:10) visita las páginas oficiales de precios, plan gratis, ofertas y privacidad de las 10 IAs. Usa DeepSeek y un navegador sin pantalla para las webs que cargan con JavaScript. **No escribe en `data/`**: deja lo encontrado en `agentes/bandeja/<slug>.json`, con la URL exacta y una cita literal de cada dato, para que el Verificador lo revise. Su parte del panel «La cocina» está en `control/agentes.json` y su registro en `agentes/registro/explorador.json`. Freno de emergencia: si existe `agentes/PARADA`, no hace nada.
 
 ## PENDIENTE (en orden)
@@ -29,17 +33,21 @@ TokenTapas (tokentapas.com) es la web «La IA, en raciones pequeñas»: lo que c
 ## Pendiente de decidir (Sergio)
 - Nada por ahora.
 
+## Ojo con GitHub Actions
+Los 2.000 minutos gratis al mes se comparten entre todos los repos **privados** de Sergio. En noviembre se agotaron (bolets-catalunya, signal-bot, hidden-barcelona). Por eso: tokentapas pasó a público, se desactivaron las Actions de signal-bot y de bolets-catalunya (esta hasta la próxima temporada, cuando además hay que actualizar sus APIs) y se borró crypto-regime-mcp.
+
 ## Decisiones de Sergio (no cambiar sin preguntarle)
 - Nombre TokenTapas, logo de la gilda y estilo de bar con toque humano: **que no parezca hecha con IA**.
-- **No usar la palabra «España» en la web.** Se sobreentiende, y los precios salen en euros.
+- **No usar la palabra «España» en la web.** La web es para cualquiera que hable español (también Sudamérica).
+- **Precios tal cual los da la compañía (30 nov 2026):** precio oficial con su moneda (normalmente dólares) y la nota fija «Los impuestos dependen de tu país». Nada de pasar a euros ni sumar IVA español. Hay que adaptar `docs/FORMATO-DATOS.md` (hoy pide `precio_eur_mes`), la web (Claude) y el Explorador (Kilo).
 - Las 10 IAs: ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Mistral (Le Chat), Meta AI, Qwen y Kimi. Grok está descartado. Claude lleva un apartado extra, «Claude a fondo» (Skills y conectores).
 - Estructura: La carta (10 IAs), Novedades, Por temática (solo enlaces con una frase y la etiqueta gratis/de pago) y Guías.
 - Reparto: **Kilo hace los agentes y Claude hace la web.** Claude no tiene permiso de escritura en el GitHub de Sergio: deja los cambios en esta carpeta y se suben al repositorio.
 - Todo gratis siempre que se pueda. Descartado WordPress.
 - Avisos del Vigilante **solo por Claude** (tarea programada con notificación al móvil). Ni Telegram ni correo.
 - Agente Analista: tráfico, de dónde vienen las visitas, qué páginas funcionan, SEO y mejoras.
-- **Analista sin supervisión (27 nov 2026):** hace todo lo que esté a su alcance sin que Sergio lo revise.
-- **Panel de control «La cocina» (27 nov 2026):** Sergio quiere una mesa de control total, separada de la web pública pero online, para ver cómo funciona todo y dar las órdenes. Ahí verá qué hace cada agente, las propuestas con su explicación y botones para aprobarlas o rechazarlas, las visitas, las órdenes a los agentes y los avisos del Vigilante. Sin enlaces desde la web y protegido con acceso privado. El panel lo hace Claude; la conexión de los agentes con el panel, Kilo.
+- **Analista con consulta (27 nov 2026, sustituye a «sin supervisión»):** no aplica cambios solo. Consulta a Sergio cada cambio, le explica el porqué y Sergio decide.
+- **Panel de control «La cocina» (27 nov 2026):** mesa de control total, separada de la web pública pero online. Los agentes son autónomos (trabajan solos, sin órdenes de Sergio). En el panel Sergio solo los ve: **sin botones por agente**, con **un único botón de emergencia** para pararlos todos. Sí puede aprobar o rechazar las propuestas (con su explicación) y ver las visitas y los avisos del Vigilante. Sin enlaces desde la web y protegido con acceso privado. El panel lo hace Claude; la conexión de los agentes con el panel, Kilo.
 - **Portada: de momento no se añade nada más** (27 nov 2026). Descartadas por ahora «El chivato de precios», «Gratis hoy», «La oferta de la casa» y «Pregúntale al camarero».
 - Descartados: «¿está caída tal IA?», versión en catalán, fichas medias, directorio automático de IAs y basar temas en el oficio de Sergio.
 - Nunca inventar datos: si algo no está comprobado, la web pone «por confirmar».
