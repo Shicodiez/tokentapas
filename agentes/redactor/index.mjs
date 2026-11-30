@@ -18,8 +18,9 @@ import {
   leerSnapshot,
   snapshotDe,
 } from './lib/cambios.mjs';
-import { recolectarBlog, recolectarGithub } from './lib/noticias.mjs';
+import { abrir as abrirPagina, recolectarBlog, recolectarGithub } from './lib/noticias.mjs';
 import { candidatoUtil, ordenarCandidatos } from './lib/ranking.mjs';
+import { ejecutarTrucos } from './lib/trucos.mjs';
 import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
 import {
   anadirUsada,
@@ -30,7 +31,9 @@ import {
 } from './lib/usadas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const RAIZ = path.resolve(AQUI, '..', '..');
+const RAIZ = process.env.TOKENTAPAS_RAIZ
+  ? path.resolve(process.env.TOKENTAPAS_RAIZ)
+  : path.resolve(AQUI, '..', '..');
 const DIR_DATOS = process.env.REDACTOR_DATOS
   ? path.resolve(process.env.REDACTOR_DATOS)
   : path.join(RAIZ, 'data', 'ias');
@@ -50,6 +53,10 @@ const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_SNAPSHOT = path.join(DIR_ESTADO, 'ias-anterior.json');
 const FICHERO_USADAS = path.join(DIR_ESTADO, 'usadas.json');
+const FICHERO_TRUCOS = process.env.REDACTOR_TRUCOS
+  ? path.resolve(process.env.REDACTOR_TRUCOS)
+  : path.join(RAIZ, 'data', 'trucos.json');
+const FICHERO_TRUCOS_USADAS = path.join(DIR_ESTADO, 'trucos-usados.json');
 const FICHERO_FUENTES = path.join(AQUI, 'fuentes.json');
 
 const args = process.argv.slice(2);
@@ -65,12 +72,21 @@ if (hoyArg && esFecha(hoyArg)) process.env.REDACTOR_HOY = hoyArg;
 const solo = (valorArg('solo') ?? process.env.IA_SOLO ?? process.env.REDACTOR_SOLO ?? '').trim();
 const maxBruto = Number.parseInt(valorArg('max') ?? process.env.REDACTOR_MAX ?? '3', 10);
 const maxDiario = Number.isFinite(maxBruto) ? Math.max(0, Math.min(3, maxBruto)) : 3;
+const sinTrucos = args.includes('--sin-trucos') || process.env.REDACTOR_SIN_TRUCOS === '1';
+const trucosSolo = (valorArg('trucos-solo') ?? process.env.REDACTOR_TRUCOS_SOLO ?? solo ?? '').trim();
+const trucoUrl = (valorArg('truco-url') ?? process.env.REDACTOR_TRUCO_URL ?? '').trim() || null;
+const trucoIa = (valorArg('truco-ia') ?? process.env.REDACTOR_TRUCO_IA ?? '').trim() || null;
+const trucosBuild = process.env.REDACTOR_TRUCOS_BUILD !== '0';
 const sinRobots = args.includes('--sin-robots') || process.env.REDACTOR_SIN_ROBOTS === '1';
 const sinBlog = args.includes('--sin-blog') || process.env.REDACTOR_SIN_BLOG === '1';
 const sinGithub = args.includes('--sin-github') || process.env.REDACTOR_SIN_GITHUB === '1';
 const actualizarPanel = process.env.REDACTOR_CONTROL !== '0';
 const presupuestoMin = Number.parseInt(process.env.REDACTOR_PRESUPUESTO_MIN ?? '45', 10);
 const PRESUPUESTO_MS = (Number.isFinite(presupuestoMin) ? presupuestoMin : 45) * 60 * 1000;
+const presupuestoTrucosMin = Number.parseInt(process.env.REDACTOR_TRUCOS_PRESUPUESTO_MIN ?? '12', 10);
+const PRESUPUESTO_TRUCOS_MS =
+  (Number.isFinite(presupuestoTrucosMin) ? presupuestoTrucosMin : 12) * 60 * 1000;
+const TIMEOUT_BUILD_MS = Number.parseInt(process.env.REDACTOR_BUILD_TIMEOUT_MS ?? '300000', 10);
 const INTENTOS_MAX = 10;
 
 async function leerIAsSimple() {
@@ -109,6 +125,7 @@ function registroBase(hoy) {
     candidatos: 0,
     borradores: [],
     descartados: [],
+    trucos: null,
     avisos: [],
     snapshot: { anterior: null, guardado: false, fecha: hoy },
     resumen: '',
@@ -117,7 +134,20 @@ function registroBase(hoy) {
   };
 }
 
-async function actualizarControl(resumen, estado) {
+function mezclarAvisos(existentes, nuevos, max = 30) {
+  const porClave = new Map();
+  for (const aviso of [...(Array.isArray(existentes) ? existentes : []), ...(Array.isArray(nuevos) ? nuevos : [])]) {
+    if (!aviso || typeof aviso.texto !== 'string') continue;
+    const clave = `${aviso.slug ?? ''}|${aviso.tipo ?? ''}|${aviso.texto}`;
+    const previo = porClave.get(clave);
+    if (!previo || String(aviso.fecha ?? '') >= String(previo.fecha ?? '')) porClave.set(clave, aviso);
+  }
+  return [...porClave.values()]
+    .sort((a, b) => String(a.fecha ?? '').localeCompare(String(b.fecha ?? '')))
+    .slice(-max);
+}
+
+async function actualizarControl(resumen, estado, avisosNuevos = []) {
   let lista = [];
   try {
     const crudo = await leerJson(FICHERO_CONTROL, []);
@@ -129,7 +159,7 @@ async function actualizarControl(resumen, estado) {
   const fila = {
     id: 'redactor',
     nombre: 'Redactor',
-    que: 'Escribe hasta 3 novedades al día sobre las 10 IAs, con sus propias palabras y citas de la fuente, y las deja en borradores.',
+    que: 'Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: (() => {
@@ -142,10 +172,46 @@ async function actualizarControl(resumen, estado) {
   };
 
   const indice = lista.findIndex((x) => x?.id === 'redactor');
-  if (indice === -1) lista.push(fila);
-  else lista[indice] = { ...lista[indice], ...fila };
+  if (indice === -1) {
+    if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos([], avisosNuevos);
+    lista.push(fila);
+  } else {
+    if (avisosNuevos.length > 0) {
+      fila.avisos = mezclarAvisos(lista[indice].avisos, avisosNuevos);
+    }
+    lista[indice] = { ...lista[indice], ...fila };
+  }
 
   await escribirJson(FICHERO_CONTROL, lista);
+}
+
+async function correrTrucos({ hoy, ias, fuentes }) {
+  if (sinTrucos) return null;
+  return ejecutarTrucos({
+    raiz: RAIZ,
+    rutaTrucos: FICHERO_TRUCOS,
+    rutaUsadas: FICHERO_TRUCOS_USADAS,
+    ias,
+    fuentes,
+    hoy,
+    solo: trucosSolo,
+    urlForzada: trucoUrl,
+    iaForzada: trucoIa,
+    build: trucosBuild,
+    deadline: Date.now() + PRESUPUESTO_TRUCOS_MS,
+    timeoutBuildMs: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000,
+    abrir: abrirPagina,
+  });
+}
+
+function aplicarTrucos(registro, resultado) {
+  if (!resultado) return;
+  registro.trucos = resultado.registro;
+  for (const aviso of resultado.registro?.avisos ?? []) {
+    if (typeof aviso === 'string') registro.avisos.push(aviso);
+  }
+  if (resultado.texto) registro.resumen = `${registro.resumen} ${resultado.texto}`.trim();
+  if (resultado.estado === 'fallo') registro.estado = 'fallo';
 }
 
 function resumenDe({ fuentesRevisadas, cambios, borradores, maxDiario }) {
@@ -221,10 +287,15 @@ async function main() {
         fecha: hoy,
       };
     }
+    const trucos = await correrTrucos({ hoy, ias, fuentes });
+    aplicarTrucos(registro, trucos);
+    registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
     await escribirJson(FICHERO_REGISTRO, registro);
-    if (actualizarPanel) await actualizarControl(registro.resumen, registro.estado);
+    if (actualizarPanel) {
+      await actualizarControl(registro.resumen, registro.estado, trucos?.avisosControl ?? []);
+    }
     console.log(`[redactor] ${registro.resumen}`);
-    return 0;
+    return registro.estado === 'ok' ? 0 : 1;
   }
 
   let anteriores = new Map();
@@ -383,11 +454,14 @@ async function main() {
     console.log(`  borrador: ${escrito.archivo}`);
   }
 
+  const trucos = await correrTrucos({ hoy, ias, fuentes });
+
   const fuentesOk = fuentesRevisadas.filter((f) => f.ok).length;
   const totalFuentes = fuentesRevisadas.length;
   let estado = 'ok';
   if (falloTransitorio && registro.borradores.length === 0) estado = 'fallo';
   else if (totalFuentes > 0 && fuentesOk === 0 && candidatosRobot.length === 0) estado = 'fallo';
+  if (trucos?.estado === 'fallo') estado = 'fallo';
 
   let snapshotGuardado = false;
   if (!sinRobots && !falloTransitorio && !solo && !process.env.REDACTOR_DATOS) {
@@ -407,10 +481,13 @@ async function main() {
     borradores: registro.borradores.length,
     maxDiario,
   });
+  aplicarTrucos(registro, trucos);
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
 
   await escribirJson(FICHERO_REGISTRO, registro);
-  if (actualizarPanel) await actualizarControl(registro.resumen, registro.estado);
+  if (actualizarPanel) {
+    await actualizarControl(registro.resumen, registro.estado, trucos?.avisosControl ?? []);
+  }
 
   console.log(`[redactor] ${registro.resumen} (${registro.duracion_seg} s)`);
   if (registro.descartados.length > 0) {
