@@ -32,13 +32,15 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={og} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#FBF5EA" />
+  <meta name="theme-color" content="#15110E" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <div class="toldo" aria-hidden="true"></div>
+  <ul class="cinta">
+    <li>Cocina abierta</li><li>Precios revisados cada mañana</li><li>Cada dato con su fuente</li>
+  </ul>
   <header class="cab">
     <div class="envoltorio">
       <a class="logo" href="/"><img src="/logo.svg" alt="" width="40" height="40" />TokenTapas</a>
@@ -51,6 +53,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
       </nav>
     </div>
   </header>
+  <div class="led" aria-hidden="true"></div>
   <main id="contenido">
     <slot />
   </main>

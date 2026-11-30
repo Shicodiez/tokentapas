@@ -2,39 +2,46 @@
 @import '@fontsource/atkinson-hyperlegible/700.css';
 @import '@fontsource/kalam/400.css';
 @import '@fontsource/kalam/700.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/bricolage-grotesque/800.css';
 
 :root{
-  --papel:#FFFFFF; --azulejo:#1F4E9C; --azulejo-claro:#E8EEF8;
-  --pizarra:#23302A; --tiza:#F1EFE6; --albero:#E8B23A; --vermut:#B3262E;
-  --tinta:#1B1D1F; --gris:#5C6166; --linea:#D9DCE0;
+  /* Rediseño 30 nov 2026: bar de tapas moderno, luz cálida */
+  --papel:#15110E; --barra:#1B1410; --mesa:#2A1F18; --crema:#F5E9D8;
+  --ambar:#FFB45E; --ambar-claro:#FFD39A; --cobre:#E0823A; --terracota:#B4552D;
+  --oliva:#7A8F3A; --oliva-claro:#A9BB5C;
+  --azulejo:var(--ambar); --azulejo-claro:var(--mesa);
+  --pizarra:#1E2620; --tiza:#F1EFE6; --albero:var(--ambar); --vermut:#B4552D;
+  --tinta:var(--crema); --gris:#B9B19F; --linea:rgba(245,233,216,.16);
+  --titulos:"Bricolage Grotesque", system-ui, sans-serif;
   --mano:"Kalam", "Comic Sans MS", cursive;
   --texto:"Atkinson Hyperlegible", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.6 var(--texto)}
-h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:700}
-h1{font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.01em}
-h2{font-size:1.55rem;margin-top:1.6em}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:800;font-family:var(--titulos);letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-top:1.6em}
 h3{font-size:1.15rem}
 p{margin:0 0 1em}
 a{color:var(--azulejo);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 :focus-visible{outline:3px solid var(--albero);outline-offset:3px;border-radius:3px}
 .envoltorio{max-width:1060px;margin:0 auto;padding-left:20px;padding-right:20px}
 .lectura > *, .lectura{max-width:68ch}
 .envoltorio.lectura{max-width:1060px}
 .num{font-variant-numeric:tabular-nums}
-.saltar{position:absolute;left:-999px}.saltar:focus{left:16px;top:8px;background:#fff;padding:8px 16px;z-index:10}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:16px;top:8px;background:var(--crema);color:var(--barra);padding:8px 16px;z-index:10}
 
 /* Cabecera: sencilla, como el letrero del bar */
-.cab{border-bottom:1px solid var(--linea)}
+.cab{background:var(--barra)}
 .cab .envoltorio{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:72px}
-.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--mano);font-weight:700;font-size:1.9rem;color:var(--tinta);text-decoration:none;line-height:1}
-.logo:hover{color:var(--azulejo)}
-.menu{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--tinta);text-decoration:none}
-.menu a:hover{color:var(--azulejo);text-decoration:underline}
-.menu a[aria-current="page"]{font-weight:700;color:var(--azulejo)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--titulos);font-weight:800;font-size:1.75rem;letter-spacing:-.02em;color:var(--crema);text-decoration:none;line-height:1}
+.logo:hover{color:var(--ambar-claro)}
+.menu{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--crema);font-weight:700;text-decoration:none}
+.menu a:hover{color:var(--ambar-claro);background:var(--mesa)}
+.menu a[aria-current="page"]{background:var(--ambar);color:var(--barra)}
 
 /* LA PIZARRA: el único elemento llamativo de la web */
 .pizarra{
@@ -101,14 +108,14 @@ a:hover{text-decoration-thickness:2px}
 /* Temáticas: cada una con su azulejo */
 .azulejos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
 .azulejos a{display:flex;align-items:center;gap:14px;min-height:64px;color:var(--tinta);font-weight:700;text-decoration:none}
-.azulejos a::before{content:"";flex:none;width:44px;height:44px;border:1px solid #B7C6E2;background:
+.azulejos a::before{content:"";flex:none;width:44px;height:44px;border:1px solid var(--linea);background:
   radial-gradient(circle at 50% 50%,var(--azulejo) 0 4px,transparent 5px),
   radial-gradient(circle at 50% 50%,transparent 0 9px,var(--azulejo) 10px 11px,transparent 12px),
   radial-gradient(circle at 0 0,var(--azulejo) 0 11px,transparent 12px),
   radial-gradient(circle at 100% 0,var(--azulejo) 0 11px,transparent 12px),
   radial-gradient(circle at 0 100%,var(--azulejo) 0 11px,transparent 12px),
   radial-gradient(circle at 100% 100%,var(--azulejo) 0 11px,transparent 12px),
-  #fff}
+  var(--mesa)}
 .azulejos a:hover{color:var(--azulejo);text-decoration:underline}
 
 /* Ficha */
@@ -125,30 +132,30 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea)}
 th{font-weight:700}
 td.num,th.num{text-align:right}
 .sube{color:var(--vermut);font-weight:700}
-.boton{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--azulejo);color:#fff;font-weight:700;text-decoration:none;border-radius:4px}
-.boton:hover{background:#173C79;color:#fff}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--cobre);color:var(--barra);font-weight:700;text-decoration:none;border-radius:999px;box-shadow:0 0 20px rgba(255,138,42,.35)}
+.boton:hover{background:var(--ambar);color:var(--barra)}
 .lista-enlaces{list-style:none;padding:0;margin:0}
 .lista-enlaces li{padding:12px 0;border-bottom:1px solid var(--linea)}
 .etiqueta{font-size:.85rem;padding:1px 8px;border-radius:3px;background:#EEF0E6;color:#3E4A1E;margin-left:6px;white-space:nowrap}
 .etiqueta.pago{background:#F6E3E4;color:var(--vermut)}
 
-/* Toques de bar: el toldo de arriba y el zócalo de azulejos de abajo */
-.toldo{height:18px;background:repeating-linear-gradient(90deg,#2F6B3A 0 36px,#F4F1E6 36px 72px);position:relative}
-.toldo::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 18px 0,#2F6B3A 0 9px,transparent 10px) 0 0/72px 8px repeat-x,radial-gradient(circle at 54px 0,#F4F1E6 0 9px,transparent 10px) 0 0/72px 8px repeat-x}
-.zocalo{margin-top:64px;height:44px;border-top:3px solid var(--azulejo);background:
-  radial-gradient(circle at 50% 50%,var(--azulejo) 0 4px,transparent 5px) 0 0/44px 44px,
-  radial-gradient(circle at 50% 50%,transparent 0 9px,var(--azulejo) 10px 11px,transparent 12px) 0 0/44px 44px,
-  radial-gradient(circle at 0 0,var(--azulejo) 0 11px,transparent 12px) 0 0/44px 44px,
-  radial-gradient(circle at 100% 0,var(--azulejo) 0 11px,transparent 12px) 0 0/44px 44px,
-  radial-gradient(circle at 0 100%,var(--azulejo) 0 11px,transparent 12px) 0 0/44px 44px,
-  radial-gradient(circle at 100% 100%,var(--azulejo) 0 11px,transparent 12px) 0 0/44px 44px,#fff}
+/* Toques de bar modernos: cinta de arriba, tira LED y suelo hidráulico del pie */
+.cinta{background:var(--terracota);color:#FFF4E6;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;display:flex;justify-content:center;gap:6px 28px;flex-wrap:wrap;margin:0;list-style:none}
+.led{height:3px;background:var(--ambar);box-shadow:0 0 10px #FF9A3C,0 0 30px #FF8A2A,0 0 60px rgba(255,138,42,.4)}
+.brillo{text-shadow:0 0 6px var(--ambar),0 0 22px rgba(255,138,42,.6)}
+.zocalo{margin-top:64px;height:56px;background:
+  radial-gradient(circle,var(--terracota) 0 6px,transparent 7px) 0 0/56px 56px,
+  radial-gradient(circle at 0 0,var(--crema) 0 16px,transparent 17px) 0 0/56px 56px,
+  radial-gradient(circle at 100% 100%,var(--crema) 0 16px,transparent 17px) 0 0/56px 56px,
+  radial-gradient(circle at 100% 0,var(--oliva) 0 10px,transparent 11px) 0 0/56px 56px,
+  radial-gradient(circle at 0 100%,var(--oliva) 0 10px,transparent 11px) 0 0/56px 56px,var(--mesa)}
 
 /* Pie */
-.pie{background:#F4F1E6;padding:28px 0 40px;color:var(--gris);font-size:.95rem}
+.pie{background:#0F0C0A;padding:32px 0 48px;color:var(--gris);font-size:.95rem}
 .pie ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 18px}
 .pie a{display:inline-flex;min-height:44px;align-items:center;color:var(--gris)}
-.firma{font-family:var(--mano);font-size:1.2rem;color:var(--tinta)}
-.aviso{background:#FFF6DD;border-left:4px solid var(--albero);padding:10px 14px}
+.firma{font-family:var(--mano);font-weight:700;font-size:1.6rem;color:var(--ambar-claro);text-shadow:0 0 6px var(--ambar),0 0 22px rgba(255,138,42,.6)}
+.aviso{background:var(--mesa);border:1px solid rgba(255,180,94,.35);border-radius:12px;padding:10px 14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .aviso-ia{font-size:.9rem;color:var(--gris);margin:4px 0 14px}
 .aviso-ia a{color:inherit}
