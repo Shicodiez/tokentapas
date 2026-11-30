@@ -1,0 +1,309 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  corto,
+  diasEntre,
+  escribirJson,
+  esFecha,
+  existe,
+  fechaHoraMadrid,
+  hoyMadrid,
+  leerJson,
+  leerTexto,
+  listarJson,
+  listarMd,
+  normalizarTexto,
+} from './lib/comun.mjs';
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const RAIZ = process.env.TOKENTAPAS_RAIZ
+  ? path.resolve(process.env.TOKENTAPAS_RAIZ)
+  : path.resolve(AQUI, '..', '..');
+const DIR_REGISTRO = path.join(RAIZ, 'agentes', 'registro');
+const DIR_DATOS = path.join(RAIZ, 'data', 'ias');
+const DIR_NOVEDADES = path.join(RAIZ, 'data', 'novedades');
+const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
+const FICHERO_VIGILANTE = path.join(RAIZ, 'control', 'vigilante.json');
+const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
+const FICHERO_TRUCOS = path.join(RAIZ, 'data', 'trucos.json');
+const DIR_ESTADO = path.join(AQUI, 'estado');
+const FICHERO_OFERTAS = path.join(DIR_ESTADO, 'ofertas.json');
+const FICHERO_REGISTRO = path.join(DIR_REGISTRO, 'vigilante.json');
+
+const DIARIOS = [
+  { id: 'explorador', nombre: 'Explorador' },
+  { id: 'verificador', nombre: 'Verificador' },
+  { id: 'archivista', nombre: 'Archivista' },
+  { id: 'redactor', nombre: 'Redactor' },
+  { id: 'revisor', nombre: 'Revisor' },
+  { id: 'publicador', nombre: 'Publicador' },
+];
+
+const TIPOS_PRECIO = new Set(['precio-sube', 'precio-baja', 'precio-cambia', 'plan-nuevo', 'plan-desaparece']);
+const TIPOS_GRAVES = new Set(['fallo', 'build', 'freno', 'instrucciones']);
+
+function aviso(nivel, texto, agente, tipo) {
+  return { nivel, texto: corto(texto), agente, tipo };
+}
+
+function fechaDeAviso(aviso) {
+  return typeof aviso?.fecha === 'string' ? aviso.fecha.slice(0, 10) : null;
+}
+
+async function ultimaNovedad() {
+  let ultima = null;
+  for (const fichero of await listarMd(DIR_NOVEDADES)) {
+    const crudo = await leerTexto(path.join(DIR_NOVEDADES, fichero));
+    const m = String(crudo ?? '').match(/^fecha:\s*"?(\d{4}-\d{2}-\d{2})"?\s*$/m);
+    if (m && esFecha(m[1]) && (!ultima || m[1] > ultima)) ultima = m[1];
+  }
+  return ultima;
+}
+
+async function ultimoTruco() {
+  const trucos = await leerJson(FICHERO_TRUCOS, []);
+  if (!Array.isArray(trucos)) return null;
+  let ultima = null;
+  for (const t of trucos) {
+    if (esFecha(t?.fecha) && (!ultima || t.fecha > ultima)) ultima = t.fecha;
+  }
+  return ultima;
+}
+
+async function ofertasVivas() {
+  const salida = new Map();
+  for (const fichero of await listarJson(DIR_DATOS)) {
+    const ia = await leerJson(path.join(DIR_DATOS, fichero), null);
+    if (!ia?.slug) continue;
+    const vivas = (Array.isArray(ia.ofertas) ? ia.ofertas : [])
+      .filter((o) => o && typeof o.titulo === 'string' && (!o.hasta || o.hasta >= hoyMadrid()))
+      .map((o) => o.titulo.trim())
+      .filter(Boolean);
+    if (vivas.length) salida.set(ia.slug, vivas);
+  }
+  return salida;
+}
+
+async function main() {
+  const arranque = Date.now();
+  const hoy = hoyMadrid();
+  const avisos = [];
+
+  const parada = await existe(FICHERO_PARADA);
+  if (parada) {
+    avisos.push(aviso('urgente', 'El freno de emergencia está echado: los agentes no trabajan.', 'sistema', 'freno'));
+  }
+
+  const control = await leerJson(FICHERO_CONTROL, null);
+  const lista = Array.isArray(control) ? control : null;
+  if (!lista) {
+    avisos.push(aviso('urgente', 'No se puede leer el panel de control de los agentes.', 'sistema', 'fallo'));
+  }
+  const filas = new Map((lista ?? []).map((f) => [f?.id, f]));
+
+  const registros = new Map();
+  for (const id of DIARIOS.map((d) => d.id).concat('analista')) {
+    registros.set(id, await leerJson(path.join(DIR_REGISTRO, `${id}.json`), null));
+  }
+
+  for (const agente of DIARIOS) {
+    const fila = filas.get(agente.id);
+    const registro = registros.get(agente.id);
+    const fallo =
+      fila?.estado === 'fallo' ||
+      (registro?.fecha_dia === hoy && registro?.estado === 'fallo');
+    if (fallo) {
+      avisos.push(aviso('urgente', `${agente.nombre} ha fallado en su última pasada.`, agente.id, 'fallo'));
+    }
+
+    if (!parada) {
+      const ultima = typeof fila?.ultima === 'string' ? fila.ultima.slice(0, 10) : null;
+      if (!fila) {
+        avisos.push(aviso('urgente', `${agente.nombre} no tiene ficha en el panel; puede que no haya corrido hoy.`, agente.id, 'sin-correr'));
+      } else if (ultima !== hoy) {
+        avisos.push(aviso('urgente', `${agente.nombre} no ha corrido hoy. Última pasada: ${ultima ?? 'desconocida'}.`, agente.id, 'sin-correr'));
+      }
+    }
+  }
+
+  if (!filas.has('analista')) {
+    avisos.push(aviso('info', 'El Analista todavía no tiene ficha en el panel (es semanal).', 'analista', 'sin-ficha'));
+  } else {
+    const filaAnalista = filas.get('analista');
+    const registroAnalista = registros.get('analista');
+    if (
+      filaAnalista?.estado === 'fallo' ||
+      (registroAnalista?.fecha_dia === hoy && registroAnalista?.estado === 'fallo')
+    ) {
+      avisos.push(aviso('urgente', 'El Analista ha fallado en su última pasada.', 'analista', 'fallo'));
+    }
+  }
+
+  if (lista) {
+    const conProblemas = ['verificador', 'redactor', 'publicador', 'archivista'];
+    for (const id of conProblemas) {
+      const registro = registros.get(id);
+      if (registro?.fecha_dia !== hoy) continue;
+      const build = registro?.build ?? (id === 'redactor' ? registro?.trucos?.build : null);
+      if (build?.ok === false) {
+        avisos.push(aviso('urgente', `La web no compila con los datos de ${filas.get(id)?.nombre ?? id}.`, id, 'build'));
+      }
+    }
+  }
+
+  const revisor = registros.get('revisor');
+  const intentos =
+    (revisor?.fecha_dia === hoy && Number(revisor?.instrucciones) > 0) ||
+    (filas.get('revisor')?.avisos ?? []).some(
+      (a) => a?.tipo === 'instrucciones' && fechaDeAviso(a) === hoy,
+    );
+  if (intentos) {
+    avisos.push(aviso('urgente', 'Alguien ha intentado dar instrucciones a la IA en un texto; se ha descartado.', 'revisor', 'instrucciones'));
+  }
+
+  const avisosHoy = [];
+  for (const fila of lista ?? []) {
+    if (fila?.id === 'vigilante') continue;
+    for (const a of Array.isArray(fila?.avisos) ? fila.avisos : []) {
+      if (fechaDeAviso(a) !== hoy) continue;
+      if (TIPOS_PRECIO.has(a?.tipo) || a?.tipo === 'nombre' || a?.tipo === 'empresa') avisosHoy.push({ agente: fila.id, ...a });
+    }
+  }
+  for (const a of avisosHoy) {
+    if (TIPOS_PRECIO.has(a.tipo)) {
+      avisos.push(aviso('info', a.texto, a.agente, a.tipo));
+    } else {
+      avisos.push(aviso('info', `Cambio de ${a.tipo}: ${a.texto}`, a.agente, a.tipo));
+    }
+  }
+
+  const ofertasAntes = await leerJson(FICHERO_OFERTAS, null);
+  const primerArranque = !(await existe(FICHERO_OFERTAS));
+  const ofertasAhora = await ofertasVivas();
+  if (!primerArranque) {
+    const guardadas = ofertasAntes?.ofertas && typeof ofertasAntes.ofertas === 'object' ? ofertasAntes.ofertas : {};
+    for (const [slug, titulos] of ofertasAhora) {
+      const previas = new Set((guardadas[slug] ?? []).map(normalizarTexto));
+      for (const titulo of titulos) {
+        if (!previas.has(normalizarTexto(titulo))) {
+          avisos.push(aviso('info', `${slug}: oferta nueva «${titulo}».`, slug, 'oferta'));
+        }
+      }
+    }
+  }
+
+  const publicador = registros.get('publicador');
+  const publicadosHoy = publicador?.fecha_dia === hoy && Array.isArray(publicador?.publicados) ? publicador.publicados : [];
+  if (publicadosHoy.length > 0) {
+    const texto = publicadosHoy.length === 1
+      ? 'Se ha publicado 1 novedad hoy.'
+      : `Se han publicado ${publicadosHoy.length} novedades hoy.`;
+    avisos.push(aviso('info', texto, 'publicador', 'novedad'));
+  }
+
+  const redactor = registros.get('redactor');
+  const trucosHoy = redactor?.fecha_dia === hoy && Array.isArray(redactor?.trucos?.publicados) ? redactor.trucos.publicados : [];
+  if (trucosHoy.length > 0) {
+    avisos.push(aviso('info', `Truco del día publicado: «${trucosHoy[0].titulo ?? 'sin título'}».`, 'redactor', 'truco'));
+  }
+
+  const ultimaNovedadFecha = await ultimaNovedad();
+  const ultimoTrucoFecha = await ultimoTruco();
+  const ultimaPublicacion = [ultimaNovedadFecha, ultimoTrucoFecha].filter(Boolean).sort().at(-1) ?? null;
+  if (!ultimaPublicacion) {
+    avisos.push(aviso('info', 'Todavía no hay ninguna novedad ni truco publicado.', 'sistema', 'sin-publicar'));
+  } else {
+    const dias = diasEntre(ultimaPublicacion, hoy);
+    if (dias !== null && dias >= 4) {
+      avisos.push(aviso('info', `Hace ${dias} días que no se publica ninguna novedad ni truco.`, 'sistema', 'sin-publicar'));
+    }
+  }
+
+  const unicos = new Map();
+  for (const a of avisos) {
+    const clave = `${a.nivel}|${a.agente}|${a.tipo}|${a.texto}`;
+    if (!unicos.has(clave)) unicos.set(clave, a);
+  }
+  const listaFinal = [...unicos.values()].sort((a, b) => {
+    const orden = (x) => (x.nivel === 'urgente' ? 0 : 1);
+    return orden(a) - orden(b) || String(a.agente).localeCompare(String(b.agente)) || a.texto.localeCompare(b.texto);
+  });
+
+  const urgentes = listaFinal.filter((a) => a.nivel === 'urgente');
+  const infos = listaFinal.filter((a) => a.nivel === 'info');
+  const graves = urgentes.filter((a) => TIPOS_GRAVES.has(a.tipo));
+  const estado = graves.length > 0 ? 'fallo' : urgentes.length > 0 ? 'atencion' : 'ok';
+
+  let resumen;
+  if (estado === 'fallo') resumen = `Hay ${urgentes.length} ${urgentes.length === 1 ? 'aviso urgente' : 'avisos urgentes'}. Hay que mirarlo.`;
+  else if (estado === 'atencion') resumen = `Hay ${urgentes.length} ${urgentes.length === 1 ? 'aviso urgente' : 'avisos urgentes'} (ninguno grave).`;
+  else if (infos.length > 0) resumen = `Todo en orden. Hay ${infos.length} ${infos.length === 1 ? 'aviso informativo' : 'avisos informativos'}.`;
+  else resumen = 'Todo en orden.';
+
+  const salida = {
+    actualizado: fechaHoraMadrid(),
+    fecha: hoy,
+    estado,
+    resumen,
+    avisos: listaFinal,
+  };
+
+  await escribirJson(FICHERO_VIGILANTE, salida);
+  await escribirJson(FICHERO_OFERTAS, {
+    version: 1,
+    actualizado: hoy,
+    ofertas: Object.fromEntries([...ofertasAhora.entries()]),
+  });
+
+  const ahora = new Date();
+  const manana = new Date(`${ahora.toISOString().slice(0, 10)}T06:50:00Z`);
+  if (manana <= ahora) manana.setUTCDate(manana.getUTCDate() + 1);
+  const fila = {
+    id: 'vigilante',
+    nombre: 'Vigilante',
+    que: 'Lee los registros de todos los agentes y escribe control/vigilante.json con los avisos urgentes e informativos, en lenguaje sencillo.',
+    estado: 'ok',
+    ultima: fechaHoraMadrid(),
+    proxima: fechaHoraMadrid(manana),
+    resumen,
+    avisos: listaFinal.slice(0, 30).map((a) => ({
+      fecha: salida.actualizado,
+      nivel: a.nivel === 'urgente' ? 'ojo' : 'info',
+      texto: a.texto,
+      slug: null,
+      tipo: a.tipo,
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    })),
+  };
+  const nuevaLista = [...(lista ?? [])];
+  const indice = nuevaLista.findIndex((x) => x?.id === 'vigilante');
+  if (indice === -1) nuevaLista.push(fila);
+  else nuevaLista[indice] = { ...nuevaLista[indice], ...fila };
+  await escribirJson(FICHERO_CONTROL, nuevaLista);
+
+  await escribirJson(FICHERO_REGISTRO, {
+    agente: 'vigilante',
+    version: 1,
+    fecha: new Date().toISOString(),
+    fecha_dia: hoy,
+    estado,
+    urgentes: urgentes.length,
+    informativos: infos.length,
+    resumen,
+    duracion_seg: Math.round((Date.now() - arranque) / 1000),
+  });
+
+  console.log(`[vigilante] ${estado}: ${resumen} (${listaFinal.length} avisos)`);
+  return 0;
+}
+
+main()
+  .then((codigo) => {
+    process.exitCode = codigo;
+  })
+  .catch((error) => {
+    console.error('[vigilante] Error grave:', error);
+    process.exitCode = 1;
+  });
