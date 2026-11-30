@@ -52,7 +52,7 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
   ]
 }
 ```
-- `especialidades` (opcional; decisión de Sergio, 30 nov 2026): **para qué destaca cada IA según su propia compañía**, nunca opinión propia ni rankings de terceros. De 2 a 5 puntos cortos, en lenguaje sencillo. Lo busca el Explorador con cita literal y lo comprueba el Verificador; `cita` solo va en la bandeja, no en `data/`. La web lo muestra como «Para qué destaca, según su web». Si no se ha comprobado, el campo no se pone.
+- `especialidades` (opcional; decisión de Sergio, 30 nov 2026): **para qué destaca cada IA según su propia compañía**, nunca opinión propia ni rankings de terceros. **3 puntos** cortos, en lenguaje sencillo (decisión de Sergio, 30 nov 2026). Si la web oficial no da para 3, se ponen solo los que se puedan comprobar; nunca se rellena inventando. Lo busca el Explorador con cita literal y lo comprueba el Verificador; `cita` solo va en la bandeja, no en `data/`. La web lo muestra como «Para qué destaca, según su web». Si no se ha comprobado, el campo no se pone.
 - `historico_precios`: el Archivista **añade** una línea cada vez que cambia un precio. Nunca se borra.
 - `ofertas`: las caducadas (`hasta` < hoy) se quitan.
 - `afiliado: true` solo si el enlace es de un programa de afiliados (la web lo marca como tal).
