@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { ia } = Astro.props as { ia: IA };
 const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
 const desc = `Cuánto cuesta ${ia.nombre} al mes según su web oficial, qué puedes hacer gratis, ofertas activas y qué hace con tus datos. Comprobado en su web oficial.`;
-const precioTexto = (p: Plan) => (p.precio_mes === 0 ? 'Gratis' : p.precio_mes === null ? 'Por confirmar' : `${dinero(p.precio_mes, p.moneda)}${p.impuestos_incluidos === false ? ' + impuestos' : ''}`);
+const precioTexto = (p: Plan) => (p.precio_mes === 0 ? 'Gratis' : p.precio_mes === null ? (ia.verificado ? 'A consultar' : 'Por confirmar') : `${dinero(p.precio_mes, p.moneda)}${p.impuestos_incluidos === false ? ' + impuestos' : ''}`);
 ---
 <Base titulo={`${ia.nombre}: cuánto cuesta y qué da gratis`} descripcion={desc}>
   <article class="envoltorio ficha">
@@ -22,6 +22,14 @@ const precioTexto = (p: Plan) => (p.precio_mes === 0 ? 'Gratis' : p.precio_mes =
       </div>
       <Pizarra ias={[ia]} titulo="Precio" sub="Al mes, precio oficial" pequena nota={false} />
     </div>
+
+    {ia.especialidades && ia.especialidades.puntos.length > 0 && (
+      <section class="apartado lectura">
+        <h2>Para qué destaca, según su web</h2>
+        <ul>{ia.especialidades.puntos.map((x) => <li>{x}</li>)}</ul>
+        <p class="fuente">Es lo que dice {ia.empresa} de su propia IA{ia.especialidades.actualizado && <>, mirado el {fecha(ia.especialidades.actualizado)}</>}{ia.especialidades.fuente && <> en <a href={ia.especialidades.fuente} rel="noopener nofollow">su web</a></>}.</p>
+      </section>
+    )}
 
     <section class="apartado lectura">
       <h2>Lo que cuesta</h2>
@@ -49,7 +57,7 @@ const precioTexto = (p: Plan) => (p.precio_mes === 0 ? 'Gratis' : p.precio_mes =
       <section class="apartado lectura">
         <h2>Ofertas ahora mismo</h2>
         <ul>{ia.ofertas.map((o) => (
-          <li><strong>{o.titulo}.</strong> {o.detalle}{o.hasta && <> Hasta el {fecha(o.hasta)}.</>} <a href={o.enlace} rel={o.afiliado ? 'sponsored noopener' : 'noopener nofollow'}>Ver la oferta</a>{o.afiliado && <span class="fuente"> (enlace de afiliado)</span>}</li>
+          <li><strong>{o.titulo}.</strong> {o.detalle}{o.hasta && <> Hasta el {fecha(o.hasta)}.</>} {o.enlace && <a href={o.enlace} rel={o.afiliado ? 'sponsored noopener' : 'noopener nofollow'}>Ver la oferta</a>}{o.afiliado && <span class="fuente"> (enlace de afiliado)</span>}</li>
         ))}</ul>
       </section>
     )}

@@ -9,10 +9,12 @@ const { ias, titulo = 'Hoy en la carta', sub = 'Lo que cuesta cada una, al mes',
   <ul class="carta">
     {ias.map((ia) => {
       const d = precioDesde(ia);
+      // Sin planes de pago, pero comprobada y con un plan a 0: es gratis.
+      const gratis = d === null && ia.verificado && ia.precios.planes.some((x) => x.precio_mes === 0);
       return (
         <li><a href={`/ia/${ia.slug}/`}>
           <span class="nombre">{ia.nombre}</span><span class="puntos" aria-hidden="true"></span>
-          {d !== null ? <span class="precio num">desde {dinero(d.precio, d.moneda)}</span> : <span class="precio duda">por confirmar</span>}
+          {d !== null ? <span class="precio num">desde {dinero(d.precio, d.moneda)}</span> : gratis ? <span class="precio">gratis</span> : <span class="precio duda">por confirmar</span>}
         </a></li>
       );
     })}

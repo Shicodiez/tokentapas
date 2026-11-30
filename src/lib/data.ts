@@ -1,7 +1,7 @@
 // Lee los datos que genera el robot (carpeta /data). Formato: docs/FORMATO-DATOS.md
 // Precio tal cual lo publica la compañía: cifra + moneda ("USD", "EUR"...). impuestos_incluidos: true/false según diga su web, null si no lo dice.
 export interface Plan { nombre: string; precio_mes: number | null; moneda: string | null; impuestos_incluidos: boolean | null; nota?: string }
-export interface Oferta { titulo: string; detalle: string; hasta?: string | null; enlace: string; afiliado: boolean }
+export interface Oferta { titulo: string; detalle: string; hasta?: string | null; enlace: string | null; afiliado: boolean }
 export interface CambioPrecio { fecha: string; plan: string; moneda: string | null; antes: number | null; despues: number | null }
 export interface IA {
   slug: string; nombre: string; empresa: string; web: string; orden: number; descripcion: string;
@@ -10,6 +10,7 @@ export interface IA {
   plan_gratis: { actualizado: string | null; fuente: string | null; resumen: string | null; limites: string[] };
   ofertas: Oferta[];
   privacidad: { actualizado: string | null; fuente: string | null; resumen: string | null; puntos: string[] };
+  especialidades?: { actualizado: string | null; fuente: string | null; puntos: string[] };
   historico_precios: CambioPrecio[];
 }
 export interface Herramienta { nombre: string; url: string; frase: string; precio: 'gratis' | 'gratis con límites' | 'de pago' }
