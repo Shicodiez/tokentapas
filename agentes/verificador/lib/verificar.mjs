@@ -236,6 +236,138 @@ async function verificarTexto({ seccion, hosts, hoy, abrir, tipo }) {
   return { estado: 'ok', motivo: null, datos, avisos };
 }
 
+function claveUrl(url) {
+  return String(url ?? '').trim().replace(/\/+$/, '').toLowerCase();
+}
+
+function puntosEspecialidades(seccion) {
+  const lista = Array.isArray(seccion?.puntos) ? seccion.puntos : [];
+  return lista
+    .map((punto) => {
+      if (typeof punto === 'string') return { texto: limpiar(punto, 80), cita: null };
+      return {
+        texto: limpiar(punto?.texto ?? punto?.punto, 80),
+        cita: limpiar(punto?.cita, 240),
+      };
+    })
+    .filter((punto) => punto.texto);
+}
+
+async function verificarEspecialidades({
+  seccion,
+  actual,
+  hosts,
+  urls,
+  hoy,
+  abrir,
+  lecturaExplorador,
+}) {
+  const avisos = [];
+  const vacio = {
+    estado: 'fallo',
+    motivo: 'no hay datos nuevos de especialidades en la bandeja',
+    datos: null,
+    conservar: true,
+    verificadas: 0,
+    fallidas: 0,
+    total: 0,
+    avisos,
+  };
+
+  if (!seccion || typeof seccion !== 'object') return vacio;
+
+  let fuente = typeof seccion.fuente === 'string' && esURL(seccion.fuente)
+    ? seccion.fuente.trim()
+    : null;
+  if (!fuente) {
+    fuente = (Array.isArray(urls) ? urls : []).find((url) => fuenteOficial(url, hosts)) ?? null;
+  }
+
+  const candidatos = puntosEspecialidades(seccion);
+  const total = candidatos.length;
+
+  if (!fuente) {
+    return { ...vacio, motivo: 'sin fuente de especialidades', fallidas: total, total };
+  }
+  if (!fuenteOficial(fuente, hosts)) {
+    return {
+      ...vacio,
+      motivo: 'la fuente de especialidades no es una web oficial de esta IA',
+      fallidas: total,
+      total,
+    };
+  }
+
+  const pagina = await abrir(fuente);
+  if (!paginasOk(pagina)) {
+    return {
+      ...vacio,
+      motivo: `no se ha podido abrir la página de especialidades (${pagina?.motivo ?? 'sin texto'})`,
+      fallidas: total,
+      total,
+    };
+  }
+
+  if (candidatos.length === 0) {
+    const conservar = lecturaExplorador !== true;
+    return {
+      ...vacio,
+      motivo: conservar
+        ? 'la página se ha leído pero el Explorador no trajo puntos nuevos; se mantiene lo anterior'
+        : 'la página se ha leído pero no quedan puntos comprobados',
+      conservar,
+      total,
+    };
+  }
+
+  const validos = [];
+  const vistos = new Set();
+  let fallidas = 0;
+
+  for (const punto of candidatos) {
+    if (!punto.cita || !citaValida(punto.cita, pagina.texto)) {
+      fallidas += 1;
+      avisos.push(`Especialidad «${punto.texto}»: la cita ya no aparece en la página, se quita.`);
+      continue;
+    }
+    const clave = normalizar(punto.texto);
+    if (!clave || vistos.has(clave)) continue;
+    vistos.add(clave);
+    validos.push(punto.texto);
+    if (validos.length >= 3) break;
+  }
+
+  if (validos.length === 0) {
+    return {
+      estado: 'fallo',
+      motivo: 'ningún punto de especialidades ha pasado la comprobación',
+      datos: null,
+      conservar: false,
+      verificadas: 0,
+      fallidas,
+      total,
+      avisos,
+    };
+  }
+
+  const datos = {
+    actualizado: esFecha(seccion.actualizado) ? seccion.actualizado : hoy,
+    fuente,
+    puntos: validos,
+  };
+
+  return {
+    estado: fallidas > 0 ? 'parcial' : 'ok',
+    motivo: fallidas > 0 ? `${fallidas} punto(s) de especialidades no han pasado la comprobación` : null,
+    datos,
+    conservar: false,
+    verificadas: validos.length,
+    fallidas,
+    total,
+    avisos,
+  };
+}
+
 async function verificarOfertas({ ofertas, ofertasUrls, hosts, hoy, abrir }) {
   const avisos = [];
   const validas = [];
@@ -539,6 +671,33 @@ export function validarFormato(datos, hoy) {
     else if (privacidad.puntos.some((x) => typeof x !== 'string')) errores.push('privacidad.puntos debe contener solo textos');
   }
 
+  if (datos.especialidades !== undefined) {
+    const esp = datos.especialidades;
+    if (!esp || typeof esp !== 'object' || Array.isArray(esp)) {
+      errores.push('especialidades debe ser un objeto');
+    } else {
+      if (esp.actualizado !== null && !esFecha(esp.actualizado)) {
+        errores.push('especialidades.actualizado no es una fecha AAAA-MM-DD');
+      }
+      if (esp.fuente !== null && !esURL(esp.fuente)) {
+        errores.push('especialidades.fuente no es una URL válida');
+      }
+      if (esp.fuente && !esFecha(esp.actualizado)) {
+        errores.push('especialidades tiene fuente pero no fecha');
+      }
+      if (!Array.isArray(esp.puntos)) {
+        errores.push('especialidades.puntos debe ser una lista');
+      } else {
+        if (esp.puntos.length > 3) {
+          errores.push('especialidades.puntos no puede tener más de 3 puntos');
+        }
+        if (esp.puntos.some((x) => typeof x !== 'string' || !x.trim())) {
+          errores.push('especialidades.puntos debe contener solo textos');
+        }
+      }
+    }
+  }
+
   if (!Array.isArray(datos.ofertas)) {
     errores.push('ofertas debe ser una lista');
   } else {
@@ -559,7 +718,7 @@ export function validarFormato(datos, hoy) {
   return errores;
 }
 
-function construirPropuesta({ actual, bandeja, secciones, verificado }) {
+function construirPropuesta({ actual, bandeja, secciones, verificado, especialidades }) {
   const base = actual
     ? { ...actual }
     : {
@@ -577,7 +736,7 @@ function construirPropuesta({ actual, bandeja, secciones, verificado }) {
         historico_precios: [],
       };
 
-  return {
+  const propuesta = {
     ...base,
     precios: secciones.precios,
     plan_gratis: secciones.plan_gratis,
@@ -585,9 +744,25 @@ function construirPropuesta({ actual, bandeja, secciones, verificado }) {
     privacidad: secciones.privacidad,
     verificado,
   };
+
+  if (especialidades?.datos) {
+    propuesta.especialidades = especialidades.datos;
+  } else if (especialidades && especialidades.conservar === false) {
+    delete propuesta.especialidades;
+  }
+
+  return propuesta;
 }
 
-export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, hoy, abrir }) {
+export async function verificarBandeja({
+  bandeja,
+  actual,
+  hosts,
+  ofertasUrls,
+  especialidadesUrls,
+  hoy,
+  abrir,
+}) {
   const slug = limpiar(bandeja?.slug, 80) ?? actual?.slug ?? null;
   const nombre = bandeja?.nombre ?? actual?.nombre ?? slug;
   const avisos = [];
@@ -599,6 +774,23 @@ export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, ho
     await verificarOfertas({ ofertas: bandeja?.ofertas, ofertasUrls, hosts, hoy, abrir }),
     await verificarTexto({ seccion: bandeja?.privacidad, hosts, hoy, abrir, tipo: 'privacidad' }),
   ];
+
+  const fuenteEspecialidades = claveUrl(bandeja?.especialidades?.fuente);
+  const metaEspecialidades = (Array.isArray(bandeja?._meta?.paginas) ? bandeja._meta.paginas : []).find(
+    (p) => claveUrl(p?.url) === fuenteEspecialidades,
+  );
+  const lecturaExplorador =
+    typeof metaEspecialidades?.ok === 'boolean' ? metaEspecialidades.ok : null;
+
+  const espRes = await verificarEspecialidades({
+    seccion: bandeja?.especialidades,
+    actual: actual?.especialidades,
+    hosts,
+    urls: especialidadesUrls,
+    hoy,
+    abrir,
+    lecturaExplorador,
+  });
 
   const fusionPrecios = preciosRes.datos
     ? fusionarPrecios(preciosRes.datos, actual?.precios, hoy, preciosRes.titulosBandeja, preciosRes.planesFallidos)
@@ -617,6 +809,7 @@ export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, ho
     ...gratisRes.avisos,
     ...ofertasRes.avisos,
     ...privRes.avisos,
+    ...espRes.avisos,
     ...fusionPrecios.avisos,
     ...fusionOfertas.avisos,
   );
@@ -659,6 +852,13 @@ export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, ho
     motivos.push('ofertas: no se ha podido comprobar ninguna página; se mantienen las anteriores no caducadas');
   }
 
+  if (espRes.estado === 'fallo' || espRes.estado === 'parcial') {
+    motivos.push(`especialidades: ${espRes.motivo}`);
+    if (espRes.conservar && actual?.especialidades?.fuente) {
+      motivos.push('especialidades: se mantiene lo anterior porque la comprobación nueva no ha pasado');
+    }
+  }
+
   const seccionOk = {
     precios: preciosRes.estado === 'ok' && preciosRes.confirmados > 0 && preciosRes.fallos === 0,
     plan_gratis: gratisRes.estado === 'ok',
@@ -668,7 +868,13 @@ export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, ho
 
   const verificado = SECCIONES.every((s) => seccionOk[s]);
 
-  const propuesta = construirPropuesta({ actual, bandeja, secciones, verificado });
+  const propuesta = construirPropuesta({
+    actual,
+    bandeja,
+    secciones,
+    verificado,
+    especialidades: espRes,
+  });
 
   const erroresFormato = validarFormato(propuesta, hoy);
   if (erroresFormato.length > 0) {
@@ -680,7 +886,8 @@ export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, ho
     Boolean(secciones.precios?.planes?.length) ||
     Boolean(secciones.plan_gratis?.resumen) ||
     Boolean(secciones.privacidad?.resumen) ||
-    secciones.ofertas.length > 0;
+    secciones.ofertas.length > 0 ||
+    Boolean(espRes.datos?.puntos?.length);
 
   let estado = 'fallo';
   if (erroresFormato.length === 0 && verificado) estado = 'ok';
@@ -701,6 +908,14 @@ export async function verificarBandeja({ bandeja, actual, hosts, ofertasUrls, ho
       plan_gratis: { estado: gratisRes.estado, motivo: gratisRes.motivo },
       ofertas: { estado: ofertasRes.estado, motivo: ofertasRes.motivo, comprobado: ofertasRes.comprobado },
       privacidad: { estado: privRes.estado, motivo: privRes.motivo },
+      especialidades: {
+        estado: espRes.estado,
+        motivo: espRes.motivo,
+        verificadas: espRes.verificadas,
+        fallidas: espRes.fallidas,
+        total: espRes.total,
+        conservado: espRes.conservar,
+      },
     },
     erroresFormato,
     avisos,
