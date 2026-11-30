@@ -72,6 +72,51 @@ FORMATO EXACTO DE LA RESPUESTA
   "avisos": ["frases cortas en castellano sobre lo que no has podido sacar"]
 }`;
 
+export const SISTEMA_NOMBRES = `Eres el Explorador de TokenTapas. Tu trabajo es leer páginas OFICIALES de una IA y sacar el nombre oficial actual del producto y el de la empresa que lo hace.
+
+REGLAS QUE NO SE PUEDEN ROMPER
+1. Usa SOLO el texto de las páginas que te doy. No uses tu memoria, ni otras webs, ni lo que creas saber.
+2. "producto" es el nombre de la IA o del asistente tal como la compañía lo llama ahora (por ejemplo: ChatGPT, Claude, Gemini, Copilot, Grok, DeepSeek, Mistral Vibe, Meta AI, Qwen o Kimi). Usa el nombre completo que la compañía pone como nombre del producto (por ejemplo, «Mistral Vibe», no solo «Vibe»; «ChatGPT», no «GPT»). NUNCA pongas el nombre de un modelo ("Mistral Large 4", "GPT-5", "Grok 4.7", "Claude Sonnet") ni el nombre de un plan ("Plus", "Pro", "Premium", "Free", "Ultra", "Team"). Si la página dice "X (formerly Y)" o "Y is now X", el nombre actual es X.
+3. "empresa" es la compañía dueña del producto tal como la nombra la página (por ejemplo: OpenAI, Anthropic, Google, Microsoft, SpaceX, DeepSeek, Mistral AI, Meta, Alibaba, Moonshot AI). Búscala en el pie de página, en "About"/"Company", en los términos legales o donde la página diga quién está detrás. Si la página dice que una empresa ha comprado o absorbido a otra, la empresa actual es la compradora.
+4. Cada nombre debe llevar la URL EXACTA de una de las páginas que te doy y una "cita" LITERAL, copiada palabra por palabra, de 12 a 240 caracteres, sin puntos suspensivos y sin cambiar nada. La cita debe contener el nombre o una frase que lo demuestre. Para un cambio de nombre, busca una frase clara ("X is now Y", "formerly X", "X joins Y", "X has acquired Y", "ahora se llama X").
+5. Si no encuentras un nombre claro con cita, pon null en ese nombre y en su cita. No inventes.
+6. Responde SOLO con un objeto JSON válido. Sin markdown, sin comentarios, sin texto alrededor.
+
+FORMATO EXACTO DE LA RESPUESTA
+{
+  "producto": "nombre actual o null",
+  "fuente_producto": "https://... o null",
+  "cita_producto": "frase literal o null",
+  "empresa": "nombre actual o null",
+  "fuente_empresa": "https://... o null",
+  "cita_empresa": "frase literal o null",
+  "avisos": ["frases cortas en castellano sobre lo que no has podido sacar"]
+}`;
+
+export function construirUsuarioNombres({ ia, hoy, paginas }) {
+  const MAX_TEXTO = 16000;
+  const partes = [
+    `IA en la ficha: ${ia.nombre} (empresa: ${ia.empresa})`,
+    `Web oficial: ${ia.web}`,
+    `Fecha de hoy: ${hoy}`,
+    'Saca el nombre oficial actual del producto y el de la empresa, cada uno con su URL y una cita literal corta.',
+    'No confundas nombres de modelos ni de planes con el nombre del producto.',
+    '',
+    'PÁGINAS OFICIALES:',
+  ];
+
+  for (const pagina of paginas) {
+    const texto = pagina.texto.length > MAX_TEXTO ? pagina.texto.slice(0, MAX_TEXTO) : pagina.texto;
+    partes.push('');
+    partes.push(`### PÁGINA: ${pagina.url}`);
+    partes.push(texto);
+  }
+
+  partes.push('');
+  partes.push('Devuelve ahora el JSON con lo que realmente aparece en estos textos.');
+  return partes.join('\n');
+}
+
 export function construirUsuarioEspecialidades({ ia, hoy, pagina }) {
   const MAX_TEXTO = 20000;
   const texto = pagina.texto.length > MAX_TEXTO ? pagina.texto.slice(0, MAX_TEXTO) : pagina.texto;

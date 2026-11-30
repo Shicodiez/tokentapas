@@ -3,11 +3,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cargarPagina, cerrarNavegador, hostPermitido } from './lib/paginas.mjs';
 import { preguntarDeepSeek } from './lib/deepseek.mjs';
-import { validarSalida, validarEspecialidades } from './lib/validar.mjs';
-import { SISTEMA, SISTEMA_ESPECIALIDADES, construirUsuario, construirUsuarioEspecialidades } from './lib/prompt.mjs';
+import { validarSalida, validarEspecialidades, validarNombres } from './lib/validar.mjs';
+import {
+  SISTEMA,
+  SISTEMA_ESPECIALIDADES,
+  SISTEMA_NOMBRES,
+  construirUsuario,
+  construirUsuarioEspecialidades,
+  construirUsuarioNombres,
+} from './lib/prompt.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const RAIZ = path.resolve(AQUI, '..', '..');
+const RAIZ = process.env.TOKENTAPAS_RAIZ
+  ? path.resolve(process.env.TOKENTAPAS_RAIZ)
+  : path.resolve(AQUI, '..', '..');
 const DIR_DATOS = path.join(RAIZ, 'data', 'ias');
 const DIR_BANDEJA = path.join(RAIZ, 'agentes', 'bandeja');
 const DIR_REGISTRO = path.join(RAIZ, 'agentes', 'registro');
@@ -184,6 +193,51 @@ async function revisarEspecialidades({ ia, cfg, hoy }) {
   }
 }
 
+async function revisarNombres({ ia, cfg, hoy, intentar }) {
+  const hosts = cfg?.hosts ?? [];
+  const configuradas = (cfg?.paginas?.nombres ?? [ia.web]).filter((url) => hostPermitido(url, hosts));
+  const urls = configuradas.length > 0 ? configuradas : [ia.web];
+
+  const paginas = [];
+  for (const url of urls) {
+    const pagina = await intentar(url);
+    if (pagina?.ok && pagina.texto.length >= 300) paginas.push(pagina);
+  }
+
+  if (paginas.length === 0) {
+    return {
+      datos: null,
+      fallos: [{ tipo: 'nombre', motivo: 'Nombre oficial: no se ha podido leer ninguna página oficial' }],
+      avisos: ['Nombre oficial: no se ha podido leer ninguna página oficial.'],
+    };
+  }
+
+  try {
+    const { json, uso } = await preguntarDeepSeek({
+      sistema: SISTEMA_NOMBRES,
+      usuario: construirUsuarioNombres({ ia, hoy, paginas }),
+      maxTokens: 900,
+    });
+    if (uso) {
+      console.log(
+        `  DeepSeek nombres: ${uso.prompt_tokens ?? '?'} entrada / ${uso.completion_tokens ?? '?'} salida`,
+      );
+    }
+    const validado = validarNombres({ salida: json, paginas, hoy, ia });
+    return {
+      datos: validado.nombre_oficial,
+      fallos: [],
+      avisos: [...validado.avisos, ...validado.problemas],
+    };
+  } catch (error) {
+    return {
+      datos: null,
+      fallos: [],
+      avisos: [`Nombre oficial: DeepSeek ha fallado: ${error.message}`],
+    };
+  }
+}
+
 async function revisarIA(ia, cfg, hoy) {
   const fallos = [];
   const avisos = [];
@@ -198,6 +252,10 @@ async function revisarIA(ia, cfg, hoy) {
 
   const curadas = listaCurada(cfg, ia);
   for (const item of curadas) await intentar(item.url);
+
+  const nombresRes = await revisarNombres({ ia, cfg, hoy, intentar });
+  fallos.push(...nombresRes.fallos);
+  avisos.push(...nombresRes.avisos);
 
   const especialidadesRes = await revisarEspecialidades({ ia, cfg, hoy });
   fallos.push(...especialidadesRes.fallos);
@@ -289,6 +347,7 @@ async function revisarIA(ia, cfg, hoy) {
     ofertas: [],
     privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
     especialidades: especialidadesRes.datos,
+    nombre_oficial: nombresRes.datos,
   };
 
   if (paginas.length === 0) {
@@ -323,12 +382,77 @@ async function revisarIA(ia, cfg, hoy) {
     especialidadesRes.datos.puntos.length > 0;
 
   return {
-    datos: { precios, plan_gratis, ofertas, privacidad, especialidades: especialidadesRes.datos },
+    datos: {
+      precios,
+      plan_gratis,
+      ofertas,
+      privacidad,
+      especialidades: especialidadesRes.datos,
+      nombre_oficial: nombresRes.datos,
+    },
     fallos,
     avisos,
     metaPal,
     estado: tieneAlgo ? 'ok' : 'parcial',
   };
+}
+
+const claveNombre = (valor) =>
+  String(valor ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '');
+
+function nombreDistinto(oficial, actual) {
+  const a = claveNombre(oficial);
+  const b = claveNombre(actual);
+  if (!a || !b) return false;
+  return !(a === b || a.includes(b) || b.includes(a));
+}
+
+function mezclarAvisos(existentes, nuevos, max = 30) {
+  const porClave = new Map();
+  for (const aviso of [...(Array.isArray(existentes) ? existentes : []), ...(Array.isArray(nuevos) ? nuevos : [])]) {
+    if (!aviso || typeof aviso.texto !== 'string') continue;
+    const clave = `${aviso.slug ?? ''}|${aviso.tipo ?? ''}|${aviso.texto}`;
+    const previo = porClave.get(clave);
+    if (!previo || String(aviso.fecha ?? '') >= String(previo.fecha ?? '')) porClave.set(clave, aviso);
+  }
+  return [...porClave.values()]
+    .sort((a, b) => String(a.fecha ?? '').localeCompare(String(b.fecha ?? '')))
+    .slice(-max);
+}
+
+function avisosNombresIA(slug, ia, datos) {
+  if (!datos) return [];
+  const avisos = [];
+  const fecha = fechaHoraMadrid();
+  if (nombreDistinto(datos.producto, ia.nombre) && datos.fuente_producto) {
+    avisos.push({
+      fecha,
+      nivel: 'info',
+      texto: `El Explorador ha visto otro nombre oficial para ${ia.nombre}: «${datos.producto}». Lo comprobará el Verificador antes de cambiar nada.`,
+      slug,
+      tipo: 'nombre',
+      confirmado: false,
+      fuente: datos.fuente_producto,
+      cita: datos.cita_producto ?? null,
+    });
+  }
+  if (nombreDistinto(datos.empresa, ia.empresa) && datos.fuente_empresa) {
+    avisos.push({
+      fecha,
+      nivel: 'info',
+      texto: `El Explorador ha visto otra empresa oficial para ${ia.nombre}: «${datos.empresa}» (antes «${ia.empresa}»). Lo comprobará el Verificador.`,
+      slug,
+      tipo: 'empresa',
+      confirmado: false,
+      fuente: datos.fuente_empresa,
+      cita: datos.cita_empresa ?? null,
+    });
+  }
+  return avisos;
 }
 
 function resumenIA(entrada) {
@@ -357,7 +481,7 @@ function resumenIA(entrada) {
   return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
 }
 
-async function actualizarControl(resumen, estado) {
+async function actualizarControl(resumen, estado, avisosNuevos = []) {
   let lista = [];
   try {
     const crudo = JSON.parse(await readFile(FICHERO_CONTROL, 'utf8'));
@@ -377,8 +501,15 @@ async function actualizarControl(resumen, estado) {
   };
 
   const indice = lista.findIndex((x) => x?.id === 'explorador');
-  if (indice === -1) lista.push(fila);
-  else lista[indice] = { ...lista[indice], ...fila };
+  if (indice === -1) {
+    if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos([], avisosNuevos);
+    lista.push(fila);
+  } else {
+    if (avisosNuevos.length > 0) {
+      fila.avisos = mezclarAvisos(lista[indice].avisos, avisosNuevos);
+    }
+    lista[indice] = { ...lista[indice], ...fila };
+  }
 
   await mkdir(path.dirname(FICHERO_CONTROL), { recursive: true });
   await writeFile(FICHERO_CONTROL, `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
@@ -428,6 +559,7 @@ async function main() {
   await mkdir(DIR_BANDEJA, { recursive: true });
   await mkdir(DIR_REGISTRO, { recursive: true });
 
+  const avisosControl = [];
   const registro = {
     agente: 'explorador',
     version: 1,
@@ -478,6 +610,7 @@ async function main() {
           ofertas: [],
           privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
           especialidades: { actualizado: hoy, fuente: null, puntos: [] },
+          nombre_oficial: null,
         },
         fallos: [{ tipo: 'ia', motivo: `Error inesperado: ${error.message}` }],
         avisos: [],
@@ -500,6 +633,7 @@ async function main() {
       ofertas: datos.ofertas,
       privacidad: datos.privacidad,
       especialidades: datos.especialidades,
+      nombre_oficial: datos.nombre_oficial ?? null,
       historico_precios: [],
       _meta: {
         agente: 'explorador',
@@ -523,6 +657,7 @@ async function main() {
     for (const aviso of resultado.avisos) {
       registro.avisos.push(`${ia.nombre}: ${aviso}`);
     }
+    avisosControl.push(...avisosNombresIA(ia.slug, ia, datos.nombre_oficial));
 
     const planesConPrecio = datos.precios.planes
       .filter((p) => typeof p.precio_mes === 'number' && p.precio_mes >= 0);
@@ -535,6 +670,8 @@ async function main() {
       ofertas: datos.ofertas.length,
       privacidad: Boolean(datos.privacidad.resumen),
       especialidades: datos.especialidades.puntos.length,
+      nombre_oficial: datos.nombre_oficial?.producto ?? null,
+      empresa_oficial: datos.nombre_oficial?.empresa ?? null,
       estado: resultado.estado,
     };
     entrada.resumen = resumenIA(entrada);
@@ -562,7 +699,7 @@ async function main() {
     'utf8',
   );
 
-  await actualizarControl(registro.resumen, registro.estado);
+  await actualizarControl(registro.resumen, registro.estado, avisosControl);
 
   console.log(`[explorador] ${registro.resumen} (${registro.duracion_seg} s)`);
   if (registro.fallos.length > 0) {

@@ -453,6 +453,108 @@ function recortarCitaEspecialidad(cita, max = 220) {
   return corte.slice(0, pos + 1).trim();
 }
 
+const MODELO_O_PLAN =
+  /\b(?:gpt[-\s]?\d|o[1-9]\b|claude\s+(?:\d|opus|sonnet|haiku)|gemini\s+(?:\d|pro|flash|ultra|nano)|grok\s+\d|qwen\s*[\d.]|qwen\s+(?:max|plus|turbo)|kimi\s+k?\d|deepseek[-\s]?[rv]?\d|mistral\s+(?:large|medium|small|nemo|pixtral|codestral|magistral|devstral)|llama\s*\d)/i;
+const SOLO_PLAN =
+  /^(?:gratis|free|plus|pro|premium|ultra|max|team|teams|enterprise|business|student|students|education|api|go|advanced|standard|basic|unlimited)$/i;
+const SUFIJO_PLAN =
+  /\b(?:gratis|free|plus|pro|premium|ultra|max|team|teams|enterprise|business|student|students|education|advanced|standard|basic|unlimited)$/i;
+const GENERICAS_NOMBRE = new Set([
+  'super', 'intelligence', 'technologies', 'technology', 'company', 'corporation',
+  'group', 'systems', 'solutions', 'labs', 'limited',
+]);
+
+function limpiarNombreOficial(valor) {
+  let s = limpiar(valor, 80);
+  if (!s) return null;
+  s = s
+    .replace(/\s*\((?:formerly|antes(?:\s+se\s+llamaba)?|now called)[^)]*\)\s*$/i, '')
+    .replace(/\s*[-–—]\s*(?:formerly|antes(?:\s+se\s+llamaba)?)\b.*$/i, '')
+    .replace(/[.,;:]+$/, '')
+    .trim();
+  return s || null;
+}
+
+function pareceModeloOPlan(nombre) {
+  const limpio = nombre.trim();
+  return SOLO_PLAN.test(limpio) || MODELO_O_PLAN.test(limpio) || SUFIJO_PLAN.test(limpio);
+}
+
+function nombreEnTexto(nombre, texto) {
+  const buscado = normalizar(nombre);
+  if (!buscado || !texto) return false;
+  if (normalizar(texto).includes(buscado)) return true;
+  const palabras = String(nombre)
+    .toLowerCase()
+    .split(/[^a-z0-9áéíóúñü]+/)
+    .filter((palabra) => palabra.length >= 4 && !GENERICAS_NOMBRE.has(palabra));
+  return palabras.some((palabra) => normalizar(texto).includes(normalizar(palabra)));
+}
+
+export function validarNombres({ salida, paginas, hoy, ia }) {
+  const problemas = [];
+  const avisos = [];
+  const nombre_oficial = {
+    producto: null,
+    fuente_producto: null,
+    cita_producto: null,
+    empresa: null,
+    fuente_empresa: null,
+    cita_empresa: null,
+  };
+
+  const bruto = salida && typeof salida === 'object' ? salida : {};
+  avisos.push(...avisosModelo(bruto));
+
+  for (const campo of ['producto', 'empresa']) {
+    const nombre = limpiarNombreOficial(bruto?.[campo]);
+    const fuente = bruto?.[`fuente_${campo}`];
+    const cita = limpiar(bruto?.[`cita_${campo}`], 240);
+    if (!nombre) continue;
+
+    if (pareceModeloOPlan(nombre)) {
+      avisos.push(`Nombre oficial: «${nombre}» parece un modelo o un plan, no el nombre del producto; se descarta.`);
+      continue;
+    }
+    if (campo === 'producto' && ia?.antes_se_llamaba) {
+      const viejo = normalizar(ia.antes_se_llamaba);
+      const nuevo = normalizar(ia.nombre);
+      const candidato = normalizar(nombre);
+      if (candidato === viejo || (candidato.includes(viejo) && !candidato.includes(nuevo))) {
+        avisos.push(`Nombre oficial: «${nombre}» es el nombre antiguo, no el actual; se descarta.`);
+        continue;
+      }
+    }
+
+    const pagina = buscarPagina(fuente, paginas);
+    if (!pagina) {
+      problemas.push(`Nombre oficial: la fuente del ${campo} no es una de las páginas revisadas.`);
+      continue;
+    }
+    if (!citaValida(cita, pagina.texto)) {
+      avisos.push(`Nombre oficial: la cita del ${campo} no aparece literalmente en la página, se descarta.`);
+      continue;
+    }
+    if (!nombreEnTexto(nombre, pagina.texto)) {
+      avisos.push(`Nombre oficial: «${nombre}» no aparece en la página del ${campo}, se descarta.`);
+      continue;
+    }
+    if (!nombreEnTexto(nombre, cita)) {
+      avisos.push(`Nombre oficial: la cita del ${campo} no menciona el nombre; el Verificador lo comprobará en la página.`);
+    }
+
+    nombre_oficial[campo] = nombre;
+    nombre_oficial[`fuente_${campo}`] = pagina.url;
+    nombre_oficial[`cita_${campo}`] = cita;
+  }
+
+  if (!nombre_oficial.producto && !nombre_oficial.empresa) {
+    avisos.push('Nombre oficial: no se ha podido confirmar ni el producto ni la empresa con cita.');
+  }
+
+  return { nombre_oficial, problemas, avisos };
+}
+
 export function validarEspecialidades({ salida, pagina, hoy, fuente }) {
   const problemas = [];
   const avisos = [];

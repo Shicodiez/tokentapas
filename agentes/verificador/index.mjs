@@ -6,11 +6,13 @@ import { verificarBandeja, validarFormato } from './lib/verificar.mjs';
 import { estable, hoyMadrid, fechaHoraMadrid, proximaEjecucion } from './lib/comun.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const RAIZ = path.resolve(AQUI, '..', '..');
+const RAIZ = process.env.TOKENTAPAS_RAIZ
+  ? path.resolve(process.env.TOKENTAPAS_RAIZ)
+  : path.resolve(AQUI, '..', '..');
 const DIR_DATOS = path.join(RAIZ, 'data', 'ias');
 const DIR_BANDEJA = path.join(RAIZ, 'agentes', 'bandeja');
 const DIR_REGISTRO = path.join(RAIZ, 'agentes', 'registro');
-const DIR_PROPUESTA = path.join(AQUI, 'propuesta');
+const DIR_PROPUESTA = path.join(RAIZ, 'agentes', 'verificador', 'propuesta');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_REGISTRO = path.join(DIR_REGISTRO, 'verificador.json');
@@ -96,7 +98,53 @@ function resumenEspecialidades(conteo) {
   return ` Especialidades: ${conteo.verificadas} verificadas, ${conteo.parciales} parciales, ${conteo.fallidas} fallidas.`;
 }
 
-async function actualizarControl(resumen, estado) {
+function mezclarAvisos(existentes, nuevos, max = 30) {
+  const porClave = new Map();
+  for (const aviso of [...(Array.isArray(existentes) ? existentes : []), ...(Array.isArray(nuevos) ? nuevos : [])]) {
+    if (!aviso || typeof aviso.texto !== 'string') continue;
+    const clave = `${aviso.slug ?? ''}|${aviso.tipo ?? ''}|${aviso.texto}`;
+    const previo = porClave.get(clave);
+    if (!previo || String(aviso.fecha ?? '') >= String(previo.fecha ?? '')) porClave.set(clave, aviso);
+  }
+  return [...porClave.values()]
+    .sort((a, b) => String(a.fecha ?? '').localeCompare(String(b.fecha ?? '')))
+    .slice(-max);
+}
+
+function avisosDeCambios(entradas, aplicado) {
+  const fecha = fechaHoraMadrid();
+  const avisos = [];
+  for (const entrada of Array.isArray(entradas) ? entradas : []) {
+    const cambios = Array.isArray(entrada?.cambios_nombre) ? entrada.cambios_nombre : [];
+    for (const cambio of cambios) {
+      const etiqueta = cambio?.tipo === 'empresa' ? 'empresa' : 'nombre';
+      const nombre = entrada?.nombre ?? cambio?.antes ?? entrada?.slug ?? 'IA';
+      const confirmado = cambio?.confirmado === true;
+      const guardado = aplicado && entrada?.aplicado === true;
+      let texto;
+      if (confirmado) {
+        texto = guardado
+          ? `${nombre}: cambia de ${etiqueta} («${cambio.antes}» → «${cambio.despues}»). Actualizado en la ficha.`
+          : `${nombre}: cambio de ${etiqueta} confirmado («${cambio.antes}» → «${cambio.despues}»), pero no se ha guardado en la ficha.`;
+      } else {
+        texto = `${nombre}: posible cambio de ${etiqueta}, sin confirmar («${cambio.antes}» → «${cambio.despues}»). No se ha cambiado nada.`;
+      }
+      avisos.push({
+        fecha,
+        nivel: confirmado ? 'info' : 'ojo',
+        texto: texto.trim(),
+        slug: entrada?.slug ?? null,
+        tipo: cambio?.tipo ?? 'nombre',
+        confirmado,
+        fuente: cambio?.fuente ?? null,
+        cita: cambio?.cita ?? null,
+      });
+    }
+  }
+  return avisos;
+}
+
+async function actualizarControl(resumen, estado, avisosNuevos = []) {
   let lista = [];
   try {
     const crudo = JSON.parse((await readFile(FICHERO_CONTROL, 'utf8')).replace(/^\uFEFF/, ''));
@@ -116,8 +164,15 @@ async function actualizarControl(resumen, estado) {
   };
 
   const indice = lista.findIndex((x) => x?.id === 'verificador');
-  if (indice === -1) lista.push(fila);
-  else lista[indice] = { ...lista[indice], ...fila };
+  if (indice === -1) {
+    if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos([], avisosNuevos);
+    lista.push(fila);
+  } else {
+    if (avisosNuevos.length > 0) {
+      fila.avisos = mezclarAvisos(lista[indice].avisos, avisosNuevos);
+    }
+    lista[indice] = { ...lista[indice], ...fila };
+  }
 
   await mkdir(path.dirname(FICHERO_CONTROL), { recursive: true });
   await writeFile(FICHERO_CONTROL, `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
@@ -138,6 +193,7 @@ function registroBase(hoy, solo) {
     build: { ok: null, error: null },
     especialidades: { verificadas: 0, parciales: 0, fallidas: 0 },
     ias: [],
+    cambios_nombre: [],
     resumen: '',
     duracion_seg: 0,
     estado: 'ok',
@@ -267,6 +323,7 @@ async function preparar() {
       secciones: resultado.secciones,
       motivos: resultado.motivos,
       avisos: resultado.avisos,
+      cambios_nombre: resultado.secciones?.nombres?.cambios ?? [],
     });
 
     const nota = resultado.verificado ? 'verificada' : resultado.estado;
@@ -275,6 +332,9 @@ async function preparar() {
 
   registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
   registro.especialidades = contarEspecialidades(registro.ias);
+  registro.cambios_nombre = registro.ias.flatMap((i) =>
+    (Array.isArray(i.cambios_nombre) ? i.cambios_nombre : []).map((cambio) => ({ slug: i.slug, ...cambio })),
+  );
   registro.resumen = `${resumenDe(registro.ias)}${resumenEspecialidades(registro.especialidades)}`;
   registro.estado = registro.ias.some((i) => i.estado !== 'fallo') ? 'ok' : (registro.ias.length > 0 ? 'fallo' : 'ok');
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
@@ -337,6 +397,7 @@ async function confirmar() {
     entrada.cambia = cambia;
     entrada.aplicado = true;
     entrada.verificado = propuesta.verificado === true;
+    if (typeof propuesta.nombre === 'string' && propuesta.nombre.trim()) entrada.nombre = propuesta.nombre;
     porSlug.set(slug, entrada);
   }
 
@@ -347,6 +408,9 @@ async function confirmar() {
   registro.ias = [...porSlug.values()];
   registro.cambian = registro.ias.filter((i) => i.cambia).map((i) => i.slug);
   registro.especialidades = contarEspecialidades(registro.ias);
+  registro.cambios_nombre = registro.ias.flatMap((i) =>
+    (Array.isArray(i.cambios_nombre) ? i.cambios_nombre : []).map((cambio) => ({ slug: i.slug, ...cambio })),
+  );
   registro.build = { ok: true, error: null };
 
   const algunaOk = registro.ias.some((i) => i.aplicado || i.estado !== 'fallo');
@@ -362,7 +426,7 @@ async function confirmar() {
     : `${base} Se han guardado ${guardadas} ${guardadas === 1 ? 'IA' : 'IAs'}.${especialidadesTexto}`;
 
   await guardarRegistro(registro);
-  await actualizarControl(registro.resumen, registro.estado);
+  await actualizarControl(registro.resumen, registro.estado, avisosDeCambios(registro.ias, true));
   await rm(DIR_PROPUESTA, { recursive: true, force: true });
 
   console.log(`[verificador] ${registro.resumen}`);
@@ -388,7 +452,7 @@ async function falloBuild() {
   registro.resumen = `La web no compila: no se ha guardado nada. ${resumenDe(registro.ias)}${resumenEspecialidades(registro.especialidades)}`;
 
   await guardarRegistro(registro);
-  await actualizarControl(registro.resumen, 'fallo');
+  await actualizarControl(registro.resumen, 'fallo', avisosDeCambios(registro.ias, false));
   await rm(DIR_PROPUESTA, { recursive: true, force: true });
 
   console.log(`[verificador] ${registro.resumen}`);

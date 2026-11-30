@@ -12,8 +12,25 @@ import {
   citaValida,
   precioConMoneda,
 } from './comun.mjs';
+import { verificarNombreOficial } from './nombres.mjs';
 
 const SECCIONES = ['precios', 'plan_gratis', 'ofertas', 'privacidad'];
+
+const CAMPOS_PRECIOS = new Set(['actualizado', 'fuente', 'cita', 'planes']);
+const CAMPOS_PLAN = new Set(['nombre', 'precio_mes', 'moneda', 'impuestos_incluidos', 'nota', 'cita']);
+const CAMPOS_PLAN_GRATIS = new Set(['actualizado', 'fuente', 'cita', 'resumen', 'limites']);
+const CAMPOS_PRIVACIDAD = new Set(['actualizado', 'fuente', 'cita', 'resumen', 'puntos']);
+const CAMPOS_OFERTA = new Set(['titulo', 'detalle', 'hasta', 'enlace', 'afiliado', 'fuente', 'cita']);
+const CAMPOS_ESPECIALIDADES = new Set(['actualizado', 'fuente', 'cita', 'puntos']);
+
+function conservarDesconocidos(nuevo, viejo, conocidos) {
+  const salida = { ...(nuevo ?? {}) };
+  for (const [clave, valor] of Object.entries(viejo ?? {})) {
+    if (conocidos.has(clave)) continue;
+    if (!(clave in salida)) salida[clave] = valor;
+  }
+  return salida;
+}
 
 export const VACIO_PRECIOS = { actualizado: null, fuente: null, planes: [] };
 export const VACIO_PLAN_GRATIS = { actualizado: null, fuente: null, resumen: null, limites: [] };
@@ -342,7 +359,7 @@ async function verificarEspecialidades({
       estado: 'fallo',
       motivo: 'ningún punto de especialidades ha pasado la comprobación',
       datos: null,
-      conservar: false,
+      conservar: true,
       verificadas: 0,
       fallidas,
       total,
@@ -350,11 +367,15 @@ async function verificarEspecialidades({
     };
   }
 
-  const datos = {
-    actualizado: esFecha(seccion.actualizado) ? seccion.actualizado : hoy,
-    fuente,
-    puntos: validos,
-  };
+  const datos = conservarDesconocidos(
+    {
+      actualizado: esFecha(seccion.actualizado) ? seccion.actualizado : hoy,
+      fuente,
+      puntos: validos,
+    },
+    actual,
+    CAMPOS_ESPECIALIDADES,
+  );
 
   return {
     estado: fallidas > 0 ? 'parcial' : 'ok',
@@ -476,15 +497,21 @@ function fusionarPrecios(nuevo, viejo, hoy, titulosBandeja, planesFallidos) {
   const avisos = [];
 
   const viejos = new Map();
+  const viejosBrutos = new Map();
   for (const plan of Array.isArray(viejo?.planes) ? viejo.planes : []) {
     const limpio = planLimpio(plan);
-    if (limpio) viejos.set(normalizar(limpio.nombre), limpio);
+    if (!limpio) continue;
+    const clave = normalizar(limpio.nombre);
+    viejos.set(clave, limpio);
+    viejosBrutos.set(clave, plan);
   }
 
   const nuevos = new Map();
   for (const plan of Array.isArray(nuevo?.planes) ? nuevo.planes : []) {
     const limpio = planLimpio(plan);
-    if (limpio) nuevos.set(normalizar(limpio.nombre), limpio);
+    if (!limpio) continue;
+    const clave = normalizar(limpio.nombre);
+    nuevos.set(clave, conservarDesconocidos(limpio, viejosBrutos.get(clave), CAMPOS_PLAN));
   }
 
   for (const [clave, planViejo] of viejos) {
@@ -513,31 +540,43 @@ function fusionarPrecios(nuevo, viejo, hoy, titulosBandeja, planesFallidos) {
   }
 
   return {
-    datos: {
-      actualizado: esFecha(nuevo.actualizado) ? nuevo.actualizado : hoy,
-      fuente: nuevo.fuente,
-      planes: [...nuevos.values()],
-    },
+    datos: conservarDesconocidos(
+      {
+        actualizado: esFecha(nuevo.actualizado) ? nuevo.actualizado : hoy,
+        fuente: nuevo.fuente,
+        planes: [...nuevos.values()],
+      },
+      viejo,
+      CAMPOS_PRECIOS,
+    ),
     avisos,
   };
 }
 
-function fusionarPlanGratis(nuevo) {
-  return {
-    actualizado: nuevo.actualizado,
-    fuente: nuevo.fuente,
-    resumen: nuevo.resumen,
-    limites: Array.isArray(nuevo.limites) ? nuevo.limites : [],
-  };
+function fusionarPlanGratis(nuevo, viejo) {
+  return conservarDesconocidos(
+    {
+      actualizado: nuevo.actualizado,
+      fuente: nuevo.fuente,
+      resumen: nuevo.resumen,
+      limites: Array.isArray(nuevo.limites) ? nuevo.limites : [],
+    },
+    viejo,
+    CAMPOS_PLAN_GRATIS,
+  );
 }
 
-function fusionarPrivacidad(nuevo) {
-  return {
-    actualizado: nuevo.actualizado,
-    fuente: nuevo.fuente,
-    resumen: nuevo.resumen,
-    puntos: Array.isArray(nuevo.puntos) ? nuevo.puntos : [],
-  };
+function fusionarPrivacidad(nuevo, viejo) {
+  return conservarDesconocidos(
+    {
+      actualizado: nuevo.actualizado,
+      fuente: nuevo.fuente,
+      resumen: nuevo.resumen,
+      puntos: Array.isArray(nuevo.puntos) ? nuevo.puntos : [],
+    },
+    viejo,
+    CAMPOS_PRIVACIDAD,
+  );
 }
 
 function ofertasViejasLimpias(viejas, hoy) {
@@ -564,12 +603,21 @@ function ofertasViejasLimpias(viejas, hoy) {
 function fusionarOfertas(nuevas, viejas, hoy, comprobado, titulosBandeja) {
   const avisos = [];
   const viejasLimpias = ofertasViejasLimpias(viejas, hoy);
+  const viejasBrutas = new Map();
+  for (const oferta of Array.isArray(viejas) ? viejas : []) {
+    const clave = normalizar(oferta?.titulo);
+    if (clave && !viejasBrutas.has(clave)) viejasBrutas.set(clave, oferta);
+  }
+  const conservar = (lista) =>
+    lista.map((oferta) =>
+      conservarDesconocidos(oferta, viejasBrutas.get(normalizar(oferta.titulo)), CAMPOS_OFERTA),
+    );
 
   if (!comprobado) {
     if (viejasLimpias.length > 0) {
       avisos.push('No se ha podido comprobar ninguna página de ofertas; se mantienen las ofertas anteriores que no han caducado.');
     }
-    return { datos: viejasLimpias.slice(0, 20), avisos };
+    return { datos: conservar(viejasLimpias.slice(0, 20)), avisos };
   }
 
   const nuevasLimpias = (Array.isArray(nuevas) ? nuevas : []).slice(0, 20);
@@ -589,7 +637,7 @@ function fusionarOfertas(nuevas, viejas, hoy, comprobado, titulosBandeja) {
     if (!viejasPorTitulo.has(clave)) avisos.push(`Aparece la oferta «${ofertaNueva.titulo}».`);
   }
 
-  return { datos: nuevasLimpias, avisos };
+  return { datos: conservar(nuevasLimpias), avisos };
 }
 
 function validarPlan(plan, indice) {
@@ -632,6 +680,13 @@ export function validarFormato(datos, hoy) {
   if (typeof datos.descripcion !== 'string') errores.push('descripcion debe ser texto');
   if (!Array.isArray(datos.historico_precios)) errores.push('historico_precios debe ser una lista');
   if (typeof datos.verificado !== 'boolean') errores.push('verificado debe ser true o false');
+  if (datos.antes_se_llamaba !== undefined && datos.antes_se_llamaba !== null) {
+    if (typeof datos.antes_se_llamaba !== 'string' || !datos.antes_se_llamaba.trim()) {
+      errores.push('antes_se_llamaba debe ser texto o null');
+    } else if (normalizar(datos.antes_se_llamaba) === normalizar(datos.nombre)) {
+      errores.push('antes_se_llamaba no puede ser igual que nombre');
+    }
+  }
 
   const precios = datos.precios;
   if (!precios || typeof precios !== 'object') {
@@ -718,7 +773,7 @@ export function validarFormato(datos, hoy) {
   return errores;
 }
 
-function construirPropuesta({ actual, bandeja, secciones, verificado, especialidades }) {
+function construirPropuesta({ actual, bandeja, secciones, verificado, especialidades, nombres }) {
   const base = actual
     ? { ...actual }
     : {
@@ -750,6 +805,16 @@ function construirPropuesta({ actual, bandeja, secciones, verificado, especialid
   } else if (especialidades && especialidades.conservar === false) {
     delete propuesta.especialidades;
   }
+
+  if (nombres?.datos?.nombre) {
+    propuesta.nombre = nombres.datos.nombre;
+    const antes = nombres.datos.antes_se_llamaba ?? propuesta.antes_se_llamaba ?? actual?.nombre;
+    if (antes && antes !== nombres.datos.nombre) propuesta.antes_se_llamaba = antes;
+  }
+  if (nombres?.datos?.empresa) propuesta.empresa = nombres.datos.empresa;
+
+  propuesta.slug = actual?.slug ?? propuesta.slug;
+  propuesta.orden = actual?.orden ?? propuesta.orden;
 
   return propuesta;
 }
@@ -792,6 +857,13 @@ export async function verificarBandeja({
     lecturaExplorador,
   });
 
+  const nombresRes = await verificarNombreOficial({
+    seccion: bandeja?.nombre_oficial,
+    actual,
+    hosts,
+    abrir,
+  });
+
   const fusionPrecios = preciosRes.datos
     ? fusionarPrecios(preciosRes.datos, actual?.precios, hoy, preciosRes.titulosBandeja, preciosRes.planesFallidos)
     : { datos: actual?.precios ?? VACIO_PRECIOS, avisos: [] };
@@ -812,16 +884,17 @@ export async function verificarBandeja({
     ...espRes.avisos,
     ...fusionPrecios.avisos,
     ...fusionOfertas.avisos,
+    ...nombresRes.avisos,
   );
 
   const secciones = {
     precios: fusionPrecios.datos,
     plan_gratis: gratisRes.datos
-      ? fusionarPlanGratis(gratisRes.datos)
+      ? fusionarPlanGratis(gratisRes.datos, actual?.plan_gratis)
       : (actual?.plan_gratis ?? VACIO_PLAN_GRATIS),
     ofertas: fusionOfertas.datos,
     privacidad: privRes.datos
-      ? fusionarPrivacidad(privRes.datos)
+      ? fusionarPrivacidad(privRes.datos, actual?.privacidad)
       : (actual?.privacidad ?? VACIO_PRIVACIDAD),
   };
 
@@ -859,6 +932,8 @@ export async function verificarBandeja({
     }
   }
 
+  motivos.push(...nombresRes.motivos);
+
   const seccionOk = {
     precios: preciosRes.estado === 'ok' && preciosRes.confirmados > 0 && preciosRes.fallos === 0,
     plan_gratis: gratisRes.estado === 'ok',
@@ -874,6 +949,7 @@ export async function verificarBandeja({
     secciones,
     verificado,
     especialidades: espRes,
+    nombres: nombresRes,
   });
 
   const erroresFormato = validarFormato(propuesta, hoy);
@@ -887,7 +963,8 @@ export async function verificarBandeja({
     Boolean(secciones.plan_gratis?.resumen) ||
     Boolean(secciones.privacidad?.resumen) ||
     secciones.ofertas.length > 0 ||
-    Boolean(espRes.datos?.puntos?.length);
+    Boolean(espRes.datos?.puntos?.length) ||
+    nombresRes.estado === 'confirmado';
 
   let estado = 'fallo';
   if (erroresFormato.length === 0 && verificado) estado = 'ok';
@@ -915,6 +992,12 @@ export async function verificarBandeja({
         fallidas: espRes.fallidas,
         total: espRes.total,
         conservado: espRes.conservar,
+      },
+      nombres: {
+        estado: nombresRes.estado,
+        motivo: nombresRes.motivo ?? null,
+        comprobado: nombresRes.comprobado,
+        cambios: nombresRes.cambios,
       },
     },
     erroresFormato,
