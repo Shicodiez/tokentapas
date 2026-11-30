@@ -1,0 +1,13 @@
+{
+  "name": "tokentapas-explorador",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agente Explorador de TokenTapas: lee las webs oficiales de las 10 IAs y deja lo encontrado en agentes/bandeja/.",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

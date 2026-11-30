@@ -1,6 +1,6 @@
 # TokenTapas — ESTADO DEL PROYECTO
 
-**Última actualización: 27 nov 2026 (noche).**
+**Última actualización: 28 nov 2026 (madrugada).**
 Este archivo es la referencia del estado del proyecto. Léelo entero antes de proponer nada y actualízalo al terminar cada sesión.
 
 ## Qué es
@@ -15,9 +15,10 @@ TokenTapas (tokentapas.com) es la web «La IA, en raciones pequeñas»: lo que c
 - **Logo aprobado:** una gilda. Está en `public/logo.svg`, `public/favicon.svg` y `public/og.png` (la imagen para compartir en redes **ya está hecha**).
 - **«La tapa del día»** en la portada: escrita a mano en una hoja de libreta cuadriculada arrancada. Solo aparece si existe `data/tapa-del-dia.json`.
 - **Contrato de datos para los agentes:** `docs/FORMATO-DATOS.md`.
+- **Agente Explorador (27 nov 2026):** primer agente de los 8. Una vez al día (GitHub Actions, 06:10) visita las páginas oficiales de precios, plan gratis, ofertas y privacidad de las 10 IAs. Usa DeepSeek y un navegador sin pantalla para las webs que cargan con JavaScript. **No escribe en `data/`**: deja lo encontrado en `agentes/bandeja/<slug>.json`, con la URL exacta y una cita literal de cada dato, para que el Verificador lo revise. Su parte del panel «La cocina» está en `control/agentes.json` y su registro en `agentes/registro/explorador.json`. Freno de emergencia: si existe `agentes/PARADA`, no hace nada.
 
 ## PENDIENTE (en orden)
-1. **Agentes (los hace Kilo).** Lo primero es el agente que trae los precios reales de las 10 IAs y los guarda en `data/ias/*.json`, siguiendo `docs/FORMATO-DATOS.md`.
+1. **Agentes (los hace Kilo).** El Explorador ya está (1 de 8). Faltan: Verificador, Redactor, Revisor, Publicador, Vigilante, Archivista y Analista.
 2. **Comprar tokentapas.com el martes 1 dic 2026** en Cloudflare Registrar y conectarlo al proyecto de Pages «tokentapas».
 3. **Rellenar los datos del titular** en `src/lib/titular.ts` (nombre, NIF, correo y localidad) antes de usar el dominio definitivo. Los pide la ley.
 4. **Cloudflare Web Analytics:** crear el token y ponerlo como variable `PUBLIC_CF_ANALYTICS_TOKEN` en Cloudflare Pages.
@@ -51,6 +52,7 @@ La web necesita **AdSense** (anuncios en webs). AdMob es solo para apps. Se usa 
 
 ## Cómo funciona por dentro
 - `src/` → la web (la hace Claude). `data/` → los datos (los escriben los agentes). `public/` → logo, favicon, og.png y robots.
+- `agentes/` → los agentes (los hace Kilo): código en `agentes/explorador/`, lo que encuentran en `agentes/bandeja/`, su registro en `agentes/registro/` y el freno en `agentes/PARADA`. Las tareas programadas están en `.github/workflows/`.
 - Probar en tu ordenador: `npm install` y después `npm run dev` → http://localhost:4321
 - `src/components/IaCard.astro` ya no se usa (se puede borrar).
 

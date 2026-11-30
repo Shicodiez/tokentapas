@@ -1,0 +1,246 @@
+const normalizar = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '');
+
+const limpiar = (valor, max = 300) => {
+  if (typeof valor !== 'string') return null;
+  const s = valor.replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
+};
+
+const limpiarLista = (lista, maxItems = 8, maxLargo = 220) =>
+  (Array.isArray(lista) ? lista : [])
+    .map((x) => limpiar(x, maxLargo))
+    .filter(Boolean)
+    .slice(0, maxItems);
+
+function aNumero(valor) {
+  if (typeof valor === 'number' && Number.isFinite(valor)) return valor;
+  if (typeof valor !== 'string') return null;
+  let s = valor.replace(/[^\d.,-]/g, '');
+  if (!s) return null;
+  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (s.includes(',')) s = s.replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const n = Number(s);
+  if (!Number.isFinite(n)) return null;
+  if (n < 0 || n > 2000) return null;
+  return Math.round(n * 100) / 100;
+}
+
+function aFecha(valor) {
+  if (typeof valor !== 'string') return null;
+  const m = valor.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const fecha = new Date(`${m[0]}T00:00:00Z`);
+  if (Number.isNaN(fecha.getTime())) return null;
+  return m[0];
+}
+
+function patronNumero(n) {
+  const texto = String(n);
+  const [entero, decimales] = texto.split('.');
+  const variantes = new Set();
+  if (!decimales || Number(decimales) === 0) {
+    variantes.add(entero);
+    variantes.add(`${entero}[.,]0+`);
+  } else {
+    variantes.add(`${entero}[.,]${decimales}`);
+    variantes.add(`${entero}[.,]${decimales}0*`);
+  }
+  if (Number(entero) >= 1000) {
+    const conSeparador = (sep) => String(Number(entero)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    variantes.add(conSeparador('.'));
+    variantes.add(conSeparador(','));
+    variantes.add(conSeparador(' '));
+  }
+  return [...variantes].map((v) => `(?<![\\d.,])${v}(?![.,]\\d)(?!\\d)`).join('|');
+}
+
+function apariciones(texto, numero) {
+  const re = new RegExp(patronNumero(numero), 'g');
+  const salida = [];
+  let m;
+  while ((m = re.exec(texto)) !== null) {
+    salida.push({ inicio: m.index, fin: m.index + m[0].length });
+    if (salida.length > 60) break;
+  }
+  return salida;
+}
+
+const EUR = /€|\bEUR\b|\beuros?\b/i;
+const USD = /\$|\bUSD\b|\bUS\s?\$|\bd[oó]lares?\b/i;
+
+function monedas(fragmento) {
+  return { eur: EUR.test(fragmento), usd: USD.test(fragmento) };
+}
+
+function clasificarMoneda(texto, posicion) {
+  const enRadio = (radio) =>
+    monedas(texto.slice(Math.max(0, posicion.inicio - radio), Math.min(texto.length, posicion.fin + radio)));
+
+  for (const radio of [16, 60, 160]) {
+    const m = enRadio(radio);
+    if (m.eur && !m.usd) return 'EUR';
+    if (m.usd && !m.eur) return 'USD';
+  }
+
+  const pagina = monedas(texto);
+  if (pagina.eur && !pagina.usd) return 'EUR';
+  if (pagina.usd && !pagina.eur) return 'USD';
+  return null;
+}
+
+function buscarPagina(url, paginas) {
+  if (typeof url !== 'string') return null;
+  const limpia = (u) => u.trim().replace(/\/+$/, '').toLowerCase();
+  const buscada = limpia(url);
+  return paginas.find((p) => limpia(p.url) === buscada) ?? null;
+}
+
+function citaValida(cita, texto) {
+  if (typeof cita !== 'string' || cita.trim().length < 12) return false;
+  const c = normalizar(cita);
+  if (c.length < 10) return false;
+  return normalizar(texto).includes(c);
+}
+
+export function validarSalida({ salida, paginas, hoy }) {
+  const problemas = [];
+  const avisos = [];
+
+  const precios = {
+    actualizado: hoy,
+    fuente: null,
+    cita: null,
+    planes: [],
+    moneda: null,
+    solo_usd: false,
+  };
+
+  const planGratis = { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] };
+  const privacidad = { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] };
+  const ofertas = [];
+
+  avisos.push(...avisosModelo(salida));
+
+  const bruto = salida && typeof salida === 'object' ? salida : {};
+
+  const pagPrecios = buscarPagina(bruto?.precios?.fuente, paginas);
+  if (!bruto?.precios?.fuente) {
+    avisos.push('Precios: la página no da precios claros');
+  } else if (!pagPrecios) {
+    problemas.push('Precios: la fuente no es una de las páginas revisadas');
+  } else if (!citaValida(bruto.precios.cita, pagPrecios.texto)) {
+    problemas.push('Precios: la cita no aparece en la página');
+  } else {
+    precios.fuente = pagPrecios.url;
+    precios.cita = limpiar(bruto.precios.cita, 300);
+
+    const lista = Array.isArray(bruto.precios.planes) ? bruto.precios.planes : [];
+    const vistos = new Set();
+
+    for (const plan of lista.slice(0, 12)) {
+      const nombre = limpiar(plan?.nombre, 80);
+      if (!nombre) continue;
+      const clave = normalizar(nombre);
+      if (vistos.has(clave)) continue;
+
+      let precio = aNumero(plan?.precio_eur_mes);
+      const iva = typeof plan?.iva_incluido === 'boolean' ? plan.iva_incluido : null;
+      const nota = limpiar(plan?.nota, 220);
+
+      if (precio !== null && precio > 0) {
+        const posiciones = apariciones(pagPrecios.texto, precio);
+        if (posiciones.length === 0) {
+          problemas.push(`Precios: ${nombre} vale ${precio} pero esa cifra no aparece en la página (se deja null)`);
+          precio = null;
+        } else {
+          const clasificadas = posiciones.map((p) => clasificarMoneda(pagPrecios.texto, p));
+          if (!clasificadas.includes('EUR')) {
+            if (clasificadas.includes('USD')) {
+              precios.solo_usd = true;
+              avisos.push(`${nombre}: el precio solo aparece en dólares (no se usa)`);
+              problemas.push(`Precios: ${nombre} solo aparece en dólares, se deja null`);
+            } else {
+              problemas.push(`Precios: ${nombre} no dice en qué moneda está, se deja null`);
+            }
+            precio = null;
+          }
+        }
+      }
+
+      vistos.add(clave);
+      precios.planes.push({ nombre, precio_eur_mes: precio, iva_incluido: iva, nota: nota ?? undefined });
+    }
+
+    if (precios.planes.length === 0) problemas.push('Precios: no se ha confirmado ningún plan');
+    if (precios.planes.some((p) => typeof p.precio_eur_mes === 'number' && p.precio_eur_mes > 0)) {
+      precios.moneda = 'EUR';
+    } else if (precios.solo_usd) {
+      precios.moneda = 'USD';
+    }
+  }
+
+  const pagGratis = buscarPagina(bruto?.plan_gratis?.fuente, paginas);
+  if (bruto?.plan_gratis && pagGratis && citaValida(bruto.plan_gratis.cita, pagGratis.texto)) {
+    planGratis.fuente = pagGratis.url;
+    planGratis.cita = limpiar(bruto.plan_gratis.cita, 300);
+    planGratis.resumen = limpiar(bruto.plan_gratis.resumen, 400);
+    planGratis.limites = limpiarLista(bruto.plan_gratis.limites, 8);
+  } else if (bruto?.plan_gratis?.fuente) {
+    problemas.push('Plan gratis: falta una cita válida o la fuente no es válida');
+  }
+
+  const pagPrivacidad = buscarPagina(bruto?.privacidad?.fuente, paginas);
+  if (bruto?.privacidad && pagPrivacidad && citaValida(bruto.privacidad.cita, pagPrivacidad.texto)) {
+    privacidad.fuente = pagPrivacidad.url;
+    privacidad.cita = limpiar(bruto.privacidad.cita, 300);
+    privacidad.resumen = limpiar(bruto.privacidad.resumen, 400);
+    privacidad.puntos = limpiarLista(bruto.privacidad.puntos, 8);
+  } else if (bruto?.privacidad?.fuente) {
+    problemas.push('Privacidad: falta una cita válida o la fuente no es válida');
+  }
+
+  const listaOfertas = Array.isArray(bruto?.ofertas) ? bruto.ofertas : [];
+  for (const oferta of listaOfertas.slice(0, 6)) {
+    const titulo = limpiar(oferta?.titulo, 120);
+    if (!titulo) continue;
+    const pagOferta = buscarPagina(oferta?.fuente, paginas);
+    if (!pagOferta || !citaValida(oferta?.cita, pagOferta.texto)) {
+      problemas.push(`Oferta «${titulo}»: sin fuente o cita válida, se descarta`);
+      continue;
+    }
+    const hasta = aFecha(oferta?.hasta);
+    if (hasta && hasta < hoy) {
+      avisos.push(`Oferta «${titulo}» ya ha caducado, se descarta`);
+      continue;
+    }
+    const enlace = typeof oferta?.enlace === 'string' && /^https?:\/\//i.test(oferta.enlace.trim())
+      ? oferta.enlace.trim()
+      : null;
+    ofertas.push({
+      titulo,
+      detalle: limpiar(oferta?.detalle, 300) ?? '',
+      hasta,
+      enlace,
+      afiliado: false,
+      fuente: pagOferta.url,
+      cita: limpiar(oferta?.cita, 300),
+    });
+  }
+
+  return {
+    datos: { precios, plan_gratis: planGratis, ofertas, privacidad },
+    problemas,
+    avisos,
+  };
+}
+
+function avisosModelo(salida) {
+  return limpiarLista(salida?.avisos, 6, 220);
+}
