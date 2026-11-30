@@ -5,30 +5,37 @@
   "web": "https://chat.deepseek.com",
   "orden": 6,
   "descripcion": "IA china muy potente y barata, con modelos abiertos que también se pueden usar en tu ordenador.",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": null,
-    "fuente": null,
-    "planes": []
+    "actualizado": "2026-11-30",
+    "fuente": "https://www.deepseek.com/en/download/",
+    "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "La app oficial de DeepSeek es gratis."
+      }
+    ]
   },
   "plan_gratis": {
-    "actualizado": null,
-    "fuente": null,
-    "resumen": null,
+    "actualizado": "2026-11-30",
+    "fuente": "https://www.deepseek.com/en/download/",
+    "resumen": "DeepSeek es un asistente de IA gratuito: puedes chatear con sus modelos sin pagar.",
     "limites": []
   },
   "ofertas": [],
   "privacidad": {
     "actualizado": "2026-11-30",
     "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-    "resumen": "DeepSeek dice que usa tus datos (incluidas tus conversaciones) para entrenar y mejorar sus modelos de inteligencia artificial. La política no explica en este texto si puedes desactivar ese uso.",
+    "resumen": "DeepSeek dice que usa tus conversaciones y datos de uso para entrenar y mejorar sus modelos de IA. La política no explica en este texto cómo desactivarlo ni menciona el RGPD europeo.",
     "puntos": [
-      "Recoge lo que escribes: textos, voz, archivos, fotos e historial de chat.",
-      "Usa esos datos para entrenar y mejorar sus modelos.",
-      "También obtiene datos públicos de internet para entrenar sus modelos.",
-      "La empresa que presta el servicio está en China (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.).",
-      "El texto no dice si se puede desactivar el entrenamiento con tus conversaciones.",
-      "El texto no menciona el RGPD europeo."
+      "Usa tus mensajes, archivos y fotos que subes para dar respuestas.",
+      "Usa tus interacciones y datos de uso para entrenar y mejorar sus modelos.",
+      "Recoge datos del dispositivo, IP y ubicación aproximada por seguridad.",
+      "Dice que no hace perfilado ni decisiones automáticas con efectos legales sobre ti.",
+      "No está pensada para datos sensibles (salud, religión, origen, etc.)."
     ]
   },
   "historico_precios": []

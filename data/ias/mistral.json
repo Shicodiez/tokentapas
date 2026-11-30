@@ -11,44 +11,37 @@
     "fuente": "https://mistral.ai/pricing",
     "planes": [
       {
-        "nombre": "Free",
-        "precio_mes": 0,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Acceso limitado en web y móvil, con mensajes y búsquedas web limitadas"
-      },
-      {
         "nombre": "Pro",
         "precio_mes": 14.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "La página dice \"Excluding taxes\" (sin impuestos)"
+        "nota": "Precio en dólares, sin impuestos. Los estudiantes verificados pueden tener un precio especial."
       },
       {
         "nombre": "Team",
         "precio_mes": 24.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Precio por usuario y mes ($24.99 /user/mo). La página dice \"Excluding taxes\""
+        "nota": "Precio por usuario y mes, sin impuestos. Incluye hasta 30 GB de almacenamiento por usuario, verificación de dominio y exportación de datos."
       }
     ]
   },
   "plan_gratis": {
     "actualizado": "2026-11-30",
     "fuente": "https://mistral.ai/pricing",
-    "resumen": "El plan Free es gratis y da acceso limitado a Vibe, con los modelos más recientes, chat, búsqueda y creación.",
+    "resumen": "Mistral tiene un plan gratuito para usar Vibe con acceso limitado a los modelos, el chat, la búsqueda, la creación y el código.",
     "limites": [
-      "Mensajes y búsquedas web limitados",
-      "Sesiones de programación limitadas",
-      "Generación y edición de imágenes básicas",
-      "Bibliotecas y subida de documentos limitadas",
-      "Hasta 5 tareas programadas"
+      "Mensajes y búsquedas web limitados.",
+      "Sesiones de código limitadas.",
+      "Generación y edición de imágenes básicas.",
+      "Bibliotecas y subida de documentos limitadas.",
+      "Tareas programadas hasta 5."
     ]
   },
   "ofertas": [
     {
-      "titulo": "Descuento para estudiantes en Pro",
-      "detalle": "Los estudiantes verificados pueden tener Mistral Pro por $5.99 al mes en vez de $14.99.",
+      "titulo": "Precio especial para estudiantes verificados",
+      "detalle": "Los estudiantes verificados pueden conseguir Mistral Pro por 5,99 $ al mes en lugar de 14,99 $.",
       "hasta": null,
       "enlace": "https://mistral.ai/pricing",
       "afiliado": false
@@ -56,12 +49,14 @@
   ],
   "privacidad": {
     "actualizado": "2026-11-30",
-    "fuente": "https://mistral.ai/pricing",
-    "resumen": "En los planes de pago se puede desactivar el uso de tus datos para entrenar modelos (opt-out). En el plan Enterprise el opt-out es directo.",
+    "fuente": "https://legal.mistral.ai/terms/privacy-policy",
+    "resumen": "Mistral AI es una empresa francesa y explica cómo recoge y usa tus datos. Entrena sus modelos con datos públicos de internet, no con el contenido de terceros que muestra en Vibe.",
     "puntos": [
-      "En Pro, Team y Enterprise se puede desactivar el entrenamiento con tus datos (opt-out)",
-      "En el plan Free no aparece esa opción de desactivar el entrenamiento",
-      "La empresa es francesa y tiene sede en París"
+      "Mistral AI es una empresa francesa con sede en París.",
+      "Los modelos se entrenan con datos públicos de internet de terceros.",
+      "El contenido de terceros que se muestra en Vibe no se usa para entrenar los modelos.",
+      "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias de cuenta.",
+      "Puedes desactivar la función de memoria o base de conocimiento desde los ajustes."
     ]
   },
   "historico_precios": []

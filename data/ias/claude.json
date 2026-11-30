@@ -11,44 +11,36 @@
     "fuente": "https://claude.com/pricing",
     "planes": [
       {
-        "nombre": "Free",
-        "precio_mes": 0,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Gratis para todos. Uso limitado cada 5 horas y cada semana."
-      },
-      {
         "nombre": "Pro",
         "precio_mes": 20,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Pagando el año entero: 17 USD/mes (200 USD pagados por adelantado)."
+        "nota": "Pagando el año entero: 17 USD/mes (200 USD pagados por adelantado)"
       },
       {
         "nombre": "Max",
         "precio_mes": 100,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Incluye 100 USD al mes en créditos de API."
+        "nota": "Incluye 100 USD al mes en créditos de API"
       },
       {
         "nombre": "Ultra",
         "precio_mes": 200,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Incluye 200 USD al mes en créditos de API."
+        "nota": "Incluye 200 USD al mes en créditos de API"
       }
     ]
   },
   "plan_gratis": {
     "actualizado": "2026-11-30",
     "fuente": "https://claude.com/pricing",
-    "resumen": "El plan Free es gratis para todos y sirve para preguntas del día a día, con un límite de uso que se reinicia cada 5 horas y también cada semana.",
+    "resumen": "Claude tiene un plan gratuito para todo el mundo, con un límite de uso cada 5 horas y cada semana.",
     "limites": [
-      "Uso limitado cada 5 horas y cada semana.",
-      "No incluye Opus ni Fable.",
-      "Los proyectos están limitados a 5.",
-      "No incluye Claude Code, Claude Science ni Claude in Chrome."
+      "Uso limitado cada 5 horas y cada semana",
+      "No incluye Opus ni Fable",
+      "Proyectos: hasta 5"
     ]
   },
   "ofertas": [
@@ -63,12 +55,11 @@
   "privacidad": {
     "actualizado": "2026-11-30",
     "fuente": "https://www.anthropic.com/legal/privacy",
-    "resumen": "Anthropic puede usar tus conversaciones (lo que escribes y lo que responde Claude) para entrenar sus modelos, salvo que lo desactives. En la tabla de planes aparece la opción de desactivar el entrenamiento (Opt-out) en todos los planes.",
+    "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, pero puedes desactivarlo (opt-out).",
     "puntos": [
-      "Usa tus conversaciones para entrenar los modelos, pero puedes desactivarlo (opt out).",
-      "La tabla de precios muestra 'Opt-out' en la fila de entrenamiento de modelos para Free, Pro, Max y Ultra.",
-      "Recoge datos de pago, de uso, del dispositivo y cookies.",
-      "Tiene una política de privacidad aparte para clientes de empresa."
+      "Usa tus conversaciones para entrenar modelos salvo que lo desactives",
+      "Puedes desactivar el entrenamiento con tus datos (opt-out)",
+      "Recoge datos de pago, de uso y técnicos"
     ]
   },
   "historico_precios": []
