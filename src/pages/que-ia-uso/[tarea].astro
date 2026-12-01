@@ -1,0 +1,108 @@
+---
+// Página de cada tarea «¿Qué IA uso para…?» (nuevo rumbo, 1 dic 2026).
+// Datos: data/resultados/<tarea>.json (notas y puestos, los pone el código) y data/guias/<tarea>.json (texto en español sencillo).
+// Las 18 páginas existen siempre (lista fija de agentes/tareas.json); sin datos, salen «en preparación».
+import Base from '../../layouts/Base.astro';
+import PizarraResultados from '../../components/PizarraResultados.astro';
+import AvisoIA from '../../components/AvisoIA.astro';
+import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, type Tarea, type Fuente } from '../../lib/data';
+
+export function getStaticPaths() {
+  return tareas.map((t) => ({ params: { tarea: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Tarea };
+const r = resultadoDe(t.slug);
+const g = guiaDe(t.slug);
+const pregunta = preguntaTarea(t);
+// Seguro: el texto de la guía solo sale si sus puestos y modelos coinciden con la pizarra (si no, es una guía antigua que aún no se ha rehecho).
+const mismo = (a: any[] = [], b: any[] = []) => a.every((x) => b.some((y) => y.slug === x.slug && y.modelo === x.modelo && y.posicion === x.posicion));
+const guiaAlDia = !!g && !!r && mismo(g.gratis, r.gratis) && mismo(g.pagando, r.pagando);
+const aviso = t.aviso || g?.aviso || r?.aviso || null;
+// Fuentes sin repetir (las del resultado mandan; si no hay, las de la guía).
+const fuentes: Fuente[] = [...(r?.fuentes ?? []), ...(g?.fuentes ?? [])]
+  .filter((f, i, a) => f?.nombre && a.findIndex((x) => x.nombre === f.nombre) === i);
+const saber = Object.entries(g?.que_sabe_hacer ?? {})
+  .map(([slug, puntos]) => ({ ia: iaPorSlug(slug), puntos: (puntos ?? []).filter(Boolean) }))
+  .filter((x) => x.ia && x.puntos.length);
+const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
+---
+<Base titulo={`${pregunta} Gratis y pagando`} descripcion={`${t.descripcion} Qué IA va mejor para esto, con el plan gratis y con el de pago, según rankings públicos.`}>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/que-ia-uso/">← Todas las tareas</a></p>
+      <p class="antetitulo">Para cada cosa, su IA</p>
+      <h1>{pregunta}</h1>
+      <p class="intro">{t.descripcion}</p>
+      {aviso && <p class="aviso-fijo" role="note"><strong>Importante:</strong> {aviso}</p>}
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio bloque-portada tarea-cuerpo">
+    <div class="tarea-pizarra">
+      {r ? (
+        <PizarraResultados datos={{ ...r, titulo: t.titulo, descripcion: null }} enlace={false} limite={20} />
+      ) : (
+        <div class="tabla"><div class="pizarra">
+          <h2 class="brillo">En preparación</h2>
+          <p class="sub portada-cocina">Todavía no tenemos datos comprobados para esta tarea. En cuanto los haya, salen aquí, con lo gratis y pagando.</p>
+        </div></div>
+      )}
+    </div>
+
+    {g && guiaAlDia && (g.resumen || g.por_que?.length) && (
+      <div class="raciones">
+        {g.resumen && (
+          <article class="racion">
+            <span class="rotulo">En pocas palabras</span>
+            <h2>Lo que te recomendamos</h2>
+            <p>{g.resumen}</p>
+            <AvisoIA texto="Texto escrito con ayuda de IA. Los puestos, las notas y las fechas los pone el código a partir de los datos públicos." />
+          </article>
+        )}
+        {g.por_que && g.por_que.length > 0 && (
+          <article class="racion">
+            <span class="rotulo">Por qué</span>
+            <h2>De dónde sale</h2>
+            <ul>{g.por_que.map((p) => <li>{p}</li>)}</ul>
+          </article>
+        )}
+        {saber.length > 0 && (
+          <article class="racion ancha">
+            <span class="rotulo">Qué sabe hacer cada una</span>
+            <h2>Lo que trae su modelo</h2>
+            <div class="saber-rejilla">
+              {saber.map(({ ia, puntos }) => (
+                <div><h3><a href={`/ia/${ia!.slug}/`}>{ia!.nombre}</a></h3><ul>{puntos.map((p) => <li>{p}</li>)}</ul></div>
+              ))}
+            </div>
+            <p class="fuente">Según <a href="https://models.dev" rel="noopener nofollow" target="_blank">models.dev</a> (licencia MIT, © 2025 models.dev).</p>
+          </article>
+        )}
+      </div>
+    )}
+
+    <div class="raciones raciones-sigue">
+      <article class="racion ancha">
+        <span class="rotulo">Cómo lo hacemos</span>
+        <h2>De dónde salen los datos</h2>
+        <p>No hacemos pruebas propias: juntamos rankings públicos que hacen otros y los explicamos fácil. En «Gratis» sale el modelo que da cada app sin pagar (solo si un anuncio oficial lo confirma). En «Pagando», el mejor modelo de cada compañía: con el plan de pago normalmente tienes su mejor modelo.</p>
+        {fuentes.length > 0 ? (
+          <ul>
+            {fuentes.map((f) => (
+              <li><a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a>{f.licencia && <>, licencia {f.licencia}</>}{f.fecha_datos && <>. Datos del {fecha(f.fecha_datos)}</>}.</li>
+            ))}
+          </ul>
+        ) : <p>Fuente principal: LMArena (licencia CC BY 4.0).</p>}
+        <p class="fuente">Datos adaptados por TokenTapas (traducidos, agrupados por tareas y resumidos). <a href="/fuentes/">Fuentes y licencias</a></p>
+        {(r?.fecha || g?.actualizado) && <p class="fuente">Página actualizada el {fecha((r?.fecha || g?.actualizado)!)}.</p>}
+      </article>
+    </div>
+
+    <h2 class="otras-titulo">Otras cosas que puedes hacer con la IA</h2>
+    <ul class="placas">
+      {otras.map((x, i) => <li><a class={`placa p${i % 4}`} href={`/que-ia-uso/${x.slug}/`}>{x.titulo}</a></li>)}
+    </ul>
+    <p><a class="enlace-fuerte" href="/que-ia-uso/">Ver las 18 tareas</a></p>
+  </section>
+</Base>

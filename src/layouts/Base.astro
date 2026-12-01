@@ -7,10 +7,10 @@ const og = new URL(imagen, Astro.site);
 const ruta = Astro.url.pathname;
 const menu = [
   { href: '/', txt: 'Inicio' },
+  { href: '/que-ia-uso/', txt: '¿Qué IA uso?' },
   { href: '/ias/', txt: 'La carta' },
   { href: '/novedades/', txt: 'Novedades' },
   { href: '/tematicas/', txt: 'Por temática' },
-  { href: '/guias/', txt: 'Guías' },
 ];
 // Token de Cloudflare Web Analytics (se pone como variable de entorno en Cloudflare Pages)
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
@@ -39,7 +39,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <ul class="cinta">
-    <li>Cocina abierta</li><li>Precios revisados cada mañana</li><li>Cada dato con su fuente</li>
+    <li>Cocina abierta</li><li>Resultados revisados cada mañana</li><li>Cada dato con su fuente</li>
   </ul>
   <header class="cab">
     <div class="envoltorio">
@@ -61,8 +61,9 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <footer class="pie">
     <div class="envoltorio">
       <p class="firma">TokenTapas. La IA, en raciones pequeñas.</p>
-      <p>Somos una web independiente: no trabajamos para ninguna de las empresas que salen aquí. Cada precio lleva su fecha y el enlace a la web oficial de donde lo sacamos.</p>
+      <p>Somos una web independiente: no trabajamos para ninguna de las empresas que salen aquí. Cada dato lleva su fecha y el enlace a la fuente de donde lo sacamos.</p>
       <ul>
+        <li><a href="/fuentes/">Fuentes y licencias</a></li>
         <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
         <li><a href="/legal/privacidad/">Privacidad</a></li>
         <li><a href="/legal/cookies/">Cookies</a></li>

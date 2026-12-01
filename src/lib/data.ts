@@ -13,7 +13,11 @@ export interface IA {
   privacidad: { actualizado: string | null; fuente: string | null; resumen: string | null; puntos: string[] };
   especialidades?: { actualizado: string | null; fuente: string | null; puntos: string[] };
   historico_precios: CambioPrecio[];
+  // Nuevo rumbo (1 dic 2026): qué modelo hay detrás de cada plan y enlace oficial a los precios (sin cifras). Apartado 10 de docs/FORMATO-DATOS.md.
+  modelos?: { gratis?: ModeloPlan[]; pago?: ModeloPlan[] } | null;
+  precios_url?: string | null;
 }
+export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_modelsdev?: string | null; fuente?: string | null; nota?: string | null; fecha?: string | null }
 export interface Herramienta { nombre: string; url: string; frase: string; precio: 'gratis' | 'gratis con límites' | 'de pago' }
 export interface Tematica { slug: string; nombre: string; emoji: string; herramientas: Herramienta[] }
 export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any }
@@ -98,3 +102,89 @@ export function ultimaRevision(): string | null {
   return f.length ? f.sort().at(-1)! : null;
 }
 export const fechaCorta = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+
+// ── NUEVO RUMBO (1 dic 2026): resultados «Gratis / Pagando». Formato: docs/FORMATO-DATOS.md, apartados 11 y 12.
+// Los escriben los agentes. Si los archivos aún no existen, la web compila igual y estas variables quedan vacías.
+export interface Fuente { nombre: string; url: string; licencia?: string | null; fecha_datos?: string | null; atribucion?: string | null; cita?: string | null }
+export interface FilaResultado {
+  slug: string; nombre: string; modelo: string; posicion: number; nota: number;
+  empresa?: string | null; votos?: number | null; categoria?: string | null; fecha_datos?: string | null;
+  nota_plan?: string | null; fuente_plan?: string | null; fecha_plan?: string | null;
+}
+export interface Portada {
+  fecha: string; tarea: string; titulo: string; descripcion?: string | null;
+  gratis: FilaResultado[]; pagando: FilaResultado[];
+  mas_usadas?: { fuente: string; cita?: string | null; modelos: any[] } | null;
+  fuentes: Fuente[];
+}
+const portadaFiles = import.meta.glob<Portada>('../../data/resultados/portada.json', { eager: true, import: 'default' });
+const portadaBruta = Object.values(portadaFiles)[0] ?? null;
+// Solo vale si trae tarea y al menos una columna con datos.
+export const portada: Portada | null =
+  portadaBruta && portadaBruta.tarea && ((portadaBruta.gratis?.length ?? 0) + (portadaBruta.pagando?.length ?? 0)) > 0
+    ? { ...portadaBruta, gratis: portadaBruta.gratis ?? [], pagando: portadaBruta.pagando ?? [], fuentes: portadaBruta.fuentes ?? [] }
+    : null;
+// Ordena por puesto y, si empatan, por nota (de mayor a menor).
+export const ordenarFilas = (f: FilaResultado[]) =>
+  [...f].sort((a, b) => a.posicion - b.posicion || b.nota - a.nota);
+
+// Aviso fijo: LMArena casi siempre puntúa la versión que más piensa de cada modelo.
+export const AVISO_LMARENA = 'Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, sobre todo en el plan gratis, la respuesta puede quedarse algo por debajo.';
+
+// ── Las 18 tareas de «¿Qué IA uso para…?» (apartados 5, 11 y 13 de docs/FORMATO-DATOS.md).
+// La lista fija sale de agentes/tareas.json (siempre está en el repo), así las 18 páginas existen aunque aún no haya resultados.
+import tareasCanon from '../../agentes/tareas.json';
+export interface Tarea { slug: string; titulo: string; descripcion: string; lmarena?: string[]; epoch?: string[]; aviso?: string | null }
+// Avisos fijos obligatorios (por si el archivo de tareas no los trae).
+const AVISOS_FIJOS: Record<string, string> = {
+  'temas-de-salud': 'No sustituye al médico y no sirve para diagnósticos. Ante un problema de salud, acude a un profesional.',
+  'papeles-y-tramites': 'No sustituye a un abogado ni a un gestor. Para algo importante, consúltalo con un profesional o con el organismo oficial.',
+};
+export const tareas: Tarea[] = ((tareasCanon as any).tareas as Tarea[]).map((t) => ({ ...t, aviso: t.aviso || AVISOS_FIJOS[t.slug] || null }));
+export const tareaPorSlug = (s: string) => tareas.find((t) => t.slug === s);
+// «Programar» → «¿Qué IA uso para programar?»
+export const preguntaTarea = (t: Tarea) => `¿Qué IA uso para ${t.titulo.charAt(0).toLowerCase()}${t.titulo.slice(1)}?`;
+
+export interface Resultado { tarea: string; titulo: string; descripcion?: string | null; fecha: string; fuentes: Fuente[]; gratis: FilaResultado[]; pagando: FilaResultado[]; aviso?: string | null }
+export interface Guia {
+  tarea: string; titulo: string; fecha: string; actualizado?: string | null; aviso?: string | null; resumen?: string | null;
+  gratis?: FilaResultado[]; pagando?: FilaResultado[]; que_sabe_hacer?: Record<string, string[]>; por_que?: string[]; fuentes?: Fuente[];
+}
+const porNombre = <T,>(files: Record<string, T>) =>
+  Object.fromEntries(Object.entries(files).map(([p, v]) => [p.split('/').pop()!.replace(/\.json$/, ''), v])) as Record<string, T>;
+const resultadoFiles = porNombre(import.meta.glob<Resultado>('../../data/resultados/*.json', { eager: true, import: 'default' }));
+const guiaFiles = porNombre(import.meta.glob<Guia>('../../data/guias/*.json', { eager: true, import: 'default' }));
+// Resultado de una tarea; null si aún no hay o viene sin ninguna app.
+export function resultadoDe(slug: string): Resultado | null {
+  const r = resultadoFiles[slug];
+  if (!r || !Array.isArray(r.gratis) && !Array.isArray(r.pagando)) return null;
+  const x = { ...r, gratis: r.gratis ?? [], pagando: r.pagando ?? [], fuentes: r.fuentes ?? [] };
+  return x.gratis.length + x.pagando.length > 0 ? x : null;
+}
+export const guiaDe = (slug: string): Guia | null => guiaFiles[slug] ?? null;
+
+// ── Fichas (nuevo rumbo): «Qué IA hay detrás». Gratis sale de data/modelos-gratis.json (lo mantiene Claude);
+// si la ficha ya trae `modelos` (lo escriben los agentes), manda la ficha. Sin dato: «por confirmar».
+const gratisFiles = import.meta.glob<any>('../../data/modelos-gratis.json', { eager: true, import: 'default' });
+const modelosGratis: Record<string, ModeloPlan> = (Object.values(gratisFiles)[0] as any)?.apps ?? {};
+export const NOTA_PAGO = 'Con el plan de pago normalmente tienes su mejor modelo.';
+export function detras(ia: IA): { gratis: ModeloPlan | null; pago: ModeloPlan | null } {
+  const g = ia.modelos?.gratis?.[0] ?? modelosGratis[ia.slug] ?? null;
+  const pg = ia.modelos?.pago?.[0] ?? null;
+  return { gratis: g?.nombre ? g : null, pago: pg?.nombre ? pg : null };
+}
+// Enlace oficial a los precios: el que pongan los agentes; si aún no, la página de precios que ya teníamos; si no, su web.
+export const preciosUrl = (ia: IA) => ia.precios_url || ia.precios?.fuente || ia.web;
+// En qué tareas sale esta IA y en qué puesto (para la ficha).
+export function puestosDe(slug: string) {
+  return tareas
+    .map((t) => {
+      const r = resultadoDe(t.slug);
+      const g = r?.gratis.find((f) => f.slug === slug) ?? null;
+      const p = r?.pagando.find((f) => f.slug === slug) ?? null;
+      return { t, g, p };
+    })
+    .filter((x) => x.g || x.p);
+}
+// Dominio corto para citar una fuente: «openai.com».
+export const dominio = (u?: string | null) => { try { return u ? new URL(u).hostname.replace(/^www\./, '') : ''; } catch { return ''; } };

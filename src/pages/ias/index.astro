@@ -1,20 +1,18 @@
 ---
+// La carta (nuevo rumbo, 1 dic 2026): sin precios. Cada IA con el modelo que da gratis (si está confirmado).
 import Base from '../../layouts/Base.astro';
-import Pizarra from '../../components/Pizarra.astro';
-import { ias, precioDesde, esGratisSolo, dinero } from '../../lib/data';
+import { ias, detras } from '../../lib/data';
 // La descripción sale de los datos, para que no se quede desfasada si cambia una IA o su nombre.
 const nombres = ias.map((i) => i.nombre);
 const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
 ---
-<Base titulo="La carta: lo que cuestan las 10 IAs que más se usan" descripcion={`${lista}: cuánto cuestan según su web oficial, qué dan gratis y qué hacen con tus datos.`}>
+<Base titulo={`La carta: las ${ias.length} IAs que más se usan, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué modelo hay detrás del plan gratis y del de pago, y para qué tareas va mejor.`}>
   <section class="cabeza-pagina facetas">
-    <div class="envoltorio carta-fila">
-      <div class="carta-texto">
-        <p class="antetitulo">Las diez que más se piden</p>
-        <h1>La carta</h1>
-        <p class="intro">Las diez IAs que más se usan. Toca cualquiera para ver qué ofrece, lo que da gratis y qué hace con lo que le escribes.</p>
-      </div>
-      <div class="carta-pizarra"><Pizarra ias={ias} titulo="Las de la casa" /></div>
+    <div class="envoltorio">
+      <p class="antetitulo">Las que más se piden</p>
+      <h1>La carta</h1>
+      <p class="intro">Las {ias.length} IAs que más se usan. Toca cualquiera para ver qué puede hacer, qué IA lleva dentro con lo gratis y pagando, y para qué tareas va mejor.</p>
+      <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a></p>
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
@@ -23,14 +21,12 @@ const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1
     <h2 id="t-fichas">Todas las fichas</h2>
     <ul class="fichas">
       {ias.map((ia) => {
-        const d = precioDesde(ia);
+        const g = detras(ia).gratis;
         return (
           <li><a href={`/ia/${ia.slug}/`}>
             <span class="f-nombre">{ia.nombre}</span>
             <span class="f-empresa">De {ia.empresa}</span>
-            {d ? <span class="f-precio num">desde {dinero(d.precio, d.moneda)}</span>
-              : esGratisSolo(ia) ? <span class="f-precio gratis">gratis</span>
-              : <span class="f-precio ver">Ver la ficha</span>}
+            {g ? <span class="f-precio gratis">Gratis: {g.nombre}</span> : <span class="f-precio ver">Ver la ficha</span>}
           </a></li>
         );
       })}

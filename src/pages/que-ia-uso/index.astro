@@ -1,0 +1,27 @@
+---
+// Lista de las 18 tareas «¿Qué IA uso para…?» (nuevo rumbo, 1 dic 2026).
+import Base from '../../layouts/Base.astro';
+import { tareas, resultadoDe } from '../../lib/data';
+const filas = tareas.map((t) => ({ t, r: resultadoDe(t.slug) }));
+---
+<Base titulo="¿Qué IA uso para…? La mejor IA para cada cosa, gratis y pagando" descripcion="Qué IA va mejor para escribir, estudiar, programar, crear imágenes, traducir y 13 cosas más. Con lo gratis y con lo de pago, según rankings públicos explicados fácil.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Para cada cosa, su IA</p>
+      <h1>¿Qué IA uso para…?</h1>
+      <p class="intro">Elige lo que quieres hacer y te contamos qué IA va mejor, con lo gratis y pagando. Los datos salen de rankings públicos y se revisan cada mañana.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio bloque-portada fin-pagina">
+    <ul class="tareas-lista">
+      {filas.map(({ t, r }, i) => (
+        <li><a class={`placa p${i % 4} tarea-placa`} href={`/que-ia-uso/${t.slug}/`}>
+          <span class="tarea-nombre">{t.titulo}</span>
+          <span class="tarea-desc">{t.descripcion}</span>
+          {!r && <span class="chapa c2">En preparación</span>}
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

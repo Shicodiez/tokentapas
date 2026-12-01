@@ -1,0 +1,47 @@
+---
+// Pizarra de resultados «Gratis / Pagando» (nuevo rumbo, 1 dic 2026).
+// Lee data/resultados/portada.json (apartado 12 de docs/FORMATO-DATOS.md). Las notas y los puestos los pone el código de los agentes, no la IA.
+import { iaPorSlug, ordenarFilas, fechaCorta, AVISO_LMARENA, type Portada, type FilaResultado } from '../lib/data';
+interface Props { datos: Portada; enlace?: boolean; limite?: number }
+const { datos, enlace = true, limite = 5 } = Astro.props;
+const gratis = ordenarFilas(datos.gratis).slice(0, limite);
+const pagando = ordenarFilas(datos.pagando).slice(0, limite);
+const fechaDatos = datos.fuentes.map((f) => f.fecha_datos).filter(Boolean).sort().at(-1) ?? datos.fecha;
+const columnas: { clave: string; titulo: string; sub: string; filas: FilaResultado[]; vacio: string }[] = [
+  { clave: 'gratis', titulo: 'Gratis', sub: 'Sin pagar nada', filas: gratis,
+    vacio: 'Aún no hay ningún plan gratis confirmado para esto. En cuanto lo esté, sale aquí.' },
+  { clave: 'pagando', titulo: 'Pagando', sub: 'Con su plan de pago', filas: pagando,
+    vacio: 'Todavía sin datos de los planes de pago para esto.' },
+];
+---
+<div class="tabla">
+  <p class="pegatina">Datos del {fechaCorta(fechaDatos)}</p>
+  <div class="pizarra resultados">
+    <p class="sub">¿Qué IA uso para…?</p>
+    <h2 class="brillo">{datos.titulo}</h2>
+    {datos.descripcion && <p class="sub">{datos.descripcion}</p>}
+    <div class="res-columnas">
+      {columnas.map((c) => (
+        <div class={`res-col ${c.clave}`}>
+          <h3>{c.titulo} <span>· {c.sub}</span></h3>
+          {c.filas.length ? (
+            <ol class="carta res-lista">
+              {c.filas.map((f) => (
+                <li><a href={`/ia/${f.slug}/`}>
+                  <span class="puesto num" title={`Puesto ${f.posicion} en el ranking`}>{f.posicion}.º</span>
+                  <span class="res-app"><span class="nombre">{iaPorSlug(f.slug)?.nombre ?? f.nombre}</span><span class="modelo">{f.modelo}</span></span>
+                </a></li>
+              ))}
+            </ol>
+          ) : <p class="res-vacio">{c.vacio}</p>}
+        </div>
+      ))}
+    </div>
+    {enlace && <p class="res-mas"><a class="boton" href={`/que-ia-uso/${datos.tarea}/`}>Ver la guía completa</a></p>}
+    <p class="nota">
+      El número es el puesto de su mejor modelo en el ranking público de{' '}
+      {datos.fuentes.length ? datos.fuentes.map((f, i) => <>{i > 0 && ', '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a>{f.licencia && ` (${f.licencia})`}</>) : ' LMArena'}.
+      Datos adaptados por TokenTapas. {AVISO_LMARENA} <a href="/fuentes/">Fuentes y licencias</a>
+    </p>
+  </div>
+</div>

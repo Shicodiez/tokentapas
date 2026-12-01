@@ -1,21 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Pizarra from '../../components/Pizarra.astro';
+import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { ias, novedades, dinero, fecha, fechaCorta, NOTA_IMPUESTOS, type IA, type Plan } from '../../lib/data';
+import { ias, novedades, fecha, fechaCorta, preciosUrl, puestosDe, detras, dominio, tareas, resultadoDe, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
 }
 const { ia } = Astro.props as { ia: IA };
 const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
 const antes = ia.antes_se_llamaba ? ` (antes ${ia.antes_se_llamaba})` : '';
-const desc = `Cuánto cuesta ${ia.nombre}${antes} al mes según su web oficial, qué puedes hacer gratis, ofertas activas y qué hace con tus datos. Comprobado en su web oficial.`;
-// Fecha más reciente en la que se comprobó algo de esta ficha (para la chapa de arriba)
-const revisado = [ia.precios.actualizado, ia.plan_gratis.actualizado, ia.privacidad.actualizado, ia.especialidades?.actualizado]
+const desc = `Qué puede hacer ${ia.nombre}${antes}, qué IA hay detrás del plan gratis y del de pago, y para qué tareas va mejor según rankings públicos.`;
+// Nuevo rumbo (1 dic 2026): sin cifras de precios. Fecha más reciente de algo comprobado en la ficha (para la chapa de arriba).
+const { gratis: mGratis, pago: mPago } = detras(ia);
+const revisado = [ia.plan_gratis.actualizado, ia.privacidad.actualizado, ia.especialidades?.actualizado, mGratis?.fecha, mPago?.fecha]
   .filter(Boolean).sort().pop() as string | undefined;
-const sinPrecio = ia.verificado ? 'A consultar' : 'Por confirmar';
+const puestos = puestosDe(ia.slug);
+const hayResultados = tareas.some((t) => resultadoDe(t.slug));
+const urlPrecios = preciosUrl(ia);
 ---
-<Base titulo={`${ia.nombre}: cuánto cuesta y qué da gratis`} descripcion={desc}>
+<Base titulo={`${ia.nombre}: qué puede hacer y qué IA hay detrás`} descripcion={desc}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio ficha-top">
@@ -26,13 +29,13 @@ const sinPrecio = ia.verificado ? 'A consultar' : 'Por confirmar';
           <ul class="chapas">
             <li>De {ia.empresa}</li>
             {ia.antes_se_llamaba && <li class="ambar">Antes se llamaba {ia.antes_se_llamaba}</li>}
-            {ia.verificado && revisado ? <li class="ok">Comprobado el {fechaCorta(revisado)}</li> : <li class="revision">Datos en revisión</li>}
+            {revisado ? <li class="ok">Revisado el {fechaCorta(revisado)}</li> : <li class="revision">Datos en revisión</li>}
           </ul>
           <p>{ia.descripcion}</p>
-          <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA desde su web oficial." />
-          <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a></p>
+          <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA a partir de fuentes públicas." />
+          <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a> <a class="boton secundario" href={urlPrecios} rel="noopener nofollow" target="_blank">Ver sus precios oficiales</a></p>
         </div>
-        <div class="ficha-precio"><Pizarra ias={[ia]} titulo="Precio" sub="Al mes, precio oficial" pequena nota={false} /></div>
+        <div class="ficha-precio"><PizarraDetras ia={ia} /></div>
       </div>
     </header>
     <div class="led" aria-hidden="true"></div>
@@ -47,56 +50,49 @@ const sinPrecio = ia.verificado ? 'A consultar' : 'Por confirmar';
         </section>
       )}
 
-      <section class="racion" aria-labelledby="t-cuesta">
-        <span class="rotulo">La cuenta</span>
-        <h2 id="t-cuesta">Lo que cuesta</h2>
-        {ia.precios.planes.length ? (
-          <ul class="lista-precios">{ia.precios.planes.map((p: Plan) => (
-            <li>
-              <span class="plan">{p.nombre}</span><span class="puntos" aria-hidden="true"></span>
-              {p.precio_mes === 0 ? <span class="precio gratis">Gratis</span>
-                : p.precio_mes === null ? <span class="precio sin">{sinPrecio}</span>
-                : <span class="precio num">{dinero(p.precio_mes, p.moneda)}{p.impuestos_incluidos === false && <small> + impuestos</small>}</span>}
-              {p.nota && <span class="nota-plan">{p.nota}</span>}
-            </li>
+      <section class="racion ancha" aria-labelledby="t-tareas">
+        <span class="rotulo">Para qué va mejor</span>
+        <h2 id="t-tareas">Su puesto en cada tarea</h2>
+        {puestos.length ? (
+          <ul class="puestos">{puestos.map(({ t, g, p }) => (
+            <li><a href={`/que-ia-uso/${t.slug}/`}>
+              <span class="p-tarea">{t.titulo}</span>
+              <span class="p-num">
+                {g && <span class="p-gratis">Gratis: {g.posicion}.º</span>}
+                {p && <span class="p-pago">Pagando: {p.posicion}.º</span>}
+              </span>
+            </a></li>
           ))}</ul>
-        ) : <p class="vacio-racion">Aún no hemos apuntado sus precios. Los copiamos de su web oficial y aquí saldrán con la fecha en que los miramos.</p>}
-        {ia.precios.planes.length > 0 && <p class="fuente">{NOTA_IMPUESTOS}</p>}
-        {ia.precios.actualizado && <p class="fuente">Mirado el {fecha(ia.precios.actualizado)}{ia.precios.fuente && <>, en <a href={ia.precios.fuente} rel="noopener nofollow">su página de precios</a></>}.</p>}
+        ) : <p class="vacio-racion">{hayResultados
+          ? `Todavía no sale en los rankings: falta confirmar qué modelo usa ${ia.nombre}. En cuanto se confirme, aquí verás su puesto en cada tarea.`
+          : 'Estamos preparando los resultados. En cuanto haya datos, aquí verás su puesto en cada tarea, con lo gratis y pagando.'}</p>}
+        <p class="fuente">Puesto de su mejor modelo en los rankings públicos de LMArena (licencia CC BY 4.0). LMArena suele puntuar la versión de cada modelo que más «piensa». Datos adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>. <a href="/que-ia-uso/">Ver todas las tareas</a></p>
       </section>
 
+      <section class:list={['racion', { ancha: !ia.plan_gratis.resumen }]} aria-labelledby="t-cuesta">
+        <span class="rotulo">La cuenta</span>
+        <h2 id="t-cuesta">Cuánto cuesta</h2>
+        <p>Los precios cambian a menudo y dependen de tu país, así que no los copiamos: míralos en la página oficial de {ia.empresa}, que siempre está al día.</p>
+        <p><a class="boton" href={urlPrecios} rel="noopener nofollow" target="_blank">Ver los precios en {dominio(urlPrecios)}</a></p>
+      </section>
+
+{ia.plan_gratis.resumen && (
       <section class="racion oliva" aria-labelledby="t-gratis">
         <span class="rotulo">Invita la casa</span>
         <h2 id="t-gratis">Lo que da gratis</h2>
-        {ia.plan_gratis.resumen ? (
-          <><p>{ia.plan_gratis.resumen}</p>{ia.plan_gratis.limites.length > 0 && <ul>{ia.plan_gratis.limites.map((l) => <li>{l}</li>)}</ul>}</>
-        ) : <p class="vacio-racion">Pendiente de apuntar.</p>}
+        <p>{ia.plan_gratis.resumen}</p>{ia.plan_gratis.limites.length > 0 && <ul>{ia.plan_gratis.limites.map((l) => <li>{l}</li>)}</ul>}
         {ia.plan_gratis.actualizado && <p class="fuente">Mirado el {fecha(ia.plan_gratis.actualizado)}{ia.plan_gratis.fuente && <>, en <a href={ia.plan_gratis.fuente} rel="noopener nofollow">su web</a></>}.</p>}
       </section>
-
-      {ia.ofertas.length > 0 && (
-        <section class="racion ancha" aria-labelledby="t-ofertas">
-          <span class="rotulo">Fuera de carta</span>
-          <h2 id="t-ofertas">Ofertas ahora mismo</h2>
-          <ul class="tickets">{ia.ofertas.map((o) => (
-            <li class="ticket">
-              <strong>{o.titulo}</strong>
-              <p>{o.detalle}</p>
-              {o.hasta && <p class="hasta">Hasta el {fecha(o.hasta)}</p>}
-              {o.enlace && <a href={o.enlace} rel={o.afiliado ? 'sponsored noopener' : 'noopener nofollow'}>Ver la oferta</a>}{o.afiliado && <span class="fuente"> (enlace de afiliado)</span>}
-            </li>
-          ))}</ul>
-        </section>
       )}
 
+{ia.privacidad.resumen && (
       <section class="racion ancha" aria-labelledby="t-privacidad">
         <span class="rotulo">Ojo al dato</span>
         <h2 id="t-privacidad">Qué hace con lo que le escribes</h2>
-        {ia.privacidad.resumen ? (
-          <><p>{ia.privacidad.resumen}</p>{ia.privacidad.puntos.length > 0 && <ul>{ia.privacidad.puntos.map((p) => <li>{p}</li>)}</ul>}</>
-        ) : <p class="vacio-racion">Estamos leyendo su política de privacidad para contártela en cristiano.</p>}
+        <p>{ia.privacidad.resumen}</p>{ia.privacidad.puntos.length > 0 && <ul>{ia.privacidad.puntos.map((p) => <li>{p}</li>)}</ul>}
         {ia.privacidad.actualizado && <p class="fuente">Leído el {fecha(ia.privacidad.actualizado)}{ia.privacidad.fuente && <>, en <a href={ia.privacidad.fuente} rel="noopener nofollow">su política de privacidad</a></>}.</p>}
       </section>
+      )}
 
       {ia.slug === 'claude' && (
         <section class="racion ancha" aria-labelledby="t-fondo">
@@ -104,20 +100,6 @@ const sinPrecio = ia.verificado ? 'A consultar' : 'Por confirmar';
           <h2 id="t-fondo">Claude a fondo</h2>
           <p>Las Skills y los conectores que amplían Claude: los probamos y te decimos cuáles funcionan, para qué sirven y cuáles se han quedado abandonados.</p>
           <p class="vacio-racion">Esta parte está en marcha.</p>
-        </section>
-      )}
-
-      {ia.historico_precios.length > 0 && (
-        <section class="racion ancha" aria-labelledby="t-historico">
-          <span class="rotulo">La libreta</span>
-          <h2 id="t-historico">Cómo ha cambiado su precio</h2>
-          <table>
-            <thead><tr><th>Cuándo</th><th>Plan</th><th class="num">Antes</th><th class="num">Ahora</th></tr></thead>
-            <tbody>{[...ia.historico_precios].reverse().map((c) => (
-              <tr><td>{fecha(c.fecha)}</td><td>{c.plan}</td><td class="num">{c.antes !== null ? dinero(c.antes, c.moneda) : '–'}</td>
-              <td class:list={['num', { sube: c.antes !== null && c.despues !== null && c.despues > c.antes }]}>{c.despues !== null ? dinero(c.despues, c.moneda) : '–'}</td></tr>
-            ))}</tbody>
-          </table>
         </section>
       )}
 

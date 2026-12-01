@@ -1,19 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pizarra from '../components/Pizarra.astro';
+import PizarraResultados from '../components/PizarraResultados.astro';
 import AvisoIA from '../components/AvisoIA.astro';
-import { ias, novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, masBarata, gratisDeVerdad, ofertaDelDia, dinero, iaPorSlug } from '../lib/data';
+import { novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, iaPorSlug, portada } from '../lib/data';
 const ultimas = novedades.slice(0, 5);
 // Trucos de la casa: el más reciente grande y 4 más al lado. Solo si hay trucos en data/trucos.json.
 const [trucoDia, ...otrosTrucos] = trucos.slice(0, 5);
 const nombreIA = (s?: string | null) => (s ? iaPorSlug(s)?.nombre : undefined);
-// Para picar: tres cazuelas con datos comprobados (la que no tenga dato, no sale).
-const barata = masBarata();
-const gratis = gratisDeVerdad();
-const oferta = ofertaDelDia();
-const hayCazuelas = barata || gratis || oferta;
+// Las más usadas (OpenRouter, CC BY 4.0). Su cita es obligatoria y va tal cual, en inglés.
+const usadas = portada?.mas_usadas?.modelos?.length && portada.mas_usadas.cita ? portada.mas_usadas : null;
+const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
 ---
-<Base titulo="TokenTapas: lo que cuesta de verdad cada IA, al mes" descripcion="Precios oficiales de ChatGPT, Claude, Gemini y otras siete IAs, qué dan gratis, ofertas, trucos y novedades. Explicado fácil y con la fuente de cada dato.">
+<Base titulo="TokenTapas: ¿qué IA uso para…? Gratis y pagando" descripcion="Qué IA va mejor para cada cosa (escribir, estudiar, programar, crear imágenes…), con lo gratis y con lo de pago. Rankings públicos explicados fácil y con la fuente de cada dato.">
 
   {trucoDia && (
     <section class="trucos" aria-labelledby="t-trucos">
@@ -43,43 +41,36 @@ const hayCazuelas = barata || gratis || oferta;
     </section>
   )}
 
-  <section class="portada-entrada facetas" aria-label="Bienvenida y carta de precios">
+  <section class="portada-entrada facetas" aria-label="Bienvenida y pizarra de resultados">
     <div class="envoltorio portada-fila">
       <div class="portada-texto">
         <p class="antetitulo">Bar de IAs · abierto cada día</p>
         <h1>La IA,<br />en <span class="brillo mano">raciones</span><br />pequeñas.</h1>
-        <p class="entradilla">Cada mañana miramos cuánto cuestan las IAs, qué dan gratis y qué ha cambiado. Corto, claro y sin humo.</p>
-        <p class="botones"><a class="boton" href="/ias/">Ver la carta entera</a> <a class="boton secundario" href="/tematicas/">¿Para qué la quieres?</a></p>
+        <p class="entradilla">Cada mañana miramos qué IA va mejor para cada cosa, con lo gratis y pagando. Con datos públicos, corto, claro y sin humo.</p>
+        <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a> <a class="boton secundario" href="/ias/">Ver la carta entera</a></p>
       </div>
-      <div class="portada-pizarra"><Pizarra ias={ias} /></div>
+      <div class="portada-pizarra">
+        {portada ? <PizarraResultados datos={portada} /> : (
+          <div class="tabla"><div class="pizarra">
+            <h2 class="brillo">Hoy en la barra</h2>
+            <p class="sub portada-cocina">Estamos preparando los primeros resultados: qué IA va mejor para cada cosa, gratis y pagando. Salen en cuanto estén comprobados.</p>
+          </div></div>
+        )}
+      </div>
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
 
-  {hayCazuelas && (
-    <section class="para-picar" aria-labelledby="t-picar">
-      <div class="envoltorio">
-        <h2 id="t-picar">Para picar</h2>
-        <p class="sub-seccion">Lo más jugoso de hoy, en cazuelitas.</p>
-        <ul class="cazuelas">
-          {barata && <li><a class="cazuela" href={`/ia/${barata.ia.slug}/`}>
-            <span class="caz-rotulo">La más barata</span>
-            <span class="caz-nombre">{barata.ia.nombre}</span>
-            <span class="mano">{dinero(barata.precio, barata.moneda)} al mes</span>
-          </a></li>}
-          {gratis && <li><a class="cazuela" href={`/ia/${gratis.slug}/`}>
-            <span class="caz-rotulo oliva">Gratis de verdad</span>
-            <span class="caz-nombre">{gratis.nombre}</span>
-            <span class="mano">sin plan de pago</span>
-          </a></li>}
-          {oferta && <li><a class="cazuela" href={`/ia/${oferta.ia.slug}/`}>
-            <span class="caz-rotulo">Oferta del día</span>
-            <span class="caz-nombre">{oferta.ia.nombre}</span>
-            <span class="mano">{oferta.ofertas.length === 1 ? oferta.ofertas[0].titulo : `${oferta.ofertas.length} ofertas ahora`}</span>
-          </a></li>}
-        </ul>
-      </div>
-      <div class="madera liston" aria-hidden="true"></div>
+  {usadas && (
+    <section class="envoltorio bloque-portada" aria-labelledby="t-usadas">
+      <h2 id="t-usadas">Las más usadas hoy</h2>
+      <p class="sub-seccion">Los modelos de IA con más uso en OpenRouter, una plataforma por la que pasan muchas apps y programas.</p>
+      <ol class="usadas">
+        {usadas.modelos.slice(0, 5).map((m: any) => (
+          <li><span class="mano num">{m.posicion}.º</span> <strong>{nombreModelo(m)}</strong>{m.proveedor && <span class="usadas-prov"> · {m.proveedor}</span>}</li>
+        ))}
+      </ol>
+      <p class="fuente">{usadas.cita} <a href="/fuentes/#openrouter">Fuentes y licencias</a></p>
     </section>
   )}
 

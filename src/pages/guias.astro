@@ -1,23 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-const guias = [
-  { t: '¿Te afecta la Ley de IA?', d: 'Un test rápido para autónomos y pymes, y el texto del aviso que tendrías que poner en tu web o tu chatbot.' },
-  { t: 'Lo que cuesta usar la IA desde tu programa', d: 'El precio de las APIs pasado a euros, con una calculadora para saber cuánto gastarías.' },
-  { t: 'IA para tu negocio', d: 'Qué IA usar para cada tarea de un autónomo o una pyme, y cuánto cuesta.' },
-  { t: 'IA para estudiar y dar clase', d: 'Las más útiles para estudiantes y profesores, y lo que conviene saber antes de usarlas.' },
-  { t: 'IA gratis en tu propio ordenador', d: 'Cómo usar una IA sin pagar y sin que tus datos salgan de casa.' },
-];
+// Las «Guías» ahora son las páginas «¿Qué IA uso para…?» (nuevo rumbo, 1 dic 2026). Esta dirección lleva allí.
+// La redirección de verdad (301) está en public/_redirects; esto es por si se abre sin ella.
 ---
-<Base titulo="Guías de IA sencillas: Ley de IA, precios de APIs y más" descripcion="Guías y herramientas gratis: test de la Ley de IA para autónomos, calculadora del precio de las APIs en euros e IA para negocios, estudiantes y tu ordenador.">
-  <section class="cabeza-pagina facetas">
-    <div class="envoltorio">
-      <p class="antetitulo">Para llevar</p>
-      <h1>Guías</h1>
-      <p class="intro">Las estamos escribiendo. Estas son las que vienen:</p>
-    </div>
-  </section>
-  <div class="led" aria-hidden="true"></div>
-  <section class="envoltorio bloque-portada fin-pagina">
-    <ul class="guias">{guias.map((g) => <li class="guia"><span class="chapa">En el horno</span><strong>{g.t}</strong><p>{g.d}</p></li>)}</ul>
-  </section>
-</Base>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="robots" content="noindex" />
+<link rel="canonical" href="/que-ia-uso/" /><meta http-equiv="refresh" content="0; url=/que-ia-uso/" />
+<title>Guías · TokenTapas</title></head>
+<body><p>Las guías están ahora en <a href="/que-ia-uso/">¿Qué IA uso para…?</a></p></body></html>

@@ -1,0 +1,65 @@
+---
+// Fuentes y licencias (nuevo rumbo, 1 dic 2026). Cumple las condiciones de atribución de cada fuente:
+// CC BY 4.0 (LMArena, Epoch AI, OpenRouter): autor, enlace, licencia e indicar si hay cambios. OpenRouter además pide su frase exacta.
+// MIT (models.dev): conservar el aviso de copyright y de permiso.
+import Base from '../layouts/Base.astro';
+import { portada, fecha } from '../lib/data';
+const CCBY = 'https://creativecommons.org/licenses/by/4.0/deed.es';
+const citaOpenRouter = portada?.mas_usadas?.cita ?? 'Source: OpenRouter (openrouter.ai/rankings), as of <fecha de los datos>. Licensed under CC BY 4.0.';
+const fuentes = [
+  { nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', licUrl: CCBY,
+    para: 'La nota principal de cada tarea. Son rankings hechos con votos a ciegas: la gente compara dos respuestas sin saber de qué IA son y vota la mejor.',
+    cita: 'LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0.' },
+  { nombre: 'Epoch AI', url: 'https://epoch.ai/data', licencia: 'CC BY 4.0', licUrl: CCBY,
+    para: 'Pruebas difíciles de matemáticas, ciencia y programación, como apoyo de la nota principal.',
+    cita: 'Epoch AI (epoch.ai/data), CC BY 4.0. Parte de sus datos vienen de otros proyectos y mantienen su propia licencia.' },
+  { nombre: 'OpenRouter', url: 'https://openrouter.ai/rankings', licencia: 'CC BY 4.0', licUrl: CCBY,
+    para: 'Qué modelos se usan más cada día.',
+    cita: citaOpenRouter },
+  { nombre: 'models.dev', url: 'https://models.dev', licencia: 'MIT', licUrl: 'https://github.com/sst/models.dev/blob/dev/LICENSE',
+    para: 'Qué sabe hacer cada modelo: si lee imágenes o PDFs, si razona paso a paso, cuánto texto aguanta…',
+    cita: 'Copyright (c) 2025 models.dev. Licencia MIT: se permite usar, copiar y modificar estos datos siempre que se mantenga este aviso; se ofrecen «tal cual», sin garantías.' },
+];
+---
+<Base titulo="De dónde salen los datos: fuentes y licencias" descripcion="Las fuentes públicas que usa TokenTapas (LMArena, Epoch AI, OpenRouter y models.dev), qué sacamos de cada una y sus licencias.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Cada dato con su fuente</p>
+      <h1>De dónde salen los datos</h1>
+      <p class="intro">No hacemos pruebas propias. Juntamos datos públicos que publican otros, los ordenamos por tareas y los explicamos en español sencillo. Aquí tienes cada fuente, para qué la usamos y su licencia.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina">
+    {fuentes.map((f) => (
+      <article class="racion" id={f.nombre.toLowerCase().replace(/[^a-z]/g, '')}>
+        <span class="rotulo">Licencia {f.licencia}</span>
+        <h2><a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a></h2>
+        <p>{f.para}</p>
+        <p class="fuente cita-fuente">{f.cita}</p>
+        <p class="fuente"><a href={f.licUrl} rel="noopener nofollow license" target="_blank">Ver la licencia {f.licencia}</a></p>
+      </article>
+    ))}
+
+    <article class="racion ancha" id="cambios">
+      <span class="rotulo">Lo que cambiamos</span>
+      <h2>Los datos, adaptados</h2>
+      <p>Los datos de estas fuentes están <strong>adaptados</strong>: los traducimos, los agrupamos por tareas («¿Qué IA uso para…?»), nos quedamos con el mejor modelo de cada compañía y los resumimos con palabras sencillas. Ninguna de estas fuentes ha revisado ni respalda TokenTapas.</p>
+      <p>Un aviso importante: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, sobre todo en el plan gratis, la respuesta puede quedarse algo por debajo de su nota.</p>
+    </article>
+
+    <article class="racion ancha" id="planes">
+      <span class="rotulo">Qué IA hay detrás</span>
+      <h2>Qué modelo usa cada plan</h2>
+      <p>Los rankings puntúan <strong>modelos</strong>, pero tú usas <strong>apps</strong> (ChatGPT, Gemini…). Para saber qué modelo da cada app gratis, nos fiamos solo de anuncios oficiales y de noticias que lo citan, y lo enlazamos en cada ficha con su fecha. Si no está claro, ponemos «por confirmar». Para el plan de pago usamos el mejor modelo de cada compañía: con el plan de pago normalmente tienes su mejor modelo.</p>
+      <p>Las novedades salen de los canales RSS oficiales de cada compañía, que están hechos para que los lean programas.</p>
+    </article>
+
+    <article class="racion ancha">
+      <span class="rotulo">¿Ves un error?</span>
+      <h2>Avísanos</h2>
+      <p>Si un dato no coincide con su fuente, escríbenos (el correo está en el <a href="/legal/aviso-legal/#titular">aviso legal</a>) y lo corregimos.{portada?.fecha && <> Últimos resultados: {fecha(portada.fecha)}.</>}</p>
+    </article>
+  </section>
+</Base>
