@@ -1,0 +1,2675 @@
+{
+  "ok": true,
+  "fuente": "Epoch AI",
+  "url": "https://epoch.ai/data",
+  "url_zip": "https://epoch.ai/data/benchmark_data.zip",
+  "licencia": "CC BY 4.0",
+  "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+  "fecha_datos": "2026-11-20",
+  "descargado": "2026-12-01T15:05:12.512Z",
+  "benchmarks": {
+    "math_level_5": {
+      "nombre": "MATH Level 5",
+      "archivo": "math_level_5.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+      "columna": "Best score (across scorers)",
+      "resultados": [
+        {
+          "modelo": "gpt-5-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9813,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "gpt-5-2025-08-07_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9792,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "gpt-5-mini-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9785,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "o4-mini-2025-04-16_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9783,
+          "fecha": "2025-04-16"
+        },
+        {
+          "modelo": "o3-2025-04-16_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9777,
+          "fecha": "2025-04-16"
+        },
+        {
+          "modelo": "claude-sonnet-4-5-20250929_32K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9773,
+          "fecha": "2025-09-29"
+        },
+        {
+          "modelo": "qwen3-max-2025-09-23",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9713,
+          "fecha": "2025-09-24"
+        },
+        {
+          "modelo": "gpt-5-mini-2025-08-07_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9679,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "DeepSeek-R1-0528",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9664,
+          "fecha": "2025-05-28"
+        },
+        {
+          "modelo": "o3-mini-2025-01-31_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9649,
+          "fecha": "2025-01-31"
+        },
+        {
+          "modelo": "claude-haiku-4-5-20251001_32K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9636,
+          "fecha": "2025-10-15"
+        },
+        {
+          "modelo": "gemini-2.5-pro-preview-05-06",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.959,
+          "fecha": "2025-05-06"
+        },
+        {
+          "modelo": "gemini-2.5-pro-preview-03-25",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9556,
+          "fecha": "2025-03-31"
+        },
+        {
+          "modelo": "gpt-5-nano-2025-08-07_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9524,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "o3-mini-2025-01-31_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9517,
+          "fecha": "2025-01-31"
+        },
+        {
+          "modelo": "gpt-5-nano-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.949,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "o1-2024-12-17_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9471,
+          "fecha": "2024-12-17"
+        },
+        {
+          "modelo": "o1-2024-12-17_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9441,
+          "fecha": "2024-12-17"
+        },
+        {
+          "modelo": "DeepSeek-R1",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9305,
+          "fecha": "2025-01-20"
+        },
+        {
+          "modelo": "claude-3-7-sonnet-20250219_64K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9116,
+          "fecha": "2025-02-24"
+        },
+        {
+          "modelo": "grok-3-mini-beta_low",
+          "organizacion": "xAI",
+          "puntuacion": 0.9094,
+          "fecha": "2025-04-09"
+        },
+        {
+          "modelo": "claude-3-7-sonnet-20250219_32K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9003,
+          "fecha": "2025-02-24"
+        },
+        {
+          "modelo": "DeepSeek-R1-Distill-Llama-70B",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.899,
+          "fecha": "2025-01-20"
+        },
+        {
+          "modelo": "o1-mini-2024-09-12_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8918,
+          "fecha": "2024-09-12"
+        },
+        {
+          "modelo": "grok-3-beta",
+          "organizacion": "xAI",
+          "puntuacion": 0.8875,
+          "fecha": "2025-04-09"
+        },
+        {
+          "modelo": "grok-3-mini-beta_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.8807,
+          "fecha": "2025-04-09"
+        },
+        {
+          "modelo": "gpt-4.1-mini-2025-04-14",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8729,
+          "fecha": "2025-04-14"
+        },
+        {
+          "modelo": "DeepSeek-R1-Distill-Qwen-14B",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.8712,
+          "fecha": "2025-01-20"
+        },
+        {
+          "modelo": "claude-haiku-4-5-20251001",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8691,
+          "fecha": "2025-10-15"
+        },
+        {
+          "modelo": "claude-3-7-sonnet-20250219_16K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8625,
+          "fecha": "2025-02-24"
+        },
+        {
+          "modelo": "claude-opus-4-20250514",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8505,
+          "fecha": "2025-05-22"
+        },
+        {
+          "modelo": "claude-sonnet-4-20250514",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8437,
+          "fecha": "2025-05-22"
+        },
+        {
+          "modelo": "o1-mini-2024-09-12_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8425,
+          "fecha": "2024-09-12"
+        },
+        {
+          "modelo": "gemini-2.0-pro-exp-02-05",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.8346,
+          "fecha": "2025-02-05"
+        },
+        {
+          "modelo": "gpt-4.1-2025-04-14",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8301,
+          "fecha": "2025-04-14"
+        },
+        {
+          "modelo": "gemini-2.0-flash-001",
+          "organizacion": "Google DeepMind,Google",
+          "puntuacion": 0.8217,
+          "fecha": "2025-02-05"
+        },
+        {
+          "modelo": "o1-preview-2024-09-12",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8165,
+          "fecha": "2024-09-12"
+        },
+        {
+          "modelo": "mistral-medium-2505",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.8163,
+          "fecha": "2025-05-07"
+        },
+        {
+          "modelo": "gpt-4.5-preview-2025-02-27",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7863,
+          "fecha": "2025-02-27"
+        },
+        {
+          "modelo": "DeepSeek-V3-0324",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.7555,
+          "fecha": "2025-03-24"
+        },
+        {
+          "modelo": "gemma-3-27b-it",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7404,
+          "fecha": "2025-03-12"
+        },
+        {
+          "modelo": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.7302,
+          "fecha": "2025-04-05"
+        },
+        {
+          "modelo": "gemini-1.5-pro-002",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7039,
+          "fecha": "2024-09-24"
+        },
+        {
+          "modelo": "gpt-4.1-nano-2025-04-14",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7,
+          "fecha": "2025-04-14"
+        },
+        {
+          "modelo": "qwen3-235b-a22b",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.6886,
+          "fecha": "2025-04-29"
+        },
+        {
+          "modelo": "claude-3-7-sonnet-20250219",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.6818,
+          "fecha": "2025-02-24"
+        },
+        {
+          "modelo": "qwen-max-2025-01-25",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.6718,
+          "fecha": "2025-01-25"
+        },
+        {
+          "modelo": "qwen-plus-2025-01-25",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.6528,
+          "fecha": "2025-01-25"
+        },
+        {
+          "modelo": "phi-4",
+          "organizacion": "Microsoft Research",
+          "puntuacion": 0.6494,
+          "fecha": "2024-12-12"
+        },
+        {
+          "modelo": "DeepSeek-V3",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.6485,
+          "fecha": "2024-12-26"
+        },
+        {
+          "modelo": "grok-2-1212",
+          "organizacion": "xAI",
+          "puntuacion": 0.6352,
+          "fecha": "2024-12-12"
+        },
+        {
+          "modelo": "qwen2.5-72b-instruct",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.6317,
+          "fecha": "2024-09-19"
+        },
+        {
+          "modelo": "Llama-4-Scout-17B-16E-Instruct",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.6227,
+          "fecha": "2025-04-05"
+        },
+        {
+          "modelo": "gemini-1.5-flash-002",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.6187,
+          "fecha": "2024-09-24"
+        },
+        {
+          "modelo": "claude-3-5-sonnet-20241022",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.5695,
+          "fecha": "2024-10-22"
+        },
+        {
+          "modelo": "qwen-turbo-2024-11-01",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.5623,
+          "fecha": "2024-11-01"
+        },
+        {
+          "modelo": "qwen2.5-32b-instruct",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.5607,
+          "fecha": "2024-09-17"
+        },
+        {
+          "modelo": "gpt-4o-2024-08-06",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5328,
+          "fecha": "2024-08-06"
+        },
+        {
+          "modelo": "gpt-4o-mini-2024-07-18",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5263,
+          "fecha": "2024-07-18"
+        },
+        {
+          "modelo": "claude-3-5-sonnet-20240620",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.5168,
+          "fecha": "2024-06-20"
+        },
+        {
+          "modelo": "gpt-4o-2024-05-13",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5105,
+          "fecha": "2024-05-13"
+        },
+        {
+          "modelo": "mistral-large-2411",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.5028,
+          "fecha": "2024-11-18"
+        },
+        {
+          "modelo": "gpt-4o-2024-11-20",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.4977,
+          "fecha": "2024-11-20"
+        },
+        {
+          "modelo": "Llama-3.1-405B-Instruct",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.4977,
+          "fecha": "2024-07-23"
+        },
+        {
+          "modelo": "mistral-small-2503",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.4677,
+          "fecha": "2025-03-17"
+        },
+        {
+          "modelo": "gpt-4-turbo-2024-04-09",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.4673,
+          "fecha": "2024-04-09"
+        },
+        {
+          "modelo": "claude-3-5-haiku-20241022",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.4636,
+          "fecha": "2024-10-22"
+        },
+        {
+          "modelo": "mistral-small-2501",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.4482,
+          "fecha": "2025-01-25"
+        },
+        {
+          "modelo": "mistral-large-2407",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.4482,
+          "fecha": "2024-07-24"
+        },
+        {
+          "modelo": "Llama-3.1-Tulu-3-70B-DPO",
+          "organizacion": "Allen Institute for AI,University of Washington",
+          "puntuacion": 0.4266,
+          "fecha": "2024-11-21"
+        },
+        {
+          "modelo": "Llama-3.3-70B-Instruct",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.416,
+          "fecha": "2024-12-06"
+        },
+        {
+          "modelo": "gemini-1.5-pro-001",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.4075,
+          "fecha": "2024-05-14"
+        },
+        {
+          "modelo": "gpt-4-1106-preview",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.4002,
+          "fecha": "2023-11-06"
+        },
+        {
+          "modelo": "Llama-3.2-90B-Vision-Instruct",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.3944,
+          "fecha": "2024-09-24"
+        },
+        {
+          "modelo": "qwen2-72b-instruct",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.3907,
+          "fecha": "2024-06-07"
+        },
+        {
+          "modelo": "claude-3-opus-20240229",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.3748,
+          "fecha": "2024-02-29"
+        },
+        {
+          "modelo": "Llama-3.1-70B-Instruct",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.3668,
+          "fecha": "2024-07-23"
+        },
+        {
+          "modelo": "gpt-4-0125-preview",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.3541,
+          "fecha": "2024-01-25"
+        },
+        {
+          "modelo": "gemma-2-27b-it",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.2789,
+          "fecha": "2024-06-24"
+        },
+        {
+          "modelo": "WizardLM-2-8x22B",
+          "organizacion": "Microsoft",
+          "puntuacion": 0.2574,
+          "fecha": "2024-04-15"
+        }
+      ]
+    },
+    "otis_mock_aime_2024_2025": {
+      "nombre": "OTIS Mock AIME 2024-2025",
+      "archivo": "otis_mock_aime_2024_2025.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+      "columna": "Best score (across scorers)",
+      "resultados": [
+        {
+          "modelo": "gpt-6.2-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "qwen4-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 1,
+          "fecha": "2026-11-16"
+        },
+        {
+          "modelo": "gemini-4-neon_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 1,
+          "fecha": "2026-11-18"
+        },
+        {
+          "modelo": "gemini-4-hydrogen_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 1,
+          "fecha": "2026-11-12"
+        },
+        {
+          "modelo": "kimi-k3.1-pro-together_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 1,
+          "fecha": "2026-10-23"
+        },
+        {
+          "modelo": "gemini-4-carbon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 1,
+          "fecha": "2026-11-10"
+        },
+        {
+          "modelo": "gpt-6.2-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "gpt-6.1-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-10-26"
+        },
+        {
+          "modelo": "gemini-4-argon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 1,
+          "fecha": "2026-10-13"
+        },
+        {
+          "modelo": "gpt-6.1-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-09-29"
+        },
+        {
+          "modelo": "claude-sonnet-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-09-28"
+        },
+        {
+          "modelo": "gpt-6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "claude-opus-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "qwen3.8-max-0902_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 1,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "claude-fable-5-1_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "gpt-6-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "claude-fable-5_high",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-06-09"
+        },
+        {
+          "modelo": "gpt-5.6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gpt-5.5-pro-pre-release_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "gpt-5.5-pre-release_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "claude-fable-5-2_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9972,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "gpt-5.6-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9972,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "claude-fable-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9972,
+          "fecha": "2026-06-09"
+        },
+        {
+          "modelo": "mistral-large-4-0-oss_high",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.9944,
+          "fecha": "2026-10-29"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash-1017_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9944,
+          "fecha": "2026-10-17"
+        },
+        {
+          "modelo": "muse-wonder-1.0_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.9944,
+          "fecha": "2026-10-12"
+        },
+        {
+          "modelo": "qwen3.8-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9944,
+          "fecha": "2026-08-02"
+        },
+        {
+          "modelo": "doubao-seed-evolving_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.9917,
+          "fecha": "2026-11-02"
+        },
+        {
+          "modelo": "muse-spark-1.3_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.9917,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "grok-4.6_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.9917,
+          "fecha": "2026-08-12"
+        },
+        {
+          "modelo": "muse-ember-1.0_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.9889,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "claude-haiku-5-5_xhigh",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9889,
+          "fecha": "2026-10-07"
+        },
+        {
+          "modelo": "gpt-6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9889,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "gemini-3.8-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9889,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "claude-opus-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9889,
+          "fecha": "2026-07-24"
+        },
+        {
+          "modelo": "deepseek-v4-pro-0813_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9861,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "mistral-large-4-0_high",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.9833,
+          "fecha": "2026-10-06"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9833,
+          "fecha": "2026-09-09"
+        },
+        {
+          "modelo": "gpt-5.6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9833,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "claude-opus-4-8_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9833,
+          "fecha": "2026-05-28"
+        },
+        {
+          "modelo": "Muse-Spark-Open-816B-A42B_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.9806,
+          "fecha": "2026-10-15"
+        },
+        {
+          "modelo": "grok-4.7_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.9806,
+          "fecha": "2026-09-21"
+        },
+        {
+          "modelo": "claude-opus-4-7_xhigh",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.978,
+          "fecha": "2026-04-16"
+        },
+        {
+          "modelo": "grok-4.6_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.9778,
+          "fecha": "2026-08-12"
+        },
+        {
+          "modelo": "claude-opus-5",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9778,
+          "fecha": "2026-07-24"
+        },
+        {
+          "modelo": "claude-opus-4-8_low",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9778,
+          "fecha": "2026-05-28"
+        },
+        {
+          "modelo": "claude-fable-5_low",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9778,
+          "fecha": "2026-06-09"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9778,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "grok-4.5_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.9778,
+          "fecha": "2026-07-08"
+        },
+        {
+          "modelo": "claude-haiku-5-5_high",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9722,
+          "fecha": "2026-10-07"
+        },
+        {
+          "modelo": "gemini-3.7-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9722,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "kimi-k3_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9722,
+          "fecha": "2026-07-16"
+        },
+        {
+          "modelo": "deepseek-v4-pro_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9667,
+          "fecha": "2026-04-24"
+        },
+        {
+          "modelo": "doubao-seed-2.1-turbo-260628_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.9611,
+          "fecha": "2026-06-23"
+        },
+        {
+          "modelo": "kimi-k2.6",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9611,
+          "fecha": "2026-04-20"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9611,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.961,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.956,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "doubao-seed-2.1-pro-260628_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.9556,
+          "fecha": "2026-06-23"
+        },
+        {
+          "modelo": "gpt-5.6-sol_low",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9556,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "qwen3.7-max",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9556,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "kimi-k2.7-code",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9556,
+          "fecha": "2026-06-12"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9556,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "deepseek-v4-pro_high",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9556,
+          "fecha": "2026-04-24"
+        },
+        {
+          "modelo": "gemini-3-flash-preview_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9556,
+          "fecha": "2025-12-17"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9556,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "gemini-3.5-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9556,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.953,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "claude-sonnet-5_xhigh",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9472,
+          "fecha": "2026-06-30"
+        },
+        {
+          "modelo": "deepseek-v4-flash-0731_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9444,
+          "fecha": "2026-07-31"
+        },
+        {
+          "modelo": "claude-opus-4-6_64K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9444,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "gemini-3.6-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9417,
+          "fecha": "2026-07-21"
+        },
+        {
+          "modelo": "doubao-seed-2.0-pro-260215_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.9389,
+          "fecha": "2026-02-14"
+        },
+        {
+          "modelo": "glm-5.3-flash_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.9389,
+          "fecha": "2026-08-20"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9389,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "glm-5.1",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.9333,
+          "fecha": "2026-04-07"
+        },
+        {
+          "modelo": "kimi-k3_high",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9333,
+          "fecha": "2026-07-16"
+        },
+        {
+          "modelo": "qwen3.6-plus",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9333,
+          "fecha": "2026-03-31"
+        },
+        {
+          "modelo": "qwen3.7-plus",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9333,
+          "fecha": "2026-06-02"
+        },
+        {
+          "modelo": "claude-opus-5_low",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9333,
+          "fecha": "2026-07-24"
+        }
+      ]
+    },
+    "frontiermath_tiers_1_3_v2": {
+      "nombre": "FrontierMath Tiers 1-3",
+      "archivo": "frontiermath_tiers_1_3_v2.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+      "columna": "Best score (across scorers)",
+      "resultados": [
+        {
+          "modelo": "claude-fable-5-2_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9509,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "gpt-6.1-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9368,
+          "fecha": "2026-09-29"
+        },
+        {
+          "modelo": "gpt-6-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9368,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gpt-6.2-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9263,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "gpt-6.2-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9263,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "gemini-4-neon_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9123,
+          "fecha": "2026-11-18"
+        },
+        {
+          "modelo": "claude-opus-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9123,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "gpt-6.1-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9088,
+          "fecha": "2026-10-26"
+        },
+        {
+          "modelo": "gemini-4-carbon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9053,
+          "fecha": "2026-11-10"
+        },
+        {
+          "modelo": "claude-fable-5-1_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9018,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "gpt-6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8982,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "gpt-5.6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8912,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "claude-sonnet-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8877,
+          "fecha": "2026-09-28"
+        },
+        {
+          "modelo": "gemini-4-hydrogen_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.8807,
+          "fecha": "2026-11-12"
+        },
+        {
+          "modelo": "gpt-5.5-pro_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8772,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "claude-fable-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8702,
+          "fecha": "2026-06-09"
+        },
+        {
+          "modelo": "gemini-4-argon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.8596,
+          "fecha": "2026-10-13"
+        },
+        {
+          "modelo": "gpt-5.6-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8596,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "claude-opus-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8561,
+          "fecha": "2026-07-24"
+        },
+        {
+          "modelo": "gpt-5.5_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8526,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "gpt-5.4-pro-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8246,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "muse-wonder-1.0_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.8211,
+          "fecha": "2026-10-12"
+        },
+        {
+          "modelo": "gpt-5.6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8211,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "claude-opus-4-8_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8,
+          "fecha": "2026-05-28"
+        },
+        {
+          "modelo": "gpt-6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7895,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "qwen4-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.786,
+          "fecha": "2026-11-16"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.786,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "kimi-k3.1-pro-together_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.7825,
+          "fecha": "2026-10-23"
+        },
+        {
+          "modelo": "claude-haiku-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7509,
+          "fecha": "2026-10-07"
+        },
+        {
+          "modelo": "qwen3.8-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.7474,
+          "fecha": "2026-08-02"
+        },
+        {
+          "modelo": "muse-spark-1.3_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.7439,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "muse-spark-1.3_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.7404,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "gpt-5.2-pro-2025-12-11_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.74,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "muse-ember-1.0_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.7263,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "kimi-k3_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.7218,
+          "fecha": "2026-07-16"
+        },
+        {
+          "modelo": "gemini-3.7-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7158,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash-1017_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.7123,
+          "fecha": "2026-10-17"
+        },
+        {
+          "modelo": "claude-opus-4-7_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7018,
+          "fecha": "2026-04-16"
+        },
+        {
+          "modelo": "Muse-Spark-Open-816B-A42B_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.6982,
+          "fecha": "2026-10-15"
+        },
+        {
+          "modelo": "glm-5.3_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.6877,
+          "fecha": "2026-08-14"
+        },
+        {
+          "modelo": "gemini-3.8-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.6842,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.674,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.6737,
+          "fecha": "2026-09-09"
+        },
+        {
+          "modelo": "grok-4.6_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.6596,
+          "fecha": "2026-08-12"
+        },
+        {
+          "modelo": "claude-opus-4-6_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.6596,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "qwen3.8-max-0902_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.6561,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "claude-sonnet-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.6561,
+          "fecha": "2026-06-30"
+        },
+        {
+          "modelo": "deepseek-v4-pro-0813_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.6456,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "qwen3.7-max",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.6456,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "gemini-3.5-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.6281,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.5965,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "glm-5.2_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.5921,
+          "fecha": "2026-06-16"
+        },
+        {
+          "modelo": "gemini-3.6-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.5895,
+          "fecha": "2026-07-21"
+        },
+        {
+          "modelo": "mistral-large-4-0_high",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.586,
+          "fecha": "2026-10-06"
+        },
+        {
+          "modelo": "deepseek-v4-flash-0731_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.5754,
+          "fecha": "2026-07-31"
+        },
+        {
+          "modelo": "grok-4.5_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.5719,
+          "fecha": "2026-07-08"
+        },
+        {
+          "modelo": "kimi-k2.6",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.5719,
+          "fecha": "2026-04-20"
+        },
+        {
+          "modelo": "glm-5.3-flash_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.5579,
+          "fecha": "2026-08-20"
+        },
+        {
+          "modelo": "gpt-5-pro-2025-10-06_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5579,
+          "fecha": "2025-10-07"
+        },
+        {
+          "modelo": "gpt-5-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5544,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "glm-5.2_low",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.5474,
+          "fecha": "2026-06-16"
+        },
+        {
+          "modelo": "kimi-k2.7-code",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.5404,
+          "fecha": "2026-06-12"
+        },
+        {
+          "modelo": "grok-4.7_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.5298,
+          "fecha": "2026-09-21"
+        },
+        {
+          "modelo": "gpt-5.4-mini-2026-03-17_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5123,
+          "fecha": "2026-03-17"
+        },
+        {
+          "modelo": "gemini-3-flash-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.5123,
+          "fecha": "2025-12-17"
+        },
+        {
+          "modelo": "gpt-5-mini-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.4667,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "inkling-small_xhigh",
+          "organizacion": "Thinking Machines",
+          "puntuacion": 0.4632,
+          "fecha": "2026-07-15"
+        },
+        {
+          "modelo": "deepseek-v4-pro_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.4526,
+          "fecha": "2026-04-24"
+        },
+        {
+          "modelo": "grok-4.20-0309-reasoning",
+          "organizacion": "xAI",
+          "puntuacion": 0.4491,
+          "fecha": "2026-02-17"
+        },
+        {
+          "modelo": "gpt-5.4-nano-2026-03-17_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.4491,
+          "fecha": "2026-03-17"
+        },
+        {
+          "modelo": "grok-4.3_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.4281,
+          "fecha": "2026-04-17"
+        },
+        {
+          "modelo": "glm-5.2_none",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.4246,
+          "fecha": "2026-06-16"
+        },
+        {
+          "modelo": "gpt-5.6-luna_low",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.414,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gpt-5.6-luna_none",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.3965,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "qwen3.6-plus",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.3825,
+          "fecha": "2026-03-31"
+        },
+        {
+          "modelo": "gpt-5-2025-08-07_low",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.3719,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "glm-5.1",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.3684,
+          "fecha": "2026-04-07"
+        },
+        {
+          "modelo": "o4-mini-2025-04-16_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.3614,
+          "fecha": "2025-04-16"
+        },
+        {
+          "modelo": "qwen3.6-27b",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.3509,
+          "fecha": "2026-04-22"
+        },
+        {
+          "modelo": "qwen3.7-plus_none",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.3439,
+          "fecha": "2026-06-02"
+        }
+      ]
+    },
+    "frontiermath_tier_4_v2": {
+      "nombre": "FrontierMath Tier 4",
+      "archivo": "frontiermath_tier_4_v2.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+      "columna": "Best score (across scorers)",
+      "resultados": [
+        {
+          "modelo": "claude-fable-5-2_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "gpt-6.2-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "gpt-6.1-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-09-29"
+        },
+        {
+          "modelo": "gpt-6-astra_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.976,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gpt-6-astra_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.976,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gpt-6-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.976,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gemini-4-neon_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9756,
+          "fecha": "2026-11-18"
+        },
+        {
+          "modelo": "gpt-6-astra_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9756,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gpt-6.2-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9512,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "gemini-4-carbon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9512,
+          "fecha": "2026-11-10"
+        },
+        {
+          "modelo": "claude-opus-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.95,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "gpt-6.1-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9268,
+          "fecha": "2026-10-26"
+        },
+        {
+          "modelo": "claude-fable-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.902,
+          "fecha": "2026-06-09"
+        },
+        {
+          "modelo": "gpt-6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "gemini-4-hydrogen_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.878,
+          "fecha": "2026-11-12"
+        },
+        {
+          "modelo": "claude-fable-5-1_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.878,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "gpt-6-astra_low",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.878,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gpt-6-astra_none",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8293,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "gpt-5.6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8293,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "claude-sonnet-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8049,
+          "fecha": "2026-09-28"
+        },
+        {
+          "modelo": "gpt-5.6-sol_promax",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8049,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gemini-4-argon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7805,
+          "fecha": "2026-10-13"
+        },
+        {
+          "modelo": "gpt-5.5-pro_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7805,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "gdm-ai-co-mathematician",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.756,
+          "fecha": "2026-05-08"
+        },
+        {
+          "modelo": "claude-opus-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7317,
+          "fecha": "2026-07-24"
+        },
+        {
+          "modelo": "gpt-5.5_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.725,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "muse-wonder-1.0_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.7073,
+          "fecha": "2026-10-12"
+        },
+        {
+          "modelo": "gpt-5.6-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7073,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "kimi-k3.1-pro-together_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.6585,
+          "fecha": "2026-10-23"
+        },
+        {
+          "modelo": "gpt-5.6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.6098,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gpt-5.4-pro-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.5854,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "gpt-6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.561,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "claude-opus-4-8_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.561,
+          "fecha": "2026-05-28"
+        },
+        {
+          "modelo": "qwen4-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.5366,
+          "fecha": "2026-11-16"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.49,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash-1017_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.4634,
+          "fecha": "2026-10-17"
+        },
+        {
+          "modelo": "claude-haiku-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.4634,
+          "fecha": "2026-10-07"
+        },
+        {
+          "modelo": "muse-spark-1.3_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.4634,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "qwen3.8-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.4634,
+          "fecha": "2026-08-02"
+        },
+        {
+          "modelo": "gpt-5.2-pro-2025-12-11_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.46,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "muse-ember-1.0_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.439,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "muse-spark-1.3_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.4146,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "kimi-k3_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.3902,
+          "fecha": "2026-07-16"
+        },
+        {
+          "modelo": "gemini-3.7-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.3659,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "qwen3.8-max-0902_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.3415,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "qwen3.7-max",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.3415,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "Muse-Spark-Open-816B-A42B_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.3171,
+          "fecha": "2026-10-15"
+        },
+        {
+          "modelo": "grok-4.6_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.3171,
+          "fecha": "2026-08-12"
+        },
+        {
+          "modelo": "claude-opus-4-7_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.3171,
+          "fecha": "2026-04-16"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.317,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "glm-5.3_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.2927,
+          "fecha": "2026-08-14"
+        },
+        {
+          "modelo": "claude-sonnet-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.2927,
+          "fecha": "2026-06-30"
+        },
+        {
+          "modelo": "glm-5.2_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.2927,
+          "fecha": "2026-06-16"
+        },
+        {
+          "modelo": "mistral-large-4-0_high",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.2683,
+          "fecha": "2026-10-06"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.2683,
+          "fecha": "2026-09-09"
+        },
+        {
+          "modelo": "deepseek-v4-pro-0813_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.2683,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.2683,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "claude-opus-4-6_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.2683,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "gemini-3.5-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.2683,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "kimi-k2.6",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.2564,
+          "fecha": "2026-04-20"
+        },
+        {
+          "modelo": "deepseek-v4-flash-0731_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.2439,
+          "fecha": "2026-07-31"
+        },
+        {
+          "modelo": "grok-4.5_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.2439,
+          "fecha": "2026-07-08"
+        },
+        {
+          "modelo": "gemini-3.8-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.2195,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "gemini-3.6-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.2195,
+          "fecha": "2026-07-21"
+        },
+        {
+          "modelo": "gpt-5-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.2195,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "gpt-5-pro-2025-10-06_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.1951,
+          "fecha": "2025-10-07"
+        },
+        {
+          "modelo": "grok-4.7_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.1707,
+          "fecha": "2026-09-21"
+        },
+        {
+          "modelo": "glm-5.3-flash_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.1707,
+          "fecha": "2026-08-20"
+        },
+        {
+          "modelo": "inkling-small_xhigh",
+          "organizacion": "Thinking Machines",
+          "puntuacion": 0.1707,
+          "fecha": "2026-07-15"
+        },
+        {
+          "modelo": "grok-4.20-0309-reasoning",
+          "organizacion": "xAI",
+          "puntuacion": 0.1707,
+          "fecha": "2026-02-17"
+        },
+        {
+          "modelo": "gemini-3-flash-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.1707,
+          "fecha": "2025-12-17"
+        },
+        {
+          "modelo": "grok-4.3_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.1463,
+          "fecha": "2026-04-17"
+        },
+        {
+          "modelo": "kimi-k2.7-code",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.122,
+          "fecha": "2026-06-12"
+        },
+        {
+          "modelo": "gpt-5-mini-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.122,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "gpt-5.4-nano-2026-03-17_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.122,
+          "fecha": "2026-03-17"
+        },
+        {
+          "modelo": "gpt-5.4-mini-2026-03-17_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.0976,
+          "fecha": "2026-03-17"
+        },
+        {
+          "modelo": "Inkling_xhigh",
+          "organizacion": "Thinking Machines",
+          "puntuacion": 0.0488,
+          "fecha": "2026-07-15"
+        },
+        {
+          "modelo": "o4-mini-2025-04-16_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.0488,
+          "fecha": "2025-04-16"
+        },
+        {
+          "modelo": "claude-opus-4-5-20251101_32K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.0488,
+          "fecha": "2025-11-24"
+        },
+        {
+          "modelo": "gpt-5.5-instant",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.0244,
+          "fecha": "2026-05-05"
+        }
+      ]
+    },
+    "gpqa_diamond": {
+      "nombre": "GPQA Diamond",
+      "archivo": "gpqa_diamond.csv",
+      "tarea": "ciencia-e-historia",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+      "columna": "Best score (across scorers)",
+      "resultados": [
+        {
+          "modelo": "gpt-6.2-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9684,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "gemini-4-hydrogen_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9678,
+          "fecha": "2026-11-12"
+        },
+        {
+          "modelo": "gemini-4-carbon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9653,
+          "fecha": "2026-11-10"
+        },
+        {
+          "modelo": "gemini-4-argon_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.964,
+          "fecha": "2026-10-13"
+        },
+        {
+          "modelo": "gemini-4-neon_xhigh",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9628,
+          "fecha": "2026-11-18"
+        },
+        {
+          "modelo": "gpt-6.2-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9621,
+          "fecha": "2026-11-17"
+        },
+        {
+          "modelo": "claude-fable-5-2-fallback_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9602,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "gpt-6-astra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9577,
+          "fecha": "2026-09-03"
+        },
+        {
+          "modelo": "claude-sonnet-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9558,
+          "fecha": "2026-09-28"
+        },
+        {
+          "modelo": "gpt-6.1-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9539,
+          "fecha": "2026-09-29"
+        },
+        {
+          "modelo": "gemini-3.8-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9539,
+          "fecha": "2026-09-02"
+        },
+        {
+          "modelo": "gemini-3.7-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9482,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "gpt-5.4-pro-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.946,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9444,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "gpt-6.1-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9432,
+          "fecha": "2026-10-26"
+        },
+        {
+          "modelo": "gpt-6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9432,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "kimi-k3.1-pro-together_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9419,
+          "fecha": "2026-10-23"
+        },
+        {
+          "modelo": "gemini-3.6-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9413,
+          "fecha": "2026-07-21"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.941,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "claude-opus-5-5-fallback_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9407,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "qwen4-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.94,
+          "fecha": "2026-11-16"
+        },
+        {
+          "modelo": "grok-4.6_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.94,
+          "fecha": "2026-08-12"
+        },
+        {
+          "modelo": "gpt-5.5-pre-release_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.94,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "gpt-5.5-pro-pre-release_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9392,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "claude-fable-5-2_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9388,
+          "fecha": "2026-11-09"
+        },
+        {
+          "modelo": "claude-fable-5-fallback_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9388,
+          "fecha": "2026-06-09"
+        },
+        {
+          "modelo": "claude-opus-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9388,
+          "fecha": "2026-07-24"
+        },
+        {
+          "modelo": "gpt-5.6-sol_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.935,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "grok-4.5_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.9343,
+          "fecha": "2026-07-08"
+        },
+        {
+          "modelo": "gpt-5.6-terra_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9331,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.933,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash-1017_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9318,
+          "fecha": "2026-10-17"
+        },
+        {
+          "modelo": "grok-4.6_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.9318,
+          "fecha": "2026-08-12"
+        },
+        {
+          "modelo": "doubao-seed-evolving_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.9312,
+          "fecha": "2026-11-02"
+        },
+        {
+          "modelo": "kimi-k3_max",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9312,
+          "fecha": "2026-07-16"
+        },
+        {
+          "modelo": "claude-opus-5",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9293,
+          "fecha": "2026-07-24"
+        },
+        {
+          "modelo": "gemini-3.5-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.928,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "grok-4.7_xhigh",
+          "organizacion": "xAI",
+          "puntuacion": 0.9274,
+          "fecha": "2026-09-21"
+        },
+        {
+          "modelo": "qwen3.8-max_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9268,
+          "fecha": "2026-08-02"
+        },
+        {
+          "modelo": "gemini-3-pro-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.9261,
+          "fecha": "2025-11-18"
+        },
+        {
+          "modelo": "qwen3.8-max-0902_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.923,
+          "fecha": "2026-09-01"
+        },
+        {
+          "modelo": "kimi-k3_high",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9192,
+          "fecha": "2026-07-16"
+        },
+        {
+          "modelo": "glm-5.2_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.9186,
+          "fecha": "2026-06-16"
+        },
+        {
+          "modelo": "deepseek-v4-pro-0813_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9167,
+          "fecha": "2026-08-13"
+        },
+        {
+          "modelo": "gpt-5.6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.916,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.914,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "deepseek-v4-flash-0731_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9104,
+          "fecha": "2026-07-31"
+        },
+        {
+          "modelo": "claude-opus-4-8_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9104,
+          "fecha": "2026-05-28"
+        },
+        {
+          "modelo": "glm-5.3_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.9091,
+          "fecha": "2026-08-14"
+        },
+        {
+          "modelo": "MiniMax-M3",
+          "organizacion": "MiniMax",
+          "puntuacion": 0.9091,
+          "fecha": "2026-06-01"
+        },
+        {
+          "modelo": "qwen3.7-max",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9091,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "deepseek-v4-pro_high",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.9091,
+          "fecha": "2026-04-24"
+        },
+        {
+          "modelo": "kimi-k2.6",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.9078,
+          "fecha": "2026-04-20"
+        },
+        {
+          "modelo": "gpt-5.5_low",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9066,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "claude-opus-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9059,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "claude-sonnet-5_xhigh",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9053,
+          "fecha": "2026-06-30"
+        },
+        {
+          "modelo": "claude-opus-4-6_32K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9053,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "gpt-6-luna_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9047,
+          "fecha": "2026-09-22"
+        },
+        {
+          "modelo": "mistral-large-4-0-oss_high",
+          "organizacion": "Mistral AI",
+          "puntuacion": 0.9015,
+          "fecha": "2026-10-29"
+        },
+        {
+          "modelo": "glm-5.3-flash_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.9015,
+          "fecha": "2026-08-20"
+        },
+        {
+          "modelo": "claude-opus-4-7_xhigh",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.9015,
+          "fecha": "2026-04-16"
+        },
+        {
+          "modelo": "glm-5.1",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.899,
+          "fecha": "2026-04-07"
+        },
+        {
+          "modelo": "gpt-5.6-sol_low",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.899,
+          "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.899,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "deepseek-v4.1-flash_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.8984,
+          "fecha": "2026-09-09"
+        },
+        {
+          "modelo": "muse-spark",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.898,
+          "fecha": "2026-04-08"
+        },
+        {
+          "modelo": "claude-haiku-5-5_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8965,
+          "fecha": "2026-10-07"
+        },
+        {
+          "modelo": "deepseek-v4-pro_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.8965,
+          "fecha": "2026-04-24"
+        },
+        {
+          "modelo": "doubao-seed-2.1-turbo-260628_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.8958,
+          "fecha": "2026-06-23"
+        },
+        {
+          "modelo": "gemini-3-flash-preview_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.8939,
+          "fecha": "2025-12-17"
+        },
+        {
+          "modelo": "doubao-seed-2.1-pro-260628_high",
+          "organizacion": "ByteDance",
+          "puntuacion": 0.8933,
+          "fecha": "2026-06-23"
+        },
+        {
+          "modelo": "grok-4.20-0309-reasoning",
+          "organizacion": "xAI",
+          "puntuacion": 0.8933,
+          "fecha": "2026-02-17"
+        },
+        {
+          "modelo": "gemini-3.5-flash_low",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.8889,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8889,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "grok-4.3_high",
+          "organizacion": "xAI",
+          "puntuacion": 0.8883,
+          "fecha": "2026-04-17"
+        },
+        {
+          "modelo": "claude-opus-4-6_64K",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8876,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "Muse-Spark-Open-816B-A42B_xhigh",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.8857,
+          "fecha": "2026-10-15"
+        },
+        {
+          "modelo": "inkling-small_xhigh",
+          "organizacion": "Thinking Machines",
+          "puntuacion": 0.8851,
+          "fecha": "2026-07-15"
+        },
+        {
+          "modelo": "qwen3.6-plus",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.8838,
+          "fecha": "2026-03-31"
+        },
+        {
+          "modelo": "claude-opus-4-6_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8838,
+          "fecha": "2026-02-05"
+        }
+      ]
+    },
+    "swe_bench_verified": {
+      "nombre": "SWE-bench Verified",
+      "archivo": "swe_bench_verified.csv",
+      "tarea": "programar",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+      "columna": "Best score (across scorers)",
+      "resultados": [
+        {
+          "modelo": "claude-opus-4-7_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.8347,
+          "fecha": "2026-04-16"
+        },
+        {
+          "modelo": "gpt-5.5-pre-release_xhigh",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.8058,
+          "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "gemini-3.5-flash_high",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7934,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "claude-opus-4-6",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7872,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "glm-5.2_max",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.787,
+          "fecha": "2026-06-16"
+        },
+        {
+          "modelo": "deepseek-v4-pro_max",
+          "organizacion": "DeepSeek",
+          "puntuacion": 0.7764,
+          "fecha": "2026-04-24"
+        },
+        {
+          "modelo": "qwen3.7-max",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.7727,
+          "fecha": "2026-05-19"
+        },
+        {
+          "modelo": "gpt-5.4-2026-03-05_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7686,
+          "fecha": "2026-03-05"
+        },
+        {
+          "modelo": "qwen3.6-max-preview",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.7665,
+          "fecha": "2026-04-20"
+        },
+        {
+          "modelo": "kimi-k2.6",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.7665,
+          "fecha": "2026-04-20"
+        },
+        {
+          "modelo": "claude-opus-4-5-20251101",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7665,
+          "fecha": "2025-11-24"
+        },
+        {
+          "modelo": "gemini-3.1-pro-preview-customtools",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7562,
+          "fecha": "2026-02-19"
+        },
+        {
+          "modelo": "gemini-3-flash-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7541,
+          "fecha": "2025-12-17"
+        },
+        {
+          "modelo": "claude-sonnet-4-6",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7521,
+          "fecha": "2026-02-17"
+        },
+        {
+          "modelo": "gpt-5.3-codex_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7479,
+          "fecha": "2026-02-05"
+        },
+        {
+          "modelo": "glm-5.1",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.7417,
+          "fecha": "2026-04-07"
+        },
+        {
+          "modelo": "kimi-k2.5",
+          "organizacion": "Moonshot",
+          "puntuacion": 0.7376,
+          "fecha": "2026-01-27"
+        },
+        {
+          "modelo": "gpt-5.2-2025-12-11_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7376,
+          "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "gpt-5-2025-08-07_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7355,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "claude-opus-4-1-20250805",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7335,
+          "fecha": "2025-08-05"
+        },
+        {
+          "modelo": "gemini-3-pro-preview",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.7293,
+          "fecha": "2025-11-18"
+        },
+        {
+          "modelo": "glm-5",
+          "organizacion": "Z.ai (Zhipu AI)",
+          "puntuacion": 0.7208,
+          "fecha": "2026-02-11"
+        },
+        {
+          "modelo": "gpt-5-2025-08-07_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.7149,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "claude-sonnet-4-5-20250929",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7128,
+          "fecha": "2025-09-29"
+        },
+        {
+          "modelo": "claude-opus-4-20250514",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.7066,
+          "fecha": "2025-05-22"
+        },
+        {
+          "modelo": "gpt-5.1-2025-11-13_high",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.6798,
+          "fecha": "2025-11-13"
+        },
+        {
+          "modelo": "gpt-5-mini-2025-08-07_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.6467,
+          "fecha": "2025-08-07"
+        },
+        {
+          "modelo": "o3-2025-04-16_medium",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.6232,
+          "fecha": "2025-04-16"
+        },
+        {
+          "modelo": "claude-3-7-sonnet-20250219",
+          "organizacion": "Anthropic",
+          "puntuacion": 0.6095,
+          "fecha": "2025-02-24"
+        },
+        {
+          "modelo": "qwen3.6-plus",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.5785,
+          "fecha": "2026-03-31"
+        },
+        {
+          "modelo": "gemini-2.5-pro",
+          "organizacion": "Google DeepMind",
+          "puntuacion": 0.5756,
+          "fecha": "2025-06-17"
+        },
+        {
+          "modelo": "gpt-4.1-2025-04-14",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.4854,
+          "fecha": "2025-04-14"
+        },
+        {
+          "modelo": "gpt-4o-2024-11-20",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.3099,
+          "fecha": "2024-11-20"
+        }
+      ]
+    }
+  },
+  "avisos": [
+    "Epoch aider_polyglot_external: el CSV no tiene las columnas esperadas; se salta.",
+    "Epoch scicode_external: el CSV no tiene las columnas esperadas; se salta.",
+    "Epoch terminalbench_external: el CSV no tiene las columnas esperadas; se salta."
+  ]
+}

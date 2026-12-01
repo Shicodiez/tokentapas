@@ -4,110 +4,26 @@
   "empresa": "Alibaba",
   "web": "https://chat.qwen.ai",
   "orden": 9,
-  "descripcion": "La IA de Alibaba, con modelos abiertos muy usados para programar y para instalar en tu ordenador.",
   "verificado": false,
-  "precios": {
+  "precios_url": "https://qwen.ai/",
+  "modelos": {
+    "gratis": [],
+    "pago": []
+  },
+  "modelos_meta": {
     "actualizado": "2026-12-01",
-    "fuente": "https://qwen.ai/",
-    "cita": "It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "La web oficial dice que Qwen es gratis para todos.",
-        "cita": "free\nto use, open to all, and ready to help with creativity, collaboration, and endless possibilities."
-      }
+    "automatico": true,
+    "avisos": [
+      "Ningún anuncio oficial dice qué modelo usa cada plan; queda por confirmar."
     ]
   },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://qwen.ai/",
-    "cita": "It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
-    "resumen": "Qwen es un asistente de IA gratuito y abierto a todo el mundo, según su página oficial.",
-    "limites": []
-  },
-  "ofertas": [],
-  "privacidad": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://qwen.ai/privacypolicy",
-    "cita": "We may use de-identified user content and feedback data to train and improve the accuracy, performance, and quality of our AI models and services.",
-    "resumen": "Qwen puede usar tus conversaciones y comentarios, pero solo después de quitar los datos que te identifican, para entrenar y mejorar sus modelos.",
-    "puntos": [
-      "Puede usar contenido y comentarios anonimizados para entrenar sus modelos de IA.",
-      "Recoge lo que escribes y subes: textos, archivos, imágenes, audio y vídeo.",
-      "Recoge datos del dispositivo, registros de uso y cookies.",
-      "El responsable del servicio es una empresa registrada en Singapur (NTH POWER GLOBAL TECH SINGAPORE PTE. LTD.).",
-      "Puedes escribir a privacy@qwen.com para preguntas sobre tus datos."
-    ]
-  },
-  "especialidades": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://qwen.ai/",
-    "puntos": [
-      {
-        "texto": "Crear y editar imágenes",
-        "cita": "Modify images, transfer styles, generate from scratch, or combine multiple elements — all with a unified model that understands and creates."
-      },
-      {
-        "texto": "Investigar y resumir en varios pasos",
-        "cita": "Deep Research is an intelligent agent system that leverages the vast amount of information available on the internet to perform multi-step searches and analytical summaries for complex tasks."
-      },
-      {
-        "texto": "Crear webs describiendo lo que quieres",
-        "cita": "Web Dev empowers web developers to create stunning, functional websites with just a natural language prompt."
-      }
-    ]
-  },
-  "nombre_oficial": {
-    "producto": "Qwen",
-    "fuente_producto": "https://qwen.ai/",
-    "cita_producto": "Qwen is an AI assistant for everyone, powered by the Qwen series models.",
-    "empresa": "Alibaba Cloud",
-    "fuente_empresa": "https://qwen.ai/",
-    "cita_empresa": "Powered by Alibaba Cloud"
-  },
-  "historico_precios": [],
   "_meta": {
     "agente": "explorador",
-    "estado": "ok",
-    "revisado": "2026-12-01T08:01:15.741Z",
+    "version": 2,
+    "revisado": "2026-12-01T15:05:14.967Z",
     "fecha": "2026-12-01",
-    "paginas": [
-      {
-        "url": "https://chat.qwen.ai",
-        "ok": true,
-        "metodo": "fetch",
-        "caracteres": 410,
-        "motivo": null
-      },
-      {
-        "url": "https://qwen.ai/",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 4996,
-        "motivo": null
-      },
-      {
-        "url": "https://qwen.ai/privacypolicy",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 37804,
-        "motivo": null
-      },
-      {
-        "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 64508,
-        "motivo": null
-      }
-    ],
     "avisos": [
-      "No hay página oficial con planes de pago para la app de Qwen; solo se indica que es gratis.",
-      "No se ha encontrado en estas páginas información sobre si se puede desactivar el entrenamiento con tus datos ni sobre el cumplimiento del RGPD europeo.",
-      "La página de privacidad de Alibaba Cloud no contiene datos sobre Qwen, así que no se ha usado."
+      "Ningún anuncio oficial dice qué modelo usa cada plan; queda por confirmar."
     ]
   }
 }

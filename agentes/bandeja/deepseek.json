@@ -4,110 +4,26 @@
   "empresa": "DeepSeek",
   "web": "https://chat.deepseek.com",
   "orden": 6,
-  "descripcion": "IA china muy potente y barata, con modelos abiertos que también se pueden usar en tu ordenador.",
   "verificado": false,
-  "precios": {
+  "precios_url": "https://www.deepseek.com/",
+  "modelos": {
+    "gratis": [],
+    "pago": []
+  },
+  "modelos_meta": {
     "actualizado": "2026-12-01",
-    "fuente": "https://www.deepseek.com/en/download/",
-    "cita": "Chat with leading AI models for free.",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "La app oficial es gratis.",
-        "cita": "free\n.\nPowered by our latest flagship model, with faster answers and more powerful features to help you learn, create, and get things done."
-      }
+    "automatico": true,
+    "avisos": [
+      "DeepSeek no publica un RSS/Atom oficial de sus novedades."
     ]
   },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.deepseek.com/en/download/",
-    "cita": "Chat with leading AI models for free.",
-    "resumen": "La app oficial de DeepSeek es gratis: puedes hablar con sus modelos de IA sin pagar.",
-    "limites": []
-  },
-  "ofertas": [],
-  "privacidad": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-    "cita": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms.",
-    "resumen": "DeepSeek dice que usa tus datos, incluidos tus mensajes, para entrenar y mejorar sus modelos de IA. La política no indica en este texto que puedas desactivarlo ni menciona el RGPD europeo.",
-    "puntos": [
-      "Usa tus mensajes y el historial de chat para entrenar y mejorar sus modelos.",
-      "Recoge datos como la dirección IP, el dispositivo y la ubicación aproximada.",
-      "Dice que no hace perfiles ni decisiones automáticas con efectos legales sobre ti.",
-      "No se menciona en este texto una opción para desactivar el entrenamiento con tus datos.",
-      "No se menciona el cumplimiento del RGPD europeo."
-    ]
-  },
-  "especialidades": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.deepseek.com/en/download/",
-    "puntos": [
-      {
-        "texto": "Trabajar en segundo plano y editar archivos locales",
-        "cita": "Work in the background, edit local files, and handle long, complex tasks with ease."
-      },
-      {
-        "texto": "Chatear gratis con modelos de IA",
-        "cita": "Chat with leading AI models for free."
-      },
-      {
-        "texto": "Aprender, crear y resolver tareas",
-        "cita": "Powered by our latest flagship model, with faster answers and more powerful features to help you learn, create, and get things done."
-      }
-    ]
-  },
-  "nombre_oficial": {
-    "producto": "DeepSeek",
-    "fuente_producto": "https://www.deepseek.com/en/",
-    "cita_producto": "Chat with DeepSeek",
-    "empresa": "DeepSeek",
-    "fuente_empresa": "https://www.deepseek.com/en/",
-    "cita_empresa": "© 2026 DeepSeek. All rights reserved."
-  },
-  "historico_precios": [],
   "_meta": {
     "agente": "explorador",
-    "estado": "ok",
-    "revisado": "2026-12-01T07:58:02.184Z",
+    "version": 2,
+    "revisado": "2026-12-01T15:05:14.418Z",
     "fecha": "2026-12-01",
-    "paginas": [
-      {
-        "url": "https://chat.deepseek.com",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 340,
-        "motivo": null
-      },
-      {
-        "url": "https://www.deepseek.com/en/download/",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 550,
-        "motivo": null
-      },
-      {
-        "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 27141,
-        "motivo": null
-      },
-      {
-        "url": "https://www.deepseek.com/en/",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 861,
-        "motivo": null
-      }
-    ],
     "avisos": [
-      "La página de chat (chat.deepseek.com) solo muestra una comprobación de seguridad, no precios.",
-      "No hay página oficial con planes de pago para la app; solo se ha encontrado que la app es gratis.",
-      "No se han encontrado ofertas vigentes en las páginas revisadas."
+      "DeepSeek no publica un RSS/Atom oficial de sus novedades."
     ]
   }
 }

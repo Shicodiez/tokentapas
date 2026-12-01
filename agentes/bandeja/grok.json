@@ -4,181 +4,26 @@
   "empresa": "xAI",
   "web": "https://grok.com",
   "orden": 5,
-  "descripcion": "La IA de xAI, la empresa de inteligencia artificial que ahora es de SpaceX. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
   "verificado": false,
-  "precios": {
+  "precios_url": "https://x.ai/pricing",
+  "modelos": {
+    "gratis": [],
+    "pago": []
+  },
+  "modelos_meta": {
     "actualizado": "2026-12-01",
-    "fuente": "https://x.ai/pricing",
-    "cita": "Prices shown do not include applicable taxes or fees (e.g. VAT).",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "Uso limitado de la IA y funciones básicas de X.",
-        "cita": "$0\n/month\nGet started"
-      },
-      {
-        "nombre": "Plus",
-        "precio_mes": 8,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "cita": "$8\n/month\nGet Plus"
-      },
-      {
-        "nombre": "Premium",
-        "precio_mes": 30,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "cita": "$30\n/month\nGet Premium"
-      },
-      {
-        "nombre": "Super",
-        "precio_mes": 100,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "cita": "$100\n/month\nGet Super"
-      },
-      {
-        "nombre": "Ultra",
-        "precio_mes": 200,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "cita": "$200\n/month\nGet Ultra"
-      }
+    "automatico": true,
+    "avisos": [
+      "xAI no publica un RSS/Atom oficial de sus novedades (las direcciones habituales responden 403/404)."
     ]
   },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://x.ai/pricing",
-    "cita": "Free $0 /month",
-    "resumen": "Grok tiene un plan gratuito con uso limitado de la IA y funciones básicas de X.",
-    "limites": [
-      "Peticiones de chat limitadas",
-      "Peticiones limitadas del agente Grok Build",
-      "Puedes publicar, responder y seguir en X"
-    ]
-  },
-  "ofertas": [
-    {
-      "titulo": "Black Friday: paga 1 mes y llévate 1 gratis",
-      "detalle": "En la página de planes de Grok aparece una oferta de Black Friday: pagas un mes y te dan otro gratis. También el plan Premium muestra un precio de oferta de 30 $ por 2 meses y después 30 $ al mes.",
-      "hasta": null,
-      "enlace": "https://grok.com/plans",
-      "afiliado": false,
-      "fuente": "https://grok.com/plans",
-      "cita": "Black Friday: Pay for 1 month, get 1 free"
-    }
-  ],
-  "privacidad": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
-    "cita": "Please note you can object to our use of your information to train our models in your settings.",
-    "resumen": "xAI puede usar tus conversaciones y otros datos para entrenar sus modelos, pero en Europa puedes oponerte desde los ajustes. Los datos se procesan principalmente en Estados Unidos y hay reglas específicas para Europa.",
-    "puntos": [
-      "Se usan datos públicos, tu contenido y tus comentarios para entrenar y mejorar los modelos",
-      "Puedes oponerte al uso de tu información para entrenar modelos en los ajustes",
-      "Los datos se procesan en Estados Unidos, con garantías como cláusulas contractuales tipo",
-      "Puedes pedir acceso, corrección, borrado o portabilidad de tus datos",
-      "Puedes reclamar ante una autoridad de protección de datos"
-    ]
-  },
-  "especialidades": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://x.ai/grok",
-    "puntos": [
-      {
-        "texto": "Responder preguntas con fuentes citadas",
-        "cita": "Answers over your own documents and the live web, every claim with its source."
-      },
-      {
-        "texto": "Planificar, escribir y revisar código",
-        "cita": "Agents that plan, write and review code across your repositories."
-      },
-      {
-        "texto": "Crear y editar imágenes y vídeo",
-        "cita": "Images and video from a sentence or a photo. Edit them, restyle them and set them in motion without leaving the conversation."
-      }
-    ]
-  },
-  "nombre_oficial": {
-    "producto": "Grok",
-    "fuente_producto": "https://x.ai/grok",
-    "cita_producto": "GROK Your everyday AI Go further with Grok.",
-    "empresa": "SpaceX Super Intelligence LLC",
-    "fuente_empresa": "https://x.ai/grok",
-    "cita_empresa": "© 2026 SpaceX Super Intelligence LLC"
-  },
-  "historico_precios": [],
   "_meta": {
     "agente": "explorador",
-    "estado": "ok",
-    "revisado": "2026-12-01T07:57:17.014Z",
+    "version": 2,
+    "revisado": "2026-12-01T15:05:14.417Z",
     "fecha": "2026-12-01",
-    "paginas": [
-      {
-        "url": "https://grok.com",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 599,
-        "motivo": null
-      },
-      {
-        "url": "https://x.ai/pricing",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 4159,
-        "motivo": null
-      },
-      {
-        "url": "https://x.ai/legal/europe-privacy-policy-addendum",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 9797,
-        "motivo": null
-      },
-      {
-        "url": "https://x.ai/legal/privacy-policy",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 27381,
-        "motivo": null
-      },
-      {
-        "url": "https://x.ai/legal/faq",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 18543,
-        "motivo": null
-      },
-      {
-        "url": "https://grok.com/plans",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 1560,
-        "motivo": null
-      },
-      {
-        "url": "https://x.ai/grok",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 9009,
-        "motivo": null
-      },
-      {
-        "url": "https://x.ai/company",
-        "ok": true,
-        "metodo": "navegador",
-        "caracteres": 2988,
-        "motivo": null
-      }
-    ],
     "avisos": [
-      "La página indica que xAI se unió a SpaceX en febrero de 2026, por lo que la empresa actual según el pie de página es SpaceX Super Intelligence LLC.",
-      "En grok.com/plans el plan Premium muestra una oferta de Black Friday de 30 $ por 2 meses; no se ha usado como precio mensual porque es una oferta temporal.",
-      "En grok.com/plans aparecen cifras anuales junto a los planes, pero no se han usado para calcular el precio mensual.",
-      "No se han incluido los planes Teams, Enterprise ni los precios de la API."
+      "xAI no publica un RSS/Atom oficial de sus novedades (las direcciones habituales responden 403/404)."
     ]
   }
 }
