@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   publicar:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,6 +50,10 @@ jobs:
         if: steps.freno.outputs.parado == 'false'
         run: node agentes/publicador/index.mjs
 
+      - name: Publicar las guías aprobadas
+        if: steps.freno.outputs.parado == 'false'
+        run: node agentes/publicador/guias.mjs
+
       - name: Apuntar el resultado en el resumen
         if: always() && steps.freno.outputs.parado == 'false'
         run: |
@@ -73,7 +78,7 @@ jobs:
         run: |
           git config user.name "Publicador TokenTapas"
           git config user.email "publicador@tokentapas.com"
-          for carpeta in data/novedades data/tapa-del-dia.json data/tapas-servidas.json agentes/publicador/estado agentes/registro control; do
+          for carpeta in data/novedades data/guias data/tapa-del-dia.json data/tapas-servidas.json agentes/publicador/estado agentes/registro control; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then

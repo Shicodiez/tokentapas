@@ -2,18 +2,7 @@ name: Archivista
 
 on:
   workflow_dispatch:
-    inputs:
-      solo:
-        description: "Slug de una sola IA para probar (vacío = todas)"
-        required: false
-        default: ""
   workflow_call:
-    inputs:
-      solo:
-        description: "Slug de una sola IA para probar (vacío = todas)"
-        required: false
-        type: string
-        default: ""
 
 permissions:
   contents: write
@@ -24,6 +13,7 @@ concurrency:
 
 jobs:
   archivar:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -56,10 +46,8 @@ jobs:
         if: steps.freno.outputs.parado == 'false'
         run: npm ci --no-audit --no-fund
 
-      - name: Guardar el historial de precios
+      - name: Guardar el historial de tareas
         if: steps.freno.outputs.parado == 'false'
-        env:
-          ARCHIVISTA_SOLO: ${{ inputs.solo }}
         run: node agentes/archivista/index.mjs
 
       - name: Apuntar el resultado en el resumen
@@ -70,7 +58,7 @@ jobs:
               const fs = require('fs');
               const r = require('./agentes/registro/archivista.json');
               const lineas = ['### Archivista', '', r.resumen, ''];
-              for (const c of r.cambios || []) lineas.push('- ' + c.texto);
+              for (const c of r.cambios || []) lineas.push('- ' + c.tarea + ': ' + c.cambio);
               if (r.build && r.build.ok === false) {
                 lineas.push('', '**La web no compila:**', '', '```', r.build.error || '', '```');
               }
@@ -83,12 +71,12 @@ jobs:
         run: |
           git config user.name "Archivista TokenTapas"
           git config user.email "archivista@tokentapas.com"
-          for carpeta in data/historico agentes/registro control; do
+          for carpeta in data/historico/tareas agentes/registro control; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then
             echo "No hay nada nuevo que guardar."
           else
-            git commit -m "Archivista: historial de precios del $(date -u +%F)"
+            git commit -m "Archivista: historial de tareas del $(date -u +%F)"
             git push || (git pull --rebase && git push)
           fi

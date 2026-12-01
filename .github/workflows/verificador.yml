@@ -7,7 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       solo:
-        description: "Slug de una sola IA para probar (vacío = todas las de la bandeja)"
+        description: "Slug de una sola IA para probar (vacío = todas)"
+        required: false
+        default: ""
+      muestra:
+        description: "1 = comprobar solo una muestra (más rápido en pruebas)"
         required: false
         default: ""
 
@@ -19,8 +23,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    outputs:
+      seguir: ${{ steps.gate.outputs.seguir }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Decidir si hay una pasada real que verificar
+        id: gate
+        run: echo "seguir=$(node agentes/comun/gate.mjs verificador)" >> "$GITHUB_OUTPUT"
+
   verificar:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    needs: comprobar
+    if: needs.comprobar.outputs.seguir == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -46,93 +64,21 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            agentes/explorador/package-lock.json
+          cache-dependency-path: package-lock.json
 
-      - name: Guardar el navegador en caché
-        if: steps.freno.outputs.parado == 'false'
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('agentes/explorador/package-lock.json') }}
-
-      - name: Instalar la web
+      - name: Instalar la web (para comprobar que compila)
         id: web
         if: steps.freno.outputs.parado == 'false'
         continue-on-error: true
         run: npm ci --no-audit --no-fund
 
-      - name: Instalar dependencias del navegador
-        if: steps.freno.outputs.parado == 'false'
-        working-directory: agentes/explorador
-        run: npm ci --no-audit --no-fund
-
-      - name: Instalar el navegador sin pantalla
-        if: steps.freno.outputs.parado == 'false'
-        working-directory: agentes/explorador
-        run: npx playwright install --with-deps chromium
-
-      - name: Verificar sin guardar
-        if: steps.freno.outputs.parado == 'false'
+      - name: Verificar fuentes, licencias y modelos por plan
+        if: steps.freno.outputs.parado == 'false' && steps.web.outcome == 'success'
         env:
           IA_SOLO: ${{ inputs.solo }}
-        run: node agentes/verificador/index.mjs --preparar
-
-      - name: Probar la web con los datos nuevos
-        id: build
-        if: steps.freno.outputs.parado == 'false'
-        run: |
-          set +e
-
-          if [ "${{ steps.web.outcome }}" != "success" ]; then
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-            echo "mensaje=No se han podido instalar las dependencias de la web (npm ci)." >> "$GITHUB_OUTPUT"
-            echo "### La web NO compila: no se han podido instalar sus dependencias" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-
-          if [ -d agentes/verificador/propuesta ]; then
-            cp -f agentes/verificador/propuesta/*.json data/ias/ 2>/dev/null || true
-          fi
-
-          npm run build > build.log 2>&1
-          codigo=$?
-
-          if [ $codigo -eq 0 ]; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-            echo "### La web compila con los datos nuevos" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-            {
-              echo "### La web NO compila: no se guardan datos"
-              echo ''
-              echo '```'
-              tail -n 40 build.log
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-
-            git checkout -- data/ias
-            git clean -fdq data/ias
-
-            echo "mensaje<<KILO_EOF" >> "$GITHUB_OUTPUT"
-            tail -n 20 build.log >> "$GITHUB_OUTPUT"
-            echo "KILO_EOF" >> "$GITHUB_OUTPUT"
-          fi
-
-          exit 0
-
-      - name: Aplicar o anotar el fallo
-        if: steps.freno.outputs.parado == 'false'
-        env:
-          BUILD_OK: ${{ steps.build.outputs.ok }}
-          VERIFICADOR_BUILD_ERROR: ${{ steps.build.outputs.mensaje }}
-        run: |
-          if [ "$BUILD_OK" = "true" ]; then
-            node agentes/verificador/index.mjs --confirmar
-          else
-            node agentes/verificador/index.mjs --fallo-build
-          fi
+          VERIFICADOR_MUESTRA: ${{ inputs.muestra }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node agentes/verificador/index.mjs
 
       - name: Apuntar el resultado en el resumen
         if: always() && steps.freno.outputs.parado == 'false'
@@ -143,9 +89,8 @@ jobs:
               const r = require('./agentes/registro/verificador.json');
               const lineas = ['### Verificador', '', r.resumen, ''];
               if (r.build && r.build.ok === false) lineas.push('**La web no compila:**', '', '```', r.build.error || '', '```', '');
-              for (const e of r.ias || []) {
-                const motivo = (e.motivos || []).length ? ' — ' + e.motivos.join('; ') : '';
-                lineas.push('- **' + e.nombre + '**: ' + e.estado + motivo);
+              for (const [k, v] of Object.entries(r.secciones || {})) {
+                lineas.push('- **' + k + '**: ' + (v.publicado ? 'publicado' : (v.estado || 'no publicado')) + (v.motivo ? ' — ' + v.motivo : ''));
               }
               fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
             "
@@ -156,13 +101,13 @@ jobs:
         run: |
           git config user.name "Verificador TokenTapas"
           git config user.email "verificador@tokentapas.com"
-          rm -rf agentes/verificador/propuesta
-          for carpeta in data/ias agentes/registro control; do
+          for carpeta in data/ias data/tareas.json data/lmarena.json data/epoch.json data/openrouter.json data/modelsdev.json data/modelos-gratis.json data/resultados agentes/registro control; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then
             echo "No hay nada nuevo que guardar."
           else
-            git commit -m "Verificador: revisión del $(date -u +%F)"
+            git commit -m "Verificador: datos del $(date -u +%F)"
             git push || (git pull --rebase && git push)
           fi
+

@@ -3,6 +3,9 @@ name: Cadena
 # GitHub solo permite encadenar 3 niveles de workflow_run. Para que la cadena
 # completa funcione, este workflow arranca al terminar el Verificador y llama
 # en orden a los demás (Archivista -> Redactor -> Revisor -> Publicador -> Vigilante).
+# Antes de nada comprueba las marcas del día: solo corre una vez y solo si el
+# Explorador y el Verificador hicieron una pasada real. Un lanzamiento a mano
+# siempre funciona.
 on:
   workflow_run:
     workflows: ["Verificador"]
@@ -17,31 +20,81 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    outputs:
+      seguir: ${{ steps.gate.outputs.seguir }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Decidir si toca la cadena
+        id: gate
+        env:
+          GITHUB_EVENT_WORKFLOW_RUN_EVENT: ${{ github.event.workflow_run.event }}
+        run: echo "seguir=$(node agentes/comun/gate.mjs cadena)" >> "$GITHUB_OUTPUT"
+
   archivista:
-    if: ${{ !cancelled() }}
+    needs: comprobar
+    if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/archivista.yml
     secrets: inherit
 
   redactor:
-    if: ${{ !cancelled() }}
-    needs: archivista
+    needs: [comprobar, archivista]
+    if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/redactor.yml
     secrets: inherit
 
   revisor:
-    if: ${{ !cancelled() }}
-    needs: redactor
+    needs: [comprobar, redactor]
+    if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/revisor.yml
     secrets: inherit
 
   publicador:
-    if: ${{ !cancelled() }}
-    needs: revisor
+    needs: [comprobar, revisor]
+    if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/publicador.yml
     secrets: inherit
 
   vigilante:
-    if: ${{ !cancelled() }}
-    needs: publicador
+    needs: [comprobar, publicador]
+    if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/vigilante.yml
     secrets: inherit
+
+  marcar:
+    needs: [comprobar, archivista, redactor, revisor, publicador, vigilante]
+    if: |
+      always() &&
+      needs.comprobar.outputs.seguir == 'true' &&
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event != 'workflow_dispatch' &&
+      needs.archivista.result == 'success' &&
+      needs.redactor.result == 'success' &&
+      needs.revisor.result == 'success' &&
+      needs.publicador.result == 'success' &&
+      needs.vigilante.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Marcar la cadena como hecha hoy
+        env:
+          GITHUB_EVENT_WORKFLOW_RUN_EVENT: ${{ github.event.workflow_run.event }}
+        run: node agentes/comun/gate.mjs marcar cadena
+      - name: Guardar la marca
+        run: |
+          git config user.name "Cadena TokenTapas"
+          git config user.email "cadena@tokentapas.com"
+          git add agentes/registro/cadena-ok.json
+          if git diff --cached --quiet; then
+            echo "La marca ya estaba."
+          else
+            git commit -m "Cadena: pasada completa del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi

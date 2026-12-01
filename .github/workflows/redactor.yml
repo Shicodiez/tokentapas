@@ -42,6 +42,7 @@ concurrency:
 
 jobs:
   redactar:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -68,33 +69,14 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            agentes/explorador/package-lock.json
-
-      - name: Guardar el navegador en caché
-        if: steps.freno.outputs.parado == 'false'
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('agentes/explorador/package-lock.json') }}
-
-      - name: Instalar dependencias del navegador
-        if: steps.freno.outputs.parado == 'false'
-        working-directory: agentes/explorador
-        run: npm ci --no-audit --no-fund
-
-      - name: Instalar el navegador sin pantalla
-        if: steps.freno.outputs.parado == 'false'
-        working-directory: agentes/explorador
-        run: npx playwright install --with-deps chromium
+          cache-dependency-path: package-lock.json
 
       - name: Instalar la web (para comprobar que compila)
         if: steps.freno.outputs.parado == 'false'
         continue-on-error: true
         run: npm ci --no-audit --no-fund
 
-      - name: Buscar novedades, escribir borradores y publicar el truco
+      - name: Buscar novedades por RSS, escribir borradores, trucos y guías
         if: steps.freno.outputs.parado == 'false'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -116,42 +98,17 @@ jobs:
               const lineas = ['### Redactor', '', r.resumen, ''];
               if (r.borradores && r.borradores.length) {
                 lineas.push('**Borradores:**');
-                for (const b of r.borradores) {
-                  lineas.push('- **' + b.titulo + '** (' + b.nombre + ', ' + b.tipo + ') — ' + b.archivo);
-                }
+                for (const b of r.borradores) lineas.push('- **' + b.titulo + '** (' + b.nombre + ', ' + b.tipo + ') — ' + b.archivo);
                 lineas.push('');
               }
-              if (r.descartados && r.descartados.length) {
-                lineas.push('**Descartados:**');
-                for (const d of r.descartados.slice(0, 10)) {
-                  lineas.push('- ' + (d.titulo || d.ia || '?') + ': ' + d.motivo);
-                }
+              if (r.trucos && r.trucos.publicados && r.trucos.publicados.length) {
+                lineas.push('**Truco publicado:**');
+                for (const p of r.trucos.publicados) lineas.push('- **' + p.titulo + '** (' + p.nombre + ', ' + p.categoria + ')');
                 lineas.push('');
               }
-              if (r.trucos) {
-                const t = r.trucos;
-                if (t.publicados && t.publicados.length) {
-                  lineas.push('**Truco publicado:**');
-                  for (const p of t.publicados) {
-                    lineas.push('- **' + p.titulo + '** (' + p.nombre + ', ' + p.categoria + ', ' + p.dificultad + ') — ' + p.url);
-                  }
-                  lineas.push('');
-                }
-                if (t.build && t.build.ok === false) {
-                  lineas.push('**La web no compila con el truco:**');
-                  lineas.push('');
-                  lineas.push(String.fromCharCode(96, 96, 96));
-                  lineas.push(t.build.error || '');
-                  lineas.push(String.fromCharCode(96, 96, 96));
-                  lineas.push('');
-                }
-                if (t.descartados && t.descartados.length) {
-                  lineas.push('**Trucos descartados:**');
-                  for (const d of t.descartados.slice(0, 8)) {
-                    lineas.push('- ' + (d.ia || '?') + ': ' + d.motivo);
-                  }
-                  lineas.push('');
-                }
+              if (r.guias) {
+                lineas.push('**Guías preparadas:** ' + (r.guias.generadas || []).join(', '));
+                lineas.push('');
               }
               const malas = (r.fuentes_revisadas || []).filter((f) => !f.ok);
               if (malas.length) {
@@ -173,6 +130,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No hay nada nuevo que guardar."
           else
-            git commit -m "Redactor: borradores del $(date -u +%F)"
+            git commit -m "Redactor: borradores, trucos y guías del $(date -u +%F)"
             git push || (git pull --rebase && git push)
           fi

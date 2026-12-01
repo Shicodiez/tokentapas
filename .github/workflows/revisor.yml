@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       solo:
-        description: "Texto para filtrar borradores por nombre (vacío = todos)"
+        description: "Texto para filtrar borradores (vacío = todos)"
         required: false
         default: ""
   workflow_call:
     inputs:
       solo:
-        description: "Texto para filtrar borradores por nombre (vacío = todos)"
+        description: "Texto para filtrar borradores (vacío = todos)"
         required: false
         type: string
         default: ""
@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   revisar:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -49,27 +50,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: agentes/explorador/package-lock.json
 
-      - name: Guardar el navegador en caché
-        if: steps.freno.outputs.parado == 'false'
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('agentes/explorador/package-lock.json') }}
-
-      - name: Instalar dependencias del navegador
-        if: steps.freno.outputs.parado == 'false'
-        working-directory: agentes/explorador
-        run: npm ci --no-audit --no-fund
-
-      - name: Instalar el navegador sin pantalla
-        if: steps.freno.outputs.parado == 'false'
-        working-directory: agentes/explorador
-        run: npx playwright install --with-deps chromium
-
-      - name: Revisar los borradores
+      - name: Revisar novedades y guías
         if: steps.freno.outputs.parado == 'false'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
