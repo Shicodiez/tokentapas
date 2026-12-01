@@ -7,75 +7,81 @@
   "descripcion": "La IA de xAI, la empresa de inteligencia artificial que ahora es de SpaceX. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
   "verificado": true,
   "precios": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://x.ai/pricing",
     "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Uso limitado de la IA y funciones básicas de X."
+      },
       {
         "nombre": "Plus",
         "precio_mes": 8,
         "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "Incluye acceso a la API de Grok y a Cursor"
+        "impuestos_incluidos": false
       },
       {
         "nombre": "Premium",
         "precio_mes": 30,
         "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "4 veces más uso que Plus"
+        "impuestos_incluidos": false
       },
       {
         "nombre": "Super",
         "precio_mes": 100,
         "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "15 veces más uso que Plus"
+        "impuestos_incluidos": false
       },
       {
         "nombre": "Ultra",
         "precio_mes": 200,
         "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "50 veces más uso que Plus"
+        "impuestos_incluidos": false
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
-    "fuente": "https://x.ai/legal/faq",
-    "resumen": "Grok tiene una versión gratuita con acceso limitado, y también planes de pago con todas las funciones.",
+    "actualizado": "2026-12-01",
+    "fuente": "https://x.ai/pricing",
+    "resumen": "Grok tiene un plan gratuito con uso limitado de la IA y funciones básicas de X.",
     "limites": [
       "Peticiones de chat limitadas",
-      "Peticiones de agentes limitadas"
+      "Peticiones limitadas del agente Grok Build",
+      "Puedes publicar, responder y seguir en X"
     ]
   },
   "ofertas": [
     {
       "titulo": "Black Friday: paga 1 mes y llévate 1 gratis",
-      "detalle": "Oferta de Black Friday en la suscripción de Grok.",
-      "hasta": null,
-      "enlace": "https://grok.com/plans",
-      "afiliado": false
-    },
-    {
-      "titulo": "Oferta de Black Friday en Premium",
-      "detalle": "Premium por 30 $ durante 2 meses; después 30 $ al mes.",
+      "detalle": "En la página de planes de Grok aparece una oferta de Black Friday: pagas un mes y te dan otro gratis. También el plan Premium muestra un precio de oferta de 30 $ por 2 meses y después 30 $ al mes.",
       "hasta": null,
       "enlace": "https://grok.com/plans",
       "afiliado": false
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
-    "resumen": "Grok puede usar tus conversaciones para entrenar sus modelos, pero puedes oponerte en los ajustes. Para usuarios de Europa hay información adicional sobre tus derechos.",
+    "resumen": "xAI puede usar tus conversaciones y otros datos para entrenar sus modelos, pero en Europa puedes oponerte desde los ajustes. Los datos se procesan principalmente en Estados Unidos y hay reglas específicas para Europa.",
     "puntos": [
-      "Puedes oponerte a que usen tu información para entrenar los modelos desde los ajustes",
-      "Puedes pedir acceso, corrección, actualización o borrado de tus datos personales",
-      "Puedes pedir que se limiten o se transfieran tus datos",
-      "Puedes retirar tu consentimiento en cualquier momento",
+      "Se usan datos públicos, tu contenido y tus comentarios para entrenar y mejorar los modelos",
+      "Puedes oponerte al uso de tu información para entrenar modelos en los ajustes",
+      "Los datos se procesan en Estados Unidos, con garantías como cláusulas contractuales tipo",
+      "Puedes pedir acceso, corrección, borrado o portabilidad de tus datos",
       "Puedes reclamar ante una autoridad de protección de datos"
     ]
   },
-  "historico_precios": []
+  "historico_precios": [],
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://x.ai/grok",
+    "puntos": [
+      "Responder preguntas con fuentes citadas",
+      "Planificar, escribir y revisar código",
+      "Crear y editar imágenes y vídeo"
+    ]
+  }
 }

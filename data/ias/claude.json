@@ -7,9 +7,16 @@
   "descripcion": "Asistente de IA muy bueno escribiendo, con documentos largos y programando. Se puede ampliar con Skills y conectores.",
   "verificado": true,
   "precios": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://claude.com/pricing",
     "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Uso limitado cada 5 horas y cada semana"
+      },
       {
         "nombre": "Pro",
         "precio_mes": 20,
@@ -34,33 +41,38 @@
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://claude.com/pricing",
-    "resumen": "Claude tiene un plan gratuito para todo el mundo, con un límite de uso cada 5 horas y cada semana.",
+    "resumen": "Claude tiene un plan gratuito para todo el mundo, con límites de uso.",
     "limites": [
       "Uso limitado cada 5 horas y cada semana",
-      "No incluye Opus ni Fable",
-      "Proyectos: hasta 5"
+      "Se puede usar en web, escritorio y móvil",
+      "Permite buscar en la web, crear archivos y ejecutar código",
+      "Memoria entre conversaciones",
+      "Proyectos: hasta 5 en el plan gratis"
     ]
   },
-  "ofertas": [
-    {
-      "titulo": "Descuento en el plan Pro pagando el año entero",
-      "detalle": "El plan Pro cuesta 17 USD al mes si pagas el año entero (200 USD por adelantado), frente a 20 USD si pagas mes a mes.",
-      "hasta": null,
-      "enlace": "https://claude.com/pricing",
-      "afiliado": false
-    }
-  ],
+  "ofertas": [],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://www.anthropic.com/legal/privacy",
-    "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, pero puedes desactivarlo (opt-out).",
+    "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, salvo que lo desactives. En la tabla de planes aparece la opción de desactivar el entrenamiento (\"Opt-out\") en todos los planes.",
     "puntos": [
-      "Usa tus conversaciones para entrenar modelos salvo que lo desactives",
-      "Puedes desactivar el entrenamiento con tus datos (opt-out)",
-      "Recoge datos de pago, de uso y técnicos"
+      "Usa datos públicos de internet, acuerdos con empresas y datos de usuarios para entrenar modelos",
+      "Puede usar tus entradas y salidas (conversaciones) salvo que desactives esa opción",
+      "En la tabla de planes, todos los planes (Gratis, Pro, Max y Ultra) muestran \"Opt-out\" en entrenamiento de modelos",
+      "Recoge datos de pago si compras acceso",
+      "Usa cookies y tecnologías similares para gestionar el servicio"
     ]
   },
-  "historico_precios": []
+  "historico_precios": [],
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://claude.com/product/overview",
+    "puntos": [
+      "Buscar en la web información actual",
+      "Crear documentos, hojas y diapositivas editables",
+      "Programar tareas para que se repitan solas"
+    ]
+  }
 }

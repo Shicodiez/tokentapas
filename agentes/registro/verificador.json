@@ -1,26 +1,33 @@
 {
   "agente": "verificador",
   "version": 1,
-  "fecha": "2026-11-30T14:30:47.655Z",
-  "fecha_dia": "2026-11-30",
+  "fecha": "2026-12-01T08:03:33.472Z",
+  "fecha_dia": "2026-12-01",
   "modo": "programado (tras el Explorador)",
   "build": {
     "ok": true,
     "error": null
   },
+  "especialidades": {
+    "verificadas": 10,
+    "parciales": 0,
+    "fallidas": 0
+  },
   "ias": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "estado": "parcial",
-      "verificado": false,
+      "estado": "ok",
+      "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
       "secciones": {
         "precios": {
-          "estado": "fallo",
-          "motivo": "la cita de precios ya no aparece literalmente en la página",
+          "estado": "ok",
+          "motivo": null,
           "sin_precio_publicado": 0,
           "precios_fallidos": 0
         },
@@ -36,12 +43,31 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
-      "motivos": [
-        "precios: la cita de precios ya no aparece literalmente en la página"
+      "motivos": [],
+      "avisos": [
+        "Aparece el plan Gratis.",
+        "Aparece el plan Go.",
+        "Aparece el plan Plus.",
+        "Aparece el plan Pro.",
+        "Aparece la oferta «2× uso y modo rápido en ChatGPT Business»."
       ],
-      "avisos": []
+      "cambios_nombre": []
     },
     {
       "slug": "claude",
@@ -49,84 +75,10 @@
       "estado": "ok",
       "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        }
-      },
-      "motivos": [
-        "ofertas: no se ha podido comprobar ninguna página; se mantienen las anteriores no caducadas"
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
       ],
-      "avisos": [
-        "Pro: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Max: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Ultra: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "No se ha podido comprobar ninguna página de ofertas; se mantienen las ofertas anteriores que no han caducado."
-      ]
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "estado": "parcial",
-      "verificado": false,
-      "aplicado": true,
-      "cambia": false,
-      "cambios": [],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "fallo",
-          "motivo": "sin fuente de plan gratis"
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        }
-      },
-      "motivos": [
-        "plan_gratis: sin fuente de plan gratis",
-        "plan_gratis: se mantiene lo anterior porque la comprobación nueva no ha pasado"
-      ],
-      "avisos": [
-        "Google AI Pro (5 TB): la cifra está confirmada en la página, pero no dentro de la cita."
-      ]
-    },
-    {
-      "slug": "copilot",
-      "nombre": "Copilot",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": false,
-      "cambios": [],
       "secciones": {
         "precios": {
           "estado": "ok",
@@ -146,14 +98,143 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
       "motivos": [],
       "avisos": [
-        "Microsoft 365 Personal: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Microsoft 365 Familia: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Microsoft 365 Premium: la cifra está confirmada en la página, pero no dentro de la cita."
-      ]
+        "La página de ofertas se ha leído y no anuncia ninguna oferta ahora mismo.",
+        "Aparece el plan Gratis.",
+        "La oferta «Descuento en el plan Pro pagando el año entero» ya no aparece en la web oficial, se quita."
+      ],
+      "cambios_nombre": []
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "estado": "ok",
+      "verificado": true,
+      "aplicado": true,
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
+      "secciones": {
+        "precios": {
+          "estado": "ok",
+          "motivo": null,
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": true
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
+        }
+      },
+      "motivos": [],
+      "avisos": [
+        "La página de ofertas se ha leído y no anuncia ninguna oferta ahora mismo.",
+        "El plan Google AI Plus (2 TB) ya no aparece en la web oficial, se quita.",
+        "El plan Google AI Pro (5 TB) ya no aparece en la web oficial, se quita.",
+        "Aparece el plan Gratis.",
+        "Aparece el plan Google AI Plus.",
+        "Aparece el plan Google AI Pro.",
+        "Aparece el plan Google AI Ultra."
+      ],
+      "cambios_nombre": []
+    },
+    {
+      "slug": "copilot",
+      "nombre": "Copilot",
+      "estado": "ok",
+      "verificado": true,
+      "aplicado": true,
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
+      "secciones": {
+        "precios": {
+          "estado": "ok",
+          "motivo": null,
+          "sin_precio_publicado": 0,
+          "precios_fallidos": 0
+        },
+        "plan_gratis": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "ofertas": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": true
+        },
+        "privacidad": {
+          "estado": "ok",
+          "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
+        }
+      },
+      "motivos": [],
+      "avisos": [
+        "El plan Microsoft 365 Personal ya no aparece en la web oficial, se quita.",
+        "El plan Microsoft 365 Familia ya no aparece en la web oficial, se quita.",
+        "El plan Microsoft 365 Premium ya no aparece en la web oficial, se quita.",
+        "Aparece el plan Gratis.",
+        "Aparece el plan Copilot para particulares (Microsoft 365 Personal).",
+        "La oferta «Oferta por tiempo limitado en Microsoft 365 Personal» ya no aparece en la web oficial, se quita.",
+        "Aparece la oferta «Oferta en Microsoft 365 Personal»."
+      ],
+      "cambios_nombre": []
     },
     {
       "slug": "grok",
@@ -184,20 +265,47 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "posible",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": [
+            {
+              "tipo": "empresa",
+              "antes": "xAI",
+              "despues": "SpaceX",
+              "confirmado": false,
+              "fuente": "https://x.ai/grok",
+              "cita": "© 2026 SpaceX Super Intelligence LLC"
+            }
+          ]
         }
       },
-      "motivos": [],
+      "motivos": [
+        "posible cambio de empresa, sin confirmar: «xAI» → «SpaceX» (https://x.ai/grok)"
+      ],
       "avisos": [
-        "Plus: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Premium: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Super: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Ultra: la cifra está confirmada en la página, pero no dentro de la cita.",
-        "Aparece el plan Plus.",
-        "Aparece el plan Premium.",
-        "Aparece el plan Super.",
-        "Aparece el plan Ultra.",
-        "Aparece la oferta «Black Friday: paga 1 mes y llévate 1 gratis».",
-        "Aparece la oferta «Oferta de Black Friday en Premium»."
+        "Aparece el plan Gratis.",
+        "La oferta «Oferta de Black Friday en Premium» ya no aparece en la web oficial, se quita."
+      ],
+      "cambios_nombre": [
+        {
+          "tipo": "empresa",
+          "antes": "xAI",
+          "despues": "SpaceX",
+          "confirmado": false,
+          "fuente": "https://x.ai/grok",
+          "cita": "© 2026 SpaceX Super Intelligence LLC"
+        }
       ]
     },
     {
@@ -206,8 +314,10 @@
       "estado": "ok",
       "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
       "secciones": {
         "precios": {
           "estado": "ok",
@@ -227,21 +337,38 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
       "motivos": [],
       "avisos": [
         "plan gratis: no hay puntos concretos, solo el resumen."
-      ]
+      ],
+      "cambios_nombre": []
     },
     {
       "slug": "mistral",
-      "nombre": "Mistral (Le Chat)",
+      "nombre": "Mistral Vibe",
       "estado": "ok",
       "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
       "secciones": {
         "precios": {
           "estado": "ok",
@@ -261,12 +388,29 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
       "motivos": [],
       "avisos": [
-        "Team: la cifra está confirmada en la página, pero no dentro de la cita."
-      ]
+        "Aparece el plan Gratis.",
+        "La oferta «Precio especial para estudiantes verificados» ya no aparece en la web oficial, se quita.",
+        "Aparece la oferta «Precio especial para estudiantes»."
+      ],
+      "cambios_nombre": []
     },
     {
       "slug": "meta-ai",
@@ -274,8 +418,10 @@
       "estado": "ok",
       "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
       "secciones": {
         "precios": {
           "estado": "ok",
@@ -295,21 +441,38 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
       "motivos": [],
       "avisos": [
-        "Meta One Premium: la cifra está confirmada en la página, pero no dentro de la cita."
-      ]
+        "Aparece el plan Gratis."
+      ],
+      "cambios_nombre": []
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
-      "estado": "parcial",
-      "verificado": false,
+      "estado": "ok",
+      "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
       "secciones": {
         "precios": {
           "estado": "ok",
@@ -327,16 +490,29 @@
           "comprobado": false
         },
         "privacidad": {
-          "estado": "fallo",
-          "motivo": "sin fuente de privacidad"
+          "estado": "ok",
+          "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
-      "motivos": [
-        "privacidad: sin fuente de privacidad"
-      ],
+      "motivos": [],
       "avisos": [
         "plan gratis: no hay puntos concretos, solo el resumen."
-      ]
+      ],
+      "cambios_nombre": []
     },
     {
       "slug": "kimi",
@@ -344,8 +520,10 @@
       "estado": "ok",
       "verificado": true,
       "aplicado": true,
-      "cambia": false,
-      "cambios": [],
+      "cambia": true,
+      "cambios": [
+        "datos actualizados"
+      ],
       "secciones": {
         "precios": {
           "estado": "ok",
@@ -365,16 +543,54 @@
         "privacidad": {
           "estado": "ok",
           "motivo": null
+        },
+        "especialidades": {
+          "estado": "ok",
+          "motivo": null,
+          "verificadas": 3,
+          "fallidas": 0,
+          "total": 3,
+          "conservado": false
+        },
+        "nombres": {
+          "estado": "ok",
+          "motivo": null,
+          "comprobado": false,
+          "cambios": []
         }
       },
       "motivos": [],
-      "avisos": []
+      "avisos": [
+        "plan gratis: no hay puntos concretos, solo el resumen.",
+        "Aparece el plan Gratis."
+      ],
+      "cambios_nombre": []
     }
   ],
-  "resumen": "Ha revisado 10 IAs: 7 verificadas, 3 parciales, 0 con fallos. Se han guardado 1 IA.",
-  "duracion_seg": 288,
+  "cambios_nombre": [
+    {
+      "slug": "grok",
+      "tipo": "empresa",
+      "antes": "xAI",
+      "despues": "SpaceX",
+      "confirmado": false,
+      "fuente": "https://x.ai/grok",
+      "cita": "© 2026 SpaceX Super Intelligence LLC"
+    }
+  ],
+  "resumen": "Ha revisado 10 IAs: 10 verificadas, 0 parciales, 0 con fallos. Se han guardado 10 IAs. Especialidades: 10 verificadas, 0 parciales, 0 fallidas.",
+  "duracion_seg": 372,
   "estado": "ok",
   "cambian": [
-    "grok"
+    "chatgpt",
+    "claude",
+    "gemini",
+    "copilot",
+    "grok",
+    "deepseek",
+    "mistral",
+    "meta-ai",
+    "qwen",
+    "kimi"
   ]
 }

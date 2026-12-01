@@ -7,66 +7,68 @@
   "descripcion": "La IA de Microsoft, integrada en Windows, Edge y Microsoft 365 (Word, Excel…).",
   "verificado": true,
   "precios": {
-    "actualizado": "2026-11-30",
-    "fuente": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
+    "actualizado": "2026-12-01",
+    "fuente": "https://www.microsoft.com/es-es/microsoft-copilot",
     "planes": [
       {
-        "nombre": "Microsoft 365 Personal",
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Copilot Chat es gratis con una cuenta de Microsoft."
+      },
+      {
+        "nombre": "Copilot para particulares (Microsoft 365 Personal)",
         "precio_mes": 10,
         "moneda": "EUR",
         "impuestos_incluidos": null,
-        "nota": "Incluye Copilot con límites superiores a la versión gratuita; pagando el año entero: 69,00 €/primer año (precio normal 99,00 €/año)"
-      },
-      {
-        "nombre": "Microsoft 365 Familia",
-        "precio_mes": 13,
-        "moneda": "EUR",
-        "impuestos_incluidos": null,
-        "nota": "Para entre 1 y 6 usuarios (IA solo para el propietario); pagando el año entero: 129,00 €/año"
-      },
-      {
-        "nombre": "Microsoft 365 Premium",
-        "precio_mes": 22,
-        "moneda": "EUR",
-        "impuestos_incluidos": null,
-        "nota": "Oferta por tiempo limitado: 15,00 € el primer mes; pagando el año entero: 149,00 €/primer año (precio normal 219,00 €/año)"
+        "nota": "Precio de oferta por tiempo limitado: 7,00 € al mes. Incluye aplicaciones de productividad y almacenamiento en la nube."
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://copilot.microsoft.com",
-    "resumen": "Copilot se puede usar gratis si inicias sesión con una cuenta Microsoft.",
+    "resumen": "Copilot se puede usar gratis si inicias sesión con una cuenta de Microsoft.",
     "limites": [
-      "La versión gratuita tiene límites de uso más bajos que los planes de pago.",
-      "Algunas funciones avanzadas de Copilot solo están en los planes de pago."
+      "Algunas funciones avanzadas de Copilot requieren una suscripción de Microsoft 365.",
+      "La versión gratuita tiene límites de uso menores que los planes de pago."
     ]
   },
   "ofertas": [
     {
       "titulo": "Ahorra un 30 % en Microsoft 365 Premium",
-      "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €/mes). También 149,00 €/primer año (precio normal 219,00 €/año).",
+      "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €).",
       "hasta": null,
       "enlace": "https://www.microsoft.com/es-es/store/b/copilotpro",
       "afiliado": false
     },
     {
-      "titulo": "Oferta por tiempo limitado en Microsoft 365 Personal",
-      "detalle": "Microsoft 365 Personal por 7,00 € el primer mes (precio normal 10,00 €/mes). También 69,00 €/primer año (precio normal 99,00 €/año).",
+      "titulo": "Oferta en Microsoft 365 Personal",
+      "detalle": "Microsoft 365 Personal por 69,00 € el primer año (precio normal 99,00 €).",
       "hasta": null,
       "enlace": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
       "afiliado": false
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://privacy.microsoft.com/es-es/privacystatement",
-    "resumen": "Microsoft puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración de privacidad explica cómo acceder a tus datos y controlarlos.",
+    "resumen": "Microsoft puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración de privacidad explica cómo controlar tus datos.",
     "puntos": [
       "Microsoft puede usar tus datos para desarrollar y entrenar modelos de IA.",
       "Puedes controlar tus datos personales y ejercer tus derechos de protección de datos.",
-      "Microsoft cumple con los marcos de privacidad de datos entre la UE y EE. UU."
+      "Microsoft cumple con los marcos de privacidad de datos UE-EE.UU. y Suiza-EE.UU."
     ]
   },
-  "historico_precios": []
+  "historico_precios": [],
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://www.microsoft.com/en-us/microsoft-copilot",
+    "puntos": [
+      "Trabajar dentro de Word, Excel y Teams",
+      "Crear agentes personalizados con lenguaje natural",
+      "Usar Copilot en ordenador, móvil y web"
+    ]
+  }
 }

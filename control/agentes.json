@@ -23,10 +23,22 @@
   {
     "id": "verificador",
     "nombre": "Verificador",
-    "que": "Comprueba lo que encuentra el Explorador y solo pasa a la web los datos confirmados.",
+    "que": "Comprueba lo que encuentra el Explorador (precios, plan gratis, ofertas, privacidad y especialidades) y solo pasa a la web los datos confirmados.",
     "estado": "ok",
-    "ultima": "2026-11-30T15:35",
-    "proxima": "2026-12-01T06:25",
-    "resumen": "Ha revisado 10 IAs: 7 verificadas, 3 parciales, 0 con fallos. Se han guardado 1 IA."
+    "ultima": "2026-12-01T09:09",
+    "proxima": "2026-12-02T06:25",
+    "resumen": "Ha revisado 10 IAs: 10 verificadas, 0 parciales, 0 con fallos. Se han guardado 10 IAs. Especialidades: 10 verificadas, 0 parciales, 0 fallidas.",
+    "avisos": [
+      {
+        "fecha": "2026-12-01T09:09",
+        "nivel": "ojo",
+        "texto": "Grok: posible cambio de empresa, sin confirmar («xAI» → «SpaceX»). No se ha cambiado nada.",
+        "slug": "grok",
+        "tipo": "empresa",
+        "confirmado": false,
+        "fuente": "https://x.ai/grok",
+        "cita": "© 2026 SpaceX Super Intelligence LLC"
+      }
+    ]
   }
 ]

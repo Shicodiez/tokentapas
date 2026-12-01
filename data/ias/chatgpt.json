@@ -5,18 +5,47 @@
   "web": "https://chatgpt.com",
   "orden": 1,
   "descripcion": "El asistente de IA más conocido. Sirve para casi todo: escribir, resumir, buscar, crear imágenes y programar.",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": null,
-    "fuente": null,
-    "planes": []
+    "actualizado": "2026-12-01",
+    "fuente": "https://chatgpt.com/pricing",
+    "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Incluye chats de texto ilimitados con GPT-6, pero con límites en subidas, imágenes, voz, investigación profunda y memoria."
+      },
+      {
+        "nombre": "Go",
+        "precio_mes": 8,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Este plan puede incluir anuncios."
+      },
+      {
+        "nombre": "Plus",
+        "precio_mes": 20,
+        "moneda": "USD",
+        "impuestos_incluidos": null
+      },
+      {
+        "nombre": "Pro",
+        "precio_mes": 100,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "El precio empieza en 100 $/mes y hay 3 niveles de uso. Incluye hasta 500 $ en créditos mensuales de API."
+      }
+    ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://chatgpt.com/pricing",
-    "resumen": "La versión normal de ChatGPT es gratis para todo el mundo. Los planes de pago dan más acceso a modelos y funciones.",
+    "resumen": "ChatGPT tiene una versión gratis para todo el mundo. Los planes de pago dan acceso a más modelos y funciones.",
     "limites": [
-      "Mensajes limitados con subidas de archivos",
+      "Chats de texto ilimitados con GPT-6, con normas de uso razonable",
+      "Mensajes con archivos subidos limitados",
       "Creación de imágenes limitada",
       "Chats de voz limitados",
       "Investigación profunda limitada",
@@ -28,21 +57,30 @@
   "ofertas": [
     {
       "titulo": "2× uso y modo rápido en ChatGPT Business",
-      "detalle": "Al contratar ChatGPT Business antes del 30 de noviembre, todas las licencias reciben el doble de uso incluido y el modo rápido sin coste extra hasta el 31 de diciembre.",
-      "hasta": "2026-11-30",
+      "detalle": "Al contratar ChatGPT Business antes del 7 de diciembre, todos los asientos reciben el doble de uso incluido y modo rápido sin coste extra hasta el 31 de diciembre.",
+      "hasta": null,
       "enlace": "https://chatgpt.com/pricing",
       "afiliado": false
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://chatgpt.com/pricing",
-    "resumen": "ChatGPT puede usar tus conversaciones para entrenar sus modelos, pero puedes desactivarlo en los ajustes.",
+    "resumen": "En los planes de persona, el contenido se usa para entrenar los modelos, pero se puede desactivar.",
     "puntos": [
       "El contenido se usa para entrenar los modelos",
-      "Existe la opción de desactivar ese uso (opt-out)",
-      "Los usuarios Free y Go pueden ver anuncios personalizados según sus intereses"
+      "Hay opción para desactivar ese uso",
+      "En los planes Free y Go se recogen datos sobre anuncios e intereses"
     ]
   },
-  "historico_precios": []
+  "historico_precios": [],
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://openai.com/chatgpt/overview/",
+    "puntos": [
+      "Resolver dudas y explicar conceptos",
+      "Crear documentos, hojas y presentaciones",
+      "Escribir, depurar y mejorar código"
+    ]
+  }
 }

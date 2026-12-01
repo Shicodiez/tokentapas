@@ -8,15 +8,22 @@
   "descripcion": "La IA europea, de una empresa francesa. Su asistente se llama Vibe.",
   "verificado": true,
   "precios": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://mistral.ai/pricing",
     "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Acceso limitado a Vibe: mensajes y búsquedas web limitadas, sesiones de código limitadas, generación y edición de imágenes básicas y más de 100 conectores."
+      },
       {
         "nombre": "Pro",
         "precio_mes": 14.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Precio en dólares, sin impuestos. Los estudiantes verificados pueden tener un precio especial."
+        "nota": "Precio sin impuestos. Los estudiantes verificados pueden tener un precio especial."
       },
       {
         "nombre": "Team",
@@ -28,20 +35,21 @@
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://mistral.ai/pricing",
-    "resumen": "Mistral tiene un plan gratuito para usar Vibe con acceso limitado a los modelos, el chat, la búsqueda, la creación y el código.",
+    "resumen": "Mistral tiene un plan gratuito para usar Vibe con límites. Sirve para empezar, pero tiene menos mensajes, menos búsquedas web y menos sesiones de código que los planes de pago.",
     "limites": [
       "Mensajes y búsquedas web limitados.",
       "Sesiones de código limitadas.",
       "Generación y edición de imágenes básicas.",
       "Bibliotecas y subida de documentos limitadas.",
-      "Tareas programadas hasta 5."
+      "Programación de tareas hasta 5.",
+      "Generación de imágenes hasta 40 veces lo del plan gratuito en los planes de pago."
     ]
   },
   "ofertas": [
     {
-      "titulo": "Precio especial para estudiantes verificados",
+      "titulo": "Precio especial para estudiantes",
       "detalle": "Los estudiantes verificados pueden conseguir Mistral Pro por 5,99 $ al mes en lugar de 14,99 $.",
       "hasta": null,
       "enlace": "https://mistral.ai/pricing",
@@ -49,16 +57,25 @@
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://legal.mistral.ai/terms/privacy-policy",
-    "resumen": "Mistral AI es una empresa francesa y explica cómo recoge y usa tus datos. Entrena sus modelos con datos públicos de internet, no con el contenido de terceros que muestra en Vibe.",
+    "resumen": "Mistral es una empresa francesa y trata tus datos personales para dar el servicio. La política dice que los modelos se entrenan con datos públicos de internet de terceros. También menciona que puedes desactivar el uso de parte de tu IP y controlar la función de memoria o base de conocimiento.",
     "puntos": [
       "Mistral AI es una empresa francesa con sede en París.",
-      "Los modelos se entrenan con datos públicos de internet de terceros.",
-      "El contenido de terceros que se muestra en Vibe no se usa para entrenar los modelos.",
-      "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias de cuenta.",
-      "Puedes desactivar la función de memoria o base de conocimiento desde los ajustes."
+      "Los modelos se entrenan con datos públicos de internet de terceros, que pueden contener datos personales.",
+      "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias.",
+      "Puedes apagar la función de memoria o base de conocimiento y borrar o editar lo que guarda.",
+      "La política no dice claramente si se entrenan los modelos con tus conversaciones ni si se puede desactivar ese entrenamiento."
     ]
   },
-  "historico_precios": []
+  "historico_precios": [],
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://mistral.ai/products/le-chat",
+    "puntos": [
+      "Escribir, probar y desplegar código",
+      "Investigar en web y documentos internos",
+      "Conectar con más de 100 herramientas"
+    ]
+  }
 }

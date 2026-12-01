@@ -5,45 +5,69 @@
   "web": "https://gemini.google.com",
   "orden": 3,
   "descripcion": "La IA de Google, integrada con Gmail, Drive y el resto de servicios de Google.",
-  "verificado": false,
+  "verificado": true,
   "precios": {
-    "actualizado": "2026-11-30",
-    "fuente": "https://one.google.com/about/plans",
+    "actualizado": "2026-12-01",
+    "fuente": "https://gemini.google/subscriptions/",
     "planes": [
       {
-        "nombre": "Google AI Plus (2 TB)",
-        "precio_mes": 9.99,
-        "moneda": "USD",
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
         "impuestos_incluidos": null,
-        "nota": "Incluye 2 TB de almacenamiento y acceso a la app Gemini con el doble de límites de uso"
+        "nota": "Incluye 15 GB de almacenamiento en la nube"
       },
       {
-        "nombre": "Google AI Pro (5 TB)",
+        "nombre": "Google AI Plus",
+        "precio_mes": 4.99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Incluye 400 GB de almacenamiento y el doble de uso que el plan Free"
+      },
+      {
+        "nombre": "Google AI Pro",
         "precio_mes": 19.99,
         "moneda": "USD",
         "impuestos_incluidos": null,
-        "nota": "Incluye 5 TB de almacenamiento, acceso a la app Gemini con cuatro veces más límites, YouTube Premium Lite y Google Home Premium Standard"
+        "nota": "Incluye 5 TB de almacenamiento, YouTube Premium Lite y otros extras"
+      },
+      {
+        "nombre": "Google AI Ultra",
+        "precio_mes": 99.99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Hay otra opción de 199.99 $/mes con más límites de uso"
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
-    "fuente": "https://one.google.com/about/plans",
-    "resumen": "Todas las cuentas de Google incluyen hasta 15 GB de almacenamiento gratis, pero la página no detalla qué límites tiene Gemini sin ningún plan de pago.",
+    "actualizado": "2026-12-01",
+    "fuente": "https://gemini.google/subscriptions/",
+    "resumen": "Gemini tiene un plan Free que se usa con una cuenta de Google y no cuesta nada.",
     "limites": [
-      "Hasta 15 GB de almacenamiento compartido entre Google Photos, Drive y Gmail"
+      "Incluye 15 GB de almacenamiento en la nube",
+      "Los planes de pago dan más límites de uso que el plan Free"
     ]
   },
   "ofertas": [],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
-    "resumen": "Google explica en su centro de privacidad que puedes controlar si usa tus conversaciones, texto y archivos adjuntos para entrenar modelos de IA generativa.",
+    "resumen": "Google explica en un aviso de privacidad cómo trata tus datos cuando usas Gemini con la sesión iniciada.",
     "puntos": [
-      "Hay un ajuste para decidir si Google usa tus conversaciones para entrenar modelos de IA",
-      "Puedes consultar y gestionar tu actividad guardada en tu cuenta de Google",
-      "En la Unión Europea el servicio lo presta Google Ireland Limited"
+      "En Europa y Suiza el servicio lo presta Google Ireland Limited",
+      "Hay preguntas frecuentes sobre cómo controlar si Google usa tus conversaciones para entrenar modelos de IA",
+      "Puedes pedir la eliminación de contenido y exportar tu información"
     ]
   },
-  "historico_precios": []
+  "historico_precios": [],
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://gemini.google/about/",
+    "puntos": [
+      "Convertir hojas de cálculo y PDF en informes",
+      "Crear y editar vídeos conversando",
+      "Hablar y escribir en el mismo chat"
+    ]
+  }
 }
