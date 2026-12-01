@@ -111,5 +111,36 @@
         "cita": null
       }
     ]
+  },
+  {
+    "id": "publicador",
+    "nombre": "Publicador",
+    "que": "Pasa a la web solo los borradores que aprueba el Revisor (sin IA), como mucho 3 al día, y actualiza la tapa del día.",
+    "estado": "ok",
+    "ultima": "2026-12-01T09:22",
+    "proxima": "2026-12-02T07:00",
+    "resumen": "Ha publicado 2 novedades y ha puesto la tapa del día.",
+    "avisos": [
+      {
+        "fecha": "2026-12-01T09:22",
+        "nivel": "info",
+        "texto": "Publicador: publicada «ChatGPT muestra cuatro planes: Gratis, Go, Plus y Pro».",
+        "slug": "chatgpt",
+        "tipo": "novedad",
+        "confirmado": true,
+        "fuente": "https://chatgpt.com/pricing",
+        "cita": "$0 / month Get Free"
+      },
+      {
+        "fecha": "2026-12-01T09:22",
+        "nivel": "info",
+        "texto": "Publicador: publicada «Gemini reorganiza sus planes: nuevos nombres y precios».",
+        "slug": "gemini",
+        "tipo": "novedad",
+        "confirmado": true,
+        "fuente": "https://gemini.google/subscriptions/",
+        "cita": "$0 / month with a Google Account"
+      }
+    ]
   }
 ]
