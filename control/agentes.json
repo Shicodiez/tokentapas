@@ -70,5 +70,46 @@
         "cita": "Select Add to project sources."
       }
     ]
+  },
+  {
+    "id": "revisor",
+    "nombre": "Revisor",
+    "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
+    "estado": "ok",
+    "ultima": "2026-12-01T09:22",
+    "proxima": "2026-12-02T07:00",
+    "resumen": "Ha revisado 3 borradores: 2 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 3 consultas.",
+    "avisos": [
+      {
+        "fecha": "2026-12-01T09:22",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «ChatGPT muestra cuatro planes: Gratis, Go, Plus y Pro».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://chatgpt.com/pricing",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-01T09:22",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Gemini reorganiza sus planes: nuevos nombres y precios».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://gemini.google/subscriptions/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-01T09:22",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado «Mistral Vibe añade un plan gratuito»: segunda opinión: La noticia no explica qué es Mistral Vibe ni para qué sirve, y las citas no respaldan la existencia de un plan gratuito: hablan de precios por tokens, no de un plan de 0 USD. Una persona normal no entiende de qué se habla.",
+        "slug": "mistral",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://mistral.ai/pricing",
+        "cita": null
+      }
+    ]
   }
 ]
