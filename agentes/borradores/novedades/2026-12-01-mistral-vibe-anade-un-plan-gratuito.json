@@ -1,0 +1,35 @@
+{
+  "titulo": "Mistral Vibe añade un plan gratuito",
+  "fecha": "2026-12-01",
+  "ia": "mistral",
+  "tipo": "cambio-planes",
+  "fuentes": [
+    "https://mistral.ai/pricing"
+  ],
+  "origen": "robot",
+  "citas": [
+    {
+      "dato": "Plan Gratis con precio 0 USD",
+      "fuente": "https://mistral.ai/pricing",
+      "cita": "$0 .5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa"
+    }
+  ],
+  "comprobacion": {
+    "citas_verificadas": 1,
+    "cifras_en_citas": true,
+    "monedas_en_citas": true,
+    "sin_copias": true,
+    "parrafos": 4
+  },
+  "datos_comprobados": {
+    "anadidos": [
+      {
+        "plan": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "cita": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa"
+      }
+    ],
+    "quitados": []
+  }
+}

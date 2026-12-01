@@ -1,0 +1,82 @@
+{
+  "titulo": "Gemini reorganiza sus planes: nuevos nombres y precios",
+  "fecha": "2026-12-01",
+  "ia": "gemini",
+  "tipo": "cambio-planes",
+  "fuentes": [
+    "https://gemini.google/subscriptions/",
+    "https://one.google.com/about/plans"
+  ],
+  "origen": "robot",
+  "citas": [
+    {
+      "dato": "Precio del plan Gratis",
+      "fuente": "https://gemini.google/subscriptions/",
+      "cita": "$0 / month with a Google Account"
+    },
+    {
+      "dato": "Precio del plan Google AI Plus",
+      "fuente": "https://gemini.google/subscriptions/",
+      "cita": "$4.99 / month Get 2x higher usage access than Free"
+    },
+    {
+      "dato": "Precio del plan Google AI Pro",
+      "fuente": "https://gemini.google/subscriptions/",
+      "cita": "$19.99 / month Get 4x higher usage access than Free"
+    },
+    {
+      "dato": "Precio del plan Google AI Ultra",
+      "fuente": "https://gemini.google/subscriptions/",
+      "cita": "$99.99 / month $99.99/ month: 5x higher usage limits vs. AI Pro"
+    }
+  ],
+  "comprobacion": {
+    "citas_verificadas": 4,
+    "cifras_en_citas": true,
+    "monedas_en_citas": true,
+    "sin_copias": true,
+    "parrafos": 4
+  },
+  "datos_comprobados": {
+    "anadidos": [
+      {
+        "plan": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "cita": "$0\n/ month with a Google Account"
+      },
+      {
+        "plan": "Google AI Plus",
+        "precio_mes": 4.99,
+        "moneda": "USD",
+        "cita": "$4.99\n/ month\nGet 2x higher usage access than Free"
+      },
+      {
+        "plan": "Google AI Pro",
+        "precio_mes": 19.99,
+        "moneda": "USD",
+        "cita": "$19.99\n/ month\nGet 4x higher usage access than Free"
+      },
+      {
+        "plan": "Google AI Ultra",
+        "precio_mes": 99.99,
+        "moneda": "USD",
+        "cita": "$99.99\n/ month\n$99.99/ month: 5x higher usage limits vs. AI Pro"
+      }
+    ],
+    "quitados": [
+      {
+        "plan": "Google AI Plus (2 TB)",
+        "precio_mes": 9.99,
+        "moneda": "USD",
+        "cita": null
+      },
+      {
+        "plan": "Google AI Pro (5 TB)",
+        "precio_mes": 19.99,
+        "moneda": "USD",
+        "cita": null
+      }
+    ]
+  }
+}

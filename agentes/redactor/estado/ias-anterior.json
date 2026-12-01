@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "fecha": "2026-12-01",
+  "ias": {
+    "chatgpt": {
+      "datos": {
+        "slug": "chatgpt",
+        "nombre": "ChatGPT",
+        "empresa": "OpenAI",
+        "web": "https://chatgpt.com",
+        "orden": 1,
+        "descripcion": "El asistente de IA más conocido. Sirve para casi todo: escribir, resumir, buscar, crear imágenes y programar.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://chatgpt.com/pricing",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Incluye chats de texto ilimitados con GPT-6, pero con límites en subidas, imágenes, voz, investigación profunda y memoria."
+            },
+            {
+              "nombre": "Go",
+              "precio_mes": 8,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Este plan puede incluir anuncios."
+            },
+            {
+              "nombre": "Plus",
+              "precio_mes": 20,
+              "moneda": "USD",
+              "impuestos_incluidos": null
+            },
+            {
+              "nombre": "Pro",
+              "precio_mes": 100,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "El precio empieza en 100 $/mes y hay 3 niveles de uso. Incluye hasta 500 $ en créditos mensuales de API."
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://chatgpt.com/pricing",
+          "resumen": "ChatGPT tiene una versión gratis para todo el mundo. Los planes de pago dan acceso a más modelos y funciones.",
+          "limites": [
+            "Chats de texto ilimitados con GPT-6, con normas de uso razonable",
+            "Mensajes con archivos subidos limitados",
+            "Creación de imágenes limitada",
+            "Chats de voz limitados",
+            "Investigación profunda limitada",
+            "Memoria y contexto limitados",
+            "Acceso limitado a Codex",
+            "Acceso limitado a ChatGPT Work en el escritorio"
+          ]
+        },
+        "ofertas": [
+          {
+            "titulo": "2× uso y modo rápido en ChatGPT Business",
+            "detalle": "Al contratar ChatGPT Business antes del 7 de diciembre, todos los asientos reciben el doble de uso incluido y modo rápido sin coste extra hasta el 31 de diciembre.",
+            "hasta": null,
+            "enlace": "https://chatgpt.com/pricing",
+            "afiliado": false
+          }
+        ],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://chatgpt.com/pricing",
+          "resumen": "En los planes de persona, el contenido se usa para entrenar los modelos, pero se puede desactivar.",
+          "puntos": [
+            "El contenido se usa para entrenar los modelos",
+            "Hay opción para desactivar ese uso",
+            "En los planes Free y Go se recogen datos sobre anuncios e intereses"
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://openai.com/chatgpt/overview/",
+          "puntos": [
+            "Resolver dudas y explicar conceptos",
+            "Crear documentos, hojas y presentaciones",
+            "Escribir, depurar y mejorar código"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "$0\n/ month\nGet Free",
+          "planes": {
+            "gratis": "$0\n/ month\nGet Free",
+            "go": "$8\n/ month\nGet Go",
+            "plus": "$20\n/ month\nGet Plus",
+            "pro": "$100\n/ month\nGet Pro"
+          }
+        },
+        "plan_gratis": "The free version of ChatGPT is available to everyone.",
+        "ofertas": {
+          "2usoymodorapidoenchatgptbusiness": "Sign up for ChatGPT Business by Dec 7 and get 2x included usage and fast mode at no extra cost for all seats through Dec 31."
+        },
+        "privacidad": "Content is used to train our models"
+      }
+    },
+    "claude": {
+      "datos": {
+        "slug": "claude",
+        "nombre": "Claude",
+        "empresa": "Anthropic",
+        "web": "https://claude.ai",
+        "orden": 2,
+        "descripcion": "Asistente de IA muy bueno escribiendo, con documentos largos y programando. Se puede ampliar con Skills y conectores.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://claude.com/pricing",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Uso limitado cada 5 horas y cada semana"
+            },
+            {
+              "nombre": "Pro",
+              "precio_mes": 20,
+              "moneda": "USD",
+              "impuestos_incluidos": false,
+              "nota": "Pagando el año entero: 17 USD/mes (200 USD pagados por adelantado)"
+            },
+            {
+              "nombre": "Max",
+              "precio_mes": 100,
+              "moneda": "USD",
+              "impuestos_incluidos": false,
+              "nota": "Incluye 100 USD al mes en créditos de API"
+            },
+            {
+              "nombre": "Ultra",
+              "precio_mes": 200,
+              "moneda": "USD",
+              "impuestos_incluidos": false,
+              "nota": "Incluye 200 USD al mes en créditos de API"
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://claude.com/pricing",
+          "resumen": "Claude tiene un plan gratuito para todo el mundo, con límites de uso.",
+          "limites": [
+            "Uso limitado cada 5 horas y cada semana",
+            "Se puede usar en web, escritorio y móvil",
+            "Permite buscar en la web, crear archivos y ejecutar código",
+            "Memoria entre conversaciones",
+            "Proyectos: hasta 5 en el plan gratis"
+          ]
+        },
+        "ofertas": [],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.anthropic.com/legal/privacy",
+          "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, salvo que lo desactives. En la tabla de planes aparece la opción de desactivar el entrenamiento (\"Opt-out\") en todos los planes.",
+          "puntos": [
+            "Usa datos públicos de internet, acuerdos con empresas y datos de usuarios para entrenar modelos",
+            "Puede usar tus entradas y salidas (conversaciones) salvo que desactives esa opción",
+            "En la tabla de planes, todos los planes (Gratis, Pro, Max y Ultra) muestran \"Opt-out\" en entrenamiento de modelos",
+            "Recoge datos de pago si compras acceso",
+            "Usa cookies y tecnologías similares para gestionar el servicio"
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://claude.com/product/overview",
+          "puntos": [
+            "Buscar en la web información actual",
+            "Crear documentos, hojas y diapositivas editables",
+            "Programar tareas para que se repitan solas"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.",
+          "planes": {
+            "gratis": "$0\nFree for everyone",
+            "pro": "$20\nif billed monthly.",
+            "max": "$100\nPer month\nTry Claude",
+            "ultra": "$200\nPer month\nTry Claude"
+          }
+        },
+        "plan_gratis": "Free for everyone",
+        "ofertas": {},
+        "privacidad": "Data that our users or crowd workers provide, including Inputs and Outputs from our Services (unless users opt out)"
+      }
+    },
+    "gemini": {
+      "datos": {
+        "slug": "gemini",
+        "nombre": "Gemini",
+        "empresa": "Google",
+        "web": "https://gemini.google.com",
+        "orden": 3,
+        "descripcion": "La IA de Google, integrada con Gmail, Drive y el resto de servicios de Google.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://gemini.google/subscriptions/",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Incluye 15 GB de almacenamiento en la nube"
+            },
+            {
+              "nombre": "Google AI Plus",
+              "precio_mes": 4.99,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Incluye 400 GB de almacenamiento y el doble de uso que el plan Free"
+            },
+            {
+              "nombre": "Google AI Pro",
+              "precio_mes": 19.99,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Incluye 5 TB de almacenamiento, YouTube Premium Lite y otros extras"
+            },
+            {
+              "nombre": "Google AI Ultra",
+              "precio_mes": 99.99,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Hay otra opción de 199.99 $/mes con más límites de uso"
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://gemini.google/subscriptions/",
+          "resumen": "Gemini tiene un plan Free que se usa con una cuenta de Google y no cuesta nada.",
+          "limites": [
+            "Incluye 15 GB de almacenamiento en la nube",
+            "Los planes de pago dan más límites de uso que el plan Free"
+          ]
+        },
+        "ofertas": [],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
+          "resumen": "Google explica en un aviso de privacidad cómo trata tus datos cuando usas Gemini con la sesión iniciada.",
+          "puntos": [
+            "En Europa y Suiza el servicio lo presta Google Ireland Limited",
+            "Hay preguntas frecuentes sobre cómo controlar si Google usa tus conversaciones para entrenar modelos de IA",
+            "Puedes pedir la eliminación de contenido y exportar tu información"
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://gemini.google/about/",
+          "puntos": [
+            "Convertir hojas de cálculo y PDF en informes",
+            "Crear y editar vídeos conversando",
+            "Hablar y escribir en el mismo chat"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "$0\n/ month with a Google Account",
+          "planes": {
+            "gratis": "$0\n/ month with a Google Account",
+            "googleaiplus": "$4.99\n/ month\nGet 2x higher usage access than Free",
+            "googleaipro": "$19.99\n/ month\nGet 4x higher usage access than Free",
+            "googleaiultra": "$99.99\n/ month\n$99.99/ month: 5x higher usage limits vs. AI Pro"
+          }
+        },
+        "plan_gratis": "$0/ month with a Google Account",
+        "ofertas": {},
+        "privacidad": "Este aviso complementa la Política de Privacidad de Google y explica cómo trata Google tus datos cuando interactúas con Gemini"
+      }
+    },
+    "copilot": {
+      "datos": {
+        "slug": "copilot",
+        "nombre": "Copilot",
+        "empresa": "Microsoft",
+        "web": "https://copilot.microsoft.com",
+        "orden": 4,
+        "descripcion": "La IA de Microsoft, integrada en Windows, Edge y Microsoft 365 (Word, Excel…).",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.microsoft.com/es-es/microsoft-copilot",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Copilot Chat es gratis con una cuenta de Microsoft."
+            },
+            {
+              "nombre": "Copilot para particulares (Microsoft 365 Personal)",
+              "precio_mes": 10,
+              "moneda": "EUR",
+              "impuestos_incluidos": null,
+              "nota": "Precio de oferta por tiempo limitado: 7,00 € al mes. Incluye aplicaciones de productividad y almacenamiento en la nube."
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://copilot.microsoft.com",
+          "resumen": "Copilot se puede usar gratis si inicias sesión con una cuenta de Microsoft.",
+          "limites": [
+            "Algunas funciones avanzadas de Copilot requieren una suscripción de Microsoft 365.",
+            "La versión gratuita tiene límites de uso menores que los planes de pago."
+          ]
+        },
+        "ofertas": [
+          {
+            "titulo": "Ahorra un 30 % en Microsoft 365 Premium",
+            "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €).",
+            "hasta": null,
+            "enlace": "https://www.microsoft.com/es-es/store/b/copilotpro",
+            "afiliado": false
+          },
+          {
+            "titulo": "Oferta en Microsoft 365 Personal",
+            "detalle": "Microsoft 365 Personal por 69,00 € el primer año (precio normal 99,00 €).",
+            "hasta": null,
+            "enlace": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
+            "afiliado": false
+          }
+        ],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://privacy.microsoft.com/es-es/privacystatement",
+          "resumen": "Microsoft puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración de privacidad explica cómo controlar tus datos.",
+          "puntos": [
+            "Microsoft puede usar tus datos para desarrollar y entrenar modelos de IA.",
+            "Puedes controlar tus datos personales y ejercer tus derechos de protección de datos.",
+            "Microsoft cumple con los marcos de privacidad de datos UE-EE.UU. y Suiza-EE.UU."
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.microsoft.com/en-us/microsoft-copilot",
+          "puntos": [
+            "Trabajar dentro de Word, Excel y Teams",
+            "Crear agentes personalizados con lenguaje natural",
+            "Usar Copilot en ordenador, móvil y web"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "Originally starting from 10,00 € now starting from 7,00 €",
+          "planes": {
+            "gratis": "0,00 €\nnow starting from 7,00 €",
+            "copilotparaparticularesmicrosoft365personal": "10,00\n€ now starting from 7,00 €"
+          }
+        },
+        "plan_gratis": "Microsoft Copilot is free with a signed-in Microsoft account",
+        "ofertas": {
+          "ahorraun30enmicrosoft365premium": "Empieza por solo 22,00 € 15,00 € tu primer mes",
+          "ofertaenmicrosoft365personal": "99,00 € 69,00 €/primer año"
+        },
+        "privacidad": "podemos usar sus datos para desarrollar y entrenar nuestros modelos de inteligencia artificial"
+      }
+    },
+    "grok": {
+      "datos": {
+        "slug": "grok",
+        "nombre": "Grok",
+        "empresa": "xAI",
+        "web": "https://grok.com",
+        "orden": 5,
+        "descripcion": "La IA de xAI, la empresa de inteligencia artificial que ahora es de SpaceX. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://x.ai/pricing",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Uso limitado de la IA y funciones básicas de X."
+            },
+            {
+              "nombre": "Plus",
+              "precio_mes": 8,
+              "moneda": "USD",
+              "impuestos_incluidos": false
+            },
+            {
+              "nombre": "Premium",
+              "precio_mes": 30,
+              "moneda": "USD",
+              "impuestos_incluidos": false
+            },
+            {
+              "nombre": "Super",
+              "precio_mes": 100,
+              "moneda": "USD",
+              "impuestos_incluidos": false
+            },
+            {
+              "nombre": "Ultra",
+              "precio_mes": 200,
+              "moneda": "USD",
+              "impuestos_incluidos": false
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://x.ai/pricing",
+          "resumen": "Grok tiene un plan gratuito con uso limitado de la IA y funciones básicas de X.",
+          "limites": [
+            "Peticiones de chat limitadas",
+            "Peticiones limitadas del agente Grok Build",
+            "Puedes publicar, responder y seguir en X"
+          ]
+        },
+        "ofertas": [
+          {
+            "titulo": "Black Friday: paga 1 mes y llévate 1 gratis",
+            "detalle": "En la página de planes de Grok aparece una oferta de Black Friday: pagas un mes y te dan otro gratis. También el plan Premium muestra un precio de oferta de 30 $ por 2 meses y después 30 $ al mes.",
+            "hasta": null,
+            "enlace": "https://grok.com/plans",
+            "afiliado": false
+          }
+        ],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
+          "resumen": "xAI puede usar tus conversaciones y otros datos para entrenar sus modelos, pero en Europa puedes oponerte desde los ajustes. Los datos se procesan principalmente en Estados Unidos y hay reglas específicas para Europa.",
+          "puntos": [
+            "Se usan datos públicos, tu contenido y tus comentarios para entrenar y mejorar los modelos",
+            "Puedes oponerte al uso de tu información para entrenar modelos en los ajustes",
+            "Los datos se procesan en Estados Unidos, con garantías como cláusulas contractuales tipo",
+            "Puedes pedir acceso, corrección, borrado o portabilidad de tus datos",
+            "Puedes reclamar ante una autoridad de protección de datos"
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://x.ai/grok",
+          "puntos": [
+            "Responder preguntas con fuentes citadas",
+            "Planificar, escribir y revisar código",
+            "Crear y editar imágenes y vídeo"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "Prices shown do not include applicable taxes or fees (e.g. VAT).",
+          "planes": {
+            "gratis": "$0\n/month\nGet started",
+            "plus": "$8\n/month\nGet Plus",
+            "premium": "$30\n/month\nGet Premium",
+            "super": "$100\n/month\nGet Super",
+            "ultra": "$200\n/month\nGet Ultra"
+          }
+        },
+        "plan_gratis": "Free $0 /month",
+        "ofertas": {
+          "blackfridaypaga1mesyllevate1gratis": "Black Friday: Pay for 1 month, get 1 free"
+        },
+        "privacidad": "Please note you can object to our use of your information to train our models in your settings."
+      }
+    },
+    "deepseek": {
+      "datos": {
+        "slug": "deepseek",
+        "nombre": "DeepSeek",
+        "empresa": "DeepSeek",
+        "web": "https://chat.deepseek.com",
+        "orden": 6,
+        "descripcion": "IA china muy potente y barata, con modelos abiertos que también se pueden usar en tu ordenador.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.deepseek.com/en/download/",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "La app oficial es gratis."
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.deepseek.com/en/download/",
+          "resumen": "La app oficial de DeepSeek es gratis: puedes hablar con sus modelos de IA sin pagar.",
+          "limites": []
+        },
+        "ofertas": [],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+          "resumen": "DeepSeek dice que usa tus datos, incluidos tus mensajes, para entrenar y mejorar sus modelos de IA. La política no indica en este texto que puedas desactivarlo ni menciona el RGPD europeo.",
+          "puntos": [
+            "Usa tus mensajes y el historial de chat para entrenar y mejorar sus modelos.",
+            "Recoge datos como la dirección IP, el dispositivo y la ubicación aproximada.",
+            "Dice que no hace perfiles ni decisiones automáticas con efectos legales sobre ti.",
+            "No se menciona en este texto una opción para desactivar el entrenamiento con tus datos.",
+            "No se menciona el cumplimiento del RGPD europeo."
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.deepseek.com/en/download/",
+          "puntos": [
+            "Trabajar en segundo plano y editar archivos locales",
+            "Chatear gratis con modelos de IA",
+            "Aprender, crear y resolver tareas"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "Chat with leading AI models for free.",
+          "planes": {
+            "gratis": "free\n.\nPowered by our latest flagship model, with faster answers and more powerful features to help you learn, create, and get things done."
+          }
+        },
+        "plan_gratis": "Chat with leading AI models for free.",
+        "ofertas": {},
+        "privacidad": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms."
+      }
+    },
+    "mistral": {
+      "datos": {
+        "slug": "mistral",
+        "nombre": "Mistral Vibe",
+        "antes_se_llamaba": "Le Chat",
+        "empresa": "Mistral AI",
+        "web": "https://chat.mistral.ai",
+        "orden": 7,
+        "descripcion": "La IA europea, de una empresa francesa. Su asistente se llama Vibe.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://mistral.ai/pricing",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Acceso limitado a Vibe: mensajes y búsquedas web limitadas, sesiones de código limitadas, generación y edición de imágenes básicas y más de 100 conectores."
+            },
+            {
+              "nombre": "Pro",
+              "precio_mes": 14.99,
+              "moneda": "USD",
+              "impuestos_incluidos": false,
+              "nota": "Precio sin impuestos. Los estudiantes verificados pueden tener un precio especial."
+            },
+            {
+              "nombre": "Team",
+              "precio_mes": 24.99,
+              "moneda": "USD",
+              "impuestos_incluidos": false,
+              "nota": "Precio por usuario y mes, sin impuestos. Incluye hasta 30 GB de almacenamiento por usuario, verificación de dominio y exportación de datos."
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://mistral.ai/pricing",
+          "resumen": "Mistral tiene un plan gratuito para usar Vibe con límites. Sirve para empezar, pero tiene menos mensajes, menos búsquedas web y menos sesiones de código que los planes de pago.",
+          "limites": [
+            "Mensajes y búsquedas web limitados.",
+            "Sesiones de código limitadas.",
+            "Generación y edición de imágenes básicas.",
+            "Bibliotecas y subida de documentos limitadas.",
+            "Programación de tareas hasta 5.",
+            "Generación de imágenes hasta 40 veces lo del plan gratuito en los planes de pago."
+          ]
+        },
+        "ofertas": [
+          {
+            "titulo": "Precio especial para estudiantes",
+            "detalle": "Los estudiantes verificados pueden conseguir Mistral Pro por 5,99 $ al mes en lugar de 14,99 $.",
+            "hasta": null,
+            "enlace": "https://mistral.ai/pricing",
+            "afiliado": false
+          }
+        ],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://legal.mistral.ai/terms/privacy-policy",
+          "resumen": "Mistral es una empresa francesa y trata tus datos personales para dar el servicio. La política dice que los modelos se entrenan con datos públicos de internet de terceros. También menciona que puedes desactivar el uso de parte de tu IP y controlar la función de memoria o base de conocimiento.",
+          "puntos": [
+            "Mistral AI es una empresa francesa con sede en París.",
+            "Los modelos se entrenan con datos públicos de internet de terceros, que pueden contener datos personales.",
+            "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias.",
+            "Puedes apagar la función de memoria o base de conocimiento y borrar o editar lo que guarda.",
+            "La política no dice claramente si se entrenan los modelos con tus conversaciones ni si se puede desactivar ese entrenamiento."
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://mistral.ai/products/le-chat",
+          "puntos": [
+            "Escribir, probar y desplegar código",
+            "Investigar en web y documentos internos",
+            "Conectar con más de 100 herramientas"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa",
+          "planes": {
+            "gratis": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa",
+            "pro": "$14.99\n/mo\nExcluding taxes",
+            "team": "$24.99\n/user/mo\nExcluding taxes"
+          }
+        },
+        "plan_gratis": "Yes, Mistral’s Free plan provides limited access to Vibe",
+        "ofertas": {
+          "precioespecialparaestudiantes": "Verified students can get Mistral Pro for $5.99 / month (normally $14.99)."
+        },
+        "privacidad": "Our artificial intelligence models are trained on data that is publicly available on the Internet by third parties"
+      }
+    },
+    "meta-ai": {
+      "datos": {
+        "slug": "meta-ai",
+        "nombre": "Meta AI",
+        "empresa": "Meta",
+        "web": "https://www.meta.ai",
+        "orden": 8,
+        "descripcion": "La IA de Meta, la que aparece dentro de WhatsApp, Instagram y Facebook.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://about.fb.com/news/2026/09/introducing-meta-one/",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "Uso normal de Meta AI gratis."
+            },
+            {
+              "nombre": "Meta One Core",
+              "precio_mes": 7.99,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Incluye más uso de IA y las funciones de Instagram Plus, WhatsApp Plus y Facebook Plus."
+            },
+            {
+              "nombre": "Meta One Premium",
+              "precio_mes": 19.99,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Todo lo de Core, con más espacio para crear contenido con Meta AI."
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://about.fb.com/news/2026/09/introducing-meta-one/",
+          "resumen": "Meta AI se puede usar gratis en el día a día. Los planes de pago Meta One Core y Premium añaden más uso de IA y funciones extra.",
+          "limites": [
+            "El uso normal de Meta AI es gratis.",
+            "Los planes de pago dan más generación de imágenes y vídeos con Meta AI.",
+            "Los planes de pago incluyen también funciones de Instagram, WhatsApp y Facebook."
+          ]
+        },
+        "ofertas": [],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.facebook.com/privacy/policy/",
+          "resumen": "Meta usa la información que recoge para personalizar y mejorar sus productos, incluida Meta AI. La política no detalla en este texto si se puede desactivar el entrenamiento con conversaciones.",
+          "puntos": [
+            "Meta dice que no vende tu información a nadie.",
+            "La información se usa para personalizar funciones como Meta AI.",
+            "La política indica que puedes gestionar tu información en los ajustes de los productos de Meta."
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.meta.ai/",
+          "puntos": [
+            "Generar imágenes conversando",
+            "Editar fotos pidiéndolo o dibujando",
+            "Investigar temas y crear informes citados"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "Core ($7.99/mo): Restyle more Stories on Instagram, use voice effects and creative tools more often, and generate more images and videos with Meta AI.",
+          "planes": {
+            "gratis": "free\n.\nToday, we’re introducing Meta One: a new subscription service that brings more value to the apps and experiences billions of people already use — with plans for individuals, creators, and businesses.",
+            "metaonecore": "$7.99\na month for individual bundles, and $14.99 a month for creator and business bundles.",
+            "metaonepremium": "$19.99\n/mo): Everything in Core, with the most room to create content with Meta AI and across our family of apps."
+          }
+        },
+        "plan_gratis": "The core experience across our apps and Meta AI will stay free.",
+        "ofertas": {},
+        "privacidad": "We use information we have to provide and improve our Products."
+      }
+    },
+    "qwen": {
+      "datos": {
+        "slug": "qwen",
+        "nombre": "Qwen",
+        "empresa": "Alibaba",
+        "web": "https://chat.qwen.ai",
+        "orden": 9,
+        "descripcion": "La IA de Alibaba, con modelos abiertos muy usados para programar y para instalar en tu ordenador.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://qwen.ai/",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null,
+              "nota": "La web oficial dice que Qwen es gratis para todos."
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://qwen.ai/",
+          "resumen": "Qwen es un asistente de IA gratuito y abierto a todo el mundo, según su página oficial.",
+          "limites": []
+        },
+        "ofertas": [],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://qwen.ai/privacypolicy",
+          "resumen": "Qwen puede usar tus conversaciones y comentarios, pero solo después de quitar los datos que te identifican, para entrenar y mejorar sus modelos.",
+          "puntos": [
+            "Puede usar contenido y comentarios anonimizados para entrenar sus modelos de IA.",
+            "Recoge lo que escribes y subes: textos, archivos, imágenes, audio y vídeo.",
+            "Recoge datos del dispositivo, registros de uso y cookies.",
+            "El responsable del servicio es una empresa registrada en Singapur (NTH POWER GLOBAL TECH SINGAPORE PTE. LTD.).",
+            "Puedes escribir a privacy@qwen.com para preguntas sobre tus datos."
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://qwen.ai/",
+          "puntos": [
+            "Crear y editar imágenes",
+            "Investigar y resumir en varios pasos",
+            "Crear webs describiendo lo que quieres"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
+          "planes": {
+            "gratis": "free\nto use, open to all, and ready to help with creativity, collaboration, and endless possibilities."
+          }
+        },
+        "plan_gratis": "It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
+        "ofertas": {},
+        "privacidad": "We may use de-identified user content and feedback data to train and improve the accuracy, performance, and quality of our AI models and services."
+      }
+    },
+    "kimi": {
+      "datos": {
+        "slug": "kimi",
+        "nombre": "Kimi",
+        "empresa": "Moonshot AI",
+        "web": "https://www.kimi.com",
+        "orden": 10,
+        "descripcion": "IA china de Moonshot AI, conocida por manejar textos muy largos y por sus agentes.",
+        "verificado": true,
+        "precios": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.kimi.ai/membership/pricing",
+          "planes": [
+            {
+              "nombre": "Gratis",
+              "precio_mes": 0,
+              "moneda": null,
+              "impuestos_incluidos": null
+            },
+            {
+              "nombre": "Plus",
+              "precio_mes": 19,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Pagando el año entero: 180 USD al año (15 USD/mes equivalente)"
+            },
+            {
+              "nombre": "Pro",
+              "precio_mes": 39,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Pagando el año entero: 372 USD al año (31 USD/mes equivalente)"
+            },
+            {
+              "nombre": "Max",
+              "precio_mes": 99,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Pagando el año entero: 948 USD al año (79 USD/mes equivalente)"
+            },
+            {
+              "nombre": "Ultra",
+              "precio_mes": 199,
+              "moneda": "USD",
+              "impuestos_incluidos": null,
+              "nota": "Pagando el año entero: 1.908 USD al año (159 USD/mes equivalente)"
+            }
+          ]
+        },
+        "plan_gratis": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.kimi.ai/membership/pricing",
+          "resumen": "Tiene un plan Gratis sin coste.",
+          "limites": []
+        },
+        "ofertas": [
+          {
+            "titulo": "Ahorra hasta 480 $ al año pagando el año entero",
+            "detalle": "La página anuncia que pagando el año entero puedes ahorrar hasta 480 $ al año.",
+            "hasta": null,
+            "enlace": "https://www.kimi.ai/membership/pricing",
+            "afiliado": false
+          }
+        ],
+        "privacidad": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
+          "resumen": "Kimi dice que puede usar lo que escribes y generas para entrenar y mejorar sus modelos de IA. También dice que cumple el RGPD europeo.",
+          "puntos": [
+            "Usa tus mensajes, archivos, imágenes y audios para entrenar y mejorar sus modelos de IA",
+            "La base legal puede ser el interés legítimo o tu consentimiento, según el país",
+            "Cumple el Reglamento General de Protección de Datos (RGPD) de la Unión Europea y el Reino Unido",
+            "Puede recoger datos de ubicación aproximada a partir de tu dirección IP",
+            "Usa cookies; algunas necesitan tu consentimiento"
+          ]
+        },
+        "historico_precios": [],
+        "especialidades": {
+          "actualizado": "2026-12-01",
+          "fuente": "https://www.moonshot.ai/",
+          "puntos": [
+            "Programar código de largo alcance",
+            "Analizar datos y crear hojas y diapositivas",
+            "Investigar temas financieros complejos"
+          ]
+        }
+      },
+      "citas": {
+        "precios": {
+          "general": "Free $0\nPlus\n$180 / year",
+          "planes": {
+            "gratis": "Free $0\nPlus\n$180 / year",
+            "plus": "$19\nBilled annually $180",
+            "pro": "$39\nBilled annually $372",
+            "max": "$99\nBilled annually $948",
+            "ultra": "$199\nBilled annually $1,908"
+          }
+        },
+        "plan_gratis": "Free $0\nPlus\n$180 / year",
+        "ofertas": {
+          "ahorrahasta480alanopagandoelanoentero": "Save up to $480"
+        },
+        "privacidad": "We process this information to provide and improve the Services, including training and optimizing our artificial intelligence (“AI”) models."
+      }
+    }
+  }
+}
