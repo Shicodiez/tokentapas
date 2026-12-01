@@ -1,57 +1,51 @@
 {
+  "version": 2,
+  "actualizado": "2026-12-01",
+  "nota": "Novedades y trucos solo desde RSS/Atom oficiales, API de GitHub, API de Hacker News y support.google.com. Nunca se abren páginas de las compañías.",
   "chatgpt": {
     "nombre": "ChatGPT",
     "empresa": "OpenAI",
     "hosts": ["openai.com", "chatgpt.com"],
-    "novedades": ["https://openai.com/news/"],
+    "feeds": [{ "url": "https://openai.com/news/rss.xml", "nombre": "OpenAI News (RSS)" }],
     "trucos": {
-      "paginas": [
-        "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
-        "https://help.openai.com/en/articles/8554407-gpts-in-chatgpt",
-        "https://help.openai.com/en/articles/8554397-creating-a-gpt"
-      ],
-      "repos": ["openai/openai-cookbook"]
+      "paginas": [],
+      "repos": ["openai/openai-cookbook"],
+      "rss": true
     },
     "github": {
       "org": "openai",
       "repos": [
         { "repo": "openai/gpt-oss", "tipo": "modelo" },
-        { "repo": "openai/openai-python", "tipo": "herramienta" }
+        { "repo": "openai/openai-cookbook", "tipo": "herramienta" }
       ]
     }
   },
   "claude": {
     "nombre": "Claude",
     "empresa": "Anthropic",
-    "hosts": ["anthropic.com", "claude.com", "claude.ai"],
-    "novedades": ["https://www.anthropic.com/news"],
+    "hosts": ["anthropic.com", "claude.com"],
+    "feeds": [],
     "trucos": {
-      "paginas": [
-        "https://support.claude.com/en/articles/12512176-what-are-skills",
-        "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
-        "https://support.claude.com/en/articles/9517075-what-are-projects"
-      ],
-      "repos": ["anthropics/claude-cookbooks"]
+      "paginas": [],
+      "repos": ["anthropics/claude-cookbooks"],
+      "rss": false
     },
     "github": {
       "org": "anthropics",
-      "repos": [{ "repo": "anthropics/claude-code", "tipo": "herramienta" }]
+      "repos": [
+        { "repo": "anthropics/claude-cookbooks", "tipo": "herramienta" },
+        { "repo": "anthropics/claude-code", "tipo": "herramienta" }
+      ]
     }
   },
   "gemini": {
     "nombre": "Gemini",
     "empresa": "Google",
-    "hosts": [
-      "blog.google",
-      "google.com",
-      "gemini.google",
-      "gemini.google.com",
-      "one.google.com",
-      "support.google.com",
-      "policies.google.com",
-      "deepmind.google"
+    "hosts": ["blog.google", "gemini.google", "gemini.google.com", "support.google.com"],
+    "feeds": [
+      { "url": "https://blog.google/products/gemini/rss/", "nombre": "Google Gemini Blog (RSS)" },
+      { "url": "https://blog.google/rss/", "nombre": "Google Blog (RSS)" }
     ],
-    "novedades": ["https://blog.google/products/gemini/"],
     "trucos": {
       "paginas": [
         "https://support.google.com/gemini/answer/16972047?hl=en",
@@ -60,126 +54,99 @@
         "https://support.google.com/gemini/answer/15274899?hl=en",
         "https://support.google.com/gemini/answer/14286560?hl=en"
       ],
-      "repos": ["google-gemini/cookbook"]
+      "repos": ["google-gemini/cookbook"],
+      "rss": true
     },
     "github": {
       "org": "google-gemini",
-      "repos": [{ "repo": "google-gemini/gemini-cli", "tipo": "herramienta" }]
+      "repos": [{ "repo": "google-gemini/cookbook", "tipo": "herramienta" }]
     }
   },
   "copilot": {
     "nombre": "Copilot",
     "empresa": "Microsoft",
-    "hosts": [
-      "microsoft.com",
-      "copilot.microsoft.com",
-      "blogs.microsoft.com",
-      "techcommunity.microsoft.com",
-      "support.microsoft.com"
-    ],
-    "novedades": ["https://www.microsoft.com/en-us/microsoft-copilot/blog/"],
+    "hosts": ["microsoft.com", "copilot.microsoft.com"],
+    "feeds": [{ "url": "https://blogs.microsoft.com/feed/", "nombre": "Microsoft Blog (RSS general)" }],
     "trucos": {
-      "paginas": [
-        "https://support.microsoft.com/en-us/microsoft-365-copilot/what-is-microsoft-copilot-app",
-        "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-chat",
-        "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-agents-in-the-microsoft-365-copilot-app",
-        "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks",
-        "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-the-microsoft-365-copilot-mobile-app",
-        "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app"
-      ],
-      "repos": []
+      "paginas": [],
+      "repos": ["microsoft/vscode-copilot-chat"],
+      "rss": true
     },
     "github": {
       "org": "microsoft",
-      "repos": [
-        { "repo": "microsoft/vscode-copilot-chat", "tipo": "herramienta" },
-        { "repo": "microsoft/vscode-copilot-release", "tipo": "herramienta" }
-      ]
+      "repos": [{ "repo": "microsoft/vscode-copilot-chat", "tipo": "herramienta" }]
     }
   },
   "grok": {
     "nombre": "Grok",
     "empresa": "xAI",
-    "hosts": ["x.ai", "grok.com", "x.com", "spacexsi.com"],
-    "novedades": ["https://x.ai/news"],
+    "hosts": ["x.ai", "grok.com"],
+    "feeds": [],
     "trucos": {
-      "paginas": ["https://x.ai/grok", "https://grok.com/"],
-      "repos": ["xai-org/xai-cookbook"]
+      "paginas": [],
+      "repos": ["xai-org/xai-cookbook"],
+      "rss": false
     },
     "github": {
       "org": "xai-org",
-      "repos": [
-        { "repo": "xai-org/grok-1", "tipo": "modelo" },
-        { "repo": "xai-org/xai-sdk-python", "tipo": "herramienta" }
-      ]
+      "repos": [{ "repo": "xai-org/xai-cookbook", "tipo": "herramienta" }]
     }
   },
   "deepseek": {
     "nombre": "DeepSeek",
     "empresa": "DeepSeek",
-    "hosts": ["deepseek.com", "api-docs.deepseek.com", "cdn.deepseek.com"],
-    "novedades": ["https://www.deepseek.com/en/news"],
+    "hosts": ["deepseek.com"],
+    "feeds": [],
     "trucos": {
-      "paginas": ["https://www.deepseek.com/en/", "https://www.deepseek.com/en/news/"],
-      "repos": ["deepseek-ai/awesome-deepseek-integration"]
+      "paginas": [],
+      "repos": ["deepseek-ai/DeepSeek-V3"],
+      "rss": false
     },
     "github": {
       "org": "deepseek-ai",
-      "repos": [
-        { "repo": "deepseek-ai/DeepSeek-V3", "tipo": "modelo" },
-        { "repo": "deepseek-ai/DeepSeek-R1", "tipo": "modelo" }
-      ]
+      "repos": [{ "repo": "deepseek-ai/DeepSeek-V3", "tipo": "modelo" }]
     }
   },
   "mistral": {
-    "nombre": "Mistral (Le Chat)",
+    "nombre": "Mistral Vibe",
     "empresa": "Mistral AI",
-    "hosts": ["mistral.ai", "legal.mistral.ai", "docs.mistral.ai"],
-    "novedades": ["https://mistral.ai/news"],
+    "hosts": ["mistral.ai"],
+    "feeds": [{ "url": "https://mistral.ai/rss.xml", "nombre": "Mistral AI News (RSS)" }],
     "trucos": {
-      "paginas": ["https://help.mistral.ai/en/", "https://mistral.ai/products/vibe/"],
-      "repos": ["mistralai/cookbook"]
+      "paginas": [],
+      "repos": ["mistralai/cookbook"],
+      "rss": true
     },
     "github": {
       "org": "mistralai",
-      "repos": [
-        { "repo": "mistralai/mistral-inference", "tipo": "modelo" },
-        { "repo": "mistralai/mistral-common", "tipo": "herramienta" }
-      ]
+      "repos": [{ "repo": "mistralai/cookbook", "tipo": "herramienta" }]
     }
   },
   "meta-ai": {
     "nombre": "Meta AI",
     "empresa": "Meta",
-    "hosts": ["ai.meta.com", "meta.ai", "about.fb.com", "about.meta.com", "facebook.com", "fb.com"],
-    "novedades": ["https://ai.meta.com/blog/"],
-    "trucos": {
-      "paginas": ["https://www.meta.ai/", "https://ai.meta.com/blog/"],
-      "repos": ["meta-llama/llama-cookbook"]
-    },
+    "hosts": [],
+    "feeds": [],
+    "trucos": { "paginas": [], "repos": [], "rss": false },
     "github": {
       "org": "meta-llama",
-      "repos": [
-        { "repo": "meta-llama/llama-models", "tipo": "modelo" },
-        { "repo": "meta-llama/llama3", "tipo": "modelo" },
-        { "repo": "facebookresearch/llama", "tipo": "modelo" }
-      ]
+      "repos": [{ "repo": "meta-llama/llama-cookbook", "tipo": "herramienta" }]
     }
   },
   "qwen": {
     "nombre": "Qwen",
     "empresa": "Alibaba",
-    "hosts": ["qwen.ai", "chat.qwen.ai", "qwenlm.github.io", "alibabacloud.com"],
-    "novedades": ["https://qwen.ai/blog"],
+    "hosts": ["qwen.ai", "qwenlm.github.io"],
+    "feeds": [{ "url": "https://qwenlm.github.io/blog/index.xml", "nombre": "Qwen Blog (RSS)" }],
     "trucos": {
-      "paginas": ["https://qwen.ai/", "https://qwenlm.github.io/blog/"],
-      "repos": ["QwenLM/Qwen-Agent"]
+      "paginas": [],
+      "repos": ["QwenLM/Qwen-Agent"],
+      "rss": true
     },
     "github": {
       "org": "QwenLM",
       "repos": [
         { "repo": "QwenLM/Qwen3", "tipo": "modelo" },
-        { "repo": "QwenLM/Qwen2.5", "tipo": "modelo" },
         { "repo": "QwenLM/Qwen-Agent", "tipo": "herramienta" }
       ]
     }
@@ -187,18 +154,16 @@
   "kimi": {
     "nombre": "Kimi",
     "empresa": "Moonshot AI",
-    "hosts": ["kimi.ai", "kimi.com", "moonshot.ai", "platform.moonshot.ai"],
-    "novedades": ["https://www.moonshot.ai/blog"],
+    "hosts": ["kimi.ai", "kimi.com"],
+    "feeds": [],
     "trucos": {
-      "paginas": ["https://www.kimi.com/help", "https://www.moonshot.ai/"],
-      "repos": ["MoonshotAI/kimi-cli"]
+      "paginas": [],
+      "repos": ["MoonshotAI/kimi-cli"],
+      "rss": false
     },
     "github": {
       "org": "MoonshotAI",
-      "repos": [
-        { "repo": "MoonshotAI/Kimi-K2", "tipo": "modelo" },
-        { "repo": "MoonshotAI/Kimi-VL", "tipo": "modelo" }
-      ]
+      "repos": [{ "repo": "MoonshotAI/kimi-cli", "tipo": "herramienta" }]
     }
   }
 }

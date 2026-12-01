@@ -14,6 +14,7 @@ import {
   proximaEjecucion,
 } from './lib/comun.mjs';
 import { parsearBorrador, revisarBorrador } from './lib/revisar.mjs';
+import { revisarGuia } from './lib/guias.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -22,6 +23,11 @@ const RAIZ = process.env.TOKENTAPAS_RAIZ
 const DIR_BORRADORES = process.env.REVISOR_BORRADORES
   ? path.resolve(process.env.REVISOR_BORRADORES)
   : path.join(RAIZ, 'agentes', 'borradores', 'novedades');
+const DIR_GUIAS = process.env.REVISOR_GUIAS
+  ? path.resolve(process.env.REVISOR_GUIAS)
+  : path.join(RAIZ, 'agentes', 'borradores', 'guias');
+const DIR_ESTADO_GUIAS = path.join(AQUI, 'estado', 'guias');
+const DIR_RESULTADOS = path.join(RAIZ, 'data', 'resultados');
 const DIR_ESTADO = process.env.REVISOR_ESTADO
   ? path.resolve(process.env.REVISOR_ESTADO)
   : path.join(AQUI, 'estado');
@@ -81,6 +87,9 @@ function registroBase(hoy, solo) {
     revisados: [],
     aprobados: 0,
     rechazados: 0,
+    guias_revisadas: 0,
+    guias_aprobadas: 0,
+    guias_rechazadas: 0,
     instrucciones: 0,
     segunda_opinion: { disponibles: 0, rechazos: 0, no_disponible: 0 },
     resumen: '',
@@ -282,11 +291,57 @@ async function main() {
     console.log(`  ${resultado.estado}${detalle}`);
   }
 
+  let guiasPendientes = [];
+  try {
+    guiasPendientes = (await readdir(DIR_GUIAS)).filter((f) => f.endsWith('.json')).sort();
+  } catch {
+    guiasPendientes = [];
+  }
+  if (solo) guiasPendientes = guiasPendientes.filter((f) => f.includes(solo));
+
+  for (const fichero of guiasPendientes) {
+    const ruta = path.join(DIR_GUIAS, fichero);
+    const crudo = await readFile(ruta, 'utf8').catch(() => null);
+    if (crudo === null) continue;
+    const huella = hash(crudo);
+    const anterior = await leerJson(path.join(DIR_ESTADO_GUIAS, fichero), null);
+    if (anterior?.hash === huella && anterior?.estado) continue;
+
+    const guia = await leerJson(ruta, null);
+    const tarea = guia?.tarea ?? path.basename(fichero, '.json');
+    const resultado = await leerJson(path.join(DIR_RESULTADOS, `${tarea}.json`), null);
+    console.log(`[revisor] guía ${tarea}`);
+    const revision = revisarGuia({ guia, resultado, hoy });
+    const estado = {
+      agente: 'revisor',
+      version: 1,
+      archivo: fichero,
+      hash: huella,
+      revisado: fechaHoraMadrid(),
+      tarea,
+      estado: revision.estado,
+      motivos: revision.motivos,
+      comprobacion: revision.comprobacion,
+    };
+    await escribirJson(path.join(DIR_ESTADO_GUIAS, fichero), estado);
+    registro.guias_revisadas += 1;
+    if (revision.estado === 'aprobado') registro.guias_aprobadas += 1;
+    else registro.guias_rechazadas += 1;
+    console.log(`  guía ${revision.estado}${revision.motivos.length ? ` — ${revision.motivos.slice(0, 2).join('; ')}` : ''}`);
+  }
+
   if (registro.revisados.length === 0) {
-    registro.resumen = pendientes.length === 0 ? 'No había borradores nuevos que revisar.' : 'No se ha podido revisar ningún borrador.';
+    registro.resumen = pendientes.length === 0
+      ? (registro.guias_revisadas > 0
+          ? `No había borradores nuevos. Guías: ${registro.guias_aprobadas} aprobadas y ${registro.guias_rechazadas} rechazadas.`
+          : 'No había borradores nuevos que revisar.')
+      : 'No se ha podido revisar ningún borrador.';
   } else {
     const seg = registro.segunda_opinion;
-    registro.resumen = `Ha revisado ${registro.revisados.length} ${registro.revisados.length === 1 ? 'borrador' : 'borradores'}: ${registro.aprobados} aprobados, ${registro.rechazados} rechazados. Segunda opinión: ${seg.rechazos} rechazos de ${seg.disponibles} consultas${seg.no_disponible ? `, ${seg.no_disponible} sin respuesta` : ''}.`;
+    const guias = registro.guias_revisadas > 0
+      ? ` Guías: ${registro.guias_aprobadas} aprobadas y ${registro.guias_rechazadas} rechazadas.`
+      : '';
+    registro.resumen = `Ha revisado ${registro.revisados.length} ${registro.revisados.length === 1 ? 'borrador' : 'borradores'}: ${registro.aprobados} aprobados, ${registro.rechazados} rechazados. Segunda opinión: ${seg.rechazos} rechazos de ${seg.disponibles} consultas${seg.no_disponible ? `, ${seg.no_disponible} sin respuesta` : ''}.${guias}`;
   }
 
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);

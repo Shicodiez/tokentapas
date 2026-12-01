@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "url": "https://epoch.ai/data",
+  "url_zip": "https://epoch.ai/data/benchmark_data.zip",
+  "licencia_esperada": "CC BY 4.0",
+  "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
+  "nota": "Solo se usan benchmarks que Epoch AI publica en su paquete benchmark_data.zip bajo CC BY 4.0. Si el README del paquete deja de citar esa licencia, no se publica nada de Epoch.",
+  "benchmarks": {
+    "math_level_5": {
+      "nombre": "MATH Level 5",
+      "archivo": "math_level_5.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "otis_mock_aime_2024_2025": {
+      "nombre": "OTIS Mock AIME 2024-2025",
+      "archivo": "otis_mock_aime_2024_2025.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "frontiermath_tiers_1_3_v2": {
+      "nombre": "FrontierMath Tiers 1-3",
+      "archivo": "frontiermath_tiers_1_3_v2.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "frontiermath_tier_4_v2": {
+      "nombre": "FrontierMath Tier 4",
+      "archivo": "frontiermath_tier_4_v2.csv",
+      "tarea": "mates-y-deberes",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "gpqa_diamond": {
+      "nombre": "GPQA Diamond",
+      "archivo": "gpqa_diamond.csv",
+      "tarea": "ciencia-e-historia",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "swe_bench_verified": {
+      "nombre": "SWE-bench Verified",
+      "archivo": "swe_bench_verified.csv",
+      "tarea": "programar",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "aider_polyglot_external": {
+      "nombre": "Aider Polyglot",
+      "archivo": "aider_polyglot_external.csv",
+      "tarea": "programar",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "scicode_external": {
+      "nombre": "SciCode",
+      "archivo": "scicode_external.csv",
+      "tarea": "programar",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    },
+    "terminalbench_external": {
+      "nombre": "TerminalBench",
+      "archivo": "terminalbench_external.csv",
+      "tarea": "programar",
+      "licencia": "CC BY 4.0",
+      "columna": "Best score (across scorers)"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-01",
+  "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre.",
+  "destinos": [
+    {
+      "host": "huggingface.co",
+      "subdominios": true,
+      "motivo": "LMArena: dataset público lmarena-ai/leaderboard-dataset (CC BY 4.0), API de datasets, parquet y datasets-server.",
+      "rutas": [
+        "/datasets/lmarena-ai/**",
+        "/api/datasets/lmarena-ai/**",
+        "/rows",
+        "/filter",
+        "/size",
+        "/first-rows",
+        "/splits",
+        "/parquet"
+      ]
+    },
+    {
+      "host": "epoch.ai",
+      "motivo": "Epoch AI: descargas CSV/ZIP de benchmarks (CC BY 4.0).",
+      "rutas": ["/data/**", "/api/**"]
+    },
+    {
+      "host": "openrouter.ai",
+      "motivo": "OpenRouter Data API: ranking público de modelos (CC BY 4.0).",
+      "rutas": [
+        "/api/frontend/v1/public/stats/rankings/**",
+        "/api/v1/**"
+      ]
+    },
+    {
+      "host": "models.dev",
+      "motivo": "models.dev: base de datos abierta de modelos (MIT).",
+      "rutas": ["/api.json"]
+    },
+    {
+      "host": "api.github.com",
+      "motivo": "API oficial de GitHub: lanzamientos y README de repos oficiales de las compañías.",
+      "rutas": ["/**"]
+    },
+    {
+      "host": "hn.algolia.com",
+      "motivo": "API de Hacker News (solo ideas para trucos).",
+      "rutas": ["/api/**"]
+    },
+    {
+      "host": "hacker-news.firebaseio.com",
+      "motivo": "API oficial de Hacker News (solo ideas para trucos).",
+      "rutas": ["/**"]
+    },
+    {
+      "host": "support.google.com",
+      "motivo": "Único centro de ayuda permitido: Google solo pide respetar robots.txt.",
+      "rutas": ["/**"]
+    },
+    {
+      "host": "openai.com",
+      "motivo": "RSS/Atom oficial de OpenAI (hecho para programas). Solo el feed, no páginas.",
+      "rutas": ["/news/rss.xml", "/news/rss"]
+    },
+    {
+      "host": "blog.google",
+      "motivo": "RSS/Atom oficial de Google (hecho para programas). Solo los feeds, no páginas.",
+      "rutas": ["/products/gemini/rss/", "/rss/"]
+    },
+    {
+      "host": "blogs.microsoft.com",
+      "motivo": "RSS/Atom oficial de Microsoft (hecho para programas). Solo el feed, no páginas.",
+      "rutas": ["/feed/", "/feed"]
+    },
+    {
+      "host": "mistral.ai",
+      "motivo": "RSS/Atom oficial de Mistral AI (hecho para programas). Solo el feed, no páginas.",
+      "rutas": ["/rss.xml", "/rss"]
+    },
+    {
+      "host": "qwenlm.github.io",
+      "motivo": "RSS/Atom oficial del blog de Qwen (hecho para programas). Solo el feed, no páginas.",
+      "rutas": ["/blog/index.xml", "/blog/feed.xml"]
+    }
+  ],
+  "prohibidos": [
+    { "host": "meta.ai", "motivo": "Meta prohíbe la recogida automática sin permiso escrito. Meta AI se rellena a mano." },
+    { "host": "meta.com", "motivo": "Dominio de Meta: prohibido por condiciones de uso." },
+    { "host": "facebook.com", "motivo": "Dominio de Meta: prohibido por condiciones de uso." },
+    { "host": "fb.com", "motivo": "Dominio de Meta: prohibido por condiciones de uso." },
+    { "host": "about.fb.com", "motivo": "Dominio de Meta: prohibido por condiciones de uso." },
+    { "host": "ai.meta.com", "motivo": "Dominio de Meta: prohibido por condiciones de uso." },
+    { "host": "about.meta.com", "motivo": "Dominio de Meta: prohibido por condiciones de uso." },
+    { "host": "x.com", "motivo": "X bloquea a los robots. Prohibido." },
+    { "host": "twitter.com", "motivo": "X/Twitter bloquea a los robots. Prohibido." },
+    { "host": "reddit.com", "motivo": "Reddit prohíbe robots sin acuerdo. Prohibido." },
+    { "host": "redd.it", "motivo": "Reddit prohíbe robots sin acuerdo. Prohibido." }
+  ]
+}

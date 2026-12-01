@@ -1,7 +1,6 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cerrarNavegador } from '../explorador/lib/paginas.mjs';
 import {
   esFecha,
   escribirJson,
@@ -18,7 +17,8 @@ import {
   leerSnapshot,
   snapshotDe,
 } from './lib/cambios.mjs';
-import { abrir as abrirPagina, recolectarBlog, recolectarGithub } from './lib/noticias.mjs';
+import { abrir as abrirPagina, recolectarGithub, recolectarRss } from './lib/noticias.mjs';
+import { generarGuias } from './lib/guias.mjs';
 import { candidatoUtil, ordenarCandidatos } from './lib/ranking.mjs';
 import { ejecutarTrucos } from './lib/trucos.mjs';
 import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
@@ -78,7 +78,7 @@ const trucoUrl = (valorArg('truco-url') ?? process.env.REDACTOR_TRUCO_URL ?? '')
 const trucoIa = (valorArg('truco-ia') ?? process.env.REDACTOR_TRUCO_IA ?? '').trim() || null;
 const trucosBuild = process.env.REDACTOR_TRUCOS_BUILD !== '0';
 const sinRobots = args.includes('--sin-robots') || process.env.REDACTOR_SIN_ROBOTS === '1';
-const sinBlog = args.includes('--sin-blog') || process.env.REDACTOR_SIN_BLOG === '1';
+const sinRss = args.includes('--sin-rss') || args.includes('--sin-blog') || process.env.REDACTOR_SIN_RSS === '1' || process.env.REDACTOR_SIN_BLOG === '1';
 const sinGithub = args.includes('--sin-github') || process.env.REDACTOR_SIN_GITHUB === '1';
 const actualizarPanel = process.env.REDACTOR_CONTROL !== '0';
 const presupuestoMin = Number.parseInt(process.env.REDACTOR_PRESUPUESTO_MIN ?? '45', 10);
@@ -126,6 +126,7 @@ function registroBase(hoy) {
     borradores: [],
     descartados: [],
     trucos: null,
+    guias: null,
     avisos: [],
     snapshot: { anterior: null, guardado: false, fecha: hoy },
     resumen: '',
@@ -289,6 +290,11 @@ async function main() {
     }
     const trucos = await correrTrucos({ hoy, ias, fuentes });
     aplicarTrucos(registro, trucos);
+    try {
+      registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
+    } catch (error) {
+      registro.guias = { generadas: [], omitidas: [], motivo: `error: ${error.message}` };
+    }
     registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
     await escribirJson(FICHERO_REGISTRO, registro);
     if (actualizarPanel) {
@@ -345,11 +351,11 @@ async function main() {
     const cfg = configDe(fuentes, ia.slug);
     if (!cfg) continue;
 
-    if (!sinBlog) {
-      console.log(`[redactor] Blog oficial de ${ia.nombre}`);
-      const blog = await recolectarBlog({ ia, cfg, hoy, deadline });
-      itemsExternos.push(...blog.items);
-      for (const f of blog.fuentes) fuentesRevisadas.push({ ia: ia.slug, nombre: ia.nombre, ...f });
+    if (!sinRss) {
+      console.log(`[redactor] RSS oficial de ${ia.nombre}`);
+      const rss = await recolectarRss({ ia, cfg, hoy, deadline });
+      itemsExternos.push(...rss.items);
+      for (const f of rss.fuentes) fuentesRevisadas.push({ ia: ia.slug, nombre: ia.nombre, ...f });
     }
 
     if (!sinGithub && Date.now() <= deadline) {
@@ -455,6 +461,11 @@ async function main() {
   }
 
   const trucos = await correrTrucos({ hoy, ias, fuentes });
+  try {
+    registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
+  } catch (error) {
+    registro.guias = { generadas: [], omitidas: [], motivo: `error: ${error.message}` };
+  }
 
   const fuentesOk = fuentesRevisadas.filter((f) => f.ok).length;
   const totalFuentes = fuentesRevisadas.length;
@@ -507,7 +518,5 @@ main()
   .catch((error) => {
     console.error('[redactor] Error grave:', error);
     process.exitCode = 1;
-  })
-  .finally(async () => {
-    await cerrarNavegador();
   });
+

@@ -57,7 +57,7 @@ export function construirUsuario(candidato, hoy, feedback = []) {
     `IA: ${candidato.nombre} (${candidato.empresa})`,
     `Fecha de hoy: ${hoy}`,
     `Tipo sugerido: ${candidato.tipo}`,
-    `Origen: ${candidato.origen === 'robot' ? 'cambio detectado por los robots en la ficha' : candidato.origen === 'github' ? 'lanzamiento oficial en GitHub' : 'blog oficial'}`,
+    `Origen: ${candidato.origen === 'robot' ? 'cambio detectado por los robots en la ficha' : candidato.origen === 'github' ? 'lanzamiento oficial en GitHub' : candidato.origen === 'rss' ? 'RSS/Atom oficial de la compañía' : 'fuente oficial'}`,
     `Título de la fuente: ${candidato.titulo ?? ''}`,
     '',
     'FUENTES OFICIALES (usa solo estas en el campo "fuente"):',
@@ -433,6 +433,15 @@ export async function escribirBorrador({ candidato, resultado, hoy, dir }) {
     '',
   ].join('\n');
 
+  const verificacion = [];
+  if (candidato.origen === 'rss' && candidato.feed) {
+    verificacion.push({ tipo: 'rss', url: candidato.feed, enlace: urls[0] ?? null });
+  } else if (candidato.origen === 'github' && candidato.api) {
+    verificacion.push({ tipo: 'github', url: candidato.api, enlace: urls[0] ?? null });
+  } else {
+    verificacion.push({ tipo: 'web', url: urls[0] ?? null, enlace: urls[0] ?? null });
+  }
+
   const citasJson = {
     titulo: resultado.titulo,
     fecha: hoy,
@@ -440,6 +449,7 @@ export async function escribirBorrador({ candidato, resultado, hoy, dir }) {
     tipo: resultado.tipo,
     fuentes: urls,
     origen: candidato.origen,
+    fuentes_verificacion: verificacion,
     citas: resultado.citas,
     comprobacion: resultado.comprobacion,
     datos_comprobados: candidato.datos ?? null,

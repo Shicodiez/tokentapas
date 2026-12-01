@@ -1,10 +1,4 @@
-const UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
-
-const CABECERAS = {
-  'User-Agent': UA,
-  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-};
+import { pedir } from '../../comun/red.mjs';
 
 const ENTIDADES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', euro: '€',
@@ -15,7 +9,7 @@ const ENTIDADES = {
 };
 
 export function decodificar(texto) {
-  return texto.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (todo, clave) => {
+  return String(texto ?? '').replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (todo, clave) => {
     if (clave[0] === '#') {
       const esHex = clave[1] === 'x' || clave[1] === 'X';
       const num = Number.parseInt(esHex ? clave.slice(2) : clave.slice(1), esHex ? 16 : 10);
@@ -34,7 +28,7 @@ export function decodificar(texto) {
 }
 
 export function htmlATexto(html) {
-  let s = html
+  let s = String(html ?? '')
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, ' ')
@@ -70,7 +64,7 @@ export function extraerEnlaces(html, base) {
   const enlaces = [];
   const re = /<a\b[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let m;
-  while ((m = re.exec(html)) !== null) {
+  while ((m = re.exec(String(html ?? ''))) !== null) {
     const href = m[1].trim();
     if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(href)) continue;
     let url;
@@ -100,162 +94,33 @@ export function hostPermitido(url, hosts) {
   });
 }
 
-let navegador = null;
-let avisoNavegador = false;
-
-async function obtenerNavegador() {
-  if (navegador) return navegador;
-  try {
-    const { chromium } = await import('playwright');
-    navegador = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-    return navegador;
-  } catch (error) {
-    if (!avisoNavegador) {
-      avisoNavegador = true;
-      console.warn('[explorador] No hay navegador (Playwright):', error.message);
-    }
-    return null;
+export async function cargarPagina(url) {
+  const r = await pedir(url, { timeoutMs: 45000 });
+  if (!r.ok) {
+    return {
+      url,
+      ok: false,
+      metodo: 'fetch',
+      estado: r.estado ?? null,
+      motivo: r.motivo ?? 'No se pudo abrir',
+      texto: '',
+      enlaces: [],
+    };
   }
+  const html = String(r.texto ?? '');
+  const texto = htmlATexto(html);
+  const titulo = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
+  return {
+    url,
+    ok: true,
+    metodo: 'fetch',
+    estado: r.estado ?? null,
+    titulo: decodificar(titulo),
+    texto,
+    enlaces: extraerEnlaces(html, url),
+  };
 }
 
 export async function cerrarNavegador() {
-  if (!navegador) return;
-  const n = navegador;
-  navegador = null;
-  try {
-    await n.close();
-  } catch {
-    /* nada */
-  }
-}
-
-async function conNavegador(url) {
-  const n = await obtenerNavegador();
-  if (!n) return null;
-
-  let contexto;
-  try {
-    contexto = await n.newContext({
-      userAgent: UA,
-      viewport: { width: 1366, height: 900 },
-    });
-    const pagina = await contexto.newPage();
-    await pagina.route('**/*', (ruta) => {
-      const tipo = ruta.request().resourceType();
-      if (tipo === 'image' || tipo === 'media') return ruta.abort();
-      return ruta.continue();
-    });
-
-    const respuesta = await pagina.goto(url, { waitUntil: 'domcontentloaded', timeout: 35000 });
-    const estado = respuesta ? respuesta.status() : null;
-    await pagina.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
-    await pagina.waitForTimeout(3000);
-
-    await pagina
-      .evaluate(async () => {
-        const alto = Math.min(document.body ? document.body.scrollHeight : 0, 30000);
-        for (let y = 0; y < alto; y += 900) {
-          window.scrollTo(0, y);
-          await new Promise((r) => setTimeout(r, 120));
-        }
-        window.scrollTo(0, 0);
-      })
-      .catch(() => {});
-
-    await pagina.waitForTimeout(1200);
-
-    await pagina
-      .evaluate(() => {
-        const re =
-          /^(aceptar todo|aceptar todas( las cookies)?|aceptar|accept all( cookies)?|allow all|alle akzeptieren|tout accepter|accetta tutto)$/i;
-        for (const b of document.querySelectorAll('button, [role="button"]')) {
-          const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-          if (re.test(t)) {
-            b.click();
-            return;
-          }
-        }
-      })
-      .catch(() => {});
-
-    await pagina.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
-    await pagina.waitForTimeout(1000);
-
-    const texto = await pagina.evaluate(() => (document.body ? document.body.innerText : ''));
-    const html = await pagina.content();
-    const base = pagina.url();
-    const titulo = await pagina.title();
-
-    return {
-      url,
-      ok: true,
-      metodo: 'navegador',
-      estado,
-      titulo,
-      texto: String(texto ?? '').trim(),
-      enlaces: extraerEnlaces(html, base),
-    };
-  } catch (error) {
-    return { url, ok: false, metodo: 'navegador', motivo: error.message, enlaces: [], texto: '' };
-  } finally {
-    if (contexto) await contexto.close().catch(() => {});
-  }
-}
-
-async function conFetch(url) {
-  try {
-    const respuesta = await fetch(url, {
-      redirect: 'follow',
-      headers: CABECERAS,
-      signal: AbortSignal.timeout(30000),
-    });
-    const tipo = respuesta.headers.get('content-type') ?? '';
-    const html = await respuesta.text();
-
-    if (!respuesta.ok) {
-      return {
-        url,
-        ok: false,
-        metodo: 'fetch',
-        estado: respuesta.status,
-        motivo: `La página respondió ${respuesta.status}`,
-        html,
-        texto: '',
-        enlaces: [],
-      };
-    }
-    if (!/html|xml|text/i.test(tipo)) {
-      return { url, ok: false, metodo: 'fetch', estado: respuesta.status, motivo: `No es una página (${tipo})`, texto: '', enlaces: [] };
-    }
-
-    const texto = htmlATexto(html);
-    const titulo = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
-    return {
-      url,
-      ok: true,
-      metodo: 'fetch',
-      estado: respuesta.status,
-      titulo: decodificar(titulo),
-      texto,
-      enlaces: extraerEnlaces(html, url),
-    };
-  } catch (error) {
-    return { url, ok: false, metodo: 'fetch', motivo: error.message, texto: '', enlaces: [] };
-  }
-}
-
-export async function cargarPagina(url) {
-  const conNav = await conNavegador(url);
-
-  if (conNav && conNav.ok && conNav.texto.length >= 250) return conNav;
-
-  const fetched = await conFetch(url);
-
-  if (fetched.ok) {
-    if (conNav && !conNav.ok && !fetched.motivo) fetched.motivo = conNav.motivo;
-    return fetched;
-  }
-
-  if (conNav) return { ...conNav, motivo: fetched.motivo ?? conNav.motivo };
-  return fetched;
+  /* Ya no se usa navegador: todas las peticiones pasan por la lista blanca. */
 }

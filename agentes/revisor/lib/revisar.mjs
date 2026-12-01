@@ -1,4 +1,6 @@
 import { preguntarDeepSeek } from '../../explorador/lib/deepseek.mjs';
+import { pedir, pedirJson } from '../../comun/red.mjs';
+import { buscarItem, parsearFeed, textoDeItem } from '../../comun/rss.mjs';
 import {
   claveURL,
   contarPalabras,
@@ -84,10 +86,17 @@ function parrafosDe(cuerpo) {
 function hostsDeIa(fuentesExplorador, fuentesRedactor, ia) {
   const hosts = new Set();
   const explorador = fuentesExplorador && typeof fuentesExplorador === 'object' ? fuentesExplorador : {};
+  const redactor = fuentesRedactor && typeof fuentesRedactor === 'object' ? fuentesRedactor : {};
+  const appsExplorador = explorador?.apps && typeof explorador.apps === 'object' ? explorador.apps : explorador;
+
   if (ia) {
-    for (const h of explorador?.[ia]?.hosts ?? []) hosts.add(String(h).toLowerCase());
+    for (const h of appsExplorador?.[ia]?.hosts ?? []) hosts.add(String(h).toLowerCase());
+    for (const h of redactor?.[ia]?.hosts ?? []) hosts.add(String(h).toLowerCase());
   } else {
-    for (const cfg of Object.values(explorador)) {
+    for (const cfg of Object.values(appsExplorador)) {
+      for (const h of cfg?.hosts ?? []) hosts.add(String(h).toLowerCase());
+    }
+    for (const cfg of Object.values(redactor)) {
       for (const h of cfg?.hosts ?? []) hosts.add(String(h).toLowerCase());
     }
   }
@@ -307,6 +316,42 @@ export function validarCitasJson({ citas, fuentes, ia, fuentesExplorador, fuente
   return { errores, citas: salida };
 }
 
+async function textoDeVerificacion(entrada) {
+  if (!entrada || typeof entrada.url !== 'string') {
+    return { ok: false, motivo: 'sin fuente de verificación' };
+  }
+  if (entrada.tipo === 'rss') {
+    const r = await pedir(entrada.url, { timeoutMs: 45000 });
+    if (!r.ok || !r.texto) return { ok: false, motivo: r.motivo ?? 'el RSS no se ha podido leer' };
+    let feed;
+    try {
+      feed = parsearFeed(r.texto);
+    } catch (error) {
+      return { ok: false, motivo: error.message };
+    }
+    const item = buscarItem(feed, entrada.enlace);
+    if (item) return { ok: true, texto: textoDeItem(item), feed: entrada.url };
+    const encontrado = feed.items.find((i) =>
+      normalizar(`${i.enlace ?? ''} ${i.guid ?? ''}`).includes(normalizar(entrada.enlace ?? '')),
+    );
+    if (!encontrado) return { ok: false, motivo: 'el anuncio ya no está en el RSS oficial' };
+    return { ok: true, texto: textoDeItem(encontrado), feed: entrada.url };
+  }
+  if (entrada.tipo === 'github') {
+    const r = await pedirJson(entrada.url, { timeoutMs: 45000 });
+    if (!r.ok) return { ok: false, motivo: r.motivo ?? 'GitHub no ha respondido' };
+    const releases = Array.isArray(r.datos) ? r.datos : [];
+    const rel =
+      releases.find((x) => claveURL(x?.html_url) === claveURL(entrada.enlace)) ??
+      releases.find((x) => !x?.draft && x?.html_url);
+    if (!rel) return { ok: false, motivo: 'el lanzamiento ya no está en GitHub' };
+    return { ok: true, texto: [rel.name, rel.body].filter(Boolean).join('\n\n'), api: entrada.url };
+  }
+  const r = await pedir(entrada.url, { timeoutMs: 45000 });
+  if (!r.ok) return { ok: false, motivo: r.motivo ?? 'la fuente no se ha podido abrir' };
+  return { ok: true, texto: r.texto };
+}
+
 export async function revisarFuentesYTexto({
   formato,
   citas,
@@ -314,6 +359,7 @@ export async function revisarFuentesYTexto({
   fuentesExplorador,
   fuentesRedactor,
   ia,
+  verificacion = null,
 }) {
   const errores = [];
   const detalle = {
@@ -331,27 +377,48 @@ export async function revisarFuentesYTexto({
     }
   }
 
-  const urls = [...new Set(formato.fuentes)];
-  for (const url of urls) {
-    let pagina;
-    try {
-      pagina = await abrir(url);
-    } catch (error) {
-      pagina = { ok: false, motivo: error.message };
-    }
-    if (!pagina?.ok || typeof pagina.texto !== 'string' || pagina.texto.length < 200) {
-      detalle.fuentes_fallidas += 1;
-      errores.push(`no se ha podido abrir la fuente: ${url}`);
-      continue;
-    }
-    detalle.fuentes_abiertas += 1;
-    textos.set(claveURL(url), pagina.texto);
+  const listaVerificacion = Array.isArray(verificacion) ? verificacion.filter((v) => v && v.url) : [];
 
-    const inyeccion = buscarInstrucciones(pagina.texto);
-    if (inyeccion) {
-      detalle.instrucciones_en_fuente = true;
-      errores.push(`la fuente ${url} contiene texto que intenta dar instrucciones a la IA`);
-      break;
+  if (listaVerificacion.length > 0) {
+    for (const entrada of listaVerificacion) {
+      const r = await textoDeVerificacion(entrada);
+      if (!r.ok) {
+        detalle.fuentes_fallidas += 1;
+        errores.push(`no se ha podido comprobar la fuente de verificación: ${r.motivo}`);
+        continue;
+      }
+      detalle.fuentes_abiertas += 1;
+      const clave = claveURL(entrada.enlace ?? entrada.url);
+      textos.set(clave, r.texto);
+      const inyeccion = buscarInstrucciones(r.texto);
+      if (inyeccion) {
+        detalle.instrucciones_en_fuente = true;
+        errores.push('la fuente oficial contiene texto que intenta dar instrucciones a la IA');
+        break;
+      }
+    }
+  } else {
+    const urls = [...new Set(formato.fuentes)];
+    for (const url of urls) {
+      let pagina;
+      try {
+        pagina = await abrir(url);
+      } catch (error) {
+        pagina = { ok: false, motivo: error.message };
+      }
+      if (!pagina?.ok || typeof pagina.texto !== 'string' || pagina.texto.length < 200) {
+        detalle.fuentes_fallidas += 1;
+        errores.push(`no se ha podido abrir la fuente: ${url}`);
+        continue;
+      }
+      detalle.fuentes_abiertas += 1;
+      textos.set(claveURL(url), pagina.texto);
+      const inyeccion = buscarInstrucciones(pagina.texto);
+      if (inyeccion) {
+        detalle.instrucciones_en_fuente = true;
+        errores.push(`la fuente ${url} contiene texto que intenta dar instrucciones a la IA`);
+        break;
+      }
     }
   }
 
@@ -574,6 +641,7 @@ export async function revisarBorrador({
       fuentesExplorador,
       fuentesRedactor,
       ia: formato.ia,
+      verificacion: citasJson.fuentes_verificacion ?? null,
     });
     errores.push(...comprobado.errores);
     detalleFuentes = comprobado.detalle;

@@ -1,125 +1,88 @@
 {
-  "chatgpt": {
-    "hosts": ["chatgpt.com", "openai.com"],
-    "paginas": {
-      "precios": ["https://openai.com/chatgpt/pricing/", "https://chatgpt.com/pricing"],
-      "plan_gratis": ["https://openai.com/chatgpt/pricing/"],
-      "ofertas": ["https://openai.com/chatgpt/pricing/"],
-      "privacidad": ["https://openai.com/policies/privacy-policy/"],
-      "especialidades": ["https://openai.com/chatgpt/overview/"],
-      "nombres": ["https://openai.com/chatgpt/overview/"]
-    }
-  },
-  "claude": {
-    "hosts": ["claude.com", "claude.ai", "anthropic.com"],
-    "paginas": {
-      "precios": ["https://claude.com/pricing", "https://www.anthropic.com/pricing"],
-      "plan_gratis": ["https://claude.com/pricing"],
-      "ofertas": ["https://claude.com/pricing"],
-      "privacidad": ["https://www.anthropic.com/legal/privacy", "https://privacy.claude.com/"],
-      "especialidades": ["https://claude.com/product/overview"],
-      "nombres": ["https://claude.com/product/overview", "https://www.anthropic.com/company"]
-    }
-  },
-  "gemini": {
-    "hosts": ["google.com", "gemini.google", "gemini.google.com", "one.google.com", "support.google.com", "policies.google.com"],
-    "paginas": {
-      "precios": ["https://one.google.com/about/plans", "https://gemini.google/subscriptions/"],
-      "plan_gratis": ["https://gemini.google/subscriptions/"],
-      "ofertas": ["https://one.google.com/about/plans"],
-      "privacidad": ["https://policies.google.com/privacy?hl=es", "https://support.google.com/gemini/answer/13594961?hl=es"],
-      "especialidades": ["https://gemini.google/about/"],
-      "nombres": ["https://gemini.google/about/"]
-    }
-  },
-  "copilot": {
-    "hosts": ["copilot.microsoft.com", "microsoft.com", "support.microsoft.com"],
-    "paginas": {
-      "precios": ["https://www.microsoft.com/es-es/store/b/copilotpro", "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products"],
-      "plan_gratis": ["https://copilot.microsoft.com/", "https://www.microsoft.com/es-es/microsoft-copilot"],
-      "ofertas": ["https://www.microsoft.com/es-es/store/b/copilotpro"],
-      "privacidad": ["https://privacy.microsoft.com/es-es/privacystatement"],
-      "especialidades": ["https://www.microsoft.com/en-us/microsoft-copilot"],
-      "nombres": ["https://www.microsoft.com/en-us/microsoft-copilot"]
-    }
-  },
-  "grok": {
-    "hosts": ["grok.com", "x.ai", "x.com"],
-    "paginas": {
-      "precios": ["https://x.ai/pricing"],
-      "plan_gratis": ["https://x.ai/pricing", "https://x.ai/legal/faq"],
-      "ofertas": ["https://grok.com/plans"],
-      "privacidad": [
-        "https://x.ai/legal/europe-privacy-policy-addendum",
-        "https://x.ai/legal/privacy-policy"
+  "version": 2,
+  "actualizado": "2026-12-01",
+  "nota": "Los robots no abren páginas de las compañías. Solo leen los RSS/Atom oficiales indicados aquí. precios_url se escribe una vez y no se visita nunca.",
+  "apps": {
+    "chatgpt": {
+      "precios_url": "https://openai.com/chatgpt/pricing/",
+      "feeds": [
+        { "url": "https://openai.com/news/rss.xml", "nombre": "OpenAI News (RSS)" }
+      ]
+    },
+    "claude": {
+      "precios_url": "https://claude.com/pricing",
+      "feeds": [],
+      "por_confirmar": "Anthropic no publica un RSS/Atom oficial de sus novedades (las direcciones habituales responden 404)."
+    },
+    "gemini": {
+      "precios_url": "https://gemini.google/subscriptions/",
+      "feeds": [
+        { "url": "https://blog.google/products/gemini/rss/", "nombre": "Google Gemini Blog (RSS)" },
+        { "url": "https://blog.google/rss/", "nombre": "Google Blog (RSS)" }
+      ]
+    },
+    "copilot": {
+      "precios_url": "https://www.microsoft.com/en-us/microsoft-copilot",
+      "feeds": [
+        { "url": "https://blogs.microsoft.com/feed/", "nombre": "Microsoft Blog (RSS general)" }
       ],
-      "especialidades": ["https://x.ai/grok"],
-      "nombres": ["https://x.ai/grok", "https://x.ai/company"]
+      "nota_feed": "Es el feed general de Microsoft, no uno solo de Copilot. Solo se aceptan anuncios que digan claro qué modelo usa qué plan."
+    },
+    "grok": {
+      "precios_url": "https://x.ai/pricing",
+      "feeds": [],
+      "por_confirmar": "xAI no publica un RSS/Atom oficial de sus novedades (las direcciones habituales responden 403/404)."
+    },
+    "deepseek": {
+      "precios_url": "https://www.deepseek.com/",
+      "feeds": [],
+      "por_confirmar": "DeepSeek no publica un RSS/Atom oficial de sus novedades."
+    },
+    "mistral": {
+      "precios_url": "https://mistral.ai/pricing",
+      "feeds": [
+        { "url": "https://mistral.ai/rss.xml", "nombre": "Mistral AI News (RSS)" }
+      ]
+    },
+    "meta-ai": {
+      "precios_url": "https://www.meta.ai/",
+      "feeds": [],
+      "automatico": false,
+      "por_confirmar": "Meta AI se rellena a mano a partir de anuncios oficiales. Sus dominios están prohibidos para los robots."
+    },
+    "qwen": {
+      "precios_url": "https://qwen.ai/",
+      "feeds": [
+        { "url": "https://qwenlm.github.io/blog/index.xml", "nombre": "Qwen Blog (RSS)" }
+      ]
+    },
+    "kimi": {
+      "precios_url": "https://www.kimi.com/",
+      "feeds": [],
+      "por_confirmar": "Moonshot AI/Kimi no publica un RSS/Atom oficial de sus novedades."
     }
   },
-  "deepseek": {
-    "hosts": ["deepseek.com", "chat.deepseek.com", "api-docs.deepseek.com", "cdn.deepseek.com"],
-    "paginas": {
-      "precios": ["https://www.deepseek.com/en/download/"],
-      "plan_gratis": ["https://www.deepseek.com/en/download/"],
-      "ofertas": [],
-      "privacidad": ["https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"],
-      "especialidades": ["https://www.deepseek.com/en/download/"],
-      "nombres": ["https://www.deepseek.com/en/"]
-    }
+  "lmarena": {
+    "dataset": "lmarena-ai/leaderboard-dataset",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "licencia": "CC BY 4.0",
+    "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
   },
-  "mistral": {
-    "hosts": ["mistral.ai", "chat.mistral.ai", "legal.mistral.ai", "docs.mistral.ai"],
-    "paginas": {
-      "precios": ["https://mistral.ai/pricing", "https://mistral.ai/products/le-chat"],
-      "plan_gratis": ["https://mistral.ai/products/le-chat"],
-      "ofertas": ["https://mistral.ai/pricing"],
-      "privacidad": ["https://legal.mistral.ai/terms/privacy-policy", "https://mistral.ai/terms"],
-      "especialidades": ["https://mistral.ai/products/le-chat"],
-      "nombres": ["https://mistral.ai/products/le-chat", "https://mistral.ai/company"]
-    }
+  "epoch": {
+    "url": "https://epoch.ai/data",
+    "url_zip": "https://epoch.ai/data/benchmark_data.zip",
+    "licencia": "CC BY 4.0",
+    "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
   },
-  "meta-ai": {
-    "hosts": ["meta.ai", "meta.com", "about.meta.com", "facebook.com", "about.fb.com", "fb.com"],
-    "paginas": {
-      "precios": ["https://about.fb.com/news/2026/09/introducing-meta-one/"],
-      "plan_gratis": ["https://about.fb.com/news/2026/09/introducing-meta-one/"],
-      "ofertas": [],
-      "privacidad": ["https://www.facebook.com/privacy/policy/"],
-      "especialidades": ["https://www.meta.ai/"],
-      "nombres": ["https://www.meta.ai/", "https://about.meta.com/company-info/"]
-    }
+  "openrouter": {
+    "url": "https://openrouter.ai/rankings",
+    "url_api": "https://openrouter.ai/api/v1/datasets/rankings-daily",
+    "documentacion": "https://openrouter.ai/docs/cookbook/administration/data-api",
+    "licencia": "CC BY 4.0",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of <meta.as_of>. Licensed under CC BY 4.0."
   },
-  "qwen": {
-    "hosts": ["qwen.ai", "chat.qwen.ai", "alibabacloud.com", "qwenlm.github.io"],
-    "paginas": {
-      "precios": ["https://qwen.ai/"],
-      "plan_gratis": ["https://qwen.ai/"],
-      "ofertas": [],
-      "privacidad": [
-        "https://qwen.ai/privacypolicy",
-        "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy"
-      ],
-      "especialidades": ["https://qwen.ai/"],
-      "nombres": ["https://qwen.ai/"]
-    }
-  },
-  "kimi": {
-    "hosts": ["kimi.ai", "kimi.com", "platform.moonshot.ai", "moonshot.ai"],
-    "paginas": {
-      "precios": [
-        "https://www.kimi.ai/membership/pricing",
-        "https://www.kimi.ai/help/membership/membership-pricing"
-      ],
-      "plan_gratis": [
-        "https://www.kimi.com/en/help/membership/membership-pricing",
-        "https://www.kimi.com/help/membership/membership-pricing",
-        "https://www.kimi.ai/help/membership/membership-pricing"
-      ],
-      "ofertas": [],
-      "privacidad": ["https://www.kimi.ai/user/agreement/userPrivacy?version=v2"],
-      "especialidades": ["https://www.moonshot.ai/"],
-      "nombres": ["https://www.moonshot.ai/"]
-    }
+  "modelsdev": {
+    "url": "https://models.dev/api.json",
+    "licencia": "MIT"
   }
 }

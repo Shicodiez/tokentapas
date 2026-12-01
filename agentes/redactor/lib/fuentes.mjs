@@ -21,8 +21,17 @@ export function hostsDe(ia, cfg) {
 }
 
 export function urlsDeNovedades(cfg) {
-  const lista = Array.isArray(cfg?.novedades) ? cfg.novedades : [];
-  return lista.filter((u) => typeof u === 'string' && /^https?:\/\//i.test(u));
+  const lista = Array.isArray(cfg?.feeds) ? cfg.feeds : Array.isArray(cfg?.novedades) ? cfg.novedades : [];
+  return lista
+    .map((f) => (typeof f === 'string' ? f : f?.url))
+    .filter((u) => typeof u === 'string' && /^https?:\/\//i.test(u));
+}
+
+export function feedsDe(cfg) {
+  const lista = Array.isArray(cfg?.feeds) ? cfg.feeds : [];
+  return lista
+    .map((f) => (typeof f === 'string' ? { url: f, nombre: f } : f))
+    .filter((f) => typeof f?.url === 'string' && /^https?:\/\//i.test(f.url));
 }
 
 export function esURLDeNovedad(url, ia, cfg) {

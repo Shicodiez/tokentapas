@@ -1,17 +1,26 @@
-import { readFile, writeFile, mkdir, readdir, access } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cargarPagina, cerrarNavegador, hostPermitido } from './lib/paginas.mjs';
-import { preguntarDeepSeek } from './lib/deepseek.mjs';
-import { validarSalida, validarEspecialidades, validarNombres } from './lib/validar.mjs';
+import { pedir, consumirAvisos } from '../comun/red.mjs';
+import { parsearFeed } from '../comun/rss.mjs';
 import {
-  SISTEMA,
-  SISTEMA_ESPECIALIDADES,
-  SISTEMA_NOMBRES,
-  construirUsuario,
-  construirUsuarioEspecialidades,
-  construirUsuarioNombres,
-} from './lib/prompt.mjs';
+  avisoDeRed,
+  escribirJson,
+  existe,
+  fechaHoraMadrid,
+  hoyMadrid,
+  leerJson,
+  mezclarAvisos,
+  normalizar,
+} from '../comun/util.mjs';
+import { leerModelosGratis } from '../comun/modelos-gratis.mjs';
+import { escribirMarca } from '../comun/marcas.mjs';
+import { mejorGlobal, modelosEmpresaPorTarea, orgsDe } from '../comun/empresa.mjs';
+import { descargarLmarena, modelosLmarena } from './lib/lmarena.mjs';
+import { descargarEpoch } from './lib/epoch.mjs';
+import { descargarOpenrouter } from './lib/openrouter.mjs';
+import { descargarModelsdev } from './lib/modelsdev.mjs';
+import { emparejarLmarena, emparejarModelsdev, extraerAnuncios, normalizarModelo } from './lib/planes.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -22,469 +31,413 @@ const DIR_BANDEJA = path.join(RAIZ, 'agentes', 'bandeja');
 const DIR_REGISTRO = path.join(RAIZ, 'agentes', 'registro');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
+const FICHERO_FUENTES = path.join(AQUI, 'fuentes.json');
+const FICHERO_TAREAS = path.join(RAIZ, 'agentes', 'tareas.json');
+const FICHERO_EQUIV = path.join(RAIZ, 'agentes', 'equivalencias.json');
 
-const SECCIONES = ['precios', 'privacidad', 'plan_gratis', 'ofertas'];
-const MAX_PAGINAS = 6;
-const MAX_EXTRA = 2;
-const PRESUPUESTO_MS = 40 * 60 * 1000;
+const PRESUPUESTO_MS = 45 * 60 * 1000;
 
-const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function existe(ruta) {
-  try {
-    await access(ruta);
-    return true;
-  } catch {
-    return false;
+async function cargarIAs() {
+  const ficheros = (await readdir(DIR_DATOS)).filter((f) => f.endsWith('.json'));
+  const ias = [];
+  for (const fichero of ficheros) {
+    const ia = await leerJson(path.join(DIR_DATOS, fichero), null);
+    if (ia?.slug) ias.push(ia);
   }
+  return ias.sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
 }
 
-function hoyMadrid() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+async function leerTareas() {
+  const datos = await leerJson(FICHERO_TAREAS, null);
+  if (!datos || !Array.isArray(datos.tareas)) throw new Error('falta agentes/tareas.json o no tiene la lista de tareas');
+  return datos;
 }
 
-function fechaHoraMadrid(fecha = new Date()) {
-  const partes = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Madrid',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).formatToParts(fecha);
-  const o = Object.fromEntries(partes.map((p) => [p.type, p.value]));
-  return `${o.year}-${o.month}-${o.day}T${o.hour}:${o.minute}`;
+function resumenFuentes({ lmarena, epoch, openrouter, modelsdev, apps }) {
+  const partes = [];
+  if (lmarena?.ok) partes.push(`LMArena ${Object.keys(lmarena.categorias).length} categorías`);
+  else partes.push('LMArena sin datos');
+  if (epoch?.ok) partes.push(`Epoch ${Object.keys(epoch.benchmarks).length} pruebas`);
+  else partes.push('Epoch sin datos');
+  if (openrouter?.ok) partes.push(`OpenRouter ${openrouter.modelos.length} modelos`);
+  else partes.push(openrouter?.saltada ? 'OpenRouter saltada' : 'OpenRouter sin datos');
+  if (modelsdev?.ok) partes.push(`models.dev ${Object.keys(modelsdev.modelos).length} modelos`);
+  const conModelos = apps.filter((a) => a.gratis.length > 0 || a.pago.length > 0).length;
+  partes.push(`${conModelos} apps con modelo confirmado`);
+  return `${partes.join(', ')}.`;
 }
 
-function proximaEjecucion() {
-  const ahora = new Date();
-  const objetivo = new Date(`${ahora.toISOString().slice(0, 10)}T05:10:00Z`);
-  if (objetivo <= ahora) objetivo.setUTCDate(objetivo.getUTCDate() + 1);
-  return fechaHoraMadrid(objetivo);
+async function guardarBandeja(salida, ia) {
+  await escribirJson(path.join(DIR_BANDEJA, `${ia.slug}.json`), {
+    slug: ia.slug,
+    nombre: ia.nombre,
+    empresa: ia.empresa,
+    web: ia.web,
+    orden: ia.orden,
+    verificado: false,
+    precios_url: salida.precios_url,
+    modelos: {
+      gratis: salida.gratis,
+      pago: salida.pago,
+    },
+    modelos_meta: {
+      actualizado: salida.actualizado,
+      automatico: salida.automatico,
+      avisos: salida.avisos,
+    },
+    _meta: {
+      agente: 'explorador',
+      version: 2,
+      revisado: new Date().toISOString(),
+      fecha: salida.actualizado,
+      avisos: salida.avisos,
+    },
+  });
 }
 
-const CLAVES = {
-  precios: [/preci/i, /pricing/i, /price/i, /planes?/i, /plans?/i, /tarifa/i, /suscrip/i, /subscri/i, /premium/i, /plus/i, /upgrade/i],
-  plan_gratis: [/\bfree\b/i, /gratis/i, /gratuit/i, /kostenlos/i],
-  ofertas: [/oferta/i, /offer/i, /descuento/i, /discount/i, /promo/i, /\bdeal/i, /estudiante/i, /student/i, /ahorra/i],
-  privacidad: [/privacidad/i, /privacy/i, /\blegal\b/i, /\bterms\b/i, /gdpr/i, /rgpd/i, /datos/i],
-};
+async function main() {
+  const arranque = Date.now();
 
-const ENLACES_PROHIBIDOS =
-  /login|signin|sign-in|signup|sign-up|register|download|careers|empleo|prensa|press|\/blog|investors|status|logout|redirect|contact|checkout|cart|pricing-calculator/i;
-
-function puntuar(enlace, seccion) {
-  if (ENLACES_PROHIBIDOS.test(enlace.url)) return 0;
-  let puntos = 0;
-  let ruta = '';
-  try {
-    ruta = new URL(enlace.url).pathname;
-  } catch {
+  if (await existe(FICHERO_PARADA)) {
+    console.log('[explorador] Existe agentes/PARADA. No se hace nada.');
     return 0;
   }
-  for (const re of CLAVES[seccion]) {
-    if (re.test(enlace.texto)) puntos += 2;
-    if (re.test(ruta)) puntos += 1;
-  }
-  if (ruta === '/' || ruta === '') puntos -= 1;
-  return puntos;
-}
 
-const cache = new Map();
-let ultimoAcceso = 0;
-
-async function traer(url) {
-  if (cache.has(url)) return cache.get(url);
-  const desde = Date.now() - ultimoAcceso;
-  if (desde < 1500) await esperar(1500 - desde);
-  console.log(`  → ${url}`);
-  const resultado = await cargarPagina(url);
-  ultimoAcceso = Date.now();
-  cache.set(url, resultado);
-  return resultado;
-}
-
-function clave(url) {
-  return url.replace(/\/+$/, '').toLowerCase();
-}
-
-function listaCurada(cfg, ia) {
-  const vistos = new Set();
-  const items = [];
-
-  if (hostPermitido(ia.web, cfg?.hosts ?? [])) {
-    vistos.add(clave(ia.web));
-    items.push({ url: ia.web, seccion: 'inicio' });
-  }
-
-  for (const seccion of SECCIONES) {
-    for (const url of cfg?.paginas?.[seccion] ?? []) {
-      if (!hostPermitido(url, cfg.hosts)) continue;
-      if (vistos.has(clave(url))) continue;
-      vistos.add(clave(url));
-      items.push({ url, seccion });
-    }
-  }
-
-  return items.slice(0, MAX_PAGINAS);
-}
-
-async function revisarEspecialidades({ ia, cfg, hoy }) {
-  const urls = (cfg?.paginas?.especialidades ?? []).filter((url) =>
-    hostPermitido(url, cfg?.hosts ?? []),
+  const hoy = hoyMadrid();
+  const solo = String(process.env.IA_SOLO ?? '').trim();
+  const horaMadrid = Number(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hour12: false }).format(new Date()),
   );
-  const vacio = { actualizado: hoy, fuente: null, puntos: [] };
-
-  if (urls.length === 0) {
-    return {
-      datos: vacio,
-      pagina: null,
-      fallos: [],
-      avisos: ['Especialidades: no hay página oficial configurada para esta IA.'],
-    };
+  if (!solo && process.env.GITHUB_EVENT_NAME === 'schedule' && horaMadrid < 6) {
+    console.log(`[explorador] Son las ${horaMadrid}:xx en Madrid; todavía no toca (06:10). La pasada de las 04:10 UTC es solo para el horario de verano.`);
+    return 0;
+  }
+  const registroPrevio = await leerJson(path.join(DIR_REGISTRO, 'explorador.json'), null);
+  if (!solo && process.env.GITHUB_EVENT_NAME === 'schedule' && registroPrevio?.fecha_dia === hoy && registroPrevio?.modo === 'programado') {
+    console.log(`[explorador] Ya se hizo la pasada programada de hoy (${hoy}). La segunda hora de respaldo no hace nada.`);
+    return 0;
   }
 
-  const url = urls[0];
-  const pagina = await traer(url);
-  const meta = {
-    url,
-    ok: Boolean(pagina?.ok),
-    metodo: pagina?.metodo ?? null,
-    caracteres: pagina?.texto ? pagina.texto.length : 0,
-    motivo: pagina?.ok ? null : pagina?.motivo ?? 'No se pudo abrir',
-  };
+  const fuentes = await leerJson(FICHERO_FUENTES, null);
+  if (!fuentes?.apps) throw new Error('agentes/explorador/fuentes.json no tiene la sección apps');
+  const equivalencias = await leerJson(FICHERO_EQUIV, {});
+  const { tareas } = await leerTareas();
+  const todas = await cargarIAs();
+  const ias = solo ? todas.filter((ia) => ia.slug === solo) : todas;
+  if (ias.length === 0) throw new Error(solo ? `no existe la ficha ${solo}` : 'no hay fichas en data/ias');
 
-  if (!pagina?.ok || pagina.texto.length < 300) {
-    return {
-      datos: { actualizado: hoy, fuente: url, puntos: [] },
-      pagina: meta,
-      fallos: [
-        {
-          tipo: 'pagina',
-          url,
-          motivo: pagina?.motivo ?? 'No se pudo abrir la página de especialidades',
-        },
-      ],
-      avisos: ['Especialidades: la página no se ha podido leer.'],
-    };
-  }
-
-  try {
-    const { json, uso } = await preguntarDeepSeek({
-      sistema: SISTEMA_ESPECIALIDADES,
-      usuario: construirUsuarioEspecialidades({ ia, hoy, pagina }),
-      maxTokens: 1500,
-    });
-    if (uso) {
-      console.log(
-        `  DeepSeek especialidades: ${uso.prompt_tokens ?? '?'} entrada / ${uso.completion_tokens ?? '?'} salida`,
-      );
-    }
-    const validado = validarEspecialidades({ salida: json, pagina, hoy, fuente: url });
-    return { datos: validado.especialidades, pagina: meta, fallos: [], avisos: validado.avisos };
-  } catch (error) {
-    return {
-      datos: { actualizado: hoy, fuente: url, puntos: [] },
-      pagina: meta,
-      fallos: [],
-      avisos: [`Especialidades: DeepSeek ha fallado: ${error.message}`],
-    };
-  }
-}
-
-async function revisarNombres({ ia, cfg, hoy, intentar }) {
-  const hosts = cfg?.hosts ?? [];
-  const configuradas = (cfg?.paginas?.nombres ?? [ia.web]).filter((url) => hostPermitido(url, hosts));
-  const urls = configuradas.length > 0 ? configuradas : [ia.web];
-
-  const paginas = [];
-  for (const url of urls) {
-    const pagina = await intentar(url);
-    if (pagina?.ok && pagina.texto.length >= 300) paginas.push(pagina);
-  }
-
-  if (paginas.length === 0) {
-    return {
-      datos: null,
-      fallos: [{ tipo: 'nombre', motivo: 'Nombre oficial: no se ha podido leer ninguna página oficial' }],
-      avisos: ['Nombre oficial: no se ha podido leer ninguna página oficial.'],
-    };
-  }
-
-  try {
-    const { json, uso } = await preguntarDeepSeek({
-      sistema: SISTEMA_NOMBRES,
-      usuario: construirUsuarioNombres({ ia, hoy, paginas }),
-      maxTokens: 900,
-    });
-    if (uso) {
-      console.log(
-        `  DeepSeek nombres: ${uso.prompt_tokens ?? '?'} entrada / ${uso.completion_tokens ?? '?'} salida`,
-      );
-    }
-    const validado = validarNombres({ salida: json, paginas, hoy, ia });
-    return {
-      datos: validado.nombre_oficial,
-      fallos: [],
-      avisos: [...validado.avisos, ...validado.problemas],
-    };
-  } catch (error) {
-    return {
-      datos: null,
-      fallos: [],
-      avisos: [`Nombre oficial: DeepSeek ha fallado: ${error.message}`],
-    };
-  }
-}
-
-async function revisarIA(ia, cfg, hoy) {
-  const fallos = [];
-  const avisos = [];
-  const intentadas = new Map();
-
-  async function intentar(url) {
-    if (intentadas.has(clave(url))) return intentadas.get(clave(url));
-    const resultado = await traer(url);
-    intentadas.set(clave(url), resultado);
-    return resultado;
-  }
-
-  const curadas = listaCurada(cfg, ia);
-  for (const item of curadas) await intentar(item.url);
-
-  const nombresRes = await revisarNombres({ ia, cfg, hoy, intentar });
-  fallos.push(...nombresRes.fallos);
-  avisos.push(...nombresRes.avisos);
-
-  const especialidadesRes = await revisarEspecialidades({ ia, cfg, hoy });
-  fallos.push(...especialidadesRes.fallos);
-  avisos.push(...especialidadesRes.avisos);
-
-  const valida = (url) => {
-    const r = intentadas.get(clave(url));
-    return Boolean(r?.ok && r.texto.length >= 300);
-  };
-
-  const faltan = SECCIONES.filter((seccion) => {
-    const urls = (cfg?.paginas?.[seccion] ?? []).filter((u) => hostPermitido(u, cfg?.hosts ?? []));
-    return urls.length === 0 || !urls.some(valida);
+  await escribirJson(path.join(DIR_BANDEJA, '_tareas.json'), {
+    generado: new Date().toISOString(),
+    version: tareas.version ?? 1,
+    tareas: tareas.tareas ?? tareas,
   });
 
-  if (faltan.length > 0) {
-    const paginaInicio =
-      [...intentadas.values()].find((r) => r.ok && r.enlaces?.length) ?? null;
-    const enlaces = paginaInicio?.enlaces ?? [];
-    let extras = 0;
-
-    for (const seccion of faltan) {
-      if (extras >= MAX_EXTRA) break;
-      const candidatos = enlaces
-        .filter((e) => hostPermitido(e.url, cfg?.hosts ?? []) && !intentadas.has(clave(e.url)))
-        .map((e) => ({ ...e, puntos: puntuar(e, seccion) }))
-        .filter((e) => e.puntos >= 3)
-        .sort((a, b) => b.puntos - a.puntos);
-
-      if (candidatos.length === 0) continue;
-      await intentar(candidatos[0].url);
-      extras += 1;
-    }
-  }
-
-  const buenas = [...intentadas.values()].filter((r) => r.ok && r.texto.length >= 300);
-
-  for (const r of intentadas.values()) {
-    if (!r.ok) {
-      fallos.push({ tipo: 'pagina', url: r.url, motivo: r.motivo ?? 'No se pudo abrir la página' });
-    }
-  }
-
-  const paginas = [];
-  const vistas = new Set();
-  const porSeccion = [];
-
-  for (const seccion of SECCIONES) {
-    for (const url of cfg?.paginas?.[seccion] ?? []) {
-      porSeccion.push({ url, seccion });
-    }
-  }
-  porSeccion.push(...curadas.filter((c) => c.seccion === 'inicio'));
-
-  for (const item of porSeccion) {
-    if (paginas.length >= MAX_PAGINAS) break;
-    const r = intentadas.get(clave(item.url));
-    if (!r?.ok || r.texto.length < 300) continue;
-    if (vistas.has(clave(r.url))) continue;
-    vistas.add(clave(r.url));
-    paginas.push(r);
-  }
-
-  for (const r of buenas) {
-    if (paginas.length >= MAX_PAGINAS) break;
-    if (vistas.has(clave(r.url))) continue;
-    vistas.add(clave(r.url));
-    paginas.push(r);
-  }
-
-  const metaPal = [...intentadas.values()].map((r) => ({
-    url: r.url,
-    ok: Boolean(r.ok),
-    metodo: r.metodo ?? null,
-    caracteres: r.texto ? r.texto.length : 0,
-    motivo: r.ok ? null : r.motivo ?? 'No se pudo abrir',
-  }));
-
-  if (
-    especialidadesRes.pagina &&
-    !metaPal.some((p) => clave(p.url) === clave(especialidadesRes.pagina.url))
-  ) {
-    metaPal.push(especialidadesRes.pagina);
-  }
-
-  const datosVacios = {
-    precios: { actualizado: hoy, fuente: null, cita: null, planes: [] },
-    plan_gratis: { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] },
-    ofertas: [],
-    privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
-    especialidades: especialidadesRes.datos,
-    nombre_oficial: nombresRes.datos,
-  };
-
-  if (paginas.length === 0) {
-    fallos.push({ tipo: 'ia', motivo: 'No se ha podido leer ninguna página oficial de esta IA' });
-    return { datos: datosVacios, fallos, avisos, metaPal, estado: 'fallo' };
-  }
-
-  let validado;
-  try {
-    const { json, uso } = await preguntarDeepSeek({
-      sistema: SISTEMA,
-      usuario: construirUsuario({ ia, hoy, paginas }),
-    });
-    if (uso) console.log(`  DeepSeek: ${uso.prompt_tokens ?? '?'} entrada / ${uso.completion_tokens ?? '?'} salida`);
-    validado = validarSalida({ salida: json, paginas, hoy });
-  } catch (error) {
-    fallos.push({ tipo: 'ia', motivo: `DeepSeek ha fallado: ${error.message}` });
-    return { datos: datosVacios, fallos, avisos, metaPal, estado: 'fallo' };
-  }
-
-  avisos.push(...validado.avisos);
-  for (const problema of validado.problemas) avisos.push(problema);
-
-  const { precios, plan_gratis, ofertas, privacidad } = validado.datos;
-
-  const tienePrecio = precios.planes.some((p) => typeof p.precio_mes === 'number' && p.precio_mes >= 0);
-  const tieneAlgo =
-    tienePrecio ||
-    Boolean(plan_gratis.resumen) ||
-    ofertas.length > 0 ||
-    Boolean(privacidad.resumen) ||
-    especialidadesRes.datos.puntos.length > 0;
-
-  return {
-    datos: {
-      precios,
-      plan_gratis,
-      ofertas,
-      privacidad,
-      especialidades: especialidadesRes.datos,
-      nombre_oficial: nombresRes.datos,
-    },
-    fallos,
-    avisos,
-    metaPal,
-    estado: tieneAlgo ? 'ok' : 'parcial',
-  };
-}
-
-const claveNombre = (valor) =>
-  String(valor ?? '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '');
-
-function nombreDistinto(oficial, actual) {
-  const a = claveNombre(oficial);
-  const b = claveNombre(actual);
-  if (!a || !b) return false;
-  return !(a === b || a.includes(b) || b.includes(a));
-}
-
-function mezclarAvisos(existentes, nuevos, max = 30) {
-  const porClave = new Map();
-  for (const aviso of [...(Array.isArray(existentes) ? existentes : []), ...(Array.isArray(nuevos) ? nuevos : [])]) {
-    if (!aviso || typeof aviso.texto !== 'string') continue;
-    const clave = `${aviso.slug ?? ''}|${aviso.tipo ?? ''}|${aviso.texto}`;
-    const previo = porClave.get(clave);
-    if (!previo || String(aviso.fecha ?? '') >= String(previo.fecha ?? '')) porClave.set(clave, aviso);
-  }
-  return [...porClave.values()]
-    .sort((a, b) => String(a.fecha ?? '').localeCompare(String(b.fecha ?? '')))
-    .slice(-max);
-}
-
-function avisosNombresIA(slug, ia, datos) {
-  if (!datos) return [];
   const avisos = [];
-  const fecha = fechaHoraMadrid();
-  if (nombreDistinto(datos.producto, ia.nombre) && datos.fuente_producto) {
-    avisos.push({
-      fecha,
-      nivel: 'info',
-      texto: `El Explorador ha visto otro nombre oficial para ${ia.nombre}: «${datos.producto}». Lo comprobará el Verificador antes de cambiar nada.`,
-      slug,
-      tipo: 'nombre',
-      confirmado: false,
-      fuente: datos.fuente_producto,
-      cita: datos.cita_producto ?? null,
-    });
-  }
-  if (nombreDistinto(datos.empresa, ia.empresa) && datos.fuente_empresa) {
-    avisos.push({
-      fecha,
-      nivel: 'info',
-      texto: `El Explorador ha visto otra empresa oficial para ${ia.nombre}: «${datos.empresa}» (antes «${ia.empresa}»). Lo comprobará el Verificador.`,
-      slug,
-      tipo: 'empresa',
-      confirmado: false,
-      fuente: datos.fuente_empresa,
-      cita: datos.cita_empresa ?? null,
-    });
-  }
-  return avisos;
-}
+  const registro = {
+    agente: 'explorador',
+    version: 2,
+    fecha: new Date().toISOString(),
+    fecha_dia: hoy,
+    modo: process.env.GITHUB_EVENT_NAME === 'schedule' ? 'programado' : process.env.GITHUB_ACTIONS ? 'manual' : 'local',
+    fuentes: {},
+    apps: [],
+    fallos: [],
+    avisos: [],
+    resumen: '',
+    estado: 'ok',
+    duracion_seg: 0,
+  };
 
-function resumenIA(entrada) {
-  const partes = [];
-
-  if (entrada.planes_con_precio > 0) {
-    partes.push(
-      `${entrada.planes_con_precio} ${entrada.planes_con_precio === 1 ? 'plan' : 'planes'} con precio`,
-    );
-  } else if (entrada.planes > 0) {
-    partes.push(`${entrada.planes} ${entrada.planes === 1 ? 'plan' : 'planes'} sin precio confirmado`);
+  console.log('[explorador] LMArena');
+  const lmarena = await descargarLmarena({ tareas: tareas.tareas ?? tareas });
+  if (!lmarena.ok) {
+    registro.fallos.push({ fuente: 'lmarena', motivo: lmarena.motivo });
+    avisos.push({
+      fecha: fechaHoraMadrid(),
+      nivel: 'ojo',
+      texto: `LMArena: ${lmarena.motivo}`,
+      slug: null,
+      tipo: 'licencia',
+      confirmado: false,
+      fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
+      cita: null,
+    });
   } else {
-    partes.push('sin precios claros');
+    await escribirJson(path.join(DIR_BANDEJA, '_lmarena.json'), lmarena);
+    for (const a of lmarena.avisos ?? []) registro.avisos.push(`LMArena: ${a}`);
+  }
+  const modelos = lmarena.ok ? modelosLmarena(lmarena.categorias) : [];
+
+  console.log('[explorador] Epoch AI');
+  const epoch = await descargarEpoch();
+  if (!epoch.ok) {
+    registro.fallos.push({ fuente: 'epoch', motivo: epoch.motivo });
+    avisos.push({
+      fecha: fechaHoraMadrid(),
+      nivel: 'ojo',
+      texto: `Epoch AI: ${epoch.motivo}`,
+      slug: null,
+      tipo: 'licencia',
+      confirmado: false,
+      fuente: 'https://epoch.ai/data',
+      cita: null,
+    });
+  } else {
+    await escribirJson(path.join(DIR_BANDEJA, '_epoch.json'), epoch);
   }
 
-  partes.push(entrada.plan_gratis ? 'con plan gratis' : 'sin datos del plan gratis');
-  if (entrada.ofertas > 0) partes.push(`${entrada.ofertas} ${entrada.ofertas === 1 ? 'oferta' : 'ofertas'}`);
-  partes.push(entrada.privacidad ? 'privacidad revisada' : 'privacidad sin datos');
-  if (entrada.especialidades > 0) {
-    partes.push(
-      `${entrada.especialidades} ${entrada.especialidades === 1 ? 'especialidad' : 'especialidades'}`,
-    );
+  console.log('[explorador] OpenRouter');
+  const openrouter = await descargarOpenrouter({ limite: fuentes.openrouter?.limite ?? 50 });
+  if (openrouter.ok) {
+    await escribirJson(path.join(DIR_BANDEJA, '_openrouter.json'), openrouter);
+  } else {
+    registro.avisos.push(`OpenRouter: ${openrouter.motivo}`);
+    if (!openrouter.saltada) {
+      registro.fallos.push({ fuente: 'openrouter', motivo: openrouter.motivo });
+    }
   }
 
-  const frase = partes.join(', ');
-  return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
+  const proveedores = new Set();
+  for (const cfg of Object.values(equivalencias.apps ?? {})) {
+    for (const p of cfg?.modelsdev_providers ?? []) proveedores.add(p);
+  }
+  console.log('[explorador] models.dev');
+  const modelsdevCompleto = await descargarModelsdev({ proveedores: [...proveedores] });
+  if (!modelsdevCompleto.ok) {
+    registro.fallos.push({ fuente: 'modelsdev', motivo: modelsdevCompleto.motivo });
+  }
+
+  const idsModelsdev = new Set();
+  const appsSalida = [];
+
+  for (const ia of ias) {
+    const cfg = fuentes.apps?.[ia.slug] ?? {};
+    const modificado = ia.modelos && typeof ia.modelos === 'object' ? ia.modelos : null;
+    const salida = {
+      slug: ia.slug,
+      nombre: ia.nombre,
+      empresa: ia.empresa,
+      web: ia.web,
+      orden: ia.orden,
+      precios_url: cfg.precios_url ?? ia.precios_url ?? null,
+      actualizado: hoy,
+      automatico: cfg.automatico !== false,
+      gratis: [],
+      pago: [],
+      avisos: [],
+    };
+
+    if (salida.automatico === false) {
+      salida.gratis = Array.isArray(modificado?.gratis) ? modificado.gratis : [];
+      salida.pago = Array.isArray(modificado?.pago) ? modificado.pago : [];
+      salida.avisos.push('Se rellena a mano: los robots no tocan esta app.');
+      await guardarBandeja(salida, ia);
+      registro.apps.push({ slug: ia.slug, nombre: ia.nombre, gratis: 0, pago: 0, avisos: salida.avisos.length });
+      appsSalida.push(salida);
+      continue;
+    }
+
+    const feeds = Array.isArray(cfg.feeds) ? cfg.feeds : [];
+    if (feeds.length === 0) {
+      salida.avisos.push(cfg.por_confirmar ?? 'No hay RSS/Atom oficial; queda por confirmar.');
+      await guardarBandeja(salida, ia);
+      registro.apps.push({ slug: ia.slug, nombre: ia.nombre, gratis: 0, pago: 0, avisos: salida.avisos.length });
+      appsSalida.push(salida);
+      continue;
+    }
+
+    const anuncios = { gratis: [], pago: [] };
+    for (const feedCfg of feeds) {
+      if (Date.now() - arranque > PRESUPUESTO_MS) {
+        salida.avisos.push('No ha dado tiempo a leer todos los feeds.');
+        break;
+      }
+      console.log(`[explorador] RSS ${ia.nombre}: ${feedCfg.url}`);
+      const r = await pedir(feedCfg.url, { timeoutMs: 45000 });
+      if (!r.ok || !r.texto) {
+        salida.avisos.push(`No se ha podido leer el feed ${feedCfg.url}: ${r.motivo}`);
+        continue;
+      }
+      let feed;
+      try {
+        feed = parsearFeed(r.texto);
+      } catch (error) {
+        salida.avisos.push(`El feed ${feedCfg.url} no se puede leer: ${error.message}`);
+        continue;
+      }
+      const extraido = extraerAnuncios({
+        app: ia.slug,
+        feed,
+        feedUrl: feedCfg.url,
+        equivalencias,
+        hoy,
+      });
+      anuncios.gratis.push(...extraido.gratis);
+      anuncios.pago.push(...extraido.pago);
+      salida.avisos.push(...extraido.avisos);
+      console.log(`  ${feed.items.length} anuncios, ${extraido.gratis.length} de gratis, ${extraido.pago.length} de pago`);
+    }
+
+    const unicos = (lista) => {
+      const mapa = new Map();
+      for (const e of lista) {
+        const clave = normalizarModelo(e.nombre, equivalencias);
+        const previo = mapa.get(clave);
+        if (!previo || String(e.fecha ?? '') >= String(previo.fecha ?? '')) mapa.set(clave, e);
+      }
+      return [...mapa.values()];
+    };
+
+    for (const plan of ['gratis', 'pago']) {
+      const lista = unicos(anuncios[plan]).slice(0, 5);
+      for (const entrada of lista) {
+        const lm = emparejarLmarena({
+          nombre: entrada.nombre,
+          app: ia.slug,
+          equivalencias,
+          modelos,
+        });
+        if (lm.ok) {
+          entrada.id_lmarena = lm.modelo;
+        } else {
+          entrada.id_lmarena = null;
+          salida.avisos.push(`Modelo de ${plan}: ${lm.motivo}. No se inventa la equivalencia.`);
+        }
+        const md = emparejarModelsdev({
+          nombre: entrada.nombre,
+          app: ia.slug,
+          equivalencias,
+          datos: modelsdevCompleto.ok ? modelsdevCompleto : null,
+        });
+        if (md.ok) {
+          entrada.id_modelsdev = md.id;
+          idsModelsdev.add(md.id);
+        } else {
+          entrada.id_modelsdev = null;
+          if (modelsdevCompleto.ok) salida.avisos.push(`Modelo de ${plan}: ${md.motivo}.`);
+        }
+        salida[plan].push(entrada);
+      }
+    }
+
+    if (salida.gratis.length === 0 && salida.pago.length === 0) {
+      salida.avisos.push(cfg.por_confirmar ?? 'Ningún anuncio oficial dice qué modelo usa cada plan; queda por confirmar.');
+    }
+
+    appsSalida.push(salida);
+    await guardarBandeja(salida, ia);
+
+    registro.apps.push({
+      slug: ia.slug,
+      nombre: ia.nombre,
+      gratis: salida.gratis.length,
+      pago: salida.pago.length,
+      avisos: salida.avisos.length,
+    });
+  }
+
+  const modelosGratis = await leerModelosGratis(RAIZ);
+  const orgPorModelo = new Map(modelos.map((m) => [normalizar(m.modelo), m.organizacion]));
+  const appDeModelo = (nombre) => {
+    const org = orgPorModelo.get(normalizar(nombre));
+    if (!org) return null;
+    const orgN = normalizar(org);
+    for (const [slug, cfg] of Object.entries(equivalencias.apps ?? {})) {
+      if (orgsDe(cfg).has(orgN)) return slug;
+    }
+    return null;
+  };
+
+  const nombresCandidatos = new Set();
+  for (const entrada of Object.values(modelosGratis.apps ?? {})) {
+    if (entrada?.nombre) nombresCandidatos.add(entrada.nombre);
+    if (entrada?.id_lmarena) nombresCandidatos.add(entrada.id_lmarena);
+  }
+  for (const ia of ias) {
+    for (const plan of ['gratis', 'pago']) {
+      for (const entrada of ia.modelos?.[plan] ?? []) {
+        if (entrada?.nombre) nombresCandidatos.add(entrada.nombre);
+      }
+    }
+  }
+  for (const nombre of modelosEmpresaPorTarea({
+    lmarena,
+    tareas: tareas.tareas ?? tareas,
+    equivalencias,
+  })) {
+    nombresCandidatos.add(nombre);
+  }
+  for (const cfg of Object.values(equivalencias.apps ?? {})) {
+    if (cfg?.pagando_auto === false) continue;
+    const mejor = mejorGlobal({ lmarena, orgs: orgsDe(cfg) });
+    if (mejor) nombresCandidatos.add(mejor.modelo);
+  }
+
+  const indiceModelsdev = {};
+  if (modelsdevCompleto.ok) {
+    for (const nombre of nombresCandidatos) {
+      const md = emparejarModelsdev({
+        nombre,
+        app: appDeModelo(nombre),
+        equivalencias,
+        datos: modelsdevCompleto,
+      });
+      if (md.ok) {
+        idsModelsdev.add(md.id);
+        indiceModelsdev[normalizar(nombre)] = md.id;
+      } else {
+        registro.avisos.push(`models.dev: ${md.motivo}`);
+      }
+    }
+  }
+
+  const modelsdev = {
+    ...modelsdevCompleto,
+    indice: indiceModelsdev,
+    modelos: Object.fromEntries(
+      Object.entries(modelsdevCompleto.modelos ?? {}).filter(([id]) => idsModelsdev.has(id)),
+    ),
+  };
+  if (modelsdev.ok) {
+    await escribirJson(path.join(DIR_BANDEJA, '_modelsdev.json'), modelsdev);
+  }
+
+  for (const aviso of consumirAvisos()) {
+    avisos.push(avisoDeRed(aviso));
+    registro.avisos.push(aviso.motivo);
+  }
+
+  const algoOk = Boolean(lmarena.ok || epoch.ok || openrouter.ok || modelsdev.ok);
+  registro.estado = algoOk ? 'ok' : 'fallo';
+  registro.resumen = resumenFuentes({
+    lmarena,
+    epoch,
+    openrouter,
+    modelsdev,
+    apps: appsSalida,
+  });
+  registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
+
+  await escribirJson(path.join(DIR_REGISTRO, 'explorador.json'), registro);
+  await actualizarControl(registro.resumen, registro.estado, avisos);
+  if (!solo && registro.estado === 'ok') {
+    await escribirMarca(RAIZ, 'explorador-ok', {
+      fecha: hoy,
+      ejecutado: true,
+      modo: registro.modo,
+      resumen: registro.resumen,
+    });
+  }
+
+  console.log(`[explorador] ${registro.resumen} (${registro.duracion_seg} s)`);
+  for (const aviso of avisos.slice(-10)) console.log(`  aviso: ${aviso.texto}`);
+  return registro.estado === 'ok' ? 0 : 1;
 }
 
 async function actualizarControl(resumen, estado, avisosNuevos = []) {
   let lista = [];
   try {
-    const crudo = JSON.parse(await readFile(FICHERO_CONTROL, 'utf8'));
+    const crudo = await leerJson(FICHERO_CONTROL, []);
     if (Array.isArray(crudo)) lista = crudo;
   } catch {
     lista = [];
@@ -493,7 +446,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   const fila = {
     id: 'explorador',
     nombre: 'Explorador',
-    que: 'Busca precios, plan gratis, ofertas, privacidad y para qué destaca cada IA en sus webs oficiales.',
+    que: 'Recoge los rankings públicos (LMArena, Epoch AI, OpenRouter y models.dev) y los anuncios de los RSS oficiales sobre qué modelo usa cada plan.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: proximaEjecucion(),
@@ -505,211 +458,17 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
     if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos([], avisosNuevos);
     lista.push(fila);
   } else {
-    if (avisosNuevos.length > 0) {
-      fila.avisos = mezclarAvisos(lista[indice].avisos, avisosNuevos);
-    }
+    if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos(lista[indice].avisos, avisosNuevos);
     lista[indice] = { ...lista[indice], ...fila };
   }
-
-  await mkdir(path.dirname(FICHERO_CONTROL), { recursive: true });
-  await writeFile(FICHERO_CONTROL, `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
+  await escribirJson(FICHERO_CONTROL, lista);
 }
 
-async function main() {
-  const arranque = Date.now();
-
-  if (await existe(FICHERO_PARADA)) {
-    console.log('[explorador] Existe agentes/PARADA. No se hace nada.');
-    return 0;
-  }
-
-  if (!process.env.DEEPSEEK_API_KEY) {
-    console.error('[explorador] Falta el secreto DEEPSEEK_API_KEY. No se puede trabajar.');
-    return 1;
-  }
-
-  const fuentes = JSON.parse(await readFile(path.join(AQUI, 'fuentes.json'), 'utf8'));
-
-  const ficheros = (await readdir(DIR_DATOS)).filter((f) => f.endsWith('.json'));
-  const ias = [];
-  for (const fichero of ficheros) {
-    try {
-      ias.push(JSON.parse(await readFile(path.join(DIR_DATOS, fichero), 'utf8')));
-    } catch (error) {
-      console.error(`[explorador] No se pudo leer data/ias/${fichero}: ${error.message}`);
-    }
-  }
-  ias.sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
-
-  const solo = (process.env.IA_SOLO ?? '').trim();
-  const configuradas = ias.filter((i) => Object.prototype.hasOwnProperty.call(fuentes, i.slug));
-  for (const ia of ias) {
-    if (!Object.prototype.hasOwnProperty.call(fuentes, ia.slug)) {
-      console.warn(`[explorador] ${ia.nombre} (${ia.slug}) no está en fuentes.json; se salta.`);
-    }
-  }
-  const seleccion = solo ? configuradas.filter((i) => i.slug === solo) : configuradas;
-
-  if (seleccion.length === 0) {
-    console.error(`[explorador] No hay IAs que revisar${solo ? ` (buscabas "${solo}")` : ''}.`);
-    return 1;
-  }
-
-  const hoy = hoyMadrid();
-  await mkdir(DIR_BANDEJA, { recursive: true });
-  await mkdir(DIR_REGISTRO, { recursive: true });
-
-  const avisosControl = [];
-  const registro = {
-    agente: 'explorador',
-    version: 1,
-    fecha: new Date().toISOString(),
-    fecha_dia: hoy,
-    modo: solo ? `manual (${solo})` : process.env.GITHUB_ACTIONS ? 'programado' : 'local',
-    ias_revisadas: [],
-    encontrado: [],
-    fallos: [],
-    avisos: [],
-    resumen: '',
-    duracion_seg: 0,
-  };
-
-  for (const ia of seleccion) {
-    if (Date.now() - arranque > PRESUPUESTO_MS) {
-      console.log(`[explorador] Se acaba el tiempo: ${ia.nombre} queda para la próxima vez.`);
-      registro.fallos.push({
-        slug: ia.slug,
-        nombre: ia.nombre,
-        tipo: 'ia',
-        motivo: 'No ha dado tiempo a revisarla en esta pasada',
-      });
-      continue;
-    }
-
-    console.log(`[explorador] ${ia.nombre}`);
-    registro.ias_revisadas.push(ia.slug);
-
-    let resultado;
-    try {
-      const cfg = fuentes[ia.slug] ?? {
-        hosts: [new URL(ia.web).hostname],
-        paginas: {
-          precios: [ia.web],
-          plan_gratis: [ia.web],
-          ofertas: [],
-          privacidad: [ia.web],
-          especialidades: [ia.web],
-        },
-      };
-      resultado = await revisarIA(ia, cfg, hoy);
-    } catch (error) {
-      resultado = {
-        datos: {
-          precios: { actualizado: hoy, fuente: null, cita: null, planes: [] },
-          plan_gratis: { actualizado: hoy, fuente: null, cita: null, resumen: null, limites: [] },
-          ofertas: [],
-          privacidad: { actualizado: hoy, fuente: null, cita: null, resumen: null, puntos: [] },
-          especialidades: { actualizado: hoy, fuente: null, puntos: [] },
-          nombre_oficial: null,
-        },
-        fallos: [{ tipo: 'ia', motivo: `Error inesperado: ${error.message}` }],
-        avisos: [],
-        metaPal: [],
-        estado: 'fallo',
-      };
-    }
-
-    const { datos } = resultado;
-    const bandeja = {
-      slug: ia.slug,
-      nombre: ia.nombre,
-      empresa: ia.empresa,
-      web: ia.web,
-      orden: ia.orden,
-      descripcion: ia.descripcion,
-      verificado: false,
-      precios: datos.precios,
-      plan_gratis: datos.plan_gratis,
-      ofertas: datos.ofertas,
-      privacidad: datos.privacidad,
-      especialidades: datos.especialidades,
-      nombre_oficial: datos.nombre_oficial ?? null,
-      historico_precios: [],
-      _meta: {
-        agente: 'explorador',
-        estado: resultado.estado,
-        revisado: new Date().toISOString(),
-        fecha: hoy,
-        paginas: resultado.metaPal,
-        avisos: resultado.avisos,
-      },
-    };
-
-    await writeFile(
-      path.join(DIR_BANDEJA, `${ia.slug}.json`),
-      `${JSON.stringify(bandeja, null, 2)}\n`,
-      'utf8',
-    );
-
-    for (const fallo of resultado.fallos) {
-      registro.fallos.push({ slug: ia.slug, nombre: ia.nombre, ...fallo });
-    }
-    for (const aviso of resultado.avisos) {
-      registro.avisos.push(`${ia.nombre}: ${aviso}`);
-    }
-    avisosControl.push(...avisosNombresIA(ia.slug, ia, datos.nombre_oficial));
-
-    const planesConPrecio = datos.precios.planes
-      .filter((p) => typeof p.precio_mes === 'number' && p.precio_mes >= 0);
-    const entrada = {
-      slug: ia.slug,
-      nombre: ia.nombre,
-      planes: datos.precios.planes.length,
-      planes_con_precio: planesConPrecio.length,
-      plan_gratis: Boolean(datos.plan_gratis.resumen),
-      ofertas: datos.ofertas.length,
-      privacidad: Boolean(datos.privacidad.resumen),
-      especialidades: datos.especialidades.puntos.length,
-      nombre_oficial: datos.nombre_oficial?.producto ?? null,
-      empresa_oficial: datos.nombre_oficial?.empresa ?? null,
-      estado: resultado.estado,
-    };
-    entrada.resumen = resumenIA(entrada);
-    registro.encontrado.push(entrada);
-
-    console.log(`  ${entrada.resumen}`);
-  }
-
-  const conDatos = registro.encontrado.filter(
-    (e) => e.planes_con_precio > 0 || e.plan_gratis || e.privacidad || e.ofertas > 0,
-  ).length;
-  const total = registro.encontrado.length;
-  const conProblemas = total - conDatos;
-
-  registro.estado = conDatos > 0 ? 'ok' : 'fallo';
-  registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
-
-  const trozos = [`Ha revisado ${total} ${total === 1 ? 'IA' : 'IAs'}: ${conDatos} con datos`];
-  if (conProblemas > 0) trozos.push(`${conProblemas} con problemas`);
-  registro.resumen = `${trozos.join(', ')}.`;
-
-  await writeFile(
-    path.join(DIR_REGISTRO, 'explorador.json'),
-    `${JSON.stringify(registro, null, 2)}\n`,
-    'utf8',
-  );
-
-  await actualizarControl(registro.resumen, registro.estado, avisosControl);
-
-  console.log(`[explorador] ${registro.resumen} (${registro.duracion_seg} s)`);
-  if (registro.fallos.length > 0) {
-    console.log('[explorador] Fallos:');
-    for (const fallo of registro.fallos) {
-      console.log(`  - ${fallo.slug ?? '?'}: ${fallo.motivo}${fallo.url ? ` (${fallo.url})` : ''}`);
-    }
-  }
-
-  return registro.estado === 'ok' ? 0 : 1;
+function proximaEjecucion() {
+  const ahora = new Date();
+  const objetivo = new Date(`${ahora.toISOString().slice(0, 10)}T05:10:00Z`);
+  if (objetivo <= ahora) objetivo.setUTCDate(objetivo.getUTCDate() + 1);
+  return fechaHoraMadrid(objetivo);
 }
 
 main()
@@ -719,7 +478,10 @@ main()
   .catch((error) => {
     console.error('[explorador] Error grave:', error);
     process.exitCode = 1;
-  })
-  .finally(async () => {
-    await cerrarNavegador();
   });
+
+
+
+
+
+

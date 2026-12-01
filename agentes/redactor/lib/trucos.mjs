@@ -4,6 +4,9 @@ import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { preguntarDeepSeek } from '../../explorador/lib/deepseek.mjs';
 import { cargarPagina } from '../../explorador/lib/paginas.mjs';
+import { pedir } from '../../comun/red.mjs';
+import { parsearFeed, textoDeItem } from '../../comun/rss.mjs';
+import { feedsDe } from './fuentes.mjs';
 import {
   claveURL,
   contarPalabras,
@@ -281,6 +284,11 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
     ia: candidato.slug,
     enlace: candidato.url,
     fuentes: [candidato.url],
+    respaldo: {
+      tipo: candidato.origen ?? 'web',
+      url: candidato.feed ?? candidato.api ?? candidato.url,
+      fecha: candidato.fecha ?? null,
+    },
   };
 
   const erroresFormato = validarTruco(truco, { hoy, ias, fuentes, nuevo: true });
@@ -471,45 +479,52 @@ async function ideasDeHackerNews({ ias, hoy, deadline, minPuntos }) {
   return salida.filter((i) => i.titulo);
 }
 
-export function candidatosDeTrucos({ ias, fuentes, hoy, solo = '', urlForzada = null, iaForzada = null }) {
+export async function candidatosDeTrucos({ ias, fuentes, hoy, solo = '', urlForzada = null, iaForzada = null }) {
   const porSlug = new Map(ias.map((ia) => [ia.slug, ia]));
   const lista = [];
 
-  const empujar = (ia, cfg, url, repo = null) => {
+  const empujar = (ia, cfg, url, extra = {}) => {
     if (!url) return;
     lista.push({
       slug: ia.slug,
       nombre: ia.nombre,
       empresa: ia.empresa,
       url: String(url).trim(),
-      repo,
+      repo: extra.repo ?? null,
+      origen: extra.origen ?? 'web',
+      feed: extra.feed ?? null,
+      texto: extra.texto ?? null,
+      fecha: extra.fecha ?? null,
       descubierto: false,
-      contexto: repo ? `README oficial de ${repo}` : 'Página oficial de ayuda o guía',
+      contexto: extra.contexto ?? (extra.origen === 'rss' ? 'Anuncio del RSS oficial' : extra.repo ? `README oficial de ${extra.repo}` : 'Página oficial de ayuda'),
     });
   };
 
   if (urlForzada) {
     const ia = iaForzada ? porSlug.get(iaForzada) : null;
-    if (ia) {
-      empujar(ia, configDe(fuentes, ia.slug), urlForzada, repoDeTruco(urlForzada, configDe(fuentes, ia.slug)));
-    } else {
-      for (const candidata of ias) {
-        if (esURLTrucoOficial(urlForzada, candidata, configDe(fuentes, candidata.slug))) {
-          empujar(candidata, configDe(fuentes, candidata.slug), urlForzada, repoDeTruco(urlForzada, configDe(fuentes, candidata.slug)));
-          break;
-        }
+    const candidatas = ia ? [ia] : ias;
+    for (const candidata of candidatas) {
+      const cfg = configDe(fuentes, candidata.slug);
+      const repo = repoDeTruco(urlForzada, cfg);
+      if (esURLTrucoOficial(urlForzada, candidata, cfg)) {
+        empujar(candidata, cfg, urlForzada, { repo, origen: repo ? 'github' : 'web' });
+        break;
       }
-      if (lista.length === 0) {
-        lista.push({
-          slug: iaForzada ?? null,
-          nombre: iaForzada ?? 'sin IA',
-          empresa: null,
-          url: String(urlForzada).trim(),
-          repo: null,
-          descubierto: false,
-          contexto: 'URL forzada para una prueba',
-        });
-      }
+    }
+    if (lista.length === 0) {
+      lista.push({
+        slug: iaForzada ?? null,
+        nombre: iaForzada ?? 'sin IA',
+        empresa: null,
+        url: String(urlForzada).trim(),
+        repo: null,
+        origen: 'web',
+        feed: null,
+        texto: null,
+        fecha: null,
+        descubierto: false,
+        contexto: 'URL forzada para una prueba',
+      });
     }
     return lista;
   }
@@ -526,15 +541,44 @@ export function candidatosDeTrucos({ ias, fuentes, hoy, solo = '', urlForzada = 
 
   for (const ia of rotadas) {
     const cfg = configDe(fuentes, ia.slug);
-    const trucos = cfg?.trucos;
-    if (!trucos) continue;
-    for (const pagina of Array.isArray(trucos.paginas) ? trucos.paginas : []) {
-      if (typeof pagina === 'string' && pagina.trim()) empujar(ia, cfg, pagina);
+    if (!cfg) continue;
+
+    for (const pagina of Array.isArray(cfg?.trucos?.paginas) ? cfg.trucos.paginas : []) {
+      if (typeof pagina === 'string' && pagina.trim()) empujar(ia, cfg, pagina, { origen: 'web' });
     }
-    for (const repo of Array.isArray(trucos.repos) ? trucos.repos : []) {
+    for (const repo of Array.isArray(cfg?.trucos?.repos) ? cfg.trucos.repos : []) {
       if (typeof repo !== 'string' || !repo.trim()) continue;
       const limpioRepo = repo.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
-      empujar(ia, cfg, `https://github.com/${limpioRepo}`, limpioRepo);
+      empujar(ia, cfg, `https://github.com/${limpioRepo}`, { repo: limpioRepo, origen: 'github' });
+    }
+
+    if (cfg?.trucos?.rss) {
+      for (const feedCfg of feedsDe(cfg)) {
+        const r = await pedir(feedCfg.url, { timeoutMs: 45000 });
+        if (!r.ok || !r.texto) continue;
+        let feed;
+        try {
+          feed = parsearFeed(r.texto);
+        } catch {
+          continue;
+        }
+        let anadidos = 0;
+        for (const item of feed.items) {
+          if (anadidos >= 2) break;
+          if (!item.enlace || !/^https?:\/\//i.test(item.enlace)) continue;
+          const texto = textoDeItem(item);
+          if (texto.length < 450) continue;
+          if (!RE_PISTA_ENLACE.test(`${item.titulo} ${texto.slice(0, 1200)}`)) continue;
+          empujar(ia, cfg, item.enlace, {
+            origen: 'rss',
+            feed: feedCfg.url,
+            texto,
+            fecha: item.fecha,
+            contexto: `Anuncio del RSS oficial de ${cfg.nombre ?? ia.nombre}`,
+          });
+          anadidos += 1;
+        }
+      }
     }
   }
 
@@ -672,19 +716,16 @@ async function procesarCandidato({ candidato, ia, cfg, hoy, ideas, ias, fuentes,
   }
   if (Date.now() > deadline) return { ok: false, transitorio: true, motivo: 'se ha acabado el tiempo de los trucos' };
 
-  const pagina = await abrir(candidato.url);
-  if (!pagina?.ok || typeof pagina.texto !== 'string' || pagina.texto.length < 300) {
-    return { ok: false, motivo: `la página no se ha podido leer (${pagina?.motivo ?? 'sin texto'})` };
-  }
-  if (typeof pagina.estado === 'number' && pagina.estado >= 400) {
-    return { ok: false, motivo: `la página respondió ${pagina.estado}` };
-  }
-  if (RE_INYECCION.test(pagina.texto)) {
-    return { ok: false, inyeccion: true, motivo: 'el texto trae instrucciones sospechosas; se descarta' };
-  }
-
-  let textoFuente = pagina.texto;
-  if (candidato.repo) {
+  let textoFuente = null;
+  if (candidato.origen === 'rss') {
+    textoFuente = String(candidato.texto ?? '');
+    if (textoFuente.length < 300) {
+      return { ok: false, motivo: 'el anuncio del RSS es demasiado corto para un truco' };
+    }
+    if (RE_INYECCION.test(textoFuente)) {
+      return { ok: false, inyeccion: true, motivo: 'el texto trae instrucciones sospechosas; se descarta' };
+    }
+  } else if (candidato.repo) {
     const readme = await leerReadme(candidato.repo);
     if (!readme || readme.length < 300) {
       return { ok: false, motivo: 'el repositorio no tiene un README legible' };
@@ -692,7 +733,19 @@ async function procesarCandidato({ candidato, ia, cfg, hoy, ideas, ias, fuentes,
     if (RE_INYECCION.test(readme)) {
       return { ok: false, inyeccion: true, motivo: 'el README trae instrucciones sospechosas; se descarta' };
     }
-    textoFuente = `${readme}\n\n${pagina.texto}`;
+    textoFuente = readme;
+  } else {
+    const pagina = await abrir(candidato.url);
+    if (!pagina?.ok || typeof pagina.texto !== 'string' || pagina.texto.length < 300) {
+      return { ok: false, motivo: `la página no se ha podido leer (${pagina?.motivo ?? 'sin texto'})` };
+    }
+    if (typeof pagina.estado === 'number' && pagina.estado >= 400) {
+      return { ok: false, motivo: `la página respondió ${pagina.estado}` };
+    }
+    if (RE_INYECCION.test(pagina.texto)) {
+      return { ok: false, inyeccion: true, motivo: 'el texto trae instrucciones sospechosas; se descarta' };
+    }
+    textoFuente = pagina.texto;
   }
 
   const propuesta = await proponerTruco({
@@ -704,9 +757,7 @@ async function procesarCandidato({ candidato, ia, cfg, hoy, ideas, ias, fuentes,
     fuentes,
   });
 
-  const enlaces = candidato.descubierto ? [] : enlacesDescubiertos(pagina, ia, cfg);
-  if (!propuesta.ok) return { ...propuesta, enlaces };
-  return { ...propuesta, enlaces };
+  return { ...propuesta, enlaces: [] };
 }
 
 function textoDeResumen({ yaHoy, publicado, sinCandidatos, buildFallo, sinClave }) {
@@ -799,7 +850,7 @@ export async function ejecutarTrucos({
     return { registro, avisosControl, estado: 'ok', texto: textoDeResumen({ yaHoy: true }) };
   }
 
-  const candidatos = candidatosDeTrucos({ ias, fuentes, hoy, solo, urlForzada, iaForzada });
+  const candidatos = await candidatosDeTrucos({ ias, fuentes, hoy, solo, urlForzada, iaForzada });
   if (candidatos.length === 0) {
     registro.avisos.push('No hay páginas oficiales configuradas para buscar trucos.');
     avisosControl.push({

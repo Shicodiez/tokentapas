@@ -1,45 +1,51 @@
+import { readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   borrar,
-  correrBuild,
   escribirJson,
+  escribirTexto,
   existe,
   fechaHoraMadrid,
   hoyMadrid,
   leerJson,
+  leerTexto,
   listarJson,
   mezclarAvisos,
-  proximaEjecucion,
-} from './lib/comun.mjs';
-import { compararPlanes, entradaDe, fechaDeEntrada, hayCambio, ultimaEntrada } from './lib/historico.mjs';
+} from '../comun/util.mjs';
+import { entradaDeResultado, hayCambio, ultimaEntrada } from './lib/tareas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
   ? path.resolve(process.env.TOKENTAPAS_RAIZ)
   : path.resolve(AQUI, '..', '..');
-const DIR_DATOS = path.join(RAIZ, 'data', 'ias');
-const DIR_HISTORICO = path.join(RAIZ, 'data', 'historico');
+const DIR_RESULTADOS = path.join(RAIZ, 'data', 'resultados');
+const DIR_HISTORICO = path.join(RAIZ, 'data', 'historico', 'tareas');
 const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'archivista.json');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const TIMEOUT_BUILD_MS = Number.parseInt(process.env.ARCHIVISTA_BUILD_TIMEOUT_MS ?? '300000', 10);
 
-function registroBase(hoy, modo) {
+function correrBuild() {
+  const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  const conCli = existsSync(npmCli);
+  const comando = conCli ? process.execPath : process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const argumentos = conCli ? [npmCli, 'run', 'build'] : ['run', 'build'];
+  const resultado = spawnSync(comando, argumentos, {
+    cwd: RAIZ,
+    encoding: 'utf8',
+    timeout: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000,
+    windowsHide: true,
+    shell: !conCli && process.platform === 'win32',
+    env: process.env,
+  });
+  const salida = `${resultado.stdout ?? ''}\n${resultado.stderr ?? ''}`.trim();
   return {
-    agente: 'archivista',
-    version: 1,
-    fecha: new Date().toISOString(),
-    fecha_dia: hoy,
-    modo,
-    ias_revisadas: 0,
-    ias_guardadas: 0,
-    con_cambios: 0,
-    cambios: [],
-    build: { ok: null, error: null },
-    resumen: '',
-    estado: 'ok',
-    duracion_seg: 0,
+    ok: resultado.status === 0,
+    error: resultado.error?.message ?? null,
+    salida: salida.slice(-2000),
   };
 }
 
@@ -51,17 +57,15 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   } catch {
     lista = [];
   }
-
   const fila = {
     id: 'archivista',
     nombre: 'Archivista',
-    que: 'Guarda en data/historico el historial de precios de cada IA y avisa cuando un precio sube, baja, aparece un plan o desaparece.',
+    que: 'Guarda en data/historico/tareas el historial de posiciones y notas de cada tarea (Gratis y Pagando), solo cuando cambia algo.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
-    proxima: proximaEjecucion(6),
+    proxima: proximaEjecucion(),
     resumen,
   };
-
   const indice = lista.findIndex((x) => x?.id === 'archivista');
   if (indice === -1) {
     if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos([], avisosNuevos);
@@ -70,8 +74,14 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
     if (avisosNuevos.length > 0) fila.avisos = mezclarAvisos(lista[indice].avisos, avisosNuevos);
     lista[indice] = { ...lista[indice], ...fila };
   }
-
   await escribirJson(FICHERO_CONTROL, lista);
+}
+
+function proximaEjecucion() {
+  const ahora = new Date();
+  const objetivo = new Date(`${ahora.toISOString().slice(0, 10)}T05:40:00Z`);
+  if (objetivo <= ahora) objetivo.setUTCDate(objetivo.getUTCDate() + 1);
+  return fechaHoraMadrid(objetivo);
 }
 
 async function main() {
@@ -84,69 +94,78 @@ async function main() {
 
   const hoy = hoyMadrid();
   const modo = process.env.GITHUB_ACTIONS ? 'programado (tras el Verificador)' : 'local';
-  const solo = (process.env.ARCHIVISTA_SOLO ?? process.env.IA_SOLO ?? '').trim();
-  const registro = registroBase(hoy, modo);
+  const registro = {
+    agente: 'archivista',
+    version: 2,
+    fecha: new Date().toISOString(),
+    fecha_dia: hoy,
+    modo,
+    tareas_revisadas: 0,
+    tareas_guardadas: 0,
+    con_cambios: 0,
+    cambios: [],
+    build: { ok: null, error: null },
+    resumen: '',
+    estado: 'ok',
+    duracion_seg: 0,
+  };
+
+  let ficheros = [];
+  try {
+    ficheros = (await readdir(DIR_RESULTADOS)).filter(
+      (f) => f.endsWith('.json') && f !== 'portada.json' && f !== 'indice.json',
+    );
+  } catch {
+    ficheros = [];
+  }
+
+  if (ficheros.length === 0) {
+    registro.resumen = 'No hay resultados por tarea que archivar.';
+    registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
+    await escribirJson(FICHERO_REGISTRO, registro);
+    await actualizarControl(registro.resumen, 'ok', []);
+    console.log(`[archivista] ${registro.resumen}`);
+    return 0;
+  }
 
   const pendientes = [];
-  let revisadas = 0;
+  for (const fichero of ficheros.sort()) {
+    const resultado = await leerJson(path.join(DIR_RESULTADOS, fichero), null);
+    if (!resultado?.tarea) continue;
+    registro.tareas_revisadas += 1;
 
-  for (const fichero of await listarJson(DIR_DATOS)) {
-    const ia = await leerJson(path.join(DIR_DATOS, fichero), null);
-    if (!ia?.slug) continue;
-    if (solo && ia.slug !== solo) continue;
-    if (ia.verificado !== true) continue;
-    revisadas += 1;
-
-    const ruta = path.join(DIR_HISTORICO, `${ia.slug}.json`);
+    const ruta = path.join(DIR_HISTORICO, `${resultado.tarea}.json`);
     const crudo = await leerJson(ruta, null);
     const historico = Array.isArray(crudo) ? crudo : null;
     const anterior = ultimaEntrada(historico);
+    const nueva = entradaDeResultado(resultado, hoy);
 
     if (!anterior) {
-      const fecha = fechaDeEntrada({ ia, ultimaFecha: null, hoy });
       pendientes.push({
-        slug: ia.slug,
-        nombre: ia.nombre,
+        tarea: resultado.tarea,
         ruta,
         anterior: historico,
-        nuevo: [entradaDe(ia, fecha)],
-        cambios: [],
-        primera: true,
+        nuevo: [nueva],
+        cambios: ['primera foto'],
       });
       continue;
     }
-
-    const fecha = fechaDeEntrada({ ia, ultimaFecha: anterior.fecha, hoy });
-    const nueva = entradaDe(ia, fecha);
     if (!hayCambio(anterior, nueva)) continue;
 
-    const cambios = compararPlanes({
-      ia,
-      antes: anterior.planes ?? [],
-      despues: nueva.planes ?? [],
-    });
-
     const lista = [...historico];
-    if (lista[lista.length - 1]?.fecha === fecha) lista[lista.length - 1] = nueva;
+    if (lista[lista.length - 1]?.fecha === hoy) lista[lista.length - 1] = nueva;
     else lista.push(nueva);
-
     pendientes.push({
-      slug: ia.slug,
-      nombre: ia.nombre,
+      tarea: resultado.tarea,
       ruta,
       anterior: historico,
       nuevo: lista,
-      cambios,
-      primera: false,
+      cambios: ['posiciones o notas nuevas'],
     });
   }
 
-  registro.ias_revisadas = revisadas;
-
   if (pendientes.length === 0) {
-    registro.resumen = revisadas === 0
-      ? 'No hay fichas verificadas que archivar.'
-      : 'No ha cambiado ningún precio; no se ha escrito nada.';
+    registro.resumen = 'No ha cambiado ningún resultado; no se ha escrito nada.';
     registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
     await escribirJson(FICHERO_REGISTRO, registro);
     await actualizarControl(registro.resumen, 'ok', []);
@@ -158,18 +177,13 @@ async function main() {
     await escribirJson(pendiente.ruta, pendiente.nuevo);
   }
 
-  const timeout = Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000;
-  const compilacion = correrBuild(RAIZ, timeout);
-  registro.build = { ok: compilacion.ok, error: compilacion.ok ? null : (compilacion.salida || compilacion.error || 'la web no compila') };
-
-  if (!compilacion.ok) {
+  const build = correrBuild();
+  registro.build = { ok: build.ok, error: build.ok ? null : build.salida || build.error };
+  if (!build.ok) {
     for (const pendiente of pendientes) {
       if (pendiente.anterior === null) await borrar(pendiente.ruta);
       else await escribirJson(pendiente.ruta, pendiente.anterior);
     }
-    registro.ias_guardadas = 0;
-    registro.con_cambios = 0;
-    registro.cambios = [];
     registro.estado = 'fallo';
     registro.resumen = 'La web no compila con el historial nuevo: no se ha guardado nada.';
     registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
@@ -190,36 +204,14 @@ async function main() {
     return 1;
   }
 
-  const avisos = [];
-  for (const pendiente of pendientes) {
-    registro.ias_guardadas += 1;
-    if (pendiente.primera) continue;
-    for (const cambio of pendiente.cambios) {
-      registro.con_cambios += 1;
-      registro.cambios.push({ slug: pendiente.slug, nombre: pendiente.nombre, tipo: cambio.tipo, texto: cambio.texto });
-      avisos.push({
-        fecha: fechaHoraMadrid(),
-        nivel: 'info',
-        texto: cambio.texto,
-        slug: pendiente.slug,
-        tipo: cambio.tipo,
-        confirmado: true,
-        fuente: pendiente.nuevo[pendiente.nuevo.length - 1]?.fuente ?? null,
-        cita: null,
-      });
-    }
-  }
-
-  const primeras = pendientes.filter((p) => p.primera).length;
-  const partes = [`Ha guardado el historial de ${registro.ias_guardadas} ${registro.ias_guardadas === 1 ? 'IA' : 'IAs'}`];
-  if (primeras) partes.push(`${primeras} ${primeras === 1 ? 'primera foto' : 'primeras fotos'}`);
-  if (registro.con_cambios) partes.push(`${registro.con_cambios} ${registro.con_cambios === 1 ? 'cambio' : 'cambios'} de precio o de planes`);
-  registro.resumen = `${partes.join(', ')}.`;
-
+  registro.tareas_guardadas = pendientes.length;
+  registro.con_cambios = pendientes.filter((p) => !p.cambios.includes('primera foto')).length;
+  registro.cambios = pendientes.map((p) => ({ tarea: p.tarea, cambio: p.cambios.join(', ') }));
+  registro.resumen = `Ha guardado el historial de ${registro.tareas_guardadas} ${registro.tareas_guardadas === 1 ? 'tarea' : 'tareas'}${registro.con_cambios ? ` (${registro.con_cambios} con cambios)` : ''}.`;
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
-  await escribirJson(FICHERO_REGISTRO, registro);
-  await actualizarControl(registro.resumen, 'ok', avisos);
 
+  await escribirJson(FICHERO_REGISTRO, registro);
+  await actualizarControl(registro.resumen, 'ok', []);
   console.log(`[archivista] ${registro.resumen} (${registro.duracion_seg} s)`);
   return 0;
 }

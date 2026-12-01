@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-01",
+  "nota": "Definición canónica de las 18 tareas. Los agentes copian este archivo a data/tareas.json (la web solo lee data/). Las claves de LMArena son «conjunto:categoría».",
+  "tareas": [
+    {
+      "slug": "dudas-del-dia-a-dia",
+      "titulo": "Dudas del día a día",
+      "descripcion": "Preguntas normales de la vida diaria: ideas, recetas, planes, explicaciones rápidas.",
+      "lmarena": ["text:overall", "text:spanish"]
+    },
+    {
+      "slug": "escribir-correos-cartas-cv",
+      "titulo": "Escribir correos, cartas y el CV",
+      "descripcion": "Correos que se entienden, cartas formales y un currículum que quede bien.",
+      "lmarena": [
+        "text:industry_writing_and_literature_and_language",
+        "text:instruction_following"
+      ]
+    },
+    {
+      "slug": "escritura-creativa",
+      "titulo": "Cuentos, poemas y escritura creativa",
+      "descripcion": "Historias, relatos, poemas y textos con imaginación.",
+      "lmarena": ["text:creative_writing"]
+    },
+    {
+      "slug": "mates-y-deberes",
+      "titulo": "Estudiar y hacer deberes de mates",
+      "descripcion": "Problemas de matemáticas explicados paso a paso.",
+      "lmarena": ["text:math"],
+      "epoch": ["math_level_5", "otis_mock_aime_2024_2025", "frontiermath_tiers_1_3_v2", "frontiermath_tier_4_v2"]
+    },
+    {
+      "slug": "ciencia-e-historia",
+      "titulo": "Ciencia, historia y explicaciones",
+      "descripcion": "Entender un tema de ciencias o de historia con palabras claras.",
+      "lmarena": [
+        "text:industry_life_and_physical_and_social_science",
+        "text:expert"
+      ],
+      "epoch": ["gpqa_diamond"]
+    },
+    {
+      "slug": "programar",
+      "titulo": "Programar",
+      "descripcion": "Escribir, revisar y arreglar código en cualquier lenguaje.",
+      "lmarena": ["text:coding", "text:industry_software_and_it_services"],
+      "epoch": ["swe_bench_verified", "aider_polyglot_external", "scicode_external", "terminalbench_external"]
+    },
+    {
+      "slug": "crear-web-o-app",
+      "titulo": "Crear una web o app sin saber programar",
+      "descripcion": "Montar una página o una aplicación pequeña describiendo lo que quieres.",
+      "lmarena": ["webdev:overall"]
+    },
+    {
+      "slug": "crear-imagenes",
+      "titulo": "Crear imágenes",
+      "descripcion": "Dibujos, ilustraciones y fotos inventadas a partir de una descripción.",
+      "lmarena": ["text_to_image:overall"]
+    },
+    {
+      "slug": "retocar-fotos",
+      "titulo": "Retocar fotos",
+      "descripcion": "Cambiar el fondo, quitar cosas o mejorar una foto que ya tienes.",
+      "lmarena": ["image_edit:overall"]
+    },
+    {
+      "slug": "crear-videos",
+      "titulo": "Crear vídeos",
+      "descripcion": "Vídeos cortos a partir de texto o de una imagen, y retoques de vídeo.",
+      "lmarena": ["text_to_video:overall", "image_to_video:overall", "video_edit:overall"]
+    },
+    {
+      "slug": "leer-pdfs-y-documentos",
+      "titulo": "Leer y resumir PDFs y documentos",
+      "descripcion": "Subir un documento largo y sacar lo importante sin leerlo entero.",
+      "lmarena": ["document:overall"]
+    },
+    {
+      "slug": "entender-fotos-y-capturas",
+      "titulo": "Entender fotos y capturas",
+      "descripcion": "Hacer deberes desde una foto, leer un gráfico o entender una captura de pantalla.",
+      "lmarena": ["vision:overall"]
+    },
+    {
+      "slug": "buscar-en-internet",
+      "titulo": "Buscar información actual en internet",
+      "descripcion": "Encontrar datos recientes y comprobar si lo que dice la IA es verdad.",
+      "lmarena": ["search:overall", "search_factuality:overall"]
+    },
+    {
+      "slug": "traducir-e-idiomas",
+      "titulo": "Traducir e idiomas",
+      "descripcion": "Traducir textos y practicar otros idiomas.",
+      "lmarena": [
+        "text:non_english",
+        "text:spanish",
+        "text:english",
+        "text:french",
+        "text:german",
+        "text:chinese",
+        "text:japanese"
+      ]
+    },
+    {
+      "slug": "trabajo-y-negocio",
+      "titulo": "Trabajo, negocio y números",
+      "descripcion": "Presupuestos, informes, correos de trabajo y cuentas del negocio.",
+      "lmarena": ["text:industry_business_and_management_and_financial_operations"]
+    },
+    {
+      "slug": "papeles-y-tramites",
+      "titulo": "Entender papeles y trámites",
+      "descripcion": "Contratos, formularios y documentos oficiales explicados en simple.",
+      "lmarena": ["text:industry_legal_and_government"],
+      "aviso": "No sustituye a un abogado. Para decisiones legales, consulta a un profesional."
+    },
+    {
+      "slug": "temas-de-salud",
+      "titulo": "Entender temas de salud",
+      "descripcion": "Explicaciones generales de salud y bienestar, sin diagnósticos.",
+      "lmarena": ["text:industry_medicine_and_healthcare"],
+      "aviso": "No sustituye al médico y no sirve para diagnósticos. Ante un problema de salud, acude a un profesional."
+    },
+    {
+      "slug": "ocio-deportes-cine-musica",
+      "titulo": "Ocio: deportes, cine, música y series",
+      "descripcion": "Recomendaciones, resúmenes y conversaciones sobre lo que te gusta.",
+      "lmarena": ["text:industry_entertainment_and_sports_and_media"]
+    }
+  ]
+}

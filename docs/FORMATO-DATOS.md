@@ -97,26 +97,223 @@ Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, u
 ```
 Si un día no hay nada que de verdad lo merezca, se deja la del día anterior. Si el archivo no existe, la sección no aparece.
 
-## 5. `data/trucos.json` — Trucos de la casa (lo primero de la portada)
-Trucos prácticos para sacar más partido a las IAs: Skills, GPTs, Gems, GitHub, agentes… Cosas que una persona normal pueda hacer, explicadas fácil. Sale una lista; el más reciente es «el truco del día» (grande) y los 4 siguientes van al lado.
+## 5. `data/tareas.json` — las 18 tareas de «¿Qué IA uso para…?»
+La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `data/tareas.json`.
+```json
+{
+  "version": 1,
+  "actualizado": "2026-12-01",
+  "tareas": [
+    {
+      "slug": "programar",
+      "titulo": "Programar",
+      "descripcion": "Escribir, revisar y arreglar código en cualquier lenguaje.",
+      "lmarena": ["text:coding", "text:industry_software_and_it_services"],
+      "epoch": ["swe_bench_verified", "aider_polyglot_external"],
+      "aviso": null
+    }
+  ]
+}
+```
+- `slug`: nombre fijo de la página. `titulo` y `descripcion`: en castellano sencillo.
+- `lmarena`: claves `conjunto:categoría` del dataset de LMArena. La web no necesita interpretarlas, solo mostrarlas si quiere.
+- `epoch`: benchmarks de apoyo (mates, ciencia y programación). Puede faltar.
+- `aviso`: texto fijo obligatorio en `papeles-y-tramites` y `temas-de-salud`; `null` en las demás.
+
+## 6. `data/lmarena.json` — rankings públicos de LMArena
+```json
+{
+  "fuente": "LMArena",
+  "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+  "licencia": "CC BY 4.0",
+  "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0",
+  "fecha_datos": "2026-11-22",
+  "categorias": {
+    "text:overall": {
+      "conjunto": "text",
+      "categoria": "overall",
+      "fecha_datos": "2026-11-22",
+      "filas": [
+        { "posicion": 1, "modelo": "Gemini 4 Carbon (High)", "organizacion": "google",
+          "puntuacion": 1538.87, "intervalo": { "inferior": 1529.32, "superior": 1548.43 },
+          "votos": 4255, "fecha": "2026-11-22" }
+      ]
+    }
+  }
+}
+```
+- Solo se publica si el Verificador comprueba que la licencia sigue siendo **CC BY 4.0** y que las cifras coinciden con una descarga nueva.
+- `posicion` es el puesto dentro de esa categoría; `puntuacion`, la nota (rating) de LMArena. Nunca los escribe una IA.
+
+## 7. `data/epoch.json` — benchmarks de Epoch AI
+```json
+{
+  "fuente": "Epoch AI", "url": "https://epoch.ai/data", "licencia": "CC BY 4.0",
+  "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0", "fecha_datos": "2026-11-27",
+  "benchmarks": {
+    "swe_bench_verified": {
+      "nombre": "SWE-bench Verified", "archivo": "swe_bench_verified.csv",
+      "tarea": "programar", "licencia": "CC BY 4.0",
+      "resultados": [{ "modelo": "glm-5.2_max", "organizacion": "Z.ai", "puntuacion": 0.787, "fecha": "2026-06-16" }]
+    }
+  }
+}
+```
+- Solo benchmarks publicados por Epoch AI en `benchmark_data.zip` cuya licencia sea **CC BY 4.0**. Si el README de Epoch deja de citar esa licencia, no se publica nada de Epoch.
+- `puntuacion` va en tanto por uno (0-1), tal como la da Epoch.
+
+## 8. `data/openrouter.json` — las más usadas
+```json
+{
+  "fuente": "OpenRouter", "url": "https://openrouter.ai/rankings", "licencia": "CC BY 4.0",
+  "fecha": "2026-11-30",
+  "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-01T02:00:00.000Z. Licensed under CC BY 4.0.",
+  "modelos": [{ "posicion": 1, "modelo": "xiaomi/mimo-v2.6-flash", "proveedor": "xiaomi", "tokens": 7174077994 }]
+}
+```
+- La cita es obligatoria al mostrar estos datos. Se usa la fecha de `meta.as_of` de la respuesta.
+- Endpoint oficial de la Data API: `https://openrouter.ai/api/v1/datasets/rankings-daily` (documentación: `https://openrouter.ai/docs/cookbook/administration/data-api`). Si no existe el secreto `OPENROUTER_API_KEY` o la clave no es válida, la fuente se salta y no se borra lo anterior.
+
+## 9. `data/modelsdev.json` — qué sabe hacer cada modelo
+```json
+{
+  "fuente": "models.dev", "url": "https://models.dev/api.json", "licencia": "MIT",
+  "indice": { "gpt 5 1": "openai/gpt-5.1" },
+  "modelos": {
+    "openai/gpt-5.1": {
+      "id": "openai/gpt-5.1", "nombre": "GPT-5.1", "proveedor": "openai",
+      "lee_imagenes": true, "lee_archivos": true, "lee_audio": false, "lee_video": false,
+      "razona": true, "herramientas": true, "memoria_contexto": 400000,
+      "fecha_lanzamiento": "2025-11-12"
+    }
+  }
+}
+```
+- `indice` traduce el nombre normalizado del modelo en LMArena al id de models.dev. Se usa para rellenar `id_modelsdev` en Pagando y Gratis.
+- Se guardan las capacidades de todos los modelos que salen en Pagando y Gratis, más el mejor de cada compañía. Si cambia la licencia MIT, no se publica.
+
+## 10. Modelos por plan en `data/ias/<slug>.json`
+Campo nuevo, sin borrar los campos antiguos de precios:
+```json
+{
+  "modelos": {
+    "gratis": [
+      { "nombre": "GPT-5.6 Luna", "id_lmarena": "GPT-5.6 Luna", "id_modelsdev": "openai/gpt-5.6-luna",
+        "fuente": "https://openai.com/news/rss.xml", "nota": "GPT-5.6 Luna is now the default for free users.",
+        "fecha": "2026-12-01" }
+    ],
+    "pago": [
+      { "nombre": "GPT-6 Astra (Max)", "id_lmarena": "GPT-6 Astra (Max)", "id_modelsdev": "openai/gpt-6-astra",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "nota": "con el plan de pago normalmente tienes su mejor modelo", "fecha": "2026-11-30" }
+    ]
+  },
+  "precios_url": "https://openai.com/chatgpt/pricing/"
+}
+```
+- **Gratis** sale de `data/modelos-gratis.json`. Si una app no está allí, queda «por confirmar» y no entra en la columna Gratis.
+- **Pagando** es el mejor modelo actual de la compañía en LMArena (por organización del modelo). El texto fijo es «con el plan de pago normalmente tienes su mejor modelo».
+- Copilot queda «por confirmar» en Pagando (Microsoft mezcla modelos). Meta AI se escribe a mano.
+- El RSS es solo un extra: si un anuncio **más nuevo** que la fecha guardada dice claro qué modelo usa el plan gratis, actualiza `data/modelos-gratis.json`. Nunca se acepta un anuncio más antiguo.
+- Cada elemento tiene `nombre`, `id_lmarena`, `id_modelsdev`, `fuente`, `nota` corta y `fecha`.
+- Si un modelo no se puede emparejar con LMArena o models.dev, su id queda en `null` y se avisa; nunca se inventa.
+- `precios_url` es el enlace oficial a los precios. Se escribe una vez y **no se visita**.
+
+## 10 bis. `data/modelos-gratis.json` — lo mantiene Claude
+```json
+{
+  "version": 1,
+  "actualizado": "2026-12-01",
+  "nota": "Lo mantiene Claude. Cada app: nombre, id_lmarena, fuente, nota corta y fecha.",
+  "apps": {
+    "chatgpt": {
+      "nombre": "GPT-5.6 Luna",
+      "id_lmarena": "GPT-5.6 Luna",
+      "fuente": "https://openai.com/news/rss.xml",
+      "nota": "Anuncio oficial del 1 dic: es el modelo del plan gratis.",
+      "fecha": "2026-12-01"
+    }
+  }
+}
+```
+- Una entrada por app. Si falta una app, su plan gratis queda «por confirmar».
+- El Verificador comprueba que cada `id_lmarena` existe en LMArena; si no, deja aviso y no se usa para las notas.
+- El Verificador solo lo modifica cuando un anuncio del RSS es **más nuevo** que la fecha guardada.
+
+## 11. `data/resultados/<tarea>.json` — Gratis / Pagando
+```json
+{
+  "tarea": "programar", "titulo": "Programar", "fecha": "2026-12-01",
+  "fuentes": [{ "nombre": "LMArena", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22" }],
+  "gratis": [
+    { "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "GPT-5.6 Luna", "posicion": 3,
+      "nota": 1542.78, "votos": 4152, "categoria": "text:coding", "fecha_datos": "2026-11-22",
+      "licencia": "CC BY 4.0", "fuente": "https://…", "nota_plan": "…", "cita": "…" }
+  ],
+  "pagando": [
+    { "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "GPT-6 Astra (Max)", "posicion": 6,
+      "nota": 1500.12, "categoria": "text:coding",
+      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo" }
+  ],
+  "apoyo_epoch": [],
+  "aviso": null
+}
+```
+- Lo calcula **código, sin IA**: en **Gratis** usa el modelo confirmado de `data/modelos-gratis.json`; en **Pagando** toma el mejor modelo actual de la compañía en LMArena para las categorías de esa tarea. Copilot queda fuera de Pagando y Meta AI va a mano.
+- `nota` = puntuación de LMArena; `posicion` = puesto en esa categoría. Ordenado por puesto y luego por nota.
+- Si una columna no tiene apps confirmadas, va vacía. Nunca se rellena con estimaciones.
+
+## 12. `data/resultados/portada.json` — resumen de portada
+```json
+{
+  "fecha": "2026-12-01", "tarea": "programar", "titulo": "Programar",
+  "descripcion": "Escribir, revisar y arreglar código.",
+  "gratis": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 3, "nota": 1542.78 }],
+  "pagando": [],
+  "mas_usadas": { "fuente": "OpenRouter", "cita": "Source: …", "modelos": [] },
+  "fuentes": []
+}
+```
+- La tarea destacada rota cada día entre las que tienen resultados.
+- `data/resultados/indice.json` lista las 18 tareas y cuántas apps tiene cada columna.
+
+## 13. `data/guias/<tarea>.json` — una guía por tarea
+```json
+{
+  "tarea": "programar", "titulo": "¿Qué IA uso para programar?",
+  "fecha": "2026-12-01", "actualizado": "2026-12-01", "firma": "…",
+  "aviso": null,
+  "resumen": "Para programar, la mejor opción gratis es …",
+  "gratis": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 3, "nota": 1542.78 }],
+  "pagando": [],
+  "que_sabe_hacer": { "chatgpt": ["Lee archivos y PDFs", "Razona paso a paso"] },
+  "por_que": ["ChatGPT está en el puesto 3 con …", "Los datos son del 2026-11-22."],
+  "fuentes": [{ "nombre": "LMArena", "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22", "url": "…" }]
+}
+```
+- Plantilla fija, frases cortas y sin jerga. **Los números, posiciones y fechas los inserta el código** desde `data/resultados/`.
+- Se regenera solo cuando cambian los resultados (`firma`). Pasa por el Revisor y el Publicador antes de llegar a `data/guias/`.
+- `aviso` es obligatorio para `papeles-y-tramites` (no sustituye a un abogado) y `temas-de-salud` (no sustituye al médico).
+
+## 14. `data/historico/tareas/<tarea>.json` — historial por tarea
 ```json
 [
   {
-    "fecha": "2026-12-02",
-    "titulo": "Título corto que diga qué consigues",
-    "texto": "Una o dos frases sencillas: qué es y para qué te sirve.",
-    "categoria": "Skills",
-    "dificultad": "Fácil",
-    "ia": "claude",
-    "enlace": "https://… (guía oficial o dónde hacerlo; null si no hay)",
-    "fuentes": ["https://… (al menos una, oficial)"]
+    "fecha": "2026-12-01",
+    "tarea": "programar",
+    "apps": {
+      "chatgpt": {
+        "gratis": { "posicion": 3, "nota": 1542.78, "modelo": "GPT-5.6 Luna" },
+        "pagando": { "posicion": 2, "nota": 1550.1, "modelo": "GPT-6 Sol" }
+      }
+    }
   }
 ]
 ```
-- `categoria`: `Skills`, `GPTs`, `Gems`, `GitHub`, `Agentes`, `Proyectos`, `Conectores` u `Otro`.
-- `dificultad`: `Fácil`, `Medio` o `Avanzado`.
-- `ia`: el `slug` de la IA (opcional; vacío si vale para varias).
-- Nada inventado: cada truco sale de una fuente oficial (ayuda, blog o GitHub de la compañía) y se cuenta con palabras propias. Si el archivo no existe o está vacío, la sección no aparece.
+- Array por fecha, **solo cuando cambia algo**. Lo escribe el Archivista.
+- El histórico antiguo de precios (`data/historico/<slug>.json`) se deja como está y ya no se actualiza.
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).
+

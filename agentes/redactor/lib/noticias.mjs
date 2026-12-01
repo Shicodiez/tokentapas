@@ -1,4 +1,6 @@
 import { cargarPagina } from '../../explorador/lib/paginas.mjs';
+import { pedir } from '../../comun/red.mjs';
+import { parsearFeed, textoDeItem } from '../../comun/rss.mjs';
 import {
   contarPalabras,
   diasEntre,
@@ -9,7 +11,7 @@ import {
   normalizarTexto,
   claveURL,
 } from './comun.mjs';
-import { esURLDeNovedad, hostsDe, reposDe, urlsDeNovedades } from './fuentes.mjs';
+import { esURLDeNovedad, feedsDe, hostsDe, reposDe, urlsDeNovedades } from './fuentes.mjs';
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
@@ -304,17 +306,8 @@ export async function htmlDe(url) {
   if (cacheHtml.has(clave)) return cacheHtml.get(clave);
   let html = null;
   try {
-    const r = await fetch(url, {
-      redirect: 'follow',
-      headers: {
-        'User-Agent': UA,
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
-      },
-      signal: AbortSignal.timeout(25000),
-    });
-    const tipo = r.headers.get('content-type') ?? '';
-    if (r.ok && /html|xml|text/i.test(tipo)) html = await r.text();
+    const r = await pedir(url, { timeoutMs: 30000 });
+    if (r.ok && /html|xml|text/i.test(String(r.tipo ?? ''))) html = r.texto;
   } catch {
     html = null;
   }
@@ -396,104 +389,79 @@ export function esRelevante({ titulo, texto, tipo }) {
   return true;
 }
 
-export async function recolectarBlog({ ia, cfg, hoy, deadline, limiteArticulos = 10, limiteItems = 3 }) {
+export async function recolectarRss({ ia, cfg, hoy, deadline, limiteItems = 3 }) {
   const fuentes = [];
   const items = [];
 
-  for (const urlListado of urlsDeNovedades(cfg)) {
+  for (const feedCfg of feedsDe(cfg)) {
     if (Date.now() > deadline) break;
-    const pagina = await abrir(urlListado);
-    if (!pagina?.ok || !pagina.texto || pagina.texto.length < 200) {
+    const r = await pedir(feedCfg.url, { timeoutMs: 45000 });
+    if (!r.ok || !r.texto) {
       fuentes.push({
-        tipo: 'blog',
-        url: urlListado,
+        tipo: 'rss',
+        url: feedCfg.url,
         ok: false,
         items: 0,
-        motivo: pagina?.motivo ?? 'la página de novedades no se ha podido leer',
+        motivo: r.motivo ?? 'el RSS oficial no se ha podido leer',
       });
       continue;
     }
 
-    const candidatos = candidatosDeListado(pagina, ia, cfg, urlListado, hoy).slice(0, limiteArticulos);
-    if (DEBUG) {
-      console.log(`  [debug] ${urlListado}: ${candidatos.length} candidatos`);
-      for (const c of candidatos.slice(0, 6)) console.log(`    [debug] ${c.puntos} ${c.url}`);
-    }
-    if (candidatos.length === 0) {
-      fuentes.push({
-        tipo: 'blog',
-        url: urlListado,
-        ok: true,
-        items: 0,
-        motivo: 'la página se ha leído, pero no tiene artículos que se puedan abrir',
-      });
+    let feed;
+    try {
+      feed = parsearFeed(r.texto);
+    } catch (error) {
+      fuentes.push({ tipo: 'rss', url: feedCfg.url, ok: false, items: 0, motivo: error.message });
       continue;
     }
 
     const antes = items.length;
-    for (const cand of candidatos) {
+    for (const item of feed.items) {
+      if (items.length - antes >= limiteItems) break;
       if (Date.now() > deadline) break;
-      const anio = anioDeURL(cand.url) ?? Number(hoy.slice(0, 4));
-      const pista = cand.fechaPista ?? parseFechaTexto(cand.textoOriginal ?? cand.texto, anio);
-      if (pista && !enVentana(pista, hoy, 2)) {
-        if (DEBUG) console.log(`    [debug] fuera de plazo: ${pista} ${cand.url}`);
-        continue;
-      }
+      if (!item.enlace || !/^https?:\/\//i.test(item.enlace)) continue;
+      if (!item.fecha || !enVentana(item.fecha, hoy, 2)) continue;
 
-      const articulo = await abrir(cand.url);
-      if (!articulo?.ok || !articulo.texto || articulo.texto.length < 250) {
-        if (DEBUG) console.log(`    [debug] no se abre: ${cand.url}`);
-        continue;
-      }
+      const texto = textoDeItem(item);
+      if (texto.length < 120) continue;
 
-      const html = await htmlDe(cand.url);
-      const fecha = extraerFecha(html, articulo.texto, cand.url, pista);
-      if (!fecha || !enVentana(fecha, hoy, 2)) {
-        if (DEBUG) console.log(`    [debug] sin fecha válida (${fecha}): ${cand.url}`);
-        continue;
-      }
-
-      const titulo = limpiarTitulo(articulo.titulo, cand.texto, cfg);
+      const titulo = limpiarTitulo(item.titulo, '', cfg);
       if (!titulo) continue;
 
-      const tipo = clasificar({ titulo, texto: articulo.texto });
-      if (DEBUG) console.log(`    [debug] ${fecha} [${tipo}] ${titulo}`);
-      if (!esRelevante({ titulo, texto: articulo.texto, tipo })) {
-        if (DEBUG) console.log('    [debug] descartado por relevancia');
-        continue;
-      }
+      const tipo = clasificar({ titulo, texto });
+      if (DEBUG) console.log(`    [debug] ${item.fecha} [${tipo}] ${titulo} (${feedCfg.url})`);
+      if (!esRelevante({ titulo, texto, tipo })) continue;
 
-      const clave = `blog:${claveURL(cand.url)}`;
+      const clave = `rss:${claveURL(item.enlace)}`;
       if (items.some((i) => i.claveDedupe === clave)) continue;
 
       items.push({
-        origen: 'blog',
+        origen: 'rss',
         slug: ia.slug,
         nombre: ia.nombre,
         empresa: ia.empresa,
         orden: ia.orden ?? 99,
         tipo,
-        fecha,
+        fecha: item.fecha,
         titulo,
-        urls: [cand.url],
-        textoFuente: articulo.texto,
-        contexto: `Artículo oficial de ${cfg?.nombre ?? ia.nombre} publicado el ${fecha}.`,
+        urls: [item.enlace],
+        feed: feedCfg.url,
+        textoFuente: texto,
+        contexto: `Anuncio oficial de ${cfg?.nombre ?? ia.nombre} publicado en su RSS el ${item.fecha}.`,
         datos: {
-          articulo: { titulo, fecha, url: cand.url },
+          anuncio: { titulo, fecha: item.fecha, url: item.enlace, feed: feedCfg.url },
           empresa: ia.empresa,
         },
         claveDedupe: clave,
       });
-
-      if (items.length - antes >= limiteItems) break;
     }
 
     fuentes.push({
-      tipo: 'blog',
-      url: urlListado,
+      tipo: 'rss',
+      url: feedCfg.url,
       ok: true,
       items: items.length - antes,
-      motivo: items.length - antes === 0 ? 'sin noticias de los últimos 2 días que merezcan la pena' : null,
+      motivo: items.length - antes === 0 ? 'sin novedades de los últimos 2 días que merezcan la pena' : null,
     });
   }
 
@@ -625,6 +593,7 @@ export async function recolectarGithub({ ia, cfg, hoy, deadline, token }) {
         fecha,
         titulo,
         urls: [release.html_url],
+        api: urlApi,
         textoFuente: texto,
         contexto: `Lanzamiento oficial en GitHub de ${repo} (${ia.empresa}), publicado el ${fecha}.`,
         datos: {

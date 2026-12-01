@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-01",
+  "nota": "Tabla de equivalencias LMArena ↔ models.dev ↔ nombre en la app. La app se identifica por sus organizaciones en LMArena y sus proveedores en models.dev. Si un nombre no se puede emparejar con seguridad, el código deja el id a null y avisa; nunca se inventa.",
+  "sufijos_ignorados": [
+    "high",
+    "xhigh",
+    "max",
+    "low",
+    "medium",
+    "minimal",
+    "thinking",
+    "non-thinking",
+    "nonreasoning",
+    "non-reasoning",
+    "preview",
+    "latest",
+    "beta",
+    "alpha",
+    "experimental",
+    "free",
+    "plus",
+    "pro",
+    "standard",
+    "default",
+    "reasoning"
+  ],
+  "apps": {
+    "chatgpt": {
+      "lmarena_orgs": ["openai"],
+      "modelsdev_providers": ["openai"],
+      "alias": ["ChatGPT", "GPT", "OpenAI"]
+    },
+    "claude": {
+      "lmarena_orgs": ["anthropic"],
+      "modelsdev_providers": ["anthropic"],
+      "alias": ["Claude", "Anthropic"]
+    },
+    "gemini": {
+      "lmarena_orgs": ["google"],
+      "modelsdev_providers": ["google"],
+      "alias": ["Gemini", "Google"]
+    },
+    "copilot": {
+      "lmarena_orgs": ["openai", "microsoft"],
+      "modelsdev_providers": ["openai", "microsoft"],
+      "alias": ["Copilot", "Microsoft Copilot"],
+      "pagando_auto": false
+    },
+    "grok": {
+      "lmarena_orgs": ["xai"],
+      "modelsdev_providers": ["xai"],
+      "alias": ["Grok", "xAI"]
+    },
+    "deepseek": {
+      "lmarena_orgs": ["deepseek"],
+      "modelsdev_providers": ["deepseek"],
+      "alias": ["DeepSeek"]
+    },
+    "mistral": {
+      "lmarena_orgs": ["mistral"],
+      "modelsdev_providers": ["mistral"],
+      "alias": ["Mistral", "Mistral AI", "Vibe", "Le Chat"]
+    },
+    "meta-ai": {
+      "lmarena_orgs": ["meta"],
+      "modelsdev_providers": ["meta"],
+      "alias": ["Meta AI", "Meta", "Llama"],
+      "automatico": false,
+      "pagando_auto": false
+    },
+    "qwen": {
+      "lmarena_orgs": ["alibaba", "qwen"],
+      "modelsdev_providers": ["alibaba"],
+      "alias": ["Qwen", "Alibaba"]
+    },
+    "kimi": {
+      "lmarena_orgs": ["moonshot", "moonshotai"],
+      "modelsdev_providers": ["moonshotai"],
+      "alias": ["Kimi", "Moonshot", "Moonshot AI"]
+    }
+  },
+  "manual": []
+}
