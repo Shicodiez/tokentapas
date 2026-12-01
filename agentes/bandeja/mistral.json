@@ -1,48 +1,59 @@
 {
   "slug": "mistral",
-  "nombre": "Mistral (Le Chat)",
+  "nombre": "Mistral Vibe",
   "empresa": "Mistral AI",
   "web": "https://chat.mistral.ai",
   "orden": 7,
-  "descripcion": "La IA europea, de una empresa francesa. Su asistente se llama Le Chat.",
+  "descripcion": "La IA europea, de una empresa francesa. Su asistente se llama Vibe.",
   "verificado": false,
   "precios": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://mistral.ai/pricing",
-    "cita": "Pro Education plan Full access to Vibe for all-day coding and long-running tasks. $14.99 /mo Excluding taxes",
+    "cita": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa",
     "planes": [
+      {
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Acceso limitado a Vibe: mensajes y búsquedas web limitadas, sesiones de código limitadas, generación y edición de imágenes básicas y más de 100 conectores.",
+        "cita": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa"
+      },
       {
         "nombre": "Pro",
         "precio_mes": 14.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Precio en dólares, sin impuestos. Los estudiantes verificados pueden tener un precio especial."
+        "nota": "Precio sin impuestos. Los estudiantes verificados pueden tener un precio especial.",
+        "cita": "$14.99\n/mo\nExcluding taxes"
       },
       {
         "nombre": "Team",
         "precio_mes": 24.99,
         "moneda": "USD",
         "impuestos_incluidos": false,
-        "nota": "Precio por usuario y mes, sin impuestos. Incluye hasta 30 GB de almacenamiento por usuario, verificación de dominio y exportación de datos."
+        "nota": "Precio por usuario y mes, sin impuestos. Incluye hasta 30 GB de almacenamiento por usuario, verificación de dominio y exportación de datos.",
+        "cita": "$24.99\n/user/mo\nExcluding taxes"
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://mistral.ai/pricing",
-    "cita": "Yes, Mistral’s Free plan provides limited access to Vibe, including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal.",
-    "resumen": "Mistral tiene un plan gratuito para usar Vibe con acceso limitado a los modelos, el chat, la búsqueda, la creación y el código.",
+    "cita": "Yes, Mistral’s Free plan provides limited access to Vibe",
+    "resumen": "Mistral tiene un plan gratuito para usar Vibe con límites. Sirve para empezar, pero tiene menos mensajes, menos búsquedas web y menos sesiones de código que los planes de pago.",
     "limites": [
       "Mensajes y búsquedas web limitados.",
       "Sesiones de código limitadas.",
       "Generación y edición de imágenes básicas.",
       "Bibliotecas y subida de documentos limitadas.",
-      "Tareas programadas hasta 5."
+      "Programación de tareas hasta 5.",
+      "Generación de imágenes hasta 40 veces lo del plan gratuito en los planes de pago."
     ]
   },
   "ofertas": [
     {
-      "titulo": "Precio especial para estudiantes verificados",
+      "titulo": "Precio especial para estudiantes",
       "detalle": "Los estudiantes verificados pueden conseguir Mistral Pro por 5,99 $ al mes en lugar de 14,99 $.",
       "hasta": null,
       "enlace": "https://mistral.ai/pricing",
@@ -52,24 +63,50 @@
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://legal.mistral.ai/terms/privacy-policy",
-    "cita": "Our artificial intelligence models are trained on data that is publicly available on the Internet by third parties, which may contain personal data, even if we use good practices to filter out such personal data.",
-    "resumen": "Mistral AI es una empresa francesa y explica cómo recoge y usa tus datos. Entrena sus modelos con datos públicos de internet, no con el contenido de terceros que muestra en Vibe.",
+    "cita": "Our artificial intelligence models are trained on data that is publicly available on the Internet by third parties",
+    "resumen": "Mistral es una empresa francesa y trata tus datos personales para dar el servicio. La política dice que los modelos se entrenan con datos públicos de internet de terceros. También menciona que puedes desactivar el uso de parte de tu IP y controlar la función de memoria o base de conocimiento.",
     "puntos": [
       "Mistral AI es una empresa francesa con sede en París.",
-      "Los modelos se entrenan con datos públicos de internet de terceros.",
-      "El contenido de terceros que se muestra en Vibe no se usa para entrenar los modelos.",
-      "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias de cuenta.",
-      "Puedes desactivar la función de memoria o base de conocimiento desde los ajustes."
+      "Los modelos se entrenan con datos públicos de internet de terceros, que pueden contener datos personales.",
+      "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias.",
+      "Puedes apagar la función de memoria o base de conocimiento y borrar o editar lo que guarda.",
+      "La política no dice claramente si se entrenan los modelos con tus conversaciones ni si se puede desactivar ese entrenamiento."
     ]
+  },
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://mistral.ai/products/le-chat",
+    "puntos": [
+      {
+        "texto": "Escribir, probar y desplegar código",
+        "cita": "Vibe writes, tests, and deploys across your codebase, while your developers stay on architecture and business logic."
+      },
+      {
+        "texto": "Investigar en web y documentos internos",
+        "cita": "Search across the web, internal docs, and connected tools to compile sourced analysis on focused topics."
+      },
+      {
+        "texto": "Conectar con más de 100 herramientas",
+        "cita": "Yes, Vibe integrates with 100+ tools including email, calendar, Slack, GitHub, Jira, and more through connectors and full MCP compatibility."
+      }
+    ]
+  },
+  "nombre_oficial": {
+    "producto": "Mistral Vibe",
+    "fuente_producto": "https://mistral.ai/products/le-chat",
+    "cita_producto": "What is Mistral Vibe? Vibe is Mistral's AI chat assistant and agent for work and code.",
+    "empresa": "Mistral AI",
+    "fuente_empresa": "https://mistral.ai/products/le-chat",
+    "cita_empresa": "Mistral AI © 2026"
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T13:43:47.417Z",
-    "fecha": "2026-11-30",
+    "revisado": "2026-12-01T07:59:22.042Z",
+    "fecha": "2026-12-01",
     "paginas": [
       {
         "url": "https://chat.mistral.ai",
@@ -89,7 +126,7 @@
         "url": "https://mistral.ai/products/le-chat",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 6182,
+        "caracteres": 6180,
         "motivo": null
       },
       {
@@ -105,13 +142,24 @@
         "metodo": "navegador",
         "caracteres": 1776,
         "motivo": null
+      },
+      {
+        "url": "https://mistral.ai/company",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 3673,
+        "motivo": null
       }
     ],
     "avisos": [
-      "La página de precios muestra los importes en dólares y también permite cambiar a euros, pero el texto no deja claro el precio en euros; por eso solo se guardan los precios en USD.",
-      "No se incluyen los planes Enterprise ni los precios de la API, porque no son planes mensuales para una persona.",
+      "La página confirma que Le Chat ahora se llama Vibe: \"Le Chat is now Vibe.\"",
+      "La página de precios muestra los importes en dólares ($) y no indica el código de moneda; se ha usado USD.",
+      "No se ha encontrado en las páginas una cita que diga claramente si los precios incluyen impuestos; la página solo dice 'Excluding taxes', por lo que se marca impuestos_incluidos como false.",
+      "No se ha encontrado una cita literal sobre si Mistral entrena sus modelos con las conversaciones de los usuarios ni sobre si se puede desactivar; la política solo habla de datos públicos de internet.",
       "No se ha encontrado una fecha de fin para la oferta de estudiantes.",
-      "Precios: Gratis es gratis pero la cita no dice que sea gratis (se descarta el plan)"
+      "Precios: la cita general no aparece literalmente en la página; se usan las citas cortas de cada plan.",
+      "Precios: Pro: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.",
+      "Precios: Team: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto."
     ]
   }
 }

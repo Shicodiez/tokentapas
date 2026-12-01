@@ -7,80 +7,101 @@
   "descripcion": "La IA de Microsoft, integrada en Windows, Edge y Microsoft 365 (Word, Excel…).",
   "verificado": false,
   "precios": {
-    "actualizado": "2026-11-30",
-    "fuente": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
-    "cita": "Microsoft 365 Personal 99,00 € 69,00 €/primer año",
+    "actualizado": "2026-12-01",
+    "fuente": "https://www.microsoft.com/es-es/microsoft-copilot",
+    "cita": "Originally starting from 10,00 € now starting from 7,00 €",
     "planes": [
       {
-        "nombre": "Microsoft 365 Personal",
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
+        "impuestos_incluidos": null,
+        "nota": "Copilot Chat es gratis con una cuenta de Microsoft.",
+        "cita": "0,00 €\nnow starting from 7,00 €"
+      },
+      {
+        "nombre": "Copilot para particulares (Microsoft 365 Personal)",
         "precio_mes": 10,
         "moneda": "EUR",
         "impuestos_incluidos": null,
-        "nota": "Incluye Copilot con límites superiores a la versión gratuita; pagando el año entero: 69,00 €/primer año (precio normal 99,00 €/año)"
-      },
-      {
-        "nombre": "Microsoft 365 Familia",
-        "precio_mes": 13,
-        "moneda": "EUR",
-        "impuestos_incluidos": null,
-        "nota": "Para entre 1 y 6 usuarios (IA solo para el propietario); pagando el año entero: 129,00 €/año"
-      },
-      {
-        "nombre": "Microsoft 365 Premium",
-        "precio_mes": 22,
-        "moneda": "EUR",
-        "impuestos_incluidos": null,
-        "nota": "Oferta por tiempo limitado: 15,00 € el primer mes; pagando el año entero: 149,00 €/primer año (precio normal 219,00 €/año)"
+        "nota": "Precio de oferta por tiempo limitado: 7,00 € al mes. Incluye aplicaciones de productividad y almacenamiento en la nube.",
+        "cita": "10,00\n€ now starting from 7,00 €"
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://copilot.microsoft.com",
     "cita": "Microsoft Copilot is free with a signed-in Microsoft account",
-    "resumen": "Copilot se puede usar gratis si inicias sesión con una cuenta Microsoft.",
+    "resumen": "Copilot se puede usar gratis si inicias sesión con una cuenta de Microsoft.",
     "limites": [
-      "La versión gratuita tiene límites de uso más bajos que los planes de pago.",
-      "Algunas funciones avanzadas de Copilot solo están en los planes de pago."
+      "Algunas funciones avanzadas de Copilot requieren una suscripción de Microsoft 365.",
+      "La versión gratuita tiene límites de uso menores que los planes de pago."
     ]
   },
   "ofertas": [
     {
       "titulo": "Ahorra un 30 % en Microsoft 365 Premium",
-      "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €/mes). También 149,00 €/primer año (precio normal 219,00 €/año).",
+      "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €).",
       "hasta": null,
       "enlace": "https://www.microsoft.com/es-es/store/b/copilotpro",
       "afiliado": false,
       "fuente": "https://www.microsoft.com/es-es/store/b/copilotpro",
-      "cita": "Ahorra un 30 % en Microsoft 365 Premium"
+      "cita": "Empieza por solo 22,00 € 15,00 € tu primer mes"
     },
     {
-      "titulo": "Oferta por tiempo limitado en Microsoft 365 Personal",
-      "detalle": "Microsoft 365 Personal por 7,00 € el primer mes (precio normal 10,00 €/mes). También 69,00 €/primer año (precio normal 99,00 €/año).",
+      "titulo": "Oferta en Microsoft 365 Personal",
+      "detalle": "Microsoft 365 Personal por 69,00 € el primer año (precio normal 99,00 €).",
       "hasta": null,
       "enlace": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
       "afiliado": false,
       "fuente": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
-      "cita": "Oferta por tiempo limitado Microsoft 365 Personal 99,00 € 69,00 €/primer año"
+      "cita": "99,00 € 69,00 €/primer año"
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://privacy.microsoft.com/es-es/privacystatement",
     "cita": "podemos usar sus datos para desarrollar y entrenar nuestros modelos de inteligencia artificial",
-    "resumen": "Microsoft puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración de privacidad explica cómo acceder a tus datos y controlarlos.",
+    "resumen": "Microsoft puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración de privacidad explica cómo controlar tus datos.",
     "puntos": [
       "Microsoft puede usar tus datos para desarrollar y entrenar modelos de IA.",
       "Puedes controlar tus datos personales y ejercer tus derechos de protección de datos.",
-      "Microsoft cumple con los marcos de privacidad de datos entre la UE y EE. UU."
+      "Microsoft cumple con los marcos de privacidad de datos UE-EE.UU. y Suiza-EE.UU."
     ]
+  },
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://www.microsoft.com/en-us/microsoft-copilot",
+    "puntos": [
+      {
+        "texto": "Trabajar dentro de Word, Excel y Teams",
+        "cita": "Copilot is integrated into Word, Excel, PowerPoint, Outlook, and Teams, where your work already happens."
+      },
+      {
+        "texto": "Crear agentes personalizados con lenguaje natural",
+        "cita": "Turn your expertise into personalized, work-grounded agents in minutes using natural language with Agent Builder in Copilot."
+      },
+      {
+        "texto": "Usar Copilot en ordenador, móvil y web",
+        "cita": "Work with Copilot across desktop, mobile, and web using voice, keyboard, or pen."
+      }
+    ]
+  },
+  "nombre_oficial": {
+    "producto": "Microsoft Copilot",
+    "fuente_producto": "https://www.microsoft.com/en-us/microsoft-copilot",
+    "cita_producto": "MICROSOFT COPILOT AI built for work",
+    "empresa": "Microsoft",
+    "fuente_empresa": "https://www.microsoft.com/en-us/microsoft-copilot",
+    "cita_empresa": "© Microsoft 2026"
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T13:41:25.680Z",
-    "fecha": "2026-11-30",
+    "revisado": "2026-12-01T07:55:28.722Z",
+    "fecha": "2026-12-01",
     "paginas": [
       {
         "url": "https://copilot.microsoft.com",
@@ -116,13 +137,21 @@
         "metodo": "navegador",
         "caracteres": 5740,
         "motivo": null
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/microsoft-copilot",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 4984,
+        "motivo": null
       }
     ],
     "avisos": [
-      "No se indica en las páginas si los precios incluyen impuestos; en la página de empresa se dice que el precio no incluye IVA, pero no en los planes para particulares.",
-      "No se han encontrado fechas de fin para las ofertas por tiempo limitado.",
-      "Los precios de los planes de Microsoft 365 incluyen otras aplicaciones y almacenamiento, no solo Copilot.",
-      "Precios: Gratis es gratis pero la cita no dice que sea gratis (se descarta el plan)"
+      "No se ha encontrado un precio mensual claro para un plan llamado 'Copilot Pro' en las páginas proporcionadas.",
+      "Los precios de los planes para empresas (20,36 € y 26,00 € al mes) no se incluyen porque son para empresas y no para una persona.",
+      "No se indica claramente si los precios incluyen impuestos; en los planes de empresa se dice que no incluyen IVA, pero en los de particulares no se especifica.",
+      "Precios: Gratis: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.",
+      "Precios: Copilot para particulares (Microsoft 365 Personal): la cita corta no aparece literalmente en la página; se comprueba el precio en el texto."
     ]
   }
 }

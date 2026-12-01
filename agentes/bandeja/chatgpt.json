@@ -7,46 +7,51 @@
   "descripcion": "El asistente de IA más conocido. Sirve para casi todo: escribir, resumir, buscar, crear imágenes y programar.",
   "verificado": false,
   "precios": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://chatgpt.com/pricing",
-    "cita": "Free Best for trying out ChatGPT $0 / month",
+    "cita": "$0\n/ month\nGet Free",
     "planes": [
       {
         "nombre": "Gratis",
         "precio_mes": 0,
         "moneda": null,
         "impuestos_incluidos": null,
-        "nota": "Incluye chats de texto ilimitados con GPT-6, pero con límites en subidas, imágenes, voz, investigación profunda y memoria."
+        "nota": "Incluye chats de texto ilimitados con GPT-6, pero con límites en subidas, imágenes, voz, investigación profunda y memoria.",
+        "cita": "$0\n/ month\nGet Free"
       },
       {
         "nombre": "Go",
         "precio_mes": 8,
         "moneda": "USD",
         "impuestos_incluidos": null,
-        "nota": "Puede incluir anuncios."
+        "nota": "Este plan puede incluir anuncios.",
+        "cita": "$8\n/ month\nGet Go"
       },
       {
         "nombre": "Plus",
         "precio_mes": 20,
         "moneda": "USD",
-        "impuestos_incluidos": null
+        "impuestos_incluidos": null,
+        "cita": "$20\n/ month\nGet Plus"
       },
       {
         "nombre": "Pro",
         "precio_mes": 100,
         "moneda": "USD",
         "impuestos_incluidos": null,
-        "nota": "La página dice \"From $100 / month\"; incluye hasta 500 $ en créditos mensuales de API."
+        "nota": "El precio empieza en 100 $/mes y hay 3 niveles de uso. Incluye hasta 500 $ en créditos mensuales de API.",
+        "cita": "$100\n/ month\nGet Pro"
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://chatgpt.com/pricing",
     "cita": "The free version of ChatGPT is available to everyone.",
-    "resumen": "La versión normal de ChatGPT es gratis para todo el mundo. Los planes de pago dan más acceso a modelos y funciones.",
+    "resumen": "ChatGPT tiene una versión gratis para todo el mundo. Los planes de pago dan acceso a más modelos y funciones.",
     "limites": [
-      "Mensajes limitados con subidas de archivos",
+      "Chats de texto ilimitados con GPT-6, con normas de uso razonable",
+      "Mensajes con archivos subidos limitados",
       "Creación de imágenes limitada",
       "Chats de voz limitados",
       "Investigación profunda limitada",
@@ -58,66 +63,102 @@
   "ofertas": [
     {
       "titulo": "2× uso y modo rápido en ChatGPT Business",
-      "detalle": "Al contratar ChatGPT Business antes del 30 de noviembre, todas las licencias reciben el doble de uso incluido y el modo rápido sin coste extra hasta el 31 de diciembre.",
-      "hasta": "2026-11-30",
+      "detalle": "Al contratar ChatGPT Business antes del 7 de diciembre, todos los asientos reciben el doble de uso incluido y modo rápido sin coste extra hasta el 31 de diciembre.",
+      "hasta": null,
       "enlace": "https://chatgpt.com/pricing",
       "afiliado": false,
       "fuente": "https://chatgpt.com/pricing",
-      "cita": "Sign up for ChatGPT Business by Nov 30 and get 2x included usage and fast mode at no extra cost for all seats through Dec 31."
+      "cita": "Sign up for ChatGPT Business by Dec 7 and get 2x included usage and fast mode at no extra cost for all seats through Dec 31."
     }
   ],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://chatgpt.com/pricing",
-    "cita": "Content is used to train our models Opt-out available",
-    "resumen": "ChatGPT puede usar tus conversaciones para entrenar sus modelos, pero puedes desactivarlo en los ajustes.",
+    "cita": "Content is used to train our models",
+    "resumen": "En los planes de persona, el contenido se usa para entrenar los modelos, pero se puede desactivar.",
     "puntos": [
       "El contenido se usa para entrenar los modelos",
-      "Existe la opción de desactivar ese uso (opt-out)",
-      "Los usuarios Free y Go pueden ver anuncios personalizados según sus intereses"
+      "Hay opción para desactivar ese uso",
+      "En los planes Free y Go se recogen datos sobre anuncios e intereses"
     ]
+  },
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://openai.com/chatgpt/overview/",
+    "puntos": [
+      {
+        "texto": "Resolver dudas y explicar conceptos",
+        "cita": "Get help with everyday questions and ideas, explaining concepts, drafting messaging, searching the web, generating an image, comparing options, or thinking through a decision."
+      },
+      {
+        "texto": "Crear documentos, hojas y presentaciones",
+        "cita": "ChatGPT Work can create and edit docs, slide decks, spreadsheets, charts, PDFs, images, and other deliverables using the tools, context, and apps you’re already using."
+      },
+      {
+        "texto": "Escribir, depurar y mejorar código",
+        "cita": "Write, debug, and improve code. Build something new, fix what’s broken, or learn how a software project works."
+      }
+    ]
+  },
+  "nombre_oficial": {
+    "producto": "ChatGPT",
+    "fuente_producto": "https://openai.com/chatgpt/overview/",
+    "cita_producto": "Use ChatGPT for work, life, and everything in between.",
+    "empresa": "OpenAI",
+    "fuente_empresa": "https://openai.com/chatgpt/overview/",
+    "cita_empresa": "OpenAI © 2015– 2026 Your privacy choices"
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T13:38:28.564Z",
-    "fecha": "2026-11-30",
+    "revisado": "2026-12-01T07:51:43.228Z",
+    "fecha": "2026-12-01",
     "paginas": [
       {
         "url": "https://chatgpt.com",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 422,
+        "caracteres": 413,
         "motivo": null
       },
       {
         "url": "https://openai.com/chatgpt/pricing/",
         "ok": true,
-        "metodo": "fetch",
-        "caracteres": 18412,
+        "metodo": "navegador",
+        "caracteres": 7550,
         "motivo": null
       },
       {
         "url": "https://chatgpt.com/pricing",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 7568,
+        "caracteres": 7567,
         "motivo": null
       },
       {
         "url": "https://openai.com/policies/privacy-policy/",
         "ok": true,
+        "metodo": "navegador",
+        "caracteres": 31062,
+        "motivo": null
+      },
+      {
+        "url": "https://openai.com/chatgpt/overview/",
+        "ok": true,
         "metodo": "fetch",
-        "caracteres": 30179,
+        "caracteres": 3726,
         "motivo": null
       }
     ],
     "avisos": [
-      "La página de precios no indica si los importes incluyen impuestos, así que se deja sin especificar.",
-      "El plan Pro aparece como \"From $100 / month\", por lo que 100 USD es el precio mínimo mostrado.",
-      "No se han incluido los planes Business ni Enterprise porque son para empresas y no para una sola persona.",
-      "No se ha encontrado en estas páginas una confirmación clara del cumplimiento del RGPD europeo."
+      "No se indica en las páginas si los precios incluyen impuestos, así que se deja sin especificar.",
+      "No se ha encontrado una fecha exacta de fin para la oferta de ChatGPT Business; solo dice 'by Dec 7' y 'through Dec 31' sin año.",
+      "Los planes Business y Enterprise no se incluyen porque son para empresas, no para una persona.",
+      "Precios: la cita general no aparece literalmente en la página; se usan las citas cortas de cada plan.",
+      "Precios: Gratis: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.",
+      "Precios: Go: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.",
+      "Precios: Plus: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto."
     ]
   }
 }

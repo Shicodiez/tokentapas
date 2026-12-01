@@ -7,57 +7,104 @@
   "descripcion": "La IA de Google, integrada con Gmail, Drive y el resto de servicios de Google.",
   "verificado": false,
   "precios": {
-    "actualizado": "2026-11-30",
-    "fuente": "https://one.google.com/about/plans",
-    "cita": "Google AI Plus (2 TB) $9.99/mo",
+    "actualizado": "2026-12-01",
+    "fuente": "https://gemini.google/subscriptions/",
+    "cita": "$0\n/ month with a Google Account",
     "planes": [
       {
-        "nombre": "Google AI Plus (2 TB)",
-        "precio_mes": 9.99,
-        "moneda": "USD",
+        "nombre": "Gratis",
+        "precio_mes": 0,
+        "moneda": null,
         "impuestos_incluidos": null,
-        "nota": "Incluye 2 TB de almacenamiento y acceso a la app Gemini con el doble de límites de uso"
+        "nota": "Incluye 15 GB de almacenamiento en la nube",
+        "cita": "$0\n/ month with a Google Account"
       },
       {
-        "nombre": "Google AI Pro (5 TB)",
+        "nombre": "Google AI Plus",
+        "precio_mes": 4.99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Incluye 400 GB de almacenamiento y el doble de uso que el plan Free",
+        "cita": "$4.99\n/ month\nGet 2x higher usage access than Free"
+      },
+      {
+        "nombre": "Google AI Pro",
         "precio_mes": 19.99,
         "moneda": "USD",
         "impuestos_incluidos": null,
-        "nota": "Incluye 5 TB de almacenamiento, acceso a la app Gemini con cuatro veces más límites, YouTube Premium Lite y Google Home Premium Standard"
+        "nota": "Incluye 5 TB de almacenamiento, YouTube Premium Lite y otros extras",
+        "cita": "$19.99\n/ month\nGet 4x higher usage access than Free"
+      },
+      {
+        "nombre": "Google AI Ultra",
+        "precio_mes": 99.99,
+        "moneda": "USD",
+        "impuestos_incluidos": null,
+        "nota": "Hay otra opción de 199.99 $/mes con más límites de uso",
+        "cita": "$99.99\n/ month\n$99.99/ month: 5x higher usage limits vs. AI Pro"
       }
     ]
   },
   "plan_gratis": {
-    "actualizado": "2026-11-30",
-    "fuente": null,
-    "cita": null,
-    "resumen": null,
-    "limites": []
+    "actualizado": "2026-12-01",
+    "fuente": "https://gemini.google/subscriptions/",
+    "cita": "$0/ month with a Google Account",
+    "resumen": "Gemini tiene un plan Free que se usa con una cuenta de Google y no cuesta nada.",
+    "limites": [
+      "Incluye 15 GB de almacenamiento en la nube",
+      "Los planes de pago dan más límites de uso que el plan Free"
+    ]
   },
   "ofertas": [],
   "privacidad": {
-    "actualizado": "2026-11-30",
+    "actualizado": "2026-12-01",
     "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
-    "cita": "¿Cómo puedo controlar si Google usa el contenido de mis conversaciones, incluidos el texto y los archivos adjuntos, para entrenar modelos de IA generativa?",
-    "resumen": "Google explica en su centro de privacidad que puedes controlar si usa tus conversaciones, texto y archivos adjuntos para entrenar modelos de IA generativa.",
+    "cita": "Este aviso complementa la Política de Privacidad de Google y explica cómo trata Google tus datos cuando interactúas con Gemini",
+    "resumen": "Google explica en un aviso de privacidad cómo trata tus datos cuando usas Gemini con la sesión iniciada.",
     "puntos": [
-      "Hay un ajuste para decidir si Google usa tus conversaciones para entrenar modelos de IA",
-      "Puedes consultar y gestionar tu actividad guardada en tu cuenta de Google",
-      "En la Unión Europea el servicio lo presta Google Ireland Limited"
+      "En Europa y Suiza el servicio lo presta Google Ireland Limited",
+      "Hay preguntas frecuentes sobre cómo controlar si Google usa tus conversaciones para entrenar modelos de IA",
+      "Puedes pedir la eliminación de contenido y exportar tu información"
     ]
+  },
+  "especialidades": {
+    "actualizado": "2026-12-01",
+    "fuente": "https://gemini.google/about/",
+    "puntos": [
+      {
+        "texto": "Convertir hojas de cálculo y PDF en informes",
+        "cita": "Whether you’re turning dense spreadsheets and PDFs into clear reports, researching fast-moving topics across the web, or handing off multi-step to-dos in Tasks,"
+      },
+      {
+        "texto": "Crear y editar vídeos conversando",
+        "cita": "Creating and editing videos are now as easy as having a conversation."
+      },
+      {
+        "texto": "Hablar y escribir en el mismo chat",
+        "cita": "Gemini Live is now built into your chat, so you can switch seamlessly between talking and typing."
+      }
+    ]
+  },
+  "nombre_oficial": {
+    "producto": null,
+    "fuente_producto": null,
+    "cita_producto": null,
+    "empresa": null,
+    "fuente_empresa": null,
+    "cita_empresa": null
   },
   "historico_precios": [],
   "_meta": {
     "agente": "explorador",
     "estado": "ok",
-    "revisado": "2026-11-30T13:40:10.079Z",
-    "fecha": "2026-11-30",
+    "revisado": "2026-12-01T07:54:06.728Z",
+    "fecha": "2026-12-01",
     "paginas": [
       {
         "url": "https://gemini.google.com",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 443,
+        "caracteres": 536,
         "motivo": null
       },
       {
@@ -65,6 +112,13 @@
         "ok": true,
         "metodo": "navegador",
         "caracteres": 2333,
+        "motivo": null
+      },
+      {
+        "url": "https://gemini.google/subscriptions/",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 9954,
         "motivo": null
       },
       {
@@ -78,15 +132,29 @@
         "url": "https://support.google.com/gemini/answer/13594961?hl=es",
         "ok": true,
         "metodo": "navegador",
-        "caracteres": 11457,
+        "caracteres": 11475,
+        "motivo": null
+      },
+      {
+        "url": "https://gemini.google/about/",
+        "ok": true,
+        "metodo": "navegador",
+        "caracteres": 10020,
         "motivo": null
       }
     ],
     "avisos": [
-      "La página de planes no dice claramente que la versión normal de Gemini sea gratis, así que no se ha incluido un plan Gratis.",
+      "La cita de empresa menciona Google AI, no una denominación corporativa explícita; se toma Google como compañía nombrada en la página.",
+      "Nombre oficial: no se ha podido confirmar ni el producto ni la empresa con cita.",
+      "Nombre oficial: la fuente del producto no es una de las páginas revisadas.",
+      "Nombre oficial: la fuente del empresa no es una de las páginas revisadas.",
       "No se indica en las páginas si los precios incluyen impuestos.",
-      "No hay ofertas ni descuentos con fecha anunciados en las páginas.",
-      "Los planes mostrados son paquetes de Google One que incluyen almacenamiento y otros servicios, no solo la IA."
+      "No se han encontrado ofertas vigentes con fecha en las páginas revisadas.",
+      "El plan Google AI Ultra tiene dos precios (99.99 $/mes y 199.99 $/mes); se guarda el más bajo como precio de partida y el otro se menciona en la nota.",
+      "Precios: la cita general no aparece literalmente en la página; se usan las citas cortas de cada plan.",
+      "Precios: Google AI Plus: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.",
+      "Precios: Google AI Pro: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto.",
+      "Precios: Google AI Ultra: la cita corta no aparece literalmente en la página; se comprueba el precio en el texto."
     ]
   }
 }
