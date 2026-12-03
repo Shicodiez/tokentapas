@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-01",
+  "actualizado": "2026-12-03",
   "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre.",
   "destinos": [
     {
@@ -9,14 +9,14 @@
       "motivo": "LMArena: dataset público lmarena-ai/leaderboard-dataset (CC BY 4.0), API de datasets, parquet y datasets-server.",
       "rutas": [
         "/datasets/lmarena-ai/**",
-        "/api/datasets/lmarena-ai/**",
-        "/rows",
-        "/filter",
-        "/size",
-        "/first-rows",
-        "/splits",
-        "/parquet"
+        "/datasets/lmarena-ai/leaderboard-dataset/resolve/main/**",
+        "/api/datasets/lmarena-ai/**"
       ]
+    },
+    {
+      "host": "us.aws.cdn.hf.co",
+      "motivo": "CDN real al que Hugging Face redirige los Parquet de LMArena (solo la ruta de xet).",
+      "rutas": ["/xet-bridge-us/**"]
     },
     {
       "host": "epoch.ai",

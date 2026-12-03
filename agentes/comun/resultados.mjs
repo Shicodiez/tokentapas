@@ -1,23 +1,62 @@
 import path from 'node:path';
-import {
-  diasEntre,
-  escribirJson,
-  leerJson,
-  normalizar,
-} from './util.mjs';
+import { diasEntre, escribirJson, leerJson, normalizar } from './util.mjs';
 import { mejorEmpresaEnCategorias, orgsDe, restoEsVariante } from './empresa.mjs';
+import { entradaDeApp, leerModelosGratis } from './modelos-gratis.mjs';
 
-function indiceCategoria(bloque) {
+const URL_LMARENA = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset';
+const URL_EPOCH = 'https://epoch.ai/data';
+
+const VARIANTES_EPOCH = new Set([
+  'max',
+  'high',
+  'xhigh',
+  'low',
+  'minimal',
+  'none',
+  'thinking',
+  'nonthinking',
+  'nonreasoning',
+  'preview',
+  'latest',
+  'beta',
+  'alpha',
+  'experimental',
+  'free',
+  'plus',
+  'pro',
+  'standard',
+  'default',
+  'reasoning',
+]);
+
+function claveEpoch(nombre) {
+  const tokens = String(nombre ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  while (tokens.length > 1) {
+    const ultimo = tokens[tokens.length - 1];
+    if (!VARIANTES_EPOCH.has(ultimo) && !/^\d{4}$/.test(ultimo) && !/^\d{8}$/.test(ultimo)) break;
+    tokens.pop();
+  }
+  return tokens.join('');
+}
+
+function indiceCategoria(bloque, claveFn = normalizar) {
   const mapa = new Map();
   for (const fila of bloque?.filas ?? []) {
-    mapa.set(normalizar(fila.modelo), fila);
+    mapa.set(claveFn(fila.modelo), fila);
   }
   return mapa;
 }
 
-function buscarFila(categoria, entrada) {
+function buscarFila(categoria, entrada, claveFn = normalizar) {
   if (!categoria) return null;
-  const clave = normalizar(entrada.id_lmarena ?? entrada.nombre ?? '');
+  const clave = claveFn(entrada.id_lmarena ?? entrada.nombre ?? '');
   if (!clave) return null;
   const fila = categoria.get(clave);
   if (fila) return fila;
@@ -28,22 +67,34 @@ function buscarFila(categoria, entrada) {
   return null;
 }
 
-function mejorDePlan({ entradas, categorias }) {
+function filaDeResultado(fila, { fuente, licencia, categoria, decimales = 2 } = {}) {
+  const factor = 10 ** decimales;
+  return {
+    modelo: fila.modelo,
+    posicion: Math.round(Number(fila.posicion)),
+    nota: Number.isFinite(Number(fila.puntuacion)) ? Math.round(Number(fila.puntuacion) * factor) / factor : null,
+    votos: Number.isFinite(Number(fila.votos)) ? Math.round(Number(fila.votos)) : null,
+    categoria: categoria ?? fila.categoria ?? null,
+    fecha_datos: fila.fecha_datos ?? fila.fecha ?? null,
+    licencia: licencia ?? 'CC BY 4.0',
+    fuente: fuente ?? URL_LMARENA,
+    cita: null,
+    nombre_plan: null,
+    nota_plan: null,
+    fuente_plan: null,
+    fecha_plan: null,
+  };
+}
+
+function mejorDePlan({ entradas, categorias, fuente = URL_LMARENA, licencia = 'CC BY 4.0', claveFn = normalizar, decimales = 2 }) {
   let mejor = null;
   for (const entrada of entradas ?? []) {
     for (const [clave, bloque] of Object.entries(categorias ?? {})) {
-      const cat = indiceCategoria(bloque);
-      const fila = buscarFila(cat, entrada);
+      const cat = indiceCategoria(bloque, claveFn);
+      const fila = buscarFila(cat, entrada, claveFn);
       if (!fila || !Number.isFinite(Number(fila.posicion))) continue;
       const candidato = {
-        modelo: fila.modelo,
-        posicion: Math.round(Number(fila.posicion)),
-        nota: Number.isFinite(Number(fila.puntuacion)) ? Math.round(Number(fila.puntuacion) * 100) / 100 : null,
-        votos: Number.isFinite(Number(fila.votos)) ? Math.round(Number(fila.votos)) : null,
-        categoria: clave,
-        fecha_datos: fila.fecha ?? bloque.fecha_datos ?? null,
-        licencia: 'CC BY 4.0',
-        fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
+        ...filaDeResultado(fila, { fuente, licencia, categoria: clave, decimales }),
         cita: entrada.cita ?? null,
         nombre_plan: entrada.nombre ?? null,
         nota_plan: entrada.nota ?? null,
@@ -100,7 +151,7 @@ function apoyoEpoch({ entradas, epochIndex, benchmarksPermitidos, nombreApp, slu
           puntuacion: fila.puntuacion,
           fecha: fila.fecha ?? null,
           licencia: 'CC BY 4.0',
-          fuente: 'https://epoch.ai/data',
+          fuente: URL_EPOCH,
         };
       }
     }
@@ -108,21 +159,64 @@ function apoyoEpoch({ entradas, epochIndex, benchmarksPermitidos, nombreApp, slu
   return mejor;
 }
 
-function fuentesDe({ lmarena, epoch, tarea }) {
+function categoriasDeEpoch({ epoch, tarea }) {
+  if (!epoch?.benchmarks || !Array.isArray(tarea?.epoch) || tarea.epoch.length === 0) return null;
+  const categorias = {};
+  for (const id of tarea.epoch) {
+    const bloque = epoch.benchmarks[id];
+    if (!bloque) continue;
+    const porModelo = new Map();
+    for (const fila of bloque.resultados ?? []) {
+      const clave = claveEpoch(fila.modelo);
+      const puntuacion = Number(fila.puntuacion);
+      if (!clave || !Number.isFinite(puntuacion)) continue;
+      const previo = porModelo.get(clave);
+      if (!previo || puntuacion > previo.puntuacion) {
+        porModelo.set(clave, {
+          modelo: fila.modelo,
+          organizacion: fila.organizacion ?? null,
+          puntuacion,
+          votos: null,
+          fecha: fila.fecha ?? null,
+        });
+      }
+    }
+    const filas = [...porModelo.values()].sort((a, b) => b.puntuacion - a.puntuacion);
+    if (filas.length === 0) continue;
+    filas.forEach((fila, indice) => {
+      fila.posicion = indice + 1;
+    });
+    const fechas = filas.map((f) => f.fecha).filter(Boolean).sort();
+    categorias[id] = {
+      conjunto: 'epoch',
+      categoria: id,
+      fecha_datos: bloque.fecha_datos ?? epoch.fecha_datos ?? fechas.at(-1) ?? null,
+      filas,
+    };
+  }
+  return Object.keys(categorias).length > 0 ? categorias : null;
+}
+
+function orgsEpochDe(appCfg) {
+  const lista = Array.isArray(appCfg?.epoch_orgs) ? appCfg.epoch_orgs : appCfg?.lmarena_orgs ?? [];
+  return new Set(lista.map((o) => normalizar(o)));
+}
+
+function fuentesDe({ lmarena, epoch, tarea, ranking }) {
   const fuentes = [];
-  if (lmarena) {
+  if (ranking === 'lmarena') {
     fuentes.push({
       nombre: 'LMArena',
-      url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
-      licencia: lmarena.licencia ?? 'CC BY 4.0',
-      fecha_datos: lmarena.fecha_datos ?? null,
-      atribucion: lmarena.atribucion ?? 'LMArena, CC BY 4.0',
+      url: URL_LMARENA,
+      licencia: lmarena?.licencia ?? 'CC BY 4.0',
+      fecha_datos: lmarena?.fecha_datos ?? null,
+      atribucion: lmarena?.atribucion ?? 'LMArena, CC BY 4.0',
     });
   }
-  if (epoch && Array.isArray(tarea.epoch) && tarea.epoch.length > 0) {
+  if (epoch && (ranking === 'epoch' || (Array.isArray(tarea.epoch) && tarea.epoch.length > 0))) {
     fuentes.push({
       nombre: 'Epoch AI',
-      url: 'https://epoch.ai/data',
+      url: URL_EPOCH,
       licencia: epoch.licencia ?? 'CC BY 4.0',
       fecha_datos: epoch.fecha_datos ?? null,
       atribucion: epoch.atribucion ?? 'Epoch AI, CC BY 4.0',
@@ -150,6 +244,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
   const epoch = await leerJson(path.join(raiz, 'data', 'epoch.json'), null);
   const openrouter = await leerJson(path.join(raiz, 'data', 'openrouter.json'), null);
   const equivalencias = await leerJson(path.join(raiz, 'agentes', 'equivalencias.json'), {});
+  const modelosGratis = await leerModelosGratis(raiz);
 
   const ias = [];
   const dirIas = path.join(raiz, 'data', 'ias');
@@ -171,27 +266,64 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
   const avisos = [];
 
   for (const tarea of tareas) {
+    const disponibles = {};
+    for (const clave of tarea.lmarena ?? []) {
+      const bloque = lmarena?.categorias?.[clave];
+      if (bloque?.filas?.length > 0) disponibles[clave] = bloque;
+      else avisos.push(`${tarea.slug}: falta la categoría ${clave} en LMArena.`);
+    }
+
+    const categoriasEpoch = categoriasDeEpoch({ epoch, tarea });
+    const usarEpoch = Object.keys(disponibles).length === 0 && categoriasEpoch !== null;
+    const ranking = usarEpoch ? 'epoch' : 'lmarena';
+    const categoriasTarea = usarEpoch ? categoriasEpoch : disponibles;
+    const fuenteRanking = ranking === 'epoch' ? URL_EPOCH : URL_LMARENA;
+    const licenciaRanking = ranking === 'epoch' ? epoch?.licencia ?? 'CC BY 4.0' : 'CC BY 4.0';
+
     const gratis = [];
     const pagando = [];
     const apoyo = [];
-    const categoriasTarea = {};
-    for (const clave of tarea.lmarena ?? []) {
-      if (lmarena?.categorias?.[clave]) categoriasTarea[clave] = lmarena.categorias[clave];
-      else avisos.push(`${tarea.slug}: falta la categoría ${clave} en LMArena.`);
-    }
 
     for (const ia of ias) {
       const appCfg = equivalencias?.apps?.[ia.slug] ?? {};
       const entradasGratis = Array.isArray(ia.modelos?.gratis) ? ia.modelos.gratis : [];
       const entradasPago = Array.isArray(ia.modelos?.pago) ? ia.modelos.pago : [];
 
-      const mejorGratis = mejorDePlan({ entradas: entradasGratis, categorias: categoriasTarea });
+      let mejorGratis = null;
+      if (usarEpoch) {
+        const entrada = entradaDeApp(modelosGratis, ia.slug);
+        if (entrada) {
+          mejorGratis = mejorDePlan({
+            entradas: [entrada],
+            categorias: categoriasTarea,
+            fuente: fuenteRanking,
+            licencia: licenciaRanking,
+            claveFn: claveEpoch,
+            decimales: 4,
+          });
+        }
+      } else {
+        mejorGratis = mejorDePlan({ entradas: entradasGratis, categorias: categoriasTarea });
+      }
       if (mejorGratis) {
         gratis.push({ slug: ia.slug, nombre: ia.nombre, empresa: ia.empresa, ...mejorGratis });
       }
 
       let mejorPago = null;
-      if (appCfg.pagando_auto === false) {
+      if (usarEpoch) {
+        if (appCfg.pagando_auto !== false) {
+          const fila = mejorEmpresaEnCategorias({
+            categorias: categoriasTarea,
+            orgs: orgsEpochDe(appCfg),
+          });
+          if (fila) {
+            mejorPago = {
+              ...filaDeResultado(fila, { fuente: fuenteRanking, licencia: licenciaRanking, decimales: 4 }),
+              nota_plan: 'con el plan de pago normalmente tienes su mejor modelo',
+            };
+          }
+        }
+      } else if (appCfg.pagando_auto === false) {
         mejorPago = mejorDePlan({ entradas: entradasPago, categorias: categoriasTarea });
       } else {
         const fila = mejorEmpresaEnCategorias({
@@ -207,7 +339,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
             categoria: fila.categoria,
             fecha_datos: fila.fecha_datos ?? null,
             licencia: 'CC BY 4.0',
-            fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
+            fuente: URL_LMARENA,
             cita: null,
             nombre_plan: null,
             nota_plan: 'con el plan de pago normalmente tienes su mejor modelo',
@@ -220,24 +352,26 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
         pagando.push({ slug: ia.slug, nombre: ia.nombre, empresa: ia.empresa, ...mejorPago });
       }
 
-      const apoyoG = apoyoEpoch({
-        entradas: entradasGratis,
-        epochIndex,
-        benchmarksPermitidos: tarea.epoch,
-        nombreApp: ia.nombre,
-        slug: ia.slug,
-      });
-      const apoyoP = mejorPago
-        ? apoyoEpoch({
-            entradas: [{ nombre: mejorPago.modelo }],
-            epochIndex,
-            benchmarksPermitidos: tarea.epoch,
-            nombreApp: ia.nombre,
-            slug: ia.slug,
-          })
-        : null;
-      if (apoyoG) apoyo.push({ ...apoyoG, plan: 'gratis' });
-      if (apoyoP) apoyo.push({ ...apoyoP, plan: 'pago' });
+      if (ranking === 'lmarena') {
+        const apoyoG = apoyoEpoch({
+          entradas: entradasGratis,
+          epochIndex,
+          benchmarksPermitidos: tarea.epoch,
+          nombreApp: ia.nombre,
+          slug: ia.slug,
+        });
+        const apoyoP = mejorPago
+          ? apoyoEpoch({
+              entradas: [{ nombre: mejorPago.modelo }],
+              epochIndex,
+              benchmarksPermitidos: tarea.epoch,
+              nombreApp: ia.nombre,
+              slug: ia.slug,
+            })
+          : null;
+        if (apoyoG) apoyo.push({ ...apoyoG, plan: 'gratis' });
+        if (apoyoP) apoyo.push({ ...apoyoP, plan: 'pago' });
+      }
     }
 
     const ordenar = (lista) =>
@@ -251,27 +385,44 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
     ordenar(gratis);
     ordenar(pagando);
 
-    const resultado = {
+    let resultado = {
       tarea: tarea.slug,
       titulo: tarea.titulo,
       descripcion: tarea.descripcion ?? '',
       fecha: hoy,
+      fecha_datos: ranking === 'epoch' ? epoch?.fecha_datos ?? null : lmarena?.fecha_datos ?? null,
+      fuente_ranking: ranking,
       generado: new Date().toISOString(),
-      fuentes: fuentesDe({ lmarena, epoch, tarea }),
+      fuentes: fuentesDe({ lmarena, epoch, tarea, ranking }),
       gratis,
       pagando,
       apoyo_epoch: apoyo,
       aviso: tarea.aviso ?? null,
     };
 
+    const rutaResultado = path.join(raiz, 'data', 'resultados', `${tarea.slug}.json`);
+    const previo = await leerJson(rutaResultado, null);
     if (gratis.length === 0 && pagando.length === 0) {
-      resultado.aviso = resultado.aviso ?? 'Todavía no hay suficientes datos confirmados para esta tarea.';
-      avisos.push(`${tarea.slug}: sin apps con modelo confirmado y nota en LMArena.`);
+      if ((previo?.gratis?.length ?? 0) > 0 || (previo?.pagando?.length ?? 0) > 0) {
+        resultado = {
+          ...previo,
+          fecha_datos:
+            previo.fecha_datos ??
+            previo.fuentes?.find((f) => f.fecha_datos)?.fecha_datos ??
+            null,
+          fuente_ranking: previo.fuente_ranking ?? 'lmarena',
+          preservado: true,
+        };
+        avisos.push(`${tarea.slug}: sin datos nuevos; se conservan los resultados anteriores (${previo.fecha ?? 'sin fecha'}).`);
+      } else {
+        resultado.aviso = resultado.aviso ?? 'Todavía no hay suficientes datos confirmados para esta tarea.';
+        avisos.push(`${tarea.slug}: sin apps con modelo confirmado y nota en LMArena.`);
+      }
     }
 
     resultados.push(resultado);
-    if (escribir) await escribirJson(path.join(raiz, 'data', 'resultados', `${tarea.slug}.json`), resultado);
-    log(`  Resultado ${tarea.slug}: ${gratis.length} gratis, ${pagando.length} pagando`);
+    if (escribir) await escribirJson(rutaResultado, resultado);
+    log(`  Resultado ${tarea.slug}: ${resultado.gratis.length} gratis, ${resultado.pagando.length} pagando (${resultado.fuente_ranking})`);
   }
 
   const masUsadas = openrouter?.modelos
@@ -293,6 +444,8 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
 
   const portada = {
     fecha: hoy,
+    fecha_datos: destacada?.fecha_datos ?? null,
+    fuente_ranking: destacada?.fuente_ranking ?? null,
     tarea: destacada?.tarea ?? null,
     titulo: destacada?.titulo ?? null,
     descripcion: destacada?.descripcion ?? null,
@@ -308,6 +461,8 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       tarea: r.tarea,
       titulo: r.titulo,
       descripcion: r.descripcion,
+      fecha_datos: r.fecha_datos ?? null,
+      fuente_ranking: r.fuente_ranking ?? null,
       gratis: r.gratis.length,
       pagando: r.pagando.length,
       aviso: r.aviso ?? null,
@@ -321,9 +476,3 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
 
   return { ok: true, resultados, portada, indice: indiceArchivo, avisos };
 }
-
-
-
-
-
-

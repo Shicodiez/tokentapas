@@ -62,26 +62,54 @@ function capacidadesDeApps({ resultado, ias, modelsdev }) {
   return salida;
 }
 
-function resumenDe({ tarea, gratis, pagando }) {
+function tieneNumeros(gratis, pagando) {
+  return [...gratis, ...pagando].some((a) => Number.isFinite(Number(a.posicion)));
+}
+
+function resumenDe({ tarea, gratis, pagando, fuenteRanking }) {
+  const conNumeros = tieneNumeros(gratis, pagando);
+  if (!conNumeros) {
+    return 'Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.';
+  }
+
+  const esEpoch = fuenteRanking === 'epoch';
   const frases = [];
   if (gratis.length > 0) {
     const g = gratis[0];
-    frases.push(`Para ${tarea.titulo.toLowerCase()}, la mejor opción gratis es ${g.nombre} con ${g.modelo}, en el puesto ${g.posicion}.`);
+    frases.push(
+      `Para ${tarea.titulo.toLowerCase()}, la mejor opción gratis es ${g.nombre} con ${g.modelo}, en el puesto ${g.posicion}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
+    );
   } else {
-    frases.push(`Todavía no hay un plan gratis confirmado para ${tarea.titulo.toLowerCase()}.`);
+    frases.push(
+      `Todavía no hay un plan gratis confirmado${esEpoch ? ' con nota en los exámenes de Epoch AI' : ''} para ${tarea.titulo.toLowerCase()}.`,
+    );
   }
   if (pagando.length > 0) {
     const p = pagando[0];
-    frases.push(`Si puedes pagar, ${p.nombre} con ${p.modelo} queda en el puesto ${p.posicion}.`);
+    frases.push(
+      `Si puedes pagar, ${p.nombre} con ${p.modelo} queda en el puesto ${p.posicion}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
+    );
     frases.push('En los planes de pago normalmente tienes el mejor modelo de esa compañía.');
   } else {
     frases.push('Tampoco hay todavía un plan de pago confirmado con nota en los rankings.');
   }
-  frases.push('Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.');
+  frases.push(
+    esEpoch
+      ? 'Los números vienen de los exámenes públicos de Epoch AI. No son una prueba nuestra.'
+      : 'Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.',
+  );
   return frases.join(' ');
 }
 
-function porQue({ gratis, pagando, fechaDatos }) {
+function porQue({ gratis, pagando, fechaDatos, fuenteRanking }) {
+  const conNumeros = tieneNumeros(gratis, pagando);
+  if (!conNumeros) {
+    return [
+      'Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.',
+      'Mientras tanto no se inventan puestos ni notas: las columnas se quedan vacías.',
+    ];
+  }
+
   const frases = [];
   for (const a of gratis.slice(0, 3)) {
     frases.push(`${a.nombre} está en el puesto ${a.posicion} con ${a.modelo} en el plan gratis.`);
@@ -91,7 +119,8 @@ function porQue({ gratis, pagando, fechaDatos }) {
   }
   if (gratis.length === 0) frases.push('La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.');
   if (pagando.length === 0) frases.push('La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.');
-  frases.push(`Los datos de LMArena son del ${fechaDatos ?? 'último día disponible'}.`);
+  const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
+  frases.push(`Los datos de ${nombreFuente} son del ${fechaDatos ?? 'último día disponible'}.`);
   return frases.slice(0, 5);
 }
 
@@ -137,7 +166,10 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
 
     const gratis = listaApps(resultado, 'gratis');
     const pagando = listaApps(resultado, 'pagando');
-    const fechaDatos = resultado.fuentes?.find((f) => f.nombre === 'LMArena')?.fecha_datos ?? null;
+    const fuenteRanking = resultado.fuente_ranking ?? 'lmarena';
+    const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
+    const fechaDatos =
+      resultado.fuentes?.find((f) => f.nombre === nombreFuente)?.fecha_datos ?? resultado.fecha_datos ?? null;
 
     const guia = {
       tarea: tarea.slug,
@@ -146,11 +178,11 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       actualizado: hoy,
       firma,
       aviso: tarea.aviso ?? resultado.aviso ?? null,
-      resumen: resumenDe({ tarea, gratis, pagando }),
+      resumen: resumenDe({ tarea, gratis, pagando, fuenteRanking }),
       gratis,
       pagando,
       que_sabe_hacer: capacidadesDeApps({ resultado, ias, modelsdev }),
-      por_que: porQue({ gratis, pagando, fechaDatos }),
+      por_que: porQue({ gratis, pagando, fechaDatos, fuenteRanking }),
       fuentes: Array.isArray(resultado.fuentes) ? resultado.fuentes : [],
     };
 

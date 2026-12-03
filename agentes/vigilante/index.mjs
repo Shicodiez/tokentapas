@@ -166,11 +166,15 @@ async function main() {
     if (fila?.id === 'vigilante') continue;
     for (const a of Array.isArray(fila?.avisos) ? fila.avisos : []) {
       if (fechaDeAviso(a) !== hoy) continue;
-      if (TIPOS_PRECIO.has(a?.tipo) || a?.tipo === 'nombre' || a?.tipo === 'empresa') avisosHoy.push({ agente: fila.id, ...a });
+      if (TIPOS_PRECIO.has(a?.tipo) || a?.tipo === 'nombre' || a?.tipo === 'empresa' || a?.tipo === 'datos') {
+        avisosHoy.push({ agente: fila.id, ...a });
+      }
     }
   }
   for (const a of avisosHoy) {
-    if (TIPOS_PRECIO.has(a.tipo)) {
+    if (a.tipo === 'datos') {
+      avisos.push(aviso('urgente', a.texto, a.agente, a.tipo));
+    } else if (TIPOS_PRECIO.has(a.tipo)) {
       avisos.push(aviso('info', a.texto, a.agente, a.tipo));
     } else {
       avisos.push(aviso('info', `Cambio de ${a.tipo}: ${a.texto}`, a.agente, a.tipo));

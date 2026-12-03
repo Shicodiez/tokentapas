@@ -150,21 +150,22 @@ async function main() {
 
   console.log('[explorador] LMArena');
   const lmarena = await descargarLmarena({ tareas: tareas.tareas ?? tareas });
+  for (const a of lmarena.avisos ?? []) registro.avisos.push(`LMArena: ${a}`);
   if (!lmarena.ok) {
-    registro.fallos.push({ fuente: 'lmarena', motivo: lmarena.motivo });
+    const motivo = lmarena.motivo ?? 'Hugging Face no ha devuelto datos de LMArena.';
+    registro.fallos.push({ fuente: 'lmarena', motivo });
     avisos.push({
       fecha: fechaHoraMadrid(),
       nivel: 'ojo',
-      texto: `LMArena: ${lmarena.motivo}`,
+      texto: `LMArena: ${motivo}`,
       slug: null,
-      tipo: 'licencia',
+      tipo: lmarena.licencia_cambiada ? 'licencia' : 'fuente',
       confirmado: false,
       fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
       cita: null,
     });
   } else {
     await escribirJson(path.join(DIR_BANDEJA, '_lmarena.json'), lmarena);
-    for (const a of lmarena.avisos ?? []) registro.avisos.push(`LMArena: ${a}`);
   }
   const modelos = lmarena.ok ? modelosLmarena(lmarena.categorias) : [];
 

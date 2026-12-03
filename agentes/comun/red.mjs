@@ -261,6 +261,20 @@ async function descargarSola(url, opciones, redirecciones = 0) {
       return { ok: false, estado: respuesta.status, motivo: 'demasiadas redirecciones', texto: '' };
     }
     const siguiente = new URL(destino, url).toString();
+    const permiso = await comprobarDominio(siguiente);
+    if (!permiso.permitido) {
+      const motivo = `la redirección no está permitida: ${permiso.motivo} (${permiso.host ?? siguiente})`;
+      apuntarAviso({ tipo: 'redireccion', url: siguiente, motivo });
+      return {
+        ok: false,
+        estado: respuesta.status,
+        motivo,
+        texto: '',
+        urlFinal: siguiente,
+        rechazada: true,
+        regla: permiso.regla,
+      };
+    }
     return descargarSola(siguiente, opciones, redirecciones + 1);
   }
 

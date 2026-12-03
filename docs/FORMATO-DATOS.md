@@ -143,6 +143,8 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
 }
 ```
 - Solo se publica si el Verificador comprueba que la licencia sigue siendo **CC BY 4.0** y que las cifras coinciden con una descarga nueva.
+- La descarga es directa: un Parquet `latest` por conjunto (`https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/<conjunto>/latest-00000-of-00001.parquet`), sin `datasets-server`. El agente filtra las categorías en el código.
+- Si el último `data/lmarena.json` bueno tiene más de 14 días, el Verificador deja un aviso de nivel «ojo» en `control/agentes.json` (tipo `datos`).
 - `posicion` es el puesto dentro de esa categoría; `puntuacion`, la nota (rating) de LMArena. Nunca los escribe una IA.
 
 ## 7. `data/epoch.json` — benchmarks de Epoch AI
@@ -244,6 +246,7 @@ Campo nuevo, sin borrar los campos antiguos de precios:
 ```json
 {
   "tarea": "programar", "titulo": "Programar", "fecha": "2026-12-01",
+  "fecha_datos": "2026-11-22", "fuente_ranking": "lmarena",
   "fuentes": [{ "nombre": "LMArena", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22" }],
   "gratis": [
@@ -263,11 +266,16 @@ Campo nuevo, sin borrar los campos antiguos de precios:
 - Lo calcula **código, sin IA**: en **Gratis** usa el modelo confirmado de `data/modelos-gratis.json`; en **Pagando** toma el mejor modelo actual de la compañía en LMArena para las categorías de esa tarea. Copilot queda fuera de Pagando y Meta AI va a mano.
 - `nota` = puntuación de LMArena; `posicion` = puesto en esa categoría. Ordenado por puesto y luego por nota.
 - Si una columna no tiene apps confirmadas, va vacía. Nunca se rellena con estimaciones.
+- `fecha_datos` = fecha real de los datos de ranking (no la del día en que se ejecuta el agente). La web la usa para la pegatina «Datos del…».
+- `fuente_ranking` = `"lmarena"` normalmente. Si para esa tarea no hay **ningún** dato de LMArena (ni de hoy ni de los últimos días), y la tarea tiene benchmarks en `tarea.epoch`, se ordena con Epoch AI y se pone `"epoch"`. En ese caso `fuentes` solo lleva Epoch AI, `nota` va en tanto por uno (0-1) y `categoria` es el id del benchmark de Epoch.
+- Respaldo Epoch AI (solo mates, ciencia y programación, y solo si LMArena está vacía): «Pagando» = mejor modelo de cada compañía en los benchmarks de `tarea.epoch`; «Gratis» solo si el modelo de `data/modelos-gratis.json` tiene nota en esos benchmarks. Las posiciones y notas las calcula el código, nunca la IA. La relación app ↔ organización de Epoch está en `agentes/equivalencias.json` (`epoch_orgs`).
+- Si no hay datos nuevos y el archivo anterior tenía datos, el agente **no lo machaca** con columnas vacías: conserva el anterior y lo marca con `"preservado": true`.
 
 ## 12. `data/resultados/portada.json` — resumen de portada
 ```json
 {
-  "fecha": "2026-12-01", "tarea": "programar", "titulo": "Programar",
+  "fecha": "2026-12-01", "fecha_datos": "2026-11-22", "fuente_ranking": "lmarena",
+  "tarea": "programar", "titulo": "Programar",
   "descripcion": "Escribir, revisar y arreglar código.",
   "gratis": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 3, "nota": 1542.78 }],
   "pagando": [],
@@ -276,13 +284,14 @@ Campo nuevo, sin borrar los campos antiguos de precios:
 }
 ```
 - La tarea destacada rota cada día entre las que tienen resultados.
-- `data/resultados/indice.json` lista las 18 tareas y cuántas apps tiene cada columna.
+- `fecha_datos` y `fuente_ranking` vienen de la tarea destacada (así la portada puede enseñar la fecha real y decir si el ranking es de LMArena o de Epoch AI).
+- `data/resultados/indice.json` lista las 18 tareas y cuántas apps tiene cada columna; cada fila lleva también `fecha_datos` y `fuente_ranking`.
 
 ## 13. `data/guias/<tarea>.json` — una guía por tarea
 ```json
 {
   "tarea": "programar", "titulo": "¿Qué IA uso para programar?",
-  "fecha": "2026-12-01", "actualizado": "2026-12-01", "firma": "…",
+  "fecha": "2026-12-01", "actualizado": "2026-12-01", "fuente_ranking": "lmarena", "firma": "…",
   "aviso": null,
   "resumen": "Para programar, la mejor opción gratis es …",
   "gratis": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 3, "nota": 1542.78 }],
@@ -293,6 +302,8 @@ Campo nuevo, sin borrar los campos antiguos de precios:
 }
 ```
 - Plantilla fija, frases cortas y sin jerga. **Los números, posiciones y fechas los inserta el código** desde `data/resultados/`.
+- Si `fuente_ranking` es `"epoch"`, el texto dice «según los exámenes de Epoch AI» (no «según los votos de LMArena»).
+- Si no hay ningún número de LMArena, el «por qué» dice: «Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.».
 - Se regenera solo cuando cambian los resultados (`firma`). Pasa por el Revisor y el Publicador antes de llegar a `data/guias/`.
 - `aviso` es obligatorio para `papeles-y-tramites` (no sustituye a un abogado) y `temas-de-salud` (no sustituye al médico).
 

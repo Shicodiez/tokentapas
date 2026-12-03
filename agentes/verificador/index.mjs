@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  diasEntre,
   escribirJson,
   escribirTexto,
   existe,
@@ -299,6 +300,17 @@ async function main() {
 
   const escritura = new Escritura();
   const lmarenaFinal = datosParaGuardar.lmarena ?? (await leerJson(path.join(RAIZ, 'data', 'lmarena.json'), null));
+  const diasLmarena = lmarenaFinal?.fecha_datos ? diasEntre(lmarenaFinal.fecha_datos, hoy) : null;
+  if (Number.isFinite(diasLmarena) && diasLmarena > 14) {
+    avisos.push(
+      aviso({
+        nivel: 'ojo',
+        texto: `LMArena: los últimos datos publicados son del ${lmarenaFinal.fecha_datos} (${diasLmarena} días). Se usan esos datos de respaldo hasta que vuelva la descarga.`,
+        tipo: 'datos',
+        fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
+      }),
+    );
+  }
   const idsLmarena = idsLmarenaDe(lmarenaFinal);
   const modelosGratisActual = await leerModelosGratis(RAIZ);
 
