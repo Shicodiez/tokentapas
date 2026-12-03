@@ -61,6 +61,10 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Instalar dependencias del Explorador (lector Parquet)
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci --prefix agentes/explorador --no-audit --no-fund
+
       - name: Recoger los rankings públicos y los RSS oficiales
         if: steps.freno.outputs.parado == 'false'
         env:

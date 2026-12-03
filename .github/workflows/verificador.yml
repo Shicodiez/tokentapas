@@ -72,6 +72,10 @@ jobs:
         continue-on-error: true
         run: npm ci --no-audit --no-fund
 
+      - name: Instalar dependencias del Explorador (lector Parquet)
+        if: steps.freno.outputs.parado == 'false' && steps.web.outcome == 'success'
+        run: npm ci --prefix agentes/explorador --no-audit --no-fund
+
       - name: Verificar fuentes, licencias y modelos por plan
         if: steps.freno.outputs.parado == 'false' && steps.web.outcome == 'success'
         env:
