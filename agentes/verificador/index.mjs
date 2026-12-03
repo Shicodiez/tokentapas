@@ -163,8 +163,11 @@ async function main() {
   const hoy = hoyMadrid();
   const solo = String(process.env.IA_SOLO ?? '').trim();
 
+  const marcaExplorador =
+    process.env.GITHUB_EVENT_NAME === 'workflow_run' ? await leerMarca(RAIZ, 'explorador-ok') : null;
+
   if (process.env.GITHUB_EVENT_NAME === 'workflow_run') {
-    const marca = await leerMarca(RAIZ, 'explorador-ok');
+    const marca = marcaExplorador;
     if (!marca || marca.fecha !== hoy || marca.ejecutado !== true) {
       const registro = {
         agente: 'verificador',
