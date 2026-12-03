@@ -1,38 +1,38 @@
 {
-  "actualizado": "2026-12-01T09:23",
-  "fecha": "2026-12-01",
-  "estado": "ok",
-  "resumen": "Todo en orden. Hay 5 avisos informativos.",
+  "actualizado": "2026-12-03T13:11",
+  "fecha": "2026-12-03",
+  "estado": "atencion",
+  "resumen": "Hay 4 avisos urgentes (ninguno grave).",
   "avisos": [
+    {
+      "nivel": "urgente",
+      "texto": "Archivista no ha corrido hoy. Última pasada: 2026-12-01.",
+      "agente": "archivista",
+      "tipo": "sin-correr"
+    },
+    {
+      "nivel": "urgente",
+      "texto": "Publicador no ha corrido hoy. Última pasada: 2026-12-01.",
+      "agente": "publicador",
+      "tipo": "sin-correr"
+    },
+    {
+      "nivel": "urgente",
+      "texto": "Redactor no ha corrido hoy. Última pasada: 2026-12-01.",
+      "agente": "redactor",
+      "tipo": "sin-correr"
+    },
+    {
+      "nivel": "urgente",
+      "texto": "Revisor no ha corrido hoy. Última pasada: 2026-12-01.",
+      "agente": "revisor",
+      "tipo": "sin-correr"
+    },
     {
       "nivel": "info",
       "texto": "El Analista todavía no tiene ficha en el panel (es semanal).",
       "agente": "analista",
       "tipo": "sin-ficha"
-    },
-    {
-      "nivel": "info",
-      "texto": "Cambio de empresa: El Explorador ha visto otra empresa oficial para Grok: «SpaceX Super Intelligence LLC» (antes «xAI»). Lo comprobará el Verificador.",
-      "agente": "explorador",
-      "tipo": "empresa"
-    },
-    {
-      "nivel": "info",
-      "texto": "Se han publicado 2 novedades hoy.",
-      "agente": "publicador",
-      "tipo": "novedad"
-    },
-    {
-      "nivel": "info",
-      "texto": "Truco del día publicado: «Guarda una respuesta de ChatGPT en tu proyecto para reutilizarla».",
-      "agente": "redactor",
-      "tipo": "truco"
-    },
-    {
-      "nivel": "info",
-      "texto": "Cambio de empresa: Grok: posible cambio de empresa, sin confirmar («xAI» → «SpaceX»). No se ha cambiado nada.",
-      "agente": "verificador",
-      "tipo": "empresa"
     }
   ]
 }
