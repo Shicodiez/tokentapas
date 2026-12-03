@@ -1,0 +1,320 @@
+{
+  "ok": true,
+  "fuente": "OpenRouter",
+  "url": "https://openrouter.ai/rankings",
+  "url_api": "https://openrouter.ai/api/v1/datasets/rankings-daily",
+  "documentacion": "https://openrouter.ai/docs/cookbook/administration/data-api",
+  "licencia": "CC BY 4.0",
+  "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-03T12:11:16.598Z. Licensed under CC BY 4.0.",
+  "fecha": "2026-12-02",
+  "as_of": "2026-12-03T12:11:16.598Z",
+  "meta": {
+    "as_of": "2026-12-03T12:11:16.598Z",
+    "version": "v1",
+    "start_date": "2026-11-26",
+    "end_date": "2026-12-02"
+  },
+  "descargado": "2026-12-03T12:11:16.773Z",
+  "modelos": [
+    {
+      "posicion": 1,
+      "modelo": "deepseek/deepseek-v4.1-flash-20261017",
+      "proveedor": "deepseek",
+      "tokens": 12569431600978
+    },
+    {
+      "posicion": 2,
+      "modelo": "deepseek/deepseek-v4.1-flash-20260910",
+      "proveedor": "deepseek",
+      "tokens": 1996831816357
+    },
+    {
+      "posicion": 3,
+      "modelo": "z-ai/glm-5.3-flash-20260826",
+      "proveedor": "z-ai",
+      "tokens": 1828108692472
+    },
+    {
+      "posicion": 4,
+      "modelo": "tencent/hy4-flash-20261116",
+      "proveedor": "tencent",
+      "tokens": 1483752239664
+    },
+    {
+      "posicion": 5,
+      "modelo": "anthropic/claude-opus-5.5-20260921",
+      "proveedor": "anthropic",
+      "tokens": 1373524483561
+    },
+    {
+      "posicion": 6,
+      "modelo": "openai/gpt-6-luna-20260922",
+      "proveedor": "openai",
+      "tokens": 1158984548193
+    },
+    {
+      "posicion": 7,
+      "modelo": "google/gemini-4-neon-20261118",
+      "proveedor": "google",
+      "tokens": 960125921035
+    },
+    {
+      "posicion": 8,
+      "modelo": "moonshotai/kimi-k3.1-pro-20261023",
+      "proveedor": "moonshotai",
+      "tokens": 795216293998
+    },
+    {
+      "posicion": 9,
+      "modelo": "z-ai/glm-5.3-20260816",
+      "proveedor": "z-ai",
+      "tokens": 684371816012
+    },
+    {
+      "posicion": 10,
+      "modelo": "minimax/minimax-m3.1-flash-20261019",
+      "proveedor": "minimax",
+      "tokens": 668964948742
+    },
+    {
+      "posicion": 11,
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+      "proveedor": "nvidia",
+      "tokens": 612694708211
+    },
+    {
+      "posicion": 12,
+      "modelo": "anthropic/claude-sonnet-5.5-20260928",
+      "proveedor": "anthropic",
+      "tokens": 544150135426
+    },
+    {
+      "posicion": 13,
+      "modelo": "anthropic/claude-haiku-5.5-20261007",
+      "proveedor": "anthropic",
+      "tokens": 493829633203
+    },
+    {
+      "posicion": 14,
+      "modelo": "meta/muse-spark-1.3-contributor-20260902",
+      "proveedor": "meta",
+      "tokens": 478092448219
+    },
+    {
+      "posicion": 15,
+      "modelo": "nvidia/nemotron-3.5-super-vl-20261015:free",
+      "proveedor": "nvidia",
+      "tokens": 469132270063
+    },
+    {
+      "posicion": 16,
+      "modelo": "typesafe/jev-1.14-20261014",
+      "proveedor": "typesafe",
+      "tokens": 451425809686
+    },
+    {
+      "posicion": 17,
+      "modelo": "baidu/ernie-5.5-flash-preview-20261110:free",
+      "proveedor": "baidu",
+      "tokens": 433258783650
+    },
+    {
+      "posicion": 18,
+      "modelo": "typesafe/jev-1.13-20260917",
+      "proveedor": "typesafe",
+      "tokens": 410693010516
+    },
+    {
+      "posicion": 19,
+      "modelo": "xiaomi/mimo-v2.6-flash-20260921",
+      "proveedor": "xiaomi",
+      "tokens": 405542208069
+    },
+    {
+      "posicion": 20,
+      "modelo": "openai/gpt-6.2-sol-20261117",
+      "proveedor": "openai",
+      "tokens": 378674358534
+    },
+    {
+      "posicion": 21,
+      "modelo": "openai/gpt-6.1-sol-20260929",
+      "proveedor": "openai",
+      "tokens": 375566306760
+    },
+    {
+      "posicion": 22,
+      "modelo": "openai/gpt-5.6-luna-20260709",
+      "proveedor": "openai",
+      "tokens": 368037618507
+    },
+    {
+      "posicion": 23,
+      "modelo": "amazon/ergo-1.0-20261201",
+      "proveedor": "amazon",
+      "tokens": 368033957902
+    },
+    {
+      "posicion": 24,
+      "modelo": "deepseek/deepseek-v4-flash-20260731",
+      "proveedor": "deepseek",
+      "tokens": 367784369370
+    },
+    {
+      "posicion": 25,
+      "modelo": "deepseek/deepseek-v4-flash-20260423",
+      "proveedor": "deepseek",
+      "tokens": 264845620972
+    },
+    {
+      "posicion": 26,
+      "modelo": "google/gemini-3.8-flash-20260902",
+      "proveedor": "google",
+      "tokens": 264826874693
+    },
+    {
+      "posicion": 27,
+      "modelo": "anthropic/claude-fable-5.2-20261109",
+      "proveedor": "anthropic",
+      "tokens": 190742302927
+    },
+    {
+      "posicion": 28,
+      "modelo": "meta/muse-ember-20261109",
+      "proveedor": "meta",
+      "tokens": 189035968024
+    },
+    {
+      "posicion": 29,
+      "modelo": "openai/gpt-6.1-terra-20261026",
+      "proveedor": "openai",
+      "tokens": 179104347662
+    },
+    {
+      "posicion": 30,
+      "modelo": "qwen/qwen3.6-35b-a3b-20260415",
+      "proveedor": "qwen",
+      "tokens": 174460956803
+    },
+    {
+      "posicion": 31,
+      "modelo": "thinkingmachines/inkling-2-small-20261107",
+      "proveedor": "thinkingmachines",
+      "tokens": 166063985140
+    },
+    {
+      "posicion": 32,
+      "modelo": "tencent/hy4-20261104",
+      "proveedor": "tencent",
+      "tokens": 157909465416
+    },
+    {
+      "posicion": 33,
+      "modelo": "z-ai/glm-5.2-20260616",
+      "proveedor": "z-ai",
+      "tokens": 155754059982
+    },
+    {
+      "posicion": 34,
+      "modelo": "deepseek/deepseek-v4-pro-20260813",
+      "proveedor": "deepseek",
+      "tokens": 139819117499
+    },
+    {
+      "posicion": 35,
+      "modelo": "qwen/qwen3.8-flash-20260826",
+      "proveedor": "qwen",
+      "tokens": 133204220555
+    },
+    {
+      "posicion": 36,
+      "modelo": "z-ai/glm-5.4-20261202",
+      "proveedor": "z-ai",
+      "tokens": 129080995863
+    },
+    {
+      "posicion": 37,
+      "modelo": "qwen/qwen3.8-27b-20260814",
+      "proveedor": "qwen",
+      "tokens": 128745554398
+    },
+    {
+      "posicion": 38,
+      "modelo": "openai/gpt-6.2-astra-20261117",
+      "proveedor": "openai",
+      "tokens": 126511273139
+    },
+    {
+      "posicion": 39,
+      "modelo": "upstage/solar-mini4-20260922",
+      "proveedor": "upstage",
+      "tokens": 125355292048
+    },
+    {
+      "posicion": 40,
+      "modelo": "xiaomi/mimo-v2.6-pro-20260921",
+      "proveedor": "xiaomi",
+      "tokens": 123360835312
+    },
+    {
+      "posicion": 41,
+      "modelo": "scaledown/toolcall-20261201:free",
+      "proveedor": "scaledown",
+      "tokens": 120722973350
+    },
+    {
+      "posicion": 42,
+      "modelo": "google/gemini-3.1-flash-lite-20260507",
+      "proveedor": "google",
+      "tokens": 118193566594
+    },
+    {
+      "posicion": 43,
+      "modelo": "moonshotai/kimi-k3-20260715",
+      "proveedor": "moonshotai",
+      "tokens": 111898231171
+    },
+    {
+      "posicion": 44,
+      "modelo": "liquid/d1-ultra-20261015",
+      "proveedor": "liquid",
+      "tokens": 107168664695
+    },
+    {
+      "posicion": 45,
+      "modelo": "openai/gpt-6-luna-pro-20260922",
+      "proveedor": "openai",
+      "tokens": 106026985278
+    },
+    {
+      "posicion": 46,
+      "modelo": "anthropic/claude-sonnet-5-20260630",
+      "proveedor": "anthropic",
+      "tokens": 105420066447
+    },
+    {
+      "posicion": 47,
+      "modelo": "google/gemma-4-31b-it-20260402",
+      "proveedor": "google",
+      "tokens": 104792061956
+    },
+    {
+      "posicion": 48,
+      "modelo": "google/gemini-4-carbon-20261110",
+      "proveedor": "google",
+      "tokens": 103963282268
+    },
+    {
+      "posicion": 49,
+      "modelo": "google/gemini-3-flash-preview-20251217",
+      "proveedor": "google",
+      "tokens": 100134711230
+    },
+    {
+      "posicion": 50,
+      "modelo": "google/gemini-4-hydrogen-20261112",
+      "proveedor": "google",
+      "tokens": 98943382921
+    }
+  ]
+}

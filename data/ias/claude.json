@@ -74,5 +74,26 @@
       "Crear documentos, hojas y diapositivas editables",
       "Programar tareas para que se repitan solas"
     ]
+  },
+  "precios_url": "https://claude.com/pricing",
+  "modelos": {
+    "gratis": [
+      {
+        "nombre": "Claude Sonnet 5.5",
+        "id_lmarena": "Claude Sonnet 5.5",
+        "id_modelsdev": "anthropic/claude-sonnet-5-5",
+        "fuente": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
+        "nota": "Sonnet 5.5 está en el plan gratis (web y apps); Opus 5.5 es solo de pago.",
+        "fecha": "2026-09-30"
+      }
+    ],
+    "pago": []
+  },
+  "modelos_meta": {
+    "actualizado": "2026-12-03",
+    "automatico": true,
+    "gratis_confirmados": 1,
+    "pago_confirmados": 0,
+    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

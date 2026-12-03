@@ -1,596 +1,313 @@
 {
   "agente": "verificador",
-  "version": 1,
-  "fecha": "2026-12-01T08:03:33.472Z",
-  "fecha_dia": "2026-12-01",
-  "modo": "programado (tras el Explorador)",
+  "version": 2,
+  "fecha": "2026-12-03T12:11:19.304Z",
+  "fecha_dia": "2026-12-03",
+  "modo": "manual",
+  "estado": "ok",
+  "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 0 tareas con resultados.",
+  "secciones": {
+    "lmarena": {
+      "estado": "fallo",
+      "publicado": false
+    },
+    "epoch": {
+      "estado": "ok",
+      "publicado": true,
+      "benchmarks": 6,
+      "fecha_datos": "2026-11-20"
+    },
+    "openrouter": {
+      "estado": "ok",
+      "publicado": true,
+      "modelos": 50,
+      "fecha": "2026-12-02"
+    },
+    "modelsdev": {
+      "estado": "ok",
+      "publicado": true,
+      "modelos": 5
+    }
+  },
+  "apps": [
+    "chatgpt: 1/0",
+    "claude: 1/0",
+    "copilot: 0/0",
+    "deepseek: 1/0",
+    "gemini: 1/0",
+    "grok: 0/0",
+    "kimi: 1/0",
+    "meta-ai: 0/0",
+    "mistral: 1/0",
+    "qwen: 0/0"
+  ],
+  "resultados": [
+    {
+      "tarea": "dudas-del-dia-a-dia",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "escribir-correos-cartas-cv",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "escritura-creativa",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "mates-y-deberes",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "ciencia-e-historia",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "programar",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "crear-web-o-app",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "crear-imagenes",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "retocar-fotos",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "crear-videos",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "leer-pdfs-y-documentos",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "entender-fotos-y-capturas",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "buscar-en-internet",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "traducir-e-idiomas",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "trabajo-y-negocio",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "papeles-y-tramites",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "temas-de-salud",
+      "gratis": 0,
+      "pagando": 0
+    },
+    {
+      "tarea": "ocio-deportes-cine-musica",
+      "gratis": 0,
+      "pagando": 0
+    }
+  ],
   "build": {
     "ok": true,
     "error": null
   },
-  "especialidades": {
-    "verificadas": 10,
-    "parciales": 0,
-    "fallidas": 0
-  },
-  "ias": [
+  "avisos": [
     {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "Aparece el plan Gratis.",
-        "Aparece el plan Go.",
-        "Aparece el plan Plus.",
-        "Aparece el plan Pro.",
-        "Aparece la oferta «2× uso y modo rápido en ChatGPT Business»."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "claude",
-      "nombre": "Claude",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "La página de ofertas se ha leído y no anuncia ninguna oferta ahora mismo.",
-        "Aparece el plan Gratis.",
-        "La oferta «Descuento en el plan Pro pagando el año entero» ya no aparece en la web oficial, se quita."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "La página de ofertas se ha leído y no anuncia ninguna oferta ahora mismo.",
-        "El plan Google AI Plus (2 TB) ya no aparece en la web oficial, se quita.",
-        "El plan Google AI Pro (5 TB) ya no aparece en la web oficial, se quita.",
-        "Aparece el plan Gratis.",
-        "Aparece el plan Google AI Plus.",
-        "Aparece el plan Google AI Pro.",
-        "Aparece el plan Google AI Ultra."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "copilot",
-      "nombre": "Copilot",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "El plan Microsoft 365 Personal ya no aparece en la web oficial, se quita.",
-        "El plan Microsoft 365 Familia ya no aparece en la web oficial, se quita.",
-        "El plan Microsoft 365 Premium ya no aparece en la web oficial, se quita.",
-        "Aparece el plan Gratis.",
-        "Aparece el plan Copilot para particulares (Microsoft 365 Personal).",
-        "La oferta «Oferta por tiempo limitado en Microsoft 365 Personal» ya no aparece en la web oficial, se quita.",
-        "Aparece la oferta «Oferta en Microsoft 365 Personal»."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "grok",
-      "nombre": "Grok",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "posible",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": [
-            {
-              "tipo": "empresa",
-              "antes": "xAI",
-              "despues": "SpaceX",
-              "confirmado": false,
-              "fuente": "https://x.ai/grok",
-              "cita": "© 2026 SpaceX Super Intelligence LLC"
-            }
-          ]
-        }
-      },
-      "motivos": [
-        "posible cambio de empresa, sin confirmar: «xAI» → «SpaceX» (https://x.ai/grok)"
-      ],
-      "avisos": [
-        "Aparece el plan Gratis.",
-        "La oferta «Oferta de Black Friday en Premium» ya no aparece en la web oficial, se quita."
-      ],
-      "cambios_nombre": [
-        {
-          "tipo": "empresa",
-          "antes": "xAI",
-          "despues": "SpaceX",
-          "confirmado": false,
-          "fuente": "https://x.ai/grok",
-          "cita": "© 2026 SpaceX Super Intelligence LLC"
-        }
-      ]
-    },
-    {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "plan gratis: no hay puntos concretos, solo el resumen."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "mistral",
-      "nombre": "Mistral Vibe",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "Aparece el plan Gratis.",
-        "La oferta «Precio especial para estudiantes verificados» ya no aparece en la web oficial, se quita.",
-        "Aparece la oferta «Precio especial para estudiantes»."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "meta-ai",
-      "nombre": "Meta AI",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "Aparece el plan Gratis."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "qwen",
-      "nombre": "Qwen",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "plan gratis: no hay puntos concretos, solo el resumen."
-      ],
-      "cambios_nombre": []
-    },
-    {
-      "slug": "kimi",
-      "nombre": "Kimi",
-      "estado": "ok",
-      "verificado": true,
-      "aplicado": true,
-      "cambia": true,
-      "cambios": [
-        "datos actualizados"
-      ],
-      "secciones": {
-        "precios": {
-          "estado": "ok",
-          "motivo": null,
-          "sin_precio_publicado": 0,
-          "precios_fallidos": 0
-        },
-        "plan_gratis": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "ofertas": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": true
-        },
-        "privacidad": {
-          "estado": "ok",
-          "motivo": null
-        },
-        "especialidades": {
-          "estado": "ok",
-          "motivo": null,
-          "verificadas": 3,
-          "fallidas": 0,
-          "total": 3,
-          "conservado": false
-        },
-        "nombres": {
-          "estado": "ok",
-          "motivo": null,
-          "comprobado": false,
-          "cambios": []
-        }
-      },
-      "motivos": [],
-      "avisos": [
-        "plan gratis: no hay puntos concretos, solo el resumen.",
-        "Aparece el plan Gratis."
-      ],
-      "cambios_nombre": []
-    }
-  ],
-  "cambios_nombre": [
-    {
-      "slug": "grok",
-      "tipo": "empresa",
-      "antes": "xAI",
-      "despues": "SpaceX",
+      "fecha": "2026-12-03T13:11",
+      "nivel": "ojo",
+      "texto": "LMArena no se publica: undefined",
+      "slug": null,
+      "tipo": "fuente",
       "confirmado": false,
-      "fuente": "https://x.ai/grok",
-      "cita": "© 2026 SpaceX Super Intelligence LLC"
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "models-gratis: «GPT-5.6 Luna» no existe en LMArena; no se usará en las notas.",
+      "slug": "chatgpt",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "models-gratis: «Gemini 3.5 Flash-Lite» no existe en LMArena; no se usará en las notas.",
+      "slug": "gemini",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://support.google.com/gemini/answer/17004136",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "models-gratis: «Claude Sonnet 5.5» no existe en LMArena; no se usará en las notas.",
+      "slug": "claude",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "models-gratis: «DeepSeek V4.1 Flash» no existe en LMArena; no se usará en las notas.",
+      "slug": "deepseek",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "models-gratis: «Mistral Medium 3.5» no existe en LMArena; no se usará en las notas.",
+      "slug": "mistral",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "models-gratis: «Kimi K3.1 Pro» no existe en LMArena; no se usará en las notas.",
+      "slug": "kimi",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "ChatGPT: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "chatgpt",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Claude: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "claude",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
+      "slug": "deepseek",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "DeepSeek: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "deepseek",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Gemini: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "gemini",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Grok: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "grok",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
+      "slug": "kimi",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Kimi: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "kimi",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Mistral Vibe: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "mistral",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-03T13:11",
+      "nivel": "info",
+      "texto": "Qwen: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "slug": "qwen",
+      "tipo": "modelo",
+      "confirmado": false,
+      "fuente": null,
+      "cita": null
     }
   ],
-  "resumen": "Ha revisado 10 IAs: 10 verificadas, 0 parciales, 0 con fallos. Se han guardado 10 IAs. Especialidades: 10 verificadas, 0 parciales, 0 fallidas.",
-  "duracion_seg": 372,
-  "estado": "ok",
-  "cambian": [
-    "chatgpt",
-    "claude",
-    "gemini",
-    "copilot",
-    "grok",
-    "deepseek",
-    "mistral",
-    "meta-ai",
-    "qwen",
-    "kimi"
-  ]
+  "duracion_seg": 104
 }

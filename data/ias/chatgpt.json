@@ -82,5 +82,26 @@
       "Crear documentos, hojas y presentaciones",
       "Escribir, depurar y mejorar código"
     ]
+  },
+  "precios_url": "https://openai.com/chatgpt/pricing/",
+  "modelos": {
+    "gratis": [
+      {
+        "nombre": "GPT-5.6 Luna",
+        "id_lmarena": "GPT-5.6 Luna",
+        "id_modelsdev": "openai/gpt-5.6-luna",
+        "fuente": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+        "nota": "Anuncio oficial de OpenAI: modelo por defecto del plan gratis (y Go), con botón Think para pensar más.",
+        "fecha": "2026-08-06"
+      }
+    ],
+    "pago": []
+  },
+  "modelos_meta": {
+    "actualizado": "2026-12-03",
+    "automatico": true,
+    "gratis_confirmados": 1,
+    "pago_confirmados": 0,
+    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

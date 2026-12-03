@@ -77,5 +77,26 @@
       "Investigar en web y documentos internos",
       "Conectar con más de 100 herramientas"
     ]
+  },
+  "precios_url": "https://mistral.ai/pricing",
+  "modelos": {
+    "gratis": [
+      {
+        "nombre": "Mistral Medium 3.5",
+        "id_lmarena": "Mistral Medium 3.5",
+        "id_modelsdev": "mistral/mistral-medium-2604",
+        "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
+        "nota": "Medium 3.5 sustituye a Medium 3.1 en Le Chat; el plan gratis incluye sus últimos modelos con límites.",
+        "fecha": "2026-04-30"
+      }
+    ],
+    "pago": []
+  },
+  "modelos_meta": {
+    "actualizado": "2026-12-03",
+    "automatico": true,
+    "gratis_confirmados": 1,
+    "pago_confirmados": 0,
+    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

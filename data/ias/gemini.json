@@ -69,5 +69,26 @@
       "Crear y editar vídeos conversando",
       "Hablar y escribir en el mismo chat"
     ]
+  },
+  "precios_url": "https://gemini.google/subscriptions/",
+  "modelos": {
+    "gratis": [
+      {
+        "nombre": "Gemini 3.5 Flash-Lite",
+        "id_lmarena": "Gemini 3.5 Flash-Lite",
+        "id_modelsdev": "google/gemini-3.5-flash-lite",
+        "fuente": "https://support.google.com/gemini/answer/17004136",
+        "nota": "Ayuda de Google: sin plan va en Auto; la mayoría de preguntas usan Flash-Lite (las difíciles pueden ir a Flash o Pro).",
+        "fecha": "2026-10-09"
+      }
+    ],
+    "pago": []
+  },
+  "modelos_meta": {
+    "actualizado": "2026-12-03",
+    "automatico": true,
+    "gratis_confirmados": 1,
+    "pago_confirmados": 0,
+    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

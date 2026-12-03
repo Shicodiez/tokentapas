@@ -33,11 +33,11 @@
   {
     "id": "verificador",
     "nombre": "Verificador",
-    "que": "Comprueba lo que encuentra el Explorador (precios, plan gratis, ofertas, privacidad y especialidades) y solo pasa a la web los datos confirmados.",
+    "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-01T09:09",
-    "proxima": "2026-12-02T06:25",
-    "resumen": "Ha revisado 10 IAs: 10 verificadas, 0 parciales, 0 con fallos. Se han guardado 10 IAs. Especialidades: 10 verificadas, 0 parciales, 0 fallidas.",
+    "ultima": "2026-12-03T13:11",
+    "proxima": "2026-12-04T06:25",
+    "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 0 tareas con resultados.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:09",
@@ -48,6 +48,176 @@
         "confirmado": false,
         "fuente": "https://x.ai/grok",
         "cita": "© 2026 SpaceX Super Intelligence LLC"
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "ojo",
+        "texto": "LMArena no se publica: undefined",
+        "slug": null,
+        "tipo": "fuente",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "models-gratis: «GPT-5.6 Luna» no existe en LMArena; no se usará en las notas.",
+        "slug": "chatgpt",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "models-gratis: «Gemini 3.5 Flash-Lite» no existe en LMArena; no se usará en las notas.",
+        "slug": "gemini",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://support.google.com/gemini/answer/17004136",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "models-gratis: «Claude Sonnet 5.5» no existe en LMArena; no se usará en las notas.",
+        "slug": "claude",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "models-gratis: «DeepSeek V4.1 Flash» no existe en LMArena; no se usará en las notas.",
+        "slug": "deepseek",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "models-gratis: «Mistral Medium 3.5» no existe en LMArena; no se usará en las notas.",
+        "slug": "mistral",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "models-gratis: «Kimi K3.1 Pro» no existe en LMArena; no se usará en las notas.",
+        "slug": "kimi",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "ChatGPT: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "chatgpt",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Claude: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "claude",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "deepseek",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "DeepSeek: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "deepseek",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Gemini: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "gemini",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Grok: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "grok",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "kimi",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Kimi: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "kimi",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Mistral Vibe: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "mistral",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:11",
+        "nivel": "info",
+        "texto": "Qwen: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+        "slug": "qwen",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
       }
     ]
   },
