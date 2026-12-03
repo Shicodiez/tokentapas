@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-03",
   "ias": {
     "chatgpt": {
       "datos": {
@@ -87,23 +87,37 @@
             "Crear documentos, hojas y presentaciones",
             "Escribir, depurar y mejorar código"
           ]
+        },
+        "precios_url": "https://openai.com/chatgpt/pricing/",
+        "modelos": {
+          "gratis": [
+            {
+              "nombre": "GPT-5.6 Luna",
+              "id_lmarena": "GPT-5.6 Luna",
+              "id_modelsdev": "openai/gpt-5.6-luna",
+              "fuente": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+              "nota": "Anuncio oficial de OpenAI: modelo por defecto del plan gratis (y Go), con botón Think para pensar más.",
+              "fecha": "2026-08-06"
+            }
+          ],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 1,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "$0\n/ month\nGet Free",
-          "planes": {
-            "gratis": "$0\n/ month\nGet Free",
-            "go": "$8\n/ month\nGet Go",
-            "plus": "$20\n/ month\nGet Plus",
-            "pro": "$100\n/ month\nGet Pro"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "The free version of ChatGPT is available to everyone.",
-        "ofertas": {
-          "2usoymodorapidoenchatgptbusiness": "Sign up for ChatGPT Business by Dec 7 and get 2x included usage and fast mode at no extra cost for all seats through Dec 31."
-        },
-        "privacidad": "Content is used to train our models"
+        "plan_gratis": null,
+        "ofertas": {},
+        "privacidad": null
       }
     },
     "claude": {
@@ -183,21 +197,37 @@
             "Crear documentos, hojas y diapositivas editables",
             "Programar tareas para que se repitan solas"
           ]
+        },
+        "precios_url": "https://claude.com/pricing",
+        "modelos": {
+          "gratis": [
+            {
+              "nombre": "Claude Sonnet 5.5",
+              "id_lmarena": "Claude Sonnet 5.5",
+              "id_modelsdev": "anthropic/claude-sonnet-5-5",
+              "fuente": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
+              "nota": "Sonnet 5.5 está en el plan gratis (web y apps); Opus 5.5 es solo de pago.",
+              "fecha": "2026-09-30"
+            }
+          ],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 1,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.",
-          "planes": {
-            "gratis": "$0\nFree for everyone",
-            "pro": "$20\nif billed monthly.",
-            "max": "$100\nPer month\nTry Claude",
-            "ultra": "$200\nPer month\nTry Claude"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "Free for everyone",
+        "plan_gratis": null,
         "ofertas": {},
-        "privacidad": "Data that our users or crowd workers provide, including Inputs and Outputs from our Services (unless users opt out)"
+        "privacidad": null
       }
     },
     "gemini": {
@@ -272,21 +302,37 @@
             "Crear y editar vídeos conversando",
             "Hablar y escribir en el mismo chat"
           ]
+        },
+        "precios_url": "https://gemini.google/subscriptions/",
+        "modelos": {
+          "gratis": [
+            {
+              "nombre": "Gemini 3.5 Flash-Lite",
+              "id_lmarena": "Gemini 3.5 Flash-Lite",
+              "id_modelsdev": "google/gemini-3.5-flash-lite",
+              "fuente": "https://support.google.com/gemini/answer/17004136",
+              "nota": "Ayuda de Google: sin plan va en Auto; la mayoría de preguntas usan Flash-Lite (las difíciles pueden ir a Flash o Pro).",
+              "fecha": "2026-10-09"
+            }
+          ],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 1,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "$0\n/ month with a Google Account",
-          "planes": {
-            "gratis": "$0\n/ month with a Google Account",
-            "googleaiplus": "$4.99\n/ month\nGet 2x higher usage access than Free",
-            "googleaipro": "$19.99\n/ month\nGet 4x higher usage access than Free",
-            "googleaiultra": "$99.99\n/ month\n$99.99/ month: 5x higher usage limits vs. AI Pro"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "$0/ month with a Google Account",
+        "plan_gratis": null,
         "ofertas": {},
-        "privacidad": "Este aviso complementa la Política de Privacidad de Google y explica cómo trata Google tus datos cuando interactúas con Gemini"
+        "privacidad": null
       }
     },
     "copilot": {
@@ -362,22 +408,28 @@
             "Crear agentes personalizados con lenguaje natural",
             "Usar Copilot en ordenador, móvil y web"
           ]
+        },
+        "precios_url": "https://www.microsoft.com/en-us/microsoft-copilot",
+        "modelos": {
+          "gratis": [],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 0,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "Originally starting from 10,00 € now starting from 7,00 €",
-          "planes": {
-            "gratis": "0,00 €\nnow starting from 7,00 €",
-            "copilotparaparticularesmicrosoft365personal": "10,00\n€ now starting from 7,00 €"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "Microsoft Copilot is free with a signed-in Microsoft account",
-        "ofertas": {
-          "ahorraun30enmicrosoft365premium": "Empieza por solo 22,00 € 15,00 € tu primer mes",
-          "ofertaenmicrosoft365personal": "99,00 € 69,00 €/primer año"
-        },
-        "privacidad": "podemos usar sus datos para desarrollar y entrenar nuestros modelos de inteligencia artificial"
+        "plan_gratis": null,
+        "ofertas": {},
+        "privacidad": null
       }
     },
     "grok": {
@@ -466,24 +518,28 @@
             "Planificar, escribir y revisar código",
             "Crear y editar imágenes y vídeo"
           ]
+        },
+        "precios_url": "https://x.ai/pricing",
+        "modelos": {
+          "gratis": [],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 0,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "Prices shown do not include applicable taxes or fees (e.g. VAT).",
-          "planes": {
-            "gratis": "$0\n/month\nGet started",
-            "plus": "$8\n/month\nGet Plus",
-            "premium": "$30\n/month\nGet Premium",
-            "super": "$100\n/month\nGet Super",
-            "ultra": "$200\n/month\nGet Ultra"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "Free $0 /month",
-        "ofertas": {
-          "blackfridaypaga1mesyllevate1gratis": "Black Friday: Pay for 1 month, get 1 free"
-        },
-        "privacidad": "Please note you can object to our use of your information to train our models in your settings."
+        "plan_gratis": null,
+        "ofertas": {},
+        "privacidad": null
       }
     },
     "deepseek": {
@@ -536,18 +592,37 @@
             "Chatear gratis con modelos de IA",
             "Aprender, crear y resolver tareas"
           ]
+        },
+        "precios_url": "https://www.deepseek.com/",
+        "modelos": {
+          "gratis": [
+            {
+              "nombre": "DeepSeek V4.1 Flash",
+              "id_lmarena": "DeepSeek-V4.1-Flash",
+              "id_modelsdev": null,
+              "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
+              "nota": "La app y la web (gratis) usan V4.1 Flash, actualizado el 17 oct 2026 (versión 1017).",
+              "fecha": "2026-10-17"
+            }
+          ],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 1,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "Chat with leading AI models for free.",
-          "planes": {
-            "gratis": "free\n.\nPowered by our latest flagship model, with faster answers and more powerful features to help you learn, create, and get things done."
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "Chat with leading AI models for free.",
+        "plan_gratis": null,
         "ofertas": {},
-        "privacidad": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms."
+        "privacidad": null
       }
     },
     "mistral": {
@@ -630,22 +705,37 @@
             "Investigar en web y documentos internos",
             "Conectar con más de 100 herramientas"
           ]
+        },
+        "precios_url": "https://mistral.ai/pricing",
+        "modelos": {
+          "gratis": [
+            {
+              "nombre": "Mistral Medium 3.5",
+              "id_lmarena": "Mistral Medium 3.5",
+              "id_modelsdev": "mistral/mistral-medium-2604",
+              "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
+              "nota": "Medium 3.5 sustituye a Medium 3.1 en Le Chat; el plan gratis incluye sus últimos modelos con límites.",
+              "fecha": "2026-04-30"
+            }
+          ],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 1,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa",
-          "planes": {
-            "gratis": "$0\n.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pa",
-            "pro": "$14.99\n/mo\nExcluding taxes",
-            "team": "$24.99\n/user/mo\nExcluding taxes"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "Yes, Mistral’s Free plan provides limited access to Vibe",
-        "ofertas": {
-          "precioespecialparaestudiantes": "Verified students can get Mistral Pro for $5.99 / month (normally $14.99)."
-        },
-        "privacidad": "Our artificial intelligence models are trained on data that is publicly available on the Internet by third parties"
+        "plan_gratis": null,
+        "ofertas": {},
+        "privacidad": null
       }
     },
     "meta-ai": {
@@ -714,20 +804,28 @@
             "Editar fotos pidiéndolo o dibujando",
             "Investigar temas y crear informes citados"
           ]
+        },
+        "precios_url": "https://www.meta.ai/",
+        "modelos": {
+          "gratis": [],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": false,
+          "gratis_confirmados": 0,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "Core ($7.99/mo): Restyle more Stories on Instagram, use voice effects and creative tools more often, and generate more images and videos with Meta AI.",
-          "planes": {
-            "gratis": "free\n.\nToday, we’re introducing Meta One: a new subscription service that brings more value to the apps and experiences billions of people already use — with plans for individuals, creators, and businesses.",
-            "metaonecore": "$7.99\na month for individual bundles, and $14.99 a month for creator and business bundles.",
-            "metaonepremium": "$19.99\n/mo): Everything in Core, with the most room to create content with Meta AI and across our family of apps."
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "The core experience across our apps and Meta AI will stay free.",
+        "plan_gratis": null,
         "ofertas": {},
-        "privacidad": "We use information we have to provide and improve our Products."
+        "privacidad": null
       }
     },
     "qwen": {
@@ -780,18 +878,28 @@
             "Investigar y resumir en varios pasos",
             "Crear webs describiendo lo que quieres"
           ]
+        },
+        "precios_url": "https://qwen.ai/",
+        "modelos": {
+          "gratis": [],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 0,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
-          "planes": {
-            "gratis": "free\nto use, open to all, and ready to help with creativity, collaboration, and endless possibilities."
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "It’s free to use, open to all, and ready to help with creativity, collaboration, and endless possibilities.",
+        "plan_gratis": null,
         "ofertas": {},
-        "privacidad": "We may use de-identified user content and feedback data to train and improve the accuracy, performance, and quality of our AI models and services."
+        "privacidad": null
       }
     },
     "kimi": {
@@ -879,24 +987,37 @@
             "Analizar datos y crear hojas y diapositivas",
             "Investigar temas financieros complejos"
           ]
+        },
+        "precios_url": "https://www.kimi.com/",
+        "modelos": {
+          "gratis": [
+            {
+              "nombre": "Kimi K3.1 Pro",
+              "id_lmarena": "Kimi K3.1 Pro",
+              "id_modelsdev": null,
+              "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+              "nota": "Modelo por defecto en la web y la app con cuenta gratis (plan Adagio), comprobado el 24 oct 2026.",
+              "fecha": "2026-10-24"
+            }
+          ],
+          "pago": []
+        },
+        "modelos_meta": {
+          "actualizado": "2026-12-03",
+          "automatico": true,
+          "gratis_confirmados": 1,
+          "pago_confirmados": 0,
+          "fuente_gratis": "data/modelos-gratis.json"
         }
       },
       "citas": {
         "precios": {
-          "general": "Free $0\nPlus\n$180 / year",
-          "planes": {
-            "gratis": "Free $0\nPlus\n$180 / year",
-            "plus": "$19\nBilled annually $180",
-            "pro": "$39\nBilled annually $372",
-            "max": "$99\nBilled annually $948",
-            "ultra": "$199\nBilled annually $1,908"
-          }
+          "general": null,
+          "planes": {}
         },
-        "plan_gratis": "Free $0\nPlus\n$180 / year",
-        "ofertas": {
-          "ahorrahasta480alanopagandoelanoentero": "Save up to $480"
-        },
-        "privacidad": "We process this information to provide and improve the Services, including training and optimizing our artificial intelligence (“AI”) models."
+        "plan_gratis": null,
+        "ofertas": {},
+        "privacidad": null
       }
     }
   }

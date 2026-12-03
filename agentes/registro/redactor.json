@@ -1,18 +1,18 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-01T08:10:53.788Z",
-  "fecha_dia": "2026-12-01",
+  "fecha": "2026-12-03T12:26:13.677Z",
+  "fecha_dia": "2026-12-03",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
       "ia": "chatgpt",
       "nombre": "ChatGPT",
-      "tipo": "blog",
-      "url": "https://openai.com/news/",
+      "tipo": "rss",
+      "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
+      "items": 3,
+      "motivo": null
     },
     {
       "ia": "chatgpt",
@@ -27,19 +27,19 @@
       "ia": "chatgpt",
       "nombre": "ChatGPT",
       "tipo": "github",
-      "url": "https://github.com/openai/openai-python/releases",
+      "url": "https://github.com/openai/openai-cookbook/releases",
       "ok": true,
       "items": 0,
-      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "claude",
       "nombre": "Claude",
-      "tipo": "blog",
-      "url": "https://www.anthropic.com/news",
+      "tipo": "github",
+      "url": "https://github.com/anthropics/claude-cookbooks/releases",
       "ok": true,
       "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "claude",
@@ -48,13 +48,13 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
       "nombre": "Gemini",
-      "tipo": "blog",
-      "url": "https://blog.google/products/gemini/",
+      "tipo": "rss",
+      "url": "https://blog.google/products/gemini/rss/",
       "ok": true,
       "items": 1,
       "motivo": null
@@ -62,20 +62,29 @@
     {
       "ia": "gemini",
       "nombre": "Gemini",
+      "tipo": "rss",
+      "url": "https://blog.google/rss/",
+      "ok": true,
+      "items": 3,
+      "motivo": null
+    },
+    {
+      "ia": "gemini",
+      "nombre": "Gemini",
       "tipo": "github",
-      "url": "https://github.com/google-gemini/gemini-cli/releases",
+      "url": "https://github.com/google-gemini/cookbook/releases",
       "ok": true,
       "items": 0,
-      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "copilot",
       "nombre": "Copilot",
-      "tipo": "blog",
-      "url": "https://www.microsoft.com/en-us/microsoft-copilot/blog/",
+      "tipo": "rss",
+      "url": "https://blogs.microsoft.com/feed/",
       "ok": true,
       "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "copilot",
@@ -87,49 +96,13 @@
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
-      "ia": "copilot",
-      "nombre": "Copilot",
-      "tipo": "github",
-      "url": "https://github.com/microsoft/vscode-copilot-release/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "grok",
-      "nombre": "Grok",
-      "tipo": "blog",
-      "url": "https://x.ai/news",
-      "ok": true,
-      "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
-    },
-    {
       "ia": "grok",
       "nombre": "Grok",
       "tipo": "github",
-      "url": "https://github.com/xai-org/grok-1/releases",
+      "url": "https://github.com/xai-org/xai-cookbook/releases",
       "ok": true,
       "items": 0,
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "grok",
-      "nombre": "Grok",
-      "tipo": "github",
-      "url": "https://github.com/xai-org/xai-sdk-python/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "deepseek",
-      "nombre": "DeepSeek",
-      "tipo": "blog",
-      "url": "https://www.deepseek.com/en/news",
-      "ok": true,
-      "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "deepseek",
@@ -141,19 +114,10 @@
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
-      "ia": "deepseek",
-      "nombre": "DeepSeek",
-      "tipo": "github",
-      "url": "https://github.com/deepseek-ai/DeepSeek-R1/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
       "ia": "mistral",
       "nombre": "Mistral Vibe",
-      "tipo": "blog",
-      "url": "https://mistral.ai/news",
+      "tipo": "rss",
+      "url": "https://mistral.ai/rss.xml",
       "ok": true,
       "items": 1,
       "motivo": null
@@ -162,34 +126,7 @@
       "ia": "mistral",
       "nombre": "Mistral Vibe",
       "tipo": "github",
-      "url": "https://github.com/mistralai/mistral-inference/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "mistral",
-      "nombre": "Mistral Vibe",
-      "tipo": "github",
-      "url": "https://github.com/mistralai/mistral-common/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "meta-ai",
-      "nombre": "Meta AI",
-      "tipo": "blog",
-      "url": "https://ai.meta.com/blog/",
-      "ok": true,
-      "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
-    },
-    {
-      "ia": "meta-ai",
-      "nombre": "Meta AI",
-      "tipo": "github",
-      "url": "https://github.com/meta-llama/llama-models/releases",
+      "url": "https://github.com/mistralai/cookbook/releases",
       "ok": true,
       "items": 0,
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
@@ -198,16 +135,7 @@
       "ia": "meta-ai",
       "nombre": "Meta AI",
       "tipo": "github",
-      "url": "https://github.com/meta-llama/llama3/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "meta-ai",
-      "nombre": "Meta AI",
-      "tipo": "github",
-      "url": "https://github.com/facebookresearch/llama/releases",
+      "url": "https://github.com/meta-llama/llama-cookbook/releases",
       "ok": true,
       "items": 0,
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
@@ -215,26 +143,17 @@
     {
       "ia": "qwen",
       "nombre": "Qwen",
-      "tipo": "blog",
-      "url": "https://qwen.ai/blog",
+      "tipo": "rss",
+      "url": "https://qwenlm.github.io/blog/index.xml",
       "ok": true,
       "items": 0,
-      "motivo": "la página se ha leído, pero no tiene artículos que se puedan abrir"
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "qwen",
       "nombre": "Qwen",
       "tipo": "github",
       "url": "https://github.com/QwenLM/Qwen3/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "qwen",
-      "nombre": "Qwen",
-      "tipo": "github",
-      "url": "https://github.com/QwenLM/Qwen2.5/releases",
       "ok": true,
       "items": 0,
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
@@ -251,257 +170,87 @@
     {
       "ia": "kimi",
       "nombre": "Kimi",
-      "tipo": "blog",
-      "url": "https://www.moonshot.ai/blog",
-      "ok": true,
-      "items": 0,
-      "motivo": "sin noticias de los últimos 2 días que merezcan la pena"
-    },
-    {
-      "ia": "kimi",
-      "nombre": "Kimi",
       "tipo": "github",
-      "url": "https://github.com/MoonshotAI/Kimi-K2/releases",
-      "ok": true,
-      "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
-    },
-    {
-      "ia": "kimi",
-      "nombre": "Kimi",
-      "tipo": "github",
-      "url": "https://github.com/MoonshotAI/Kimi-VL/releases",
+      "url": "https://github.com/MoonshotAI/kimi-cli/releases",
       "ok": true,
       "items": 0,
       "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     }
   ],
-  "cambios_detectados": [
-    {
-      "ia": "chatgpt",
-      "nombre": "ChatGPT",
-      "tipo": "cambio-planes",
-      "titulo": "ChatGPT: aparece Gratis, Go, Plus, Pro",
-      "clave": "robot:chatgpt:cambio-planes:be22bcead216"
-    },
-    {
-      "ia": "chatgpt",
-      "nombre": "ChatGPT",
-      "tipo": "privacidad",
-      "titulo": "ChatGPT: cambia su política de privacidad",
-      "clave": "robot:chatgpt:privacidad:df3b3f895766"
-    },
-    {
-      "ia": "claude",
-      "nombre": "Claude",
-      "tipo": "cambio-planes",
-      "titulo": "Claude: aparece Gratis",
-      "clave": "robot:claude:cambio-planes:c04e95e71a9f"
-    },
-    {
-      "ia": "claude",
-      "nombre": "Claude",
-      "tipo": "privacidad",
-      "titulo": "Claude: cambia su política de privacidad",
-      "clave": "robot:claude:privacidad:68763909dac2"
-    },
-    {
-      "ia": "gemini",
-      "nombre": "Gemini",
-      "tipo": "cambio-planes",
-      "titulo": "Gemini: aparece Gratis, Google AI Plus, Google AI Pro, Google AI Ultra y desaparece Google AI Plus (2 TB), Google AI Pro (5 TB)",
-      "clave": "robot:gemini:cambio-planes:a5a8e84c2e6e"
-    },
-    {
-      "ia": "gemini",
-      "nombre": "Gemini",
-      "tipo": "privacidad",
-      "titulo": "Gemini: cambia su política de privacidad",
-      "clave": "robot:gemini:privacidad:0ffd6f9038be"
-    },
-    {
-      "ia": "copilot",
-      "nombre": "Copilot",
-      "tipo": "cambio-planes",
-      "titulo": "Copilot: aparece Gratis, Copilot para particulares (Microsoft 365 Personal) y desaparece Microsoft 365 Personal, Microsoft 365 Familia, Microsoft 365 Premium",
-      "clave": "robot:copilot:cambio-planes:c7b0ab2eb846"
-    },
-    {
-      "ia": "copilot",
-      "nombre": "Copilot",
-      "tipo": "oferta",
-      "titulo": "Copilot: nueva oferta (Oferta en Microsoft 365 Personal)",
-      "clave": "robot:copilot:oferta:1f16dd36595e"
-    },
-    {
-      "ia": "copilot",
-      "nombre": "Copilot",
-      "tipo": "privacidad",
-      "titulo": "Copilot: cambia su política de privacidad",
-      "clave": "robot:copilot:privacidad:299429008a02"
-    },
-    {
-      "ia": "grok",
-      "nombre": "Grok",
-      "tipo": "cambio-planes",
-      "titulo": "Grok: aparece Gratis",
-      "clave": "robot:grok:cambio-planes:ccdc03890584"
-    },
-    {
-      "ia": "grok",
-      "nombre": "Grok",
-      "tipo": "privacidad",
-      "titulo": "Grok: cambia su política de privacidad",
-      "clave": "robot:grok:privacidad:bb0cf823ce28"
-    },
-    {
-      "ia": "deepseek",
-      "nombre": "DeepSeek",
-      "tipo": "gratis",
-      "titulo": "DeepSeek: cambia lo que da gratis",
-      "clave": "robot:deepseek:gratis:0014c3a8bfe4"
-    },
-    {
-      "ia": "deepseek",
-      "nombre": "DeepSeek",
-      "tipo": "privacidad",
-      "titulo": "DeepSeek: cambia su política de privacidad",
-      "clave": "robot:deepseek:privacidad:c12a0ba8c029"
-    },
-    {
-      "ia": "mistral",
-      "nombre": "Mistral Vibe",
-      "tipo": "cambio-planes",
-      "titulo": "Mistral Vibe: aparece Gratis",
-      "clave": "robot:mistral:cambio-planes:22d582c64673"
-    },
-    {
-      "ia": "mistral",
-      "nombre": "Mistral Vibe",
-      "tipo": "oferta",
-      "titulo": "Mistral Vibe: nueva oferta (Precio especial para estudiantes)",
-      "clave": "robot:mistral:oferta:12fbe6affd72"
-    },
-    {
-      "ia": "mistral",
-      "nombre": "Mistral Vibe",
-      "tipo": "privacidad",
-      "titulo": "Mistral Vibe: cambia su política de privacidad",
-      "clave": "robot:mistral:privacidad:c6c7dee3065a"
-    },
-    {
-      "ia": "meta-ai",
-      "nombre": "Meta AI",
-      "tipo": "cambio-planes",
-      "titulo": "Meta AI: aparece Gratis",
-      "clave": "robot:meta-ai:cambio-planes:24fc43476a1e"
-    },
-    {
-      "ia": "meta-ai",
-      "nombre": "Meta AI",
-      "tipo": "privacidad",
-      "titulo": "Meta AI: cambia su política de privacidad",
-      "clave": "robot:meta-ai:privacidad:5854610bd6a0"
-    },
-    {
-      "ia": "kimi",
-      "nombre": "Kimi",
-      "tipo": "cambio-planes",
-      "titulo": "Kimi: aparece Gratis",
-      "clave": "robot:kimi:cambio-planes:6758a12c4d9c"
-    },
-    {
-      "ia": "kimi",
-      "nombre": "Kimi",
-      "tipo": "privacidad",
-      "titulo": "Kimi: cambia su política de privacidad",
-      "clave": "robot:kimi:privacidad:6b7186c148a0"
-    }
-  ],
-  "candidatos": 17,
+  "cambios_detectados": [],
+  "candidatos": 8,
   "borradores": [
     {
-      "archivo": "2026-12-01-chatgpt-muestra-cuatro-planes-gratis-go-plus-y-pro.md",
-      "archivo_citas": "2026-12-01-chatgpt-muestra-cuatro-planes-gratis-go-plus-y-pro.json",
-      "titulo": "ChatGPT muestra cuatro planes: Gratis, Go, Plus y Pro",
+      "archivo": "2026-12-03-google-presenta-gemini-4-live-y-gemini-4-live-translate.md",
+      "archivo_citas": "2026-12-03-google-presenta-gemini-4-live-y-gemini-4-live-translate.json",
+      "titulo": "Google presenta Gemini 4 Live y Gemini 4 Live Translate",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "modelo-nuevo",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      ],
+      "citas": 3,
+      "cifras_en_citas": true
+    },
+    {
+      "archivo": "2026-12-03-mistral-cloud-incorpora-el-modelo-glm-5-4-desde-el-primer.md",
+      "archivo_citas": "2026-12-03-mistral-cloud-incorpora-el-modelo-glm-5-4-desde-el-primer.json",
+      "titulo": "Mistral Cloud incorpora el modelo GLM-5.4 desde el primer día",
+      "ia": "mistral",
+      "nombre": "Mistral Vibe",
+      "tipo": "modelo-nuevo",
+      "fuentes": [
+        "https://mistral.ai/news/glm-5-4/"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true
+    },
+    {
+      "archivo": "2026-12-03-chatgpt-lleva-sus-dots-a-los-planes-de-pago-de-todo-el-mundo.md",
+      "archivo_citas": "2026-12-03-chatgpt-lleva-sus-dots-a-los-planes-de-pago-de-todo-el-mundo.json",
+      "titulo": "ChatGPT lleva sus \"dots\" a los planes de pago de todo el mundo",
       "ia": "chatgpt",
       "nombre": "ChatGPT",
       "tipo": "cambio-planes",
       "fuentes": [
-        "https://chatgpt.com/pricing"
+        "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
       ],
-      "citas": 4,
-      "cifras_en_citas": true
-    },
-    {
-      "archivo": "2026-12-01-gemini-reorganiza-sus-planes-nuevos-nombres-y-precios.md",
-      "archivo_citas": "2026-12-01-gemini-reorganiza-sus-planes-nuevos-nombres-y-precios.json",
-      "titulo": "Gemini reorganiza sus planes: nuevos nombres y precios",
-      "ia": "gemini",
-      "nombre": "Gemini",
-      "tipo": "cambio-planes",
-      "fuentes": [
-        "https://gemini.google/subscriptions/",
-        "https://one.google.com/about/plans"
-      ],
-      "citas": 4,
-      "cifras_en_citas": true
-    },
-    {
-      "archivo": "2026-12-01-mistral-vibe-anade-un-plan-gratuito.md",
-      "archivo_citas": "2026-12-01-mistral-vibe-anade-un-plan-gratuito.json",
-      "titulo": "Mistral Vibe añade un plan gratuito",
-      "ia": "mistral",
-      "nombre": "Mistral Vibe",
-      "tipo": "cambio-planes",
-      "fuentes": [
-        "https://mistral.ai/pricing"
-      ],
-      "citas": 1,
+      "citas": 2,
       "cifras_en_citas": true
     }
   ],
-  "descartados": [
-    {
-      "ia": "mistral",
-      "titulo": "Mistral Multimodal Embed, aka Clipstral",
-      "origen": "blog",
-      "tipo": "modelo-nuevo",
-      "motivo": "no ha pasado la comprobación: estas cifras del texto no están en las citas: 1.24"
-    },
-    {
-      "ia": "copilot",
-      "titulo": "Copilot: aparece Gratis, Copilot para particulares (Microsoft 365 Personal) y desaparece Microsoft 365 Personal, Microsoft 365 Familia, Microsoft 365 Premium",
-      "origen": "robot",
-      "tipo": "cambio-planes",
-      "motivo": "no ha pasado la comprobación: estas cifras del texto no están en las citas: 365"
-    }
-  ],
+  "descartados": [],
   "trucos": {
     "publicados": [
       {
-        "fecha": "2026-12-01",
-        "titulo": "Guarda una respuesta de ChatGPT en tu proyecto para reutilizarla",
-        "texto": "Dentro de un proyecto, puedes guardar cualquier respuesta útil (un resumen, una nota o un borrador) como fuente del proyecto y volver a usarla en chats futuros sin copiarla a mano.",
+        "fecha": "2026-12-03",
+        "titulo": "Organiza cada proyecto en un cuaderno de Gemini con su propio contexto",
+        "texto": "Los cuadernos de Gemini son un espacio aparte donde la IA recuerda tus fuentes, instrucciones y la conversación. Te sirve para llevar cada proyecto (un viaje, un examen, un negocio) sin mezclarlo con el resto de chats.",
         "categoria": "Proyectos",
         "dificultad": "Fácil",
-        "ia": "chatgpt",
-        "nombre": "ChatGPT",
-        "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
-        "cita": "Select Add to project sources.",
+        "ia": "gemini",
+        "nombre": "Gemini",
+        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
+        "cita": "Notebooks provide a continuous chat experience that remembers your sources, instructions, and ongoing discussions.",
         "archivo": "data/trucos.json"
       }
     ],
     "descartados": [],
     "ideas": {
       "hacker_news": 6,
-      "paginas": 29,
+      "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
         {
           "ia": "claude",
           "titulo": "People report Claude sabotages any ML-related projects/tasks",
-          "puntos": 1060
+          "puntos": 1112
+        },
+        {
+          "ia": "claude",
+          "titulo": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "puntos": 460
         },
         {
           "ia": "claude",
@@ -509,24 +258,19 @@
           "puntos": 76
         },
         {
-          "ia": "claude",
-          "titulo": "Notion's official MCP inject hidden upsell instructions into agent context",
-          "puntos": 59
-        },
-        {
           "ia": "gemini",
           "titulo": "Google account banned due to Gemini usage?",
-          "puntos": 595
+          "puntos": 597
         },
         {
           "ia": "gemini",
           "titulo": "I built an LLM where Gemini 4 wrote the initial weights as code",
-          "puntos": 509
+          "puntos": 533
         },
         {
           "ia": "gemini",
-          "titulo": "Gemini refused to give me the lyrics to Twinkle Twinkle Little Star",
-          "puntos": 226
+          "titulo": "Gemini 4 Live and Gemini 4 Live Translate",
+          "puntos": 128
         }
       ]
     },
@@ -535,19 +279,43 @@
       "error": null
     },
     "avisos": [
-      "Truco publicado: «Guarda una respuesta de ChatGPT en tu proyecto para reutilizarla»."
+      "Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto»."
     ],
     "estado": "ok"
   },
+  "guias": {
+    "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
+    ],
+    "omitidas": []
+  },
   "avisos": [
-    "Truco publicado: «Guarda una respuesta de ChatGPT en tu proyecto para reutilizarla»."
+    "Meta AI: hay cambios, pero ninguna fuente oficial válida para citarlos.",
+    "Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto»."
   ],
   "snapshot": {
-    "anterior": "git:d45bfc7",
+    "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-01"
+    "fecha": "2026-12-03"
   },
-  "resumen": "Ha revisado 30 fuentes de novedades y ha detectado 20 cambios en las fichas. Ha dejado 3 borradores. Truco publicado: «Guarda una respuesta de ChatGPT en tu proyecto para reutilizarla».",
-  "duracion_seg": 622,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto».",
+  "duracion_seg": 22,
   "estado": "ok"
 }
