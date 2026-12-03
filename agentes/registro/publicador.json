@@ -1,52 +1,75 @@
 {
   "agente": "publicador",
   "version": 1,
-  "fecha": "2026-12-01T08:22:56.779Z",
-  "fecha_dia": "2026-12-01",
+  "fecha": "2026-12-03T12:27:11.483Z",
+  "fecha_dia": "2026-12-03",
   "modo": "programado (tras el Revisor)",
-  "aprobados": 2,
-  "pendientes": 2,
-  "omitidos": [],
-  "publicados": [
+  "aprobados": 5,
+  "pendientes": 3,
+  "omitidos": [
     {
       "archivo": "2026-12-01-chatgpt-muestra-cuatro-planes-gratis-go-plus-y-pro.md",
-      "titulo": "ChatGPT muestra cuatro planes: Gratis, Go, Plus y Pro",
-      "ia": "chatgpt",
-      "tipo": "cambio-planes",
-      "fecha": "2026-12-01",
-      "fecha_publicacion": "2026-12-01",
-      "fuente": "https://chatgpt.com/pricing",
-      "cita": {
-        "dato": "Plan Gratis con precio 0 USD al mes",
-        "fuente": "https://chatgpt.com/pricing",
-        "cita": "$0 / month Get Free"
-      }
+      "motivo": "ya existe una novedad con ese nombre"
     },
     {
       "archivo": "2026-12-01-gemini-reorganiza-sus-planes-nuevos-nombres-y-precios.md",
-      "titulo": "Gemini reorganiza sus planes: nuevos nombres y precios",
-      "ia": "gemini",
+      "motivo": "ya existe una novedad con ese nombre"
+    }
+  ],
+  "publicados": [
+    {
+      "archivo": "2026-12-03-chatgpt-lleva-sus-dots-a-los-planes-de-pago-de-todo-el-mundo.md",
+      "titulo": "ChatGPT lleva sus \"dots\" a los planes de pago de todo el mundo",
+      "ia": "chatgpt",
       "tipo": "cambio-planes",
-      "fecha": "2026-12-01",
-      "fecha_publicacion": "2026-12-01",
-      "fuente": "https://gemini.google/subscriptions/",
+      "fecha": "2026-12-03",
+      "fecha_publicacion": "2026-12-03",
+      "fuente": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
       "cita": {
-        "dato": "Precio del plan Gratis",
-        "fuente": "https://gemini.google/subscriptions/",
-        "cita": "$0 / month with a Google Account"
+        "dato": "Los dots ya están disponibles para ChatGPT Plus en todo el mundo",
+        "fuente": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "cita": "Dots are now available with ChatGPT Plus worldwide."
+      }
+    },
+    {
+      "archivo": "2026-12-03-google-presenta-gemini-4-live-y-gemini-4-live-translate.md",
+      "titulo": "Google presenta Gemini 4 Live y Gemini 4 Live Translate",
+      "ia": "gemini",
+      "tipo": "modelo-nuevo",
+      "fecha": "2026-12-03",
+      "fecha_publicacion": "2026-12-03",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "cita": {
+        "dato": "Nombre de los dos modelos presentados",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "cita": "Introducing Gemini 4 Live and Gemini 4 Live Translate"
+      }
+    },
+    {
+      "archivo": "2026-12-03-mistral-cloud-incorpora-el-modelo-glm-5-4-desde-el-primer.md",
+      "titulo": "Mistral Cloud incorpora el modelo GLM-5.4 desde el primer día",
+      "ia": "mistral",
+      "tipo": "modelo-nuevo",
+      "fecha": "2026-12-03",
+      "fecha_publicacion": "2026-12-03",
+      "fuente": "https://mistral.ai/news/glm-5-4/",
+      "cita": {
+        "dato": "Nombre del modelo y disponibilidad en Mistral Cloud",
+        "fuente": "https://mistral.ai/news/glm-5-4/",
+        "cita": "GLM-5.4 is now available on Mistral Cloud, on day zero."
       }
     }
   ],
   "tapa": {
     "actualizada": true,
-    "titulo": "ChatGPT muestra cuatro planes: Gratis, Go, Plus y Pro",
+    "titulo": "Google presenta Gemini 4 Live y Gemini 4 Live Translate",
     "motivo": null
   },
   "build": {
     "ok": true,
     "error": null
   },
-  "resumen": "Ha publicado 2 novedades y ha puesto la tapa del día.",
+  "resumen": "Ha publicado 3 novedades y ha puesto la tapa del día.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 5
 }

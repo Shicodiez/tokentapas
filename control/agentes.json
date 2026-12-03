@@ -335,11 +335,11 @@
   {
     "id": "publicador",
     "nombre": "Publicador",
-    "que": "Pasa a la web solo los borradores que aprueba el Revisor (sin IA), como mucho 3 al día, y actualiza la tapa del día.",
+    "que": "Publica las novedades y las guías aprobadas por el Revisor, y actualiza la tapa del día.",
     "estado": "ok",
-    "ultima": "2026-12-01T09:22",
-    "proxima": "2026-12-02T07:00",
-    "resumen": "Ha publicado 2 novedades y ha puesto la tapa del día.",
+    "ultima": "2026-12-03T13:27",
+    "proxima": "2026-12-04T07:00",
+    "resumen": "Ha publicado 3 guías.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:22",
@@ -360,6 +360,36 @@
         "confirmado": true,
         "fuente": "https://gemini.google/subscriptions/",
         "cita": "$0 / month with a Google Account"
+      },
+      {
+        "fecha": "2026-12-03T13:27",
+        "nivel": "info",
+        "texto": "Publicador: publicada «ChatGPT lleva sus \"dots\" a los planes de pago de todo el mundo».",
+        "slug": "chatgpt",
+        "tipo": "novedad",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "cita": "Dots are now available with ChatGPT Plus worldwide."
+      },
+      {
+        "fecha": "2026-12-03T13:27",
+        "nivel": "info",
+        "texto": "Publicador: publicada «Google presenta Gemini 4 Live y Gemini 4 Live Translate».",
+        "slug": "gemini",
+        "tipo": "novedad",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "cita": "Introducing Gemini 4 Live and Gemini 4 Live Translate"
+      },
+      {
+        "fecha": "2026-12-03T13:27",
+        "nivel": "info",
+        "texto": "Publicador: publicada «Mistral Cloud incorpora el modelo GLM-5.4 desde el primer día».",
+        "slug": "mistral",
+        "tipo": "novedad",
+        "confirmado": true,
+        "fuente": "https://mistral.ai/news/glm-5-4/",
+        "cita": "GLM-5.4 is now available on Mistral Cloud, on day zero."
       }
     ]
   },
