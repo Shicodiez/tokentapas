@@ -266,9 +266,9 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-01T09:22",
-    "proxima": "2026-12-02T07:00",
-    "resumen": "Ha revisado 3 borradores: 2 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 3 consultas.",
+    "ultima": "2026-12-03T13:26",
+    "proxima": "2026-12-04T07:00",
+    "resumen": "Ha revisado 3 borradores: 3 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 3 consultas. Guías: 3 aprobadas y 15 rechazadas.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:22",
@@ -298,6 +298,36 @@
         "tipo": "revision",
         "confirmado": true,
         "fuente": "https://mistral.ai/pricing",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:26",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «ChatGPT lleva sus \"dots\" a los planes de pago de todo el mundo».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:26",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Google presenta Gemini 4 Live y Gemini 4 Live Translate».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-03T13:26",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Mistral Cloud incorpora el modelo GLM-5.4 desde el primer día».",
+        "slug": "mistral",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://mistral.ai/news/glm-5-4/",
         "cita": null
       }
     ]
