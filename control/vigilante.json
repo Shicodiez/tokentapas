@@ -1,38 +1,26 @@
 {
-  "actualizado": "2026-12-03T13:11",
+  "actualizado": "2026-12-03T13:27",
   "fecha": "2026-12-03",
-  "estado": "atencion",
-  "resumen": "Hay 4 avisos urgentes (ninguno grave).",
+  "estado": "ok",
+  "resumen": "Todo en orden. Hay 3 avisos informativos.",
   "avisos": [
-    {
-      "nivel": "urgente",
-      "texto": "Archivista no ha corrido hoy. Última pasada: 2026-12-01.",
-      "agente": "archivista",
-      "tipo": "sin-correr"
-    },
-    {
-      "nivel": "urgente",
-      "texto": "Publicador no ha corrido hoy. Última pasada: 2026-12-01.",
-      "agente": "publicador",
-      "tipo": "sin-correr"
-    },
-    {
-      "nivel": "urgente",
-      "texto": "Redactor no ha corrido hoy. Última pasada: 2026-12-01.",
-      "agente": "redactor",
-      "tipo": "sin-correr"
-    },
-    {
-      "nivel": "urgente",
-      "texto": "Revisor no ha corrido hoy. Última pasada: 2026-12-01.",
-      "agente": "revisor",
-      "tipo": "sin-correr"
-    },
     {
       "nivel": "info",
       "texto": "El Analista todavía no tiene ficha en el panel (es semanal).",
       "agente": "analista",
       "tipo": "sin-ficha"
+    },
+    {
+      "nivel": "info",
+      "texto": "Se han publicado 3 novedades hoy.",
+      "agente": "publicador",
+      "tipo": "novedad"
+    },
+    {
+      "nivel": "info",
+      "texto": "Truco del día publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto».",
+      "agente": "redactor",
+      "tipo": "truco"
     }
   ]
 }
