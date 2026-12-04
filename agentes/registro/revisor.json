@@ -1,22 +1,35 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-04T12:06:49.535Z",
+  "fecha": "2026-12-04T12:20:24.604Z",
   "fecha_dia": "2026-12-04",
   "modo": "programado (tras el Redactor)",
-  "revisados": [],
+  "revisados": [
+    {
+      "archivo": "2026-12-04-gemini-permite-cambiar-las-instrucciones-a-mitad-de.md",
+      "titulo": "Gemini permite cambiar las instrucciones a mitad de conversación",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "estado": "rechazado",
+      "motivos": [
+        "segunda opinión: La noticia está dirigida a programadores y habla de conceptos técnicos (API, caché del prompt, instrucciones del sistema) que una persona normal no entendería; además no aporta utilidad práctica al público general."
+      ],
+      "instrucciones": null,
+      "segunda_opinion": "rechaza"
+    }
+  ],
   "aprobados": 0,
-  "rechazados": 0,
-  "guias_revisadas": 0,
-  "guias_aprobadas": 0,
+  "rechazados": 1,
+  "guias_revisadas": 18,
+  "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 0,
-    "rechazos": 0,
+    "disponibles": 1,
+    "rechazos": 1,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar.",
+  "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 2
 }

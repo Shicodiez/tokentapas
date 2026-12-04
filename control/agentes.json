@@ -426,9 +426,9 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-04T13:06",
+    "ultima": "2026-12-04T13:20",
     "proxima": "2026-12-05T07:00",
-    "resumen": "No había borradores nuevos que revisar.",
+    "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:22",
@@ -488,6 +488,16 @@
         "tipo": "revision",
         "confirmado": true,
         "fuente": "https://mistral.ai/news/glm-5-4/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T13:20",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado «Gemini permite cambiar las instrucciones a mitad de conversación»: segunda opinión: La noticia está dirigida a programadores y habla de conceptos técnicos (API, caché del prompt, instrucciones del sistema) que una persona normal no entendería; además no aporta utilidad práctica al público general.",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
         "cita": null
       }
     ]
