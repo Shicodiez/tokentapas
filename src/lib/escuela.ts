@@ -7,7 +7,7 @@ export const lecciones: LeccionEscuela[] = [
     descripcion: 'Cómo pedirle las cosas a una IA para que te entienda a la primera. Con plantilla para copiar.' },
   { slug: 'instrucciones-y-memoria', titulo: 'Instrucciones personalizadas y memoria', lista: true,
     descripcion: 'Dile una vez quién eres y cómo quieres las respuestas. Y mira qué recuerda de ti.' },
-  { slug: 'proyectos', titulo: 'Proyectos y espacios de trabajo', lista: false,
+  { slug: 'proyectos', titulo: 'Proyectos y espacios de trabajo', lista: true,
     descripcion: 'Carpetas con tus documentos e instrucciones fijas para no repetirte.' },
   { slug: 'asistentes-a-medida', titulo: 'Asistentes a medida', lista: false,
     descripcion: 'GPTs, Gems, Skills y compañía: qué son y cómo crear el tuyo.' },
