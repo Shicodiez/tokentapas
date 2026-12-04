@@ -1,18 +1,105 @@
 {
   "tarea": "buscar-en-internet",
   "titulo": "¿Qué IA uso para buscar información actual en internet?",
-  "fecha": "2026-12-03",
-  "actualizado": "2026-12-03",
-  "firma": "be610a3238616cba",
-  "aviso": "Todavía no hay suficientes datos confirmados para esta tarea.",
-  "resumen": "Todavía no hay un plan gratis confirmado para buscar información actual en internet. Tampoco hay todavía un plan de pago confirmado con nota en los rankings. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "fecha": "2026-12-04",
+  "actualizado": "2026-12-04",
+  "firma": "7570b6bead0fa386",
+  "aviso": null,
+  "resumen": "Todavía no hay un plan gratis confirmado para buscar información actual en internet. Si puedes pagar, ChatGPT con GPT-5.6 Sol (xHigh) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "gratis": [],
-  "pagando": [],
-  "que_sabe_hacer": {},
-  "por_que": [
-    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
-    "La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.",
-    "Los datos de LMArena son del último día disponible."
+  "pagando": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.6 Sol (xHigh)",
+      "posicion": 1,
+      "nota": 1248.44,
+      "categoria": "search_factuality:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 2,
+      "nota": 1260.92,
+      "categoria": "search:overall"
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Opus 4.6 (Search)",
+      "posicion": 4,
+      "nota": 1251.64,
+      "categoria": "search:overall"
+    },
+    {
+      "slug": "grok",
+      "nombre": "Grok",
+      "modelo": "Grok 4.5",
+      "posicion": 9,
+      "nota": 1220.09,
+      "categoria": "search_factuality:overall"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 3.1 Pro (Grounding)",
+      "posicion": 16,
+      "nota": 1211.42,
+      "categoria": "search:overall"
+    }
   ],
-  "fuentes": []
+  "que_sabe_hacer": {
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1050 mil palabras"
+    ],
+    "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "claude": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1000 mil palabras"
+    ],
+    "grok": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 500 mil palabras"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ]
+  },
+  "por_que": [
+    "ChatGPT está en el puesto 1 con GPT-5.6 Sol (xHigh) en el plan de pago.",
+    "Qwen está en el puesto 2 con Qwen3.8-Max en el plan de pago.",
+    "Claude está en el puesto 4 con Claude Opus 4.6 (Search) en el plan de pago.",
+    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
+    "Los datos de LMArena son del 2026-12-02."
+  ],
+  "fuentes": [
+    {
+      "nombre": "LMArena",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-02",
+      "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
+    }
+  ]
 }

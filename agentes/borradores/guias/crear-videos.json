@@ -1,18 +1,89 @@
 {
   "tarea": "crear-videos",
   "titulo": "¿Qué IA uso para crear vídeos?",
-  "fecha": "2026-12-03",
-  "actualizado": "2026-12-03",
-  "firma": "be610a3238616cba",
-  "aviso": "Todavía no hay suficientes datos confirmados para esta tarea.",
-  "resumen": "Todavía no hay un plan gratis confirmado para crear vídeos. Tampoco hay todavía un plan de pago confirmado con nota en los rankings. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "fecha": "2026-12-04",
+  "actualizado": "2026-12-04",
+  "firma": "0044b6033dedfd0d",
+  "aviso": null,
+  "resumen": "Todavía no hay un plan gratis confirmado para crear vídeos. Si puedes pagar, Gemini con Gemini Omni 1.2 Flash queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "gratis": [],
-  "pagando": [],
-  "que_sabe_hacer": {},
-  "por_que": [
-    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
-    "La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.",
-    "Los datos de LMArena son del último día disponible."
+  "pagando": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini Omni 1.2 Flash",
+      "posicion": 1,
+      "nota": 1540.65,
+      "categoria": "text_to_video:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Wan 3.0",
+      "posicion": 1,
+      "nota": 1423.68,
+      "categoria": "video_edit:overall"
+    },
+    {
+      "slug": "grok",
+      "nombre": "Grok",
+      "modelo": "Grok Imagine Video 1.5",
+      "posicion": 5,
+      "nota": 1487.38,
+      "categoria": "text_to_video:overall"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "Sora 2 Pro",
+      "posicion": 14,
+      "nota": 1367.58,
+      "categoria": "text_to_video:overall"
+    }
   ],
-  "fuentes": []
+  "que_sabe_hacer": {
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ],
+    "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "grok": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Memoria de unas 1 mil palabras"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1050 mil palabras"
+    ]
+  },
+  "por_que": [
+    "Gemini está en el puesto 1 con Gemini Omni 1.2 Flash en el plan de pago.",
+    "Qwen está en el puesto 1 con Wan 3.0 en el plan de pago.",
+    "Grok está en el puesto 5 con Grok Imagine Video 1.5 en el plan de pago.",
+    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
+    "Los datos de LMArena son del 2026-12-02."
+  ],
+  "fuentes": [
+    {
+      "nombre": "LMArena",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-02",
+      "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
+    }
+  ]
 }

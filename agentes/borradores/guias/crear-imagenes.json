@@ -1,18 +1,83 @@
 {
   "tarea": "crear-imagenes",
   "titulo": "¿Qué IA uso para crear imágenes?",
-  "fecha": "2026-12-03",
-  "actualizado": "2026-12-03",
-  "firma": "be610a3238616cba",
-  "aviso": "Todavía no hay suficientes datos confirmados para esta tarea.",
-  "resumen": "Todavía no hay un plan gratis confirmado para crear imágenes. Tampoco hay todavía un plan de pago confirmado con nota en los rankings. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "fecha": "2026-12-04",
+  "actualizado": "2026-12-04",
+  "firma": "0e7e5eb3a6db7302",
+  "aviso": null,
+  "resumen": "Todavía no hay un plan gratis confirmado para crear imágenes. Si puedes pagar, ChatGPT con GPT-Image-2.5 Sunburst queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "gratis": [],
-  "pagando": [],
-  "que_sabe_hacer": {},
-  "por_que": [
-    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
-    "La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.",
-    "Los datos de LMArena son del último día disponible."
+  "pagando": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-Image-2.5 Sunburst",
+      "posicion": 1,
+      "nota": 1429.67,
+      "categoria": "text_to_image:overall"
+    },
+    {
+      "slug": "grok",
+      "nombre": "Grok",
+      "modelo": "Grok Imagine Image 2.0",
+      "posicion": 8,
+      "nota": 1317.56,
+      "categoria": "text_to_image:overall"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini Nano Banana 2.1",
+      "posicion": 9,
+      "nota": 1305.46,
+      "categoria": "text_to_image:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen-Image-3.0-Pro",
+      "posicion": 16,
+      "nota": 1253.75,
+      "categoria": "text_to_image:overall"
+    }
   ],
-  "fuentes": []
+  "que_sabe_hacer": {
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1050 mil palabras"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ],
+    "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ]
+  },
+  "por_que": [
+    "ChatGPT está en el puesto 1 con GPT-Image-2.5 Sunburst en el plan de pago.",
+    "Grok está en el puesto 8 con Grok Imagine Image 2.0 en el plan de pago.",
+    "Gemini está en el puesto 9 con Gemini Nano Banana 2.1 en el plan de pago.",
+    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
+    "Los datos de LMArena son del 2026-12-02."
+  ],
+  "fuentes": [
+    {
+      "nombre": "LMArena",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-02",
+      "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
+    }
+  ]
 }

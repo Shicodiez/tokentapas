@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-03T12:26:13.677Z",
-  "fecha_dia": "2026-12-03",
+  "fecha": "2026-12-04T05:09:55.219Z",
+  "fecha_dia": "2026-12-04",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -55,9 +55,9 @@
       "nombre": "Gemini",
       "tipo": "rss",
       "url": "https://blog.google/products/gemini/rss/",
-      "ok": true,
-      "items": 1,
-      "motivo": null
+      "ok": false,
+      "items": 0,
+      "motivo": "la redirección no está permitida: la ruta no está permitida en blog.google (solo: /products/gemini/rss/, /rss/) (blog.google)"
     },
     {
       "ia": "gemini",
@@ -118,9 +118,9 @@
       "nombre": "Mistral Vibe",
       "tipo": "rss",
       "url": "https://mistral.ai/rss.xml",
-      "ok": true,
-      "items": 1,
-      "motivo": null
+      "ok": false,
+      "items": 0,
+      "motivo": "la redirección no está permitida: la ruta no está permitida en mistral.ai (solo: /rss.xml, /rss) (mistral.ai)"
     },
     {
       "ia": "mistral",
@@ -178,79 +178,149 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 8,
-  "borradores": [
+  "candidatos": 6,
+  "borradores": [],
+  "descartados": [
     {
-      "archivo": "2026-12-03-google-presenta-gemini-4-live-y-gemini-4-live-translate.md",
-      "archivo_citas": "2026-12-03-google-presenta-gemini-4-live-y-gemini-4-live-translate.json",
-      "titulo": "Google presenta Gemini 4 Live y Gemini 4 Live Translate",
       "ia": "gemini",
-      "nombre": "Gemini",
+      "titulo": "Introducing mid-conversation instructions in the Gemini API",
+      "origen": "rss",
       "tipo": "modelo-nuevo",
-      "fuentes": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
-      ],
-      "citas": 3,
-      "cifras_en_citas": true
+      "motivo": "La fuente solo contiene el titular y una frase muy breve sobre instrucciones a mitad de conversación; no hay detalle suficiente para escribir una novedad honesta con párrafos y citas que respalden cifras, planes o condiciones."
     },
     {
-      "archivo": "2026-12-03-mistral-cloud-incorpora-el-modelo-glm-5-4-desde-el-primer.md",
-      "archivo_citas": "2026-12-03-mistral-cloud-incorpora-el-modelo-glm-5-4-desde-el-primer.json",
-      "titulo": "Mistral Cloud incorpora el modelo GLM-5.4 desde el primer día",
-      "ia": "mistral",
-      "nombre": "Mistral Vibe",
-      "tipo": "modelo-nuevo",
-      "fuentes": [
-        "https://mistral.ai/news/glm-5-4/"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true
-    },
-    {
-      "archivo": "2026-12-03-chatgpt-lleva-sus-dots-a-los-planes-de-pago-de-todo-el-mundo.md",
-      "archivo_citas": "2026-12-03-chatgpt-lleva-sus-dots-a-los-planes-de-pago-de-todo-el-mundo.json",
-      "titulo": "ChatGPT lleva sus \"dots\" a los planes de pago de todo el mundo",
-      "ia": "chatgpt",
-      "nombre": "ChatGPT",
+      "ia": "gemini",
+      "titulo": "Googlebook’s December update makes organizing, multitasking, and gaming easier.",
+      "origen": "rss",
       "tipo": "cambio-planes",
-      "fuentes": [
-        "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true
+      "motivo": "La fuente habla de una actualización de Googlebook (escritorio virtual, carpetas fijadas en la barra lateral y controles de juego), no de Gemini ni de precios o planes de IA. No hay datos suficientes para una novedad honesta sobre Gemini."
+    },
+    {
+      "ia": "chatgpt",
+      "titulo": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "La fuente solo contiene el titular y una frase genérica sobre una colaboración con Intuit; no hay datos suficientes sobre precios, planes, fechas ni funciones concretas de ChatGPT para escribir una novedad honesta."
+    },
+    {
+      "ia": "gemini",
+      "titulo": "Try Pillowfort, an experimental game creation tool built with game creators",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "La fuente solo describe brevemente qué es Pillowfort y no menciona a Gemini ni aporta datos suficientes (precios, planes, fechas, funciones concretas) para escribir una novedad honesta sobre una IA."
+    },
+    {
+      "ia": "chatgpt",
+      "titulo": "Momentic builds software tests that adapt as products change",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "La fuente solo contiene un titular y una frase muy breve sobre el uso de modelos de OpenAI por parte de Momentic; no hay información suficiente para contar una novedad honesta sobre ChatGPT con precios, planes, fechas o cambios concretos."
+    },
+    {
+      "ia": "chatgpt",
+      "titulo": "The demand for frontier intelligence",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "La fuente solo contiene un titular y una frase de presentación de un estudio de investigación económica; no aporta datos concretos sobre precios, planes, funciones, fechas ni cambios verificables para construir una novedad honesta."
     }
   ],
-  "descartados": [],
   "trucos": {
     "publicados": [
       {
-        "fecha": "2026-12-03",
-        "titulo": "Organiza cada proyecto en un cuaderno de Gemini con su propio contexto",
-        "texto": "Los cuadernos de Gemini son un espacio aparte donde la IA recuerda tus fuentes, instrucciones y la conversación. Te sirve para llevar cada proyecto (un viaje, un examen, un negocio) sin mezclarlo con el resto de chats.",
-        "categoria": "Proyectos",
+        "fecha": "2026-12-04",
+        "titulo": "Traduce entre 92 idiomas con Qwen-MT",
+        "texto": "Qwen-MT es una función de traducción de Qwen que trabaja con 92 idiomas principales y dialectos, así que puedes usarla para comunicarte en otros idiomas con buena calidad.",
+        "categoria": "Otro",
         "dificultad": "Fácil",
-        "ia": "gemini",
-        "nombre": "Gemini",
-        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
-        "cita": "Notebooks provide a continuous chat experience that remembers your sources, instructions, and ongoing discussions.",
+        "ia": "qwen",
+        "nombre": "Qwen",
+        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "cita": "Qwen-MT enables high-quality translation across 92 major official languages and prominent dialects",
         "archivo": "data/trucos.json"
       }
     ],
-    "descartados": [],
+    "descartados": [
+      {
+        "ia": "copilot",
+        "url": "https://github.com/microsoft/vscode-copilot-chat",
+        "titulo": "README oficial de microsoft/vscode-copilot-chat",
+        "motivo": "La página es la documentación de un repositorio de desarrollo de una extensión de VS Code para programadores; los trucos disponibles (agentes autónomos, chat en línea, instrucciones personalizadas, servidores MCP) requieren programar en Vi…",
+        "inyeccion": false
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "La página es un discurso de keynote sobre estrategia empresarial y anuncios de plataforma (Foundry, Agent 365, Perception, modelos, VMs). No contiene un truco concreto y verificable que una persona normal pueda aplicar hoy con Copilot, y l…",
+        "inyeccion": false
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "La página es un artículo corporativo sobre proyectos de consultoría empresarial de Microsoft con grandes clientes; no describe ninguna función o truco concreto que una persona normal pueda aplicar por su cuenta con Copilot.",
+        "inyeccion": false
+      },
+      {
+        "ia": "grok",
+        "url": "https://github.com/xai-org/xai-cookbook",
+        "titulo": "README oficial de xai-org/xai-cookbook",
+        "motivo": "La página es un repositorio de ejemplos de código (TypeScript, Python, SDK, notebooks) pensado para desarrolladores; no hay un truco claro para gente normal que no programe, y los ejemplos requieren instalar dependencias y ejecutar código.",
+        "inyeccion": false
+      },
+      {
+        "ia": "deepseek",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "titulo": "README oficial de deepseek-ai/DeepSeek-V3",
+        "motivo": "La página es la ficha técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks y despliegue local con frameworks para desarrolladores. No contiene ningún truco práctico que una persona normal pueda aplicar usando la IA t…",
+        "inyeccion": false
+      },
+      {
+        "ia": "mistral",
+        "url": "https://github.com/mistralai/cookbook",
+        "titulo": "README oficial de mistralai/cookbook",
+        "motivo": "La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, RAG, function calling, notebooks). No contiene un truco práctico que una persona normal pueda aplicar directamente con la IA tal como se usa hoy,…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "titulo": "README oficial de QwenLM/Qwen-Agent",
+        "motivo": "La página es documentación técnica para desarrolladores: todo requiere instalar paquetes con pip, configurar claves de API y escribir código Python. No hay un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy.",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/gspo/",
+        "titulo": "Anuncio del RSS oficial de Qwen",
+        "motivo": "La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no ofrece ningún truco práctico que una persona normal pueda aplicar con la IA.",
+        "inyeccion": false
+      }
+    ],
     "ideas": {
-      "hacker_news": 6,
+      "hacker_news": 8,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
         {
+          "ia": "chatgpt",
+          "titulo": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+          "puntos": 199
+        },
+        {
+          "ia": "chatgpt",
+          "titulo": "Dutch company sues OpenAI for 155M euros and wants its data out of ChatGPT",
+          "puntos": 47
+        },
+        {
           "ia": "claude",
           "titulo": "People report Claude sabotages any ML-related projects/tasks",
-          "puntos": 1112
+          "puntos": 1118
         },
         {
           "ia": "claude",
           "titulo": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-          "puntos": 460
+          "puntos": 461
         },
         {
           "ia": "claude",
@@ -265,12 +335,12 @@
         {
           "ia": "gemini",
           "titulo": "I built an LLM where Gemini 4 wrote the initial weights as code",
-          "puntos": 533
+          "puntos": 534
         },
         {
           "ia": "gemini",
           "titulo": "Gemini 4 Live and Gemini 4 Live Translate",
-          "puntos": 128
+          "puntos": 132
         }
       ]
     },
@@ -279,7 +349,15 @@
       "error": null
     },
     "avisos": [
-      "Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto»."
+      "Truco descartado (Copilot): La página es la documentación de un repositorio de desarrollo de una extensión de VS Code para programadores; los trucos disponibles (agentes autónomos, chat en línea, instrucciones personalizadas, servidores MCP) requieren programar en Vi….",
+      "Truco descartado (Copilot): La página es un discurso de keynote sobre estrategia empresarial y anuncios de plataforma (Foundry, Agent 365, Perception, modelos, VMs). No contiene un truco concreto y verificable que una persona normal pueda aplicar hoy con Copilot, y l….",
+      "Truco descartado (Copilot): La página es un artículo corporativo sobre proyectos de consultoría empresarial de Microsoft con grandes clientes; no describe ninguna función o truco concreto que una persona normal pueda aplicar por su cuenta con Copilot..",
+      "Truco descartado (Grok): La página es un repositorio de ejemplos de código (TypeScript, Python, SDK, notebooks) pensado para desarrolladores; no hay un truco claro para gente normal que no programe, y los ejemplos requieren instalar dependencias y ejecutar código..",
+      "Truco descartado (DeepSeek): La página es la ficha técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks y despliegue local con frameworks para desarrolladores. No contiene ningún truco práctico que una persona normal pueda aplicar usando la IA t….",
+      "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, RAG, function calling, notebooks). No contiene un truco práctico que una persona normal pueda aplicar directamente con la IA tal como se usa hoy,….",
+      "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo requiere instalar paquetes con pip, configurar claves de API y escribir código Python. No hay un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy..",
+      "Truco descartado (Qwen): La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no ofrece ningún truco práctico que una persona normal pueda aplicar con la IA..",
+      "Truco publicado: «Traduce entre 92 idiomas con Qwen-MT»."
     ],
     "estado": "ok"
   },
@@ -308,14 +386,22 @@
   },
   "avisos": [
     "Meta AI: hay cambios, pero ninguna fuente oficial válida para citarlos.",
-    "Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto»."
+    "Truco descartado (Copilot): La página es la documentación de un repositorio de desarrollo de una extensión de VS Code para programadores; los trucos disponibles (agentes autónomos, chat en línea, instrucciones personalizadas, servidores MCP) requieren programar en Vi….",
+    "Truco descartado (Copilot): La página es un discurso de keynote sobre estrategia empresarial y anuncios de plataforma (Foundry, Agent 365, Perception, modelos, VMs). No contiene un truco concreto y verificable que una persona normal pueda aplicar hoy con Copilot, y l….",
+    "Truco descartado (Copilot): La página es un artículo corporativo sobre proyectos de consultoría empresarial de Microsoft con grandes clientes; no describe ninguna función o truco concreto que una persona normal pueda aplicar por su cuenta con Copilot..",
+    "Truco descartado (Grok): La página es un repositorio de ejemplos de código (TypeScript, Python, SDK, notebooks) pensado para desarrolladores; no hay un truco claro para gente normal que no programe, y los ejemplos requieren instalar dependencias y ejecutar código..",
+    "Truco descartado (DeepSeek): La página es la ficha técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks y despliegue local con frameworks para desarrolladores. No contiene ningún truco práctico que una persona normal pueda aplicar usando la IA t….",
+    "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, RAG, function calling, notebooks). No contiene un truco práctico que una persona normal pueda aplicar directamente con la IA tal como se usa hoy,….",
+    "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo requiere instalar paquetes con pip, configurar claves de API y escribir código Python. No hay un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy..",
+    "Truco descartado (Qwen): La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no ofrece ningún truco práctico que una persona normal pueda aplicar con la IA..",
+    "Truco publicado: «Traduce entre 92 idiomas con Qwen-MT»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-03"
+    "fecha": "2026-12-04"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto».",
-  "duracion_seg": 22,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Traduce entre 92 idiomas con Qwen-MT».",
+  "duracion_seg": 28,
   "estado": "ok"
 }

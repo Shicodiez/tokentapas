@@ -1,25 +1,166 @@
 {
   "tarea": "programar",
   "titulo": "¿Qué IA uso para programar?",
-  "fecha": "2026-12-03",
-  "actualizado": "2026-12-03",
-  "firma": "2db2342a4a17e1c2",
-  "aviso": "Todavía no hay suficientes datos confirmados para esta tarea.",
-  "resumen": "Todavía no hay un plan gratis confirmado para programar. Tampoco hay todavía un plan de pago confirmado con nota en los rankings. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [],
-  "pagando": [],
-  "que_sabe_hacer": {},
+  "fecha": "2026-12-04",
+  "actualizado": "2026-12-04",
+  "firma": "09617a293809fa72",
+  "aviso": null,
+  "resumen": "Para programar, la mejor opción gratis es DeepSeek con DeepSeek-V4.1-Flash-20260910 (Max), en el puesto 23. Si puedes pagar, Gemini con Gemini 4 Carbon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "gratis": [
+    {
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "posicion": 23,
+      "nota": 1503.2,
+      "categoria": "text:coding"
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Sonnet 5.5 (xHigh)",
+      "posicion": 28,
+      "nota": 1499.61,
+      "categoria": "text:coding"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3.1 Pro (Max)",
+      "posicion": 36,
+      "nota": 1488.67,
+      "categoria": "text:industry_software_and_it_services"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.6 Luna (xHigh)",
+      "posicion": 75,
+      "nota": 1463.49,
+      "categoria": "text:industry_software_and_it_services"
+    },
+    {
+      "slug": "mistral",
+      "nombre": "Mistral Vibe",
+      "modelo": "Mistral Medium 3.5",
+      "posicion": 88,
+      "nota": 1460.84,
+      "categoria": "text:coding"
+    }
+  ],
+  "pagando": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 1,
+      "nota": 1563.42,
+      "categoria": "text:coding"
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Opus 5.5 (High)",
+      "posicion": 3,
+      "nota": 1542.79,
+      "categoria": "text:coding"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 19,
+      "nota": 1505.64,
+      "categoria": "text:coding"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 19,
+      "nota": 1501.17,
+      "categoria": "text:industry_software_and_it_services"
+    },
+    {
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "posicion": 23,
+      "nota": 1503.2,
+      "categoria": "text:coding"
+    }
+  ],
+  "que_sabe_hacer": {
+    "claude": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1000 mil palabras"
+    ],
+    "kimi": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1050 mil palabras"
+    ],
+    "mistral": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 262 mil palabras"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ],
+    "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "grok": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 500 mil palabras"
+    ]
+  },
   "por_que": [
-    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
-    "La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.",
-    "Los datos de LMArena son del último día disponible."
+    "DeepSeek está en el puesto 23 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
+    "Claude está en el puesto 28 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
+    "Kimi está en el puesto 36 con Kimi K3.1 Pro (Max) en el plan gratis.",
+    "Gemini está en el puesto 1 con Gemini 4 Carbon (High) en el plan de pago.",
+    "Claude está en el puesto 3 con Claude Opus 5.5 (High) en el plan de pago."
   ],
   "fuentes": [
+    {
+      "nombre": "LMArena",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-02",
+      "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
+    },
     {
       "nombre": "Epoch AI",
       "url": "https://epoch.ai/data",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-11-20",
+      "fecha_datos": "2026-12-01",
       "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
     }
   ]

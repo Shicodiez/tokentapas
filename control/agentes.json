@@ -295,9 +295,9 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-03T13:26",
+    "ultima": "2026-12-04T06:10",
     "proxima": "2026-12-04T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Organiza cada proyecto en un cuaderno de Gemini con su propio contexto».",
+    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Traduce entre 92 idiomas con Qwen-MT».",
     "avisos": [
       {
         "fecha": "2026-12-01T09:20",
@@ -318,6 +318,96 @@
         "confirmado": true,
         "fuente": "https://support.google.com/gemini/answer/16972047?hl=en",
         "cita": "Notebooks provide a continuous chat experience that remembers your sources, instructions, and ongoing discussions."
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es la documentación de un repositorio de desarrollo de una extensión de VS Code para programadores; los trucos disponibles (agentes autónomos, chat en línea, instrucciones personalizadas, servidores MCP) requieren programar en Vi….",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un discurso de keynote sobre estrategia empresarial y anuncios de plataforma (Foundry, Agent 365, Perception, modelos, VMs). No contiene un truco concreto y verificable que una persona normal pueda aplicar hoy con Copilot, y l….",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo corporativo sobre proyectos de consultoría empresarial de Microsoft con grandes clientes; no describe ninguna función o truco concreto que una persona normal pueda aplicar por su cuenta con Copilot..",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código (TypeScript, Python, SDK, notebooks) pensado para desarrolladores; no hay un truco claro para gente normal que no programe, y los ejemplos requieren instalar dependencias y ejecutar código..",
+        "slug": "grok",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/xai-org/xai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es la ficha técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks y despliegue local con frameworks para desarrolladores. No contiene ningún truco práctico que una persona normal pueda aplicar usando la IA t….",
+        "slug": "deepseek",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, RAG, function calling, notebooks). No contiene un truco práctico que una persona normal pueda aplicar directamente con la IA tal como se usa hoy,….",
+        "slug": "mistral",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/mistralai/cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es documentación técnica para desarrolladores: todo requiere instalar paquetes con pip, configurar claves de API y escribir código Python. No hay un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy..",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/QwenLM/Qwen-Agent",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no ofrece ningún truco práctico que una persona normal pueda aplicar con la IA..",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:10",
+        "nivel": "info",
+        "texto": "Truco publicado: «Traduce entre 92 idiomas con Qwen-MT» (Qwen, Otro, Fácil).",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://qwenlm.github.io/blog/qwen-mt/",
+        "cita": "Qwen-MT enables high-quality translation across 92 major official languages and prominent dialects"
       }
     ]
   },

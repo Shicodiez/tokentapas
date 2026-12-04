@@ -1,18 +1,160 @@
 {
   "tarea": "papeles-y-tramites",
   "titulo": "¿Qué IA uso para entender papeles y trámites?",
-  "fecha": "2026-12-03",
-  "actualizado": "2026-12-03",
-  "firma": "be610a3238616cba",
+  "fecha": "2026-12-04",
+  "actualizado": "2026-12-04",
+  "firma": "746bed41923cef6e",
   "aviso": "No sustituye a un abogado. Para decisiones legales, consulta a un profesional.",
-  "resumen": "Todavía no hay un plan gratis confirmado para entender papeles y trámites. Tampoco hay todavía un plan de pago confirmado con nota en los rankings. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [],
-  "pagando": [],
-  "que_sabe_hacer": {},
-  "por_que": [
-    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
-    "La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.",
-    "Los datos de LMArena son del último día disponible."
+  "resumen": "Para entender papeles y trámites, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 38. Si puedes pagar, Gemini con Gemini 4 Argon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "gratis": [
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Sonnet 5.5 (xHigh)",
+      "posicion": 38,
+      "nota": 1478.43,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3.1 Pro (Max)",
+      "posicion": 46,
+      "nota": 1470.64,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "posicion": 77,
+      "nota": 1447.76,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.6 Luna (xHigh)",
+      "posicion": 87,
+      "nota": 1444.57,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "mistral",
+      "nombre": "Mistral Vibe",
+      "modelo": "Mistral Medium 3.5",
+      "posicion": 102,
+      "nota": 1436.85,
+      "categoria": "text:industry_legal_and_government"
+    }
   ],
-  "fuentes": []
+  "pagando": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Argon (High)",
+      "posicion": 1,
+      "nota": 1543.39,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Opus 5 (Max)",
+      "posicion": 4,
+      "nota": 1527.1,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 14,
+      "nota": 1502,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 18,
+      "nota": 1496.47,
+      "categoria": "text:industry_legal_and_government"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.5 (High)",
+      "posicion": 20,
+      "nota": 1492.23,
+      "categoria": "text:industry_legal_and_government"
+    }
+  ],
+  "que_sabe_hacer": {
+    "claude": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1000 mil palabras"
+    ],
+    "kimi": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1050 mil palabras"
+    ],
+    "mistral": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 262 mil palabras"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ],
+    "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "grok": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 500 mil palabras"
+    ]
+  },
+  "por_que": [
+    "Claude está en el puesto 38 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
+    "Kimi está en el puesto 46 con Kimi K3.1 Pro (Max) en el plan gratis.",
+    "DeepSeek está en el puesto 77 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
+    "Gemini está en el puesto 1 con Gemini 4 Argon (High) en el plan de pago.",
+    "Claude está en el puesto 4 con Claude Opus 5 (Max) en el plan de pago."
+  ],
+  "fuentes": [
+    {
+      "nombre": "LMArena",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-02",
+      "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
+    }
+  ]
 }
