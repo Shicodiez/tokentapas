@@ -3,5 +3,97 @@
     "fecha": "2026-12-03",
     "tarea": "ciencia-e-historia",
     "apps": {}
+  },
+  {
+    "fecha": "2026-12-04",
+    "tarea": "ciencia-e-historia",
+    "apps": {
+      "claude": {
+        "gratis": {
+          "posicion": 24,
+          "nota": 1509.35,
+          "modelo": "Claude Sonnet 5.5 (xHigh)"
+        },
+        "pagando": {
+          "posicion": 3,
+          "nota": 1558.21,
+          "modelo": "Claude Opus 5.5 (High)"
+        }
+      },
+      "deepseek": {
+        "gratis": {
+          "posicion": 32,
+          "nota": 1502.08,
+          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
+        },
+        "pagando": {
+          "posicion": 32,
+          "nota": 1502.08,
+          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
+        }
+      },
+      "kimi": {
+        "gratis": {
+          "posicion": 42,
+          "nota": 1489.64,
+          "modelo": "Kimi K3.1 Pro (Max)"
+        },
+        "pagando": {
+          "posicion": 20,
+          "nota": 1515.09,
+          "modelo": "Kimi K3 (Max)"
+        }
+      },
+      "chatgpt": {
+        "gratis": {
+          "posicion": 61,
+          "nota": 1477.22,
+          "modelo": "GPT-5.6 Luna (xHigh)"
+        },
+        "pagando": {
+          "posicion": 18,
+          "nota": 1515.9,
+          "modelo": "GPT-5.6 Sol (xHigh)"
+        }
+      },
+      "gemini": {
+        "gratis": {
+          "posicion": 83,
+          "nota": 1450.65,
+          "modelo": "Gemini 3.5 Flash-Lite"
+        },
+        "pagando": {
+          "posicion": 1,
+          "nota": 1580.5,
+          "modelo": "Gemini 4 Carbon (High)"
+        }
+      },
+      "mistral": {
+        "gratis": {
+          "posicion": 122,
+          "nota": 1431.31,
+          "modelo": "Mistral Medium 3.5"
+        },
+        "pagando": {
+          "posicion": 89,
+          "nota": 1450.19,
+          "modelo": "Mistral Large 4"
+        }
+      },
+      "qwen": {
+        "pagando": {
+          "posicion": 11,
+          "nota": 1514.19,
+          "modelo": "Qwen3.8-Max"
+        }
+      },
+      "grok": {
+        "pagando": {
+          "posicion": 57,
+          "nota": 1463.48,
+          "modelo": "Grok 4.5"
+        }
+      }
+    }
   }
 ]
