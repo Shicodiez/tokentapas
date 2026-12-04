@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Dirección definitiva. Mientras no esté el dominio, Cloudflare Pages sirve la web en *.pages.dev
+// Dirección actual de la web. Cuando se compre el dominio, cambiar a 'https://tokentapas.com'
+// (y también la línea «Sitemap:» de public/robots.txt).
 export default defineConfig({
-  site: 'https://tokentapas.com',
+  site: 'https://tokentapas.pages.dev',
   trailingSlash: 'always',
   build: { format: 'directory' },
 });

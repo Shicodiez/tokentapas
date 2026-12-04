@@ -20,6 +20,13 @@ function listaApps(resultado, plan) {
   }));
 }
 
+function palabrasAprox(tokens) {
+  const bruto = tokens * 0.75;
+  if (!(bruto > 0)) return 0;
+  const paso = 10 ** Math.max(0, Math.floor(Math.log10(bruto)) - 1);
+  return Math.round(bruto / paso) * paso;
+}
+
 function frasesCapacidades(modelo) {
   if (!modelo) return [];
   const frases = [];
@@ -30,8 +37,10 @@ function frasesCapacidades(modelo) {
   if (modelo.razona) frases.push('Razona paso a paso');
   if (modelo.herramientas) frases.push('Usa herramientas');
   if (Number.isFinite(Number(modelo.memoria_contexto))) {
-    const miles = Math.round(Number(modelo.memoria_contexto) / 1000);
-    if (miles >= 1) frases.push(`Memoria de unas ${miles} mil palabras`);
+    // memoria_contexto viene en tokens (models.dev). 1 token ≈ 0,75 palabras: se redondea a 2 cifras.
+    // Por debajo de 3.000 palabras no es «memoria» de conversación (p. ej. modelos de vídeo): no se muestra.
+    const palabras = palabrasAprox(Number(modelo.memoria_contexto));
+    if (palabras >= 3000) frases.push(`Memoria de unas ${palabras.toLocaleString('es-ES')} palabras (aprox.)`);
   }
   return frases.slice(0, 5);
 }
