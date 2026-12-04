@@ -2,14 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "programar.json",
-  "hash": "932adcf36555806642c6c6783db2d947131a0d8b18c31019fbae1f534dad5985",
-  "revisado": "2026-12-03T13:26",
+  "hash": "de7d59014e7efbf41b9759231a517006bb541dd2289f29c4b181edb330748b4a",
+  "revisado": "2026-12-04T06:10",
   "tarea": "programar",
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "gratis: la guía tiene 5 apps y el resultado 6",
+    "pagando: la guía tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true
