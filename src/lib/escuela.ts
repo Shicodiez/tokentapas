@@ -19,7 +19,7 @@ export const lecciones: LeccionEscuela[] = [
     descripcion: 'Tareas programadas, búsquedas a fondo y agentes que trabajan solos.' },
   { slug: 'imagenes-voz-y-video', titulo: 'Imágenes, voz y vídeo', lista: true,
     descripcion: 'Cómo pedir una imagen, hablar con la IA y pasarle fotos o documentos.' },
-  { slug: 'quien-tiene-que', titulo: 'Quién tiene qué', lista: false,
+  { slug: 'quien-tiene-que', titulo: 'Quién tiene qué', lista: true,
     descripcion: 'Tabla resumen: qué funciones trae cada IA, gratis o pagando.' },
 ];
 
