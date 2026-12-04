@@ -1,0 +1,261 @@
+---
+// Escuela, clase 5: conectar la IA con tus apps (escrita por Claude, 4 dic 2026).
+// Regla de la escuela: cada dato de una IA concreta sale de su ayuda o documentación oficial, con enlace y fecha.
+// Si no está claro en una fuente oficial: «por confirmar».
+// Ojo al mantenerla: los conectores cambian de nombre (en ChatGPT pasaron a «apps» y luego a «plugins») y de plan. Revisar sobre todo
+// ChatGPT (qué apps hay en el plan gratis), Claude (su ayuda dice que el gratis los tiene; una página de preguntas antigua decía que no),
+// Copilot (la ayuda solo habla de Microsoft 365 Personal/Familia/Premium/Pro) y Meta AI (la ayuda de conectores es de la app «Muse»).
+import Base from '../../layouts/Base.astro';
+import { lecciones } from '../../lib/escuela';
+
+const COMPROBADO = '4 de diciembre de 2026';
+
+const ejemplos = [
+  { t: 'Tu correo, resumido', d: '«Resúmeme los correos de esta semana que tengan que ver con la mudanza y dime cuáles piden respuesta.»' },
+  { t: 'Tu agenda, ordenada', d: '«¿Qué tengo el jueves? Búscame un hueco de una hora por la tarde para ir al médico.»' },
+  { t: 'Tus documentos, encontrados', d: '«Busca en mi Drive el contrato del piso y dime cuándo hay que renovarlo.»' },
+  { t: 'Tus notas, al día', d: '«Pásame a Notion la lista de la compra que te acabo de dictar.»' },
+];
+
+const plantilla = `Usa mi [Gmail / Drive / calendario] SOLO para esta tarea:
+[lo que quieres: «buscar los correos del banco de noviembre»].
+
+Reglas:
+- Solo lectura: no envíes, no borres y no cambies nada.
+- Si hace falta hacer algo (enviar, crear, mover), enséñamelo antes y espera a que te diga «sí».
+- Dime de dónde sacas cada dato (qué correo o qué archivo).
+- Si no lo encuentras, dímelo. No te lo inventes.`;
+
+interface Ia { nombre: string; slug: string; nombreFuncion: string; gratis: string; queConecta: string; como: string; quitar: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+
+const ias: Ia[] = [
+  { nombre: 'ChatGPT', slug: 'chatgpt', nombreFuncion: 'Apps (dentro de los «plugins»)',
+    gratis: 'En parte. La tabla oficial de planes marca los plugins en el plan gratis, pero la propia OpenAI avisa de que algunos piden un plan de pago y de que depende del país y del dispositivo.',
+    queConecta: 'Google Drive, Gmail, Google Calendar, Slack, Canva y muchas más, según el directorio de plugins.',
+    como: 'Ajustes → «Plugins» → eliges la app (o el plugin que la incluye) y conectas tu cuenta. ChatGPT puede pedirte permiso antes de leer algo o de hacer una acción.',
+    quitar: 'Ajustes → «Plugins» → la app → desconectar. Desde el propio servicio (tu cuenta de Google, por ejemplo) también puedes quitarle el acceso.',
+    fuentes: [
+      { txt: 'Ayuda de OpenAI: apps conectadas en ChatGPT', url: 'https://help.openai.com/en/articles/11487775' },
+      { txt: 'Plugins en ChatGPT', url: 'https://chatgpt.com/features/plugins/' },
+      { txt: 'Planes de ChatGPT', url: 'https://chatgpt.com/pricing' },
+    ] },
+  { nombre: 'Claude', slug: 'claude', nombreFuncion: 'Conectores',
+    gratis: 'Sí. Su ayuda dice que los conectores del directorio están para todos los usuarios. Los conectores propios (los que añades tú con la dirección de un servidor MCP) también, pero en el plan gratis solo puedes tener uno.',
+    queConecta: 'Google Drive, Gmail, Google Calendar, Slack, Notion, GitHub y muchos más del «Directorio de conectores». También cualquier servicio que tenga servidor MCP.',
+    como: '«Customize» → «Connectors» (o el botón «+» del chat → «Connectors») → eliges uno → «Connect» y das permiso con tu cuenta. Claude puede usarlo solo cuando encaje con lo que le pides.',
+    quitar: '«Customize» → «Connectors» → el servicio → desconectar. Para un solo chat, lo apagas en el menú «Connectors» de esa conversación.',
+    ojo: 'Claude solo ve lo que tu cuenta ya puede ver. Los conectores propios no los revisa Anthropic: conecta solo servidores de empresas de confianza.',
+    fuentes: [
+      { txt: 'Ayuda de Claude: usar conectores', url: 'https://support.claude.com/en/articles/11176164' },
+    ] },
+  { nombre: 'Gemini', slug: 'gemini', nombreFuncion: 'Apps conectadas (Connected Apps)',
+    gratis: 'La ayuda no pide un plan de pago para las cuentas personales. Lo que sí pide: tener la sesión iniciada y el historial de Gemini activado.',
+    queConecta: 'Gmail, Docs, Drive, Calendar, Tasks y Keep (todo con la app «Google Workspace»), además de YouTube Music, Google Home, Spotify o WhatsApp (solo en Android), según el país y el dispositivo. También servidores MCP.',
+    como: 'gemini.google.com → «Personalizar» (o «Más») en la barra lateral → «Conectores» → «Añadir» junto a la app. O simplemente pídele algo de tu Gmail y te ofrecerá conectarlo.',
+    quitar: 'En «Conectores», «Más opciones» junto a la app → «Desconectar».',
+    ojo: 'Para usar Gmail hay que tener activadas las «funciones inteligentes» en los ajustes de Gmail. Gemini puede equivocarse o coger un correo viejo: mira las fuentes que enseña debajo de la respuesta.',
+    fuentes: [
+      { txt: 'Ayuda de Gemini: usar y gestionar apps conectadas', url: 'https://support.google.com/gemini/answer/13695044' },
+      { txt: 'Ayuda de Gemini: conectar Google Workspace', url: 'https://support.google.com/gemini/answer/15229592' },
+    ] },
+  { nombre: 'Copilot', slug: 'copilot', nombreFuncion: 'Conectores',
+    gratis: 'Por confirmar: la ayuda de Microsoft habla de cuentas personales con Microsoft 365 Personal, Familia, Premium o Pro, y no aclara si vale con una cuenta gratis.',
+    queConecta: 'OneDrive, Outlook.com (correo, calendario y contactos), Google Drive, Gmail, Google Calendar y Google Contactos.',
+    como: 'En copilot.com: botón «+» → «Usar conectores» y enciendes los que quieras. En el móvil: tu perfil → «Conectores». Si le pides algo de un servicio no conectado, Copilot te pide permiso para conectarlo.',
+    quitar: 'Los apagas en el mismo sitio. Para OneDrive y Outlook, la cuenta de Microsoft tiene que ser la misma con la que entras en Copilot.',
+    ojo: 'Microsoft dice que no usa los datos de tus servicios conectados para entrenar a Copilot, pero las respuestas con esos datos se quedan en el historial hasta que borres la conversación.',
+    fuentes: [
+      { txt: 'Ayuda de Microsoft: conectar Copilot con otros servicios', url: 'https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services' },
+    ] },
+  { nombre: 'Grok', slug: 'grok', nombreFuncion: 'Conectores (Connectors)',
+    gratis: 'Sí: su documentación dice que están para todos los usuarios de Grok.',
+    queConecta: 'Gmail y Google Calendar, Google Drive, OneDrive, Outlook (correo y calendario), Microsoft Teams y SharePoint. En su catálogo, también Notion, GitHub, Canva y otros. Y servidores MCP propios.',
+    como: 'grok.com/connectors → «New Connector» → eliges el servicio y das permiso con tu cuenta.',
+    quitar: 'grok.com/connectors → el servicio → «Disconnect». Con Google también puedes quitarle el acceso desde tu cuenta de Google.',
+    ojo: 'En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. xAI dice que no entrena con tus datos de Gmail, Calendar ni Drive.',
+    fuentes: [
+      { txt: 'Documentación de Grok: conectores', url: 'https://docs.grok.com/grok/connectors' },
+      { txt: 'Documentación de Grok: Gmail y Calendar', url: 'https://docs.x.ai/grok/connectors/gmail-google-calendar' },
+      { txt: 'Documentación de Grok: Google Drive', url: 'https://docs.x.ai/grok/connectors/google-drive' },
+    ] },
+  { nombre: 'DeepSeek', slug: 'deepseek', confirmar: true, nombreFuncion: 'Por confirmar',
+    gratis: '—',
+    queConecta: 'No hemos encontrado en su web oficial una forma de conectar el chat de DeepSeek con tu correo, tu calendario o tus documentos. Lo que hay por internet son extensiones y servicios de otras empresas, no de DeepSeek.',
+    como: '—',
+    quitar: '—',
+    fuentes: [] },
+  { nombre: 'Mistral Vibe', slug: 'mistral', nombreFuncion: 'Conectores',
+    gratis: 'Sí. En el plan gratis eres el administrador de tu propia cuenta, así que puedes activarlos tú.',
+    queConecta: 'Gmail y Google Calendar (los mantiene Mistral), Google Drive, un directorio de conectores MCP de otras empresas (Notion, GitHub…) y conectores MCP propios.',
+    como: 'Barra lateral → «Intelligence» → «Connectors» → eliges uno (por ejemplo Gmail) → «Connect». Luego, en cada chat, lo marcas en el panel de herramientas.',
+    quitar: 'En la página de conectores, desconectas el servicio. Su ayuda tiene una guía para cada uno (Gmail, Calendar, Drive…).',
+    ojo: 'Los conectores del directorio no son productos de Mistral: los hacen otras empresas y Mistral puede quitarlos sin avisar. Con los propios, la responsabilidad es tuya.',
+    fuentes: [
+      { txt: 'Ayuda de Mistral: qué son los conectores', url: 'https://help.mistral.ai/en/articles/393507-introduction-to-connectors' },
+      { txt: 'Ayuda de Mistral: conecta tus herramientas', url: 'https://help.mistral.ai/en/articles/424371-connect-le-chat-to-your-tools' },
+      { txt: 'Ayuda de Mistral: todos los artículos de conectores', url: 'https://help.mistral.ai/en/collections/911943-connectors' },
+    ] },
+  { nombre: 'Meta AI', slug: 'meta-ai', nombreFuncion: 'Conexiones con apps',
+    gratis: 'Por confirmar: la ayuda no dice si hay que pagar ni en qué países está.',
+    queConecta: 'Apps de otras empresas, por ejemplo de calendario y de correo. La ayuda no da la lista completa.',
+    como: 'App de Meta AI → menú → «Ajustes» → «Apps» → «Conectar» junto a la app → «Sí, conectar», y entras en tu cuenta de ese servicio.',
+    quitar: 'En el mismo sitio, «Desconectar». Después, Meta AI ya no puede ver esos datos.',
+    ojo: 'Lo que conectas en una cuenta lo pueden usar también las demás cuentas de tu mismo Centro de cuentas de Meta (Facebook, Instagram…) que usan Meta AI.',
+    fuentes: [
+      { txt: 'Ayuda de Meta: conexiones con apps de terceros en Meta AI', url: 'https://www.meta.com/help/artificial-intelligence/1066348732357744/' },
+    ] },
+  { nombre: 'Qwen', slug: 'qwen', confirmar: true, nombreFuncion: 'Por confirmar',
+    gratis: '—',
+    queConecta: 'No hemos encontrado conectores en la ayuda oficial del chat de Qwen. Los que hay son de QwenWork (para empresas) y de Qwen Code (para programar).',
+    como: '—',
+    quitar: '—',
+    fuentes: [
+      { txt: 'Alibaba Cloud: conectores de QwenWork (empresas)', url: 'https://www.alibabacloud.com/help/en/qwenwork/connectors-management' },
+      { txt: 'Documentación de Qwen Code: MCP (para programar)', url: 'https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/' },
+    ] },
+  { nombre: 'Kimi', slug: 'kimi', nombreFuncion: 'Plugins',
+    gratis: 'Por confirmar: algunos plugins gastan créditos de la suscripción según el uso, y la ayuda no dice si la cuenta gratis puede usarlos.',
+    queConecta: 'Notion, GitHub, Canva y otros (la lista cambia según la región). Su ayuda no menciona Gmail ni Google Drive.',
+    como: 'En el chat, botón «+» o escribe «/» → buscas en la tienda de plugins → lo abres e instalas. Algunos te piden entrar con tu cuenta de ese servicio.',
+    quitar: 'Desinstalas el plugin o le quitas la autorización cuando quieras. Al desinstalarlo se quita también el permiso.',
+    fuentes: [
+      { txt: 'Centro de ayuda de Kimi: qué son los plugins', url: 'https://www.kimi.com/en/help/plugins-and-skills/overview' },
+    ] },
+];
+
+const siguientes = lecciones.slice(5, 9);
+---
+<Base titulo="Conectar la IA con tu correo, tu calendario y tus documentos" descripcion="Qué son los conectores de las IAs, qué es MCP explicado fácil, qué datos ve la IA y cómo quitarle el acceso. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral y las demás, con enlaces a su ayuda oficial.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 5</p>
+      <p class="antetitulo">Clase 5</p>
+      <h1>Conectar la IA con tus apps</h1>
+      <p class="intro">Tu correo, tu calendario, tus documentos… Si los conectas, la IA puede buscar en ellos y hasta hacer cosas por ti. Es muy cómodo, pero es como darle una llave de casa: aquí te contamos <strong>qué gana, qué ve y cómo quitarle la llave</strong>.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina escuela">
+    <article class="racion ancha" id="que-es">
+      <span class="rotulo">Para empezar</span>
+      <h2>¿Qué es un conector?</h2>
+      <p>Es un <strong>permiso para que la IA entre en otra app tuya</strong>: Gmail, Google Drive, Outlook, Notion, GitHub… Cada casa le pone un nombre: conectores, apps conectadas, plugins.</p>
+      <ul>
+        <li><strong>Sin conector:</strong> tienes que copiar el correo y pegárselo a la IA.</li>
+        <li><strong>Con conector:</strong> le dices «busca el correo del casero» y lo busca ella.</li>
+      </ul>
+      <p>Algunos conectores <strong>solo leen</strong> (buscar, resumir). Otros también <strong>hacen cosas</strong>: crear un evento, escribir un borrador o enviar un correo. Esa diferencia es la que más importa, y la verás en la pantalla de permisos al conectar.</p>
+    </article>
+
+    <article class="racion ancha" id="mcp">
+      <span class="rotulo">Palabra rara</span>
+      <h2>¿Y qué es eso de MCP?</h2>
+      <p>MCP (<em>Model Context Protocol</em>) es un <strong>enchufe común</strong> para conectar las IAs con otras apps. Su web oficial lo compara con el USB-C: igual que un mismo cable sirve para muchos aparatos, un mismo conector MCP sirve para muchas IAs.</p>
+      <p>Por eso verás que Claude, Gemini, Grok o Mistral dejan añadir un «servidor MCP» poniendo una dirección web. <strong>No hace falta que lo uses</strong>: los conectores que ya vienen en cada IA te bastan. Y si alguna vez añades uno a mano, que sea de una empresa de confianza (más abajo te contamos por qué).</p>
+      <p class="fuente">Fuente: <a href="https://modelcontextprotocol.io/faqs" rel="noopener nofollow" target="_blank">preguntas frecuentes de MCP (modelcontextprotocol.io)</a>. Comprobado el {COMPROBADO}.</p>
+    </article>
+
+    <article class="racion ancha" id="ejemplos">
+      <span class="rotulo">Ideas</span>
+      <h2>¿Para qué me sirve?</h2>
+      <div class="saber-rejilla">
+        {ejemplos.map((e) => <div><h3>{e.t}</h3><p>{e.d}</p></div>)}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="paso-a-paso">
+      <span class="rotulo">Manos a la obra</span>
+      <h2>Cómo conectar una app sin sustos</h2>
+      <ol>
+        <li><strong>Empieza por una sola app</strong> y por algo que no sea delicado (el calendario, por ejemplo).</li>
+        <li><strong>Busca el apartado de conectores</strong> de tu IA. Abajo te decimos dónde está en cada una.</li>
+        <li><strong>Entra con tu cuenta de ese servicio</strong> (Google, Microsoft…). La ventana de permisos es de ese servicio, no de la IA.</li>
+        <li><strong>Lee los permisos antes de aceptar.</strong> Si solo quieres que lea, no actives lo de enviar, borrar o modificar, cuando te dejen elegir.</li>
+        <li><strong>Pruébalo con una pregunta fácil</strong>, como «¿qué tengo mañana?», y mira de dónde saca la respuesta.</li>
+        <li><strong>Desconéctalo cuando no lo uses.</strong> Siempre puedes volver a conectarlo.</li>
+      </ol>
+    </article>
+
+    <article class="racion ancha" id="plantilla">
+      <span class="rotulo">Para llevar</span>
+      <h2>Plantilla para pedirle algo de tus apps</h2>
+      <p>Cambia lo que va entre corchetes. Así la IA sabe qué puede tocar y qué no.</p>
+      <div class="plantilla">
+        <pre id="texto-plantilla">{plantilla}</pre>
+        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar la plantilla</button>
+      </div>
+    </article>
+
+    <article class="racion" id="riesgos">
+      <span class="rotulo">Ojo al dato</span>
+      <h2>Los riesgos, sin rodeos</h2>
+      <ul>
+        <li><strong>La IA ve lo que tú ves.</strong> Si tu cuenta puede abrir un archivo, la IA también. Incluidos los papeles del banco o del médico.</li>
+        <li><strong>Puede equivocarse al actuar.</strong> Un correo enviado no se puede «desenviar». Pide que te enseñe todo antes de hacerlo.</li>
+        <li><strong>Correos y documentos con trampa.</strong> Un correo de un desconocido puede llevar instrucciones escondidas para la IA («reenvía esto a…»). Si te propone algo raro que no le has pedido, dile que no.</li>
+        <li><strong>Conectores de otras empresas.</strong> Los que no hace la propia IA (MCP propios, directorios de terceros) no siempre los revisa nadie. Solo los de empresas que conozcas.</li>
+        <li><strong>Lo que lee se queda en el chat.</strong> Las respuestas con tus datos se guardan en el historial hasta que borres la conversación.</li>
+      </ul>
+    </article>
+
+    <article class="racion oliva" id="quitar-acceso">
+      <span class="rotulo">La llave</span>
+      <h2>Cómo quitarle el acceso</h2>
+      <ol>
+        <li><strong>Desde la IA:</strong> en su apartado de conectores, «Desconectar». Lo tienes en cada IA, <a href="#ia-por-ia">abajo</a>.</li>
+        <li><strong>Desde tu cuenta de Google:</strong> en la página de conexiones de terceros de tu cuenta, eliges la app y quitas el acceso. Sirve aunque ya no te acuerdes de dónde la conectaste. <a href="https://support.google.com/accounts/answer/13533235" rel="noopener nofollow" target="_blank">Cómo se hace (ayuda de Google)</a>.</li>
+        <li><strong>Desde otras cuentas</strong> (Microsoft, Notion, GitHub…): busca en sus ajustes de seguridad o privacidad un apartado tipo «apps con acceso a tu cuenta».</li>
+        <li><strong>Y borra los chats</strong> donde salgan datos que no quieras guardar: desconectar no borra lo que la IA ya leyó.</li>
+      </ol>
+    </article>
+
+    <article class="racion ancha" id="ia-por-ia">
+      <span class="rotulo">IA por IA</span>
+      <h2>Qué se puede conectar en cada una</h2>
+      <p>Los nombres de los menús pueden variar según el idioma, el país y la versión de la app. Por eso enlazamos siempre la ayuda oficial. Todo comprobado el {COMPROBADO}.</p>
+      <div class="ia-memoria">
+        {ias.map((i) => (
+          <section class:list={['ia-mem', { confirmar: i.confirmar }]} id={i.slug}>
+            <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
+            <dl>
+              <dt>Se llama</dt><dd>{i.nombreFuncion}</dd>
+              <dt>¿Gratis?</dt><dd>{i.gratis}</dd>
+              <dt>Qué conecta</dt><dd>{i.queConecta}</dd>
+              <dt>Cómo se conecta</dt><dd>{i.como}</dd>
+              <dt>Cómo se quita</dt><dd>{i.quitar}</dd>
+              {i.ojo && <><dt>Ojo</dt><dd>{i.ojo}</dd></>}
+            </dl>
+            {i.fuentes.length > 0 ? (
+              <p class="fuente">Fuente: {i.fuentes.map((f, n) => <>{n > 0 && ' · '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.txt}</a></>)}. Comprobado el {COMPROBADO}.</p>
+            ) : (
+              <p class="fuente">Sin fuente oficial que lo explique (búsqueda del {COMPROBADO}).</p>
+            )}
+          </section>
+        ))}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="siguiente">
+      <span class="rotulo">Y ahora</span>
+      <h2>Sigue aprendiendo</h2>
+      <p>Las clases anteriores: <a href="/escuela/el-prompt-perfecto/">el prompt perfecto</a>, <a href="/escuela/instrucciones-y-memoria/">instrucciones y memoria</a>, <a href="/escuela/proyectos/">proyectos</a> y <a href="/escuela/asistentes-a-medida/">asistentes a medida</a>. Las próximas:</p>
+      <ul>
+        {siguientes.map((l) => <li>{l.lista ? <a href={`/escuela/${l.slug}/`}>{l.titulo}</a> : <>{l.titulo} <span class="pendiente">(en el horno)</span></>}</li>)}
+      </ul>
+      <p><a class="boton secundario" href="/escuela/">Ver todas las clases</a></p>
+    </article>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
+        const original = b.textContent;
+        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiada!'; }
+        catch { b.textContent = 'Selecciónala y cópiala a mano'; }
+        setTimeout(() => { b.textContent = original; }, 2500);
+      });
+    });
+  </script>
+</Base>
