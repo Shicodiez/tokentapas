@@ -1,11 +1,11 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-04T05:52:18.117Z",
+  "fecha": "2026-12-04T15:22:25.040Z",
   "fecha_dia": "2026-12-04",
   "modo": "programado (tras el Explorador)",
   "estado": "ok",
-  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+  "resumen": "LMArena publicada, Epoch no publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
       "estado": "ok",
@@ -14,10 +14,9 @@
       "fecha_datos": "2026-12-02"
     },
     "epoch": {
-      "estado": "ok",
-      "publicado": true,
-      "benchmarks": 6,
-      "fecha_datos": "2026-12-01"
+      "estado": "fallo",
+      "publicado": false,
+      "motivo": "las cifras de Epoch no coinciden (4 de 433 filas)"
     },
     "openrouter": {
       "estado": "ok",
@@ -141,7 +140,7 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-04T06:52",
+      "fecha": "2026-12-04T16:22",
       "nivel": "info",
       "texto": "LMArena cambió 1 de 4736 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
@@ -151,7 +150,17 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T06:52",
+      "fecha": "2026-12-04T16:22",
+      "nivel": "ojo",
+      "texto": "Epoch AI no se publica: las cifras de Epoch no coinciden (4 de 433 filas) (otis_mock_aime_2024_2025: ya no aparece «qwen3.7-plus»; frontiermath_tiers_1_3_v2: ya no aparece «o4-mini-2025-04-16_high»; frontiermath_tier_4_v2: ya no aparece «o4-mini-2025-04-16_high»; gpqa_diamond: ya no aparece «inkling-small_xhigh»)",
+      "slug": null,
+      "tipo": "fuente",
+      "confirmado": false,
+      "fuente": "https://epoch.ai/data",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-04T16:22",
       "nivel": "info",
       "texto": "ChatGPT: el modelo de pago «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "chatgpt",
@@ -161,7 +170,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T06:52",
+      "fecha": "2026-12-04T16:22",
       "nivel": "info",
       "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
@@ -171,7 +180,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T06:52",
+      "fecha": "2026-12-04T16:22",
       "nivel": "info",
       "texto": "DeepSeek: el modelo de pago «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
@@ -181,7 +190,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T06:52",
+      "fecha": "2026-12-04T16:22",
       "nivel": "info",
       "texto": "Grok: el modelo de pago «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -191,7 +200,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T06:52",
+      "fecha": "2026-12-04T16:22",
       "nivel": "info",
       "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "kimi",
@@ -201,5 +210,5 @@
       "cita": null
     }
   ],
-  "duracion_seg": 7
+  "duracion_seg": 5
 }
