@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-04T12:06:26.543Z",
+  "fecha": "2026-12-04T12:20:03.171Z",
   "fecha_dia": "2026-12-04",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -179,21 +179,28 @@
   ],
   "cambios_detectados": [],
   "candidatos": 6,
-  "borradores": [],
-  "descartados": [
+  "borradores": [
     {
+      "archivo": "2026-12-04-gemini-permite-cambiar-las-instrucciones-a-mitad-de.md",
+      "archivo_citas": "2026-12-04-gemini-permite-cambiar-las-instrucciones-a-mitad-de.json",
+      "titulo": "Gemini permite cambiar las instrucciones a mitad de conversación",
       "ia": "gemini",
-      "titulo": "Introducing mid-conversation instructions in the Gemini API",
-      "origen": "rss",
-      "tipo": "modelo-nuevo",
-      "motivo": "La fuente solo contiene el titular y una frase de entradilla; no hay información suficiente para contar una novedad honesta con párrafos y citas que respalden los datos."
-    },
+      "nombre": "Gemini",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true
+    }
+  ],
+  "descartados": [
     {
       "ia": "gemini",
       "titulo": "Googlebook’s December update makes organizing, multitasking, and gaming easier.",
       "origen": "rss",
       "tipo": "cambio-planes",
-      "motivo": "La fuente habla de una actualización de Googlebook (escritorios virtuales, carpetas fijadas en la barra lateral y controles de juego), no de Gemini ni de precios o planes de IA. No hay datos suficientes para una novedad honesta sobre Gemini."
+      "motivo": "La fuente habla de una actualización de Googlebook (escritorio virtual, carpetas fijadas en la barra lateral y controles de juego), no de Gemini ni de precios o planes de IA. No hay datos suficientes para una novedad honesta sobre Gemini."
     },
     {
       "ia": "chatgpt",
@@ -207,21 +214,21 @@
       "titulo": "Try Pillowfort, an experimental game creation tool built with game creators",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo describe brevemente una herramienta experimental de creación de juegos de Google Labs y no menciona a Gemini ni aporta datos suficientes (precios, planes, fechas o funciones concretas) para una novedad honesta sobre la IA indicada."
+      "motivo": "La fuente solo describe brevemente qué es Pillowfort y no aporta datos suficientes sobre un cambio concreto (precio, plan, fecha, funciones o condiciones) para escribir una novedad honesta."
     },
     {
       "ia": "chatgpt",
       "titulo": "Momentic builds software tests that adapt as products change",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo anuncia un caso de uso de empresa con dos modelos, sin datos sobre precios, planes, fechas de lanzamiento ni cambios concretos para el usuario; no hay información suficiente para una novedad honesta."
+      "motivo": "La fuente solo anuncia que Momentic usa GPT-6.2 Sol y GPT-6 Luna para probar software, sin datos sobre precios, planes, fechas de disponibilidad ni cambios concretos del producto que permitan una novedad honesta."
     },
     {
       "ia": "chatgpt",
       "titulo": "The demand for frontier intelligence",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo contiene un titular y una frase introductoria sobre un estudio de investigación económica; no incluye datos concretos sobre precios, planes, funciones, fechas ni cambios que permitan escribir una novedad honesta."
+      "motivo": "La fuente solo contiene un titular y una frase introductoria sobre un estudio de investigación económica; no aporta datos concretos sobre precios, planes, funciones, fechas ni cambios verificables para construir una novedad honesta."
     }
   ],
   "trucos": {
@@ -328,7 +335,7 @@
     "guardado": true,
     "fecha": "2026-12-04"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ya hay un truco publicado hoy; no se añade otro.",
   "duracion_seg": 14,
   "estado": "ok"
 }
