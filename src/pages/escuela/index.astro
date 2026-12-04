@@ -1,0 +1,33 @@
+---
+// «La escuela de la casa»: portada de la sección (decidido 3 dic 2026).
+import Base from '../../layouts/Base.astro';
+import { lecciones } from '../../lib/escuela';
+---
+<Base titulo="La escuela de la casa: aprende a sacarle partido a la IA" descripcion="Cómo pedirle las cosas a la IA para que te entienda a la primera y cómo sacarle más partido: instrucciones, proyectos, asistentes a medida, conectores y más. Explicado fácil.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Aprende sin prisa</p>
+      <h1>La escuela de la casa</h1>
+      <p class="intro">Ya sabes <a href="/que-ia-uso/">qué IA usar</a>. Aquí aprendes a pedírselo bien y a sacarle todo el jugo. Clases cortas, con ejemplos y sin palabras raras.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio bloque-portada fin-pagina">
+    <ol class="tareas-lista escuela-lista">
+      {lecciones.map((l, i) => l.lista ? (
+        <li><a class={`placa p${i % 4} tarea-placa`} href={`/escuela/${l.slug}/`}>
+          <span class="leccion-num mano">Clase {i + 1}</span>
+          <span class="tarea-nombre">{l.titulo}</span>
+          <span class="tarea-desc">{l.descripcion}</span>
+        </a></li>
+      ) : (
+        <li><div class="placa p3 tarea-placa leccion-pronto">
+          <span class="leccion-num mano">Clase {i + 1}</span>
+          <span class="tarea-nombre">{l.titulo}</span>
+          <span class="tarea-desc">{l.descripcion}</span>
+          <span class="chapa c2">En el horno</span>
+        </div></li>
+      ))}
+    </ol>
+  </section>
+</Base>

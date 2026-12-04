@@ -378,3 +378,26 @@ td.num,th.num{text-align:right}
 .usadas li{padding:12px 14px;border-radius:12px;background:var(--mesa);border:1px solid var(--linea)}
 .usadas .mano{color:var(--ambar);font-size:1.3rem;margin-right:4px}
 .usadas-prov{color:var(--gris);font-size:.9rem}
+
+/* La escuela de la casa (4 dic 2026) */
+.escuela-lista{counter-reset:none}
+.leccion-num{font-size:1.05rem;font-weight:700;opacity:.85}
+.leccion-pronto{opacity:.75}
+.piezas{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.piezas li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(245,233,216,.05);border:1px solid var(--linea)}
+.racion .piezas li{padding:14px 16px}.racion .piezas li::before{display:none!important}
+.pieza-num{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ambar);color:var(--barra);font-size:1.4rem;line-height:1}
+.pieza-ej{display:block;margin-top:6px;font-family:var(--mano);color:var(--ambar-claro);font-size:1.1rem;line-height:1.35}
+.plantilla{position:relative;background:var(--pizarra);border-radius:14px;padding:20px 20px 18px;box-shadow:inset 0 0 0 6px #5E3B1E,0 0 30px rgba(255,138,42,.15)}
+.plantilla pre{margin:0 0 16px;white-space:pre-wrap;word-wrap:break-word;font-family:var(--mano);font-size:1.15rem;line-height:1.5;color:var(--tiza)}
+.copiar{border:0;cursor:pointer;font:inherit;font-weight:700}
+.comparaciones{display:grid;gap:22px}
+.comparacion h3{margin:4px 0 10px;font-size:1.25rem}
+.cd-fila{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.cd{margin:0;padding:14px 16px;border-radius:12px;line-height:1.5}
+.cd.antes{background:rgba(180,85,45,.15);border:1px dashed rgba(180,85,45,.7);color:#D9C8B2}
+.cd.despues{background:rgba(122,143,58,.18);border:1px solid var(--oliva)}
+.cd-etiqueta{display:block;font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:var(--ambar-claro)}
+.cd.despues .cd-etiqueta{color:var(--oliva-claro)}
+.cd-porque{margin:10px 0 0;color:#D9C8B2}
+.escuela .aviso-fijo{max-width:none}

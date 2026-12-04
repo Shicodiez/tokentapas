@@ -1,0 +1,205 @@
+---
+// Escuela, clase 1: el prompt perfecto (escrita por Claude, 4 dic 2026).
+// Consejos generales, válidos para cualquier IA. Nada de datos de una IA concreta (eso va en las otras clases, con fuente y fecha).
+import Base from '../../layouts/Base.astro';
+import { lecciones } from '../../lib/escuela';
+
+const piezas = [
+  { nombre: 'Quién es', pista: 'Dale un papel.', ej: '«Eres un profesor de mates con mucha paciencia.»' },
+  { nombre: 'Qué quieres', pista: 'La tarea, con un verbo claro.', ej: '«Explícame cómo se hacen las ecuaciones de primer grado.»' },
+  { nombre: 'Para qué y para quién', pista: 'El contexto: tu situación, lo que ya sabes, a quién va dirigido.', ej: '«Tengo examen el viernes y me pierdo cuando hay paréntesis.»' },
+  { nombre: 'Cómo lo quieres', pista: 'El formato: lista, tabla, pasos, un correo, cuántas palabras…', ej: '«En pasos numerados, con un ejemplo en cada paso.»' },
+  { nombre: 'En qué tono', pista: 'Serio, cercano, divertido, formal…', ej: '«Como si se lo contaras a un chaval de 14 años.»' },
+  { nombre: 'Un ejemplo', pista: 'Si tienes uno de lo que te gusta, pégalo. Vale más que mil explicaciones.', ej: '«Este es un ejercicio de mi libro: 3(x − 2) = 12.»' },
+  { nombre: 'Lo que no quieres', pista: 'Los límites.', ej: '«No me des la solución de los ejercicios; dame pistas.»' },
+];
+
+const plantilla = `Eres [quién: un experto en…, un profesor de…, un abogado que explica fácil…].
+
+Quiero que [la tarea, con un verbo: escribe, explica, resume, compara, corrige…].
+
+Contexto: [tu situación, para quién es, lo que ya sabes o ya has probado].
+
+Formato: [lista, tabla, pasos, correo, máximo X palabras…].
+
+Tono: [cercano, serio, divertido, formal…].
+
+Ejemplo de lo que me gusta: [pega aquí un ejemplo, si tienes].
+
+No quiero: [lo que debe evitar].
+
+Antes de empezar, hazme las preguntas que necesites.`;
+
+const antesDespues = [
+  { tema: 'Un correo para reclamar',
+    antes: 'Escribe un correo para reclamar.',
+    despues: 'Escribe un correo para reclamar a una tienda online. Compré unas zapatillas el 10 de noviembre, llegaron rotas y llevo dos semanas sin respuesta. Quiero que me devuelvan el dinero. Tono educado pero firme, máximo 150 palabras, y con un asunto claro.',
+    porque: 'La IA no sabe a quién reclamas, por qué, ni qué quieres conseguir. Con los datos, el correo sale listo para enviar.' },
+  { tema: 'Estudiar para un examen',
+    antes: 'Explícame la fotosíntesis.',
+    despues: 'Tengo 13 años y tengo examen de la fotosíntesis el lunes. Explícamela con palabras sencillas y un ejemplo de la vida real. Después hazme 5 preguntas tipo test, de una en una, y corrígeme cada respuesta.',
+    porque: 'Le dices tu nivel y para qué lo quieres. Y en vez de solo leer, practicas.' },
+  { tema: 'Planear un fin de semana',
+    antes: 'Planes para un fin de semana.',
+    despues: 'Somos dos adultos y un niño de 6 años. Queremos pasar un fin de semana a menos de 2 horas en coche de casa (vivimos en Valencia), en diciembre, con algo de naturaleza y sin gastar mucho. Dame 3 opciones en una tabla: sitio, qué hacer, por qué le gustará al niño y qué hay que reservar antes.',
+    porque: 'Quiénes, dónde, cuándo y cuánto. Y pedir 3 opciones en tabla hace muy fácil elegir.' },
+];
+
+const trucos = [
+  { t: 'Que te pregunte antes', d: 'Termina con «antes de empezar, hazme las preguntas que necesites». Así no se inventa lo que no sabe de ti.' },
+  { t: 'Paso a paso', d: 'Si la tarea es grande (un trabajo, un plan, una web), pídela por partes: primero el índice, luego cada apartado.' },
+  { t: 'Pide varias opciones', d: '«Dame 3 versiones distintas» y quédate con la que más te guste. Luego pide que la mejore.' },
+  { t: 'Corrige sobre la marcha', d: 'No hace falta empezar de cero. «Más corto», «menos formal», «quita la parte de los precios»: la IA recuerda lo que lleváis hablado en la misma conversación.' },
+  { t: 'Pega, no describas', d: 'Si hablas de un texto, un correo o un error, pégalo tal cual. Describirlo de memoria hace que la IA adivine.' },
+  { t: 'Que diga cuándo no está segura', d: 'Añade «si no estás seguro de algo, dímelo». Las IAs a veces se inventan datos con toda la seguridad del mundo.' },
+  { t: 'Explícamelo fácil', d: '«Explícalo como si no supiera nada del tema» funciona igual de bien con un contrato que con la física.' },
+];
+
+const errores = [
+  { t: 'Ser demasiado corto', d: '«Hazme un CV» da un CV de nadie. Cuéntale tu experiencia y para qué trabajo es.' },
+  { t: 'Pedir diez cosas a la vez', d: 'Mejor una cosa por mensaje, o una lista numerada si son varias.' },
+  { t: 'Creerse todo', d: 'Fechas, cifras, leyes, nombres y citas: compruébalos siempre en una fuente fiable.' },
+  { t: 'Rendirse a la primera', d: 'Si la respuesta no vale, casi nunca es culpa de la IA: di qué falla y pide que lo arregle.' },
+  { t: 'Mezclar temas en la misma conversación', d: 'Para un tema nuevo, abre una conversación nueva. Lo anterior puede liarla.' },
+];
+
+const guias = [
+  { nombre: 'Guía de prompts de Google para Gemini', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' },
+  { nombre: 'Guía de prompts de OpenAI', url: 'https://developers.openai.com/api/docs/guides/prompt-engineering' },
+  { nombre: 'Guía de prompts de Anthropic para Claude', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview' },
+];
+
+const siguientes = lecciones.slice(1, 5);
+---
+<Base titulo="El prompt perfecto: cómo pedirle las cosas a una IA (con plantilla)" descripcion="Aprende a escribir un buen prompt para ChatGPT, Gemini, Claude o cualquier IA: las 7 piezas, una plantilla para copiar, ejemplos de antes y después, trucos y errores típicos.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 1</p>
+      <p class="antetitulo">Clase 1</p>
+      <h1>El prompt perfecto</h1>
+      <p class="intro">La misma IA te puede dar una respuesta que no sirve para nada o una que te ahorra una tarde. Casi siempre, la diferencia está en cómo se lo pides. Vale para ChatGPT, Gemini, Claude, Copilot o cualquier otra.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina escuela">
+    <article class="racion ancha" id="que-es">
+      <span class="rotulo">Para empezar</span>
+      <h2>¿Qué es un prompt?</h2>
+      <p>Es lo que le escribes a la IA: tu pregunta o tu encargo. La palabra viene del inglés, pero no tiene misterio.</p>
+      <p>Piensa en la IA como un camarero nuevo, muy listo, que no te conoce de nada. Si le dices «ponme algo», te traerá cualquier cosa. Si le dices «una caña bien fría y algo para picar sin gluten», acertará. <strong>Cuanto mejor le cuentas lo que quieres, mejor te sirve.</strong></p>
+    </article>
+
+    <article class="racion ancha" id="piezas">
+      <span class="rotulo">La receta</span>
+      <h2>Las 7 piezas de un buen prompt</h2>
+      <p>No hace falta usarlas todas siempre. Para una duda rápida basta con la tarea. Para algo importante, cuantas más pongas, mejor.</p>
+      <ol class="piezas">
+        {piezas.map((p, i) => (
+          <li>
+            <span class="pieza-num mano">{i + 1}</span>
+            <div>
+              <strong>{p.nombre}.</strong> {p.pista}
+              <span class="pieza-ej">{p.ej}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </article>
+
+    <article class="racion ancha" id="plantilla">
+      <span class="rotulo">Para llevar</span>
+      <h2>La plantilla, lista para copiar</h2>
+      <p>Cópiala, cambia lo que va entre corchetes y borra las líneas que no necesites.</p>
+      <div class="plantilla">
+        <pre id="texto-plantilla">{plantilla}</pre>
+        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar la plantilla</button>
+      </div>
+    </article>
+
+    <article class="racion ancha" id="antes-y-despues">
+      <span class="rotulo">Se nota la diferencia</span>
+      <h2>Antes y después</h2>
+      <div class="comparaciones">
+        {antesDespues.map((c) => (
+          <div class="comparacion">
+            <h3>{c.tema}</h3>
+            <div class="cd-fila">
+              <p class="cd antes"><span class="cd-etiqueta">Antes</span>{c.antes}</p>
+              <p class="cd despues"><span class="cd-etiqueta">Después</span>{c.despues}</p>
+            </div>
+            <p class="cd-porque"><strong>Por qué funciona:</strong> {c.porque}</p>
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <article class="racion" id="trucos">
+      <span class="rotulo">De la casa</span>
+      <h2>Trucos que funcionan</h2>
+      <ul>
+        {trucos.map((t) => <li><strong>{t.t}.</strong> {t.d}</li>)}
+      </ul>
+    </article>
+
+    <article class="racion oliva" id="errores">
+      <span class="rotulo">Ojo al dato</span>
+      <h2>Errores típicos</h2>
+      <ul>
+        {errores.map((e) => <li><strong>{e.t}.</strong> {e.d}</li>)}
+      </ul>
+    </article>
+
+    <article class="racion" id="privacidad">
+      <span class="rotulo">Lo que no se cuenta</span>
+      <h2>Privacidad: lo que nunca debes escribir</h2>
+      <p>Lo que escribes puede guardarse y, según la app y tus ajustes, usarse para mejorar la IA. Por si acaso, no le pases nunca:</p>
+      <ul>
+        <li>Tu DNI, pasaporte o cualquier número de documento.</li>
+        <li>Contraseñas, códigos de verificación o claves.</li>
+        <li>Números de tarjeta o de cuenta del banco.</li>
+        <li>Datos de salud, fotos o datos personales de otras personas sin su permiso.</li>
+      </ul>
+      <p>Si tienes que pasarle un documento con datos personales, tacha o cambia antes esos datos. Lo que tu IA recuerda de ti y cómo borrarlo lo veremos en la clase 2.</p>
+    </article>
+
+    <article class="racion" id="temas-delicados">
+      <span class="rotulo">Con cuidado</span>
+      <h2>Salud, dinero y papeles</h2>
+      <p>La IA va muy bien para entender un informe médico, un contrato o una carta de Hacienda. Pídele que te lo explique fácil y que te diga qué preguntar.</p>
+      <p class="aviso-fijo" role="note"><strong>Importante:</strong> una IA no sustituye al médico, al abogado ni al gestor. Úsala para entender y preparar tus preguntas, no para decidir. Ante cualquier duda, pregunta a un profesional.</p>
+    </article>
+
+    <article class="racion ancha" id="saber-mas">
+      <span class="rotulo">Para saber más</span>
+      <h2>Las guías oficiales</h2>
+      <p>Las propias compañías tienen guías para escribir buenos prompts. Están en inglés y son algo técnicas (están pensadas para programadores), pero los consejos sirven igual en el chat.</p>
+      <ul>
+        {guias.map((g) => <li><a href={g.url} rel="noopener nofollow" target="_blank">{g.nombre}</a></li>)}
+      </ul>
+      <p class="fuente">Enlaces comprobados el 4 de diciembre de 2026.</p>
+    </article>
+
+    <article class="racion ancha" id="siguiente">
+      <span class="rotulo">Y ahora</span>
+      <h2>Sigue aprendiendo</h2>
+      <p>¿Aún no sabes qué IA usar? Mira <a href="/que-ia-uso/">¿Qué IA uso para…?</a>. Estas son las próximas clases de la escuela:</p>
+      <ul>
+        {siguientes.map((l) => <li>{l.lista ? <a href={`/escuela/${l.slug}/`}>{l.titulo}</a> : <>{l.titulo} <span class="pendiente">(en el horno)</span></>}</li>)}
+      </ul>
+      <p><a class="boton secundario" href="/escuela/">Ver todas las clases</a></p>
+    </article>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
+        const original = b.textContent;
+        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiada!'; }
+        catch { b.textContent = 'Selecciónala y cópiala a mano'; }
+        setTimeout(() => { b.textContent = original; }, 2500);
+      });
+    });
+  </script>
+</Base>
