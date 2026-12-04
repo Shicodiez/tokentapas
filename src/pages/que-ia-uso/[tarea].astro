@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, type Tarea, type Fuente } from '../../lib/data';
+import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, type Tarea, type Fuente } from '../../lib/data';
 
 export function getStaticPaths() {
   return tareas.map((t) => ({ params: { tarea: t.slug }, props: { t } }));
@@ -14,9 +14,11 @@ const { t } = Astro.props as { t: Tarea };
 const r = resultadoDe(t.slug);
 const g = guiaDe(t.slug);
 const pregunta = preguntaTarea(t);
-// Seguro: el texto de la guía solo sale si sus puestos y modelos coinciden con la pizarra (si no, es una guía antigua que aún no se ha rehecho).
-const mismo = (a: any[] = [], b: any[] = []) => a.every((x) => b.some((y) => y.slug === x.slug && y.modelo === x.modelo && y.posicion === x.posicion));
-const guiaAlDia = !!g && !!r && mismo(g.gratis, r.gratis) && mismo(g.pagando, r.pagando);
+// Seguro: el texto de la guía solo sale si sus puestos y modelos coinciden con la pizarra
+// y si no habla de nada de pago (si no, es una guía antigua que aún no se ha rehecho).
+const mismo = (a: any[] = [], b: any[] = []) => a.length > 0 && a.every((x) => b.some((y) => y.slug === x.slug && y.modelo === x.modelo && y.posicion === x.posicion));
+const textosGuia = [g?.resumen, ...(g?.por_que ?? []), ...Object.values(g?.que_sabe_hacer ?? {}).flat()];
+const guiaAlDia = !!g && !!r && g.gratis === undefined && mismo(rankingDe(g), r.ranking) && !textosGuia.some(hablaDePago);
 const aviso = t.aviso || g?.aviso || r?.aviso || null;
 // Fuentes sin repetir (las del resultado mandan; si no hay, las de la guía).
 const fuentes: Fuente[] = [...(r?.fuentes ?? []), ...(g?.fuentes ?? [])]
@@ -26,7 +28,7 @@ const saber = Object.entries(g?.que_sabe_hacer ?? {})
   .filter((x) => x.ia && x.puntos.length);
 const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
 ---
-<Base titulo={`${pregunta} Gratis y pagando`} descripcion={`${t.descripcion} Qué IA va mejor para esto, con el plan gratis y con el de pago, según rankings públicos.`}>
+<Base titulo={pregunta} descripcion={`${t.descripcion} Qué IA va mejor para esto según rankings públicos, explicado fácil.`}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="migas"><a href="/que-ia-uso/">← Todas las tareas</a></p>
@@ -45,7 +47,7 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
       ) : (
         <div class="tabla"><div class="pizarra">
           <h2 class="brillo">En preparación</h2>
-          <p class="sub portada-cocina">Todavía no tenemos datos comprobados para esta tarea. En cuanto los haya, salen aquí, con lo gratis y pagando.</p>
+          <p class="sub portada-cocina">Todavía no tenemos datos comprobados para esta tarea. En cuanto los haya, salen aquí.</p>
         </div></div>
       )}
     </div>
@@ -86,7 +88,7 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
       <article class="racion ancha">
         <span class="rotulo">Cómo lo hacemos</span>
         <h2>De dónde salen los datos</h2>
-        <p>No hacemos pruebas propias: juntamos rankings públicos que hacen otros y los explicamos fácil. En «Gratis» sale el modelo que da cada app sin pagar (solo si un anuncio oficial lo confirma). En «Pagando», el mejor modelo de cada compañía: con el plan de pago normalmente tienes su mejor modelo.</p>
+        <p>No hacemos pruebas propias: juntamos rankings públicos que hacen otros y los explicamos fácil. De cada compañía sale su mejor modelo de ahora, con el puesto que tiene en el ranking de esta tarea.</p>
         {fuentes.length > 0 ? (
           <ul>
             {fuentes.map((f) => (

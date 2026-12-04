@@ -54,18 +54,15 @@ const urlPrecios = preciosUrl(ia);
         <span class="rotulo">Para qué va mejor</span>
         <h2 id="t-tareas">Su puesto en cada tarea</h2>
         {puestos.length ? (
-          <ul class="puestos">{puestos.map(({ t, g, p }) => (
+          <ul class="puestos">{puestos.map(({ t, f }) => (
             <li><a href={`/que-ia-uso/${t.slug}/`}>
               <span class="p-tarea">{t.titulo}</span>
-              <span class="p-num">
-                {g && <span class="p-gratis">Gratis: {g.posicion}.º</span>}
-                {p && <span class="p-pago">Pagando: {p.posicion}.º</span>}
-              </span>
+              <span class="p-num"><span class="p-pago">Puesto {f.posicion}.º</span></span>
             </a></li>
           ))}</ul>
         ) : <p class="vacio-racion">{hayResultados
           ? `Todavía no sale en los rankings: falta confirmar qué modelo usa ${ia.nombre}. En cuanto se confirme, aquí verás su puesto en cada tarea.`
-          : 'Estamos preparando los resultados. En cuanto haya datos, aquí verás su puesto en cada tarea, con lo gratis y pagando.'}</p>}
+          : 'Estamos preparando los resultados. En cuanto haya datos, aquí verás su puesto en cada tarea.'}</p>}
         <p class="fuente">Puesto de su mejor modelo en los rankings públicos de LMArena (licencia CC BY 4.0). LMArena suele puntuar la versión de cada modelo que más «piensa». Datos adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>. <a href="/que-ia-uso/">Ver todas las tareas</a></p>
       </section>
 
