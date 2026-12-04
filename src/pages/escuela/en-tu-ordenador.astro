@@ -4,8 +4,8 @@
 // Si no está claro en una fuente oficial: «por confirmar».
 // Ojo al mantenerla: esto cambia MUY rápido. Revisar sobre todo:
 // ChatGPT (Atlas retirado el 9 ago 2026; el uso del ordenador va en el modo Work de la app nueva, solo en «regiones admitidas»),
-// Gemini (la navegación automática de Chrome solo en EE. UU., en inglés y con plan de pago; Gemini Spark solo Ultra),
-// Copilot («Navegar con Copilot» terminó como prueba y pasa a Copilot Cowork, Microsoft 365 Premium en EE. UU.),
+// Gemini (la navegación automática de Chrome solo en algunos lugares, en inglés y con plan de pago; Gemini Spark solo Ultra),
+// Copilot («Navegar con Copilot» terminó como prueba y pasa a Copilot Cowork, Microsoft 365 Premium, solo en algunos lugares),
 // DeepSeek Harness (vista previa: no dice si es gratis), Meta AI y Qwen (sin ayuda oficial de app de escritorio).
 import Base from '../../layouts/Base.astro';
 import { lecciones } from '../../lib/escuela';
@@ -66,7 +66,7 @@ const ias: Ia[] = [
   { nombre: 'Gemini', slug: 'gemini',
     app: 'Sí, para Mac (macOS 15 o posterior, con chip de Apple). Se abre con Opción + Espacio y puedes compartirle una ventana. No hemos encontrado app oficial para Windows.',
     navegador: '«Gemini en Chrome», un panel dentro de Chrome en Windows, Mac y Chromebook Plus. Lee la pestaña que tienes abierta y puedes compartirle hasta 10. Está llegando poco a poco y depende del país.',
-    hace: 'Sí, con la «navegación automática» de Chrome. Pero de momento solo en Estados Unidos, para mayores de 18, con el ordenador en inglés y con Google AI Plus, Pro o Ultra. En la app de Mac, «Gemini Spark» ordena las carpetas que le conectes (en inglés y solo con Ultra).',
+    hace: 'Sí, con la «navegación automática» de Chrome. Pero de momento no llega a todas partes: solo en algunos lugares, para mayores de 18, con el ordenador en inglés y con Google AI Plus, Pro o Ultra. En la app de Mac, «Gemini Spark» ordena las carpetas que le conectes (en inglés y solo con Ultra).',
     gratis: 'La app de Mac y Gemini en Chrome no piden plan de pago en su ayuda. Lo de hacer clics, sí.',
     quitar: 'Chrome → Configuración → Innovaciones de IA → Gemini en Chrome: ahí apagas «Dejar que Gemini navegue por ti» o escondes el icono. En el Gestor de contraseñas de Google quitas las webs donde Gemini puede iniciar sesión. Una tarea la paras con «Detener» o cerrando su pestaña.',
     ojo: 'Pide que confirmes antes de enviar algo, cambiar tus datos o mandar un formulario. Google explica sin rodeos que una web o un correo con instrucciones escondidas puede engañar al agente.',
@@ -79,7 +79,7 @@ const ias: Ia[] = [
     app: 'Sí, para Windows: viene en los ordenadores nuevos con Windows 11 y, si no, se baja de Microsoft Store. Se abre con la tecla Copilot o con Windows + C.',
     navegador: 'Copilot dentro de Microsoft Edge.',
     hace: 'Con «Copilot Vision» ve la pantalla o la ventana que compartas y te dice qué hacer, pero no hace clics por ti. Lo de hacer clics en Edge («Navegar con Copilot») ha terminado como prueba y, según su ayuda, pasa a Copilot Cowork.',
-    gratis: 'La app, sí, con una cuenta personal de Microsoft. Copilot Vision pide Microsoft 365 Personal, Familia o Premium. Lo de navegar por ti estaba llegando solo a Microsoft 365 Premium en Estados Unidos.',
+    gratis: 'La app, sí, con una cuenta personal de Microsoft. Copilot Vision pide Microsoft 365 Personal, Familia o Premium. Lo de navegar por ti estaba llegando solo a Microsoft 365 Premium y solo en algunos lugares.',
     quitar: 'Puedes interrumpir o tomar el control en cualquier momento. Con Vision, basta con dejar de compartir la pantalla.',
     ojo: 'Mientras navega, guarda capturas de las páginas en tu historial. No ve tus contraseñas guardadas, el autorrelleno ni la cartera de Edge, y Edge le bloquea webs de riesgo (apuestas, por ejemplo).',
     fuentes: [

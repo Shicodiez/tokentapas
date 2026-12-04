@@ -4,7 +4,7 @@
 // Si no está claro en una fuente oficial: «por confirmar».
 // Ojo al mantenerla: cambia muy rápido. Revisar sobre todo:
 // ChatGPT (el «modo agente» se retiró y pasó a Work; la búsqueda a fondo no dice qué planes la tienen),
-// Gemini (Gemini Agent no está en el Espacio Económico Europeo, Suiza ni Reino Unido; las tareas programadas llegan poco a poco),
+// Gemini (Gemini Agent no está en todas partes; las tareas programadas llegan poco a poco),
 // Copilot (Deep Research retirada el 18 ago 2026; Copilot Tasks pasa a Copilot Cowork, en vista previa),
 // Mistral (el Chat clásico desaparece y todo pasa a Vibe Work; tareas programadas en vista previa),
 // Meta AI (solo el anuncio del 24 jul 2026, «en algunos mercados»), Grok (la búsqueda a fondo no tiene ayuda oficial) y Qwen.
@@ -23,14 +23,14 @@ const ejemplos = [
   { t: 'Comparar antes de comprar', d: '«Compara las 5 lavadoras más vendidas de 8 kg: consumo, ruido, garantía y opiniones. Con enlaces.»' },
   { t: 'Un resumen que llega solo', d: '«Cada viernes a las 18:00, dime qué planes gratis hay este fin de semana en mi ciudad.»' },
   { t: 'Vigilar un precio o una fecha', d: '«Avísame cuando salgan las ayudas al alquiler de este año y dime el plazo para pedirlas.»' },
-  { t: 'Un trabajo hecho de principio a fin', d: '«Prepárame un viaje de 3 días a Lisboa con 400 € y ponlo en una tabla con horarios y enlaces.»' },
+  { t: 'Un trabajo hecho de principio a fin', d: '«Prepárame una escapada de 3 días con 400 € y ponlo en una tabla con horarios y enlaces.»' },
 ];
 
-const plantilla = `Quiero que investigues a fondo: [la pregunta, por ejemplo «qué ayudas hay en 2026 para cambiar las ventanas de casa en Cataluña»].
+const plantilla = `Quiero que investigues a fondo: [la pregunta, por ejemplo «qué ayudas hay en 2026 para cambiar las ventanas de casa en mi zona»].
 
 Para qué lo quiero: [por ejemplo «decidir si las cambio este año»].
 
-Fuentes: prioriza las webs oficiales [del Gobierno, de la Generalitat, del fabricante…]. Si un dato sale solo de un blog o de un foro, dilo.
+Fuentes: prioriza las webs oficiales [del gobierno de tu zona, del fabricante…]. Si un dato sale solo de un blog o de un foro, dilo.
 
 Lo que quiero al final:
 - Un resumen de 5 líneas arriba del todo.
@@ -70,7 +70,7 @@ const ias: Ia[] = [
   { nombre: 'Gemini', slug: 'gemini',
     busca: 'Sí: «Deep Research», en Herramientas. Te propone un plan que puedes editar y tarda unos 5 a 10 minutos. Puedes añadir tus archivos, y luego escuchar el informe en audio.',
     programa: 'Sí: las acciones programadas, en «Scheduled» de la barra lateral. Hasta 10 activas a la vez. Funcionan mejor para resúmenes diarios. Necesitan tener la actividad (historial) activada.',
-    agente: '«Gemini Agent», en Herramientas → Agente: ordena el correo, vigila precios de vuelos y hoteles, rellena webs y trabaja con Gmail, Calendar, Docs… Pero NO está en el Espacio Económico Europeo (España incluida), Suiza, Reino Unido ni Nigeria.',
+    agente: '«Gemini Agent», en Herramientas → Agente: ordena el correo, vigila precios de vuelos y hoteles, rellena webs y trabaja con Gmail, Calendar, Docs… Pero no está disponible en todas partes: mira su ayuda para saber si llega a donde vives.',
     gratis: 'La búsqueda a fondo es para todos los mayores de 18 (los planes AI Pro y Ultra tienen más informes y un modelo mejor). Las acciones programadas están llegando poco a poco a todas las cuentas personales y su ayuda no pide plan de pago. Gemini Agent no pide un plan concreto, pero el uso sube con los planes de pago.',
     parar: 'Programadas: página «Scheduled» → Más → Pausar o Eliminar. Gemini Agent: botón «Detener», o tomas el control del navegador cuando quieras. Para borrar los datos del navegador remoto: Ajustes → «Remote browser data» → Eliminar.',
     ojo: 'Gemini Agent pide permiso siempre antes de enviar mensajes, borrar, comprar, pagar, enviar formularios o iniciar sesión, aunque le hayas dicho «Permitir siempre». Y los informes antiguos solo se guardan si tienes la actividad activada.',
