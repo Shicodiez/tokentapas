@@ -1,0 +1,284 @@
+---
+// Escuela, clase 8: imágenes, voz y vídeo (escrita por Claude, 4 dic 2026).
+// Regla de la escuela: cada dato de una IA concreta sale de su ayuda o documentación oficial, con enlace y fecha.
+// Si no está claro en una fuente oficial: «por confirmar». Sin nombrar países ni regiones.
+// Ojo al mantenerla: cambia muy rápido. Revisar sobre todo:
+// ChatGPT (la voz Advanced y Standard se retiran el 11 dic 2026 y todo pasa a «Live»; Sora cerrada: hoy no crea vídeos),
+// Gemini (el vídeo pide plan Google AI; los límites cambian a menudo),
+// Grok (vídeo solo desde el plan Premium; los planes cambiaron en 2026),
+// Copilot (vídeo solo en cuentas de trabajo con Clipchamp), Mistral (Le Chat pasa a Vibe),
+// Meta AI (no llega a todas partes), DeepSeek, Kimi (generación con plugins) y Qwen.
+import Base from '../../layouts/Base.astro';
+import { lecciones } from '../../lib/escuela';
+
+const COMPROBADO = '4 de diciembre de 2026';
+
+const formas = [
+  { t: 'Que te haga una imagen', d: 'Le describes lo que quieres («un cartel para la fiesta del barrio, con farolillos») y en unos segundos te da el dibujo o la foto. También puede retocar una foto tuya.' },
+  { t: 'Hablar en vez de escribir', d: 'El modo voz: le hablas, te contesta en voz alta y puedes cortarle a media frase. En algunas, además, le enseñas lo que ve la cámara del móvil.' },
+  { t: 'Que te haga un vídeo', d: 'Clips cortos, de unos pocos segundos, a partir de una frase o de una foto. Es lo que más gasta, y casi siempre es de pago.' },
+  { t: 'Pasarle fotos y documentos', d: 'Le subes un PDF, una hoja de cálculo o una foto del tique y le preguntas: «¿qué dice la letra pequeña?», «suma esta columna», «¿qué planta es esta?».' },
+];
+
+const ejemplos = [
+  { t: 'Un cartel en dos minutos', d: '«Hazme un cartel vertical para un mercadillo solidario el sábado a las 10, colores alegres, con sitio para el texto.»' },
+  { t: 'La letra pequeña, en cristiano', d: 'Subes el contrato del móvil en PDF: «Dime en 5 puntos qué me cobran y cómo me doy de baja.»' },
+  { t: 'Practicar un idioma hablando', d: 'Modo voz: «Hazme de camarero en una cafetería y corrígeme solo al final.»' },
+  { t: 'Qué es esto', d: 'Foto de una pieza rota, de una etiqueta de lavado o de una planta: «¿Qué es y qué hago con ello?»' },
+];
+
+const plantilla = `Hazme una imagen de: [qué quieres ver, por ejemplo «una gilda gigante en la barra de un bar antiguo»].
+
+Estilo: [foto realista / dibujo a lápiz / acuarela / cartel plano / 3D].
+Formato: [cuadrado para redes / vertical para el móvil / horizontal para una web].
+Colores y luz: [cálidos de tarde / blanco y negro / neón].
+Texto dentro de la imagen: [la frase exacta entre comillas, o «sin texto»].
+Lo que NO quiero: [personas, marcas, letras raras…].
+
+Si algo no está claro, pregúntame antes de hacerla.`;
+
+interface Ia { nombre: string; slug: string; imagen: string; voz: string; video: string; subir: string; gratis: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+
+const ias: Ia[] = [
+  { nombre: 'ChatGPT', slug: 'chatgpt',
+    imagen: 'Sí: «Crear imagen». Basta con pedírselo en el chat.',
+    voz: 'Sí: «Voice», en la web y en la app del móvil. La nueva voz se llama «Live» y puedes cortarla cuando quieras. Las voces antiguas («Advanced» y «Standard») se retiran el 11 de diciembre de 2026 y pasarás a Live tú solo.',
+    video: 'No. Su generador de vídeo, Sora, cerró su app y su web el 26 de abril de 2026, y su API el 24 de septiembre de 2026. Hoy ChatGPT no crea vídeos por sí mismo.',
+    subir: 'Sí: documentos, hojas de cálculo, presentaciones e imágenes, en la web y en el móvil. Hasta 512 MB por archivo y 20 MB por imagen. Subir grabaciones de audio solo va en planes de pago.',
+    gratis: 'Imágenes, voz y subir archivos, sí, pero cada cosa con su propio límite (más bajo que pagando); te avisa al llegar y te dice cuándo vuelve. En el plan gratis la voz Live usa un modelo más pequeño.',
+    ojo: 'La voz Live, de momento, no ve la cámara ni comparte pantalla. Y los intentos de subida que fallan también pueden contar para el límite.',
+    fuentes: [
+      { txt: 'Ayuda de OpenAI: plan gratis', url: 'https://help.openai.com/en/articles/9275245' },
+      { txt: 'Ayuda de OpenAI: ChatGPT Voice', url: 'https://help.openai.com/en/articles/8400625' },
+      { txt: 'Ayuda de OpenAI: cierre de Sora', url: 'https://help.openai.com/en/articles/20001152' },
+      { txt: 'Ayuda de OpenAI: subir archivos', url: 'https://help.openai.com/en/articles/8555545' },
+    ] },
+  { nombre: 'Claude', slug: 'claude',
+    imagen: 'No hace fotos ni ilustraciones como un generador de imágenes. Lo que sí hace son diagramas, gráficos y dibujos interactivos dentro del chat (en pruebas en la web y en la app de escritorio).',
+    voz: 'Sí: modo voz (en pruebas), en el móvil, en el escritorio y en la web. Dos formas: manos libres (escucha y contesta cuando paras) o mantener pulsado para hablar, mejor con ruido. Puedes pasar de voz a texto sin perder la conversación.',
+    video: 'No crea vídeos.',
+    subir: 'Sí: PDF, Word, CSV, TXT, EPUB y más, e imágenes JPEG, PNG, GIF y WebP. Hasta 20 archivos por chat y 500 MB cada uno. En un PDF de hasta 100 páginas mira también las imágenes y gráficos; de 101 a 1000 páginas, solo el texto.',
+    gratis: 'El modo voz y subir archivos están en todos los planes, también el gratis. La voz cuenta para tu límite normal de uso.',
+    ojo: 'En los documentos que no son PDF (un Word, por ejemplo) solo lee el texto: las fotos que lleven dentro no las ve. Para subir un Excel tienes que activar antes la creación de archivos.',
+    fuentes: [
+      { txt: 'Ayuda de Claude: ¿crea imágenes?', url: 'https://support.claude.com/en/articles/9002504' },
+      { txt: 'Ayuda de Claude: modo voz', url: 'https://support.claude.com/en/articles/11101966' },
+      { txt: 'Ayuda de Claude: subir archivos', url: 'https://support.claude.com/en/articles/8241126' },
+    ] },
+  { nombre: 'Gemini', slug: 'gemini',
+    imagen: 'Sí: «Crear imagen», con su modelo Nano Banana 2. También retoca tus fotos (puedes conectar Google Fotos). Sin plan de pago descargas a 1K; con plan, a 2K.',
+    voz: 'Sí: Gemini Live, en la app del móvil y en Gemini dentro de Chrome. Puedes interrumpirle, enseñarle lo que ve la cámara o compartir la pantalla. Hay que ser mayor de 18 y usar una cuenta personal. En la web de Gemini no está.',
+    video: 'Sí: «Crear vídeo», con su modelo más nuevo (Gemini Omni). Vídeos de 3 a 10 segundos (hasta 15 en el plan Ultra), desde una frase o desde tus fotos.',
+    subir: 'Sí: documentos, hojas de cálculo, fotos, vídeos y más. Para subir y analizar archivos hay que ser mayor de 18. Sin plan, menos archivos y chats con archivos.',
+    gratis: 'Las imágenes, sí, en todos los planes. Subir archivos, sí, con límite. Live: su ayuda no pide plan de pago. El vídeo, no: necesita un plan Google AI (Plus, Pro o Ultra), y es lo que más gasta.',
+    ojo: 'Puede borrar imágenes y vídeos si cree que incumplen sus normas. Y los chats con archivos ocupan espacio de tu actividad de Gemini: si se llena, toca borrar actividad.',
+    fuentes: [
+      { txt: 'Ayuda de Gemini: crear imágenes', url: 'https://support.google.com/gemini/answer/14286560' },
+      { txt: 'Ayuda de Gemini: Gemini Live', url: 'https://support.google.com/gemini/answer/15274899' },
+      { txt: 'Ayuda de Gemini: crear vídeos', url: 'https://support.google.com/gemini/answer/16126339' },
+      { txt: 'Ayuda de Gemini: subir archivos', url: 'https://support.google.com/gemini/answer/14903178' },
+      { txt: 'Ayuda de Gemini: límites por plan', url: 'https://support.google.com/gemini/answer/16275805' },
+    ] },
+  { nombre: 'Copilot', slug: 'copilot',
+    imagen: 'Sí: le describes la imagen y la crea. Hace falta iniciar sesión con tu cuenta Microsoft.',
+    voz: 'Sí: Copilot Voice, conversación manos libres. También pide iniciar sesión.',
+    video: 'En la versión gratuita no consta. Crear vídeos (con Clipchamp, por ejemplo a partir de una presentación de PowerPoint) es para cuentas de trabajo con Microsoft 365 y si la empresa lo activa.',
+    subir: 'Sí: hasta 20 archivos por conversación, de 50 MB como mucho cada uno.',
+    gratis: 'Copilot es gratis, y con la sesión iniciada tienes imágenes y voz. Los límites son distintos en el gratis y en Microsoft 365 Premium.',
+    ojo: 'Algunas funciones nuevas llegan primero solo en inglés, y cambian según tu edad, tu dispositivo y dónde vivas.',
+    fuentes: [
+      { txt: 'Ayuda de Microsoft: Copilot gratis y Copilot en Microsoft 365', url: 'https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842' },
+      { txt: 'Microsoft: funciones de Copilot', url: 'https://www.microsoft.com/en-ca/microsoft-copilot/for-individuals/features' },
+      { txt: 'Ayuda de Microsoft: crear vídeo con Copilot', url: 'https://support.microsoft.com/Clipchamp/how-to-create-video-with-copilot' },
+    ] },
+  { nombre: 'Grok', slug: 'grok',
+    imagen: 'Sí: Grok Imagine (en grok.com y en la app).',
+    voz: 'Sí: modo voz, en la web y en la app.',
+    video: 'Sí: también con Grok Imagine, a partir de una frase o de una imagen.',
+    subir: 'Sí: documentos, hojas, código, imágenes, audio y vídeo. Hasta 150 MB por archivo; en la web, unos 100 a la vez; en Android, 20.',
+    gratis: 'Chat, voz e imágenes, sí, con límite. El vídeo, no: según su página de planes, empieza en el plan Premium (el plan Plus tampoco lo trae).',
+    ojo: 'En los planes de pago todo sale de una misma bolsa semanal: un vídeo gasta mucho más que un mensaje. Cuando la agotas, puedes seguir con los límites gratis de chat y voz.',
+    fuentes: [
+      { txt: 'Grok: planes', url: 'https://x.ai/pricing' },
+      { txt: 'Grok: preguntas frecuentes (archivos y límites)', url: 'https://docs.grok.com/grok/faq' },
+    ] },
+  { nombre: 'DeepSeek', slug: 'deepseek', confirmar: true,
+    imagen: 'Su información oficial no habla de crear imágenes.',
+    voz: 'Su anuncio del 13 de noviembre de 2026 dice que la app tiene voz, pero no hay una ayuda que explique cómo se usa.',
+    video: 'Su información oficial no habla de crear vídeos.',
+    subir: 'Sí: PDF, archivos de Office, imágenes y más (en la app y en la web).',
+    gratis: 'Por confirmar: no hemos encontrado una página oficial de planes de la app.',
+    fuentes: [
+      { txt: 'DeepSeek: anuncio del 13 nov 2026', url: 'https://api-docs.deepseek.com/news/news261113' },
+    ] },
+  { nombre: 'Mistral Vibe', slug: 'mistral',
+    imagen: 'Sí: en Herramientas, activa «Generación de imágenes» (usa modelos de Black Forest Labs). También edita imágenes.',
+    voz: 'Sí: modo voz, en la web y en las apps. Sobre todo es dictado: transcribe lo que dices y lo revisas antes de enviarlo. En Work hay también un «modo conversación».',
+    video: 'Su ayuda no habla de crear vídeos.',
+    subir: 'Sí: imágenes (las entiende con su modelo de visión) y documentos.',
+    gratis: 'Imágenes, sí, con un límite al día según el plan. El modo voz está en todos los planes (puede tener límites).',
+    ojo: 'Le Chat se ha convertido en Vibe y los menús se están moviendo: si no encuentras algo, búscalo en «Work».',
+    fuentes: [
+      { txt: 'Ayuda de Mistral: generar imágenes', url: 'https://help.mistral.ai/en/articles/347534-image-generation' },
+      { txt: 'Documentación de Mistral: modo voz', url: 'https://docs.mistral.ai/vibe/work/voice-mode' },
+      { txt: 'Ayuda de Mistral: qué puede hacer', url: 'https://help.mistral.ai/en/articles/268662-le-chat-capabilities-overview' },
+    ] },
+  { nombre: 'Meta AI', slug: 'meta-ai',
+    imagen: 'Sí: en la app Meta AI, pulsa «Crear» y describe la imagen (funciona mejor si empiezas con «imagina»). Puedes salir tú o otras personas.',
+    voz: 'Sí: conversaciones por voz en la app y en la web.',
+    video: 'Sí: conviertes una imagen en un vídeo corto (lo llaman «vibe») y te avisa cuando está. Le puedes añadir voz o hacer que una cara hable o cante.',
+    subir: 'Puedes subir una imagen o un vídeo para editarlo. Para documentos, por confirmar.',
+    gratis: 'Su ayuda no habla de planes de pago: por confirmar.',
+    ojo: 'No está disponible en todas partes, y algunas funciones no llegan a todos los sitios. Si publicas en su feed, lo ve más gente. Tus grabaciones de voz quedan un tiempo en tu historial y la transcripción se queda.',
+    fuentes: [
+      { txt: 'Ayuda de Meta: generar imágenes y vídeos', url: 'https://www.meta.com/help/artificial-intelligence/1337455336906126/' },
+      { txt: 'Ayuda de Meta: voz y labios en tus vídeos', url: 'https://www.meta.com/help/artificial-intelligence/1289784569568088/' },
+      { txt: 'Centro de ayuda de Meta AI', url: 'https://www.meta.com/help/artificial-intelligence/3898022273743835/' },
+    ] },
+  { nombre: 'Qwen', slug: 'qwen', confirmar: true,
+    imagen: 'Su ficha en las tiendas de apps dice que crea imágenes, pero no hemos encontrado una ayuda oficial que lo explique.',
+    voz: 'Por confirmar.',
+    video: 'Por confirmar.',
+    subir: 'Por confirmar (la ficha de su app dice que entiende texto, imágenes, audio y vídeo).',
+    gratis: '—',
+    fuentes: [] },
+  { nombre: 'Kimi', slug: 'kimi',
+    imagen: 'Sí: imágenes en 1K, 2K o 4K, con fondo transparente si quieres. Hay que instalar antes el plugin. En el chat normal solo busca imágenes; para crearlas, usa el modo agente.',
+    voz: 'Entre sus funciones están las «llamadas de voz», sin más detalle en su ayuda. Además puede convertir texto en voz (voces en chino mandarín).',
+    video: 'Sí: vídeos de 4 a 12 segundos desde una frase, con imagen de referencia si quieres (también con su plugin).',
+    subir: 'Sí: PDF, Word, Excel, PowerPoint, imágenes, TXT y vídeo. Hasta 50 archivos a la vez, de 100 MB como mucho cada uno.',
+    gratis: 'Por confirmar: su ayuda no dice qué entra en el plan gratis.',
+    fuentes: [
+      { txt: 'Ayuda de Kimi: qué puede hacer', url: 'https://www.kimi.com/en/help/others/capability' },
+      { txt: 'Ayuda de Kimi: el chat', url: 'https://www.kimi.com/help/getting-started/agentic-chat' },
+      { txt: 'Ayuda de Kimi: resumen', url: 'https://www.kimi.com/en/help/new-user-guide/overview' },
+    ] },
+];
+
+const siguientes = lecciones.slice(8, 9);
+---
+<Base titulo="Imágenes, voz y vídeo: crear imágenes, hablar con la IA y pasarle fotos" descripcion="Cómo pedir una imagen, usar el modo voz, crear vídeos cortos y subir fotos y documentos. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral y las demás, gratis o de pago, con enlaces a su ayuda oficial.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 8</p>
+      <p class="antetitulo">Clase 8</p>
+      <h1>Imágenes, voz y vídeo</h1>
+      <p class="intro">La IA ya no es solo escribir y leer. <strong>Te hace un cartel, te escucha mientras cocinas, entiende la foto de un tique</strong> y, en algunas, te monta un vídeo corto. Aquí tienes cómo se usa cada cosa, qué es gratis y lo que conviene no subir.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina escuela">
+    <article class="racion ancha" id="que-es">
+      <span class="rotulo">Para empezar</span>
+      <h2>Cuatro cosas que hace más allá del texto</h2>
+      <div class="saber-rejilla">
+        {formas.map((f) => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}
+      </div>
+      <p>Ojo: <strong>que te entienda una foto no quiere decir que sepa crear imágenes</strong>, y al revés. Por eso abajo lo separamos IA por IA.</p>
+    </article>
+
+    <article class="racion ancha" id="ejemplos">
+      <span class="rotulo">Ideas</span>
+      <h2>¿Para qué me sirve?</h2>
+      <div class="saber-rejilla">
+        {ejemplos.map((e) => <div><h3>{e.t}</h3><p>{e.d}</p></div>)}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="paso-a-paso">
+      <span class="rotulo">Manos a la obra</span>
+      <h2>Cómo pedir una imagen que salga bien</h2>
+      <ol>
+        <li><strong>Di qué se ve</strong>, como si se lo contaras a alguien por teléfono: quién, dónde, haciendo qué.</li>
+        <li><strong>Di el estilo:</strong> foto realista, dibujo, acuarela, cartel… Cambia el resultado más que cualquier otra cosa.</li>
+        <li><strong>Di el formato:</strong> cuadrado, vertical para el móvil u horizontal. Si no lo dices, elige ella.</li>
+        <li><strong>Si lleva texto, escríbelo entre comillas</strong> y revísalo letra a letra: es donde más fallan.</li>
+        <li><strong>Corrige por partes:</strong> «igual, pero de noche» funciona mejor que volver a empezar.</li>
+      </ol>
+      <p><strong>Y para hablar con ella:</strong> busca el icono de la onda o del micrófono junto a la caja de texto. Ojo, que en muchas el micrófono solo <em>dicta</em> (pasa tu voz a texto) y la onda abre la <em>conversación</em> por voz.</p>
+    </article>
+
+    <article class="racion ancha" id="plantilla">
+      <span class="rotulo">Para llevar</span>
+      <h2>Plantilla para pedir una imagen</h2>
+      <p>Cambia lo que va entre corchetes. Sirve también para pedir un vídeo: añade «que dure [X] segundos y que la cámara [se acerque / gire / se quede quieta]».</p>
+      <div class="plantilla">
+        <pre id="texto-plantilla">{plantilla}</pre>
+        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar la plantilla</button>
+      </div>
+    </article>
+
+    <article class="racion" id="riesgos">
+      <span class="rotulo">Ojo al dato</span>
+      <h2>Los límites, sin rodeos</h2>
+      <ul>
+        <li><strong>Caras de verdad, con permiso.</strong> No metas a nadie en una imagen o un vídeo sin que lo sepa, y nunca para engañar o burlarte. Las propias IAs lo prohíben en sus normas.</li>
+        <li><strong>Una imagen de IA no es una foto.</strong> No la uses como prueba de nada, y si la publicas, mejor decir que está hecha con IA.</li>
+        <li><strong>Lo que subes, lo ve.</strong> Antes de subir un documento, tapa tu documento de identidad, la cuenta del banco o los datos de otras personas si no hacen falta.</li>
+        <li><strong>Leer no es entender.</strong> Puede leer mal una cifra de una foto o de un PDF largo. Lo importante, compruébalo en el original.</li>
+        <li><strong>Imagen y vídeo gastan mucho.</strong> En los planes gratis hay pocas al día, y el vídeo casi siempre es de pago.</li>
+      </ul>
+    </article>
+
+    <article class="racion oliva" id="freno">
+      <span class="rotulo">El freno</span>
+      <h2>Cómo quitarle el micro y borrar lo subido</h2>
+      <ol>
+        <li><strong>Micrófono y cámara:</strong> en los ajustes del móvil o del navegador, busca la app de la IA y quítale el permiso cuando no la uses.</li>
+        <li><strong>Para la voz</strong> con su botón de parar o de colgar. Que no se quede escuchando en un bolsillo.</li>
+        <li><strong>Borra el chat</strong> donde subiste algo delicado: en casi todas, los archivos se van con él.</li>
+        <li><strong>Revisa tu historial y tus creaciones</strong> de vez en cuando y borra lo que no quieras guardar.</li>
+        <li><strong>Mira en los ajustes de privacidad</strong> si tus chats, fotos y grabaciones sirven para mejorar la IA, y desactívalo si no quieres.</li>
+      </ol>
+    </article>
+
+    <article class="racion ancha" id="ia-por-ia">
+      <span class="rotulo">IA por IA</span>
+      <h2>Qué tiene cada una</h2>
+      <p>Los nombres de los menús cambian según el idioma y la versión, y estas funciones cambian casi cada mes. Por eso enlazamos siempre la ayuda oficial. Todo comprobado el {COMPROBADO}.</p>
+      <div class="ia-memoria">
+        {ias.map((i) => (
+          <section class:list={['ia-mem', { confirmar: i.confirmar }]} id={i.slug}>
+            <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
+            <dl>
+              <dt>Crear imágenes</dt><dd>{i.imagen}</dd>
+              <dt>Hablar por voz</dt><dd>{i.voz}</dd>
+              <dt>Crear vídeos</dt><dd>{i.video}</dd>
+              <dt>Fotos y documentos</dt><dd>{i.subir}</dd>
+              <dt>¿Gratis?</dt><dd>{i.gratis}</dd>
+              {i.ojo && <><dt>Ojo</dt><dd>{i.ojo}</dd></>}
+            </dl>
+            {i.fuentes.length > 0 ? (
+              <p class="fuente">Fuente: {i.fuentes.map((f, n) => <>{n > 0 && ' · '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.txt}</a></>)}. Comprobado el {COMPROBADO}.</p>
+            ) : (
+              <p class="fuente">Sin fuente oficial que lo explique (búsqueda del {COMPROBADO}).</p>
+            )}
+          </section>
+        ))}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="siguiente">
+      <span class="rotulo">Y ahora</span>
+      <h2>Sigue aprendiendo</h2>
+      <p>Las clases anteriores: <a href="/escuela/el-prompt-perfecto/">el prompt perfecto</a>, <a href="/escuela/instrucciones-y-memoria/">instrucciones y memoria</a>, <a href="/escuela/proyectos/">proyectos</a>, <a href="/escuela/asistentes-a-medida/">asistentes a medida</a>, <a href="/escuela/conectores/">conectar la IA con tus apps</a>, <a href="/escuela/en-tu-ordenador/">la IA en tu ordenador</a> y <a href="/escuela/agentes-y-tareas/">agentes y tareas automáticas</a>. La próxima:</p>
+      <ul>
+        {siguientes.map((l) => <li>{l.lista ? <a href={`/escuela/${l.slug}/`}>{l.titulo}</a> : <>{l.titulo} <span class="pendiente">(en el horno)</span></>}</li>)}
+      </ul>
+      <p><a class="boton secundario" href="/escuela/">Ver todas las clases</a></p>
+    </article>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
+        const original = b.textContent;
+        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiada!'; }
+        catch { b.textContent = 'Selecciónala y cópiala a mano'; }
+        setTimeout(() => { b.textContent = original; }, 2500);
+      });
+    });
+  </script>
+</Base>

@@ -17,7 +17,7 @@ export const lecciones: LeccionEscuela[] = [
     descripcion: 'Apps de escritorio, extensiones y la IA que hace clics por ti. Con sus precauciones.' },
   { slug: 'agentes-y-tareas', titulo: 'Agentes y tareas automáticas', lista: true,
     descripcion: 'Tareas programadas, búsquedas a fondo y agentes que trabajan solos.' },
-  { slug: 'imagenes-voz-y-video', titulo: 'Imágenes, voz y vídeo', lista: false,
+  { slug: 'imagenes-voz-y-video', titulo: 'Imágenes, voz y vídeo', lista: true,
     descripcion: 'Cómo pedir una imagen, hablar con la IA y pasarle fotos o documentos.' },
   { slug: 'quien-tiene-que', titulo: 'Quién tiene qué', lista: false,
     descripcion: 'Tabla resumen: qué funciones trae cada IA, gratis o pagando.' },
