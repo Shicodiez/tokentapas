@@ -27,6 +27,10 @@ const DIR_GUIAS = process.env.REVISOR_GUIAS
   ? path.resolve(process.env.REVISOR_GUIAS)
   : path.join(RAIZ, 'agentes', 'borradores', 'guias');
 const DIR_ESTADO_GUIAS = path.join(AQUI, 'estado', 'guias');
+// Versión de las reglas de revisión de guías (lib/guias.mjs). Si cambian, se sube este número
+// y todas las guías se vuelven a revisar una vez, aunque el borrador no haya cambiado.
+// 2 = 4 dic 2026: se comparan solo las 5 primeras apps de cada columna.
+const REGLAS_GUIAS = 2;
 const DIR_RESULTADOS = path.join(RAIZ, 'data', 'resultados');
 const DIR_ESTADO = process.env.REVISOR_ESTADO
   ? path.resolve(process.env.REVISOR_ESTADO)
@@ -305,7 +309,7 @@ async function main() {
     if (crudo === null) continue;
     const huella = hash(crudo);
     const anterior = await leerJson(path.join(DIR_ESTADO_GUIAS, fichero), null);
-    if (anterior?.hash === huella && anterior?.estado) continue;
+    if (anterior?.hash === huella && anterior?.estado && anterior?.reglas === REGLAS_GUIAS) continue;
 
     const guia = await leerJson(ruta, null);
     const tarea = guia?.tarea ?? path.basename(fichero, '.json');
@@ -319,6 +323,7 @@ async function main() {
       hash: huella,
       revisado: fechaHoraMadrid(),
       tarea,
+      reglas: REGLAS_GUIAS,
       estado: revision.estado,
       motivos: revision.motivos,
       comprobacion: revision.comprobacion,
