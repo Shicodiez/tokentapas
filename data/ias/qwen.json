@@ -51,13 +51,22 @@
   "precios_url": "https://qwen.ai/",
   "modelos": {
     "gratis": [],
-    "pago": []
+    "pago": [
+      {
+        "nombre": "Qwen3.8-Max",
+        "id_lmarena": "Qwen3.8-Max",
+        "id_modelsdev": "alibaba/qwen3.8-max",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "nota": "con el plan de pago normalmente tienes su mejor modelo",
+        "fecha": "2026-12-02"
+      }
+    ]
   },
   "modelos_meta": {
-    "actualizado": "2026-12-03",
+    "actualizado": "2026-12-04",
     "automatico": true,
     "gratis_confirmados": 0,
-    "pago_confirmados": 0,
+    "pago_confirmados": 1,
     "fuente_gratis": "data/modelos-gratis.json"
   }
 }

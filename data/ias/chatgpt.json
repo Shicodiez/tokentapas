@@ -95,13 +95,22 @@
         "fecha": "2026-08-06"
       }
     ],
-    "pago": []
+    "pago": [
+      {
+        "nombre": "GPT-5.5 (High)",
+        "id_lmarena": "GPT-5.5 (High)",
+        "id_modelsdev": null,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "nota": "con el plan de pago normalmente tienes su mejor modelo",
+        "fecha": "2026-12-02"
+      }
+    ]
   },
   "modelos_meta": {
-    "actualizado": "2026-12-03",
+    "actualizado": "2026-12-04",
     "automatico": true,
     "gratis_confirmados": 1,
-    "pago_confirmados": 0,
+    "pago_confirmados": 1,
     "fuente_gratis": "data/modelos-gratis.json"
   }
 }

@@ -1,79 +1,140 @@
 {
-  "fecha": "2026-12-03",
-  "tarea": "escritura-creativa",
-  "titulo": "Cuentos, poemas y escritura creativa",
-  "descripcion": "Historias, relatos, poemas y textos con imaginación.",
-  "gratis": [],
-  "pagando": [],
+  "fecha": "2026-12-04",
+  "fecha_datos": "2026-12-02",
+  "fuente_ranking": "lmarena",
+  "tarea": "mates-y-deberes",
+  "titulo": "Estudiar y hacer deberes de mates",
+  "descripcion": "Problemas de matemáticas explicados paso a paso.",
+  "gratis": [
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Sonnet 5.5 (xHigh)",
+      "posicion": 21,
+      "nota": 1494.84
+    },
+    {
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "posicion": 37,
+      "nota": 1478.42
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3.1 Pro (Max)",
+      "posicion": 54,
+      "nota": 1466.23
+    }
+  ],
+  "pagando": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Argon (High)",
+      "posicion": 1,
+      "nota": 1544.55
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 3,
+      "nota": 1533.81
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 14,
+      "nota": 1505.51
+    }
+  ],
   "mas_usadas": {
     "fuente": "OpenRouter",
     "url": "https://openrouter.ai/rankings",
     "licencia": "CC BY 4.0",
-    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-03T12:11:16.598Z. Licensed under CC BY 4.0.",
-    "fecha": "2026-12-02",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-04T05:08:41.662Z. Licensed under CC BY 4.0.",
+    "fecha": "2026-12-03",
     "modelos": [
       {
         "posicion": 1,
         "modelo": "deepseek/deepseek-v4.1-flash-20261017",
         "proveedor": "deepseek",
-        "tokens": 12569431600978
+        "tokens": 13959745608730
       },
       {
         "posicion": 2,
-        "modelo": "deepseek/deepseek-v4.1-flash-20260910",
-        "proveedor": "deepseek",
-        "tokens": 1996831816357
+        "modelo": "z-ai/glm-5.3-flash-20260826",
+        "proveedor": "z-ai",
+        "tokens": 2517601866379
       },
       {
         "posicion": 3,
-        "modelo": "z-ai/glm-5.3-flash-20260826",
-        "proveedor": "z-ai",
-        "tokens": 1828108692472
+        "modelo": "deepseek/deepseek-v4.1-flash-20260910",
+        "proveedor": "deepseek",
+        "tokens": 2011283261901
       },
       {
         "posicion": 4,
-        "modelo": "tencent/hy4-flash-20261116",
-        "proveedor": "tencent",
-        "tokens": 1483752239664
+        "modelo": "anthropic/claude-opus-5.5-20260921",
+        "proveedor": "anthropic",
+        "tokens": 1585655051047
       },
       {
         "posicion": 5,
-        "modelo": "anthropic/claude-opus-5.5-20260921",
-        "proveedor": "anthropic",
-        "tokens": 1373524483561
+        "modelo": "tencent/hy4-flash-20261116",
+        "proveedor": "tencent",
+        "tokens": 1247920763312
       },
       {
         "posicion": 6,
         "modelo": "openai/gpt-6-luna-20260922",
         "proveedor": "openai",
-        "tokens": 1158984548193
+        "tokens": 1212163818446
       },
       {
         "posicion": 7,
-        "modelo": "google/gemini-4-neon-20261118",
-        "proveedor": "google",
-        "tokens": 960125921035
+        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
+        "proveedor": "moonshotai",
+        "tokens": 768158500837
       },
       {
         "posicion": 8,
-        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
-        "proveedor": "moonshotai",
-        "tokens": 795216293998
+        "modelo": "openai/gpt-5.6-luna-20260709",
+        "proveedor": "openai",
+        "tokens": 702504843666
       },
       {
         "posicion": 9,
-        "modelo": "z-ai/glm-5.3-20260816",
-        "proveedor": "z-ai",
-        "tokens": 684371816012
+        "modelo": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+        "proveedor": "nvidia",
+        "tokens": 674509023360
       },
       {
         "posicion": 10,
         "modelo": "minimax/minimax-m3.1-flash-20261019",
         "proveedor": "minimax",
-        "tokens": 668964948742
+        "tokens": 660032782158
       }
     ]
   },
-  "fuentes": [],
-  "actualizado": "2026-12-03T12:11:17.255Z"
+  "fuentes": [
+    {
+      "nombre": "LMArena",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-02",
+      "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
+    },
+    {
+      "nombre": "Epoch AI",
+      "url": "https://epoch.ai/data",
+      "licencia": "CC BY 4.0",
+      "fecha_datos": "2026-12-01",
+      "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
+    }
+  ],
+  "actualizado": "2026-12-04T05:09:07.674Z"
 }

@@ -55,9 +55,9 @@
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-03T13:11",
+    "ultima": "2026-12-04T06:09",
     "proxima": "2026-12-04T06:25",
-    "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 0 tareas con resultados.",
+    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:09",
@@ -162,16 +162,6 @@
       {
         "fecha": "2026-12-03T13:11",
         "nivel": "info",
-        "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
-        "slug": "deepseek",
-        "tipo": "modelo",
-        "confirmado": false,
-        "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-03T13:11",
-        "nivel": "info",
         "texto": "DeepSeek: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
         "slug": "deepseek",
         "tipo": "modelo",
@@ -202,16 +192,6 @@
       {
         "fecha": "2026-12-03T13:11",
         "nivel": "info",
-        "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
-        "slug": "kimi",
-        "tipo": "modelo",
-        "confirmado": false,
-        "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-03T13:11",
-        "nivel": "info",
         "texto": "Kimi: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
         "slug": "kimi",
         "tipo": "modelo",
@@ -237,6 +217,66 @@
         "tipo": "modelo",
         "confirmado": false,
         "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:09",
+        "nivel": "info",
+        "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "deepseek",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:09",
+        "nivel": "info",
+        "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "kimi",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:09",
+        "nivel": "info",
+        "texto": "LMArena cambió 1 de 4736 filas mientras se comprobaba; se publica la descarga nueva.",
+        "slug": null,
+        "tipo": "fuente",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:09",
+        "nivel": "info",
+        "texto": "ChatGPT: el modelo de pago «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "chatgpt",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:09",
+        "nivel": "info",
+        "texto": "DeepSeek: el modelo de pago «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "deepseek",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:09",
+        "nivel": "info",
+        "texto": "Grok: el modelo de pago «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "grok",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "cita": null
       }
     ]

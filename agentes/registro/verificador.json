@@ -1,136 +1,138 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-03T12:11:19.304Z",
-  "fecha_dia": "2026-12-03",
-  "modo": "manual",
+  "fecha": "2026-12-04T05:09:10.605Z",
+  "fecha_dia": "2026-12-04",
+  "modo": "programado (tras el Explorador)",
   "estado": "ok",
-  "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 0 tareas con resultados.",
+  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
-      "estado": "fallo",
-      "publicado": false
+      "estado": "ok",
+      "publicado": true,
+      "categorias": 30,
+      "fecha_datos": "2026-12-02"
     },
     "epoch": {
       "estado": "ok",
       "publicado": true,
       "benchmarks": 6,
-      "fecha_datos": "2026-11-20"
+      "fecha_datos": "2026-12-01"
     },
     "openrouter": {
       "estado": "ok",
       "publicado": true,
       "modelos": 50,
-      "fecha": "2026-12-02"
+      "fecha": "2026-12-03"
     },
     "modelsdev": {
       "estado": "ok",
       "publicado": true,
-      "modelos": 5
+      "modelos": 26
     }
   },
   "apps": [
-    "chatgpt: 1/0",
-    "claude: 1/0",
+    "chatgpt: 1/1",
+    "claude: 1/1",
     "copilot: 0/0",
-    "deepseek: 1/0",
-    "gemini: 1/0",
-    "grok: 0/0",
-    "kimi: 1/0",
+    "deepseek: 1/1",
+    "gemini: 1/1",
+    "grok: 0/1",
+    "kimi: 1/1",
     "meta-ai: 0/0",
-    "mistral: 1/0",
-    "qwen: 0/0"
+    "mistral: 1/1",
+    "qwen: 0/1"
   ],
   "resultados": [
     {
       "tarea": "dudas-del-dia-a-dia",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "escribir-correos-cartas-cv",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "escritura-creativa",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "mates-y-deberes",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "ciencia-e-historia",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "programar",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "crear-web-o-app",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "crear-imagenes",
       "gratis": 0,
-      "pagando": 0
+      "pagando": 4
     },
     {
       "tarea": "retocar-fotos",
       "gratis": 0,
-      "pagando": 0
+      "pagando": 4
     },
     {
       "tarea": "crear-videos",
       "gratis": 0,
-      "pagando": 0
+      "pagando": 4
     },
     {
       "tarea": "leer-pdfs-y-documentos",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 1,
+      "pagando": 6
     },
     {
       "tarea": "entender-fotos-y-capturas",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 5,
+      "pagando": 8
     },
     {
       "tarea": "buscar-en-internet",
       "gratis": 0,
-      "pagando": 0
+      "pagando": 5
     },
     {
       "tarea": "traducir-e-idiomas",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "trabajo-y-negocio",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "papeles-y-tramites",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "temas-de-salud",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     },
     {
       "tarea": "ocio-deportes-cine-musica",
-      "gratis": 0,
-      "pagando": 0
+      "gratis": 6,
+      "pagando": 8
     }
   ],
   "build": {
@@ -139,9 +141,9 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "ojo",
-      "texto": "LMArena no se publica: undefined",
+      "fecha": "2026-12-04T06:09",
+      "nivel": "info",
+      "texto": "LMArena cambió 1 de 4736 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
       "tipo": "fuente",
       "confirmado": false,
@@ -149,87 +151,17 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-03T13:11",
+      "fecha": "2026-12-04T06:09",
       "nivel": "info",
-      "texto": "models-gratis: «GPT-5.6 Luna» no existe en LMArena; no se usará en las notas.",
+      "texto": "ChatGPT: el modelo de pago «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "chatgpt",
       "tipo": "modelo",
       "confirmado": false,
-      "fuente": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "cita": null
     },
     {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "models-gratis: «Gemini 3.5 Flash-Lite» no existe en LMArena; no se usará en las notas.",
-      "slug": "gemini",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://support.google.com/gemini/answer/17004136",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "models-gratis: «Claude Sonnet 5.5» no existe en LMArena; no se usará en las notas.",
-      "slug": "claude",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "models-gratis: «DeepSeek V4.1 Flash» no existe en LMArena; no se usará en las notas.",
-      "slug": "deepseek",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "models-gratis: «Mistral Medium 3.5» no existe en LMArena; no se usará en las notas.",
-      "slug": "mistral",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "models-gratis: «Kimi K3.1 Pro» no existe en LMArena; no se usará en las notas.",
-      "slug": "kimi",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "ChatGPT: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
-      "slug": "chatgpt",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "Claude: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
-      "slug": "claude",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
+      "fecha": "2026-12-04T06:09",
       "nivel": "info",
       "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
@@ -239,37 +171,27 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-03T13:11",
+      "fecha": "2026-12-04T06:09",
       "nivel": "info",
-      "texto": "DeepSeek: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "texto": "DeepSeek: el modelo de pago «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
       "tipo": "modelo",
       "confirmado": false,
-      "fuente": null,
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "cita": null
     },
     {
-      "fecha": "2026-12-03T13:11",
+      "fecha": "2026-12-04T06:09",
       "nivel": "info",
-      "texto": "Gemini: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
-      "slug": "gemini",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "Grok: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
+      "texto": "Grok: el modelo de pago «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
       "tipo": "modelo",
       "confirmado": false,
-      "fuente": null,
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "cita": null
     },
     {
-      "fecha": "2026-12-03T13:11",
+      "fecha": "2026-12-04T06:09",
       "nivel": "info",
       "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "kimi",
@@ -277,37 +199,7 @@
       "confirmado": false,
       "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
       "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "Kimi: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
-      "slug": "kimi",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "Mistral Vibe: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
-      "slug": "mistral",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-03T13:11",
-      "nivel": "info",
-      "texto": "Qwen: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.",
-      "slug": "qwen",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
     }
   ],
-  "duracion_seg": 104
+  "duracion_seg": 5
 }
