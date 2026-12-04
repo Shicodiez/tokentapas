@@ -4,9 +4,9 @@
     "nombre": "Explorador",
     "que": "Recoge los rankings públicos (LMArena, Epoch AI, OpenRouter y models.dev) y los anuncios de los RSS oficiales sobre qué modelo usa cada plan.",
     "estado": "ok",
-    "ultima": "2026-12-03T09:18",
+    "ultima": "2026-12-04T06:08",
     "proxima": "2026-12-04T06:10",
-    "resumen": "LMArena sin datos, Epoch 6 pruebas, OpenRouter 50 modelos, models.dev 5 modelos, 1 apps con modelo confirmado.",
+    "resumen": "LMArena 30 categorías, Epoch 6 pruebas, OpenRouter 50 modelos, models.dev 26 modelos, 1 apps con modelo confirmado.",
     "avisos": [
       {
         "fecha": "2026-12-01T08:57",
@@ -26,6 +26,26 @@
         "tipo": "licencia",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:08",
+        "nivel": "ojo",
+        "texto": "Petición rechazada (redireccion): la redirección no está permitida: la ruta no está permitida en blog.google (solo: /products/gemini/rss/, /rss/) (blog.google).",
+        "slug": null,
+        "tipo": "dominio",
+        "confirmado": false,
+        "fuente": "https://blog.google/products-and-platforms/products/gemini/rss/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-04T06:08",
+        "nivel": "ojo",
+        "texto": "Petición rechazada (redireccion): la redirección no está permitida: la ruta no está permitida en mistral.ai (solo: /rss.xml, /rss) (mistral.ai).",
+        "slug": null,
+        "tipo": "dominio",
+        "confirmado": false,
+        "fuente": "https://mistral.ai/news/rss",
         "cita": null
       }
     ]
