@@ -21,6 +21,7 @@ import { abrir as abrirPagina, recolectarGithub, recolectarRss } from './lib/not
 import { generarGuias } from './lib/guias.mjs';
 import { candidatoUtil, ordenarCandidatos } from './lib/ranking.mjs';
 import { ejecutarTrucos } from './lib/trucos.mjs';
+import { ejecutarTrucosGente } from './lib/trucos-gente.mjs';
 import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
 import {
   anadirUsada,
@@ -73,6 +74,7 @@ const solo = (valorArg('solo') ?? process.env.IA_SOLO ?? process.env.REDACTOR_SO
 const maxBruto = Number.parseInt(valorArg('max') ?? process.env.REDACTOR_MAX ?? '3', 10);
 const maxDiario = Number.isFinite(maxBruto) ? Math.max(0, Math.min(3, maxBruto)) : 3;
 const sinTrucos = args.includes('--sin-trucos') || process.env.REDACTOR_SIN_TRUCOS === '1';
+const sinTrucosGente = args.includes('--sin-trucos-gente') || process.env.REDACTOR_SIN_TRUCOS_GENTE === '1';
 const trucosSolo = (valorArg('trucos-solo') ?? process.env.REDACTOR_TRUCOS_SOLO ?? solo ?? '').trim();
 const trucoUrl = (valorArg('truco-url') ?? process.env.REDACTOR_TRUCO_URL ?? '').trim() || null;
 const trucoIa = (valorArg('truco-ia') ?? process.env.REDACTOR_TRUCO_IA ?? '').trim() || null;
@@ -126,6 +128,7 @@ function registroBase(hoy) {
     borradores: [],
     descartados: [],
     trucos: null,
+    trucos_gente: null,
     guias: null,
     avisos: [],
     snapshot: { anterior: null, guardado: false, fecha: hoy },
@@ -215,6 +218,34 @@ function aplicarTrucos(registro, resultado) {
   if (resultado.estado === 'fallo') registro.estado = 'fallo';
 }
 
+async function correrTrucosGente({ hoy }) {
+  if (sinTrucosGente) return null;
+  return ejecutarTrucosGente({ raiz: RAIZ, hoy });
+}
+
+function aplicarTrucosGente(registro, resultado) {
+  if (!resultado) return [];
+  registro.trucos_gente = resultado.registro;
+  for (const aviso of resultado.registro?.avisos ?? []) {
+    if (typeof aviso === 'string') registro.avisos.push(aviso);
+  }
+  if (resultado.texto) registro.resumen = `${registro.resumen} ${resultado.texto}`.trim();
+  if (resultado.estado === 'fallo') registro.estado = 'fallo';
+  if (resultado.avisoControl) {
+    return [{
+      fecha: fechaHoraMadrid(),
+      nivel: resultado.avisoControl.nivel ?? 'ojo',
+      texto: resultado.avisoControl.texto,
+      slug: null,
+      tipo: resultado.avisoControl.tipo ?? 'trucos-gente',
+      confirmado: false,
+      fuente: resultado.avisoControl.fuente ?? null,
+      cita: null,
+    }];
+  }
+  return [];
+}
+
 function resumenDe({ fuentesRevisadas, cambios, borradores, maxDiario }) {
   const partes = [];
   if (fuentesRevisadas.length > 0) {
@@ -290,6 +321,8 @@ async function main() {
     }
     const trucos = await correrTrucos({ hoy, ias, fuentes });
     aplicarTrucos(registro, trucos);
+    const trucosGente = await correrTrucosGente({ hoy });
+    const avisosGente = aplicarTrucosGente(registro, trucosGente);
     try {
       registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
     } catch (error) {
@@ -298,7 +331,7 @@ async function main() {
     registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
     await escribirJson(FICHERO_REGISTRO, registro);
     if (actualizarPanel) {
-      await actualizarControl(registro.resumen, registro.estado, trucos?.avisosControl ?? []);
+      await actualizarControl(registro.resumen, registro.estado, [...(trucos?.avisosControl ?? []), ...avisosGente]);
     }
     console.log(`[redactor] ${registro.resumen}`);
     return registro.estado === 'ok' ? 0 : 1;
@@ -461,6 +494,8 @@ async function main() {
   }
 
   const trucos = await correrTrucos({ hoy, ias, fuentes });
+  const trucosGente = await correrTrucosGente({ hoy });
+  const avisosGente = aplicarTrucosGente(registro, trucosGente);
   try {
     registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
   } catch (error) {
@@ -497,7 +532,7 @@ async function main() {
 
   await escribirJson(FICHERO_REGISTRO, registro);
   if (actualizarPanel) {
-    await actualizarControl(registro.resumen, registro.estado, trucos?.avisosControl ?? []);
+    await actualizarControl(registro.resumen, registro.estado, [...(trucos?.avisosControl ?? []), ...avisosGente]);
   }
 
   console.log(`[redactor] ${registro.resumen} (${registro.duracion_seg} s)`);

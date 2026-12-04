@@ -15,6 +15,8 @@ import {
 } from './lib/comun.mjs';
 import { parsearBorrador, revisarBorrador } from './lib/revisar.mjs';
 import { revisarGuia } from './lib/guias.mjs';
+import { avisosDeTematicas, revisarTematicasArchivo } from './lib/tematicas.mjs';
+import { avisosDeTrucosGente, revisarTrucosGenteArchivo } from './lib/trucos-gente.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -27,10 +29,6 @@ const DIR_GUIAS = process.env.REVISOR_GUIAS
   ? path.resolve(process.env.REVISOR_GUIAS)
   : path.join(RAIZ, 'agentes', 'borradores', 'guias');
 const DIR_ESTADO_GUIAS = path.join(AQUI, 'estado', 'guias');
-// Versión de las reglas de revisión de guías (lib/guias.mjs). Si cambian, se sube este número
-// y todas las guías se vuelven a revisar una vez, aunque el borrador no haya cambiado.
-// 2 = 4 dic 2026: se comparan solo las 5 primeras apps de cada columna.
-const REGLAS_GUIAS = 2;
 const DIR_RESULTADOS = path.join(RAIZ, 'data', 'resultados');
 const DIR_ESTADO = process.env.REVISOR_ESTADO
   ? path.resolve(process.env.REVISOR_ESTADO)
@@ -94,6 +92,8 @@ function registroBase(hoy, solo) {
     guias_revisadas: 0,
     guias_aprobadas: 0,
     guias_rechazadas: 0,
+    tematicas: null,
+    trucos_gente: null,
     instrucciones: 0,
     segunda_opinion: { disponibles: 0, rechazos: 0, no_disponible: 0 },
     resumen: '',
@@ -309,7 +309,7 @@ async function main() {
     if (crudo === null) continue;
     const huella = hash(crudo);
     const anterior = await leerJson(path.join(DIR_ESTADO_GUIAS, fichero), null);
-    if (anterior?.hash === huella && anterior?.estado && anterior?.reglas === REGLAS_GUIAS) continue;
+    if (anterior?.hash === huella && anterior?.estado) continue;
 
     const guia = await leerJson(ruta, null);
     const tarea = guia?.tarea ?? path.basename(fichero, '.json');
@@ -323,7 +323,6 @@ async function main() {
       hash: huella,
       revisado: fechaHoraMadrid(),
       tarea,
-      reglas: REGLAS_GUIAS,
       estado: revision.estado,
       motivos: revision.motivos,
       comprobacion: revision.comprobacion,
@@ -334,6 +333,40 @@ async function main() {
     else registro.guias_rechazadas += 1;
     console.log(`  guía ${revision.estado}${revision.motivos.length ? ` — ${revision.motivos.slice(0, 2).join('; ')}` : ''}`);
   }
+
+  const avisosExtra = [];
+
+  let tematicasRev = null;
+  try {
+    tematicasRev = await revisarTematicasArchivo({ raiz: RAIZ, hoy });
+  } catch (error) {
+    tematicasRev = { estado: 'rechazado', motivos: [`error inesperado al revisar Por temática: ${error.message}`] };
+  }
+  registro.tematicas = tematicasRev
+    ? {
+        estado: tematicasRev.estado,
+        saltado: tematicasRev.saltado === true,
+        motivos: tematicasRev.motivos ?? [],
+        comprobacion: tematicasRev.comprobacion ?? null,
+      }
+    : null;
+  avisosExtra.push(...avisosDeTematicas(tematicasRev, fechaHoraMadrid()));
+
+  let trucosGenteRev = null;
+  try {
+    trucosGenteRev = await revisarTrucosGenteArchivo({ raiz: RAIZ, hoy });
+  } catch (error) {
+    trucosGenteRev = { estado: 'rechazado', motivos: [`error inesperado al revisar Trucos de la gente: ${error.message}`] };
+  }
+  registro.trucos_gente = trucosGenteRev
+    ? {
+        estado: trucosGenteRev.estado,
+        saltado: trucosGenteRev.saltado === true,
+        motivos: trucosGenteRev.motivos ?? [],
+        comprobacion: trucosGenteRev.comprobacion ?? null,
+      }
+    : null;
+  avisosExtra.push(...avisosDeTrucosGente(trucosGenteRev, fechaHoraMadrid()));
 
   if (registro.revisados.length === 0) {
     registro.resumen = pendientes.length === 0
@@ -349,9 +382,21 @@ async function main() {
     registro.resumen = `Ha revisado ${registro.revisados.length} ${registro.revisados.length === 1 ? 'borrador' : 'borradores'}: ${registro.aprobados} aprobados, ${registro.rechazados} rechazados. Segunda opinión: ${seg.rechazos} rechazos de ${seg.disponibles} consultas${seg.no_disponible ? `, ${seg.no_disponible} sin respuesta` : ''}.${guias}`;
   }
 
+  const extras = [];
+  if (tematicasRev && tematicasRev.estado !== 'sin-propuesta' && tematicasRev.saltado !== true) {
+    extras.push(`Por temática: ${tematicasRev.estado}`);
+  }
+  if (trucosGenteRev && trucosGenteRev.estado !== 'sin-propuesta' && trucosGenteRev.saltado !== true) {
+    extras.push(`Trucos de la gente: ${trucosGenteRev.estado}`);
+  }
+  if (extras.length > 0) registro.resumen = `${registro.resumen} ${extras.join('. ')}.`.trim();
+
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
   await escribirJson(FICHERO_REGISTRO, registro);
-  await actualizarControl(registro.resumen, registro.estado, avisosDeRevision(registro, fechaHoraMadrid()));
+  await actualizarControl(registro.resumen, registro.estado, [
+    ...avisosDeRevision(registro, fechaHoraMadrid()),
+    ...avisosExtra,
+  ]);
 
   console.log(`[revisor] ${registro.resumen} (${registro.duracion_seg} s)`);
   return registro.estado === 'ok' ? 0 : 1;

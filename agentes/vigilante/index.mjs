@@ -173,7 +173,7 @@ async function main() {
   }
   for (const a of avisosHoy) {
     if (a.tipo === 'datos') {
-      avisos.push(aviso('urgente', a.texto, a.agente, a.tipo));
+      avisos.push(aviso('info', a.texto, a.agente, a.tipo));
     } else if (TIPOS_PRECIO.has(a.tipo)) {
       avisos.push(aviso('info', a.texto, a.agente, a.tipo));
     } else {
@@ -209,6 +209,31 @@ async function main() {
   const trucosHoy = redactor?.fecha_dia === hoy && Array.isArray(redactor?.trucos?.publicados) ? redactor.trucos.publicados : [];
   if (trucosHoy.length > 0) {
     avisos.push(aviso('info', `Truco del día publicado: «${trucosHoy[0].titulo ?? 'sin título'}».`, 'redactor', 'truco'));
+  }
+
+  const despensero = await leerJson(path.join(DIR_REGISTRO, 'despensero.json'), null);
+  if (despensero?.fecha_dia) {
+    const dias = diasEntre(despensero.fecha_dia, hoy);
+    const altas = Array.isArray(despensero.altas) ? despensero.altas.length : 0;
+    const bajas = Array.isArray(despensero.bajas) ? despensero.bajas.length : 0;
+    const cambios = Array.isArray(despensero.cambios) ? despensero.cambios.length : 0;
+    if (dias !== null && dias <= 1 && altas + bajas + cambios > 0) {
+      avisos.push(aviso(
+        'info',
+        `Por temática: ${altas} altas, ${cambios} cambios y ${bajas} bajas.`,
+        'despensero',
+        'tematicas',
+      ));
+    }
+  }
+  const candidatas = await leerJson(path.join(RAIZ, 'control', 'despensero-candidatas.json'), null);
+  if (Array.isArray(candidatas?.candidatas) && candidatas.candidatas.length > 0) {
+    avisos.push(aviso(
+      'info',
+      `Por temática: ${candidatas.candidatas.length} propuestas esperando revisión de la lista blanca.`,
+      'despensero',
+      'tematicas',
+    ));
   }
 
   const ultimaNovedadFecha = await ultimaNovedad();

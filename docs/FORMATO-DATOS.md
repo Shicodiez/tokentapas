@@ -76,13 +76,39 @@ Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias pal
 - Fuentes del Redactor (decisión de Sergio, 30 nov 2026): cambios que detectan los robots, blogs y páginas de novedades oficiales de las 10 compañías y su GitHub oficial. Nada de prensa ni repos de terceros. **Máximo 3 novedades al día.**
 - Mientras no existan el Revisor y el Publicador, el Redactor **no escribe en `data/novedades/`**: deja cada novedad, con este mismo formato, en `agentes/borradores/novedades/`.
 
-## 3. `data/tematicas.json` — IAs por temática (solo enlaces)
-Lista de temáticas. Los agentes solo rellenan `herramientas`:
+## 3. `data/tematicas.json` — IAs por temática
+Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despensero) y el Publicador escribe el archivo si la web compila:
 ```json
-{ "nombre": "Suno", "url": "https://suno.com", "frase": "Crea canciones con letra y voz a partir de una descripción.", "precio": "gratis con límites" }
+[
+  {
+    "slug": "musica",
+    "nombre": "Música",
+    "emoji": "🎵",
+    "herramientas": [
+      {
+        "nombre": "Suno",
+        "url": "https://suno.com",
+        "frase": "Crea canciones con letra y voz a partir de una descripción.",
+        "precio": "gratis con límites",
+        "fuente_precio": "https://suno.com/pricing",
+        "cita": "The Free plan includes 50 credits per month",
+        "alta": "2026-12-05",
+        "comprobado": "2026-12-05"
+      }
+    ]
+  }
+]
 ```
-`precio` solo puede ser: `"gratis"`, `"gratis con límites"` o `"de pago"`.
-No añadir temáticas nuevas ni cambiar `slug` sin permiso de Sergio.
+- `precio` solo puede ser: `"gratis"`, `"gratis con límites"` o `"de pago"`.
+- `frase`: una sola frase en castellano sencillo, de 20 palabras como mucho, con palabras propias. Sin cifras de precio y sin nombrar países, regiones ni ciudades.
+- `fuente_precio`: página oficial de precios de la propia herramienta (mismo sitio que `url`).
+- `cita`: 4-25 palabras literales de `fuente_precio` que demuestren la etiqueta. Sin puntos suspensivos.
+- `alta`: fecha `AAAA-MM-DD` del día en que entró. `comprobado`: última comprobación. Los dos los pone el código, nunca la IA.
+- **Regla de exclusividad (Sergio, 4 dic 2026):** solo entran herramientas pensadas exclusivamente para esa temática. No entran chats generales, las 10 IAs de la carta ni suites que hacen de todo. Si hay duda, no entra: se deja como propuesta en `control/`.
+- **Máximo 3 altas al día.** No se repite una herramienta por su dominio oficial.
+- Las herramientas con más de 30 días sin `comprobado` se revisan por turnos. Una baja solo se acepta tras **dos comprobaciones seguidas** en las que la web ya no existe (dos fechas distintas), y el Revisor lo comprueba.
+- **Nunca** se añaden temáticas nuevas ni se cambia `slug`, `nombre` o `emoji` sin permiso de Sergio.
+- El flujo es: Despensero → `agentes/borradores/tematicas.json` (+ `tematicas-detalle.json`) → Revisor → `agentes/revisor/estado/tematicas.json` → Publicador → `data/tematicas.json`.
 
 ## 4. `data/tapa-del-dia.json` — La tapa del día (portada)
 Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, un uso curioso, una función recién salida que merece la pena probar… No vale repetir una ya servida (guardar las anteriores en `data/tapas-servidas.json` para no repetir), ni algo de relleno o un simple cambio de precio.
@@ -324,6 +350,34 @@ Campo nuevo, sin borrar los campos antiguos de precios:
 ```
 - Array por fecha, **solo cuando cambia algo**. Lo escribe el Archivista.
 - El histórico antiguo de precios (`data/historico/<slug>.json`) se deja como está y ya no se actualiza.
+
+## 15. `data/trucos-gente.json` — «Trucos de la gente»
+Un array con los trucos publicados, del más nuevo al más viejo. Máximo 30 a la vez. Fuente: **prompts.chat** (`f/awesome-chatgpt-prompts`), prompts en **dominio público (CC0 1.0 Universal)**.
+```json
+[
+  {
+    "fecha": "2026-12-05",
+    "titulo": "Escribe un correo difícil sin ponerte nervioso",
+    "para_que": "Sirve para pedir algo incómodo por escrito sin sonar brusco.",
+    "prompt": "Actúa como un compañero de trabajo...",
+    "como_usarlo": "Copia el prompt, cambia lo que va entre corchetes y pégalo en tu IA.",
+    "autor": null,
+    "nombre_original": "Write a letter",
+    "url_original": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+    "licencia": "dominio público (CC0 1.0 Universal)"
+  }
+]
+```
+- `titulo`: 10-100 caracteres. `para_que`: una frase de 4-30 palabras. `como_usarlo`: 5-45 palabras.
+- `prompt`: la traducción al castellano del prompt original, sin cambiar lo que hace. Puede llevar huecos entre corchetes.
+- `autor`: nombre si el original lo trae; si no, `null`.
+- `nombre_original`: el nombre del prompt original en el repositorio (`act`), para poder citarlo.
+- `url_original`: el archivo `prompts.csv` del repositorio (todos los prompts están ahí).
+- `licencia`: siempre `"dominio público (CC0 1.0 Universal)"`.
+- Cada pasada se vuelve a comprobar en el README del repositorio que los prompts siguen siendo CC0. Si cambia o no se puede leer, **no se publica nada** y se avisa.
+- Se descartan los prompts técnicos o de programadores, los de médico, abogado o asesor financiero, los que imitan a personas reales, el contenido sexual o violento, los que buscan saltarse normas y los que no se entienden fuera de su contexto.
+- Flujo: Redactor → `agentes/borradores/trucos-gente/propuesta.json` → Revisor → `agentes/revisor/estado/trucos-gente.json` → Publicador → `data/trucos-gente.json`.
+- Los usados se guardan en `agentes/redactor/estado/trucos-gente-usados.json` para no repetir.
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).

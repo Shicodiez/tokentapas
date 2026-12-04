@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-04",
   "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre.",
   "destinos": [
     {
@@ -80,6 +80,141 @@
       "host": "qwenlm.github.io",
       "motivo": "RSS/Atom oficial del blog de Qwen (hecho para programas). Solo el feed, no páginas.",
       "rutas": ["/blog/index.xml", "/blog/feed.xml"]
+    },
+    {
+      "host": "techcrunch.com",
+      "motivo": "RSS público de la sección de IA de TechCrunch. Solo se usa título y enlace para proponer candidatas; nunca se abre ni se copia el artículo.",
+      "rutas": ["/category/artificial-intelligence/feed/"]
+    },
+    {
+      "host": "theverge.com",
+      "motivo": "RSS público de la sección de IA de The Verge. Solo se usa título y enlace para proponer candidatas; nunca se abre ni se copia el artículo.",
+      "rutas": ["/rss/ai-artificial-intelligence/index.xml"]
+    },
+    {
+      "host": "feeds.arstechnica.com",
+      "motivo": "RSS público de Technology Lab de Ars Technica. Solo se usa título y enlace para proponer candidatas; nunca se abre ni se copia el artículo.",
+      "rutas": ["/arstechnica/technology-lab"]
+    },
+    {
+      "host": "raw.githubusercontent.com",
+      "motivo": "Descarga directa del prompts.csv de prompts.chat (f/awesome-chatgpt-prompts), dominio público CC0 1.0.",
+      "rutas": ["/f/awesome-chatgpt-prompts/**"]
+    },
+    {
+      "host": "ideogram.ai",
+      "motivo": "Web oficial y página de precios de Ideogram (Por temática: Imagen).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "leonardo.ai",
+      "motivo": "Web oficial y página de precios de Leonardo.Ai (Por temática: Imagen).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "midjourney.com",
+      "motivo": "Web oficial y página de planes de Midjourney (Por temática: Imagen).",
+      "rutas": ["/", "/plans", "/plans/"]
+    },
+    {
+      "host": "runwayml.com",
+      "motivo": "Web oficial de Runway; redirige a runway.com para los precios.",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "runway.com",
+      "motivo": "Web oficial y página de precios de Runway (Por temática: Vídeo).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "lumalabs.ai",
+      "motivo": "Web oficial y página de precios de Luma Dream Machine (Por temática: Vídeo).",
+      "rutas": ["/", "/pricing", "/pricing/", "/dream-machine", "/dream-machine/"]
+    },
+    {
+      "host": "pika.art",
+      "motivo": "Web oficial y página de precios de Pika (Por temática: Vídeo).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "suno.com",
+      "motivo": "Web oficial y página de precios de Suno (Por temática: Música).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "udio.com",
+      "motivo": "Web oficial y página de precios de Udio (Por temática: Música).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "elevenlabs.io",
+      "motivo": "Web oficial y página de precios de ElevenLabs (Por temática: Voz y audio).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "github.com",
+      "motivo": "Página oficial de planes de GitHub Copilot (Por temática: Programación; no es el Copilot de la carta).",
+      "rutas": ["/features/copilot", "/features/copilot/", "/features/copilot/plans", "/features/copilot/plans/"]
+    },
+    {
+      "host": "lovable.dev",
+      "motivo": "Web oficial y página de precios de Lovable (Por temática: Programación).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "gamma.app",
+      "motivo": "Web oficial y página de precios de Gamma (Por temática: Presentaciones).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "napkin.ai",
+      "motivo": "Web oficial y página de precios de Napkin AI (Por temática: Presentaciones).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "perplexity.ai",
+      "motivo": "Web oficial y página del plan Pro de Perplexity (Por temática: Búsqueda).",
+      "rutas": ["/", "/pro", "/pro/"]
+    },
+    {
+      "host": "elicit.com",
+      "motivo": "Web oficial y página de precios de Elicit (Por temática: Búsqueda).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "deepl.com",
+      "motivo": "Web oficial y página de precios de DeepL (Por temática: Otras).",
+      "rutas": ["/", "/pro", "/pro/", "/en/pro", "/en/pro/"]
+    },
+    {
+      "host": "otter.ai",
+      "motivo": "Web oficial y página de precios de Otter.ai (Por temática: Otras).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "remove.bg",
+      "motivo": "Web oficial y página de precios de remove.bg (Por temática: Otras).",
+      "rutas": ["/", "/pricing", "/pricing/"]
+    },
+    {
+      "host": "canva.com",
+      "motivo": "Destino al que remove.bg redirige su página de precios (el servicio pasa a Canva). Solo se lee la página de precios.",
+      "rutas": ["/pricing", "/pricing/"]
+    },
+    {
+      "host": "help.udio.com",
+      "motivo": "Centro de ayuda oficial de Udio: artículo de créditos y límites del plan gratis (Por temática: Música).",
+      "rutas": ["/en/articles/10739134-credits-and-credit-limits"]
+    },
+    {
+      "host": "help.gamma.app",
+      "motivo": "Centro de ayuda oficial de Gamma: artículo de planes y créditos (Por temática: Presentaciones).",
+      "rutas": ["/en/articles/8077107-how-can-i-upgrade-my-gamma-subscription"]
+    },
+    {
+      "host": "docs.github.com",
+      "motivo": "Documentación oficial de GitHub: planes de GitHub Copilot (Por temática: Programación).",
+      "rutas": ["/en/copilot/get-started/plans"]
     }
   ],
   "prohibidos": [

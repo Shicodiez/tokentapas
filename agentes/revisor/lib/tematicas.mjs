@@ -1,0 +1,237 @@
+// El Revisor comprueba la propuesta del Despensero: estructura, citas
+// literales en la página oficial de precios, etiqueta, temática exclusiva,
+// máximo de 3 altas al día y bajas solo tras dos fallos seguidos.
+
+import path from 'node:path';
+import { pedir } from '../../comun/red.mjs';
+import { htmlATexto } from '../../explorador/lib/paginas.mjs';
+import {
+  camposComparables,
+  cambiosEntre,
+  dominio,
+  validarCita,
+  validarHerramienta,
+  validarListaTematicas,
+} from '../../despensero/lib/tematicas.mjs';
+import { pareceListaDeEspera } from '../../despensero/lib/comprobar.mjs';
+import { escribirJson, hash, leerJson } from './comun.mjs';
+import { estable, normalizarTexto } from '../../comun/util.mjs';
+
+export const MAX_ALTAS_DIA = 3;
+
+export function hashTematicas(propuesta, detalle) {
+  return hash(estable({ propuesta, detalle }));
+}
+
+function textoDe(crudo) {
+  const s = String(crudo ?? '');
+  return /<html|<body|<div/i.test(s) ? htmlATexto(s) : s.replace(/\s+/g, ' ').trim();
+}
+
+function copiaDeFuente(texto, fuente, minPalabras = 8) {
+  const palabras = normalizarTexto(texto).split(' ').filter(Boolean);
+  if (palabras.length < minPalabras) return false;
+  const fuenteN = ` ${normalizarTexto(fuente)} `;
+  for (let i = 0; i <= palabras.length - minPalabras; i += 1) {
+    if (fuenteN.includes(` ${palabras.slice(i, i + minPalabras).join(' ')} `)) return true;
+  }
+  return false;
+}
+
+async function abrirPrecios(url, pedirImpl) {
+  const r = await pedirImpl(url, { timeoutMs: 45000 });
+  if (!r?.ok) return { ok: false, motivo: r?.motivo ?? 'la página no ha respondido' };
+  const texto = textoDe(r.texto);
+  if (texto.length < 200) return { ok: false, motivo: 'la página no trae texto suficiente' };
+  return { ok: true, texto };
+}
+
+export async function revisarTematicasArchivo({
+  raiz,
+  hoy,
+  pedirImpl = pedir,
+} = {}) {
+  const rutaPropuesta = path.join(raiz, 'agentes', 'borradores', 'tematicas.json');
+  const rutaDetalle = path.join(raiz, 'agentes', 'borradores', 'tematicas-detalle.json');
+  const rutaEstado = path.join(raiz, 'agentes', 'revisor', 'estado', 'tematicas.json');
+  const rutaActual = path.join(raiz, 'data', 'tematicas.json');
+
+  const propuesta = await leerJson(rutaPropuesta, null);
+  if (!Array.isArray(propuesta)) return { estado: 'sin-propuesta', saltado: true, motivos: [] };
+  const detalle = (await leerJson(rutaDetalle, null)) ?? {};
+  const huella = hashTematicas(propuesta, detalle);
+
+  const anterior = await leerJson(rutaEstado, null);
+  // Una propuesta aprobada no se vuelve a revisar. Una rechazada se reintenta
+  // al día siguiente por si el rechazo fue por un fallo pasajero de red.
+  if (anterior?.hash === huella && anterior?.estado === 'aprobado') {
+    return { estado: anterior.estado, saltado: true, motivos: anterior.motivos ?? [], hash: huella };
+  }
+  if (anterior?.hash === huella && anterior?.estado === 'rechazado' && anterior?.fecha_dia === hoy) {
+    return { estado: anterior.estado, saltado: true, motivos: anterior.motivos ?? [], hash: huella };
+  }
+
+  const actual = (await leerJson(rutaActual, null)) ?? [];
+  const motivos = [];
+  const comprobacion = {
+    citas_comprobadas: 0,
+    altas: 0,
+    bajas: 0,
+    cambios: 0,
+    actualizaciones: 0,
+    max_altas_dia: MAX_ALTAS_DIA,
+  };
+
+  motivos.push(...validarListaTematicas(propuesta, { actual }));
+  const cambios = cambiosEntre(actual, propuesta);
+  comprobacion.altas = cambios.altas.length;
+  comprobacion.bajas = cambios.bajas.length;
+  comprobacion.cambios = cambios.cambios.length;
+  comprobacion.actualizaciones = cambios.actualizaciones.length;
+
+  const detalleAltas = Array.isArray(detalle.altas) ? detalle.altas : [];
+  const detalleBajas = Array.isArray(detalle.bajas) ? detalle.bajas : [];
+  const detalleCambios = Array.isArray(detalle.cambios) ? detalle.cambios : [];
+  const detalleActualizaciones = Array.isArray(detalle.actualizaciones) ? detalle.actualizaciones : [];
+  const actualizacionesDetalle = new Set(detalleActualizaciones.map((a) => a?.dominio).filter(Boolean));
+
+  const altasHoy = detalleAltas.filter((a) => a?.alta === hoy || a?.fecha === hoy).length;
+  if (altasHoy > MAX_ALTAS_DIA) {
+    motivos.push(`hay ${altasHoy} altas de hoy; el máximo es ${MAX_ALTAS_DIA}`);
+  }
+
+  const dominiosDetalleAltas = new Set(detalleAltas.map((a) => a?.dominio).filter(Boolean));
+  for (const alta of cambios.altas) {
+    if (!dominiosDetalleAltas.has(alta.dominio)) {
+      motivos.push(`el alta de ${alta.dominio} no viene explicada en el detalle`);
+    }
+  }
+
+  const bajasDetalle = new Map(detalleBajas.map((b) => [b?.dominio, b]));
+  for (const baja of cambios.bajas) {
+    const info = bajasDetalle.get(baja.dominio);
+    if (!info) {
+      motivos.push(`desaparece ${baja.dominio} sin aviso de baja en el detalle`);
+      continue;
+    }
+    const fallos = Number(info.fallos ?? 0);
+    const fechas = new Set(Array.isArray(info.fechas) ? info.fechas : []);
+    if (fallos < 2 || fechas.size < 2) {
+      motivos.push(`la baja de ${baja.dominio} no tiene dos comprobaciones seguidas fallidas`);
+    }
+  }
+
+  const cambiosDetalle = new Set(detalleCambios.map((c) => c?.dominio).filter(Boolean));
+  const temas = propuesta.map((t) => ({ slug: t.slug, nombre: t.nombre }));
+
+  for (const alta of cambios.altas) {
+    const r = validarHerramienta({ ...alta.herramienta, tema: alta.tema }, { temas, exigirCita: true, esNueva: true });
+    motivos.push(...r.errores.map((e) => `${alta.dominio}: ${e}`));
+    if (r.errores.length > 0) continue;
+    const abierto = await abrirPrecios(alta.herramienta.fuente_precio, pedirImpl);
+    if (!abierto.ok) {
+      motivos.push(`${alta.dominio}: no se ha podido abrir la página de precios (${abierto.motivo})`);
+      continue;
+    }
+    if (pareceListaDeEspera(abierto.texto)) {
+      motivos.push(`${alta.dominio}: la página habla de lista de espera`);
+      continue;
+    }
+    const citas = validarCita(alta.herramienta.cita, {
+      etiqueta: alta.herramienta.precio,
+      texto: abierto.texto,
+    });
+    if (citas.length > 0) motivos.push(...citas.map((e) => `${alta.dominio}: ${e}`));
+    else comprobacion.citas_comprobadas += 1;
+    if (copiaDeFuente(alta.herramienta.frase, abierto.texto)) {
+      motivos.push(`${alta.dominio}: la frase copia un trozo de la página; hay que escribirla con otras palabras`);
+    }
+  }
+
+  for (const actualizacion of cambios.actualizaciones) {
+    if (!actualizacionesDetalle.has(actualizacion.dominio)) {
+      motivos.push(`la puesta al día de ${actualizacion.dominio} no viene explicada en el detalle`);
+    }
+    if (camposComparables(actualizacion.antes) !== camposComparables(actualizacion.despues)) {
+      motivos.push(`la puesta al día de ${actualizacion.dominio} cambia algo más que la fecha de comprobación`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(actualizacion.despues.comprobado ?? ''))) {
+      motivos.push(`${actualizacion.dominio}: la fecha de comprobación no es válida`);
+    }
+  }
+
+  for (const cambio of cambios.cambios) {
+    const h = cambio.despues;
+    const fraseCambia = cambio.antes?.frase !== h.frase;
+    const r = validarHerramienta(
+      { ...h, tema: cambio.tema },
+      { temas, exigirCita: true, esNueva: false, leniente: !fraseCambia },
+    );
+    motivos.push(...r.errores.map((e) => `${cambio.dominio}: ${e}`));
+    if (r.errores.length > 0) continue;
+    if (!cambiosDetalle.has(cambio.dominio) && h.precio !== cambio.antes?.precio) {
+      motivos.push(`el cambio de etiqueta de ${cambio.dominio} no viene explicado en el detalle`);
+    }
+    if (!h.cita) {
+      motivos.push(`${cambio.dominio}: un cambio de etiqueta necesita cita nueva`);
+      continue;
+    }
+    const abierto = await abrirPrecios(h.fuente_precio, pedirImpl);
+    if (!abierto.ok) {
+      motivos.push(`${cambio.dominio}: no se ha podido abrir la página de precios (${abierto.motivo})`);
+      continue;
+    }
+    const citas = validarCita(h.cita, { etiqueta: h.precio, texto: abierto.texto });
+    if (citas.length > 0) motivos.push(...citas.map((e) => `${cambio.dominio}: ${e}`));
+    else comprobacion.citas_comprobadas += 1;
+    if (copiaDeFuente(h.frase, abierto.texto)) {
+      motivos.push(`${cambio.dominio}: la frase copia un trozo de la página; hay que escribirla con otras palabras`);
+    }
+  }
+
+  const estado = motivos.length === 0 ? 'aprobado' : 'rechazado';
+  const revision = {
+    agente: 'revisor',
+    version: 1,
+    archivo: 'tematicas.json',
+    hash: huella,
+    revisado: new Date().toISOString(),
+    fecha_dia: hoy,
+    estado,
+    motivos: [...new Set(motivos)],
+    comprobacion,
+    titulo: 'Por temática',
+    fuente: null,
+  };
+  await escribirJson(rutaEstado, revision);
+  return { ...revision, saltado: false, cambios };
+}
+
+export function avisosDeTematicas(resultado, fecha) {
+  if (!resultado || resultado.estado === 'sin-propuesta') return [];
+  const avisos = [];
+  if (resultado.estado === 'aprobado') {
+    avisos.push({
+      fecha,
+      nivel: 'info',
+      texto: `Revisor: aprobada la propuesta de «Por temática» (${resultado.comprobacion?.altas ?? 0} altas, ${resultado.comprobacion?.cambios ?? 0} cambios, ${resultado.comprobacion?.bajas ?? 0} bajas, ${resultado.comprobacion?.actualizaciones ?? 0} fechas al día).`,
+      slug: null,
+      tipo: 'tematicas',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    });
+  } else {
+    avisos.push({
+      fecha,
+      nivel: 'ojo',
+      texto: `Revisor: rechazada la propuesta de «Por temática»: ${(resultado.motivos ?? []).slice(0, 2).join('; ')}`,
+      slug: null,
+      tipo: 'tematicas',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    });
+  }
+  return avisos;
+}
