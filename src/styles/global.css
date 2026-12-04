@@ -401,3 +401,12 @@ td.num,th.num{text-align:right}
 .cd.despues .cd-etiqueta{color:var(--oliva-claro)}
 .cd-porque{margin:10px 0 0;color:#D9C8B2}
 .escuela .aviso-fijo{max-width:none}
+.ia-memoria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:8px}
+.ia-mem{padding:16px 18px;border-radius:14px;background:rgba(245,233,216,.05);border:1px solid var(--linea)}
+.ia-mem.confirmar{border-style:dashed}
+.ia-mem h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:1.35rem}
+.ia-mem h3 a{color:var(--crema);text-decoration:none}.ia-mem h3 a:hover{color:var(--ambar-claro);text-decoration:underline}
+.ia-mem dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.ia-mem dt{font-weight:700;color:var(--ambar);font-size:.92rem;padding-top:2px}
+.ia-mem dd{margin:0;line-height:1.45}
+@media (max-width:520px){.ia-mem dl{grid-template-columns:1fr}.ia-mem dt{padding-top:6px}}

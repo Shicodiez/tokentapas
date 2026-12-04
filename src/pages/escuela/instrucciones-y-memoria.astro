@@ -1,0 +1,197 @@
+---
+// Escuela, clase 2: instrucciones personalizadas y memoria (escrita por Claude, 4 dic 2026).
+// Regla de la escuela: cada dato de una IA concreta sale de su ayuda o documentación oficial, con enlace y fecha.
+// Si no está claro en una fuente oficial: «por confirmar».
+import Base from '../../layouts/Base.astro';
+import { lecciones } from '../../lib/escuela';
+
+const COMPROBADO = '4 de diciembre de 2026';
+
+const plantilla = `Sobre mí:
+- Me llamo [nombre] y vivo en [ciudad / país].
+- Trabajo de [oficio] / estudio [qué].
+- Uso la IA sobre todo para [para qué].
+
+Cómo quiero las respuestas:
+- En español sencillo, sin palabras técnicas.
+- Cortas y al grano; si hay pasos, numerados.
+- Si no estás seguro de algo, dímelo.
+- Si te falta información, pregúntame antes de responder.`;
+
+interface Ia { nombre: string; slug: string; instrucciones: string; memoria: string; donde: string; borrar: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+
+const ias: Ia[] = [
+  { nombre: 'ChatGPT', slug: 'chatgpt',
+    instrucciones: 'Sí: «Instrucciones personalizadas» (qué debe saber de ti y cómo quieres que responda).',
+    memoria: 'Sí, también en el plan gratis: recuerda lo que le pides y aprende de tus chats anteriores.',
+    donde: 'Ajustes → Personalización → Memoria. También puedes preguntarle «¿qué recuerdas de mí?».',
+    borrar: 'Desde la misma pantalla de Memoria, o diciéndole que lo olvide. Ojo: borrar un chat no borra lo que recordó de él; hay que borrar el recuerdo. Para hablar sin que recuerde nada, usa un «Chat temporal».',
+    fuentes: [
+      { txt: 'Ayuda de OpenAI: preguntas frecuentes sobre la memoria', url: 'https://help.openai.com/en/articles/8590148' },
+      { txt: 'OpenAI: la memoria llega al plan gratis', url: 'https://openai.com/index/memory-and-new-controls-for-chatgpt/' },
+    ] },
+  { nombre: 'Claude', slug: 'claude',
+    instrucciones: 'Sí: «Instrucciones» en tus ajustes, para todas tus conversaciones. Además hay «estilos» (formal, conciso, explicativo…).',
+    memoria: 'Sí, y viene activada por defecto en los planes Free, Pro y Max.',
+    donde: 'Ajustes (pulsa tus iniciales, abajo a la izquierda). Las instrucciones están en el apartado de tu perfil; la memoria, en sus propios ajustes.',
+    borrar: 'Puedes desactivar la memoria o restablecerla (no se puede deshacer). Para una conversación que no se recuerde, usa el «chat de incógnito», disponible en todos los planes.',
+    fuentes: [
+      { txt: 'Ayuda de Claude: búsqueda de chats y memoria', url: 'https://support.claude.com/en/articles/11817273' },
+      { txt: 'Ayuda de Claude: funciones de personalización', url: 'https://support.claude.com/en/articles/10185728' },
+    ] },
+  { nombre: 'Gemini', slug: 'gemini',
+    instrucciones: 'Sí: «Instrucciones para Gemini», que se aplican a todas tus conversaciones.',
+    memoria: 'Sí: puede recordar tus chats anteriores. Google avisa de que estas funciones aún no están disponibles para todo el mundo y que necesitas una cuenta de Google personal (no de trabajo ni del colegio).',
+    donde: 'En gemini.google.com: Configuración y ayuda → Inteligencia personalizada → Instrucciones para Gemini. La memoria se enciende o apaga en Inteligencia personalizada → Memoria.',
+    borrar: 'Cada instrucción tiene su menú «Más» → Editar o Eliminar. La memoria se apaga con su interruptor.',
+    fuentes: [
+      { txt: 'Ayuda de Gemini: personalizar las respuestas con tus instrucciones', url: 'https://support.google.com/gemini/answer/16598625?hl=es' },
+      { txt: 'Ayuda de Gemini: memoria de tus chats anteriores', url: 'https://support.google.com/gemini/answer/16598469' },
+      { txt: 'Ayuda de Gemini: personalización (requisitos)', url: 'https://support.google.com/gemini/answer/15637730' },
+    ] },
+  { nombre: 'Copilot', slug: 'copilot',
+    instrucciones: 'Por confirmar en la versión gratuita para particulares (sí existe en la versión de empresa).',
+    memoria: 'Sí: recuerda cosas como tus temas favoritos o tus objetivos. Si la personalización está disponible para ti, viene activada.',
+    donde: 'En copilot.com o en la app: tu foto de perfil → tu nombre → Memoria → Personalización y memoria.',
+    borrar: 'Desde Ajustes → Personalización → «Administrar», uno a uno o con «Eliminar todos los recuerdos». También puedes decirle «Olvida que…». Ojo: apagar la memoria no borra lo que ya guardó.',
+    fuentes: [
+      { txt: 'Ayuda de Microsoft: controles de privacidad de Copilot', url: 'https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls' },
+      { txt: 'Ayuda de Microsoft: privacidad y memoria en Copilot', url: 'https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls' },
+    ] },
+  { nombre: 'Grok', slug: 'grok', confirmar: true,
+    instrucciones: 'Por confirmar.',
+    memoria: 'Grok anunció una memoria en 2025, pero no hemos encontrado en su ayuda oficial cómo funciona hoy ni si está disponible en todos los países.',
+    donde: 'Por confirmar (busca en Ajustes algo como «Controles de datos»).',
+    borrar: 'Por confirmar.',
+    fuentes: [{ txt: 'Preguntas frecuentes oficiales de xAI', url: 'https://x.ai/legal/faq' }] },
+  { nombre: 'DeepSeek', slug: 'deepseek', confirmar: true,
+    instrucciones: 'Por confirmar: no hemos encontrado esta función en su web oficial.',
+    memoria: 'Por confirmar: no hemos encontrado una función de memoria en su web oficial. Cada chat nuevo empieza de cero, así que pega tus «instrucciones» al principio de cada conversación.',
+    donde: '—',
+    borrar: 'Tus chats se borran desde el historial.',
+    fuentes: [] },
+  { nombre: 'Mistral Vibe', slug: 'mistral',
+    instrucciones: 'Por confirmar en el chat.',
+    memoria: 'Sí: «Memorias» (en pruebas). En el modo de trabajo «Work» la sustituye una «Base de conocimiento» que puedes revisar y editar.',
+    donde: 'Menú Inteligencia → Memorias → los tres puntos → interruptor «Memorias en Vibe».',
+    borrar: '«Borrar todas las memorias» (no se puede deshacer) o pídele «Olvida que…». Apagar las memorias no las borra.',
+    fuentes: [
+      { txt: 'Documentación de Mistral: Memorias', url: 'https://docs.mistral.ai/vibe/chat-legacy/memories' },
+      { txt: 'Ayuda de Mistral: qué son las Memorias', url: 'https://help.mistral.ai/en/articles/396497-how-do-you-handle-my-data-when-using-the-memories-feature' },
+    ] },
+  { nombre: 'Meta AI', slug: 'meta-ai',
+    instrucciones: 'Por confirmar.',
+    memoria: 'Sí, en la app de Meta AI y en meta.ai: puede recordar detalles sobre ti. Meta avisa de que no está disponible en todas partes.',
+    donde: 'App de Meta AI: tu foto de perfil (arriba a la derecha) → Memoria.',
+    borrar: 'Desliza a la izquierda para borrar un detalle, o «Administrar» para borrar varios. También puedes decirle «Olvida que…».',
+    fuentes: [{ txt: 'Ayuda de Meta: borrar lo que Meta AI recuerda de ti', url: 'https://www.meta.com/help/artificial-intelligence/1152856459900216/' }] },
+  { nombre: 'Qwen', slug: 'qwen', confirmar: true,
+    instrucciones: 'Por confirmar.',
+    memoria: 'Qwen anunció una «memoria del chat» en octubre de 2025, pero no hemos encontrado en su ayuda oficial cómo se usa hoy.',
+    donde: 'Por confirmar.',
+    borrar: 'Por confirmar.',
+    fuentes: [] },
+  { nombre: 'Kimi', slug: 'kimi',
+    instrucciones: 'Sí: se escriben dentro de la memoria (antes se llamaban «Instrucciones de memoria»).',
+    memoria: 'Sí: recuerda lo que le cuentas y tus chats anteriores. La versión nueva llega poco a poco desde octubre de 2026, así que puede que aún veas la antigua.',
+    donde: 'Ajustes → Personalización → Memoria del chat. O pregúntale «¿Qué recuerdas de mí?».',
+    borrar: 'Desde los ajustes, o diciéndole «Olvida que…» o «Borra todos los recuerdos».',
+    fuentes: [{ txt: 'Ayuda de Kimi: espacio de memoria', url: 'https://www.kimi.com/en/help/features/memory-space' }] },
+];
+
+const siguientes = lecciones.slice(2, 6);
+---
+<Base titulo="Instrucciones personalizadas y memoria en ChatGPT, Gemini, Claude y más" descripcion="Cómo decirle a tu IA quién eres y cómo quieres las respuestas, qué recuerda de ti y cómo borrarlo. IA por IA, con enlaces a su ayuda oficial.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 2</p>
+      <p class="antetitulo">Clase 2</p>
+      <h1>Instrucciones y memoria</h1>
+      <p class="intro">Cuéntale a tu IA una sola vez quién eres y cómo te gustan las respuestas, y deja de repetírselo en cada chat. Y de paso, mira qué recuerda de ti y cómo borrarlo.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina escuela">
+    <article class="racion" id="instrucciones">
+      <span class="rotulo">Lo que tú le dices</span>
+      <h2>Instrucciones personalizadas</h2>
+      <p>Es un texto que escribes <strong>una vez</strong> en los ajustes y la IA lo tiene en cuenta en <strong>todas</strong> las conversaciones nuevas. Como decirle al camarero de siempre «lo de siempre».</p>
+      <p>Sirve para dos cosas: contarle quién eres (tu trabajo, tu nivel, para qué la usas) y cómo quieres que te conteste (largo, corto, con listas, sin tecnicismos…).</p>
+    </article>
+
+    <article class="racion" id="memoria">
+      <span class="rotulo">Lo que ella apunta</span>
+      <h2>La memoria</h2>
+      <p>Aquí es la IA la que apunta cosas de ti mientras habláis: que eres vegetariano, que tienes dos hijos, que estás preparando unas oposiciones… Y las usa más adelante.</p>
+      <p>Es cómodo, pero conviene <strong>revisar de vez en cuando qué ha apuntado</strong>, porque a veces guarda cosas que no querías o que ya no son verdad.</p>
+    </article>
+
+    <article class="racion ancha" id="plantilla">
+      <span class="rotulo">Para llevar</span>
+      <h2>Tus instrucciones, listas para copiar</h2>
+      <p>Cambia lo que va entre corchetes y pégalo en el apartado de instrucciones de tu IA (más abajo te decimos dónde está en cada una). No pongas datos privados: con tu oficio y tu ciudad basta.</p>
+      <div class="plantilla">
+        <pre id="texto-plantilla">{plantilla}</pre>
+        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar las instrucciones</button>
+      </div>
+    </article>
+
+    <article class="racion ancha" id="consejos">
+      <span class="rotulo">De la casa</span>
+      <h2>Cuatro consejos</h2>
+      <ul>
+        <li><strong>Pregúntale qué sabe de ti.</strong> «¿Qué recuerdas de mí?» funciona en varias de ellas y te ahorra buscar el menú.</li>
+        <li><strong>Para temas privados, usa el chat temporal o de incógnito</strong> si tu IA lo tiene: esa conversación no se usa para la memoria.</li>
+        <li><strong>Borrar un chat no siempre borra el recuerdo.</strong> En varias IAs hay que borrar también el recuerdo desde los ajustes de memoria.</li>
+        <li><strong>Apagar la memoria no siempre borra lo guardado.</strong> Si quieres empezar de cero, bórrala primero y luego apágala.</li>
+      </ul>
+    </article>
+
+    <article class="racion ancha" id="ia-por-ia">
+      <span class="rotulo">IA por IA</span>
+      <h2>Dónde está en cada una</h2>
+      <p>Los menús cambian a menudo y sus nombres pueden variar según el idioma y la versión de la app. Por eso enlazamos siempre la ayuda oficial. Todo comprobado el {COMPROBADO}.</p>
+      <div class="ia-memoria">
+        {ias.map((i) => (
+          <section class:list={['ia-mem', { confirmar: i.confirmar }]} id={i.slug}>
+            <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
+            <dl>
+              <dt>Instrucciones</dt><dd>{i.instrucciones}</dd>
+              <dt>Memoria</dt><dd>{i.memoria}</dd>
+              <dt>Dónde</dt><dd>{i.donde}</dd>
+              <dt>Cómo borrarlo</dt><dd>{i.borrar}</dd>
+            </dl>
+            {i.fuentes.length > 0 ? (
+              <p class="fuente">Fuente: {i.fuentes.map((f, n) => <>{n > 0 && ' · '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.txt}</a></>)}. Comprobado el {COMPROBADO}.</p>
+            ) : (
+              <p class="fuente">Sin fuente oficial que lo explique (búsqueda del {COMPROBADO}).</p>
+            )}
+          </section>
+        ))}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="siguiente">
+      <span class="rotulo">Y ahora</span>
+      <h2>Sigue aprendiendo</h2>
+      <p>¿Te perdiste la primera clase? Empieza por <a href="/escuela/el-prompt-perfecto/">el prompt perfecto</a>. Las próximas:</p>
+      <ul>
+        {siguientes.map((l) => <li>{l.lista ? <a href={`/escuela/${l.slug}/`}>{l.titulo}</a> : <>{l.titulo} <span class="pendiente">(en el horno)</span></>}</li>)}
+      </ul>
+      <p><a class="boton secundario" href="/escuela/">Ver todas las clases</a></p>
+    </article>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
+        const original = b.textContent;
+        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiadas!'; }
+        catch { b.textContent = 'Selecciónalas y cópialas a mano'; }
+        setTimeout(() => { b.textContent = original; }, 2500);
+      });
+    });
+  </script>
+</Base>

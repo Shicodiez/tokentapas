@@ -5,7 +5,7 @@ export interface LeccionEscuela { slug: string; titulo: string; descripcion: str
 export const lecciones: LeccionEscuela[] = [
   { slug: 'el-prompt-perfecto', titulo: 'El prompt perfecto', lista: true,
     descripcion: 'Cómo pedirle las cosas a una IA para que te entienda a la primera. Con plantilla para copiar.' },
-  { slug: 'instrucciones-y-memoria', titulo: 'Instrucciones personalizadas y memoria', lista: false,
+  { slug: 'instrucciones-y-memoria', titulo: 'Instrucciones personalizadas y memoria', lista: true,
     descripcion: 'Dile una vez quién eres y cómo quieres las respuestas. Y mira qué recuerda de ti.' },
   { slug: 'proyectos', titulo: 'Proyectos y espacios de trabajo', lista: false,
     descripcion: 'Carpetas con tus documentos e instrucciones fijas para no repetirte.' },
