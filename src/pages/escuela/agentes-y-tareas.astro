@@ -1,0 +1,291 @@
+---
+// Escuela, clase 7: agentes y tareas automáticas (escrita por Claude, 4 dic 2026).
+// Regla de la escuela: cada dato de una IA concreta sale de su ayuda o documentación oficial, con enlace y fecha.
+// Si no está claro en una fuente oficial: «por confirmar».
+// Ojo al mantenerla: cambia muy rápido. Revisar sobre todo:
+// ChatGPT (el «modo agente» se retiró y pasó a Work; la búsqueda a fondo no dice qué planes la tienen),
+// Gemini (Gemini Agent no está en el Espacio Económico Europeo, Suiza ni Reino Unido; las tareas programadas llegan poco a poco),
+// Copilot (Deep Research retirada el 18 ago 2026; Copilot Tasks pasa a Copilot Cowork, en vista previa),
+// Mistral (el Chat clásico desaparece y todo pasa a Vibe Work; tareas programadas en vista previa),
+// Meta AI (solo el anuncio del 24 jul 2026, «en algunos mercados»), Grok (la búsqueda a fondo no tiene ayuda oficial) y Qwen.
+import Base from '../../layouts/Base.astro';
+import { lecciones } from '../../lib/escuela';
+
+const COMPROBADO = '4 de diciembre de 2026';
+
+const formas = [
+  { t: 'La búsqueda a fondo', d: 'En inglés, «deep research». Le haces una pregunta difícil y la IA se pasa entre 5 y 30 minutos leyendo decenas de webs. Al final te entrega un informe con las fuentes enlazadas.' },
+  { t: 'Las tareas programadas', d: 'Le dejas un encargo con fecha y hora: «cada lunes a las 8, resúmeme las noticias de mi barrio». La IA lo hace sola y te avisa al móvil o por correo.' },
+  { t: 'El agente que trabaja solo', d: 'Le das un objetivo y la IA decide los pasos: busca, abre webs, usa tus apps y te entrega algo terminado (una hoja, una presentación, un borrador). Tú solo revisas y apruebas.' },
+];
+
+const ejemplos = [
+  { t: 'Comparar antes de comprar', d: '«Compara las 5 lavadoras más vendidas de 8 kg: consumo, ruido, garantía y opiniones. Con enlaces.»' },
+  { t: 'Un resumen que llega solo', d: '«Cada viernes a las 18:00, dime qué planes gratis hay este fin de semana en mi ciudad.»' },
+  { t: 'Vigilar un precio o una fecha', d: '«Avísame cuando salgan las ayudas al alquiler de este año y dime el plazo para pedirlas.»' },
+  { t: 'Un trabajo hecho de principio a fin', d: '«Prepárame un viaje de 3 días a Lisboa con 400 € y ponlo en una tabla con horarios y enlaces.»' },
+];
+
+const plantilla = `Quiero que investigues a fondo: [la pregunta, por ejemplo «qué ayudas hay en 2026 para cambiar las ventanas de casa en Cataluña»].
+
+Para qué lo quiero: [por ejemplo «decidir si las cambio este año»].
+
+Fuentes: prioriza las webs oficiales [del Gobierno, de la Generalitat, del fabricante…]. Si un dato sale solo de un blog o de un foro, dilo.
+
+Lo que quiero al final:
+- Un resumen de 5 líneas arriba del todo.
+- Una tabla con [importe, requisitos, plazo y enlace].
+- Lo que no hayas podido confirmar, aparte y marcado.
+
+Antes de empezar, hazme las preguntas que necesites.`;
+
+interface Ia { nombre: string; slug: string; busca: string; programa: string; agente: string; gratis: string; parar: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+
+const ias: Ia[] = [
+  { nombre: 'ChatGPT', slug: 'chatgpt',
+    busca: 'Sí: «Deep research». Primero te enseña un plan que puedes cambiar y luego busca en la web, en tus archivos y en las apps que tengas conectadas. Se elige en el menú + o escribiendo /Deepresearch.',
+    programa: 'Sí: «Scheduled» (Programadas), en la barra lateral. Tareas de una vez o que se repiten, como mucho una vez por hora. También puedes pedírselo en el chat («recuérdame cada lunes…»).',
+    agente: 'El antiguo «modo agente» se ha retirado. Su sitio lo ocupa ChatGPT Work, un agente para trabajos largos de varios pasos que entrega cosas terminadas.',
+    gratis: 'Las tareas programadas, sí: su ayuda las incluye en Free y Go (Go hasta 3 activas, Plus 5, Pro 15). Work es de los planes de pago, sin Free ni Go. La búsqueda a fondo depende del plan y del país, y la ayuda no dice si entra en el gratis: por confirmar.',
+    parar: 'Programadas → los tres puntos de cada tarea → Pausar o Eliminar. Si borras el chat de una tarea, la tarea se pausa. La búsqueda a fondo la puedes interrumpir para cambiar el rumbo.',
+    ojo: 'Las tareas que se activan con un correo de Gmail, un mensaje de Slack o algo de GitHub van con Work y no están en Free ni Go.',
+    fuentes: [
+      { txt: 'Ayuda de OpenAI: tareas programadas', url: 'https://help.openai.com/en/articles/10291617' },
+      { txt: 'Ayuda de OpenAI: deep research', url: 'https://help.openai.com/en/articles/10500283' },
+      { txt: 'Ayuda de OpenAI: ChatGPT Work', url: 'https://help.openai.com/articles/20001275' },
+      { txt: 'Ayuda de OpenAI: retirada del modo agente', url: 'https://help.openai.com/en/articles/11752874' },
+    ] },
+  { nombre: 'Claude', slug: 'claude',
+    busca: 'Sí: «Research» (botón abajo a la izquierda del chat). Hace muchas búsquedas seguidas, mira también tus conectores y entrega la respuesta con citas. Hace falta tener activada la búsqueda web.',
+    programa: 'Sí: «Scheduled», en la barra lateral. Le escribes el encargo y la frecuencia; se ejecutan en la nube aunque tengas el ordenador dormido o la app cerrada.',
+    agente: 'Sí: Claude Cowork, que lleva a tu trabajo diario lo que Claude Code hace al programar. Trabaja con tus archivos, tus conectores y el navegador, en el ordenador, en la web o en el móvil.',
+    gratis: 'No. Research, las tareas programadas y Cowork son de los planes de pago (Pro, Max, Ultra, Team y Enterprise).',
+    parar: 'En «Scheduled» puedes ver las próximas ejecuciones, editarlas o pausarlas. Research se apaga pulsando el mismo botón (gris = apagado).',
+    ojo: 'Research gasta tu límite más rápido que un chat normal. En el móvil solo busca en la web, sin tus conectores, y no avisa de ello.',
+    fuentes: [
+      { txt: 'Ayuda de Claude: Research', url: 'https://support.claude.com/en/articles/11088861' },
+      { txt: 'Ayuda de Claude: tareas programadas', url: 'https://support.claude.com/en/articles/13854387' },
+      { txt: 'Ayuda de Claude: empezar con Cowork', url: 'https://support.claude.com/en/articles/13345190' },
+    ] },
+  { nombre: 'Gemini', slug: 'gemini',
+    busca: 'Sí: «Deep Research», en Herramientas. Te propone un plan que puedes editar y tarda unos 5 a 10 minutos. Puedes añadir tus archivos, y luego escuchar el informe en audio.',
+    programa: 'Sí: las acciones programadas, en «Scheduled» de la barra lateral. Hasta 10 activas a la vez. Funcionan mejor para resúmenes diarios. Necesitan tener la actividad (historial) activada.',
+    agente: '«Gemini Agent», en Herramientas → Agente: ordena el correo, vigila precios de vuelos y hoteles, rellena webs y trabaja con Gmail, Calendar, Docs… Pero NO está en el Espacio Económico Europeo (España incluida), Suiza, Reino Unido ni Nigeria.',
+    gratis: 'La búsqueda a fondo es para todos los mayores de 18 (los planes AI Pro y Ultra tienen más informes y un modelo mejor). Las acciones programadas están llegando poco a poco a todas las cuentas personales y su ayuda no pide plan de pago. Gemini Agent no pide un plan concreto, pero el uso sube con los planes de pago.',
+    parar: 'Programadas: página «Scheduled» → Más → Pausar o Eliminar. Gemini Agent: botón «Detener», o tomas el control del navegador cuando quieras. Para borrar los datos del navegador remoto: Ajustes → «Remote browser data» → Eliminar.',
+    ojo: 'Gemini Agent pide permiso siempre antes de enviar mensajes, borrar, comprar, pagar, enviar formularios o iniciar sesión, aunque le hayas dicho «Permitir siempre». Y los informes antiguos solo se guardan si tienes la actividad activada.',
+    fuentes: [
+      { txt: 'Ayuda de Gemini: Deep Research', url: 'https://support.google.com/gemini/answer/15719111' },
+      { txt: 'Ayuda de Gemini: acciones programadas', url: 'https://support.google.com/gemini/answer/16316416' },
+      { txt: 'Ayuda de Gemini: Gemini Agent', url: 'https://support.google.com/gemini/answer/16596215' },
+    ] },
+  { nombre: 'Copilot', slug: 'copilot',
+    busca: '«Deep Research» se retiró de la app de Copilot el 18 de agosto de 2026. Los informes antiguos siguen en tu historial. Su sustituto es «Researcher», solo con Microsoft 365 Premium.',
+    programa: 'Sí, dentro de Copilot Cowork: tareas que se repiten, resúmenes diarios… Las tareas de «Copilot Tasks» se están pasando solas a Cowork.',
+    agente: 'Copilot Cowork (en vista previa para cuentas personales): crea documentos de Word, Excel y PowerPoint, gestiona el correo, el calendario y OneDrive, investiga y hace clics en webs.',
+    gratis: 'No. Cowork pide una suscripción de Microsoft 365 que lo incluya (la ayuda no dice exactamente cuáles), y Researcher, Microsoft 365 Premium.',
+    parar: 'Cowork te pide aprobar las acciones delicadas antes de hacerlas. En las tareas de navegador puedes mirarlo, pararlo o tomar el control.',
+    ojo: 'Microsoft avisa de que Copilot puede equivocarse, malinterpretar lo que le pides o dejarse engañar por instrucciones escondidas.',
+    fuentes: [
+      { txt: 'Ayuda de Microsoft: retirada de Deep Research', url: 'https://support.microsoft.com/en-us/microsoft-copilot/deep-research-in-microsoft-copilot' },
+      { txt: 'Ayuda de Microsoft: Copilot Cowork para cuentas personales', url: 'https://support.microsoft.com/en-us/Microsoft-365-Copilot/get-started-with-cowork-frontier' },
+      { txt: 'Ayuda de Microsoft: Researcher', url: 'https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-researcher-in-microsoft-365-copilot' },
+    ] },
+  { nombre: 'Grok', slug: 'grok',
+    busca: 'Su modo «DeepSearch» es conocido, pero no hemos encontrado una ayuda oficial que lo explique: por confirmar.',
+    programa: 'Sí: «Automatizaciones» (grok.com/automations), en la web y en las apps de iPhone y Android. Una vez, cada día, entre semana, cada semana, mes o año. Te manda el resultado por correo, notificación, las dos cosas o nada.',
+    agente: 'Para el chat, no. Lo que hay es Grok Bot, una app aparte y de pago que trabaja en un ordenador en la nube (lo vimos en la clase anterior).',
+    gratis: 'Las automatizaciones por horario, sí, para todo el mundo. Las que se activan al llegar un correo son de SuperGrok.',
+    parar: 'Cualquier automatización se puede pausar, reanudar, editar o borrar cuando quieras. Con «Run now» la pruebas nada más crearla.',
+    fuentes: [
+      { txt: 'Anuncio de xAI: Automatizaciones (16 jul 2026)', url: 'https://grok.com/news/grok-automations' },
+      { txt: 'Documentación de Grok Bot', url: 'https://docs.x.ai/grok-bot/faq' },
+    ] },
+  { nombre: 'DeepSeek', slug: 'deepseek',
+    busca: 'En el chat no hemos encontrado una función oficial de búsqueda a fondo.',
+    programa: 'En el chat, no. DeepSeek Harness (la app de escritorio en vista previa) sí hace tareas programadas.',
+    agente: 'DeepSeek Harness: un agente para Mac (con chip de Apple) y Windows que organiza documentos, analiza hojas de cálculo, escribe código y trabaja en segundo plano.',
+    gratis: 'Por confirmar: su página no lo dice.',
+    parar: 'Su página no lo explica. Es una vista previa y DeepSeek avisa de que irá cambiando.',
+    ojo: 'Hay muchos complementos de «tareas programadas» para Harness hechos por otra gente. Usa solo lo que venga de deepseek.com.',
+    fuentes: [
+      { txt: 'DeepSeek Harness (web oficial)', url: 'https://www.deepseek.com/harness/' },
+    ] },
+  { nombre: 'Mistral Vibe', slug: 'mistral',
+    busca: 'Sí, pero ha cambiado de sitio: el «Deep Research» del Chat clásico va desapareciendo y ahora es la skill «Deep Research» dentro de Vibe Work.',
+    programa: 'Sí, en Vibe Work → «Scheduled» (en vista previa): una vez, cada día, semana, mes o año, a la hora que elijas. Puede usar tus conectores, bibliotecas y proyectos.',
+    agente: 'Sí: Vibe Work es su agente para tareas largas de varios pasos con tus apps y herramientas, en la web, el móvil o la app de escritorio.',
+    gratis: 'Su página de precios pone la búsqueda a fondo también en el plan gratis (con más uso pagando). El número de tareas programadas depende del plan: por confirmar cuántas en el gratis.',
+    parar: 'En «Scheduled»: pausar (guarda la tarea para reanudarla) o borrar (los resultados anteriores se quedan en tu historial).',
+    fuentes: [
+      { txt: 'Documentación de Mistral: tareas programadas', url: 'https://docs.mistral.ai/vibe/work/scheduled-tasks' },
+      { txt: 'Documentación de Mistral: Deep Research', url: 'https://docs.mistral.ai/le-chat/research-analysis/deep-research' },
+      { txt: 'Mistral: precios', url: 'https://mistral.ai/pricing' },
+    ] },
+  { nombre: 'Meta AI', slug: 'meta-ai',
+    busca: 'Según su anuncio, investiga un tema en minutos (webs, artículos y lo que se comparte en sus apps) y lo convierte en informe o presentación.',
+    programa: 'Según el mismo anuncio: resúmenes diarios con tu calendario y encargos que se repiten (menús semanales, novedades de un tema).',
+    agente: 'Hace planes y tareas por ti con tu correo y tu calendario conectados, y puedes decidir hasta dónde actúa por su cuenta.',
+    gratis: 'Por confirmar: el anuncio no habla de precio y solo dice que llega «a algunos mercados» (no dice cuáles; WhatsApp, más adelante).',
+    parar: 'Por confirmar: no hemos encontrado una ayuda oficial que lo explique.',
+    fuentes: [
+      { txt: 'Anuncio de Meta: «Meta AI no solo piensa, actúa» (24 jul 2026)', url: 'https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/' },
+    ] },
+  { nombre: 'Qwen', slug: 'qwen', confirmar: true,
+    busca: 'Hay noticias de un «Deep Research» en Qwen Chat, gratis, desde 2025, pero no hemos encontrado una ayuda oficial que lo explique (la documentación de Alibaba Cloud es para programadores).',
+    programa: 'No hemos encontrado una función oficial.',
+    agente: '—',
+    gratis: '—',
+    parar: '—',
+    fuentes: [] },
+  { nombre: 'Kimi', slug: 'kimi',
+    busca: 'Sí: «Deep Research» (kimi.com/deep-research o, en la app, el modo Deep Research Agent). Te hace preguntas antes, tarda de 10 a 25 minutos, sigue aunque cierres la página y entrega un informe con citas que puedes bajar en PDF o Word.',
+    programa: 'Sí, con Kimi Work (la app de escritorio): tareas cada hora, cada día o cuando se cumpla una condición. Para las de noche, activa «Keep Computer Awake».',
+    agente: 'Sí: Kimi Agent (kimi.com/agent). Hace webs, documentos, hojas y presentaciones de principio a fin.',
+    gratis: 'Por confirmar: su ayuda no dice si hay plan gratis. Cada búsqueda a fondo gasta créditos (sobre un 5–10 % de los del mes en el plan Moderato) y te los devuelve si la tarea falla.',
+    parar: 'En Kimi Work, con «Ask before acting» activado, te pide permiso antes de cambiar archivos o ejecutar código. En la búsqueda a fondo, su ayuda pide no pulsar «Stop output» si la página se ve mal: mejor recargar.',
+    fuentes: [
+      { txt: 'Centro de ayuda de Kimi: Deep Research', url: 'https://www.kimi.com/en/help/deep-research/deep-research-overview' },
+      { txt: 'Centro de ayuda de Kimi: Kimi Agent', url: 'https://www.kimi.com/en/help/agent/agent-overview' },
+      { txt: 'Kimi: Kimi Work', url: 'https://www.kimi.com/en/products/kimi-work' },
+    ] },
+];
+
+const siguientes = lecciones.slice(7, 9);
+---
+<Base titulo="Agentes y tareas automáticas: búsqueda a fondo, tareas programadas y agentes" descripcion="Qué es la búsqueda a fondo (deep research), cómo programar tareas para que la IA las haga sola y qué pueden hacer los agentes. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral y las demás, con enlaces a su ayuda oficial.">
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 7</p>
+      <p class="antetitulo">Clase 7</p>
+      <h1>Agentes y tareas automáticas</h1>
+      <p class="intro">Hasta ahora, la IA contestaba cuando le preguntabas. Ahora también <strong>trabaja mientras tú haces otra cosa</strong>: investiga media hora seguida, te manda un resumen cada mañana o prepara un trabajo entero. Aquí te contamos cómo se usa, qué tiene cada IA y dónde está el freno.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina escuela">
+    <article class="racion ancha" id="que-es">
+      <span class="rotulo">Para empezar</span>
+      <h2>Tres formas de que la IA trabaje sola</h2>
+      <div class="saber-rejilla">
+        {formas.map((f) => <div><h3>{f.t}</h3><p>{f.d}</p></div>)}
+      </div>
+      <p>Muchas veces van juntas: una tarea programada puede lanzar cada semana una búsqueda a fondo, y un agente puede usar las dos.</p>
+    </article>
+
+    <article class="racion ancha" id="ejemplos">
+      <span class="rotulo">Ideas</span>
+      <h2>¿Para qué me sirve?</h2>
+      <div class="saber-rejilla">
+        {ejemplos.map((e) => <div><h3>{e.t}</h3><p>{e.d}</p></div>)}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="cual-uso">
+      <span class="rotulo">Lo que importa</span>
+      <h2>¿Chat normal, búsqueda a fondo o agente?</h2>
+      <ul>
+        <li><strong>Chat normal:</strong> preguntas rápidas («¿a qué hora abre…?», «explícame esta palabra»). Es lo más rápido y lo que menos gasta de tu límite.</li>
+        <li><strong>Búsqueda a fondo:</strong> cuando la respuesta está repartida en muchas webs y la quieres ordenada y con fuentes. Tarda minutos y gasta bastante: en casi todas hay un número limitado de informes.</li>
+        <li><strong>Tarea programada:</strong> cuando la misma pregunta vuelve cada día, cada semana o cada mes.</li>
+        <li><strong>Agente:</strong> cuando quieres un trabajo terminado (una tabla, un documento, un viaje organizado) y no solo una respuesta. Es lo más potente y lo que más vigilancia necesita.</li>
+      </ul>
+    </article>
+
+    <article class="racion ancha" id="paso-a-paso">
+      <span class="rotulo">Manos a la obra</span>
+      <h2>Cómo encargar una búsqueda a fondo</h2>
+      <ol>
+        <li><strong>Actívala</strong> en el menú de herramientas de tu IA (se llama «Deep research», «Research» o parecido). Abajo tienes dónde está en cada una.</li>
+        <li><strong>Pregunta con detalle:</strong> qué quieres saber, para qué, de qué fechas y de qué país. Cuanto más concreto, mejor informe.</li>
+        <li><strong>Revisa el plan.</strong> Casi todas te enseñan antes qué van a buscar o te hacen preguntas. Corrígelo ahí: luego cuesta más.</li>
+        <li><strong>Déjala trabajar.</strong> Puedes cerrar la pestaña en muchas de ellas; te avisan al acabar.</li>
+        <li><strong>Comprueba los datos importantes</strong> abriendo sus enlaces. Que tenga fuentes no quiere decir que las haya entendido bien.</li>
+      </ol>
+      <p><strong>Y para programar una tarea:</strong> haz primero el encargo en un chat normal hasta que el resultado te guste. Después, en ese mismo chat, dile «haz esto cada lunes a las 8» o créala en la sección de tareas programadas.</p>
+    </article>
+
+    <article class="racion ancha" id="plantilla">
+      <span class="rotulo">Para llevar</span>
+      <h2>Plantilla para una búsqueda a fondo</h2>
+      <p>Cambia lo que va entre corchetes. Sirve también como encargo de una tarea programada: solo añade «hazlo cada [día / semana / mes]».</p>
+      <div class="plantilla">
+        <pre id="texto-plantilla">{plantilla}</pre>
+        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar la plantilla</button>
+      </div>
+    </article>
+
+    <article class="racion" id="riesgos">
+      <span class="rotulo">Ojo al dato</span>
+      <h2>Los límites, sin rodeos</h2>
+      <ul>
+        <li><strong>Un informe largo no es un informe cierto.</strong> Puede mezclar fuentes viejas, entender mal una cifra o tirar de webs flojas. Mira de dónde sale lo importante.</li>
+        <li><strong>Gastan mucho.</strong> Una búsqueda a fondo o un agente consume tu límite mucho más rápido que un chat. En los planes gratis suele haber pocas al mes, o ninguna.</li>
+        <li><strong>Lo programado se olvida.</strong> Una tarea que nadie lee sigue gastando. Y alguna IA las pausa sola si no las miras.</li>
+        <li><strong>Webs con trampa.</strong> Un agente que lee webs y correos puede encontrarse instrucciones escondidas («manda esto a…»). Google, OpenAI, Anthropic y Microsoft lo avisan en su propia ayuda.</li>
+        <li><strong>Lo que no tiene vuelta atrás, lo apruebas tú:</strong> enviar, comprar, pagar, borrar o firmar. Y en salud, dinero o trámites, el informe es un punto de partida: la última palabra la tiene un profesional o la web oficial.</li>
+      </ul>
+    </article>
+
+    <article class="racion oliva" id="freno">
+      <span class="rotulo">El freno</span>
+      <h2>Cómo pararlo todo</h2>
+      <ol>
+        <li><strong>Mira tu lista de tareas programadas</strong> de vez en cuando (en casi todas se llama «Scheduled» o «Programadas») y borra lo que ya no uses.</li>
+        <li><strong>Pausa en vez de borrar</strong> si solo quieres un descanso: casi todas lo permiten.</li>
+        <li><strong>Para al agente</strong> con su botón de detener o toma el control. Hazlo sin miedo si va por donde no es.</li>
+        <li><strong>Revisa las apps conectadas</strong> que usan sus tareas y quita las que sobren (te lo explicamos en <a href="/escuela/conectores/">conectar la IA con tus apps</a>).</li>
+        <li><strong>Elige bien los avisos:</strong> que te lleguen al móvil o al correo para enterarte de lo que hace.</li>
+      </ol>
+    </article>
+
+    <article class="racion ancha" id="ia-por-ia">
+      <span class="rotulo">IA por IA</span>
+      <h2>Qué tiene cada una</h2>
+      <p>Los nombres de los menús cambian según el idioma, el país y la versión, y estas funciones cambian casi cada mes. Por eso enlazamos siempre la ayuda oficial. Todo comprobado el {COMPROBADO}.</p>
+      <div class="ia-memoria">
+        {ias.map((i) => (
+          <section class:list={['ia-mem', { confirmar: i.confirmar }]} id={i.slug}>
+            <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
+            <dl>
+              <dt>Búsqueda a fondo</dt><dd>{i.busca}</dd>
+              <dt>Tareas programadas</dt><dd>{i.programa}</dd>
+              <dt>Agente</dt><dd>{i.agente}</dd>
+              <dt>¿Gratis?</dt><dd>{i.gratis}</dd>
+              <dt>Cómo se para</dt><dd>{i.parar}</dd>
+              {i.ojo && <><dt>Ojo</dt><dd>{i.ojo}</dd></>}
+            </dl>
+            {i.fuentes.length > 0 ? (
+              <p class="fuente">Fuente: {i.fuentes.map((f, n) => <>{n > 0 && ' · '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.txt}</a></>)}. Comprobado el {COMPROBADO}.</p>
+            ) : (
+              <p class="fuente">Sin fuente oficial que lo explique (búsqueda del {COMPROBADO}).</p>
+            )}
+          </section>
+        ))}
+      </div>
+    </article>
+
+    <article class="racion ancha" id="siguiente">
+      <span class="rotulo">Y ahora</span>
+      <h2>Sigue aprendiendo</h2>
+      <p>Las clases anteriores: <a href="/escuela/el-prompt-perfecto/">el prompt perfecto</a>, <a href="/escuela/instrucciones-y-memoria/">instrucciones y memoria</a>, <a href="/escuela/proyectos/">proyectos</a>, <a href="/escuela/asistentes-a-medida/">asistentes a medida</a>, <a href="/escuela/conectores/">conectar la IA con tus apps</a> y <a href="/escuela/en-tu-ordenador/">la IA en tu ordenador</a>. Las próximas:</p>
+      <ul>
+        {siguientes.map((l) => <li>{l.lista ? <a href={`/escuela/${l.slug}/`}>{l.titulo}</a> : <>{l.titulo} <span class="pendiente">(en el horno)</span></>}</li>)}
+      </ul>
+      <p><a class="boton secundario" href="/escuela/">Ver todas las clases</a></p>
+    </article>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
+        const original = b.textContent;
+        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiada!'; }
+        catch { b.textContent = 'Selecciónala y cópiala a mano'; }
+        setTimeout(() => { b.textContent = original; }, 2500);
+      });
+    });
+  </script>
+</Base>

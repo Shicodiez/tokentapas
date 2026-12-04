@@ -15,7 +15,7 @@ export const lecciones: LeccionEscuela[] = [
     descripcion: 'Correo, calendario, documentos… Qué gana la IA, qué ve y cómo quitarle el acceso.' },
   { slug: 'en-tu-ordenador', titulo: 'La IA en tu ordenador y en el navegador', lista: true,
     descripcion: 'Apps de escritorio, extensiones y la IA que hace clics por ti. Con sus precauciones.' },
-  { slug: 'agentes-y-tareas', titulo: 'Agentes y tareas automáticas', lista: false,
+  { slug: 'agentes-y-tareas', titulo: 'Agentes y tareas automáticas', lista: true,
     descripcion: 'Tareas programadas, búsquedas a fondo y agentes que trabajan solos.' },
   { slug: 'imagenes-voz-y-video', titulo: 'Imágenes, voz y vídeo', lista: false,
     descripcion: 'Cómo pedir una imagen, hablar con la IA y pasarle fotos o documentos.' },
