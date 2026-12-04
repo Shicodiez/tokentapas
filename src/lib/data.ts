@@ -18,7 +18,7 @@ export interface IA {
   precios_url?: string | null;
 }
 export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_modelsdev?: string | null; fuente?: string | null; nota?: string | null; fecha?: string | null }
-export interface Herramienta { nombre: string; url: string; frase: string; precio: 'gratis' | 'gratis con límites' | 'de pago' }
+export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; alta?: string; comprobado?: string }
 export interface Tematica { slug: string; nombre: string; emoji: string; herramientas: Herramienta[] }
 export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any }
 

@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { tematicas } from '../lib/data';
 ---
-<Base titulo="La IA que necesitas para cada cosa: imagen, vídeo, música y más" descripcion="IAs para crear imágenes, vídeo, música o voz, para programar o hacer presentaciones. Para qué sirve cada una y si es gratis o de pago.">
+<Base titulo="La IA que necesitas para cada cosa: imagen, vídeo, música y más" descripcion="IAs para crear imágenes, vídeo, música o voz, para programar o hacer presentaciones. Para qué sirve cada una.">
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Por temática</p>
       <h1>Una IA para cada cosa</h1>
       <p class="intro">Aparte de las diez de la carta, hay IAs que hacen una sola cosa y la hacen muy bien. Aquí las tienes por temas, con una frase de para qué sirve cada una.</p>
-      <p class="intro">Comprobado en la web oficial de cada una el 4 de diciembre de 2026. Lo que dan gratis cambia a menudo: antes de pagar, mira su web.</p>
+      <p class="intro">Solo herramientas pensadas para ese tema. Comprobado en la web oficial de cada una el 4 de diciembre de 2026.</p>
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
@@ -22,8 +22,7 @@ import { tematicas } from '../lib/data';
       <h2 id={`t-${t.slug}`}>{t.nombre}</h2>
       {t.herramientas.length ? (
         <ul class="lista-enlaces">{t.herramientas.map((h) => (
-          <li><a href={h.url} rel="noopener nofollow" target="_blank"><strong>{h.nombre}</strong></a>
-            <span class:list={['etiqueta', { pago: h.precio === 'de pago' }]}>{h.precio}</span><br />{h.frase}</li>
+          <li><a href={h.url} rel="noopener nofollow" target="_blank"><strong>{h.nombre}</strong></a><br />{h.frase}</li>
         ))}</ul>
       ) : <p class="vacio">Estamos preparando esta lista.</p>}
     </section>
