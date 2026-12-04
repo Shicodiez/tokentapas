@@ -1,5 +1,5 @@
 // Comprobación de la web oficial: que cargue, que no sea una lista de espera
-// y que la página de precios tenga texto suficiente para sacar una cita.
+// y que la página tenga texto suficiente para sacar una cita de qué hace.
 
 import { comprobarDominio, pedir } from '../../comun/red.mjs';
 import { htmlATexto } from '../../explorador/lib/paginas.mjs';
@@ -32,9 +32,9 @@ export function textoLegible(crudo) {
   return texto.replace(/\s+/g, ' ').trim();
 }
 
-export async function comprobarPrecio({ url, pedirImpl = pedir, timeoutMs = 45000 } = {}) {
+export async function comprobarWeb({ url, pedirImpl = pedir, timeoutMs = 45000 } = {}) {
   if (typeof url !== 'string' || !/^https?:\/\//i.test(url.trim())) {
-    return { ok: false, motivo: 'la dirección de precios no es válida', estado: null, definitivo: false, texto: '' };
+    return { ok: false, motivo: 'la dirección de la web oficial no es válida', estado: null, definitivo: false, texto: '' };
   }
   const objetivo = url.trim();
   const permiso = await comprobarDominio(objetivo);
@@ -68,7 +68,7 @@ export async function comprobarPrecio({ url, pedirImpl = pedir, timeoutMs = 4500
     return {
       ok: false,
       estado: r.estado ?? null,
-      motivo: 'la página no trae texto suficiente para comprobar el precio',
+      motivo: 'la página no trae texto suficiente para comprobar qué hace',
       definitivo: false,
       texto,
       url: objetivo,

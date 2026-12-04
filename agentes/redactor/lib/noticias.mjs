@@ -12,6 +12,7 @@ import {
   claveURL,
 } from './comun.mjs';
 import { esURLDeNovedad, feedsDe, hostsDe, reposDe, urlsDeNovedades } from './fuentes.mjs';
+import { motivosDePago } from '../../comun/sin-pago.mjs';
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
@@ -321,23 +322,9 @@ export function clasificar({ titulo, texto }) {
 
   if (
     /\b(trends?|how people shop|shopping|shoppers|shop|consumer|consumers|retail|holiday season)\b/.test(tituloN) &&
-    !/\b(plan|pricing|price|subscription|discount|offer|free trial|model|feature|privacy)\b/.test(tituloN)
+    !/\b(model|feature|privacy)\b/.test(tituloN)
   ) {
     return 'otra';
-  }
-
-  if (
-    /\b(price|pricing|precio|precios|cost|costs|subscription|suscripcion|tarifa)\b/.test(t) &&
-    /\b(increase|increases|rise|rises|raise|raises|sube|suben|aumenta|aumentan|more expensive|price hike|subida)\b/.test(t)
-  ) {
-    return 'sube-precio';
-  }
-
-  if (
-    /\b(price|pricing|precio|precios|cost|costs|subscription|suscripcion|tarifa)\b/.test(t) &&
-    /\b(cut|cuts|lower|lowers|reduce|reduces|drop|drops|cheaper|baja|bajan|rebaja|price drop|mas barato)\b/.test(t)
-  ) {
-    return 'baja-precio';
   }
 
   const modeloTitulo = /\b(gpt|claude|gemini|grok|deepseek|mistral|llama|qwen|kimi)[\s-]?\d/.test(tituloN);
@@ -345,21 +332,6 @@ export function clasificar({ titulo, texto }) {
   const modelo = /\b(model|modelo|gpt|claude|gemini|grok|deepseek|mistral|llama|qwen|kimi)\b/.test(t);
   if ((lanzamiento && modelo) || (modeloTitulo && /\b(new|nuevo|introducing|launch|release|preview)\b/.test(t))) {
     return 'modelo-nuevo';
-  }
-
-  if (
-    /\b(plan|plans|tier|tiers|subscription|suscripcion|premium|plus|pro|max|ultra)\b/.test(t) &&
-    /\b(new|adds?|introduces?|launch|available|cambia|nuevo|nueva|elimina|remove|removes|disappears?|desaparece)\b/.test(t)
-  ) {
-    return 'cambio-planes';
-  }
-
-  if (/\b(discount|discounts|% off|free trial|prueba gratis|promo|promotion|deal on|offer on|descuento|oferta|rebaja)\b/.test(t)) {
-    return 'oferta';
-  }
-
-  if (/\b(free plan|free tier|plan gratis|free for everyone|free access|gratis|free usage|free version)\b/.test(t)) {
-    return 'gratis';
   }
 
   if (/\b(privacy|privacidad|data policy|training data|entrena|rgpd|gdpr|data boundary|data protection)\b/.test(t)) {
@@ -370,6 +342,9 @@ export function clasificar({ titulo, texto }) {
     return 'funcion-nueva';
   }
 
+  // Si solo queda dinero o planes, no es una novedad para la web.
+  if (motivosDePago(`${titulo ?? ''} ${String(texto ?? '').slice(0, 4000)}`).length > 0) return 'otra';
+
   return 'otra';
 }
 
@@ -377,13 +352,13 @@ export function esRelevante({ titulo, texto, tipo }) {
   if (tipo === 'otra') return false;
   const t = normalizarTexto(`${titulo ?? ''} ${String(texto ?? '').slice(0, 3000)}`);
   const finanzas = /\b(ipo|initial public offering|funding|fundraising|raises?|series [a-z]|valuation|acquisition|acquires?|merger|partnership|partner network|investors?|revenue|earnings|stock|shares|hiring|careers|office|hub|government|lawsuit|regulation|politics|election)\b/.test(t);
-  const producto = /\b(app|chat|assistant|model|modelo|copilot|gemini|gpt|claude|grok|deepseek|mistral|llama|qwen|kimi|feature|plan|price|pricing|subscription|free|privacy|data|api|tool|studio|canvas|search|image|video|voice|agent|agents)\b/.test(t);
+  const producto = /\b(app|chat|assistant|model|modelo|copilot|gemini|gpt|claude|grok|deepseek|mistral|llama|qwen|kimi|feature|privacy|data|api|tool|studio|canvas|search|image|video|voice|agent|agents)\b/.test(t);
   if (finanzas && !producto) return false;
 
   const compras = /\b(black friday|cyber monday|shopping|shoppers|how people shop|shop|trends?|retail|consumer|consumers|holiday season|gift guide|gifts)\b/.test(t);
-  const productoReal = /\b(plan|planes|pricing|price change|subscription|suscripcion|new model|model launch|modelo nuevo|feature|funcion|privacy policy|politica de privacidad|free plan|plan gratis|app update|release|discount on|offer on|plus|pro|max|ultra|premium)\b/.test(t);
+  const productoReal = /\b(new model|model launch|modelo nuevo|feature|funcion|privacy policy|politica de privacidad|app update|release)\b/.test(t);
   if (compras && !productoReal) return false;
-  if (tipo === 'funcion-nueva' && /\b(sdk|cli|changelog|pull request|repository|repo)\b/.test(t) && !/\b(chat|app|assistant|everyone|user|users|plan|precio|price)\b/.test(t)) {
+  if (tipo === 'funcion-nueva' && /\b(sdk|cli|changelog|pull request|repository|repo)\b/.test(t) && !/\b(chat|app|assistant|everyone|user|users)\b/.test(t)) {
     return false;
   }
   return true;

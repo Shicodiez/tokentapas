@@ -1,6 +1,7 @@
-// El Revisor comprueba la propuesta del Despensero: estructura, citas
-// literales en la página oficial de precios, etiqueta, temática exclusiva,
-// máximo de 3 altas al día y bajas solo tras dos fallos seguidos.
+// El Revisor comprueba la propuesta del Despensero: estructura, cita literal
+// de qué hace cada herramienta en su web oficial, temática exclusiva, máximo de
+// 3 altas al día y bajas solo tras dos fallos seguidos. Nada de precios ni de
+// planes.
 
 import path from 'node:path';
 import { pedir } from '../../comun/red.mjs';
@@ -8,8 +9,7 @@ import { htmlATexto } from '../../explorador/lib/paginas.mjs';
 import {
   camposComparables,
   cambiosEntre,
-  dominio,
-  validarCita,
+  validarCitaWeb,
   validarHerramienta,
   validarListaTematicas,
 } from '../../despensero/lib/tematicas.mjs';
@@ -38,7 +38,7 @@ function copiaDeFuente(texto, fuente, minPalabras = 8) {
   return false;
 }
 
-async function abrirPrecios(url, pedirImpl) {
+async function abrirWeb(url, pedirImpl) {
   const r = await pedirImpl(url, { timeoutMs: 45000 });
   if (!r?.ok) return { ok: false, motivo: r?.motivo ?? 'la página no ha respondido' };
   const texto = textoDe(r.texto);
@@ -128,19 +128,16 @@ export async function revisarTematicasArchivo({
     const r = validarHerramienta({ ...alta.herramienta, tema: alta.tema }, { temas, exigirCita: true, esNueva: true });
     motivos.push(...r.errores.map((e) => `${alta.dominio}: ${e}`));
     if (r.errores.length > 0) continue;
-    const abierto = await abrirPrecios(alta.herramienta.fuente_precio, pedirImpl);
+    const abierto = await abrirWeb(alta.herramienta.fuente, pedirImpl);
     if (!abierto.ok) {
-      motivos.push(`${alta.dominio}: no se ha podido abrir la página de precios (${abierto.motivo})`);
+      motivos.push(`${alta.dominio}: no se ha podido abrir su web oficial (${abierto.motivo})`);
       continue;
     }
     if (pareceListaDeEspera(abierto.texto)) {
       motivos.push(`${alta.dominio}: la página habla de lista de espera`);
       continue;
     }
-    const citas = validarCita(alta.herramienta.cita, {
-      etiqueta: alta.herramienta.precio,
-      texto: abierto.texto,
-    });
+    const citas = validarCitaWeb(alta.herramienta.cita, { texto: abierto.texto });
     if (citas.length > 0) motivos.push(...citas.map((e) => `${alta.dominio}: ${e}`));
     else comprobacion.citas_comprobadas += 1;
     if (copiaDeFuente(alta.herramienta.frase, abierto.texto)) {
@@ -169,19 +166,19 @@ export async function revisarTematicasArchivo({
     );
     motivos.push(...r.errores.map((e) => `${cambio.dominio}: ${e}`));
     if (r.errores.length > 0) continue;
-    if (!cambiosDetalle.has(cambio.dominio) && h.precio !== cambio.antes?.precio) {
-      motivos.push(`el cambio de etiqueta de ${cambio.dominio} no viene explicado en el detalle`);
+    if (!cambiosDetalle.has(cambio.dominio) && fraseCambia) {
+      motivos.push(`el cambio de ${cambio.dominio} no viene explicado en el detalle`);
     }
     if (!h.cita) {
-      motivos.push(`${cambio.dominio}: un cambio de etiqueta necesita cita nueva`);
+      motivos.push(`${cambio.dominio}: un cambio necesita cita nueva de qué hace`);
       continue;
     }
-    const abierto = await abrirPrecios(h.fuente_precio, pedirImpl);
+    const abierto = await abrirWeb(h.fuente, pedirImpl);
     if (!abierto.ok) {
-      motivos.push(`${cambio.dominio}: no se ha podido abrir la página de precios (${abierto.motivo})`);
+      motivos.push(`${cambio.dominio}: no se ha podido abrir su web oficial (${abierto.motivo})`);
       continue;
     }
-    const citas = validarCita(h.cita, { etiqueta: h.precio, texto: abierto.texto });
+    const citas = validarCitaWeb(h.cita, { texto: abierto.texto });
     if (citas.length > 0) motivos.push(...citas.map((e) => `${cambio.dominio}: ${e}`));
     else comprobacion.citas_comprobadas += 1;
     if (copiaDeFuente(h.frase, abierto.texto)) {

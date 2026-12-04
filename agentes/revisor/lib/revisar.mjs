@@ -12,18 +12,9 @@ import {
   normalizar,
   normalizarTexto,
 } from './comun.mjs';
+import { motivosDePago } from '../../comun/sin-pago.mjs';
 
-export const TIPOS = [
-  'sube-precio',
-  'baja-precio',
-  'cambio-planes',
-  'oferta',
-  'gratis',
-  'funcion-nueva',
-  'modelo-nuevo',
-  'privacidad',
-  'otra',
-];
+export const TIPOS = ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'];
 
 const PATRONES_INSTRUCCIONES = [
   /\bignore\s+(?:all\s+)?(?:the\s+)?(?:previous|prior|above)\s+(?:instructions?|prompts?)\b/i,
@@ -227,7 +218,7 @@ export function validarFormato({ datos, cuerpo, hoy }) {
   if (resumen.length > 300) errores.push('el resumen tiene más de 300 caracteres');
   if (!esFecha(fecha)) errores.push('la fecha no tiene el formato AAAA-MM-DD');
   else if (fecha > hoy) errores.push('la fecha es futura');
-  if (!TIPOS.includes(tipo)) errores.push(`el tipo "${tipo || '(vacío)'}" no es uno de los 9 permitidos`);
+  if (!TIPOS.includes(tipo)) errores.push(`el tipo "${tipo || '(vacío)'}" no es uno de los 4 permitidos`);
   if (ia && !/^[a-z0-9-]+$/.test(ia)) errores.push(`el slug de la IA "${ia}" no es válido`);
   if (fuentes.length === 0) errores.push('no hay ninguna fuente');
   for (const url of fuentes) {
@@ -442,18 +433,11 @@ export async function revisarFuentesYTexto({
   if (faltan.length > 0) {
     errores.push(`estas cifras del texto no están en las citas: ${faltan.slice(0, 8).join(', ')}`);
   }
-  const monedasTexto = monedas(formato.completo);
-  const monedasCitas = monedas(textoCitas);
-  const faltanMonedas = [...monedasTexto].filter((m) => !monedasCitas.has(m));
-  if (faltanMonedas.length > 0) {
-    errores.push(`estas monedas del texto no están en las citas: ${faltanMonedas.join(', ')}`);
-  }
-  if (
-    /\b(precio|precios|cuesta|cuestan|plan|planes|suscripción|suscripcion|mensual|al mes)\b/i.test(formato.completo) &&
-    monedasTexto.size === 0 &&
-    monedasCitas.size > 0
-  ) {
-    errores.push('se habla de precios o planes, pero falta la moneda');
+  const pagos = motivosDePago(formato.completo);
+  if (pagos.length > 0) {
+    errores.push(
+      `habla de dinero o planes (${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}); en la web no sale nada de pago`,
+    );
   }
 
   const negaciones = /\b(la única|el único|no hay otros|no hay otras|no se ha anunciado|ningún otro|ninguna otra|nada más)\b/i;
@@ -651,7 +635,8 @@ export async function revisarBorrador({
   comprobacion.fuentes_fallidas = detalleFuentes.fuentes_fallidas;
   comprobacion.citas_en_url = detalleFuentes.citas_en_url;
   comprobacion.fuentes_oficiales = !errores.some((e) => e.startsWith('la fuente no es oficial'));
-  comprobacion.cifras_en_citas = !errores.some((e) => e.startsWith('estas cifras') || e.startsWith('estas monedas') || e.includes('falta la moneda'));
+  comprobacion.cifras_en_citas = !errores.some((e) => e.startsWith('estas cifras'));
+  comprobacion.sin_pago = !errores.some((e) => e.startsWith('habla de dinero o planes'));
   comprobacion.sin_copias = !errores.some((e) => e.includes('copia un trozo'));
   comprobacion.sin_instrucciones = comprobacion.sin_instrucciones && !detalleFuentes.instrucciones_en_fuente;
   comprobacion.formato = formato.errores.length === 0;

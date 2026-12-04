@@ -7,6 +7,7 @@ import { leerCSV } from './csv.mjs';
 import { paisMencionado } from './paises.mjs';
 import { pedir } from './red.mjs';
 import { claveURL, contarPalabras, normalizarTexto } from './util.mjs';
+import { motivosDePago } from './sin-pago.mjs';
 
 export const REPO = 'f/awesome-chatgpt-prompts';
 export const README_URL = `https://api.github.com/repos/${REPO}/readme`;
@@ -160,7 +161,7 @@ TU TRABAJO
 
 REGLAS
 - Nada de nombres de países, regiones, continentes ni ciudades.
-- Nada de precios ni cifras de dinero.
+- Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
 - Castellano de calle, claro y corto.
 - Conserva los huecos entre corchetes tal cual (por ejemplo [tema]).
 - El título no puede copiar el nombre original palabra por palabra si es muy largo.
@@ -212,8 +213,9 @@ export function validarTraduccion({ salida, original, hoy }) {
 
   const completo = `${titulo ?? ''} ${paraQue ?? ''} ${prompt} ${comoUsarlo ?? ''}`;
   if (paisMencionado(completo)) errores.push('nombra un país, región o ciudad');
-  if (/\b(?:precio|precios|cuesta|euros?|d[oó]lares?|usd|eur)\b|\d+\s*(?:€|\$|£)/i.test(completo)) {
-    errores.push('habla de precios o dinero');
+  const pagos = motivosDePago(completo);
+  if (pagos.length > 0) {
+    errores.push(`habla de dinero o planes («${pagos[0].texto}»)`);
   }
   if (/(?:https?:\/\/|www\.)/i.test(completo)) errores.push('lleva un enlace');
   if (prompt && normalizarPrompt(prompt) === normalizarPrompt(original?.prompt)) {

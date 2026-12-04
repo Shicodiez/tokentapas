@@ -9,8 +9,16 @@ import {
 
 const MAX_APPS = 5;
 
-function listaApps(resultado, plan) {
-  return (Array.isArray(resultado?.[plan]) ? resultado[plan] : []).slice(0, MAX_APPS).map((a) => ({
+function rankingDe(resultado) {
+  return Array.isArray(resultado?.ranking)
+    ? resultado.ranking
+    : Array.isArray(resultado?.pagando)
+      ? resultado.pagando
+      : [];
+}
+
+function listaApps(resultado) {
+  return rankingDe(resultado).slice(0, MAX_APPS).map((a) => ({
     slug: a.slug,
     nombre: a.nombre,
     modelo: a.modelo,
@@ -20,11 +28,11 @@ function listaApps(resultado, plan) {
   }));
 }
 
-function palabrasAprox(tokens) {
-  const bruto = tokens * 0.75;
-  if (!(bruto > 0)) return 0;
-  const paso = 10 ** Math.max(0, Math.floor(Math.log10(bruto)) - 1);
-  return Math.round(bruto / paso) * paso;
+function modelosDe(ia) {
+  return [
+    ...(Array.isArray(ia?.modelos?.mejor) ? ia.modelos.mejor : []),
+    ...(Array.isArray(ia?.modelos?.pago) ? ia.modelos.pago : []),
+  ];
 }
 
 function frasesCapacidades(modelo) {
@@ -37,19 +45,16 @@ function frasesCapacidades(modelo) {
   if (modelo.razona) frases.push('Razona paso a paso');
   if (modelo.herramientas) frases.push('Usa herramientas');
   if (Number.isFinite(Number(modelo.memoria_contexto))) {
-    // memoria_contexto viene en tokens (models.dev). 1 token ≈ 0,75 palabras: se redondea a 2 cifras.
-    // Por debajo de 3.000 palabras no es «memoria» de conversación (p. ej. modelos de vídeo): no se muestra.
-    const palabras = palabrasAprox(Number(modelo.memoria_contexto));
-    if (palabras >= 3000) frases.push(`Memoria de unas ${palabras.toLocaleString('es-ES')} palabras (aprox.)`);
+    const miles = Math.round(Number(modelo.memoria_contexto) / 1000);
+    if (miles >= 1) frases.push(`Memoria de unas ${miles} mil palabras`);
   }
   return frases.slice(0, 5);
 }
 
 function capacidadesDeApps({ resultado, ias, modelsdev }) {
   const salida = {};
-  const apps = [...(resultado?.gratis ?? []), ...(resultado?.pagando ?? [])];
   const vistos = new Set();
-  for (const fila of apps) {
+  for (const fila of listaApps(resultado)) {
     if (vistos.has(fila.slug)) continue;
     vistos.add(fila.slug);
     const capacidades = [];
@@ -58,8 +63,7 @@ function capacidadesDeApps({ resultado, ias, modelsdev }) {
     for (const frase of frasesCapacidades(capMostrado)) capacidades.push(frase);
 
     const ia = ias.get(fila.slug);
-    const entradas = [...(ia?.modelos?.gratis ?? []), ...(ia?.modelos?.pago ?? [])];
-    for (const entrada of entradas) {
+    for (const entrada of modelosDe(ia)) {
       const cap = modelsdev?.modelos?.[entrada.id_modelsdev];
       for (const frase of frasesCapacidades(cap)) {
         if (!capacidades.includes(frase)) capacidades.push(frase);
@@ -71,37 +75,19 @@ function capacidadesDeApps({ resultado, ias, modelsdev }) {
   return salida;
 }
 
-function tieneNumeros(gratis, pagando) {
-  return [...gratis, ...pagando].some((a) => Number.isFinite(Number(a.posicion)));
-}
-
-function resumenDe({ tarea, gratis, pagando, fuenteRanking }) {
-  const conNumeros = tieneNumeros(gratis, pagando);
+function resumenDe({ tarea, ranking, fuenteRanking }) {
+  const conNumeros = ranking.some((a) => Number.isFinite(Number(a.posicion)));
   if (!conNumeros) {
     return 'Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.';
   }
 
   const esEpoch = fuenteRanking === 'epoch';
-  const frases = [];
-  if (gratis.length > 0) {
-    const g = gratis[0];
-    frases.push(
-      `Para ${tarea.titulo.toLowerCase()}, la mejor opción gratis es ${g.nombre} con ${g.modelo}, en el puesto ${g.posicion}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
-    );
-  } else {
-    frases.push(
-      `Todavía no hay un plan gratis confirmado${esEpoch ? ' con nota en los exámenes de Epoch AI' : ''} para ${tarea.titulo.toLowerCase()}.`,
-    );
-  }
-  if (pagando.length > 0) {
-    const p = pagando[0];
-    frases.push(
-      `Si puedes pagar, ${p.nombre} con ${p.modelo} queda en el puesto ${p.posicion}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
-    );
-    frases.push('En los planes de pago normalmente tienes el mejor modelo de esa compañía.');
-  } else {
-    frases.push('Tampoco hay todavía un plan de pago confirmado con nota en los rankings.');
-  }
+  const top = ranking[0];
+  const frases = [
+    `Para ${tarea.titulo.toLowerCase()}, la que va mejor ahora es ${top.nombre} con ${top.modelo}, en el puesto ${top.posicion}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
+  ];
+  const siguientes = ranking.slice(1, 3).map((a) => `${a.nombre} con ${a.modelo}, en el puesto ${a.posicion}`);
+  if (siguientes.length > 0) frases.push(`Le siguen ${siguientes.join(' y ')}.`);
   frases.push(
     esEpoch
       ? 'Los números vienen de los exámenes públicos de Epoch AI. No son una prueba nuestra.'
@@ -110,24 +96,18 @@ function resumenDe({ tarea, gratis, pagando, fuenteRanking }) {
   return frases.join(' ');
 }
 
-function porQue({ gratis, pagando, fechaDatos, fuenteRanking }) {
-  const conNumeros = tieneNumeros(gratis, pagando);
+function porQue({ ranking, fechaDatos, fuenteRanking }) {
+  const conNumeros = ranking.some((a) => Number.isFinite(Number(a.posicion)));
   if (!conNumeros) {
     return [
       'Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.',
-      'Mientras tanto no se inventan puestos ni notas: las columnas se quedan vacías.',
+      'Mientras tanto no se inventan puestos ni notas: el ranking se queda vacío.',
     ];
   }
 
-  const frases = [];
-  for (const a of gratis.slice(0, 3)) {
-    frases.push(`${a.nombre} está en el puesto ${a.posicion} con ${a.modelo} en el plan gratis.`);
-  }
-  for (const a of pagando.slice(0, 3)) {
-    frases.push(`${a.nombre} está en el puesto ${a.posicion} con ${a.modelo} en el plan de pago.`);
-  }
-  if (gratis.length === 0) frases.push('La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.');
-  if (pagando.length === 0) frases.push('La columna Pagando se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan de pago.');
+  const frases = ranking
+    .slice(0, 3)
+    .map((a) => `${a.nombre} está en el puesto ${a.posicion} con ${a.modelo}.`);
   const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
   frases.push(`Los datos de ${nombreFuente} son del ${fechaDatos ?? 'último día disponible'}.`);
   return frases.slice(0, 5);
@@ -161,10 +141,10 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       continue;
     }
 
+    const ranking = listaApps(resultado);
     const firma = hash(JSON.stringify({
       f: resultado.fuentes?.map((f) => [f.nombre, f.fecha_datos]) ?? [],
-      g: (resultado.gratis ?? []).map((a) => [a.slug, a.modelo, a.posicion, a.nota]),
-      p: (resultado.pagando ?? []).map((a) => [a.slug, a.modelo, a.posicion, a.nota]),
+      r: ranking.map((a) => [a.slug, a.modelo, a.posicion, a.nota]),
     }));
 
     const existente = await leerJson(path.join(dirBorradores, `${tarea.slug}.json`), null);
@@ -173,8 +153,6 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       continue;
     }
 
-    const gratis = listaApps(resultado, 'gratis');
-    const pagando = listaApps(resultado, 'pagando');
     const fuenteRanking = resultado.fuente_ranking ?? 'lmarena';
     const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
     const fechaDatos =
@@ -186,12 +164,14 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       fecha: hoy,
       actualizado: hoy,
       firma,
+      fuente_ranking: fuenteRanking,
       aviso: tarea.aviso ?? resultado.aviso ?? null,
-      resumen: resumenDe({ tarea, gratis, pagando, fuenteRanking }),
-      gratis,
-      pagando,
+      resumen: resumenDe({ tarea, ranking, fuenteRanking }),
+      ranking,
+      // Transición: la web antigua lee «pagando» hasta que Claude la cambie.
+      pagando: ranking,
       que_sabe_hacer: capacidadesDeApps({ resultado, ias, modelsdev }),
-      por_que: porQue({ gratis, pagando, fechaDatos, fuenteRanking }),
+      por_que: porQue({ ranking, fechaDatos, fuenteRanking }),
       fuentes: Array.isArray(resultado.fuentes) ? resultado.fuentes : [],
     };
 
@@ -202,4 +182,3 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
 
   return { generadas, omitidas };
 }
-

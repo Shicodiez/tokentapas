@@ -1,25 +1,12 @@
-export const TIPOS = [
-  'sube-precio',
-  'baja-precio',
-  'cambio-planes',
-  'oferta',
-  'gratis',
-  'funcion-nueva',
-  'modelo-nuevo',
-  'privacidad',
-  'otra',
-];
+// Tipos de novedad que pueden llegar a la web. Desde el 4 dic 2026 no hay
+// novedades de precios ni de planes: la web no muestra nada de pago.
+export const TIPOS = ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'];
 
 export const PRIORIDAD = {
-  'sube-precio': 1,
-  'baja-precio': 1,
-  'modelo-nuevo': 2,
-  'cambio-planes': 3,
-  oferta: 4,
-  gratis: 5,
-  privacidad: 6,
-  'funcion-nueva': 7,
-  otra: 8,
+  'modelo-nuevo': 1,
+  'funcion-nueva': 2,
+  privacidad: 3,
+  otra: 4,
 };
 
 const ORIGEN = { robot: 0, blog: 1, github: 2 };

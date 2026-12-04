@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 import {
   cambiosEntre,
   esChatGeneral,
+  mismoSitio,
+  validarCitaWeb,
+  validarFrase,
   validarHerramienta,
   validarListaTematicas,
 } from '../despensero/lib/tematicas.mjs';
@@ -16,6 +19,7 @@ import {
   comprobarLicencia,
   CSV_WEB,
   motivoDescarte,
+  validarTraduccion,
 } from '../comun/prompts-chat.mjs';
 import { revisarTrucosGenteArchivo } from '../revisor/lib/trucos-gente.mjs';
 
@@ -60,22 +64,20 @@ const TEMAS = [
   { slug: 'otras', nombre: 'Para una cosa concreta', emoji: '🧩', herramientas: [] },
 ];
 
-const TEXTO_PRECIOS =
-  '<html><body><h1>Pricing</h1>' +
-  '<p>The Free plan includes 50 credits per month. You can create songs, download them and use them in your own projects while the credits last.</p>' +
-  '<p>Pro plan costs $10 per month and includes more credits, better quality and commercial use for creators who need more room.</p>' +
-  '<p>Cancel whenever you want. Prices are shown in dollars and may change.</p>' +
+const TEXTO_WEB =
+  '<html><body><h1>Suno</h1>' +
+  '<p>Suno is an AI music generator that turns your ideas into songs. You can create songs, download them and use them in your own projects.</p>' +
+  '<p>It works in the browser and you can cancel whenever you want.</p>' +
   '</body></html>';
 
-const pedirTematicas = async (url) => ({ ok: true, estado: 200, texto: TEXTO_PRECIOS, url });
+const pedirTematicas = async (url) => ({ ok: true, estado: 200, texto: TEXTO_WEB, url });
 
 const SUNO = {
   nombre: 'Suno',
   url: 'https://suno.com',
   frase: 'Crea canciones con letra y voz a partir de una descripción.',
-  precio: 'gratis con límites',
-  fuente_precio: 'https://suno.com/pricing',
-  cita: 'The Free plan includes 50 credits per month',
+  fuente: 'https://suno.com',
+  cita: 'Suno is an AI music generator that turns your ideas into songs',
   alta: '2026-12-04',
   comprobado: HOY,
 };
@@ -143,7 +145,7 @@ async function prepararTruco(nombre, { propuesta = TRUCO_BUENO, publicados = [],
 // PARTE 1 — Despensero / Por temática
 // ---------------------------------------------------------------------------
 
-await prueba('Despensero: alta correcta con cita literal en la página oficial', async () => {
+await prueba('Despensero: alta correcta con cita literal de qué hace', async () => {
   const propuesta = clonar(TEMAS);
   propuesta[2].herramientas.push({ ...SUNO });
   const raiz = await prepararTematicas('alta-correcta', {
@@ -169,18 +171,37 @@ await prueba('Despensero: rechazo de un alta sin cita', async () => {
   assert.ok((rev.motivos ?? []).some((m) => /cita/i.test(m)), rev.motivos.join('; '));
 });
 
-await prueba('Despensero: rechazo si el precio no es del mismo dominio oficial', async () => {
+await prueba('Despensero: la web de la cita no puede ser de otro sitio', async () => {
   const r = validarHerramienta(
-    { ...SUNO, url: 'https://otro-sitio.example', fuente_precio: 'https://suno.com/pricing' },
+    { ...SUNO, url: 'https://otro-sitio.example', fuente: 'https://suno.com' },
     { temas: TEMAS, exigirCita: true, esNueva: true },
   );
-  assert.ok(r.errores.some((e) => /mismo sitio oficial/i.test(e)), r.errores.join('; '));
+  assert.ok(r.errores.some((e) => /mismo sitio/i.test(e)), r.errores.join('; '));
+});
+
+await prueba('Despensero: mismo sitio en dominios de empresa, distinto en plataformas compartidas', async () => {
+  assert.equal(mismoSitio('https://notebooklm.google.com', 'https://support.google.com'), true);
+  assert.equal(mismoSitio('https://suno.com', 'https://www.suno.com'), true);
+  assert.equal(mismoSitio('https://alguien.vercel.app', 'https://otro.vercel.app'), false);
+  assert.equal(mismoSitio('https://alguien.vercel.app', 'https://alguien.vercel.app'), true);
+});
+
+await prueba('Despensero: una frase que habla de dinero o planes se rechaza', async () => {
+  assert.ok(validarFrase('Se puede usar gratis y tiene un plan Pro.').length > 0);
+  assert.ok(validarCitaWeb('The free plan includes credits', { texto: 'The free plan includes credits' }).length > 0);
 });
 
 await prueba('Despensero: rechazo de un chat general y de una suite', async () => {
   assert.equal(esChatGeneral({ nombre: 'ChatGPT', url: 'https://chatgpt.com' }), true);
   const chat = validarHerramienta(
-    { nombre: 'ChatGPT', url: 'https://chatgpt.com', frase: 'Charla de todo un poco con una IA.', precio: 'gratis', fuente_precio: 'https://chatgpt.com/pricing', cita: 'Free plan available', comprobado: HOY },
+    {
+      nombre: 'ChatGPT',
+      url: 'https://chatgpt.com',
+      frase: 'Charla de todo un poco con una IA.',
+      fuente: 'https://chatgpt.com',
+      cita: 'ChatGPT helps you get answers and ideas',
+      comprobado: HOY,
+    },
     { temas: TEMAS, exigirCita: true, esNueva: true },
   );
   assert.ok(chat.errores.some((e) => /chat general/i.test(e)), chat.errores.join('; '));
@@ -217,18 +238,17 @@ await prueba('Despensero: baja solo tras dos fallos seguidos en fechas distintas
   assert.equal(revDos.estado, 'aprobado', (revDos.motivos ?? []).join('; '));
 });
 
-await prueba('Despensero: cambio de etiqueta con cita nueva; sin cita se rechaza', async () => {
+await prueba('Despensero: cambio de frase con cita nueva; sin cita se rechaza', async () => {
   const conSuno = clonar(TEMAS);
-  conSuno[2].herramientas.push({ ...SUNO, precio: 'gratis', alta: '2026-11-01', comprobado: '2026-11-01' });
+  conSuno[2].herramientas.push({ ...SUNO, alta: '2026-11-01', comprobado: '2026-11-01' });
   const propuesta = clonar(TEMAS);
   propuesta[2].herramientas.push({
     ...SUNO,
-    precio: 'de pago',
-    cita: 'Pro plan costs $10 per month',
+    frase: 'Convierte una idea en una canción con letra y voz.',
     alta: '2026-11-01',
     comprobado: HOY,
   });
-  const raiz = await prepararTematicas('cambio-etiqueta', {
+  const raiz = await prepararTematicas('cambio-frase', {
     actual: conSuno,
     propuesta,
     detalle: { altas: [], bajas: [], cambios: [{ dominio: 'suno.com' }] },
@@ -247,7 +267,7 @@ await prueba('Despensero: cambio de etiqueta con cita nueva; sin cita se rechaza
   assert.equal(revSin.estado, 'rechazado');
 });
 
-await prueba('Despensero: la fecha de comprobación se puede poner al día sin cambiar la etiqueta', async () => {
+await prueba('Despensero: la fecha de comprobación se puede poner al día sin cambiar la frase', async () => {
   const conSuno = clonar(TEMAS);
   conSuno[2].herramientas.push({ ...SUNO, alta: '2026-11-01', comprobado: '2026-11-01' });
   const propuesta = clonar(TEMAS);
@@ -275,11 +295,11 @@ await prueba('Despensero: un slug inventado o un tema inventado se rechazan', as
   assert.ok(r.errores.some((e) => /tema/i.test(e)), r.errores.join('; '));
 });
 
-await prueba('Despensero: cambiosEntre detecta altas, bajas y cambios', async () => {
+await prueba('Despensero: cambiosEntre detecta altas, bajas y cambios sin precios', async () => {
   const actual = clonar(TEMAS);
   actual[2].herramientas.push({ ...SUNO });
   const propuesta = clonar(TEMAS);
-  propuesta[2].herramientas.push({ ...SUNO, precio: 'de pago' });
+  propuesta[2].herramientas.push({ ...SUNO, frase: 'Convierte una idea en una canción con letra y voz.' });
   propuesta[3].herramientas.push({ ...SUNO, nombre: 'Otra', url: 'https://otra.example' });
   const c = cambiosEntre(actual, propuesta);
   assert.equal(c.bajas.length, 0);
@@ -290,6 +310,17 @@ await prueba('Despensero: cambiosEntre detecta altas, bajas y cambios', async ()
 // ---------------------------------------------------------------------------
 // PARTE 2 — Trucos de la gente
 // ---------------------------------------------------------------------------
+
+await prueba('Trucos de la gente: una traducción que habla de gratis se rechaza', async () => {
+  const malo = {
+    ...TRUCO_BUENO,
+    titulo: 'Pide un plan gratis para tu proyecto',
+    para_que: 'Sirve para conseguir un plan gratis sin pagar nada.',
+  };
+  const r = validarTraduccion({ salida: malo, original: TRUCO_BUENO.original, hoy: HOY });
+  assert.equal(r.ok, false);
+  assert.ok((r.errores ?? []).some((e) => /dinero|planes/i.test(e)), (r.errores ?? []).join('; '));
+});
 
 await prueba('Trucos de la gente: licencia distinta de CC0 no se publica', async () => {
   const r = await comprobarLicencia({ pedirImpl: pedirTrucos({ readme: README_MIT }) });

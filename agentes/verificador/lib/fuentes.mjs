@@ -1,15 +1,8 @@
-import { pedir } from '../../comun/red.mjs';
-import { parsearFeed } from '../../comun/rss.mjs';
-import { normalizar, normalizarTexto } from '../../comun/util.mjs';
+import { normalizar } from '../../comun/util.mjs';
 import { descargarLmarena } from '../../explorador/lib/lmarena.mjs';
 import { descargarEpoch } from '../../explorador/lib/epoch.mjs';
 import { descargarOpenrouter } from '../../explorador/lib/openrouter.mjs';
 import { descargarModelsdev } from '../../explorador/lib/modelsdev.mjs';
-
-const RE_GRATIS = /\b(?:free users?|free tier|free plan|free version|free of charge|for free|gratis|plan gratuito|usuarios gratuitos|versi[oó]n gratuita)\b/i;
-const RE_PAGO = /\b(?:plus|pro|max|premium|ultra|team|business|enterprise|paid|suscripci[oó]n|de pago|plan de pago)\b/i;
-const RE_ENLACE =
-  /\b(?:now uses|is now|now powered by|powered by|rolling out|available to|default for|switches? to|switch(?:ed)? to|upgrad(?:e|es|ed) to|uses the model|will use|now runs|runs on|est[aá] disponible|ahora usa|pasa a usar|por defecto para|impulsad[oa] por|se actualiza a|ahora funciona con)\b/i;
 
 function indice(filas) {
   const mapa = new Map();
@@ -235,78 +228,3 @@ export async function verificarModelsdev({ propuesta, proveedores, muestra = fal
     avisos: motivos,
   };
 }
-
-const cacheFeeds = new Map();
-
-async function feedDe(url) {
-  if (cacheFeeds.has(url)) return cacheFeeds.get(url);
-  const r = await pedir(url, { timeoutMs: 45000 });
-  const resultado = r.ok && r.texto ? parsearFeed(r.texto) : null;
-  cacheFeeds.set(url, resultado);
-  return resultado;
-}
-
-export async function verificarEntradaModelo({ app, entrada, feeds, hoy }) {
-  if (!entrada || typeof entrada !== 'object') return { ok: false, motivo: 'entrada vacía' };
-  const nombre = String(entrada.nombre ?? '').trim();
-  const cita = String(entrada.cita ?? '').replace(/\s+/g, ' ').trim();
-  const plan = entrada.plan === 'gratis' ? 'gratis' : 'pago';
-  const fuente = String(entrada.fuente ?? '').trim();
-
-  if (!nombre || !cita) return { ok: false, motivo: 'faltan el modelo o la cita' };
-  if (cita.length < 12 || cita.length > 300) return { ok: false, motivo: 'la cita no mide entre 12 y 300 caracteres' };
-  if (entrada.fecha && String(entrada.fecha) > hoy) return { ok: false, motivo: 'la fecha del anuncio es futura' };
-
-  const planFeed = (feeds ?? []).find((f) => f.url === fuente);
-  if (!planFeed) return { ok: false, motivo: 'la fuente no es un RSS oficial configurado para esta app' };
-
-  let encontrada = null;
-  for (const cfg of feeds) {
-    const feed = await feedDe(cfg.url);
-    if (!feed) continue;
-    for (const item of feed.items) {
-      const texto = [item.titulo, item.contenido].filter(Boolean).join('\n\n');
-      if (normalizar(texto).includes(normalizar(cita))) {
-        encontrada = { item, feed: cfg.url, texto };
-        break;
-      }
-    }
-    if (encontrada) break;
-  }
-  if (!encontrada) return { ok: false, motivo: 'la cita ya no aparece literalmente en el RSS oficial' };
-
-  if (!normalizar(entrada.cita).includes(normalizar(nombre))) {
-    return { ok: false, motivo: `la cita no menciona el modelo «${nombre}»` };
-  }
-  if (!RE_ENLACE.test(cita)) {
-    return { ok: false, motivo: 'la cita no dice claramente que ese plan use ese modelo' };
-  }
-  if (plan === 'gratis' && !RE_GRATIS.test(cita)) {
-    return { ok: false, motivo: 'la cita no dice que sea el plan gratis' };
-  }
-  if (plan === 'pago' && !RE_PAGO.test(cita)) {
-    return { ok: false, motivo: 'la cita no dice que sea un plan de pago' };
-  }
-  return {
-    ok: true,
-    motivo: null,
-    entrada: {
-      nombre,
-      id_lmarena: entrada.id_lmarena ?? null,
-      id_modelsdev: entrada.id_modelsdev ?? null,
-      fuente: encontrada.feed,
-      cita,
-      fecha: encontrada.item.fecha ?? entrada.fecha ?? hoy,
-    },
-  };
-}
-
-export function planesDeConfig(fuentes, app) {
-  const cfg = fuentes?.apps?.[app];
-  return Array.isArray(cfg?.feeds) ? cfg.feeds : [];
-}
-
-
-
-
-

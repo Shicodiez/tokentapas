@@ -1,4 +1,5 @@
 import { normalizarTexto, esFecha, limpiar } from './comun.mjs';
+import { motivosDePago } from '../../comun/sin-pago.mjs';
 
 function valorYaml(bruto) {
   const t = String(bruto ?? '').trim();
@@ -73,11 +74,8 @@ export function publicadasHoy(estado, hoy) {
 
 const PESO_TAPA = {
   'funcion-nueva': 10,
-  gratis: 9,
   'modelo-nuevo': 7,
-  oferta: 6,
   privacidad: 5,
-  'cambio-planes': 4,
 };
 
 const TECNICO = /\b(api|sdk|par[aá]metro|par[aá]metros|benchmark|gpu|tarjeta gr[aá]fica|open-weight|pesos|empresa|empresas|programador|programadores|desarrollador|desarrolladores|servidor|servidores|tokens?|vpc|latencia|modelo abierto)\b/gi;
@@ -86,6 +84,7 @@ export function puntuarTapa(frontmatter) {
   const tipo = frontmatter?.tipo;
   if (!PESO_TAPA[tipo]) return -1;
   const texto = `${frontmatter.titulo ?? ''} ${frontmatter.resumen ?? ''}`;
+  if (motivosDePago(texto).length > 0) return -1;
   const penalizacion = (texto.match(TECNICO) ?? []).length * 3;
   return PESO_TAPA[tipo] - penalizacion;
 }

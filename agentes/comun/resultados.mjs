@@ -1,7 +1,6 @@
 import path from 'node:path';
 import { diasEntre, escribirJson, leerJson, normalizar } from './util.mjs';
 import { mejorEmpresaEnCategorias, orgsDe, restoEsVariante } from './empresa.mjs';
-import { entradaDeApp, leerModelosGratis } from './modelos-gratis.mjs';
 
 const URL_LMARENA = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset';
 const URL_EPOCH = 'https://epoch.ai/data';
@@ -79,14 +78,12 @@ function filaDeResultado(fila, { fuente, licencia, categoria, decimales = 2 } = 
     licencia: licencia ?? 'CC BY 4.0',
     fuente: fuente ?? URL_LMARENA,
     cita: null,
-    nombre_plan: null,
-    nota_plan: null,
-    fuente_plan: null,
-    fecha_plan: null,
   };
 }
 
-function mejorDePlan({ entradas, categorias, fuente = URL_LMARENA, licencia = 'CC BY 4.0', claveFn = normalizar, decimales = 2 }) {
+// Solo se usa para las apps que se rellenan a mano (pagando_auto: false):
+// busca su mejor modelo en las categorías de la tarea.
+function mejorEntrada({ entradas, categorias, fuente = URL_LMARENA, licencia = 'CC BY 4.0', claveFn = normalizar, decimales = 2 }) {
   let mejor = null;
   for (const entrada of entradas ?? []) {
     for (const [clave, bloque] of Object.entries(categorias ?? {})) {
@@ -96,10 +93,6 @@ function mejorDePlan({ entradas, categorias, fuente = URL_LMARENA, licencia = 'C
       const candidato = {
         ...filaDeResultado(fila, { fuente, licencia, categoria: clave, decimales }),
         cita: entrada.cita ?? null,
-        nombre_plan: entrada.nombre ?? null,
-        nota_plan: entrada.nota ?? null,
-        fuente_plan: entrada.fuente ?? null,
-        fecha_plan: entrada.fecha ?? null,
       };
       if (!mejor) {
         mejor = candidato;
@@ -244,7 +237,6 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
   const epoch = await leerJson(path.join(raiz, 'data', 'epoch.json'), null);
   const openrouter = await leerJson(path.join(raiz, 'data', 'openrouter.json'), null);
   const equivalencias = await leerJson(path.join(raiz, 'agentes', 'equivalencias.json'), {});
-  const modelosGratis = await leerModelosGratis(raiz);
 
   const ias = [];
   const dirIas = path.join(raiz, 'data', 'ias');
@@ -280,36 +272,18 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
     const fuenteRanking = ranking === 'epoch' ? URL_EPOCH : URL_LMARENA;
     const licenciaRanking = ranking === 'epoch' ? epoch?.licencia ?? 'CC BY 4.0' : 'CC BY 4.0';
 
-    const gratis = [];
-    const pagando = [];
+    const rankingTarea = [];
     const apoyo = [];
 
     for (const ia of ias) {
       const appCfg = equivalencias?.apps?.[ia.slug] ?? {};
-      const entradasGratis = Array.isArray(ia.modelos?.gratis) ? ia.modelos.gratis : [];
-      const entradasPago = Array.isArray(ia.modelos?.pago) ? ia.modelos.pago : [];
+      const entradasManuales = Array.isArray(ia.modelos?.mejor)
+        ? ia.modelos.mejor
+        : Array.isArray(ia.modelos?.pago)
+          ? ia.modelos.pago
+          : [];
 
-      let mejorGratis = null;
-      if (usarEpoch) {
-        const entrada = entradaDeApp(modelosGratis, ia.slug);
-        if (entrada) {
-          mejorGratis = mejorDePlan({
-            entradas: [entrada],
-            categorias: categoriasTarea,
-            fuente: fuenteRanking,
-            licencia: licenciaRanking,
-            claveFn: claveEpoch,
-            decimales: 4,
-          });
-        }
-      } else {
-        mejorGratis = mejorDePlan({ entradas: entradasGratis, categorias: categoriasTarea });
-      }
-      if (mejorGratis) {
-        gratis.push({ slug: ia.slug, nombre: ia.nombre, empresa: ia.empresa, ...mejorGratis });
-      }
-
-      let mejorPago = null;
+      let mejor = null;
       if (usarEpoch) {
         if (appCfg.pagando_auto !== false) {
           const fila = mejorEmpresaEnCategorias({
@@ -317,60 +291,34 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
             orgs: orgsEpochDe(appCfg),
           });
           if (fila) {
-            mejorPago = {
-              ...filaDeResultado(fila, { fuente: fuenteRanking, licencia: licenciaRanking, decimales: 4 }),
-              nota_plan: 'con el plan de pago normalmente tienes su mejor modelo',
-            };
+            mejor = filaDeResultado(fila, { fuente: fuenteRanking, licencia: licenciaRanking, decimales: 4 });
           }
         }
       } else if (appCfg.pagando_auto === false) {
-        mejorPago = mejorDePlan({ entradas: entradasPago, categorias: categoriasTarea });
+        mejor = mejorEntrada({ entradas: entradasManuales, categorias: categoriasTarea });
       } else {
         const fila = mejorEmpresaEnCategorias({
           categorias: categoriasTarea,
           orgs: orgsDe(appCfg),
         });
         if (fila) {
-          mejorPago = {
-            modelo: fila.modelo,
-            posicion: Math.round(Number(fila.posicion)),
-            nota: Number.isFinite(Number(fila.puntuacion)) ? Math.round(Number(fila.puntuacion) * 100) / 100 : null,
-            votos: Number.isFinite(Number(fila.votos)) ? Math.round(Number(fila.votos)) : null,
-            categoria: fila.categoria,
-            fecha_datos: fila.fecha_datos ?? null,
-            licencia: 'CC BY 4.0',
-            fuente: URL_LMARENA,
-            cita: null,
-            nombre_plan: null,
-            nota_plan: 'con el plan de pago normalmente tienes su mejor modelo',
-            fuente_plan: null,
-            fecha_plan: null,
-          };
+          mejor = filaDeResultado(fila, { fuente: URL_LMARENA, licencia: 'CC BY 4.0' });
         }
       }
-      if (mejorPago) {
-        pagando.push({ slug: ia.slug, nombre: ia.nombre, empresa: ia.empresa, ...mejorPago });
+
+      if (mejor) {
+        rankingTarea.push({ slug: ia.slug, nombre: ia.nombre, empresa: ia.empresa, ...mejor });
       }
 
-      if (ranking === 'lmarena') {
-        const apoyoG = apoyoEpoch({
-          entradas: entradasGratis,
+      if (ranking === 'lmarena' && mejor) {
+        const apoyoModelo = apoyoEpoch({
+          entradas: [{ nombre: mejor.modelo }],
           epochIndex,
           benchmarksPermitidos: tarea.epoch,
           nombreApp: ia.nombre,
           slug: ia.slug,
         });
-        const apoyoP = mejorPago
-          ? apoyoEpoch({
-              entradas: [{ nombre: mejorPago.modelo }],
-              epochIndex,
-              benchmarksPermitidos: tarea.epoch,
-              nombreApp: ia.nombre,
-              slug: ia.slug,
-            })
-          : null;
-        if (apoyoG) apoyo.push({ ...apoyoG, plan: 'gratis' });
-        if (apoyoP) apoyo.push({ ...apoyoP, plan: 'pago' });
+        if (apoyoModelo) apoyo.push(apoyoModelo);
       }
     }
 
@@ -382,8 +330,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
           String(a.nombre ?? '').localeCompare(String(b.nombre ?? '')),
       );
 
-    ordenar(gratis);
-    ordenar(pagando);
+    ordenar(rankingTarea);
 
     let resultado = {
       tarea: tarea.slug,
@@ -394,16 +341,20 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       fuente_ranking: ranking,
       generado: new Date().toISOString(),
       fuentes: fuentesDe({ lmarena, epoch, tarea, ranking }),
-      gratis,
-      pagando,
+      ranking: rankingTarea,
+      // Transición (4 dic 2026): la web antigua sigue leyendo «pagando» hasta
+      // que Claude la cambie a «ranking». Se puede quitar cuando la web nueva
+      // esté publicada y comprobada.
+      pagando: rankingTarea,
       apoyo_epoch: apoyo,
       aviso: tarea.aviso ?? null,
     };
 
     const rutaResultado = path.join(raiz, 'data', 'resultados', `${tarea.slug}.json`);
     const previo = await leerJson(rutaResultado, null);
-    if (gratis.length === 0 && pagando.length === 0) {
-      if ((previo?.gratis?.length ?? 0) > 0 || (previo?.pagando?.length ?? 0) > 0) {
+    if (rankingTarea.length === 0) {
+      const previoRanking = Array.isArray(previo?.ranking) ? previo.ranking : Array.isArray(previo?.pagando) ? previo.pagando : [];
+      if (previoRanking.length > 0) {
         resultado = {
           ...previo,
           fecha_datos:
@@ -422,7 +373,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
 
     resultados.push(resultado);
     if (escribir) await escribirJson(rutaResultado, resultado);
-    log(`  Resultado ${tarea.slug}: ${resultado.gratis.length} gratis, ${resultado.pagando.length} pagando (${resultado.fuente_ranking})`);
+    log(`  Resultado ${tarea.slug}: ${rankingTarea.length} en el ranking (${resultado.fuente_ranking})`);
   }
 
   const masUsadas = openrouter?.modelos
@@ -436,7 +387,8 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       }
     : null;
 
-  const conDatos = resultados.filter((r) => r.gratis.length > 0 || r.pagando.length > 0);
+  const listaDe = (r) => (Array.isArray(r?.ranking) ? r.ranking : Array.isArray(r?.pagando) ? r.pagando : []);
+  const conDatos = resultados.filter((r) => listaDe(r).length > 0);
   const base = conDatos.length > 0 ? conDatos : resultados;
   const dias = diasEntre('2026-12-01', hoy);
   const indice = Number.isFinite(dias) && base.length > 0 ? ((dias % base.length) + base.length) % base.length : 0;
@@ -449,8 +401,9 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
     tarea: destacada?.tarea ?? null,
     titulo: destacada?.titulo ?? null,
     descripcion: destacada?.descripcion ?? null,
-    gratis: top(destacada?.gratis),
-    pagando: top(destacada?.pagando),
+    ranking: top(listaDe(destacada)),
+    // Transición: la web antigua lee «pagando».
+    pagando: top(listaDe(destacada)),
     mas_usadas: masUsadas,
     fuentes: destacada?.fuentes ?? [],
     actualizado: new Date().toISOString(),
@@ -463,8 +416,9 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       descripcion: r.descripcion,
       fecha_datos: r.fecha_datos ?? null,
       fuente_ranking: r.fuente_ranking ?? null,
-      gratis: r.gratis.length,
-      pagando: r.pagando.length,
+      ranking: listaDe(r).length,
+      // Transición: la web antigua lee «pagando».
+      pagando: listaDe(r).length,
       aviso: r.aviso ?? null,
     })),
   };

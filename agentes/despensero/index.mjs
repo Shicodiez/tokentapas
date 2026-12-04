@@ -11,7 +11,7 @@ import {
   leerJson,
   mezclarAvisos,
 } from '../comun/util.mjs';
-import { comprobarPrecio } from './lib/comprobar.mjs';
+import { comprobarWeb } from './lib/comprobar.mjs';
 import { descubrir } from './lib/candidatas.mjs';
 import {
   altasDelDia,
@@ -82,14 +82,10 @@ function catalogoPorHost(fuentes) {
   return mapa;
 }
 
-function urlDePrecios(herramienta, catalogo) {
-  if (herramienta.fuente_precio) return herramienta.fuente_precio;
-  if (catalogo?.precio_url) return catalogo.precio_url;
-  try {
-    return new URL('/pricing', herramienta.url).toString();
-  } catch {
-    return herramienta.url;
-  }
+function urlOficial(herramienta, catalogo) {
+  if (herramienta.fuente) return herramienta.fuente;
+  if (catalogo?.url) return catalogo.url;
+  return herramienta.url;
 }
 
 function coincideSolo(item, solo) {
@@ -107,7 +103,7 @@ function resumenDe({ comprobadas, altas, bajas, cambios, actualizaciones, propue
   if (comprobadas > 0) partes.push(`${comprobadas} ${comprobadas === 1 ? 'herramienta comprobada' : 'herramientas comprobadas'}`);
   if (altas > 0) partes.push(`${altas} ${altas === 1 ? 'alta' : 'altas'}`);
   if (bajas > 0) partes.push(`${bajas} ${bajas === 1 ? 'baja' : 'bajas'}`);
-  if (cambios > 0) partes.push(`${cambios} ${cambios === 1 ? 'cambio de etiqueta' : 'cambios de etiqueta'}`);
+  if (cambios > 0) partes.push(`${cambios} ${cambios === 1 ? 'cambio' : 'cambios'}`);
   if (actualizaciones > 0) partes.push(`${actualizaciones} ${actualizaciones === 1 ? 'fecha puesta al día' : 'fechas puestas al día'}`);
   if (propuestas > 0) partes.push(`${propuestas} ${propuestas === 1 ? 'propuesta para Claude' : 'propuestas para Claude'}`);
   if (partes.length === 0) return 'No había nada que comprobar hoy.';
@@ -128,7 +124,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   const fila = {
     id: 'despensero',
     nombre: 'Despensero',
-    que: 'Rellena y mantiene «Por temática»: busca herramientas nuevas, comprueba su web oficial y su página de precios, y deja la propuesta al Revisor. Máximo 3 altas al día.',
+    que: 'Rellena y mantiene «Por temática»: busca herramientas nuevas, comprueba su web oficial y deja la propuesta al Revisor. Máximo 3 altas al día.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: (() => {
@@ -175,7 +171,7 @@ async function guardarCandidatas(propuestas, hoy, tematicas) {
       fuente: p.fuente ?? null,
       motivo: p.motivo ?? null,
       rutas_sugeridas:
-        d && !/art[ií]culo de prensa/i.test(String(p.motivo ?? '')) ? ['/', '/pricing', '/pricing/'] : [],
+        d && !/art[ií]culo de prensa/i.test(String(p.motivo ?? '')) ? ['/'] : [],
       visto: hoy,
     });
   }
@@ -231,13 +227,13 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
       const base = {
         nombre: h.nombre,
         url: h.url,
-        precio_url: urlDePrecios(h, cat),
+        pagina_url: urlOficial(h, cat),
         tema: tema.slug,
         titulo: h.nombre,
         existente: h,
         catalogo: cat,
       };
-      if (!h.cita || !h.comprobado || !h.fuente_precio) {
+      if (!h.cita || !h.comprobado || !h.fuente) {
         empujar({ ...base, tipo: 'rellenar' }, { cooldown: true });
         continue;
       }
@@ -259,10 +255,9 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
         {
           nombre: o.nombre,
           url: o.url,
-          precio_url: o.precio_url,
+          pagina_url: o.url,
           tema: o.tema ?? null,
           titulo: o.nombre,
-          fuente: null,
           origen: 'lista-oficial',
           catalogo: o,
           tipo: 'alta',
@@ -278,7 +273,7 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
         {
           nombre: c.nombre,
           url: c.url,
-          precio_url: c.precio_url,
+          pagina_url: c.url,
           tema: c.tema ?? null,
           titulo: c.titulo,
           fuente: c.fuente,
@@ -415,10 +410,10 @@ async function main() {
       nombre: item.nombre,
       titulo: item.titulo,
       url: item.url,
-      precio_url: item.precio_url,
+      pagina_url: item.pagina_url,
       tema: item.tema ?? null,
     };
-    const permiso = await comprobarDominio(item.precio_url);
+    const permiso = await comprobarDominio(item.pagina_url);
     if (!permiso.permitido) {
       const motivo = `el dominio no está en la lista blanca (${permiso.motivo})`;
       registro.comprobaciones.push({ ...candidato, tipo: item.tipo, ok: false, motivo });
@@ -436,14 +431,14 @@ async function main() {
       continue;
     }
 
-    const comprobado = await comprobarPrecio({ url: item.precio_url });
+    const comprobado = await comprobarWeb({ url: item.pagina_url });
     if (!comprobado.ok) {
       const e = registrarFallo(estado, {
         dominio: item.dominio,
         nombre: item.nombre,
         url: item.url,
         tema: item.tema,
-        fuente_precio: item.precio_url,
+        fuente: item.pagina_url,
         motivo: comprobado.motivo,
         fecha: hoy,
         definitivo: comprobado.definitivo === true,
@@ -476,7 +471,7 @@ async function main() {
       nombre: item.nombre,
       url: item.url,
       tema: item.tema,
-      fuente_precio: item.precio_url,
+      fuente: item.pagina_url,
       fecha: hoy,
     });
     comprobadas += 1;
@@ -530,12 +525,12 @@ async function main() {
         comprobado: hoy,
       };
       propuesta = ponerHerramienta(propuesta, resultado.tema ?? item.tema, nueva);
-      if (item.existente && item.existente.precio !== nueva.precio) {
+      if (item.existente && item.existente.frase !== nueva.frase) {
         registro.cambios.push({
           dominio: item.dominio,
           nombre: nueva.nombre,
-          antes: item.existente.precio,
-          despues: nueva.precio,
+          antes: item.existente.frase,
+          despues: nueva.frase,
           cita: nueva.cita,
         });
       }
@@ -567,7 +562,7 @@ async function main() {
         dominio: a.dominio,
         tema: a.tema,
         nombre: a.herramienta.nombre,
-        fuente_precio: a.herramienta.fuente_precio ?? null,
+        fuente: a.herramienta.fuente ?? a.herramienta.url ?? null,
         cita: a.herramienta.cita ?? null,
         alta: a.herramienta.alta ?? hoy,
         fecha: hoy,
@@ -577,10 +572,10 @@ async function main() {
         dominio: c.dominio,
         tema_anterior: c.tema_anterior,
         tema: c.tema,
-        antes: c.antes.precio,
-        despues: c.despues.precio,
+        antes: c.antes.frase,
+        despues: c.despues.frase,
         cita: c.despues.cita ?? null,
-        fuente_precio: c.despues.fuente_precio ?? null,
+        fuente: c.despues.fuente ?? c.despues.url ?? null,
       })),
       actualizaciones: cambios.actualizaciones.map((a) => ({
         dominio: a.dominio,

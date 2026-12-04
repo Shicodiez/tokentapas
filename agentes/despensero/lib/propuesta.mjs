@@ -1,9 +1,10 @@
-// DeepSeek solo propone: temática, etiqueta de precio, cita literal y frase.
-// El código comprueba que la cita está en la página y que la frase cumple.
+// DeepSeek solo propone: temática, cita literal de qué hace la herramienta y
+// frase. El código comprueba que la cita está en la web oficial, que la frase
+// cumple las reglas y que nada habla de dinero ni de planes.
 
 import { preguntarDeepSeek } from '../../explorador/lib/deepseek.mjs';
 import { contarPalabras, normalizarTexto } from '../../comun/util.mjs';
-import { esChatGeneral, etiquetaValida, validarCita, validarFrase } from './tematicas.mjs';
+import { esChatGeneral, validarCitaWeb, validarFrase } from './tematicas.mjs';
 
 export const SISTEMA_DESPENSERO = `Eres el Despensero de TokenTapas. Rellenas la sección «Por temática» con herramientas de IA que hacen UNA cosa y la hacen muy bien.
 
@@ -12,11 +13,14 @@ REGLA PRINCIPAL
 - NO entran chats generales (ChatGPT, Claude, Gemini, Copilot, Grok, DeepSeek, Mistral, Meta AI, Qwen, Kimi), ni suites que hacen de todo (Adobe Firefly, Descript, Canva...).
 - Si dudas, descarta: mejor una propuesta para que la revise Claude que una herramienta que no encaja.
 
+LO QUE NO PUEDE APARECER
+- Nada de precios, dinero, monedas, planes, suscripciones, ofertas, descuentos, pruebas gratis, «gratis», «de pago» ni nombres de planes (Plus, Pro, Max, Go, Team, Premium, Ultra, Business...).
+- En la web no sale nada de pago. Si la página solo habla de eso, descarta.
+
 QUÉ TIENES QUE DEVOLVER
 - «tema»: uno de los slugs de la lista que te doy. No inventes temas nuevos.
-- «precio»: solo «gratis», «gratis con límites» o «de pago». Sale de una cita literal de la página oficial de precios.
-- «cita»: un trozo EXACTO de la página de precios, copiado palabra por palabra, de 4 a 25 palabras, sin puntos suspensivos. Tiene que demostrar la etiqueta de precio. Si la página no lo dice claro, descarta.
-- «frase»: una sola frase en castellano sencillo, de 20 palabras como mucho, con tus palabras (sin copiar la web), diciendo para qué sirve. Sin cifras, sin precios, sin nombres de países, regiones ni ciudades.
+- «cita»: un trozo EXACTO de la web oficial, copiado palabra por palabra, de 4 a 25 palabras, sin puntos suspensivos, que diga qué hace la herramienta. Si no hay una cita clara, descarta.
+- «frase»: una sola frase en castellano sencillo, de 20 palabras como mucho, con tus palabras (sin copiar la web), diciendo para qué sirve. Sin cifras, sin dinero, sin planes y sin nombres de países, regiones ni ciudades.
 - «nombre»: el nombre comercial de la herramienta, tal como aparece en su web o en el título de la fuente.
 
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
@@ -24,8 +28,7 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "descartar": false,
   "nombre": "Nombre de la herramienta",
   "tema": "slug-del-tema",
-  "precio": "gratis|gratis con límites|de pago",
-  "cita": "fragmento literal de la página de precios",
+  "cita": "fragmento literal de la web oficial que diga qué hace",
   "frase": "Una sola frase de para qué sirve"
 }
 
@@ -41,15 +44,14 @@ export function construirUsuarioPropuesta({ candidato, texto, temas, existente =
     `Herramienta candidata: ${candidato.nombre ?? '(sin nombre todavía)'}`,
     `Título de la fuente: ${candidato.titulo ?? '(sin título)'}`,
     `Web oficial: ${candidato.url}`,
-    `Página de precios: ${candidato.precio_url ?? '(la misma web)'}`,
     `Tema sugerido por la lista: ${candidato.tema ?? '(ninguno; decide tú)'}`,
-    existente ? `Ya está en la web con la etiqueta «${existente.precio}» y la frase: ${existente.frase}` : '',
-    existente ? 'Si el precio no ha cambiado, NO cambies la frase: devuélvela tal cual.' : '',
+    existente ? `Ya está en la web con la frase: ${existente.frase}` : '',
+    existente ? 'Puedes conservar la frase si sigue siendo verdad; no hables de dinero ni de planes.' : '',
     '',
     'TEMAS VÁLIDOS:',
     listaTemas,
     '',
-    'TEXTO DE LA PÁGINA OFICIAL DE PRECIOS (solo de aquí sale la cita literal y la etiqueta):',
+    'TEXTO DE LA WEB OFICIAL (solo de aquí sale la cita literal):',
     String(texto ?? '').slice(0, 24000),
     '',
     'Devuelve ahora el JSON de la propuesta.',
@@ -73,7 +75,6 @@ export function validarPropuesta({ salida, candidato, texto, temas, hoy, existen
   const tema = (temas ?? []).find(
     (t) => normalizarTexto(t.slug) === normalizarTexto(salida.tema) || normalizarTexto(t.nombre) === normalizarTexto(salida.tema),
   );
-  const precio = etiquetaValida(salida.precio);
   const cita = String(salida.cita ?? '').replace(/\s+/g, ' ').trim();
   const frase = String(salida.frase ?? '').replace(/\s+/g, ' ').trim();
 
@@ -83,20 +84,9 @@ export function validarPropuesta({ salida, candidato, texto, temas, hoy, existen
     errores.push('es un chat general, una de las 10 o una suite que hace de todo');
   }
   if (!tema) errores.push(`el tema «${salida.tema ?? ''}» no es uno de los válidos`);
-  if (!precio) errores.push(`la etiqueta «${salida.precio ?? ''}» no es válida`);
-  if (!cita) errores.push('falta la cita literal del precio');
-  if (cita) errores.push(...validarCita(cita, { etiqueta: precio, texto }));
-  const conservaFrase = Boolean(existente && precio === existente.precio && existente.frase);
-  if (conservaFrase) {
-    // La frase de Claude se conserva tal cual: no se valida con las reglas de
-    // las frases nuevas para no romper datos que ya estaban publicados.
-  } else {
-    errores.push(...validarFrase(frase));
-  }
-  if (existente && precio === existente.precio && normalizarTexto(frase) !== normalizarTexto(existente.frase)) {
-    // No es un error grave: el código conservará la frase anterior. Se avisa.
-    errores.push('aviso: la frase cambia sin que cambie el precio');
-  }
+  if (!cita) errores.push('falta la cita literal de qué hace la herramienta');
+  if (cita) errores.push(...validarCitaWeb(cita, { texto }));
+  errores.push(...validarFrase(frase));
 
   const erroresReales = errores.filter((e) => !e.startsWith('aviso:'));
   if (erroresReales.length > 0) return { ok: false, errores: erroresReales };
@@ -104,14 +94,13 @@ export function validarPropuesta({ salida, candidato, texto, temas, hoy, existen
   const herramienta = {
     nombre,
     url: candidato.url,
-    frase: conservaFrase ? existente.frase : frase,
-    precio,
-    fuente_precio: candidato.precio_url ?? candidato.url,
+    frase,
+    fuente: candidato.url,
     cita,
     alta: existente?.alta ?? hoy,
     comprobado: hoy,
   };
-  return { ok: true, herramienta, avisos: errores.filter((e) => e.startsWith('aviso:')), tema: tema.slug };
+  return { ok: true, herramienta, tema: tema.slug };
 }
 
 export async function proponerHerramienta({

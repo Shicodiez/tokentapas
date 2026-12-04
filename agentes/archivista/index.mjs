@@ -60,7 +60,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   const fila = {
     id: 'archivista',
     nombre: 'Archivista',
-    que: 'Guarda en data/historico/tareas el historial de posiciones y notas de cada tarea (Gratis y Pagando), solo cuando cambia algo.',
+    que: 'Guarda en data/historico/tareas el historial de posiciones y notas de cada tarea, solo cuando cambia algo.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: proximaEjecucion(),

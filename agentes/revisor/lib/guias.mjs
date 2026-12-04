@@ -1,21 +1,24 @@
 import { esFecha, normalizar, normalizarTexto } from '../../comun/util.mjs';
-
-const MAX_APPS_GUIA = 5;
+import { motivosDePago } from '../../comun/sin-pago.mjs';
 
 function mismoNumero(a, b, tolerancia = 0.011) {
   if (a === null || a === undefined || b === null || b === undefined) return a === b;
   return Math.abs(Number(a) - Number(b)) <= tolerancia;
 }
 
-function appsIguales(guia, resultado, plan) {
-  const lista = Array.isArray(guia?.[plan]) ? guia[plan] : [];
-  // El Redactor solo pone en la guía las 5 primeras apps de cada columna (MAX_APPS en
-  // agentes/redactor/lib/guias.mjs): se comparan con las 5 primeras del resultado.
-  const esperado = (Array.isArray(resultado?.[plan]) ? resultado[plan] : []).slice(0, MAX_APPS_GUIA);
+function listaDe(objeto) {
+  if (Array.isArray(objeto?.ranking)) return objeto.ranking;
+  if (Array.isArray(objeto?.pagando)) return objeto.pagando;
+  return [];
+}
+
+function appsIguales(guia, resultado) {
+  const lista = listaDe(guia);
+  const esperado = listaDe(resultado);
   const motivos = [];
 
   if (lista.length !== esperado.length) {
-    motivos.push(`${plan}: la guía tiene ${lista.length} apps y el resultado ${esperado.length}`);
+    motivos.push(`el ranking tiene ${lista.length} apps y el resultado ${esperado.length}`);
     return motivos;
   }
 
@@ -23,17 +26,17 @@ function appsIguales(guia, resultado, plan) {
     const a = lista[i];
     const b = esperado[i];
     if (a?.slug !== b?.slug) {
-      motivos.push(`${plan}[${i}]: la app no coincide (${a?.slug} / ${b?.slug})`);
+      motivos.push(`ranking[${i}]: la app no coincide (${a?.slug} / ${b?.slug})`);
       continue;
     }
     if (String(a?.modelo ?? '') !== String(b?.modelo ?? '')) {
-      motivos.push(`${plan}[${i}]: el modelo no coincide (${a?.modelo} / ${b?.modelo})`);
+      motivos.push(`ranking[${i}]: el modelo no coincide (${a?.modelo} / ${b?.modelo})`);
     }
     if (Number(a?.posicion) !== Number(b?.posicion)) {
-      motivos.push(`${plan}[${i}]: la posición no coincide (${a?.posicion} / ${b?.posicion})`);
+      motivos.push(`ranking[${i}]: la posición no coincide (${a?.posicion} / ${b?.posicion})`);
     }
     if (!mismoNumero(a?.nota, b?.nota, 0.011)) {
-      motivos.push(`${plan}[${i}]: la nota no coincide (${a?.nota} / ${b?.nota})`);
+      motivos.push(`ranking[${i}]: la nota no coincide (${a?.nota} / ${b?.nota})`);
     }
   }
   return motivos;
@@ -44,6 +47,7 @@ export function revisarGuia({ guia, resultado, hoy }) {
   const comprobacion = {
     formato: false,
     numeros_del_codigo: false,
+    sin_pago: false,
     sin_espana: false,
     sin_enlaces: false,
     fuentes: false,
@@ -65,11 +69,18 @@ export function revisarGuia({ guia, resultado, hoy }) {
     guia.titulo,
     guia.resumen,
     ...(Array.isArray(guia.por_que) ? guia.por_que : []),
-    ...(Array.isArray(guia.que_sabe_hacer) ? Object.values(guia.que_sabe_hacer).flat() : []),
+    ...(guia.que_sabe_hacer && typeof guia.que_sabe_hacer === 'object'
+      ? Object.values(guia.que_sabe_hacer).flat()
+      : []),
   ]
     .filter((x) => typeof x === 'string')
     .join('\n');
 
+  const pagos = motivosDePago(texto);
+  comprobacion.sin_pago = pagos.length === 0;
+  if (pagos.length > 0) {
+    motivos.push(`habla de pago: ${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}`);
+  }
   if (/\bEspaña\b/i.test(texto)) motivos.push('no se puede usar la palabra "España"');
   if (/(?:https?:\/\/|www\.)/i.test(texto)) motivos.push('el texto no puede llevar enlaces');
   comprobacion.sin_espana = !/\bEspaña\b/i.test(texto);
@@ -79,8 +90,7 @@ export function revisarGuia({ guia, resultado, hoy }) {
     motivos.push('no hay resultado de esa tarea en data/resultados');
   } else {
     if (guia.tarea !== resultado.tarea) motivos.push('la tarea no coincide con el resultado');
-    motivos.push(...appsIguales(guia, resultado, 'gratis'));
-    motivos.push(...appsIguales(guia, resultado, 'pagando'));
+    motivos.push(...appsIguales(guia, resultado));
     comprobacion.numeros_del_codigo = motivos.length === 0;
 
     const licencias = (Array.isArray(guia.fuentes) ? guia.fuentes : []).map((f) => normalizarTexto(f?.licencia ?? ''));

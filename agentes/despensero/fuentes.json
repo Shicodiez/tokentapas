@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "actualizado": "2026-12-04",
-  "nota": "Fuentes del Despensero. De la prensa y de Hacker News solo se usa el título y el enlace (nunca el texto del artículo). La comprobación de precios se hace siempre en la web oficial de la herramienta y con la lista blanca de agentes/comun/dominios-permitidos.json. Si un dominio oficial no está en la lista blanca, no se toca: se deja como propuesta en control/ para que lo vea Claude.",
+  "nota": "Fuentes del Despensero. De la prensa y de Hacker News solo se usa el título y el enlace (nunca el texto del artículo). La comprobación se hace siempre en la web oficial de la herramienta y con la lista blanca de agentes/comun/dominios-permitidos.json. No se leen páginas de precios ni de planes: cada herramienta lleva una cita literal corta de qué hace.",
   "descubrimiento": {
     "hn": {
       "habilitado": true,
@@ -79,115 +79,96 @@
     {
       "nombre": "Ideogram",
       "url": "https://ideogram.ai",
-      "precio_url": "https://ideogram.ai/pricing",
       "tema": "imagen"
     },
     {
       "nombre": "Leonardo.Ai",
       "url": "https://leonardo.ai",
-      "precio_url": "https://leonardo.ai/pricing",
       "tema": "imagen"
     },
     {
       "nombre": "Midjourney",
       "url": "https://www.midjourney.com",
-      "precio_url": "https://www.midjourney.com/plans",
       "tema": "imagen"
     },
     {
       "nombre": "Runway",
       "url": "https://runway.com",
-      "precio_url": "https://runway.com/pricing",
       "tema": "video"
     },
     {
       "nombre": "Luma Dream Machine",
       "url": "https://lumalabs.ai/dream-machine",
-      "precio_url": "https://lumalabs.ai/pricing",
       "tema": "video"
     },
     {
       "nombre": "Pika",
       "url": "https://pika.art",
-      "precio_url": "https://pika.art/pricing",
       "tema": "video"
     },
     {
       "nombre": "Suno",
       "url": "https://suno.com",
-      "precio_url": "https://suno.com/pricing",
       "tema": "musica"
     },
     {
       "nombre": "Udio",
       "url": "https://www.udio.com",
-      "precio_url": "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
       "tema": "musica"
     },
     {
       "nombre": "ElevenLabs",
       "url": "https://elevenlabs.io",
-      "precio_url": "https://elevenlabs.io/pricing",
       "tema": "voz"
     },
     {
       "nombre": "GitHub Copilot",
       "url": "https://github.com/features/copilot",
-      "precio_url": "https://docs.github.com/en/copilot/get-started/plans",
       "tema": "programacion"
     },
     {
       "nombre": "Lovable",
       "url": "https://lovable.dev",
-      "precio_url": "https://lovable.dev/pricing",
       "tema": "programacion"
     },
     {
       "nombre": "Gamma",
       "url": "https://gamma.app",
-      "precio_url": "https://help.gamma.app/en/articles/8077107-how-can-i-upgrade-my-gamma-subscription",
       "tema": "presentaciones"
     },
     {
       "nombre": "Napkin AI",
       "url": "https://www.napkin.ai",
-      "precio_url": "https://www.napkin.ai/pricing",
       "tema": "presentaciones"
     },
     {
       "nombre": "Perplexity",
       "url": "https://www.perplexity.ai",
-      "precio_url": "https://www.perplexity.ai/pro",
       "tema": "busqueda"
     },
     {
       "nombre": "NotebookLM",
       "url": "https://notebooklm.google.com",
-      "precio_url": "https://support.google.com/notebooklm/answer/16213268",
       "tema": "busqueda"
     },
     {
       "nombre": "Elicit",
       "url": "https://elicit.com",
-      "precio_url": "https://elicit.com/pricing",
       "tema": "busqueda"
     },
     {
       "nombre": "DeepL",
       "url": "https://www.deepl.com",
-      "precio_url": "https://www.deepl.com/pro",
       "tema": "otras"
     },
     {
       "nombre": "Otter.ai",
       "url": "https://otter.ai",
-      "precio_url": "https://otter.ai/pricing",
       "tema": "otras"
     },
     {
       "nombre": "remove.bg",
       "url": "https://www.remove.bg",
-      "precio_url": "https://www.remove.bg/pricing",
       "tema": "otras"
     }
   ],

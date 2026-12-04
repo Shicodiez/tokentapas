@@ -16,18 +16,9 @@ import {
   borrar,
   normalizar,
 } from '../comun/util.mjs';
-import {
-  actualizarConRss,
-  entradaDeApp,
-  existeEnLmarena,
-  idsLmarenaDe,
-  leerModelosGratis,
-} from '../comun/modelos-gratis.mjs';
 import { mejorGlobal, orgsDe } from '../comun/empresa.mjs';
 import { escribirMarca, leerMarca } from '../comun/marcas.mjs';
 import {
-  planesDeConfig,
-  verificarEntradaModelo,
   verificarEpoch,
   verificarLmarena,
   verificarModelsdev,
@@ -311,98 +302,10 @@ async function main() {
       }),
     );
   }
-  const idsLmarena = idsLmarenaDe(lmarenaFinal);
-  const modelosGratisActual = await leerModelosGratis(RAIZ);
-
-  for (const [slug, entrada] of Object.entries(modelosGratisActual.apps ?? {})) {
-    if (!existeEnLmarena(entrada?.id_lmarena ?? '', idsLmarena)) {
-      avisos.push(
-        aviso({
-          nivel: 'info',
-          texto: `models-gratis: «${entrada?.nombre ?? slug}» no existe en LMArena; no se usará en las notas.`,
-          slug,
-          tipo: 'modelo',
-          fuente: entrada?.fuente ?? null,
-        }),
-      );
-    }
-  }
-
-  const propuestasGratis = [];
   const automaticoPorApp = new Map();
-  const cfgPorApp = new Map();
-
   for (const app of appsBandeja) {
-    const actual = ias.get(app.slug) ?? null;
-    if (!actual) continue;
-    const cfgFeeds = planesDeConfig(fuentes, app.slug);
-    const automatico = app.modelos_meta?.automatico !== false;
-    const appCfg = equivalencias.apps?.[app.slug] ?? {};
-    automaticoPorApp.set(app.slug, automatico);
-    cfgPorApp.set(app.slug, { appCfg });
-
-    if (!automatico) continue;
-    for (const entrada of app.modelos?.gratis ?? []) {
-      const r = await verificarEntradaModelo({
-        app: app.slug,
-        entrada: { ...entrada, plan: 'gratis' },
-        feeds: cfgFeeds,
-        hoy,
-      });
-      if (!r.ok) {
-        if (r.motivo) {
-          avisos.push(
-            aviso({
-              nivel: 'info',
-              texto: `${app.nombre}: se descarta el anuncio de gratis «${entrada.nombre ?? '?'}»: ${r.motivo}.`,
-              slug: app.slug,
-              tipo: 'modelo',
-              fuente: entrada.fuente ?? null,
-              cita: entrada.cita ?? null,
-            }),
-          );
-        }
-        continue;
-      }
-      if (!r.entrada.id_lmarena || !existeEnLmarena(r.entrada.id_lmarena, idsLmarena)) {
-        avisos.push(
-          aviso({
-            nivel: 'info',
-            texto: `${app.nombre}: el anuncio de gratis «${r.entrada.nombre}» no tiene un modelo equivalente en LMArena; no se usa.`,
-            slug: app.slug,
-            tipo: 'modelo',
-            fuente: r.entrada.fuente ?? null,
-            cita: r.entrada.cita ?? null,
-          }),
-        );
-        continue;
-      }
-      propuestasGratis.push({ slug: app.slug, ...r.entrada, nota: r.entrada.cita });
-    }
-  }
-
-  const actualizacion = actualizarConRss({ datos: modelosGratisActual, propuestas: propuestasGratis, hoy });
-  for (const ignorado of actualizacion.ignorados) {
-    avisos.push(
-      aviso({
-        nivel: 'info',
-        texto: `models-gratis ${ignorado.slug}: ${ignorado.motivo}.`,
-        slug: ignorado.slug,
-        tipo: 'modelo',
-      }),
-    );
-  }
-  for (const cambio of actualizacion.cambios) {
-    avisos.push(
-      aviso({
-        nivel: 'info',
-        texto: `models-gratis ${cambio.slug}: se actualiza a «${cambio.nombre}» (${cambio.fecha}).`,
-        slug: cambio.slug,
-        tipo: 'modelo',
-        fuente: cambio.fuente,
-        cita: cambio.nota,
-      }),
-    );
+    const cfgApp = fuentes.apps?.[app.slug] ?? {};
+    automaticoPorApp.set(app.slug, app.automatico !== false && cfgApp.automatico !== false);
   }
 
   const nuevasIAs = new Map();
@@ -411,66 +314,57 @@ async function main() {
   for (const app of appsBandeja) {
     const actual = ias.get(app.slug) ?? null;
     if (!actual) continue;
-    const { appCfg } = cfgPorApp.get(app.slug) ?? { appCfg: {} };
+    const appCfg = equivalencias.apps?.[app.slug] ?? {};
     const automatico = automaticoPorApp.get(app.slug) ?? true;
     const nueva = { ...actual };
 
-    if (app.precios_url) nueva.precios_url = app.precios_url;
-    if (!('modelos' in nueva)) nueva.modelos = { gratis: [], pago: [] };
+    // La web no muestra precios, planes ni ofertas: se dejan de escribir.
+    delete nueva.precios;
+    delete nueva.plan_gratis;
+    delete nueva.ofertas;
+    delete nueva.historico_precios;
+    delete nueva.precios_url;
+    delete nueva.modelos_meta;
 
-    const gratis = entradaDeApp(actualizacion.datos, app.slug);
-    const idModelsdevGratis = gratis
-      ? modelsdevPropuesta?.indice?.[normalizar(gratis.id_lmarena)] ?? null
-      : null;
-    if (gratis && !idModelsdevGratis) {
-      avisos.push(
-        aviso({
-          nivel: 'info',
-          texto: `${app.nombre}: el modelo gratis «${gratis.nombre}» no tiene equivalencia en models.dev; se queda sin capacidades.`,
-          slug: app.slug,
-          tipo: 'modelo',
-          fuente: gratis.fuente ?? null,
-        }),
-      );
-    }
-    const entradaGratis = gratis
-      ? [
-          {
-            nombre: gratis.nombre,
-            id_lmarena: gratis.id_lmarena,
-            id_modelsdev: idModelsdevGratis,
-            fuente: gratis.fuente,
-            nota: gratis.nota,
-            fecha: gratis.fecha,
-          },
-        ]
-      : [];
-
-    let pago = [];
-    if (!automatico || appCfg.pagando_auto === false) {
-      pago = Array.isArray(actual.modelos?.pago) ? actual.modelos.pago : [];
+    const manual = !automatico || appCfg.pagando_auto === false;
+    let mejor = [];
+    if (manual) {
+      const guardado = Array.isArray(actual.modelos?.mejor)
+        ? actual.modelos.mejor
+        : Array.isArray(actual.modelos?.pago)
+          ? actual.modelos.pago
+          : [];
+      mejor = guardado.map((entrada) => {
+        const limpia = { ...entrada };
+        delete limpia.nota_plan;
+        delete limpia.nombre_plan;
+        delete limpia.fuente_plan;
+        delete limpia.fecha_plan;
+        delete limpia.nota;
+        return limpia;
+      });
     } else {
-      const mejor = mejorGlobal({ lmarena: lmarenaFinal, orgs: orgsDe(appCfg) });
-      if (mejor) {
-        const idModelsdevPago = modelsdevPropuesta?.indice?.[normalizar(mejor.modelo)] ?? null;
-        if (!idModelsdevPago) {
+      const fila = mejorGlobal({ lmarena: lmarenaFinal, orgs: orgsDe(appCfg) });
+      if (fila) {
+        const idModelsdevMejor = modelsdevPropuesta?.indice?.[normalizar(fila.modelo)] ?? null;
+        if (!idModelsdevMejor) {
           avisos.push(
             aviso({
               nivel: 'info',
-              texto: `${app.nombre}: el modelo de pago «${mejor.modelo}» no tiene equivalencia en models.dev; se queda sin capacidades.`,
+              texto: `${app.nombre}: el modelo «${fila.modelo}» no tiene equivalencia en models.dev; se queda sin capacidades.`,
               slug: app.slug,
               tipo: 'modelo',
               fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
             }),
           );
         }
-        pago = [
+        mejor = [
           {
-            nombre: mejor.modelo,
-            id_lmarena: mejor.modelo,
-            id_modelsdev: idModelsdevPago,
+            nombre: fila.modelo,
+            id_lmarena: fila.modelo,
+            id_modelsdev: idModelsdevMejor,
             fuente: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',
-            nota: 'con el plan de pago normalmente tienes su mejor modelo',
+            licencia: 'CC BY 4.0',
             fecha: lmarenaFinal?.fecha_datos ?? null,
           },
         ];
@@ -478,7 +372,7 @@ async function main() {
         avisos.push(
           aviso({
             nivel: 'info',
-            texto: `${app.nombre}: no hay un modelo de su compañía en LMArena para el plan de pago; queda por confirmar.`,
+            texto: `${app.nombre}: no hay un modelo de su compañía en LMArena; queda por confirmar.`,
             slug: app.slug,
             tipo: 'modelo',
           }),
@@ -486,22 +380,12 @@ async function main() {
       }
     }
 
-    const gratisFinal =
-      entradaGratis.length > 0
-        ? entradaGratis
-        : !automatico && Array.isArray(actual.modelos?.gratis)
-          ? actual.modelos.gratis
-          : [];
-
-    nueva.modelos = { gratis: gratisFinal, pago };
-    nueva.modelos_meta = {
-      actualizado: hoy,
-      automatico,
-      gratis_confirmados: gratisFinal.length,
-      pago_confirmados: pago.length,
-      fuente_gratis: 'data/modelos-gratis.json',
+    nueva.modelos = {
+      mejor,
+      // Transición (4 dic 2026): la web antigua sigue leyendo «pago».
+      pago: mejor,
     };
-    resumenApps.push(`${app.slug}: ${gratisFinal.length}/${pago.length}`);
+    resumenApps.push(`${app.slug}: ${mejor.length}`);
     nuevasIAs.set(app.slug, nueva);
   }
 
@@ -517,9 +401,6 @@ async function main() {
   if (secciones.epoch.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'epoch.json'), datosParaGuardar.epoch);
   if (secciones.openrouter.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'openrouter.json'), datosParaGuardar.openrouter);
   if (secciones.modelsdev.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'modelsdev.json'), datosParaGuardar.modelsdev);
-  if (actualizacion.cambios.length > 0) {
-    await escritura.prepararJson(path.join(RAIZ, 'data', 'modelos-gratis.json'), actualizacion.datos);
-  }
 
   for (const [slug, ia] of nuevasIAs) {
     await escritura.prepararJson(path.join(DIR_DATOS, `${slug}.json`), ia);
@@ -577,7 +458,7 @@ async function main() {
   partes.push(`Epoch ${secciones.epoch.publicado ? 'publicado' : 'no publicado'}`);
   partes.push(`OpenRouter ${secciones.openrouter.publicado ? 'publicado' : secciones.openrouter.estado}`);
   partes.push(`models.dev ${secciones.modelsdev.publicado ? 'publicado' : 'no publicado'}`);
-  if (resultados.ok) partes.push(`${resultados.resultados.filter((r) => r.gratis.length || r.pagando.length).length} tareas con resultados`);
+  if (resultados.ok) partes.push(`${resultados.resultados.filter((r) => (r.ranking ?? r.pagando ?? []).length > 0).length} tareas con resultados`);
   const resumenTexto = resumen(partes);
 
   const registro = {
@@ -591,7 +472,7 @@ async function main() {
     secciones,
     apps: resumenApps,
     resultados: resultados.ok
-      ? resultados.resultados.map((r) => ({ tarea: r.tarea, gratis: r.gratis.length, pagando: r.pagando.length }))
+      ? resultados.resultados.map((r) => ({ tarea: r.tarea, ranking: (r.ranking ?? r.pagando ?? []).length }))
       : [],
     build: { ok: true, error: null },
     avisos,

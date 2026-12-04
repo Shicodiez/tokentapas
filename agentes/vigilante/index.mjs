@@ -14,6 +14,7 @@ import {
   listarMd,
   normalizarTexto,
 } from './lib/comun.mjs';
+import { motivosDePago } from '../comun/sin-pago.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -27,7 +28,6 @@ const FICHERO_VIGILANTE = path.join(RAIZ, 'control', 'vigilante.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_TRUCOS = path.join(RAIZ, 'data', 'trucos.json');
 const DIR_ESTADO = path.join(AQUI, 'estado');
-const FICHERO_OFERTAS = path.join(DIR_ESTADO, 'ofertas.json');
 const FICHERO_REGISTRO = path.join(DIR_REGISTRO, 'vigilante.json');
 
 const DIARIOS = [
@@ -39,8 +39,7 @@ const DIARIOS = [
   { id: 'publicador', nombre: 'Publicador' },
 ];
 
-const TIPOS_PRECIO = new Set(['precio-sube', 'precio-baja', 'precio-cambia', 'plan-nuevo', 'plan-desaparece']);
-const TIPOS_GRAVES = new Set(['fallo', 'build', 'freno', 'instrucciones']);
+const TIPOS_GRAVES = new Set(['fallo', 'build', 'freno', 'instrucciones', 'pago']);
 
 function aviso(nivel, texto, agente, tipo) {
   return { nivel, texto: corto(texto), agente, tipo };
@@ -70,18 +69,73 @@ async function ultimoTruco() {
   return ultima;
 }
 
-async function ofertasVivas() {
-  const salida = new Map();
-  for (const fichero of await listarJson(DIR_DATOS)) {
-    const ia = await leerJson(path.join(DIR_DATOS, fichero), null);
+async function textosDeWeb() {
+  const textos = [];
+  const anadir = (origen, campo, valor) => {
+    if (typeof valor !== 'string' || !valor.trim()) return;
+    textos.push({ origen, campo, valor });
+  };
+  const anadirLista = (origen, campo, lista) => {
+    for (const [i, valor] of (Array.isArray(lista) ? lista : []).entries()) {
+      anadir(origen, `${campo}[${i}]`, typeof valor === 'string' ? valor : valor?.texto);
+    }
+  };
+
+  for (const fichero of await listarJson(path.join(RAIZ, 'data', 'ias'))) {
+    const ia = await leerJson(path.join(RAIZ, 'data', 'ias', fichero), null);
     if (!ia?.slug) continue;
-    const vivas = (Array.isArray(ia.ofertas) ? ia.ofertas : [])
-      .filter((o) => o && typeof o.titulo === 'string' && (!o.hasta || o.hasta >= hoyMadrid()))
-      .map((o) => o.titulo.trim())
-      .filter(Boolean);
-    if (vivas.length) salida.set(ia.slug, vivas);
+    anadir(`ficha de ${ia.slug}`, 'descripcion', ia.descripcion);
+    anadir(`ficha de ${ia.slug}`, 'privacidad.resumen', ia.privacidad?.resumen);
+    anadirLista(`ficha de ${ia.slug}`, 'privacidad.puntos', ia.privacidad?.puntos);
+    anadirLista(`ficha de ${ia.slug}`, 'especialidades.puntos', ia.especialidades?.puntos);
   }
-  return salida;
+
+  const tematicas = await leerJson(path.join(RAIZ, 'data', 'tematicas.json'), []);
+  for (const tema of Array.isArray(tematicas) ? tematicas : []) {
+    for (const h of tema?.herramientas ?? []) {
+      anadir(`temática ${tema.slug}`, 'frase', h?.frase);
+      anadir(`temática ${tema.slug}`, 'cita', h?.cita);
+    }
+  }
+
+  for (const fichero of await listarJson(path.join(RAIZ, 'data', 'guias'))) {
+    const guia = await leerJson(path.join(RAIZ, 'data', 'guias', fichero), null);
+    if (!guia) continue;
+    anadir(`guía ${guia.tarea}`, 'resumen', guia?.resumen);
+    anadirLista(`guía ${guia.tarea}`, 'por_que', guia?.por_que);
+    for (const [slug, lista] of Object.entries(guia?.que_sabe_hacer ?? {})) {
+      anadirLista(`guía ${guia.tarea}`, `que_sabe_hacer.${slug}`, lista);
+    }
+  }
+
+  for (const fichero of await listarMd(path.join(RAIZ, 'data', 'novedades'))) {
+    const crudo = await leerTexto(path.join(RAIZ, 'data', 'novedades', fichero));
+    if (!crudo) continue;
+    const sinUrls = crudo.replace(/https?:\/\/\S+/gi, ' ');
+    anadir(`novedad ${fichero}`, 'texto', sinUrls);
+  }
+
+  const tapa = await leerJson(path.join(RAIZ, 'data', 'tapa-del-dia.json'), null);
+  if (tapa) {
+    anadir('tapa', 'titulo', tapa.titulo);
+    anadir('tapa', 'texto', tapa.texto);
+  }
+
+  const trucos = await leerJson(FICHERO_TRUCOS, null);
+  for (const truco of Array.isArray(trucos?.trucos) ? trucos.trucos : []) {
+    anadir(`truco ${truco.id}`, 'titulo', truco.titulo);
+    anadir(`truco ${truco.id}`, 'texto', truco.texto);
+    anadir(`truco ${truco.id}`, 'cita', truco.cita);
+  }
+
+  const gente = await leerJson(path.join(RAIZ, 'data', 'trucos-gente.json'), []);
+  for (const truco of Array.isArray(gente) ? gente : []) {
+    anadir(`truco de la gente ${truco.titulo}`, 'titulo', truco.titulo);
+    anadir(`truco de la gente ${truco.titulo}`, 'para_que', truco.para_que);
+    anadir(`truco de la gente ${truco.titulo}`, 'como_usarlo', truco.como_usarlo);
+  }
+
+  return textos;
 }
 
 async function main() {
@@ -166,7 +220,7 @@ async function main() {
     if (fila?.id === 'vigilante') continue;
     for (const a of Array.isArray(fila?.avisos) ? fila.avisos : []) {
       if (fechaDeAviso(a) !== hoy) continue;
-      if (TIPOS_PRECIO.has(a?.tipo) || a?.tipo === 'nombre' || a?.tipo === 'empresa' || a?.tipo === 'datos') {
+      if (a?.tipo === 'nombre' || a?.tipo === 'empresa' || a?.tipo === 'datos') {
         avisosHoy.push({ agente: fila.id, ...a });
       }
     }
@@ -174,26 +228,24 @@ async function main() {
   for (const a of avisosHoy) {
     if (a.tipo === 'datos') {
       avisos.push(aviso('info', a.texto, a.agente, a.tipo));
-    } else if (TIPOS_PRECIO.has(a.tipo)) {
-      avisos.push(aviso('info', a.texto, a.agente, a.tipo));
     } else {
       avisos.push(aviso('info', `Cambio de ${a.tipo}: ${a.texto}`, a.agente, a.tipo));
     }
   }
 
-  const ofertasAntes = await leerJson(FICHERO_OFERTAS, null);
-  const primerArranque = !(await existe(FICHERO_OFERTAS));
-  const ofertasAhora = await ofertasVivas();
-  if (!primerArranque) {
-    const guardadas = ofertasAntes?.ofertas && typeof ofertasAntes.ofertas === 'object' ? ofertasAntes.ofertas : {};
-    for (const [slug, titulos] of ofertasAhora) {
-      const previas = new Set((guardadas[slug] ?? []).map(normalizarTexto));
-      for (const titulo of titulos) {
-        if (!previas.has(normalizarTexto(titulo))) {
-          avisos.push(aviso('info', `${slug}: oferta nueva «${titulo}».`, slug, 'oferta'));
-        }
-      }
-    }
+  // Filtro «sin pago» (decisión del 4 dic 2026): si algún dato que va a la web
+  // habla de dinero, planes, ofertas o «gratis», se avisa y se para el repaso.
+  for (const texto of await textosDeWeb()) {
+    const pagos = motivosDePago(texto.valor);
+    if (pagos.length === 0) continue;
+    avisos.push(
+      aviso(
+        'urgente',
+        `${texto.origen} (${texto.campo}): habla de pago («${pagos[0].texto}»). Hay que quitarlo antes de publicar.`,
+        'vigilante',
+        'pago',
+      ),
+    );
   }
 
   const publicador = registros.get('publicador');
@@ -278,11 +330,6 @@ async function main() {
   };
 
   await escribirJson(FICHERO_VIGILANTE, salida);
-  await escribirJson(FICHERO_OFERTAS, {
-    version: 1,
-    actualizado: hoy,
-    ofertas: Object.fromEntries([...ofertasAhora.entries()]),
-  });
 
   const ahora = new Date();
   const manana = new Date(`${ahora.toISOString().slice(0, 10)}T06:50:00Z`);

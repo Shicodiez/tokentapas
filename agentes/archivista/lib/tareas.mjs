@@ -2,22 +2,19 @@ import { estable } from '../../comun/util.mjs';
 
 export function coreDeResultado(resultado) {
   const apps = {};
-  for (const fila of resultado?.gratis ?? []) {
+  const lista = Array.isArray(resultado?.ranking)
+    ? resultado.ranking
+    : Array.isArray(resultado?.pagando)
+      ? resultado.pagando
+      : [];
+  for (const fila of lista) {
     if (!fila?.slug) continue;
-    apps[fila.slug] = apps[fila.slug] ?? {};
-    apps[fila.slug].gratis = {
-      posicion: fila.posicion ?? null,
-      nota: fila.nota ?? null,
-      modelo: fila.modelo ?? null,
-    };
-  }
-  for (const fila of resultado?.pagando ?? []) {
-    if (!fila?.slug) continue;
-    apps[fila.slug] = apps[fila.slug] ?? {};
-    apps[fila.slug].pagando = {
-      posicion: fila.posicion ?? null,
-      nota: fila.nota ?? null,
-      modelo: fila.modelo ?? null,
+    apps[fila.slug] = {
+      ranking: {
+        posicion: fila.posicion ?? null,
+        nota: fila.nota ?? null,
+        modelo: fila.modelo ?? null,
+      },
     };
   }
   return apps;

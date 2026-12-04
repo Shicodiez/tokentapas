@@ -1,4 +1,4 @@
-// Estado del Despensero: qué se ha comprobado, qué ha fallado y cuántas altas
+// Estado del Despensero: quÃ© se ha comprobado, quÃ© ha fallado y cuÃ¡ntas altas
 // se han hecho hoy. El estado vive en agentes/despensero/estado/estado.json.
 
 import { fechaHoraMadrid } from '../../comun/util.mjs';
@@ -25,7 +25,7 @@ export function normalizarEstado(crudo) {
       nombre: valor.nombre ?? null,
       url: valor.url ?? null,
       tema: valor.tema ?? null,
-      fuente_precio: valor.fuente_precio ?? null,
+      fuente: valor.fuente ?? null,
       ultima_comprobacion: valor.ultima_comprobacion ?? null,
       ultimo_error: valor.ultimo_error ?? null,
       fallos_seguidos: Number.isFinite(Number(valor.fallos_seguidos)) ? Number(valor.fallos_seguidos) : 0,
@@ -49,7 +49,7 @@ function entrada(estado, dominio, datos = {}) {
       nombre: datos.nombre ?? null,
       url: datos.url ?? null,
       tema: datos.tema ?? null,
-      fuente_precio: datos.fuente_precio ?? null,
+      fuente: datos.fuente ?? null,
       ultima_comprobacion: null,
       ultimo_error: null,
       fallos_seguidos: 0,
@@ -61,12 +61,12 @@ function entrada(estado, dominio, datos = {}) {
   return estado.herramientas[dominio];
 }
 
-export function registrarOk(estado, { dominio, nombre, url, tema, fuente_precio, fecha }) {
-  const e = entrada(estado, dominio, { nombre, url, tema, fuente_precio });
+export function registrarOk(estado, { dominio, nombre, url, tema, fuente, fecha }) {
+  const e = entrada(estado, dominio, { nombre, url, tema, fuente });
   e.nombre = nombre ?? e.nombre;
   e.url = url ?? e.url;
   e.tema = tema ?? e.tema;
-  e.fuente_precio = fuente_precio ?? e.fuente_precio;
+  e.fuente = fuente ?? e.fuente;
   e.ultima_comprobacion = fecha;
   e.ultimo_error = null;
   e.fallos_seguidos = 0;
@@ -75,12 +75,12 @@ export function registrarOk(estado, { dominio, nombre, url, tema, fuente_precio,
   return e;
 }
 
-export function registrarFallo(estado, { dominio, nombre, url, tema, fuente_precio, motivo, fecha, definitivo = false }) {
-  const e = entrada(estado, dominio, { nombre, url, tema, fuente_precio });
+export function registrarFallo(estado, { dominio, nombre, url, tema, fuente, motivo, fecha, definitivo = false }) {
+  const e = entrada(estado, dominio, { nombre, url, tema, fuente });
   e.nombre = nombre ?? e.nombre;
   e.url = url ?? e.url;
   e.tema = tema ?? e.tema;
-  e.fuente_precio = fuente_precio ?? e.fuente_precio;
+  e.fuente = fuente ?? e.fuente;
   e.ultima_comprobacion = fecha;
   e.ultimo_error = motivo ?? 'sin detalle';
   e.fallos.push({ fecha, motivo: e.ultimo_error, definitivo: definitivo === true });
@@ -123,3 +123,4 @@ export function anadirAviso(estado, aviso) {
 export function datosDeHerramienta(estado, dominio) {
   return estado.herramientas[dominio] ?? null;
 }
+

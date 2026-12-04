@@ -83,15 +83,6 @@ function mencionaNombre(titulo, nombre) {
   return palabras.length === 0 || palabras.some((w) => t.includes(w));
 }
 
-function precioUrl(catalogo, url) {
-  if (catalogo?.precio_url) return catalogo.precio_url;
-  try {
-    return new URL('/pricing', url).toString();
-  } catch {
-    return url;
-  }
-}
-
 async function leerHN({ consultas, puntosMin, dias, hoy, pedirImpl, limite }) {
   const salida = [];
   if (!Array.isArray(consultas) || consultas.length === 0) return salida;
@@ -234,7 +225,6 @@ export async function descubrir({
         nombre: catalogo.nombre,
         titulo: cruda.titulo,
         url: catalogo.url,
-        precio_url: catalogo.precio_url ?? precioUrl(catalogo, catalogo.url),
         tema: catalogo.tema ?? null,
         fuente: cruda.fuente,
         origen: cruda.origen,
@@ -259,7 +249,6 @@ export async function descubrir({
       nombre,
       titulo: cruda.titulo,
       url: cruda.url,
-      precio_url: precioUrl(null, cruda.url),
       tema: null,
       fuente: cruda.fuente,
       origen: cruda.origen,

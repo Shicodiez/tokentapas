@@ -5,20 +5,22 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { comprobarDominio, consumirAvisos, pedir, pedirJson, valorarRobots } from '../comun/red.mjs';
+import { comprobarDominio, consumirAvisos, pedir, valorarRobots } from '../comun/red.mjs';
 import { parsearFeed } from '../comun/rss.mjs';
 import { calcularResultados } from '../comun/resultados.mjs';
 import { descargarLmarena } from '../explorador/lib/lmarena.mjs';
 import { descargarEpoch } from '../explorador/lib/epoch.mjs';
 import { descargarModelsdev } from '../explorador/lib/modelsdev.mjs';
 import { descargarOpenrouter } from '../explorador/lib/openrouter.mjs';
-import { verificarEntradaModelo, verificarEpoch } from '../verificador/lib/fuentes.mjs';
+import { verificarEpoch } from '../verificador/lib/fuentes.mjs';
 import { generarGuias } from '../redactor/lib/guias.mjs';
 import { revisarGuia } from '../revisor/lib/guias.mjs';
 import { entradaDeResultado, hayCambio } from '../archivista/lib/tareas.mjs';
 import { decidir } from '../comun/marcas.mjs';
-import { actualizarConRss } from '../comun/modelos-gratis.mjs';
+import { clasificar } from '../redactor/lib/noticias.mjs';
+import { TIPOS } from '../redactor/lib/ranking.mjs';
 import { leerJson } from '../comun/util.mjs';
+import { hablaDePago, motivosDePago } from '../comun/sin-pago.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -43,6 +45,48 @@ async function escribir(ruta, valor) {
   await mkdir(path.dirname(ruta), { recursive: true });
   await writeFile(ruta, `${JSON.stringify(valor, null, 2)}\n`, 'utf8');
 }
+
+await prueba('filtro sin pago: detecta dinero y planes, sin falsos positivos', async () => {
+  for (const texto of [
+    'Cuesta 20 USD al mes.',
+    'Es gratis y sin límites.',
+    'Tiene un plan Pro para equipos.',
+    'ChatGPT Plus incluye más.',
+    'Solo con suscripción.',
+    'Pagando el año entero cuesta menos.',
+    'En alta calidad se paga.',
+    '20 €/mes',
+    'Free tier available.',
+    'Cuesta 5 libras al mes.',
+    'Son 300 pesos mexicanos.',
+  ]) {
+    assert.equal(hablaDePago(texto), true, `debería marcar «${texto}»`);
+  }
+  for (const texto of [
+    'El programa resuelve problemas de matemáticas.',
+    'Una herramienta profesional.',
+    'Plan de estudios para aprender.',
+    'La oferta de empleo está abierta.',
+    'Crea imágenes a partir de texto.',
+    'Es un modelo de pesos abiertos.',
+    'Funciona con datos reales y casos reales.',
+    'Te lo cuentan paso a paso.',
+  ]) {
+    assert.equal(hablaDePago(texto), false, `no debería marcar «${texto}»`);
+    assert.deepEqual(motivosDePago(texto), []);
+  }
+});
+
+await prueba('novedades: solo quedan 4 tipos y lo que es solo precio se descarta', async () => {
+  assert.deepEqual(TIPOS, ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra']);
+  assert.equal(clasificar({ titulo: 'OpenAI sube el precio de ChatGPT Plus', texto: 'La suscripción cuesta más.' }), 'otra');
+  assert.equal(clasificar({ titulo: 'Gemini lanza una función nueva', texto: 'Ahora puedes editar imágenes.' }), 'funcion-nueva');
+  assert.equal(
+    clasificar({ titulo: 'Anthropic presenta su nuevo modelo', texto: 'Introducing Claude 6, now available.' }),
+    'modelo-nuevo',
+  );
+  assert.equal(clasificar({ titulo: 'Cambia la política de privacidad', texto: 'Nuevos datos sobre el entrenamiento.' }), 'privacidad');
+});
 
 await prueba('lista blanca: Meta, X y Reddit se rechazan', async () => {
   for (const url of ['https://meta.ai/', 'https://www.facebook.com/x', 'https://x.com/a', 'https://reddit.com/r/a']) {
@@ -157,38 +201,7 @@ await prueba('fuente real: OpenRouter (Data API documentada y salto sin secreto)
   if (original) process.env.OPENROUTER_API_KEY = original;
 });
 
-await prueba('modelo por plan: se rechaza un cambio sin cita literal', async () => {
-  const feeds = [{ url: 'https://openai.com/news/rss.xml' }];
-  const malo = await verificarEntradaModelo({
-    app: 'chatgpt',
-    entrada: {
-      nombre: 'GPT-5.1',
-      plan: 'pago',
-      fuente: feeds[0].url,
-      cita: 'GPT-9 Luna is now the default for free users.',
-      fecha: HOY,
-    },
-    feeds,
-    hoy: HOY,
-  });
-  assert.equal(malo.ok, false, 'una cita que no está en el RSS debe rechazarse');
-
-  const bueno = await verificarEntradaModelo({
-    app: 'chatgpt',
-    entrada: {
-      nombre: 'GPT-5.1',
-      plan: 'pago',
-      fuente: feeds[0].url,
-      cita: 'GPT-5.1 starts rolling out today to paid users.',
-      fecha: HOY,
-    },
-    feeds,
-    hoy: HOY,
-  });
-  assert.equal(bueno.ok, true, bueno.motivo);
-});
-
-await prueba('Gratis sin modelo confirmado: la app no sale', async () => {
+await prueba('ranking único: mejor modelo por compañía y sin campos de plan', async () => {
   const raiz = path.join(TEMP, 'resultados');
   await rm(raiz, { recursive: true, force: true });
   await escribir(path.join(raiz, 'data', 'tareas.json'), {
@@ -216,23 +229,24 @@ await prueba('Gratis sin modelo confirmado: la app no sale', async () => {
   });
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
     slug: 'chatgpt', nombre: 'ChatGPT', empresa: 'OpenAI', orden: 1,
-    modelos: { gratis: [], pago: [{ nombre: 'Modelo X', id_lmarena: 'Modelo X' }] },
+    modelos: { mejor: [{ nombre: 'Modelo X', id_lmarena: 'Modelo X' }] },
   });
   await escribir(path.join(raiz, 'data', 'ias', 'claude.json'), {
     slug: 'claude', nombre: 'Claude', empresa: 'Anthropic', orden: 2,
-    modelos: { gratis: [], pago: [] },
+    modelos: { mejor: [], pago: [] },
   });
-  let r = await calcularResultados({ raiz, hoy: '2026-12-01', escribir: false, log: () => {} });
-  assert.equal(r.resultados[0].gratis.length, 0, 'sin modelo gratis confirmado no debe salir nadie en Gratis');
-  assert.equal(r.resultados[0].pagando.length, 2, 'Pagando sale del mejor modelo de cada compañía en LMArena');
-
-  await escribir(path.join(raiz, 'data', 'ias', 'claude.json'), {
-    slug: 'claude', nombre: 'Claude', empresa: 'Anthropic', orden: 2,
-    modelos: { gratis: [{ nombre: 'Modelo Y', id_lmarena: 'Modelo Y' }], pago: [] },
-  });
-  r = await calcularResultados({ raiz, hoy: '2026-12-01', escribir: false, log: () => {} });
-  assert.equal(r.resultados[0].gratis.length, 1);
-  assert.equal(r.resultados[0].gratis[0].slug, 'claude');
+  const r = await calcularResultados({ raiz, hoy: '2026-12-01', escribir: false, log: () => {} });
+  const t = r.resultados[0];
+  assert.equal(t.gratis, undefined, 'ya no existe la lista gratis');
+  assert.equal(t.ranking.length, 2, 'el ranking sale del mejor modelo de cada compañía en LMArena');
+  assert.equal(t.pagando.length, 2, 'la transición deja pagando igual que ranking');
+  assert.deepEqual(t.pagando, t.ranking);
+  for (const fila of t.ranking) {
+    assert.equal(fila.nombre_plan, undefined);
+    assert.equal(fila.nota_plan, undefined);
+    assert.equal(fila.fuente_plan, undefined);
+    assert.equal(fila.fecha_plan, undefined);
+  }
 });
 
 await prueba('descarga directa caída: se mantienen los últimos resultados buenos', async () => {
@@ -246,23 +260,23 @@ await prueba('descarga directa caída: se mantienen los últimos resultados buen
     apps: { chatgpt: { lmarena_orgs: ['openai'] } },
   });
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
-    slug: 'chatgpt', nombre: 'ChatGPT', empresa: 'OpenAI', orden: 1, modelos: { gratis: [], pago: [] },
+    slug: 'chatgpt', nombre: 'ChatGPT', empresa: 'OpenAI', orden: 1, modelos: { mejor: [] },
   });
   const anterior = {
     tarea: 'programar', titulo: 'Programar', descripcion: 'x', fecha: '2026-11-30', fecha_datos: '2026-11-30',
     fuente_ranking: 'lmarena',
     fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: '2026-11-30' }],
-    gratis: [{ slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490 }],
+    ranking: [{ slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490 }],
     pagando: [],
   };
   await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), anterior);
 
   const r = await calcularResultados({ raiz, hoy: '2026-12-03', escribir: true, log: () => {} });
   assert.equal(r.resultados[0].preservado, true);
-  assert.equal(r.resultados[0].gratis.length, 1);
+  assert.equal(r.resultados[0].ranking.length, 1);
   assert.equal(r.resultados[0].fecha_datos, '2026-11-30');
   const disco = await leerJson(path.join(raiz, 'data', 'resultados', 'programar.json'), null);
-  assert.equal(disco.gratis.length, 1, 'no se puede machacar el resultado bueno con columnas vacías');
+  assert.equal(disco.ranking.length, 1, 'no se puede machacar el resultado bueno con listas vacías');
   assert.equal(disco.fecha, '2026-11-30');
 });
 
@@ -300,20 +314,11 @@ await prueba('LMArena vacía en mates: se ordena con los exámenes de Epoch AI',
       },
     },
   });
-  await escribir(path.join(raiz, 'data', 'modelos-gratis.json'), {
-    version: 1,
-    apps: {
-      chatgpt: {
-        nombre: 'GPT-5.6 Luna', id_lmarena: 'GPT-5.6 Luna',
-        fuente: 'https://openai.com/news/rss.xml', nota: 'x', fecha: '2026-08-06',
-      },
-    },
-  });
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
-    slug: 'chatgpt', nombre: 'ChatGPT', empresa: 'OpenAI', orden: 1, modelos: { gratis: [], pago: [] },
+    slug: 'chatgpt', nombre: 'ChatGPT', empresa: 'OpenAI', orden: 1, modelos: { mejor: [] },
   });
   await escribir(path.join(raiz, 'data', 'ias', 'claude.json'), {
-    slug: 'claude', nombre: 'Claude', empresa: 'Anthropic', orden: 2, modelos: { gratis: [], pago: [] },
+    slug: 'claude', nombre: 'Claude', empresa: 'Anthropic', orden: 2, modelos: { mejor: [] },
   });
 
   const r = await calcularResultados({ raiz, hoy: '2026-12-03', escribir: false, log: () => {} });
@@ -321,11 +326,11 @@ await prueba('LMArena vacía en mates: se ordena con los exámenes de Epoch AI',
   assert.equal(mates.fuente_ranking, 'epoch');
   assert.equal(mates.fecha_datos, '2026-11-27');
   assert.equal(mates.fuentes[0].nombre, 'Epoch AI');
-  assert.equal(mates.pagando.length, 2, 'Pagando debe salir del mejor modelo de cada compañía en Epoch');
-  assert.equal(mates.gratis.length, 1, 'Gratis solo si el modelo confirmado tiene nota en Epoch');
-  assert.equal(mates.gratis[0].slug, 'chatgpt');
-  assert.equal(mates.gratis[0].posicion, 1);
-  assert.equal(mates.gratis[0].nota, 0.9833);
+  assert.equal(mates.ranking.length, 2, 'el ranking sale del mejor modelo de cada compañía en Epoch');
+  assert.equal(mates.gratis, undefined);
+  assert.equal(mates.ranking[0].slug, 'chatgpt');
+  assert.equal(mates.ranking[0].posicion, 1);
+  assert.equal(mates.ranking[0].nota, 0.9833);
 });
 
 await prueba('licencia cambiada: la fuente no se publica', async () => {
@@ -335,7 +340,7 @@ await prueba('licencia cambiada: la fuente no se publica', async () => {
   assert.equal(r.datos, null);
 });
 
-await prueba('guías: los números salen del código y el Revisor las comprueba', async () => {
+await prueba('guías: los números salen del código, sin pago, y el Revisor las comprueba', async () => {
   const raiz = path.join(TEMP, 'guias');
   await rm(raiz, { recursive: true, force: true });
   await escribir(path.join(raiz, 'data', 'tareas.json'), {
@@ -344,28 +349,43 @@ await prueba('guías: los números salen del código y el Revisor las comprueba'
   });
   const resultado = {
     tarea: 'programar', titulo: 'Programar', descripcion: 'x', fecha: '2026-12-01',
+    fuente_ranking: 'lmarena',
     fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: '2026-11-22' }],
-    gratis: [{ slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490, categoria: 'text:coding' }],
-    pagando: [{ slug: 'chatgpt', nombre: 'ChatGPT', modelo: 'Modelo X', posicion: 1, nota: 1500, categoria: 'text:coding' }],
+    ranking: [
+      { slug: 'chatgpt', nombre: 'ChatGPT', modelo: 'Modelo X', posicion: 1, nota: 1500, categoria: 'text:coding' },
+      { slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490, categoria: 'text:coding' },
+    ],
+    pagando: [
+      { slug: 'chatgpt', nombre: 'ChatGPT', modelo: 'Modelo X', posicion: 1, nota: 1500, categoria: 'text:coding' },
+      { slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490, categoria: 'text:coding' },
+    ],
   };
   await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), resultado);
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
-    slug: 'chatgpt', nombre: 'ChatGPT', modelos: { gratis: [], pago: [{ id_modelsdev: 'openai/modelo-x' }] },
+    slug: 'chatgpt', nombre: 'ChatGPT', modelos: { mejor: [{ id_modelsdev: 'openai/modelo-x' }] },
   });
   await escribir(path.join(raiz, 'data', 'modelsdev.json'), {
     licencia: 'MIT', modelos: { 'openai/modelo-x': { lee_imagenes: true, razona: true, memoria_contexto: 100000 } },
   });
   const g = await generarGuias({ raiz, hoy: '2026-12-01', log: () => {} });
   assert.deepEqual(g.generadas, ['programar']);
-  const guia = JSON.parse(await (await import('node:fs/promises')).readFile(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), 'utf8'));
-  assert.equal(guia.gratis[0].posicion, 2);
+  const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
+  assert.equal(guia.ranking[0].posicion, 1);
   assert.equal(guia.pagando[0].nota, 1500);
-  assert.ok(!/España/.test(JSON.stringify(guia)));
+  assert.equal(guia.gratis, undefined);
+  assert.match(guia.resumen, /la que va mejor ahora es ChatGPT con Modelo X/);
+  const textoGuia = [
+    guia.titulo,
+    guia.resumen,
+    ...(guia.por_que ?? []),
+    ...Object.values(guia.que_sabe_hacer ?? {}).flat(),
+  ].join(' ');
+  assert.ok(!hablaDePago(textoGuia), `la guía no puede hablar de pago: ${JSON.stringify(motivosDePago(textoGuia))}`);
   const revision = revisarGuia({ guia, resultado, hoy: '2026-12-01' });
   assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
 
   const copia = JSON.parse(JSON.stringify(guia));
-  copia.gratis[0].posicion = 99;
+  copia.ranking[0].posicion = 99;
   const mala = revisarGuia({ guia: copia, resultado, hoy: '2026-12-01' });
   assert.equal(mala.estado, 'rechazado');
 });
@@ -381,11 +401,11 @@ await prueba('guías sin datos: explican la causa real y no hablan de votos de L
     tarea: 'programar', titulo: 'Programar', descripcion: 'x', fecha: '2026-12-03',
     fecha_datos: null, fuente_ranking: 'lmarena',
     fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: null }],
-    gratis: [], pagando: [],
+    ranking: [], pagando: [],
   };
   await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), resultado);
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
-    slug: 'chatgpt', nombre: 'ChatGPT', modelos: { gratis: [], pago: [] },
+    slug: 'chatgpt', nombre: 'ChatGPT', modelos: { mejor: [], pago: [] },
   });
   await generarGuias({ raiz, hoy: '2026-12-03', log: () => {} });
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
@@ -396,12 +416,14 @@ await prueba('guías sin datos: explican la causa real y no hablan de votos de L
   assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
 });
 
-await prueba('Archivista: guarda solo cuando cambia algo', async () => {
-  const r1 = { tarea: 'programar', gratis: [{ slug: 'claude', posicion: 2, nota: 1490, modelo: 'Modelo Y' }], pagando: [] };
+await prueba('Archivista: guarda solo cuando cambia algo, sin gratis ni pagando', async () => {
+  const r1 = { tarea: 'programar', ranking: [{ slug: 'claude', posicion: 2, nota: 1490, modelo: 'Modelo Y' }] };
   const a = entradaDeResultado(r1, '2026-12-01');
   const b = entradaDeResultado(r1, '2026-12-02');
   assert.equal(hayCambio(a, b), false, 'sin cambios no debe haber entrada nueva');
-  const r2 = { ...r1, gratis: [{ slug: 'claude', posicion: 1, nota: 1500, modelo: 'Modelo Y' }] };
+  assert.ok(a.apps.claude.ranking, 'el histórico guarda ranking');
+  assert.equal(a.apps.claude.gratis, undefined);
+  const r2 = { ...r1, ranking: [{ slug: 'claude', posicion: 1, nota: 1500, modelo: 'Modelo Y' }] };
   assert.equal(hayCambio(a, entradaDeResultado(r2, '2026-12-02')), true);
 });
 
@@ -467,65 +489,16 @@ await prueba('Puerta: una pasada saltada no lanza Verificador ni Cadena; una rea
   assert.equal(decidir({ tipo: 'cadena', evento: 'workflow_dispatch', marcas: {}, hoy }).seguir, true);
 });
 
-await prueba('modelos-gratis: un anuncio más antiguo que el dato actual se rechaza', async () => {
-  const datos = {
-    version: 1,
-    actualizado: '2026-11-30',
-    apps: {
-      chatgpt: {
-        nombre: 'GPT-5.6 Luna',
-        id_lmarena: 'GPT-5.6 Luna',
-        fuente: 'https://openai.com/news/rss.xml',
-        nota: 'dato actual',
-        fecha: '2026-11-30',
-      },
-    },
-  };
-  const viejo = actualizarConRss({
-    datos,
-    propuestas: [
-      {
-        slug: 'chatgpt',
-        nombre: 'GPT-5.1',
-        id_lmarena: 'GPT-5.1',
-        fuente: 'https://openai.com/news/rss.xml',
-        nota: 'anuncio viejo',
-        fecha: '2025-11-12',
-      },
-    ],
-    hoy: '2026-12-01',
-  });
-  assert.equal(viejo.cambios.length, 0);
-  assert.equal(viejo.datos.apps.chatgpt.nombre, 'GPT-5.6 Luna');
-  assert.match(viejo.ignorados[0].motivo, /no es más nuevo/);
-
-  const nuevo = actualizarConRss({
-    datos,
-    propuestas: [
-      {
-        slug: 'chatgpt',
-        nombre: 'GPT-6 Luna',
-        id_lmarena: 'GPT-6 Luna',
-        fuente: 'https://openai.com/news/rss.xml',
-        nota: 'anuncio nuevo',
-        fecha: '2026-12-01',
-      },
-    ],
-    hoy: '2026-12-01',
-  });
-  assert.equal(nuevo.cambios.length, 1);
-  assert.equal(nuevo.datos.apps.chatgpt.nombre, 'GPT-6 Luna');
-});
-
-await prueba('recuento real de Gratis y Pagando en las 18 tareas', async () => {
+await prueba('recuento real: 18 tareas con ranking y transición a pagando', async () => {
   const lmarena = await leerJson(path.join(RAIZ, 'data', 'lmarena.json'), null);
   assert.ok(lmarena, 'hace falta data/lmarena.json (se genera con el Verificador)');
   const r = await calcularResultados({ raiz: RAIZ, hoy: '2026-12-01', escribir: false, log: () => {} });
   assert.equal(r.resultados.length, 18);
   for (const t of r.resultados) {
-    console.log(`   ${t.tarea}: Gratis ${t.gratis.length}, Pagando ${t.pagando.length}`);
+    console.log(`   ${t.tarea}: ranking ${t.ranking.length}, pagando ${t.pagando.length}`);
+    assert.deepEqual(t.pagando, t.ranking);
   }
-  assert.ok(r.resultados.some((t) => t.pagando.length > 0), 'debe haber apps en Pagando');
+  assert.ok(r.resultados.some((t) => t.ranking.length > 0), 'debe haber apps en el ranking');
 });
 
 await prueba('npm run build', async () => {
@@ -550,5 +523,3 @@ if (fallos.length > 0) {
   for (const f of fallos) console.log(`- ${f.nombre}: ${f.error}`);
   process.exitCode = 1;
 }
-
-

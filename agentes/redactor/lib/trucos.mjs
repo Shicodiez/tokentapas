@@ -7,6 +7,7 @@ import { cargarPagina } from '../../explorador/lib/paginas.mjs';
 import { pedir } from '../../comun/red.mjs';
 import { parsearFeed, textoDeItem } from '../../comun/rss.mjs';
 import { feedsDe } from './fuentes.mjs';
+import { motivosDePago } from '../../comun/sin-pago.mjs';
 import {
   claveURL,
   contarPalabras,
@@ -161,6 +162,8 @@ export function validarTruco(truco, { hoy, ias, fuentes, nuevo = false } = {}) {
   if (/!\[|<img\b|<[a-z][^>]*>/i.test(`${titulo} ${texto}`)) errores.push('el texto no puede llevar imágenes ni HTML');
   if (/^\s*#{1,6}\s/m.test(`${titulo} ${texto}`)) errores.push('el texto no puede llevar títulos de markdown');
   if (/\bEspaña\b/i.test(`${titulo} ${texto}`)) errores.push('no se puede usar la palabra "España"');
+  const pagos = motivosDePago(`${titulo} ${texto}`);
+  if (pagos.length > 0) errores.push(`el truco habla de dinero o planes («${pagos[0].texto}»)`);
 
   const categoria = canonico(CATEGORIAS, truco.categoria);
   if (!categoria) errores.push(`la categoría "${truco.categoria ?? ''}" no es válida`);
@@ -310,6 +313,7 @@ TU TRABAJO
 - No inventes nada: ni funciones, ni pasos, ni límites, ni cifras, ni ejemplos, ni casos de uso. Si un ejemplo o un detalle no está en el texto oficial, no lo añadas.
 - Si la página está en inglés, pásalo al castellano con tus palabras, sin añadir nada que no diga.
 - El título y el texto deben explicar lo mismo que respalda la cita, sin adornos.
+- Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes. Si el truco solo se entiende hablando de eso, descártalo.
 
 CITA
 - Devuelve una cita literal de la página oficial que demuestre el truco.

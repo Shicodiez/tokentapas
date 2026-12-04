@@ -1,8 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pedir, consumirAvisos } from '../comun/red.mjs';
-import { parsearFeed } from '../comun/rss.mjs';
+import { consumirAvisos } from '../comun/red.mjs';
 import {
   avisoDeRed,
   escribirJson,
@@ -13,14 +12,13 @@ import {
   mezclarAvisos,
   normalizar,
 } from '../comun/util.mjs';
-import { leerModelosGratis } from '../comun/modelos-gratis.mjs';
 import { escribirMarca } from '../comun/marcas.mjs';
 import { mejorGlobal, modelosEmpresaPorTarea, orgsDe } from '../comun/empresa.mjs';
 import { descargarLmarena, modelosLmarena } from './lib/lmarena.mjs';
 import { descargarEpoch } from './lib/epoch.mjs';
 import { descargarOpenrouter } from './lib/openrouter.mjs';
 import { descargarModelsdev } from './lib/modelsdev.mjs';
-import { emparejarLmarena, emparejarModelsdev, extraerAnuncios, normalizarModelo } from './lib/planes.mjs';
+import { emparejarModelsdev, normalizarModelo } from './lib/planes.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -35,7 +33,7 @@ const FICHERO_FUENTES = path.join(AQUI, 'fuentes.json');
 const FICHERO_TAREAS = path.join(RAIZ, 'agentes', 'tareas.json');
 const FICHERO_EQUIV = path.join(RAIZ, 'agentes', 'equivalencias.json');
 
-const PRESUPUESTO_MS = 45 * 60 * 1000;
+
 
 async function cargarIAs() {
   const ficheros = (await readdir(DIR_DATOS)).filter((f) => f.endsWith('.json'));
@@ -62,8 +60,7 @@ function resumenFuentes({ lmarena, epoch, openrouter, modelsdev, apps }) {
   if (openrouter?.ok) partes.push(`OpenRouter ${openrouter.modelos.length} modelos`);
   else partes.push(openrouter?.saltada ? 'OpenRouter saltada' : 'OpenRouter sin datos');
   if (modelsdev?.ok) partes.push(`models.dev ${Object.keys(modelsdev.modelos).length} modelos`);
-  const conModelos = apps.filter((a) => a.gratis.length > 0 || a.pago.length > 0).length;
-  partes.push(`${conModelos} apps con modelo confirmado`);
+  partes.push(`${apps.length} IAs revisadas`);
   return `${partes.join(', ')}.`;
 }
 
@@ -75,19 +72,10 @@ async function guardarBandeja(salida, ia) {
     web: ia.web,
     orden: ia.orden,
     verificado: false,
-    precios_url: salida.precios_url,
-    modelos: {
-      gratis: salida.gratis,
-      pago: salida.pago,
-    },
-    modelos_meta: {
-      actualizado: salida.actualizado,
-      automatico: salida.automatico,
-      avisos: salida.avisos,
-    },
+    automatico: salida.automatico,
     _meta: {
       agente: 'explorador',
-      version: 2,
+      version: 3,
       revisado: new Date().toISOString(),
       fecha: salida.actualizado,
       avisos: salida.avisos,
@@ -213,116 +201,22 @@ async function main() {
 
   for (const ia of ias) {
     const cfg = fuentes.apps?.[ia.slug] ?? {};
-    const modificado = ia.modelos && typeof ia.modelos === 'object' ? ia.modelos : null;
     const salida = {
       slug: ia.slug,
       nombre: ia.nombre,
       empresa: ia.empresa,
       web: ia.web,
       orden: ia.orden,
-      precios_url: cfg.precios_url ?? ia.precios_url ?? null,
       actualizado: hoy,
       automatico: cfg.automatico !== false,
-      gratis: [],
-      pago: [],
+      mejor: [],
       avisos: [],
     };
 
     if (salida.automatico === false) {
-      salida.gratis = Array.isArray(modificado?.gratis) ? modificado.gratis : [];
-      salida.pago = Array.isArray(modificado?.pago) ? modificado.pago : [];
       salida.avisos.push('Se rellena a mano: los robots no tocan esta app.');
-      await guardarBandeja(salida, ia);
-      registro.apps.push({ slug: ia.slug, nombre: ia.nombre, gratis: 0, pago: 0, avisos: salida.avisos.length });
-      appsSalida.push(salida);
-      continue;
-    }
-
-    const feeds = Array.isArray(cfg.feeds) ? cfg.feeds : [];
-    if (feeds.length === 0) {
-      salida.avisos.push(cfg.por_confirmar ?? 'No hay RSS/Atom oficial; queda por confirmar.');
-      await guardarBandeja(salida, ia);
-      registro.apps.push({ slug: ia.slug, nombre: ia.nombre, gratis: 0, pago: 0, avisos: salida.avisos.length });
-      appsSalida.push(salida);
-      continue;
-    }
-
-    const anuncios = { gratis: [], pago: [] };
-    for (const feedCfg of feeds) {
-      if (Date.now() - arranque > PRESUPUESTO_MS) {
-        salida.avisos.push('No ha dado tiempo a leer todos los feeds.');
-        break;
-      }
-      console.log(`[explorador] RSS ${ia.nombre}: ${feedCfg.url}`);
-      const r = await pedir(feedCfg.url, { timeoutMs: 45000 });
-      if (!r.ok || !r.texto) {
-        salida.avisos.push(`No se ha podido leer el feed ${feedCfg.url}: ${r.motivo}`);
-        continue;
-      }
-      let feed;
-      try {
-        feed = parsearFeed(r.texto);
-      } catch (error) {
-        salida.avisos.push(`El feed ${feedCfg.url} no se puede leer: ${error.message}`);
-        continue;
-      }
-      const extraido = extraerAnuncios({
-        app: ia.slug,
-        feed,
-        feedUrl: feedCfg.url,
-        equivalencias,
-        hoy,
-      });
-      anuncios.gratis.push(...extraido.gratis);
-      anuncios.pago.push(...extraido.pago);
-      salida.avisos.push(...extraido.avisos);
-      console.log(`  ${feed.items.length} anuncios, ${extraido.gratis.length} de gratis, ${extraido.pago.length} de pago`);
-    }
-
-    const unicos = (lista) => {
-      const mapa = new Map();
-      for (const e of lista) {
-        const clave = normalizarModelo(e.nombre, equivalencias);
-        const previo = mapa.get(clave);
-        if (!previo || String(e.fecha ?? '') >= String(previo.fecha ?? '')) mapa.set(clave, e);
-      }
-      return [...mapa.values()];
-    };
-
-    for (const plan of ['gratis', 'pago']) {
-      const lista = unicos(anuncios[plan]).slice(0, 5);
-      for (const entrada of lista) {
-        const lm = emparejarLmarena({
-          nombre: entrada.nombre,
-          app: ia.slug,
-          equivalencias,
-          modelos,
-        });
-        if (lm.ok) {
-          entrada.id_lmarena = lm.modelo;
-        } else {
-          entrada.id_lmarena = null;
-          salida.avisos.push(`Modelo de ${plan}: ${lm.motivo}. No se inventa la equivalencia.`);
-        }
-        const md = emparejarModelsdev({
-          nombre: entrada.nombre,
-          app: ia.slug,
-          equivalencias,
-          datos: modelsdevCompleto.ok ? modelsdevCompleto : null,
-        });
-        if (md.ok) {
-          entrada.id_modelsdev = md.id;
-          idsModelsdev.add(md.id);
-        } else {
-          entrada.id_modelsdev = null;
-          if (modelsdevCompleto.ok) salida.avisos.push(`Modelo de ${plan}: ${md.motivo}.`);
-        }
-        salida[plan].push(entrada);
-      }
-    }
-
-    if (salida.gratis.length === 0 && salida.pago.length === 0) {
-      salida.avisos.push(cfg.por_confirmar ?? 'Ningún anuncio oficial dice qué modelo usa cada plan; queda por confirmar.');
+    } else if (!cfg.feeds?.length) {
+      salida.avisos.push(cfg.por_confirmar ?? 'No hay RSS/Atom oficial; el modelo se saca del ranking de su compañía.');
     }
 
     appsSalida.push(salida);
@@ -331,13 +225,11 @@ async function main() {
     registro.apps.push({
       slug: ia.slug,
       nombre: ia.nombre,
-      gratis: salida.gratis.length,
-      pago: salida.pago.length,
+      mejor: 0,
       avisos: salida.avisos.length,
     });
   }
 
-  const modelosGratis = await leerModelosGratis(RAIZ);
   const orgPorModelo = new Map(modelos.map((m) => [normalizar(m.modelo), m.organizacion]));
   const appDeModelo = (nombre) => {
     const org = orgPorModelo.get(normalizar(nombre));
@@ -350,15 +242,14 @@ async function main() {
   };
 
   const nombresCandidatos = new Set();
-  for (const entrada of Object.values(modelosGratis.apps ?? {})) {
-    if (entrada?.nombre) nombresCandidatos.add(entrada.nombre);
-    if (entrada?.id_lmarena) nombresCandidatos.add(entrada.id_lmarena);
-  }
   for (const ia of ias) {
-    for (const plan of ['gratis', 'pago']) {
-      for (const entrada of ia.modelos?.[plan] ?? []) {
-        if (entrada?.nombre) nombresCandidatos.add(entrada.nombre);
-      }
+    const entradas = Array.isArray(ia.modelos?.mejor)
+      ? ia.modelos.mejor
+      : Array.isArray(ia.modelos?.pago)
+        ? ia.modelos.pago
+        : [];
+    for (const entrada of entradas) {
+      if (entrada?.nombre) nombresCandidatos.add(entrada.nombre);
     }
   }
   for (const nombre of modelosEmpresaPorTarea({
@@ -447,7 +338,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   const fila = {
     id: 'explorador',
     nombre: 'Explorador',
-    que: 'Recoge los rankings públicos (LMArena, Epoch AI, OpenRouter y models.dev) y los anuncios de los RSS oficiales sobre qué modelo usa cada plan.',
+    que: 'Recoge los rankings públicos (LMArena, Epoch AI, OpenRouter y models.dev) para saber qué modelo va mejor. Solo utilidades.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: proximaEjecucion(),

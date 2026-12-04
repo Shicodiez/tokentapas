@@ -6,9 +6,16 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
 ## Reglas de oro
 1. **Nunca inventar datos.** Si no se ha podido comprobar algo, se deja `null` o la lista vacía. La web muestra «comprobando…».
 2. **Todo dato lleva fecha y fuente** (`actualizado` = `AAAA-MM-DD`, `fuente` = URL oficial).
-3. Precios **tal cual los publica la compañía** (decisión de Sergio, 30 nov 2026): la cifra al mes en `precio_mes` (número con punto decimal, `19.99`; `0` = gratis) y su moneda en `moneda` (código de 3 letras: `"USD"`, `"EUR"`…). **Nunca convertir de moneda ni sumar impuestos.** `impuestos_incluidos`: `true` o `false` según diga su web; `null` si no lo dice. La web añade siempre la nota «Los impuestos dependen de tu país».
+3. **Nada de pago (decisión de Sergio, 4 dic 2026).** En la web no aparece ningún precio, moneda, plan, suscripción, oferta, descuento, prueba gratis, la palabra «gratis» ni nombres de planes (Plus, Pro, Max, Go, Team, Premium, Ultra, Business…). Tampoco se enlazan páginas de precios. Todo texto que vaya a la web pasa por el filtro común `agentes/comun/sin-pago.mjs`.
 4. Textos en castellano, lenguaje sencillo, sin jerga.
 5. No tocar `slug` ni `orden` (los decide Sergio).
+
+## 0. Filtro «sin pago»
+`agentes/comun/sin-pago.mjs` detecta dinero y planes en un texto. Lo usan el Redactor, el Revisor, el Despensero, el Publicador y el Vigilante.
+- Detecta: cifras con moneda (`20 €`, `20 USD`), símbolos (`€`, `$`, `£`), palabras (`precio`, `cuesta`, `gratis`, `free`, `pago`, `suscripción`, `oferta`, `descuento`…), planes con nombre (`plan Pro`, `planes Plus`, `ChatGPT Plus`) y ofertas.
+- No marca falsos positivos como «programa», «problema», «profesional» ni «plan de estudios».
+- Si un texto incumple el filtro, el Revisor lo rechaza y el Vigilante avisa con nivel urgente.
+- Si una noticia útil viene dentro de un anuncio de planes, se cuenta **solo la función**, sin decir en qué plan está ni cuánto cuesta.
 
 ## 1. `data/ias/<slug>.json` — una por cada una de las 10 IAs
 ```json
@@ -20,23 +27,13 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
   "orden": 2,
   "descripcion": "Frase corta y sencilla de qué es.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://… (página oficial de precios)",
-    "planes": [
-      { "nombre": "Gratis", "precio_mes": 0, "moneda": "USD", "impuestos_incluidos": null },
-      { "nombre": "Pro", "precio_mes": 20, "moneda": "USD", "impuestos_incluidos": false, "nota": "Pagando el año entero: 17 $/mes" }
+  "modelos": {
+    "mejor": [
+      { "nombre": "Claude Sonnet 5", "id_lmarena": "Claude Sonnet 5", "id_modelsdev": "anthropic/claude-sonnet-5",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "licencia": "CC BY 4.0",
+        "fecha": "2026-11-30" }
     ]
   },
-  "plan_gratis": {
-    "actualizado": "2026-12-01", "fuente": "https://…",
-    "resumen": "Qué puedes hacer gratis, en una o dos frases.",
-    "limites": ["Límite 1 en lenguaje sencillo", "Límite 2"]
-  },
-  "ofertas": [
-    { "titulo": "2 meses a mitad de precio", "detalle": "Solo nuevos usuarios.", "hasta": "2026-12-31",
-      "enlace": "https://…", "afiliado": false }
-  ],
   "privacidad": {
     "actualizado": "2026-12-01", "fuente": "https://… (política de privacidad oficial)",
     "resumen": "Qué hace con tus conversaciones, en una o dos frases.",
@@ -44,37 +41,35 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
   },
   "especialidades": {
     "actualizado": "2026-12-01", "fuente": "https://… (página oficial donde la compañía cuenta para qué sirve)",
-    "cita": "(solo en la bandeja; frase literal de la página)",
     "puntos": ["Escribir y corregir textos largos", "Programar"]
-  },
-  "historico_precios": [
-    { "fecha": "2026-12-15", "plan": "Pro", "moneda": "USD", "antes": 20, "despues": 22 }
-  ]
+  }
 }
 ```
-- `especialidades` (opcional; decisión de Sergio, 30 nov 2026): **para qué destaca cada IA según su propia compañía**, nunca opinión propia ni rankings de terceros. **3 puntos** cortos, en lenguaje sencillo (decisión de Sergio, 30 nov 2026). Si la web oficial no da para 3, se ponen solo los que se puedan comprobar; nunca se rellena inventando. Lo busca el Explorador con cita literal y lo comprueba el Verificador; `cita` solo va en la bandeja, no en `data/`. La web lo muestra como «Para qué destaca, según su web». Si no se ha comprobado, el campo no se pone.
-- `antes_se_llamaba` (opcional; decisión de Sergio, 30 nov 2026): si la IA cambia de nombre **en su web oficial**, `nombre` pasa a ser el nuevo y aquí va el anterior (ej.: `"nombre": "Mistral Vibe"`, `"antes_se_llamaba": "Le Chat"`). Lo mismo con `empresa` si cambia de dueño (ej.: xAI → SpaceX). **Nunca se cambia el `slug`** (la dirección de la ficha se mantiene). La web muestra «Antes se llamaba…». Los agentes deben **conservar** este campo y cualquier otro que no conozcan al reescribir la ficha.
-- `historico_precios`: el Archivista **añade** una línea cada vez que cambia un precio. Nunca se borra.
-- `ofertas`: las caducadas (`hasta` < hoy) se quitan.
-- `afiliado: true` solo si el enlace es de un programa de afiliados (la web lo marca como tal).
+- **`modelos.mejor`**: el mejor modelo actual de la compañía según LMArena. Se escribe solo con código (nunca una IA). Cada entrada lleva `nombre`, `id_lmarena`, `id_modelsdev`, `fuente`, `licencia` y `fecha`; sin notas de plan.
+- **Transición (4 dic 2026):** durante unos días se sigue escribiendo también `modelos.pago` con el mismo contenido que `modelos.mejor`, para que la web antigua no se rompa hasta que Claude la cambie. `modelos.gratis` **ya no se escribe**.
+- **Ya no se escriben** `precios`, `plan_gratis`, `ofertas`, `historico_precios` ni `precios_url`. El Verificador los borra de las fichas al reescribirlas.
+- `especialidades` (opcional; decisión de Sergio, 30 nov 2026): **para qué destaca cada IA según su propia compañía**, nunca opinión propia ni rankings de terceros. **3 puntos** cortos, en lenguaje sencillo. Si la web oficial no da para 3, se ponen solo los que se puedan comprobar; nunca se rellena inventando. Lo busca el Explorador con cita literal y lo comprueba el Verificador; `cita` solo va en la bandeja, no en `data/`. Si no se ha comprobado, el campo no se pone.
+- `antes_se_llamaba` (opcional; decisión de Sergio, 30 nov 2026): si la IA cambia de nombre **en su web oficial**, `nombre` pasa a ser el nuevo y aquí va el anterior (ej.: `"nombre": "Mistral Vibe"`, `"antes_se_llamaba": "Le Chat"`). Lo mismo con `empresa` si cambia de dueño. **Nunca se cambia el `slug`**. Los agentes deben **conservar** este campo y cualquier otro que no conozcan al reescribir la ficha.
 
 ## 2. `data/novedades/AAAA-MM-DD-titulo-corto.md` — un archivo por novedad
 ```markdown
 ---
-titulo: "Gemini baja el precio de su plan Plus"
+titulo: "Gemini enseña a resumir documentos largos"
 fecha: "2026-12-02"
 resumen: "Una o dos frases que se ven en la portada."
 ia: "gemini"            # opcional: slug de una de las 10 IAs
-tipo: "baja-precio"     # obligatorio: uno de los 9 tipos de abajo
+tipo: "funcion-nueva"   # obligatorio: uno de los 4 tipos de abajo
 fuentes: ["https://…"]  # obligatorio: al menos una fuente oficial
 ---
 Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias palabras: nunca copiar la noticia).
 ```
-- `tipo` (decisión de Sergio, 30 nov 2026) decide la ilustración de bar de la novedad. Solo puede ser uno de estos 9:
-  `sube-precio` (sube de precio), `baja-precio` (baja de precio), `cambio-planes` (sale o desaparece un plan), `oferta` (descuento o prueba gratis), `gratis` (cambia lo que dan gratis), `funcion-nueva` (la IA hace algo nuevo), `modelo-nuevo` (sale una versión nueva de la IA), `privacidad` (cambia qué hacen con tus conversaciones), `otra` (lo que no encaje).
+- `tipo` decide la ilustración de bar de la novedad. Solo puede ser uno de estos **4** (decisión de Sergio, 4 dic 2026):
+  `funcion-nueva` (la IA hace algo nuevo), `modelo-nuevo` (sale una versión nueva de la IA), `privacidad` (cambia qué hacen con tus conversaciones), `otra` (lo que no encaje).
+- **Ya no existen** los tipos `sube-precio`, `baja-precio`, `cambio-planes`, `oferta` ni `gratis`. Una noticia que solo hable de eso se descarta. Si dentro hay una función nueva útil, se cuenta solo la función.
 - La imagen de cada novedad la genera la web (ilustración del tipo + título y nombre de la IA con letra de pizarra). El Redactor **no** pone imágenes.
-- Fuentes del Redactor (decisión de Sergio, 30 nov 2026): cambios que detectan los robots, blogs y páginas de novedades oficiales de las 10 compañías y su GitHub oficial. Nada de prensa ni repos de terceros. **Máximo 3 novedades al día.**
+- Fuentes del Redactor: cambios que detectan los robots, blogs y páginas de novedades oficiales de las 10 compañías y su GitHub oficial. Nada de prensa ni repos de terceros. **Máximo 3 novedades al día.**
 - Mientras no existan el Revisor y el Publicador, el Redactor **no escribe en `data/novedades/`**: deja cada novedad, con este mismo formato, en `agentes/borradores/novedades/`.
+- El texto, el título y el resumen pasan por el filtro «sin pago».
 
 ## 3. `data/tematicas.json` — IAs por temática
 Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despensero) y el Publicador escribe el archivo si la web compila:
@@ -89,9 +84,8 @@ Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despense
         "nombre": "Suno",
         "url": "https://suno.com",
         "frase": "Crea canciones con letra y voz a partir de una descripción.",
-        "precio": "gratis con límites",
-        "fuente_precio": "https://suno.com/pricing",
-        "cita": "The Free plan includes 50 credits per month",
+        "fuente": "https://suno.com",
+        "cita": "Suno is an AI music generator that turns your ideas into songs",
         "alta": "2026-12-05",
         "comprobado": "2026-12-05"
       }
@@ -99,10 +93,10 @@ Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despense
   }
 ]
 ```
-- `precio` solo puede ser: `"gratis"`, `"gratis con límites"` o `"de pago"`.
-- `frase`: una sola frase en castellano sencillo, de 20 palabras como mucho, con palabras propias. Sin cifras de precio y sin nombrar países, regiones ni ciudades.
-- `fuente_precio`: página oficial de precios de la propia herramienta (mismo sitio que `url`).
-- `cita`: 4-25 palabras literales de `fuente_precio` que demuestren la etiqueta. Sin puntos suspensivos.
+- **No hay etiqueta de precio.** Se eliminaron `precio` y `fuente_precio`.
+- `frase`: una sola frase en castellano sencillo, de 20 palabras como mucho, con palabras propias. Sin cifras, sin dinero, sin planes y sin nombrar países, regiones ni ciudades.
+- `fuente`: la web oficial de la propia herramienta (mismo sitio que `url`). Es donde se comprueba la cita.
+- `cita`: 4-25 palabras **literales** de `fuente` que digan qué hace la herramienta. Sin puntos suspensivos y sin hablar de dinero ni de planes. Si no hay cita, la herramienta no entra.
 - `alta`: fecha `AAAA-MM-DD` del día en que entró. `comprobado`: última comprobación. Los dos los pone el código, nunca la IA.
 - **Regla de exclusividad (Sergio, 4 dic 2026):** solo entran herramientas pensadas exclusivamente para esa temática. No entran chats generales, las 10 IAs de la carta ni suites que hacen de todo. Si hay duda, no entra: se deja como propuesta en `control/`.
 - **Máximo 3 altas al día.** No se repite una herramienta por su dominio oficial.
@@ -111,7 +105,7 @@ Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despense
 - El flujo es: Despensero → `agentes/borradores/tematicas.json` (+ `tematicas-detalle.json`) → Revisor → `agentes/revisor/estado/tematicas.json` → Publicador → `data/tematicas.json`.
 
 ## 4. `data/tapa-del-dia.json` — La tapa del día (portada)
-Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, un uso curioso, una función recién salida que merece la pena probar… No vale repetir una ya servida (guardar las anteriores en `data/tapas-servidas.json` para no repetir), ni algo de relleno o un simple cambio de precio.
+Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, un uso curioso, una función recién salida que merece la pena probar… No vale repetir una ya servida (guardar las anteriores en `data/tapas-servidas.json` para no repetir), ni algo de relleno, ni nada de precios o planes.
 ```json
 {
   "fecha": "2026-12-02",
@@ -121,7 +115,7 @@ Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, u
   "fuentes": ["https://… (al menos una)"]
 }
 ```
-Si un día no hay nada que de verdad lo merezca, se deja la del día anterior. Si el archivo no existe, la sección no aparece.
+Si un día no hay nada que de verdad lo merezca, se deja la del día anterior. Si el archivo no existe, la sección no aparece. `titulo` y `texto` pasan por el filtro «sin pago».
 
 ## 5. `data/tareas.json` — las 18 tareas de «¿Qué IA uso para…?»
 La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `data/tareas.json`.
@@ -217,85 +211,62 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
   }
 }
 ```
-- `indice` traduce el nombre normalizado del modelo en LMArena al id de models.dev. Se usa para rellenar `id_modelsdev` en Pagando y Gratis.
-- Se guardan las capacidades de todos los modelos que salen en Pagando y Gratis, más el mejor de cada compañía. Si cambia la licencia MIT, no se publica.
+- `indice` traduce el nombre normalizado del modelo en LMArena al id de models.dev. Se usa para rellenar `id_modelsdev` en `modelos.mejor`.
+- Se guardan las capacidades de los modelos que salen en `modelos.mejor` y en las guías. Si cambia la licencia MIT, no se publica.
 
-## 10. Modelos por plan en `data/ias/<slug>.json`
-Campo nuevo, sin borrar los campos antiguos de precios:
+## 10. Modelos de la ficha (`modelos.mejor`)
 ```json
 {
   "modelos": {
-    "gratis": [
-      { "nombre": "GPT-5.6 Luna", "id_lmarena": "GPT-5.6 Luna", "id_modelsdev": "openai/gpt-5.6-luna",
-        "fuente": "https://openai.com/news/rss.xml", "nota": "GPT-5.6 Luna is now the default for free users.",
-        "fecha": "2026-12-01" }
+    "mejor": [
+      { "nombre": "GPT-6 Astra (Max)", "id_lmarena": "GPT-6 Astra (Max)", "id_modelsdev": "openai/gpt-6-astra",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0", "fecha": "2026-11-30" }
     ],
     "pago": [
       { "nombre": "GPT-6 Astra (Max)", "id_lmarena": "GPT-6 Astra (Max)", "id_modelsdev": "openai/gpt-6-astra",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo", "fecha": "2026-11-30" }
+        "licencia": "CC BY 4.0", "fecha": "2026-11-30" }
     ]
-  },
-  "precios_url": "https://openai.com/chatgpt/pricing/"
-}
-```
-- **Gratis** sale de `data/modelos-gratis.json`. Si una app no está allí, queda «por confirmar» y no entra en la columna Gratis.
-- **Pagando** es el mejor modelo actual de la compañía en LMArena (por organización del modelo). El texto fijo es «con el plan de pago normalmente tienes su mejor modelo».
-- Copilot queda «por confirmar» en Pagando (Microsoft mezcla modelos). Meta AI se escribe a mano.
-- El RSS es solo un extra: si un anuncio **más nuevo** que la fecha guardada dice claro qué modelo usa el plan gratis, actualiza `data/modelos-gratis.json`. Nunca se acepta un anuncio más antiguo.
-- Cada elemento tiene `nombre`, `id_lmarena`, `id_modelsdev`, `fuente`, `nota` corta y `fecha`.
-- Si un modelo no se puede emparejar con LMArena o models.dev, su id queda en `null` y se avisa; nunca se inventa.
-- `precios_url` es el enlace oficial a los precios. Se escribe una vez y **no se visita**.
-
-## 10 bis. `data/modelos-gratis.json` — lo mantiene Claude
-```json
-{
-  "version": 1,
-  "actualizado": "2026-12-01",
-  "nota": "Lo mantiene Claude. Cada app: nombre, id_lmarena, fuente, nota corta y fecha.",
-  "apps": {
-    "chatgpt": {
-      "nombre": "GPT-5.6 Luna",
-      "id_lmarena": "GPT-5.6 Luna",
-      "fuente": "https://openai.com/news/rss.xml",
-      "nota": "Anuncio oficial del 1 dic: es el modelo del plan gratis.",
-      "fecha": "2026-12-01"
-    }
   }
 }
 ```
-- Una entrada por app. Si falta una app, su plan gratis queda «por confirmar».
-- El Verificador comprueba que cada `id_lmarena` existe en LMArena; si no, deja aviso y no se usa para las notas.
-- El Verificador solo lo modifica cuando un anuncio del RSS es **más nuevo** que la fecha guardada.
+- **`mejor`** es el mejor modelo actual de la compañía en LMArena (por organización del modelo). Sin planes ni notas de pago.
+- **`pago`** es solo la transición para la web antigua: mismo contenido que `mejor`. Se quitará cuando Claude termine la web nueva.
+- **`gratis` ya no existe.** Tampoco se lee `data/modelos-gratis.json`.
+- Copilot queda «por confirmar» si Microsoft mezcla modelos. Meta AI se escribe a mano conservando lo anterior.
+- Si un modelo no se puede emparejar con LMArena o models.dev, su id queda en `null` y se avisa; nunca se inventa.
 
-## 11. `data/resultados/<tarea>.json` — Gratis / Pagando
+## 10 bis. `data/modelos-gratis.json` — **obsoleto**
+- El Verificador **ya no lo lee ni lo escribe**. No se borra por si hace falta mirar el histórico, pero no se actualiza y ningún agente debe depender de él.
+
+## 11. `data/resultados/<tarea>.json` — ranking único
 ```json
 {
   "tarea": "programar", "titulo": "Programar", "fecha": "2026-12-01",
   "fecha_datos": "2026-11-22", "fuente_ranking": "lmarena",
   "fuentes": [{ "nombre": "LMArena", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22" }],
-  "gratis": [
-    { "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "GPT-5.6 Luna", "posicion": 3,
-      "nota": 1542.78, "votos": 4152, "categoria": "text:coding", "fecha_datos": "2026-11-22",
-      "licencia": "CC BY 4.0", "fuente": "https://…", "nota_plan": "…", "cita": "…" }
+  "ranking": [
+    { "slug": "chatgpt", "nombre": "ChatGPT", "empresa": "OpenAI", "modelo": "GPT-6 Astra (Max)",
+      "posicion": 6, "nota": 1500.12, "votos": 4152, "categoria": "text:coding",
+      "fecha_datos": "2026-11-22", "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "cita": null }
   ],
-  "pagando": [
-    { "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "GPT-6 Astra (Max)", "posicion": 6,
-      "nota": 1500.12, "categoria": "text:coding",
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo" }
-  ],
+  "pagando": [],
   "apoyo_epoch": [],
   "aviso": null
 }
 ```
-- Lo calcula **código, sin IA**: en **Gratis** usa el modelo confirmado de `data/modelos-gratis.json`; en **Pagando** toma el mejor modelo actual de la compañía en LMArena para las categorías de esa tarea. Copilot queda fuera de Pagando y Meta AI va a mano.
+- Lo calcula **código, sin IA**: una sola lista `ranking` con el mejor modelo actual de cada compañía en LMArena para las categorías de esa tarea.
+- **Transición (4 dic 2026):** `pagando` lleva una copia de `ranking` para que la web antigua no se rompa hasta que Claude la cambie. `gratis` **ya no existe**.
+- Se quitaron `nombre_plan`, `nota_plan`, `fuente_plan` y `fecha_plan`. Ningún resultado habla de planes ni de precios.
 - `nota` = puntuación de LMArena; `posicion` = puesto en esa categoría. Ordenado por puesto y luego por nota.
-- Si una columna no tiene apps confirmadas, va vacía. Nunca se rellena con estimaciones.
-- `fecha_datos` = fecha real de los datos de ranking (no la del día en que se ejecuta el agente). La web la usa para la pegatina «Datos del…».
-- `fuente_ranking` = `"lmarena"` normalmente. Si para esa tarea no hay **ningún** dato de LMArena (ni de hoy ni de los últimos días), y la tarea tiene benchmarks en `tarea.epoch`, se ordena con Epoch AI y se pone `"epoch"`. En ese caso `fuentes` solo lleva Epoch AI, `nota` va en tanto por uno (0-1) y `categoria` es el id del benchmark de Epoch.
-- Respaldo Epoch AI (solo mates, ciencia y programación, y solo si LMArena está vacía): «Pagando» = mejor modelo de cada compañía en los benchmarks de `tarea.epoch`; «Gratis» solo si el modelo de `data/modelos-gratis.json` tiene nota en esos benchmarks. Las posiciones y notas las calcula el código, nunca la IA. La relación app ↔ organización de Epoch está en `agentes/equivalencias.json` (`epoch_orgs`).
-- Si no hay datos nuevos y el archivo anterior tenía datos, el agente **no lo machaca** con columnas vacías: conserva el anterior y lo marca con `"preservado": true`.
+- Si no hay apps confirmadas, la lista va vacía. Nunca se rellena con estimaciones.
+- `fecha_datos` = fecha real de los datos de ranking (no la del día en que se ejecuta el agente).
+- `fuente_ranking` = `"lmarena"` normalmente. Si para esa tarea no hay **ningún** dato de LMArena y la tarea tiene benchmarks en `tarea.epoch`, se ordena con Epoch AI y se pone `"epoch"`. En ese caso `fuentes` solo lleva Epoch AI, `nota` va en tanto por uno (0-1) y `categoria` es el id del benchmark de Epoch.
+- Respaldo Epoch AI (solo mates, ciencia y programación, y solo si LMArena está vacía): mejor modelo de cada compañía en los benchmarks de `tarea.epoch`. Las posiciones y notas las calcula el código, nunca la IA. La relación app ↔ organización de Epoch está en `agentes/equivalencias.json` (`epoch_orgs`).
+- Si no hay datos nuevos y el archivo anterior tenía datos, el agente **no lo machaca** con listas vacías: conserva el anterior y lo marca con `"preservado": true`.
 
 ## 12. `data/resultados/portada.json` — resumen de portada
 ```json
@@ -303,15 +274,16 @@ Campo nuevo, sin borrar los campos antiguos de precios:
   "fecha": "2026-12-01", "fecha_datos": "2026-11-22", "fuente_ranking": "lmarena",
   "tarea": "programar", "titulo": "Programar",
   "descripcion": "Escribir, revisar y arreglar código.",
-  "gratis": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 3, "nota": 1542.78 }],
+  "ranking": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 6, "nota": 1500.12 }],
   "pagando": [],
   "mas_usadas": { "fuente": "OpenRouter", "cita": "Source: …", "modelos": [] },
   "fuentes": []
 }
 ```
 - La tarea destacada rota cada día entre las que tienen resultados.
-- `fecha_datos` y `fuente_ranking` vienen de la tarea destacada (así la portada puede enseñar la fecha real y decir si el ranking es de LMArena o de Epoch AI).
-- `data/resultados/indice.json` lista las 18 tareas y cuántas apps tiene cada columna; cada fila lleva también `fecha_datos` y `fuente_ranking`.
+- `fecha_datos` y `fuente_ranking` vienen de la tarea destacada.
+- `pagando` es solo la transición para la web antigua (copia de `ranking`).
+- `data/resultados/indice.json` lista las 18 tareas y cuántas apps tiene el ranking; cada fila lleva también `fecha_datos` y `fuente_ranking`.
 
 ## 13. `data/guias/<tarea>.json` — una guía por tarea
 ```json
@@ -319,18 +291,20 @@ Campo nuevo, sin borrar los campos antiguos de precios:
   "tarea": "programar", "titulo": "¿Qué IA uso para programar?",
   "fecha": "2026-12-01", "actualizado": "2026-12-01", "fuente_ranking": "lmarena", "firma": "…",
   "aviso": null,
-  "resumen": "Para programar, la mejor opción gratis es …",
-  "gratis": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 3, "nota": 1542.78 }],
+  "resumen": "Para programar, la que va mejor ahora es ChatGPT con GPT-6 Astra (Max), en el puesto 6. Le siguen …",
+  "ranking": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 6, "nota": 1500.12 }],
   "pagando": [],
   "que_sabe_hacer": { "chatgpt": ["Lee archivos y PDFs", "Razona paso a paso"] },
-  "por_que": ["ChatGPT está en el puesto 3 con …", "Los datos son del 2026-11-22."],
+  "por_que": ["ChatGPT está en el puesto 6 con GPT-6 Astra (Max).", "Los datos de LMArena son del 2026-11-22."],
   "fuentes": [{ "nombre": "LMArena", "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22", "url": "…" }]
 }
 ```
 - Plantilla fija, frases cortas y sin jerga. **Los números, posiciones y fechas los inserta el código** desde `data/resultados/`.
+- Ya no se habla de «gratis» ni de «de pago». La frase es «la que va mejor ahora es…».
 - Si `fuente_ranking` es `"epoch"`, el texto dice «según los exámenes de Epoch AI» (no «según los votos de LMArena»).
-- Si no hay ningún número de LMArena, el «por qué» dice: «Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.».
+- Si no hay ningún número de LMArena, el resumen dice: «Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.».
 - Se regenera solo cuando cambian los resultados (`firma`). Pasa por el Revisor y el Publicador antes de llegar a `data/guias/`.
+- `pagando` es solo la transición para la web antigua (copia de `ranking`).
 - `aviso` es obligatorio para `papeles-y-tramites` (no sustituye a un abogado) y `temas-de-salud` (no sustituye al médico).
 
 ## 14. `data/historico/tareas/<tarea>.json` — historial por tarea
@@ -341,14 +315,14 @@ Campo nuevo, sin borrar los campos antiguos de precios:
     "tarea": "programar",
     "apps": {
       "chatgpt": {
-        "gratis": { "posicion": 3, "nota": 1542.78, "modelo": "GPT-5.6 Luna" },
-        "pagando": { "posicion": 2, "nota": 1550.1, "modelo": "GPT-6 Sol" }
+        "ranking": { "posicion": 6, "nota": 1500.12, "modelo": "GPT-6 Astra (Max)" }
       }
     }
   }
 ]
 ```
 - Array por fecha, **solo cuando cambia algo**. Lo escribe el Archivista.
+- Ya no se guardan `gratis` ni `pagando`, ni planes, ni precios.
 - El histórico antiguo de precios (`data/historico/<slug>.json`) se deja como está y ya no se actualiza.
 
 ## 15. `data/trucos-gente.json` — «Trucos de la gente»
@@ -376,9 +350,9 @@ Un array con los trucos publicados, del más nuevo al más viejo. Máximo 30 a l
 - `licencia`: siempre `"dominio público (CC0 1.0 Universal)"`.
 - Cada pasada se vuelve a comprobar en el README del repositorio que los prompts siguen siendo CC0. Si cambia o no se puede leer, **no se publica nada** y se avisa.
 - Se descartan los prompts técnicos o de programadores, los de médico, abogado o asesor financiero, los que imitan a personas reales, el contenido sexual o violento, los que buscan saltarse normas y los que no se entienden fuera de su contexto.
+- El título, el «para qué», el «cómo se usa» y el prompt pasan por el filtro «sin pago».
 - Flujo: Redactor → `agentes/borradores/trucos-gente/propuesta.json` → Revisor → `agentes/revisor/estado/trucos-gente.json` → Publicador → `data/trucos-gente.json`.
 - Los usados se guardan en `agentes/redactor/estado/trucos-gente-usados.json` para no repetir.
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).
-
