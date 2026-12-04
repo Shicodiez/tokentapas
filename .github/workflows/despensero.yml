@@ -67,11 +67,11 @@ jobs:
               const lineas = ['### Despensero', '', r.resumen, ''];
               if (r.altas && r.altas.length) {
                 lineas.push('**Altas propuestas:**');
-                for (const a of r.altas) lineas.push('- **' + a.nombre + '** (' + a.tema + ') — ' + a.precio);
+                for (const a of r.altas) lineas.push('- **' + a.nombre + '** (' + a.tema + ') — ' + (a.frase || '') + (a.fuente ? ' [' + a.fuente + ']' : ''));
                 lineas.push('');
               }
               if (r.cambios && r.cambios.length) {
-                lineas.push('**Cambios de etiqueta:**');
+                lineas.push('**Cambios:**');
                 for (const c of r.cambios) lineas.push('- **' + c.nombre + '**: ' + c.antes + ' → ' + c.despues);
                 lineas.push('');
               }

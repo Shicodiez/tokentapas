@@ -80,7 +80,6 @@ jobs:
               const fs = require('fs');
               const r = require('./agentes/registro/explorador.json');
               const lineas = ['### Explorador', '', r.resumen, ''];
-              for (const a of r.apps || []) lineas.push('- **' + a.nombre + '**: ' + a.gratis + ' gratis, ' + a.pago + ' pagando');
               if ((r.avisos || []).length) {
                 lineas.push('', '**Avisos:**');
                 for (const a of r.avisos.slice(-10)) lineas.push('- ' + a);
