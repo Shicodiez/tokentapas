@@ -54,6 +54,7 @@ jobs:
         if: steps.freno.outputs.parado == 'false'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REVISOR_SOLO: ${{ inputs.solo }}
         run: node agentes/revisor/index.mjs
 

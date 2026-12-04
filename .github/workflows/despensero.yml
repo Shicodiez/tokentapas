@@ -1,0 +1,105 @@
+name: Despensero
+
+# 07:40 en Madrid, después de la Cadena: 05:40 UTC en verano y 06:40 UTC en
+# invierno. Hay una hora de respaldo a las 07:40 UTC. El propio Despensero no
+# repite la pasada programada del día si ya terminó bien.
+on:
+  schedule:
+    - cron: "40 5 * * *"
+    - cron: "40 6 * * *"
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Nombre o dominio de una sola herramienta para probar (vacío = todas)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: despensero
+  cancel-in-progress: false
+
+jobs:
+  despensar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existe el archivo agentes/PARADA, así que el Despensero no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Buscar, comprobar y proponer herramientas de «Por temática»
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DESPENSERO_SOLO: ${{ inputs.solo }}
+        run: node agentes/despensero/index.mjs
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/despensero.json ]; then
+            node -e "
+              const fs = require('fs');
+              const r = require('./agentes/registro/despensero.json');
+              const lineas = ['### Despensero', '', r.resumen, ''];
+              if (r.altas && r.altas.length) {
+                lineas.push('**Altas propuestas:**');
+                for (const a of r.altas) lineas.push('- **' + a.nombre + '** (' + a.tema + ') — ' + a.precio);
+                lineas.push('');
+              }
+              if (r.cambios && r.cambios.length) {
+                lineas.push('**Cambios de etiqueta:**');
+                for (const c of r.cambios) lineas.push('- **' + c.nombre + '**: ' + c.antes + ' → ' + c.despues);
+                lineas.push('');
+              }
+              if (r.bajas && r.bajas.length) {
+                lineas.push('**Bajas:**');
+                for (const b of r.bajas) lineas.push('- **' + b.nombre + '**: ' + b.motivo);
+                lineas.push('');
+              }
+              if (r.propuesta && r.propuesta.escrita) lineas.push('Propuesta para el Revisor: `' + r.propuesta.archivo + '`');
+              if ((r.avisos || []).length) {
+                lineas.push('', '**Avisos:**');
+                for (const a of r.avisos.slice(-10)) lineas.push('- ' + a);
+              }
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git config user.name "Despensero TokenTapas"
+          git config user.email "despensero@tokentapas.com"
+          for ruta in agentes/despensero/estado agentes/borradores/tematicas.json agentes/borradores/tematicas-detalle.json agentes/registro control; do
+            if [ -e "$ruta" ]; then git add -A -- "$ruta"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Despensero: Por temática del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi
