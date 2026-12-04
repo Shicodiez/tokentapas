@@ -1,37 +1,33 @@
 {
   "agente": "publicador-guias",
   "version": 1,
-  "fecha": "2026-12-04T05:11:00.630Z",
+  "fecha": "2026-12-04T12:07:03.848Z",
   "fecha_dia": "2026-12-04",
   "revisadas": 4,
-  "publicadas": [
+  "publicadas": [],
+  "omitidas": [
     {
-      "tarea": "buscar-en-internet",
-      "archivo": "data/guias/buscar-en-internet.json",
-      "anterior": null
+      "archivo": "buscar-en-internet.json",
+      "motivo": "ya estaba publicada igual"
     },
     {
-      "tarea": "crear-imagenes",
-      "archivo": "data/guias/crear-imagenes.json",
-      "anterior": null
+      "archivo": "crear-imagenes.json",
+      "motivo": "ya estaba publicada igual"
     },
     {
-      "tarea": "crear-videos",
-      "archivo": "data/guias/crear-videos.json",
-      "anterior": null
+      "archivo": "crear-videos.json",
+      "motivo": "ya estaba publicada igual"
     },
     {
-      "tarea": "retocar-fotos",
-      "archivo": "data/guias/retocar-fotos.json",
-      "anterior": null
+      "archivo": "retocar-fotos.json",
+      "motivo": "ya estaba publicada igual"
     }
   ],
-  "omitidas": [],
   "build": {
-    "ok": true,
+    "ok": null,
     "error": null
   },
-  "resumen": "Ha publicado 4 guías.",
+  "resumen": "No había guías nuevas aprobadas que publicar.",
   "estado": "ok",
-  "duracion_seg": 5
+  "duracion_seg": 0
 }
