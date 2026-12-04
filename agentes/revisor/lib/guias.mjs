@@ -1,5 +1,7 @@
 import { esFecha, normalizar, normalizarTexto } from '../../comun/util.mjs';
 
+const MAX_APPS_GUIA = 5;
+
 function mismoNumero(a, b, tolerancia = 0.011) {
   if (a === null || a === undefined || b === null || b === undefined) return a === b;
   return Math.abs(Number(a) - Number(b)) <= tolerancia;
@@ -7,7 +9,9 @@ function mismoNumero(a, b, tolerancia = 0.011) {
 
 function appsIguales(guia, resultado, plan) {
   const lista = Array.isArray(guia?.[plan]) ? guia[plan] : [];
-  const esperado = Array.isArray(resultado?.[plan]) ? resultado[plan] : [];
+  // El Redactor solo pone en la guía las 5 primeras apps de cada columna (MAX_APPS en
+  // agentes/redactor/lib/guias.mjs): se comparan con las 5 primeras del resultado.
+  const esperado = (Array.isArray(resultado?.[plan]) ? resultado[plan] : []).slice(0, MAX_APPS_GUIA);
   const motivos = [];
 
   if (lista.length !== esperado.length) {
