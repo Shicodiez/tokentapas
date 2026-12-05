@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-05T14:13:33.461Z",
+  "fecha": "2026-12-05T15:57:19.100Z",
   "fecha_dia": "2026-12-05",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -200,7 +200,7 @@
       "titulo": "Googlebook’s December update makes organizing, multitasking, and gaming easier.",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente no trata de una novedad de Gemini ni de una función de IA: es la actualización de diciembre de un dispositivo Googlebook (escritorios virtuales, carpetas fijadas en la barra lateral y controles de juego). No hay información útil sobre IA que contar sin inventar."
+      "motivo": "La fuente no trata de Gemini ni de una función de IA: es la actualización de diciembre de Googlebook sobre organización, multitarea y juegos, y no hay información útil sobre una novedad de IA que contar sin inventar."
     },
     {
       "ia": "gemini",
@@ -217,35 +217,35 @@
         "ia": "grok",
         "url": "https://github.com/xai-org/xai-cookbook",
         "titulo": "README oficial de xai-org/xai-cookbook",
-        "motivo": "La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). Todos los trucos requieren programar y usar la API, así que no hay ninguno honesto para gente normal.",
+        "motivo": "La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco claro para gente normal que no programe, y los ejemplos requieren clonar el repo y ejecutar código.",
         "inyeccion": false
       },
       {
         "ia": "deepseek",
         "url": "https://github.com/deepseek-ai/DeepSeek-V3",
         "titulo": "README oficial de deepseek-ai/DeepSeek-V3",
-        "motivo": "La página es la documentación técnica del modelo DeepSeek-V3 en GitHub: arquitectura, benchmarks, descarga de pesos y despliegue local con frameworks. Todo está orientado a desarrolladores e infraestructura, no hay ninguna función práctica…",
+        "motivo": "La página es la documentación técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks, descarga de pesos y despliegue local con frameworks como SGLang, vLLM o TensorRT-LLM. Todo lo aprovechable es para desarrolladores o…",
         "inyeccion": false
       },
       {
         "ia": "mistral",
         "url": "https://github.com/mistralai/cookbook",
         "titulo": "README oficial de mistralai/cookbook",
-        "motivo": "La página es un repositorio de cuadernos y ejemplos técnicos para programadores (API, SDK, notebooks, MCP, RAG). No ofrece un truco claro y honesto que una persona normal pueda aplicar con la IA tal como se usa hoy.",
+        "motivo": "La página es un repositorio de cuadernos y ejemplos técnicos para programadores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son desc…",
         "inyeccion": false
       },
       {
         "ia": "qwen",
         "url": "https://github.com/QwenLM/Qwen-Agent",
         "titulo": "README oficial de QwenLM/Qwen-Agent",
-        "motivo": "La página es documentación técnica para desarrolladores: todo el contenido útil (crear agentes, herramientas, MCP, intérprete de código) requiere programar en Python, instalar paquetes y configurar claves de API. No hay un truco honesto pa…",
+        "motivo": "La página es documentación técnica para desarrolladores: todo el contenido práctico requiere instalar paquetes, configurar claves de API, escribir código Python o desplegar modelos, así que no ofrece un truco honesto para gente normal.",
         "inyeccion": false
       },
       {
         "ia": "qwen",
         "url": "https://qwenlm.github.io/blog/gspo/",
         "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no describe ninguna función práctica que una persona normal pueda usar con la IA.",
+        "motivo": "La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje (GSPO) dirigido a investigadores y desarrolladores. No describe ninguna función práctica que una persona normal pueda usar con la IA.",
         "inyeccion": false
       },
       {
@@ -257,28 +257,28 @@
         "ia": "kimi",
         "url": "https://github.com/MoonshotAI/kimi-cli",
         "titulo": "README oficial de MoonshotAI/kimi-cli",
-        "motivo": "La página es un repositorio archivado y solo para desarrolladores: trata de instalar y migrar una herramienta de terminal, con comandos y configuración técnica. No hay un truco claro para gente normal.",
+        "motivo": "La página es un repositorio archivado y solo trata de migración, instalación y configuración técnica para desarrolladores; no ofrece un truco práctico para gente normal.",
         "inyeccion": false
       },
       {
         "ia": "chatgpt",
         "url": "https://github.com/openai/openai-cookbook",
         "titulo": "README oficial de openai/openai-cookbook",
-        "motivo": "La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos de clave API. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy.",
+        "motivo": "La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos de clave API y Python. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy.",
         "inyeccion": false
       },
       {
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar.",
+        "motivo": "La página es una ficha técnica de seguridad del modelo, sin funciones ni pasos que una persona normal pueda usar como truco práctico.",
         "inyeccion": false
       },
       {
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, no un truco práctico para gente normal que use ChatGPT.",
+        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según políticas, dirigido a desarrolladores; no ofrece un truco práctico para gente normal que use ChatGPT.",
         "inyeccion": false
       },
       {
@@ -341,15 +341,15 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Grok): La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). Todos los trucos requieren programar y usar la API, así que no hay ninguno honesto para gente normal..",
-      "Truco descartado (DeepSeek): La página es la documentación técnica del modelo DeepSeek-V3 en GitHub: arquitectura, benchmarks, descarga de pesos y despliegue local con frameworks. Todo está orientado a desarrolladores e infraestructura, no hay ninguna función práctica….",
-      "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para programadores (API, SDK, notebooks, MCP, RAG). No ofrece un truco claro y honesto que una persona normal pueda aplicar con la IA tal como se usa hoy..",
-      "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido útil (crear agentes, herramientas, MCP, intérprete de código) requiere programar en Python, instalar paquetes y configurar claves de API. No hay un truco honesto pa….",
-      "Truco descartado (Qwen): La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
-      "Truco descartado (Kimi): La página es un repositorio archivado y solo para desarrolladores: trata de instalar y migrar una herramienta de terminal, con comandos y configuración técnica. No hay un truco claro para gente normal..",
-      "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos de clave API. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy..",
-      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
-      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, no un truco práctico para gente normal que use ChatGPT..",
+      "Truco descartado (Grok): La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco claro para gente normal que no programe, y los ejemplos requieren clonar el repo y ejecutar código..",
+      "Truco descartado (DeepSeek): La página es la documentación técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks, descarga de pesos y despliegue local con frameworks como SGLang, vLLM o TensorRT-LLM. Todo lo aprovechable es para desarrolladores o….",
+      "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para programadores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son desc….",
+      "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido práctico requiere instalar paquetes, configurar claves de API, escribir código Python o desplegar modelos, así que no ofrece un truco honesto para gente normal..",
+      "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje (GSPO) dirigido a investigadores y desarrolladores. No describe ninguna función práctica que una persona normal pueda usar con la IA..",
+      "Truco descartado (Kimi): La página es un repositorio archivado y solo trata de migración, instalación y configuración técnica para desarrolladores; no ofrece un truco práctico para gente normal..",
+      "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos de clave API y Python. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy..",
+      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin funciones ni pasos que una persona normal pueda usar como truco práctico..",
+      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según políticas, dirigido a desarrolladores; no ofrece un truco práctico para gente normal que use ChatGPT..",
       "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para una persona normal sin perfil técnico..",
       "Ningún truco confirmado hoy."
     ],
@@ -357,18 +357,35 @@
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Tilt-Shift Photograph of Mountain Rice Terraces and a Stilt-House Village at Dawn",
+      "act": "Red Alpine Cable Car Above a Snowy Valley at Winter Sunrise",
       "fecha": "2026-12-05"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Terrazas de arroz y aldea de casas sobre pilotes al amanecer",
-      "para_que": "Sirve para crear una imagen de paisaje con efecto de miniatura, como una maqueta.",
-      "act": "Tilt-Shift Photograph of Mountain Rice Terraces and a Stilt-House Village at Dawn"
+      "titulo": "Teleférico rojo sobre un valle nevado al amanecer",
+      "para_que": "Sirve para generar una foto realista de un teleférico cruzando un valle nevado al amanecer.",
+      "act": "Red Alpine Cable Car Above a Snowy Valley at Winter Sunrise"
     },
-    "descartados": [],
+    "descartados": [
+      {
+        "act": "North-Facing House Plan Following Hindu Vastu Guidelines",
+        "motivo": "El original está mal escrito y es confuso; además mezcla medidas de terreno y creencias religiosas sin datos suficientes para traducirlo con claridad."
+      },
+      {
+        "act": "Secondhand Item Resale Listing Builder (JSON)",
+        "motivo": "no ha pasado la comprobación: el prompt traducido es demasiado largo; habla de dinero o planes («precio»)"
+      },
+      {
+        "act": "Book Club Season Planner (YAML)",
+        "motivo": "no ha pasado la comprobación: el prompt traducido es demasiado largo; habla de dinero o planes («$»)"
+      },
+      {
+        "act": "Alpine Cable Car Scene Concept Brief Builder",
+        "motivo": "no ha pasado la comprobación: habla de dinero o planes («$»)"
+      }
+    ],
     "avisos": [
-      "Propuesta de truco de la gente: «Terrazas de arroz y aldea de casas sobre pilotes al amanecer»."
+      "Propuesta de truco de la gente: «Teleférico rojo sobre un valle nevado al amanecer»."
     ],
     "estado": "ok"
   },
@@ -450,16 +467,16 @@
     ]
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Terrazas de arroz y aldea de casas sobre pilotes al amanecer».",
-    "Truco descartado (Grok): La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). Todos los trucos requieren programar y usar la API, así que no hay ninguno honesto para gente normal..",
-    "Truco descartado (DeepSeek): La página es la documentación técnica del modelo DeepSeek-V3 en GitHub: arquitectura, benchmarks, descarga de pesos y despliegue local con frameworks. Todo está orientado a desarrolladores e infraestructura, no hay ninguna función práctica….",
-    "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para programadores (API, SDK, notebooks, MCP, RAG). No ofrece un truco claro y honesto que una persona normal pueda aplicar con la IA tal como se usa hoy..",
-    "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido útil (crear agentes, herramientas, MCP, intérprete de código) requiere programar en Python, instalar paquetes y configurar claves de API. No hay un truco honesto pa….",
-    "Truco descartado (Qwen): La página es un artículo técnico de investigación sobre un algoritmo de entrenamiento de modelos, dirigido a desarrolladores e investigadores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
-    "Truco descartado (Kimi): La página es un repositorio archivado y solo para desarrolladores: trata de instalar y migrar una herramienta de terminal, con comandos y configuración técnica. No hay un truco claro para gente normal..",
-    "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos de clave API. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy..",
-    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
-    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, no un truco práctico para gente normal que use ChatGPT..",
+    "Propuesta de truco de la gente: «Teleférico rojo sobre un valle nevado al amanecer».",
+    "Truco descartado (Grok): La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco claro para gente normal que no programe, y los ejemplos requieren clonar el repo y ejecutar código..",
+    "Truco descartado (DeepSeek): La página es la documentación técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks, descarga de pesos y despliegue local con frameworks como SGLang, vLLM o TensorRT-LLM. Todo lo aprovechable es para desarrolladores o….",
+    "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para programadores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son desc….",
+    "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido práctico requiere instalar paquetes, configurar claves de API, escribir código Python o desplegar modelos, así que no ofrece un truco honesto para gente normal..",
+    "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje (GSPO) dirigido a investigadores y desarrolladores. No describe ninguna función práctica que una persona normal pueda usar con la IA..",
+    "Truco descartado (Kimi): La página es un repositorio archivado y solo trata de migración, instalación y configuración técnica para desarrolladores; no ofrece un truco práctico para gente normal..",
+    "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos de clave API y Python. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy..",
+    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin funciones ni pasos que una persona normal pueda usar como truco práctico..",
+    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según políticas, dirigido a desarrolladores; no ofrece un truco práctico para gente normal que use ChatGPT..",
     "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para una persona normal sin perfil técnico..",
     "Ningún truco confirmado hoy."
   ],
@@ -469,6 +486,6 @@
     "fecha": "2026-12-05"
   },
   "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
-  "duracion_seg": 25,
+  "duracion_seg": 59,
   "estado": "ok"
 }
