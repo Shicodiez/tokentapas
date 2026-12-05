@@ -788,16 +788,306 @@
     "nombre": "Vigilante",
     "que": "Lee los registros de todos los agentes y escribe control/vigilante.json con los avisos urgentes e informativos, en lenguaje sencillo.",
     "estado": "ok",
-    "ultima": "2026-12-04T13:20",
-    "proxima": "2026-12-05T07:50",
-    "resumen": "Todo en orden. Hay 1 aviso informativo.",
+    "ultima": "2026-12-05T14:18",
+    "proxima": "2026-12-06T07:50",
+    "resumen": "Hay 91 avisos urgentes. Hay que mirarlo.",
     "avisos": [
       {
-        "fecha": "2026-12-04T13:20",
-        "nivel": "info",
-        "texto": "El Analista todavía no tiene ficha en el panel (es semanal).",
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "ficha de chatgpt (privacidad.puntos[2]): habla de pago («Free»). Hay que quitarlo antes de publicar.",
         "slug": null,
-        "tipo": "sin-ficha",
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "ficha de claude (privacidad.puntos[2]): habla de pago («Gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "ficha de claude (privacidad.puntos[3]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "ficha de deepseek (especialidades.puntos[1]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía ciencia-e-historia (por_que[0]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía ciencia-e-historia (por_que[1]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía ciencia-e-historia (por_que[2]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía ciencia-e-historia (por_que[3]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía ciencia-e-historia (por_que[4]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía ciencia-e-historia (resumen): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía crear-web-o-app (por_que[0]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía crear-web-o-app (por_que[1]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía crear-web-o-app (por_que[2]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía crear-web-o-app (por_que[3]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía crear-web-o-app (por_que[4]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía crear-web-o-app (resumen): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía dudas-del-dia-a-dia (por_que[0]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía dudas-del-dia-a-dia (por_que[1]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía dudas-del-dia-a-dia (por_que[2]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía dudas-del-dia-a-dia (por_que[3]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía dudas-del-dia-a-dia (por_que[4]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía dudas-del-dia-a-dia (resumen): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía entender-fotos-y-capturas (por_que[0]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía entender-fotos-y-capturas (por_que[1]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía entender-fotos-y-capturas (por_que[2]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía entender-fotos-y-capturas (por_que[3]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía entender-fotos-y-capturas (por_que[4]): habla de pago («pago»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía entender-fotos-y-capturas (resumen): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía escribir-correos-cartas-cv (por_que[0]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:18",
+        "nivel": "ojo",
+        "texto": "guía escribir-correos-cartas-cv (por_que[1]): habla de pago («gratis»). Hay que quitarlo antes de publicar.",
+        "slug": null,
+        "tipo": "pago",
         "confirmado": true,
         "fuente": null,
         "cita": null
