@@ -6,53 +6,6 @@
   "orden": 2,
   "descripcion": "Asistente de IA muy bueno escribiendo, con documentos largos y programando. Se puede ampliar con Skills y conectores.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://claude.com/pricing",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "Uso limitado cada 5 horas y cada semana"
-      },
-      {
-        "nombre": "Pro",
-        "precio_mes": 20,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "Pagando el año entero: 17 USD/mes (200 USD pagados por adelantado)"
-      },
-      {
-        "nombre": "Max",
-        "precio_mes": 100,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "Incluye 100 USD al mes en créditos de API"
-      },
-      {
-        "nombre": "Ultra",
-        "precio_mes": 200,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "Incluye 200 USD al mes en créditos de API"
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://claude.com/pricing",
-    "resumen": "Claude tiene un plan gratuito para todo el mundo, con límites de uso.",
-    "limites": [
-      "Uso limitado cada 5 horas y cada semana",
-      "Se puede usar en web, escritorio y móvil",
-      "Permite buscar en la web, crear archivos y ejecutar código",
-      "Memoria entre conversaciones",
-      "Proyectos: hasta 5 en el plan gratis"
-    ]
-  },
-  "ofertas": [],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://www.anthropic.com/legal/privacy",
@@ -65,7 +18,6 @@
       "Usa cookies y tecnologías similares para gestionar el servicio"
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://claude.com/product/overview",
@@ -75,16 +27,15 @@
       "Programar tareas para que se repitan solas"
     ]
   },
-  "precios_url": "https://claude.com/pricing",
   "modelos": {
-    "gratis": [
+    "mejor": [
       {
-        "nombre": "Claude Sonnet 5.5",
-        "id_lmarena": "Claude Sonnet 5.5",
-        "id_modelsdev": "anthropic/claude-sonnet-5-5",
-        "fuente": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
-        "nota": "Sonnet 5.5 está en el plan gratis (web y apps); Opus 5.5 es solo de pago.",
-        "fecha": "2026-09-30"
+        "nombre": "Claude Opus 5.5 (High)",
+        "id_lmarena": "Claude Opus 5.5 (High)",
+        "id_modelsdev": "anthropic/claude-opus-5-5",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ],
     "pago": [
@@ -93,16 +44,9 @@
         "id_lmarena": "Claude Opus 5.5 (High)",
         "id_modelsdev": "anthropic/claude-opus-5-5",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 1,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

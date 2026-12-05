@@ -2,21 +2,20 @@
   "tarea": "crear-imagenes",
   "titulo": "Crear imágenes",
   "descripcion": "Dibujos, ilustraciones y fotos inventadas a partir de una descripción.",
-  "fecha": "2026-12-04",
-  "fecha_datos": "2026-12-02",
+  "fecha": "2026-12-05",
+  "fecha_datos": "2026-12-04",
   "fuente_ranking": "lmarena",
-  "generado": "2026-12-04T15:22:22.528Z",
+  "generado": "2026-12-05T13:15:43.028Z",
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ],
-  "gratis": [],
-  "pagando": [
+  "ranking": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
@@ -29,11 +28,7 @@
       "fecha_datos": "2026-11-29",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "grok",
@@ -47,11 +42,7 @@
       "fecha_datos": "2026-11-29",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "gemini",
@@ -65,11 +56,7 @@
       "fecha_datos": "2026-11-29",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "qwen",
@@ -83,11 +70,65 @@
       "fecha_datos": "2026-11-29",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
+    }
+  ],
+  "pagando": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "empresa": "OpenAI",
+      "modelo": "GPT-Image-2.5 Sunburst",
+      "posicion": 1,
+      "nota": 1429.67,
+      "votos": 83564,
+      "categoria": "text_to_image:overall",
+      "fecha_datos": "2026-11-29",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "grok",
+      "nombre": "Grok",
+      "empresa": "xAI",
+      "modelo": "Grok Imagine Image 2.0",
+      "posicion": 8,
+      "nota": 1317.56,
+      "votos": 9912,
+      "categoria": "text_to_image:overall",
+      "fecha_datos": "2026-11-29",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "empresa": "Google",
+      "modelo": "Gemini Nano Banana 2.1",
+      "posicion": 9,
+      "nota": 1305.46,
+      "votos": 56387,
+      "categoria": "text_to_image:overall",
+      "fecha_datos": "2026-11-29",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "empresa": "Alibaba",
+      "modelo": "Qwen-Image-3.0-Pro",
+      "posicion": 16,
+      "nota": 1253.75,
+      "votos": 10930,
+      "categoria": "text_to_image:overall",
+      "fecha_datos": "2026-11-29",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
     }
   ],
   "apoyo_epoch": [],

@@ -6,26 +6,6 @@
   "orden": 9,
   "descripcion": "La IA de Alibaba, con modelos abiertos muy usados para programar y para instalar en tu ordenador.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://qwen.ai/",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "La web oficial dice que Qwen es gratis para todos."
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://qwen.ai/",
-    "resumen": "Qwen es un asistente de IA gratuito y abierto a todo el mundo, según su página oficial.",
-    "limites": []
-  },
-  "ofertas": [],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://qwen.ai/privacypolicy",
@@ -38,7 +18,6 @@
       "Puedes escribir a privacy@qwen.com para preguntas sobre tus datos."
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://qwen.ai/",
@@ -48,25 +27,26 @@
       "Crear webs describiendo lo que quieres"
     ]
   },
-  "precios_url": "https://qwen.ai/",
   "modelos": {
-    "gratis": [],
+    "mejor": [
+      {
+        "nombre": "Qwen3.8-Max",
+        "id_lmarena": "Qwen3.8-Max",
+        "id_modelsdev": "alibaba/qwen3.8-max",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
+      }
+    ],
     "pago": [
       {
         "nombre": "Qwen3.8-Max",
         "id_lmarena": "Qwen3.8-Max",
         "id_modelsdev": "alibaba/qwen3.8-max",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 0,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

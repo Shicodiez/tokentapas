@@ -2,16 +2,16 @@
   "tarea": "mates-y-deberes",
   "titulo": "Estudiar y hacer deberes de mates",
   "descripcion": "Problemas de matemáticas explicados paso a paso.",
-  "fecha": "2026-12-04",
-  "fecha_datos": "2026-12-02",
+  "fecha": "2026-12-05",
+  "fecha_datos": "2026-12-04",
   "fuente_ranking": "lmarena",
-  "generado": "2026-12-04T15:22:22.511Z",
+  "generado": "2026-12-05T13:15:43.022Z",
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {
@@ -22,24 +22,76 @@
       "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
     }
   ],
-  "gratis": [
+  "ranking": [
     {
-      "slug": "claude",
-      "nombre": "Claude",
-      "empresa": "Anthropic",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 21,
-      "nota": 1494.84,
-      "votos": 810,
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "empresa": "Google",
+      "modelo": "Gemini 4 Argon (High)",
+      "posicion": 1,
+      "nota": 1544.55,
+      "votos": 1486,
       "categoria": "text:math",
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": "Claude Sonnet 5.5",
-      "nota_plan": "Sonnet 5.5 está en el plan gratis (web y apps); Opus 5.5 es solo de pago.",
-      "fuente_plan": "https://www.notebookcheck.net/Claude-Sonnet-5-5-is-available-on-the-free-plan-unlike-Opus-5-5.1411941.0.html",
-      "fecha_plan": "2026-09-30"
+      "cita": null
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "empresa": "Anthropic",
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 3,
+      "nota": 1533.81,
+      "votos": 1124,
+      "categoria": "text:math",
+      "fecha_datos": "2026-11-22",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "empresa": "Alibaba",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 14,
+      "nota": 1505.51,
+      "votos": 2047,
+      "categoria": "text:math",
+      "fecha_datos": "2026-11-22",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "empresa": "Moonshot AI",
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 20,
+      "nota": 1494.94,
+      "votos": 2062,
+      "categoria": "text:math",
+      "fecha_datos": "2026-11-22",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "empresa": "OpenAI",
+      "modelo": "GPT-5.4 (High)",
+      "posicion": 26,
+      "nota": 1487.49,
+      "votos": 3346,
+      "categoria": "text:math",
+      "fecha_datos": "2026-11-22",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
     },
     {
       "slug": "deepseek",
@@ -53,83 +105,35 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": "DeepSeek V4.1 Flash",
-      "nota_plan": "La app y la web (gratis) usan V4.1 Flash, actualizado el 17 oct 2026 (versión 1017).",
-      "fuente_plan": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
-      "fecha_plan": "2026-10-17"
+      "cita": null
     },
     {
-      "slug": "kimi",
-      "nombre": "Kimi",
-      "empresa": "Moonshot AI",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 54,
-      "nota": 1466.23,
-      "votos": 330,
+      "slug": "grok",
+      "nombre": "Grok",
+      "empresa": "xAI",
+      "modelo": "Grok 4.5",
+      "posicion": 68,
+      "nota": 1457.14,
+      "votos": 1733,
       "categoria": "text:math",
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": "Kimi K3.1 Pro",
-      "nota_plan": "Modelo por defecto en la web y la app con cuenta gratis (plan Adagio), comprobado el 24 oct 2026.",
-      "fuente_plan": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
-      "fecha_plan": "2026-10-24"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "empresa": "OpenAI",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 67,
-      "nota": 1457.46,
-      "votos": 1894,
-      "categoria": "text:math",
-      "fecha_datos": "2026-11-22",
-      "licencia": "CC BY 4.0",
-      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": "GPT-5.6 Luna",
-      "nota_plan": "Anuncio oficial de OpenAI: modelo por defecto del plan gratis (y Go), con botón Think para pensar más.",
-      "fuente_plan": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
-      "fecha_plan": "2026-08-06"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "empresa": "Google",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 99,
-      "nota": 1433.8,
-      "votos": 1581,
-      "categoria": "text:math",
-      "fecha_datos": "2026-11-22",
-      "licencia": "CC BY 4.0",
-      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": "Gemini 3.5 Flash-Lite",
-      "nota_plan": "Ayuda de Google: sin plan va en Auto; la mayoría de preguntas usan Flash-Lite (las difíciles pueden ir a Flash o Pro).",
-      "fuente_plan": "https://support.google.com/gemini/answer/17004136",
-      "fecha_plan": "2026-10-09"
+      "cita": null
     },
     {
       "slug": "mistral",
       "nombre": "Mistral Vibe",
       "empresa": "Mistral AI",
-      "modelo": "Mistral Medium 3.5",
-      "posicion": 107,
-      "nota": 1431.58,
-      "votos": 563,
+      "modelo": "Mistral Large 4",
+      "posicion": 84,
+      "nota": 1444.65,
+      "votos": 531,
       "categoria": "text:math",
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": "Mistral Medium 3.5",
-      "nota_plan": "Medium 3.5 sustituye a Medium 3.1 en Le Chat; el plan gratis incluye sus últimos modelos con límites.",
-      "fuente_plan": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
-      "fecha_plan": "2026-04-30"
+      "cita": null
     }
   ],
   "pagando": [
@@ -145,11 +149,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "claude",
@@ -163,11 +163,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "qwen",
@@ -181,11 +177,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "kimi",
@@ -199,11 +191,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "chatgpt",
@@ -217,11 +205,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "deepseek",
@@ -235,11 +219,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "grok",
@@ -253,11 +233,7 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     },
     {
       "slug": "mistral",
@@ -271,36 +247,10 @@
       "fecha_datos": "2026-11-22",
       "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null,
-      "nombre_plan": null,
-      "nota_plan": "con el plan de pago normalmente tienes su mejor modelo",
-      "fuente_plan": null,
-      "fecha_plan": null
+      "cita": null
     }
   ],
   "apoyo_epoch": [
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "gpt-5.6-luna_max",
-      "benchmark": "otis_mock_aime_2024_2025",
-      "puntuacion": 0.9833,
-      "fecha": "2026-07-09",
-      "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "gratis"
-    },
-    {
-      "slug": "claude",
-      "nombre": "Claude",
-      "modelo": "claude-sonnet-5-5_max",
-      "benchmark": "otis_mock_aime_2024_2025",
-      "puntuacion": 1,
-      "fecha": "2026-09-28",
-      "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "gratis"
-    },
     {
       "slug": "claude",
       "nombre": "Claude",
@@ -309,8 +259,7 @@
       "puntuacion": 1,
       "fecha": "2026-09-01",
       "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "pago"
+      "fuente": "https://epoch.ai/data"
     },
     {
       "slug": "gemini",
@@ -320,8 +269,7 @@
       "puntuacion": 1,
       "fecha": "2026-10-13",
       "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "pago"
+      "fuente": "https://epoch.ai/data"
     },
     {
       "slug": "grok",
@@ -331,19 +279,7 @@
       "puntuacion": 0.9778,
       "fecha": "2026-07-08",
       "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "pago"
-    },
-    {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "deepseek-v4.1-flash_max",
-      "benchmark": "otis_mock_aime_2024_2025",
-      "puntuacion": 0.9833,
-      "fecha": "2026-09-09",
-      "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "gratis"
+      "fuente": "https://epoch.ai/data"
     },
     {
       "slug": "qwen",
@@ -353,8 +289,7 @@
       "puntuacion": 0.9944,
       "fecha": "2026-08-02",
       "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "pago"
+      "fuente": "https://epoch.ai/data"
     },
     {
       "slug": "kimi",
@@ -364,8 +299,7 @@
       "puntuacion": 0.9722,
       "fecha": "2026-07-16",
       "licencia": "CC BY 4.0",
-      "fuente": "https://epoch.ai/data",
-      "plan": "pago"
+      "fuente": "https://epoch.ai/data"
     }
   ],
   "aviso": null

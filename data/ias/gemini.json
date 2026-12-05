@@ -6,50 +6,6 @@
   "orden": 3,
   "descripcion": "La IA de Google, integrada con Gmail, Drive y el resto de servicios de Google.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://gemini.google/subscriptions/",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "Incluye 15 GB de almacenamiento en la nube"
-      },
-      {
-        "nombre": "Google AI Plus",
-        "precio_mes": 4.99,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Incluye 400 GB de almacenamiento y el doble de uso que el plan Free"
-      },
-      {
-        "nombre": "Google AI Pro",
-        "precio_mes": 19.99,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Incluye 5 TB de almacenamiento, YouTube Premium Lite y otros extras"
-      },
-      {
-        "nombre": "Google AI Ultra",
-        "precio_mes": 99.99,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Hay otra opción de 199.99 $/mes con más límites de uso"
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://gemini.google/subscriptions/",
-    "resumen": "Gemini tiene un plan Free que se usa con una cuenta de Google y no cuesta nada.",
-    "limites": [
-      "Incluye 15 GB de almacenamiento en la nube",
-      "Los planes de pago dan más límites de uso que el plan Free"
-    ]
-  },
-  "ofertas": [],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
@@ -60,7 +16,6 @@
       "Puedes pedir la eliminación de contenido y exportar tu información"
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://gemini.google/about/",
@@ -70,16 +25,15 @@
       "Hablar y escribir en el mismo chat"
     ]
   },
-  "precios_url": "https://gemini.google/subscriptions/",
   "modelos": {
-    "gratis": [
+    "mejor": [
       {
-        "nombre": "Gemini 3.5 Flash-Lite",
-        "id_lmarena": "Gemini 3.5 Flash-Lite",
-        "id_modelsdev": "google/gemini-3.5-flash-lite",
-        "fuente": "https://support.google.com/gemini/answer/17004136",
-        "nota": "Ayuda de Google: sin plan va en Auto; la mayoría de preguntas usan Flash-Lite (las difíciles pueden ir a Flash o Pro).",
-        "fecha": "2026-10-09"
+        "nombre": "Gemini 4 Carbon (High)",
+        "id_lmarena": "Gemini 4 Carbon (High)",
+        "id_modelsdev": "google/gemini-4-carbon",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ],
     "pago": [
@@ -88,16 +42,9 @@
         "id_lmarena": "Gemini 4 Carbon (High)",
         "id_modelsdev": "google/gemini-4-carbon",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 1,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

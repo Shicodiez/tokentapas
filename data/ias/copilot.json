@@ -6,51 +6,6 @@
   "orden": 4,
   "descripcion": "La IA de Microsoft, integrada en Windows, Edge y Microsoft 365 (Word, Excel…).",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.microsoft.com/es-es/microsoft-copilot",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "Copilot Chat es gratis con una cuenta de Microsoft."
-      },
-      {
-        "nombre": "Copilot para particulares (Microsoft 365 Personal)",
-        "precio_mes": 10,
-        "moneda": "EUR",
-        "impuestos_incluidos": null,
-        "nota": "Precio de oferta por tiempo limitado: 7,00 € al mes. Incluye aplicaciones de productividad y almacenamiento en la nube."
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://copilot.microsoft.com",
-    "resumen": "Copilot se puede usar gratis si inicias sesión con una cuenta de Microsoft.",
-    "limites": [
-      "Algunas funciones avanzadas de Copilot requieren una suscripción de Microsoft 365.",
-      "La versión gratuita tiene límites de uso menores que los planes de pago."
-    ]
-  },
-  "ofertas": [
-    {
-      "titulo": "Ahorra un 30 % en Microsoft 365 Premium",
-      "detalle": "Microsoft 365 Premium por 15,00 € el primer mes (precio normal 22,00 €).",
-      "hasta": null,
-      "enlace": "https://www.microsoft.com/es-es/store/b/copilotpro",
-      "afiliado": false
-    },
-    {
-      "titulo": "Oferta en Microsoft 365 Personal",
-      "detalle": "Microsoft 365 Personal por 69,00 € el primer año (precio normal 99,00 €).",
-      "hasta": null,
-      "enlace": "https://www.microsoft.com/es-es/microsoft-365/buy/compare-all-microsoft-365-products",
-      "afiliado": false
-    }
-  ],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://privacy.microsoft.com/es-es/privacystatement",
@@ -61,7 +16,6 @@
       "Microsoft cumple con los marcos de privacidad de datos UE-EE.UU. y Suiza-EE.UU."
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://www.microsoft.com/en-us/microsoft-copilot",
@@ -71,16 +25,8 @@
       "Usar Copilot en ordenador, móvil y web"
     ]
   },
-  "precios_url": "https://www.microsoft.com/en-us/microsoft-copilot",
   "modelos": {
-    "gratis": [],
+    "mejor": [],
     "pago": []
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 0,
-    "pago_confirmados": 0,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

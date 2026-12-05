@@ -54,10 +54,10 @@
     "id": "verificador",
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
-    "estado": "fallo",
-    "ultima": "2026-12-05T10:51",
+    "estado": "ok",
+    "ultima": "2026-12-05T14:15",
     "proxima": "2026-12-06T06:25",
-    "resumen": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
+    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:09",
@@ -291,6 +291,16 @@
       },
       {
         "fecha": "2026-12-05T10:51",
+        "nivel": "ojo",
+        "texto": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
+        "slug": null,
+        "tipo": "build",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:15",
         "nivel": "info",
         "texto": "LMArena cambió 1 de 4738 filas mientras se comprobaba; se publica la descarga nueva.",
         "slug": null,
@@ -300,7 +310,7 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-05T10:51",
+        "fecha": "2026-12-05T14:15",
         "nivel": "info",
         "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "chatgpt",
@@ -310,7 +320,7 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-05T10:51",
+        "fecha": "2026-12-05T14:15",
         "nivel": "info",
         "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "deepseek",
@@ -320,23 +330,13 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-05T10:51",
+        "fecha": "2026-12-05T14:15",
         "nivel": "info",
         "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "grok",
         "tipo": "modelo",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-05T10:51",
-        "nivel": "ojo",
-        "texto": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
-        "slug": null,
-        "tipo": "build",
-        "confirmado": false,
-        "fuente": null,
         "cita": null
       }
     ]

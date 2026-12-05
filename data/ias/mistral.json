@@ -7,55 +7,6 @@
   "orden": 7,
   "descripcion": "La IA europea, de una empresa francesa. Su asistente se llama Vibe.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://mistral.ai/pricing",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "Acceso limitado a Vibe: mensajes y búsquedas web limitadas, sesiones de código limitadas, generación y edición de imágenes básicas y más de 100 conectores."
-      },
-      {
-        "nombre": "Pro",
-        "precio_mes": 14.99,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "Precio sin impuestos. Los estudiantes verificados pueden tener un precio especial."
-      },
-      {
-        "nombre": "Team",
-        "precio_mes": 24.99,
-        "moneda": "USD",
-        "impuestos_incluidos": false,
-        "nota": "Precio por usuario y mes, sin impuestos. Incluye hasta 30 GB de almacenamiento por usuario, verificación de dominio y exportación de datos."
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://mistral.ai/pricing",
-    "resumen": "Mistral tiene un plan gratuito para usar Vibe con límites. Sirve para empezar, pero tiene menos mensajes, menos búsquedas web y menos sesiones de código que los planes de pago.",
-    "limites": [
-      "Mensajes y búsquedas web limitados.",
-      "Sesiones de código limitadas.",
-      "Generación y edición de imágenes básicas.",
-      "Bibliotecas y subida de documentos limitadas.",
-      "Programación de tareas hasta 5.",
-      "Generación de imágenes hasta 40 veces lo del plan gratuito en los planes de pago."
-    ]
-  },
-  "ofertas": [
-    {
-      "titulo": "Precio especial para estudiantes",
-      "detalle": "Los estudiantes verificados pueden conseguir Mistral Pro por 5,99 $ al mes en lugar de 14,99 $.",
-      "hasta": null,
-      "enlace": "https://mistral.ai/pricing",
-      "afiliado": false
-    }
-  ],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://legal.mistral.ai/terms/privacy-policy",
@@ -68,7 +19,6 @@
       "La política no dice claramente si se entrenan los modelos con tus conversaciones ni si se puede desactivar ese entrenamiento."
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://mistral.ai/products/le-chat",
@@ -78,16 +28,15 @@
       "Conectar con más de 100 herramientas"
     ]
   },
-  "precios_url": "https://mistral.ai/pricing",
   "modelos": {
-    "gratis": [
+    "mejor": [
       {
-        "nombre": "Mistral Medium 3.5",
-        "id_lmarena": "Mistral Medium 3.5",
-        "id_modelsdev": "mistral/mistral-medium-2604",
-        "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
-        "nota": "Medium 3.5 sustituye a Medium 3.1 en Le Chat; el plan gratis incluye sus últimos modelos con límites.",
-        "fecha": "2026-04-30"
+        "nombre": "Mistral Large 3",
+        "id_lmarena": "Mistral Large 3",
+        "id_modelsdev": "mistral/mistral-large-2512",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ],
     "pago": [
@@ -96,16 +45,9 @@
         "id_lmarena": "Mistral Large 3",
         "id_modelsdev": "mistral/mistral-large-2512",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 1,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

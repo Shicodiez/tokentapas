@@ -6,61 +6,6 @@
   "orden": 10,
   "descripcion": "IA china de Moonshot AI, conocida por manejar textos muy largos y por sus agentes.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.kimi.ai/membership/pricing",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null
-      },
-      {
-        "nombre": "Plus",
-        "precio_mes": 19,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Pagando el año entero: 180 USD al año (15 USD/mes equivalente)"
-      },
-      {
-        "nombre": "Pro",
-        "precio_mes": 39,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Pagando el año entero: 372 USD al año (31 USD/mes equivalente)"
-      },
-      {
-        "nombre": "Max",
-        "precio_mes": 99,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Pagando el año entero: 948 USD al año (79 USD/mes equivalente)"
-      },
-      {
-        "nombre": "Ultra",
-        "precio_mes": 199,
-        "moneda": "USD",
-        "impuestos_incluidos": null,
-        "nota": "Pagando el año entero: 1.908 USD al año (159 USD/mes equivalente)"
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.kimi.ai/membership/pricing",
-    "resumen": "Tiene un plan Gratis sin coste.",
-    "limites": []
-  },
-  "ofertas": [
-    {
-      "titulo": "Ahorra hasta 480 $ al año pagando el año entero",
-      "detalle": "La página anuncia que pagando el año entero puedes ahorrar hasta 480 $ al año.",
-      "hasta": null,
-      "enlace": "https://www.kimi.ai/membership/pricing",
-      "afiliado": false
-    }
-  ],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
@@ -73,7 +18,6 @@
       "Usa cookies; algunas necesitan tu consentimiento"
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://www.moonshot.ai/",
@@ -83,16 +27,15 @@
       "Investigar temas financieros complejos"
     ]
   },
-  "precios_url": "https://www.kimi.com/",
   "modelos": {
-    "gratis": [
+    "mejor": [
       {
-        "nombre": "Kimi K3.1 Pro",
-        "id_lmarena": "Kimi K3.1 Pro",
-        "id_modelsdev": null,
-        "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
-        "nota": "Modelo por defecto en la web y la app con cuenta gratis (plan Adagio), comprobado el 24 oct 2026.",
-        "fecha": "2026-10-24"
+        "nombre": "Kimi K3 (Max)",
+        "id_lmarena": "Kimi K3 (Max)",
+        "id_modelsdev": "moonshotai/kimi-k3",
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ],
     "pago": [
@@ -101,16 +44,9 @@
         "id_lmarena": "Kimi K3 (Max)",
         "id_modelsdev": "moonshotai/kimi-k3",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 1,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

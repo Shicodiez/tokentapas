@@ -1,10 +1,11 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-05T09:51:38.787Z",
+  "fecha": "2026-12-05T13:15:44.416Z",
   "fecha_dia": "2026-12-05",
-  "estado": "fallo",
-  "resumen": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
+  "modo": "programado (tras el Explorador)",
+  "estado": "ok",
+  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
       "estado": "ok",
@@ -42,13 +43,87 @@
     "mistral: 1",
     "qwen: 1"
   ],
+  "resultados": [
+    {
+      "tarea": "dudas-del-dia-a-dia",
+      "ranking": 8
+    },
+    {
+      "tarea": "escribir-correos-cartas-cv",
+      "ranking": 8
+    },
+    {
+      "tarea": "escritura-creativa",
+      "ranking": 8
+    },
+    {
+      "tarea": "mates-y-deberes",
+      "ranking": 8
+    },
+    {
+      "tarea": "ciencia-e-historia",
+      "ranking": 8
+    },
+    {
+      "tarea": "programar",
+      "ranking": 8
+    },
+    {
+      "tarea": "crear-web-o-app",
+      "ranking": 8
+    },
+    {
+      "tarea": "crear-imagenes",
+      "ranking": 4
+    },
+    {
+      "tarea": "retocar-fotos",
+      "ranking": 4
+    },
+    {
+      "tarea": "crear-videos",
+      "ranking": 4
+    },
+    {
+      "tarea": "leer-pdfs-y-documentos",
+      "ranking": 6
+    },
+    {
+      "tarea": "entender-fotos-y-capturas",
+      "ranking": 8
+    },
+    {
+      "tarea": "buscar-en-internet",
+      "ranking": 5
+    },
+    {
+      "tarea": "traducir-e-idiomas",
+      "ranking": 8
+    },
+    {
+      "tarea": "trabajo-y-negocio",
+      "ranking": 8
+    },
+    {
+      "tarea": "papeles-y-tramites",
+      "ranking": 8
+    },
+    {
+      "tarea": "temas-de-salud",
+      "ranking": 8
+    },
+    {
+      "tarea": "ocio-deportes-cine-musica",
+      "ranking": 8
+    }
+  ],
   "build": {
-    "ok": false,
-    "error": "m   \u001b[34m├─\u001b[39m \u001b[2m/escuela/index.html\u001b[22m \u001b[2m(+2ms)\u001b[22m \n\u001b[2m09:51:38\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/fuentes/index.html\u001b[22m \u001b[2m(+3ms)\u001b[22m \n\u001b[2m09:51:38\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/guias/index.html\u001b[22m \u001b[2m(+1ms)\u001b[22m \n\u001b[2m09:51:38\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/ia/chatgpt/index.html\u001b[22m\n\u001b[31m\u001b[1m09:51:38\u001b[22m [ERROR]\u001b[39m TypeError: Cannot read properties of undefined (reading 'actualizado')\n    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at [slug] (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/astro-component_DUvAo6XK.mjs:15:10)\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderToString (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2519:31)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at handlePages (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:3865:22)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async handleMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4869:18)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\n    at async BuildApp.render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6685:69)\n\u001b[31m\u001b[1m09:51:38\u001b[22m [ERROR] [build]\u001b[39m Caught error rendering /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m"
+    "ok": true,
+    "error": null
   },
   "avisos": [
     {
-      "fecha": "2026-12-05T10:51",
+      "fecha": "2026-12-05T14:15",
       "nivel": "info",
       "texto": "LMArena cambió 1 de 4738 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
@@ -58,7 +133,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-05T10:51",
+      "fecha": "2026-12-05T14:15",
       "nivel": "info",
       "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "chatgpt",
@@ -68,7 +143,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-05T10:51",
+      "fecha": "2026-12-05T14:15",
       "nivel": "info",
       "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
@@ -78,23 +153,13 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-05T10:51",
+      "fecha": "2026-12-05T14:15",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
       "tipo": "modelo",
       "confirmado": false,
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-05T10:51",
-      "nivel": "ojo",
-      "texto": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
-      "slug": null,
-      "tipo": "build",
-      "confirmado": false,
-      "fuente": null,
       "cita": null
     }
   ],

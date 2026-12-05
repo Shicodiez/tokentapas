@@ -6,26 +6,6 @@
   "orden": 6,
   "descripcion": "IA china muy potente y barata, con modelos abiertos que también se pueden usar en tu ordenador.",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.deepseek.com/en/download/",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "La app oficial es gratis."
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.deepseek.com/en/download/",
-    "resumen": "La app oficial de DeepSeek es gratis: puedes hablar con sus modelos de IA sin pagar.",
-    "limites": []
-  },
-  "ofertas": [],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
@@ -38,7 +18,6 @@
       "No se menciona el cumplimiento del RGPD europeo."
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://www.deepseek.com/en/download/",
@@ -48,16 +27,15 @@
       "Aprender, crear y resolver tareas"
     ]
   },
-  "precios_url": "https://www.deepseek.com/",
   "modelos": {
-    "gratis": [
+    "mejor": [
       {
-        "nombre": "DeepSeek V4.1 Flash",
-        "id_lmarena": "DeepSeek-V4.1-Flash",
+        "nombre": "DeepSeek-V4.1-Flash-20260910 (Max)",
+        "id_lmarena": "DeepSeek-V4.1-Flash-20260910 (Max)",
         "id_modelsdev": null,
-        "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
-        "nota": "La app y la web (gratis) usan V4.1 Flash, actualizado el 17 oct 2026 (versión 1017).",
-        "fecha": "2026-10-17"
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ],
     "pago": [
@@ -66,16 +44,9 @@
         "id_lmarena": "DeepSeek-V4.1-Flash-20260910 (Max)",
         "id_modelsdev": null,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 1,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }

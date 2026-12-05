@@ -6,62 +6,6 @@
   "orden": 5,
   "descripcion": "La IA de xAI, la empresa de inteligencia artificial que ahora es de SpaceX. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
   "verificado": true,
-  "precios": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://x.ai/pricing",
-    "planes": [
-      {
-        "nombre": "Gratis",
-        "precio_mes": 0,
-        "moneda": null,
-        "impuestos_incluidos": null,
-        "nota": "Uso limitado de la IA y funciones básicas de X."
-      },
-      {
-        "nombre": "Plus",
-        "precio_mes": 8,
-        "moneda": "USD",
-        "impuestos_incluidos": false
-      },
-      {
-        "nombre": "Premium",
-        "precio_mes": 30,
-        "moneda": "USD",
-        "impuestos_incluidos": false
-      },
-      {
-        "nombre": "Super",
-        "precio_mes": 100,
-        "moneda": "USD",
-        "impuestos_incluidos": false
-      },
-      {
-        "nombre": "Ultra",
-        "precio_mes": 200,
-        "moneda": "USD",
-        "impuestos_incluidos": false
-      }
-    ]
-  },
-  "plan_gratis": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://x.ai/pricing",
-    "resumen": "Grok tiene un plan gratuito con uso limitado de la IA y funciones básicas de X.",
-    "limites": [
-      "Peticiones de chat limitadas",
-      "Peticiones limitadas del agente Grok Build",
-      "Puedes publicar, responder y seguir en X"
-    ]
-  },
-  "ofertas": [
-    {
-      "titulo": "Black Friday: paga 1 mes y llévate 1 gratis",
-      "detalle": "En la página de planes de Grok aparece una oferta de Black Friday: pagas un mes y te dan otro gratis. También el plan Premium muestra un precio de oferta de 30 $ por 2 meses y después 30 $ al mes.",
-      "hasta": null,
-      "enlace": "https://grok.com/plans",
-      "afiliado": false
-    }
-  ],
   "privacidad": {
     "actualizado": "2026-12-01",
     "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
@@ -74,7 +18,6 @@
       "Puedes reclamar ante una autoridad de protección de datos"
     ]
   },
-  "historico_precios": [],
   "especialidades": {
     "actualizado": "2026-12-01",
     "fuente": "https://x.ai/grok",
@@ -84,25 +27,26 @@
       "Crear y editar imágenes y vídeo"
     ]
   },
-  "precios_url": "https://x.ai/pricing",
   "modelos": {
-    "gratis": [],
+    "mejor": [
+      {
+        "nombre": "Grok 4.20 Beta (Reasoning, 0309)",
+        "id_lmarena": "Grok 4.20 Beta (Reasoning, 0309)",
+        "id_modelsdev": null,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
+      }
+    ],
     "pago": [
       {
         "nombre": "Grok 4.20 Beta (Reasoning, 0309)",
         "id_lmarena": "Grok 4.20 Beta (Reasoning, 0309)",
         "id_modelsdev": null,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "nota": "con el plan de pago normalmente tienes su mejor modelo",
-        "fecha": "2026-12-02"
+        "licencia": "CC BY 4.0",
+        "fecha": "2026-12-04"
       }
     ]
-  },
-  "modelos_meta": {
-    "actualizado": "2026-12-04",
-    "automatico": true,
-    "gratis_confirmados": 0,
-    "pago_confirmados": 1,
-    "fuente_gratis": "data/modelos-gratis.json"
   }
 }
