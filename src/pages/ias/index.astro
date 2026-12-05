@@ -1,17 +1,17 @@
 ---
-// La carta (nuevo rumbo, 1 dic 2026): sin precios. Cada IA con el modelo que da gratis (si está confirmado).
+// La carta (4 dic 2026, web sin nada de pago): cada IA con su mejor modelo de ahora (si está confirmado).
 import Base from '../../layouts/Base.astro';
-import { ias, detras } from '../../lib/data';
+import { ias, mejorModelo } from '../../lib/data';
 // La descripción sale de los datos, para que no se quede desfasada si cambia una IA o su nombre.
 const nombres = ias.map((i) => i.nombre);
 const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
 ---
-<Base titulo={`La carta: las ${ias.length} IAs que más se usan, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué modelo hay detrás del plan gratis y del de pago, y para qué tareas va mejor.`}>
+<Base titulo={`La carta: las ${ias.length} IAs que más se usan, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.`}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Las que más se piden</p>
       <h1>La carta</h1>
-      <p class="intro">Las {ias.length} IAs que más se usan. Toca cualquiera para ver qué puede hacer, qué IA lleva dentro con lo gratis y pagando, y para qué tareas va mejor.</p>
+      <p class="intro">Las {ias.length} IAs que más se usan. Toca cualquiera para ver qué puede hacer, qué IA lleva dentro y para qué tareas va mejor.</p>
       <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a></p>
     </div>
   </section>
@@ -21,12 +21,12 @@ const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1
     <h2 id="t-fichas">Todas las fichas</h2>
     <ul class="fichas">
       {ias.map((ia) => {
-        const g = detras(ia).gratis;
+        const m = mejorModelo(ia);
         return (
           <li><a href={`/ia/${ia.slug}/`}>
             <span class="f-nombre">{ia.nombre}</span>
             <span class="f-empresa">De {ia.empresa}</span>
-            {g ? <span class="f-precio gratis">Gratis: {g.nombre}</span> : <span class="f-precio ver">Ver la ficha</span>}
+            {m ? <span class="f-precio modelo">Lleva {m.nombre}</span> : <span class="f-precio ver">Ver la ficha</span>}
           </a></li>
         );
       })}

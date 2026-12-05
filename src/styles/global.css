@@ -294,7 +294,6 @@ td.num,th.num{text-align:right}
 .fichas .f-nombre{font-family:var(--titulos);font-weight:800;font-size:1.35rem;line-height:1.1}
 .fichas .f-empresa{color:var(--gris);font-size:.92rem}
 .fichas .f-precio{margin-top:auto;padding-top:8px;font-family:var(--mano);font-weight:700;font-size:1.2rem;color:var(--ambar)}
-.fichas .f-precio.gratis{color:var(--oliva-claro)}
 .fichas .f-precio.ver{color:var(--gris);font-family:var(--texto);font-weight:400;font-size:.95rem}
 @media (prefers-reduced-motion:no-preference){.fichas a{transition:transform .15s,border-color .15s}}
 
@@ -361,7 +360,7 @@ td.num,th.num{text-align:right}
 .raciones-sigue{padding-top:22px}
 
 /* Ficha: «Qué IA hay detrás» y puestos por tarea (nuevo rumbo, 1 dic 2026) */
-.detras .res-col{margin-top:12px}
+.detras .res-unica{margin-top:12px}
 .detras-modelo{margin:4px 0 0;display:flex;flex-direction:column;gap:2px}
 .detras-modelo .nombre{font-size:1.45rem;font-weight:700}
 .detras-fuente{font-family:var(--texto);font-size:.88rem;color:var(--gris);line-height:1.35}
@@ -372,8 +371,7 @@ td.num,th.num{text-align:right}
 .puestos a:hover{border-color:var(--ambar)}
 .p-tarea{font-weight:700}
 .p-num{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem;font-weight:700}
-.p-gratis,.p-pago{padding:2px 10px;border-radius:999px}
-.p-gratis{background:var(--oliva);color:#FFF4E6}.p-pago{background:var(--cobre);color:var(--barra)}
+.p-puesto{padding:2px 10px;border-radius:999px;background:var(--cobre);color:var(--barra)}
 
 /* Fuentes y licencias, y «Las más usadas» (nuevo rumbo, 1 dic 2026) */
 .cita-fuente{font-family:ui-monospace,monospace;font-size:.85rem;background:rgba(245,233,216,.06);padding:8px 10px;border-radius:8px}

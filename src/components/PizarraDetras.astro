@@ -1,32 +1,26 @@
 ---
-// Pizarra «Qué IA hay detrás» de la ficha de cada IA (nuevo rumbo, 1 dic 2026).
-// Gratis: data/modelos-gratis.json o `modelos.gratis` de la ficha. Pagando: `modelos.pago` (mejor modelo de la compañía en LMArena).
-import { detras, fechaCorta, dominio, NOTA_PAGO, type IA } from '../lib/data';
+// Pizarra «Qué IA hay detrás» de la ficha de cada IA (4 dic 2026: web sin nada de pago).
+// Un solo dato: el mejor modelo actual de la compañía en LMArena (`modelos.mejor`; transición: `modelos.pago`).
+import { mejorModelo, fechaCorta, dominio, type IA } from '../lib/data';
 interface Props { ia: IA }
 const { ia } = Astro.props;
-const { gratis, pago } = detras(ia);
-const filas = [
-  { clave: 'gratis', titulo: 'Gratis', m: gratis, vacio: 'Por confirmar: todavía no hay un anuncio claro de qué modelo da sin pagar.' },
-  { clave: 'pagando', titulo: 'Pagando', m: pago, vacio: 'Por confirmar.' },
-];
+const m = mejorModelo(ia);
 ---
 <div class="tabla pequena">
   <div class="pizarra resultados detras">
     <h2 class="brillo">Qué IA hay detrás</h2>
-    <p class="sub">El modelo que usa {ia.nombre} según el plan</p>
-    {filas.map(({ clave, titulo, m, vacio }) => (
-      <div class={`res-col ${clave}`}>
-        <h3>{titulo}</h3>
-        {m ? (
-          <p class="detras-modelo">
-            <span class="nombre">{m.nombre}</span>
-            <span class="detras-fuente">
-              {clave === 'pagando' ? NOTA_PAGO : m.nota}
-              {m.fuente && <> Fuente: <a href={m.fuente} rel="noopener nofollow" target="_blank">{/lmarena/i.test(m.fuente) ? 'LMArena' : dominio(m.fuente)}</a>{m.fecha && <>, {fechaCorta(m.fecha)}</>}.</>}
-            </span>
-          </p>
-        ) : <p class="res-vacio">{vacio}</p>}
-      </div>
-    ))}
+    <p class="sub">El mejor modelo de {ia.empresa} ahora mismo</p>
+    <div class="res-unica">
+      {m ? (
+        <p class="detras-modelo">
+          <span class="nombre">{m.nombre}</span>
+          <span class="detras-fuente">
+            Según el ranking público de{' '}
+            {m.fuente ? <a href={m.fuente} rel="noopener nofollow" target="_blank">{/lmarena|huggingface/i.test(m.fuente) ? 'LMArena' : dominio(m.fuente)}</a> : 'LMArena'}
+            {m.fecha && <>, datos del {fechaCorta(m.fecha)}</>}. La app puede usar otro modelo según lo que le pidas; mira su ayuda.
+          </span>
+        </p>
+      ) : <p class="res-vacio">Por confirmar: todavía no sale en los rankings públicos.</p>}
+    </div>
   </div>
 </div>

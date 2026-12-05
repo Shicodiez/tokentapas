@@ -2,21 +2,26 @@
 import Base from '../../layouts/Base.astro';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { ias, novedades, fecha, fechaCorta, preciosUrl, puestosDe, detras, dominio, tareas, resultadoDe, type IA } from '../../lib/data';
+import { ias, novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, tareas, resultadoDe, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
 }
 const { ia } = Astro.props as { ia: IA };
 const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
 const antes = ia.antes_se_llamaba ? ` (antes ${ia.antes_se_llamaba})` : '';
-const desc = `Qué puede hacer ${ia.nombre}${antes}, qué IA hay detrás del plan gratis y del de pago, y para qué tareas va mejor según rankings públicos.`;
-// Nuevo rumbo (1 dic 2026): sin cifras de precios. Fecha más reciente de algo comprobado en la ficha (para la chapa de arriba).
-const { gratis: mGratis, pago: mPago } = detras(ia);
-const revisado = [ia.plan_gratis.actualizado, ia.privacidad.actualizado, ia.especialidades?.actualizado, mGratis?.fecha, mPago?.fecha]
+const desc = `Qué puede hacer ${ia.nombre}${antes}, qué IA lleva dentro y para qué tareas va mejor según rankings públicos.`;
+// Web sin nada de pago (4 dic 2026): ni precios, ni planes, ni «lo que da gratis». Fecha más reciente de algo comprobado (chapa de arriba).
+const mejor = mejorModelo(ia);
+// Por seguridad, ningún texto de los datos que hable de pago llega a la página.
+const limpio = (xs: string[] = []) => xs.filter((x) => !hablaDePago(x));
+const descripcion = hablaDePago(ia.descripcion) ? null : ia.descripcion;
+const especialidades = limpio(ia.especialidades?.puntos);
+const privResumen = hablaDePago(ia.privacidad.resumen) ? null : ia.privacidad.resumen;
+const privPuntos = limpio(ia.privacidad.puntos);
+const revisado = [ia.privacidad.actualizado, ia.especialidades?.actualizado, mejor?.fecha]
   .filter(Boolean).sort().pop() as string | undefined;
 const puestos = puestosDe(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
-const urlPrecios = preciosUrl(ia);
 ---
 <Base titulo={`${ia.nombre}: qué puede hacer y qué IA hay detrás`} descripcion={desc}>
   <article>
@@ -31,9 +36,9 @@ const urlPrecios = preciosUrl(ia);
             {ia.antes_se_llamaba && <li class="ambar">Antes se llamaba {ia.antes_se_llamaba}</li>}
             {revisado ? <li class="ok">Revisado el {fechaCorta(revisado)}</li> : <li class="revision">Datos en revisión</li>}
           </ul>
-          <p>{ia.descripcion}</p>
+          {descripcion && <p>{descripcion}</p>}
           <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA a partir de fuentes públicas." />
-          <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a> <a class="boton secundario" href={urlPrecios} rel="noopener nofollow" target="_blank">Ver sus precios oficiales</a></p>
+          <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a></p>
         </div>
         <div class="ficha-precio"><PizarraDetras ia={ia} /></div>
       </div>
@@ -41,11 +46,11 @@ const urlPrecios = preciosUrl(ia);
     <div class="led" aria-hidden="true"></div>
 
     <div class="envoltorio raciones">
-      {ia.especialidades && ia.especialidades.puntos.length > 0 && (
+      {ia.especialidades && especialidades.length > 0 && (
         <section class="racion ancha" aria-labelledby="t-destaca">
           <span class="rotulo">La especialidad</span>
           <h2 id="t-destaca">Para qué destaca, según su web</h2>
-          <ul>{ia.especialidades.puntos.map((x) => <li>{x}</li>)}</ul>
+          <ul>{especialidades.map((x) => <li>{x}</li>)}</ul>
           <p class="fuente">Es lo que dice {ia.empresa} de su propia IA{ia.especialidades.actualizado && <>, mirado el {fecha(ia.especialidades.actualizado)}</>}{ia.especialidades.fuente && <> en <a href={ia.especialidades.fuente} rel="noopener nofollow">su web</a></>}.</p>
         </section>
       )}
@@ -57,7 +62,7 @@ const urlPrecios = preciosUrl(ia);
           <ul class="puestos">{puestos.map(({ t, f }) => (
             <li><a href={`/que-ia-uso/${t.slug}/`}>
               <span class="p-tarea">{t.titulo}</span>
-              <span class="p-num"><span class="p-pago">Puesto {f.posicion}.º</span></span>
+              <span class="p-num"><span class="p-puesto">Puesto {f.posicion}.º</span></span>
             </a></li>
           ))}</ul>
         ) : <p class="vacio-racion">{hayResultados
@@ -66,27 +71,11 @@ const urlPrecios = preciosUrl(ia);
         <p class="fuente">Puesto de su mejor modelo en los rankings públicos de LMArena (licencia CC BY 4.0). LMArena suele puntuar la versión de cada modelo que más «piensa». Datos adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>. <a href="/que-ia-uso/">Ver todas las tareas</a></p>
       </section>
 
-      <section class:list={['racion', { ancha: !ia.plan_gratis.resumen }]} aria-labelledby="t-cuesta">
-        <span class="rotulo">La cuenta</span>
-        <h2 id="t-cuesta">Cuánto cuesta</h2>
-        <p>Los precios cambian a menudo y dependen de tu país, así que no los copiamos: míralos en la página oficial de {ia.empresa}, que siempre está al día.</p>
-        <p><a class="boton" href={urlPrecios} rel="noopener nofollow" target="_blank">Ver los precios en {dominio(urlPrecios)}</a></p>
-      </section>
-
-{ia.plan_gratis.resumen && (
-      <section class="racion oliva" aria-labelledby="t-gratis">
-        <span class="rotulo">Invita la casa</span>
-        <h2 id="t-gratis">Lo que da gratis</h2>
-        <p>{ia.plan_gratis.resumen}</p>{ia.plan_gratis.limites.length > 0 && <ul>{ia.plan_gratis.limites.map((l) => <li>{l}</li>)}</ul>}
-        {ia.plan_gratis.actualizado && <p class="fuente">Mirado el {fecha(ia.plan_gratis.actualizado)}{ia.plan_gratis.fuente && <>, en <a href={ia.plan_gratis.fuente} rel="noopener nofollow">su web</a></>}.</p>}
-      </section>
-      )}
-
-{ia.privacidad.resumen && (
+{privResumen && (
       <section class="racion ancha" aria-labelledby="t-privacidad">
         <span class="rotulo">Ojo al dato</span>
         <h2 id="t-privacidad">Qué hace con lo que le escribes</h2>
-        <p>{ia.privacidad.resumen}</p>{ia.privacidad.puntos.length > 0 && <ul>{ia.privacidad.puntos.map((p) => <li>{p}</li>)}</ul>}
+        <p>{privResumen}</p>{privPuntos.length > 0 && <ul>{privPuntos.map((p) => <li>{p}</li>)}</ul>}
         {ia.privacidad.actualizado && <p class="fuente">Leído el {fecha(ia.privacidad.actualizado)}{ia.privacidad.fuente && <>, en <a href={ia.privacidad.fuente} rel="noopener nofollow">su política de privacidad</a></>}.</p>}
       </section>
       )}

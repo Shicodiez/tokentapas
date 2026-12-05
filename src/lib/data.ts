@@ -13,8 +13,9 @@ export interface IA {
   privacidad: { actualizado: string | null; fuente: string | null; resumen: string | null; puntos: string[] };
   especialidades?: { actualizado: string | null; fuente: string | null; puntos: string[] };
   historico_precios: CambioPrecio[];
-  // Nuevo rumbo (1 dic 2026): qué modelo hay detrás de cada plan y enlace oficial a los precios (sin cifras). Apartado 10 de docs/FORMATO-DATOS.md.
-  modelos?: { gratis?: ModeloPlan[]; pago?: ModeloPlan[] } | null;
+  // Su mejor modelo actual (4 dic 2026: `modelos.mejor`; transición: `modelos.pago`). Apartado 10 de docs/FORMATO-DATOS.md.
+  // Los campos de precios y planes de arriba siguen en los datos, pero la web ya NO los enseña (web sin nada de pago).
+  modelos?: { mejor?: ModeloPlan[]; pago?: ModeloPlan[]; gratis?: ModeloPlan[] } | null;
   precios_url?: string | null;
 }
 export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_modelsdev?: string | null; fuente?: string | null; nota?: string | null; fecha?: string | null }
@@ -164,21 +165,15 @@ export function resultadoDe(slug: string): Resultado | null {
   return r && ranking.length ? { ...r, ranking, fuentes: r.fuentes ?? [] } : null;
 }
 // Palabras de pago: si un texto escrito por los agentes aún las trae (guía antigua), no se publica.
-export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|pagar|pagando|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b/i.test(t);
+export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b/i.test(t);
 export const guiaDe = (slug: string): Guia | null => guiaFiles[slug] ?? null;
 
-// ── Fichas (nuevo rumbo): «Qué IA hay detrás». Gratis sale de data/modelos-gratis.json (lo mantiene Claude);
-// si la ficha ya trae `modelos` (lo escriben los agentes), manda la ficha. Sin dato: «por confirmar».
-const gratisFiles = import.meta.glob<any>('../../data/modelos-gratis.json', { eager: true, import: 'default' });
-const modelosGratis: Record<string, ModeloPlan> = (Object.values(gratisFiles)[0] as any)?.apps ?? {};
-export const NOTA_PAGO = 'Con el plan de pago normalmente tienes su mejor modelo.';
-export function detras(ia: IA): { gratis: ModeloPlan | null; pago: ModeloPlan | null } {
-  const g = ia.modelos?.gratis?.[0] ?? modelosGratis[ia.slug] ?? null;
-  const pg = ia.modelos?.pago?.[0] ?? null;
-  return { gratis: g?.nombre ? g : null, pago: pg?.nombre ? pg : null };
+// ── Fichas: su mejor modelo de ahora (4 dic 2026). Sale de `modelos.mejor` (lo escribe código desde LMArena);
+// mientras dure la transición, de `modelos.pago` (mismo contenido). Sin dato: «por confirmar».
+export function mejorModelo(ia: IA): ModeloPlan | null {
+  const m = ia.modelos?.mejor?.[0] ?? ia.modelos?.pago?.[0] ?? null;
+  return m?.nombre ? m : null;
 }
-// Enlace oficial a los precios: el que pongan los agentes; si aún no, la página de precios que ya teníamos; si no, su web.
-export const preciosUrl = (ia: IA) => ia.precios_url || ia.precios?.fuente || ia.web;
 // En qué tareas sale esta IA y en qué puesto (para la ficha).
 export function puestosDe(slug: string) {
   return tareas
