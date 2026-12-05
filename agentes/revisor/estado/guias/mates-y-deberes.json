@@ -2,15 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "mates-y-deberes.json",
-  "hash": "6a57711bc7c0df41b7831c762cd182cbb0e1d87b7dcee5117ac07e1bf58717dd",
-  "revisado": "2026-12-04T13:20",
+  "hash": "c86e9493e59eb64d7522e34a698d55f6c53919621e24ad57f1a17fc58c2a87c8",
+  "revisado": "2026-12-05T14:17",
   "tarea": "mates-y-deberes",
-  "reglas": 2,
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "el ranking tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
+    "sin_pago": true,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true

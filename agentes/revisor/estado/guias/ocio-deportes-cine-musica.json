@@ -2,15 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "ocio-deportes-cine-musica.json",
-  "hash": "9d9d71d8a31863353d7f14aeab4e69548c538640d4845d80fd15902f790b1750",
-  "revisado": "2026-12-04T13:20",
+  "hash": "42ce1b691b378d20c40775310140ae1ea4f94542e401ad79c0f7b7dfa66a7b78",
+  "revisado": "2026-12-05T14:17",
   "tarea": "ocio-deportes-cine-musica",
-  "reglas": 2,
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "el ranking tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
+    "sin_pago": true,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true

@@ -2,15 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "escribir-correos-cartas-cv.json",
-  "hash": "ee9a22a7fb39cbad10b2674decf8064325c092f5848939035a6cc8a2791af49d",
-  "revisado": "2026-12-04T13:20",
+  "hash": "70b08cbaa840158a500637f751ff90ff816794d87b8e248759e014b368742178",
+  "revisado": "2026-12-05T14:17",
   "tarea": "escribir-correos-cartas-cv",
-  "reglas": 2,
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "el ranking tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
+    "sin_pago": true,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true

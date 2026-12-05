@@ -2,15 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "trabajo-y-negocio.json",
-  "hash": "ba5e825a41a14b07546504ba7b620169a9915dc89a772b998875e802d386744b",
-  "revisado": "2026-12-04T13:20",
+  "hash": "c05246e14b7928d61776eafbb0529a81921733b2265fee78a22482358f493630",
+  "revisado": "2026-12-05T14:17",
   "tarea": "trabajo-y-negocio",
-  "reglas": 2,
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "el ranking tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
+    "sin_pago": true,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true

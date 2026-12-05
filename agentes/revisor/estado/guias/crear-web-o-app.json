@@ -2,15 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "crear-web-o-app.json",
-  "hash": "90d2da272455ce63ba9a176f3e184d5668bc75d3c4ea77e8cfcdb91769c3e46b",
-  "revisado": "2026-12-04T13:20",
+  "hash": "f26f1ab0df2c3df3945393e2addeb6bf4de1fadf00f74db50cb6073eb81bfb03",
+  "revisado": "2026-12-05T14:17",
   "tarea": "crear-web-o-app",
-  "reglas": 2,
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "el ranking tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
+    "sin_pago": true,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true

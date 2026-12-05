@@ -1,35 +1,72 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-04T12:20:24.604Z",
-  "fecha_dia": "2026-12-04",
+  "fecha": "2026-12-05T13:17:24.258Z",
+  "fecha_dia": "2026-12-05",
   "modo": "programado (tras el Redactor)",
   "revisados": [
     {
-      "archivo": "2026-12-04-gemini-permite-cambiar-las-instrucciones-a-mitad-de.md",
-      "titulo": "Gemini permite cambiar las instrucciones a mitad de conversación",
+      "archivo": "2026-12-05-google-labs-prueba-pillowfort-un-taller-para-crear-juegos.md",
+      "titulo": "Google Labs prueba Pillowfort, un taller para crear juegos",
       "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
+    },
+    {
+      "archivo": "2026-12-05-openai-e-intuit-crean-nightfalcon-para-vigilar-tareas.md",
+      "titulo": "OpenAI e Intuit crean NightFalcon para vigilar tareas complejas",
+      "ia": "chatgpt",
+      "fuente": "https://openai.com/business/customer-stories/intuit",
       "estado": "rechazado",
       "motivos": [
-        "segunda opinión: La noticia está dirigida a programadores y habla de conceptos técnicos (API, caché del prompt, instrucciones del sistema) que una persona normal no entendería; además no aporta utilidad práctica al público general."
+        "segunda opinión: El título dice 'vigilar tareas complejas' pero la herramienta es de ciberseguridad para flujos de trabajo empresariales; una persona normal no entiende qué es ni le resulta útil, y el enfoque es para empresas."
       ],
       "instrucciones": null,
       "segunda_opinion": "rechaza"
     }
   ],
-  "aprobados": 0,
+  "aprobados": 1,
   "rechazados": 1,
   "guias_revisadas": 18,
-  "guias_aprobadas": 18,
-  "guias_rechazadas": 0,
+  "guias_aprobadas": 4,
+  "guias_rechazadas": 14,
+  "tematicas": {
+    "estado": "aprobado",
+    "saltado": false,
+    "motivos": [],
+    "comprobacion": {
+      "citas_comprobadas": 2,
+      "altas": 0,
+      "bajas": 0,
+      "cambios": 2,
+      "actualizaciones": 0,
+      "max_altas_dia": 3
+    }
+  },
+  "trucos_gente": {
+    "estado": "rechazado",
+    "saltado": false,
+    "motivos": [
+      "ese prompt ya se ha publicado o ya se ha usado"
+    ],
+    "comprobacion": {
+      "licencia": true,
+      "original_en_csv": true,
+      "sin_descarte": true,
+      "sin_repetir": false,
+      "segunda_opinion": null
+    }
+  },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 1,
+    "disponibles": 2,
     "rechazos": 1,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas.",
+  "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 2 consultas. Guías: 4 aprobadas y 14 rechazadas. Por temática: aprobado. Trucos de la gente: rechazado.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 7
 }

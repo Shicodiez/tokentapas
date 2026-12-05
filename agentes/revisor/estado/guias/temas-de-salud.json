@@ -2,15 +2,17 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "temas-de-salud.json",
-  "hash": "38b9352673dd5d37d0cde856d8f735c2bc1098f8d68b76375360d87ba3acd89d",
-  "revisado": "2026-12-04T13:20",
+  "hash": "cbf11c034a3bcfb7ae32eee5ca408e979c76495c35280d73f3c2804befc24eba",
+  "revisado": "2026-12-05T14:17",
   "tarea": "temas-de-salud",
-  "reglas": 2,
-  "estado": "aprobado",
-  "motivos": [],
+  "estado": "rechazado",
+  "motivos": [
+    "el ranking tiene 5 apps y el resultado 8"
+  ],
   "comprobacion": {
     "formato": true,
-    "numeros_del_codigo": true,
+    "numeros_del_codigo": false,
+    "sin_pago": true,
     "sin_espana": true,
     "sin_enlaces": true,
     "fuentes": true
