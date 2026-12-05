@@ -1,18 +1,43 @@
 {
   "tarea": "crear-web-o-app",
   "titulo": "¿Qué IA uso para crear una web o app sin saber programar?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "53d453f1d5626149",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05",
+  "firma": "1dfc11dc0059f635",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para crear una web o app sin saber programar, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 3. Si puedes pagar, Claude con Claude Opus 5.5 (Max) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para crear una web o app sin saber programar, la que va mejor ahora es Claude con Claude Opus 5.5 (Max), en el puesto 1. Le siguen ChatGPT con GPT-6.2 Astra (Max), en el puesto 4 y Gemini con Gemini 4 Carbon (High), en el puesto 6. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 3,
-      "nota": 1771.47,
+      "modelo": "Claude Opus 5.5 (Max)",
+      "posicion": 1,
+      "nota": 1817.94,
+      "categoria": "webdev:overall"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.2 Astra (Max)",
+      "posicion": 4,
+      "nota": 1771.28,
+      "categoria": "webdev:overall"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 6,
+      "nota": 1759.24,
+      "categoria": "webdev:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen4-Max (xHigh)",
+      "posicion": 9,
+      "nota": 1748.87,
       "categoria": "webdev:overall"
     },
     {
@@ -22,30 +47,6 @@
       "posicion": 19,
       "nota": 1680.72,
       "categoria": "webdev:overall"
-    },
-    {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20261017 (Max)",
-      "posicion": 23,
-      "nota": 1660.24,
-      "categoria": "webdev:overall"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh, Codex Harness)",
-      "posicion": 70,
-      "nota": 1519.43,
-      "categoria": "webdev:overall"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 102,
-      "nota": 1434.35,
-      "categoria": "webdev:overall"
     }
   ],
   "pagando": [
@@ -54,7 +55,7 @@
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (Max)",
       "posicion": 1,
-      "nota": 1817.37,
+      "nota": 1817.94,
       "categoria": "webdev:overall"
     },
     {
@@ -62,7 +63,7 @@
       "nombre": "ChatGPT",
       "modelo": "GPT-6.2 Astra (Max)",
       "posicion": 4,
-      "nota": 1769.76,
+      "nota": 1771.28,
       "categoria": "webdev:overall"
     },
     {
@@ -70,7 +71,7 @@
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 6,
-      "nota": 1759.73,
+      "nota": 1759.24,
       "categoria": "webdev:overall"
     },
     {
@@ -78,7 +79,7 @@
       "nombre": "Qwen",
       "modelo": "Qwen4-Max (xHigh)",
       "posicion": 9,
-      "nota": 1750.14,
+      "nota": 1748.87,
       "categoria": "webdev:overall"
     },
     {
@@ -98,13 +99,6 @@
       "Usa herramientas",
       "Memoria de unas 1000 mil palabras"
     ],
-    "kimi": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
-    ],
     "chatgpt": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -119,13 +113,6 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
-    ],
     "qwen": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -133,27 +120,26 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "grok": [
+    "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
+      "Entiende vídeo",
       "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 500 mil palabras"
+      "Usa herramientas"
     ]
   },
   "por_que": [
-    "Claude está en el puesto 3 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "Kimi está en el puesto 19 con Kimi K3.1 Pro (Max) en el plan gratis.",
-    "DeepSeek está en el puesto 23 con DeepSeek-V4.1-Flash-20261017 (Max) en el plan gratis.",
-    "Claude está en el puesto 1 con Claude Opus 5.5 (Max) en el plan de pago.",
-    "ChatGPT está en el puesto 4 con GPT-6.2 Astra (Max) en el plan de pago."
+    "Claude está en el puesto 1 con Claude Opus 5.5 (Max).",
+    "ChatGPT está en el puesto 4 con GPT-6.2 Astra (Max).",
+    "Gemini está en el puesto 6 con Gemini 4 Carbon (High).",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

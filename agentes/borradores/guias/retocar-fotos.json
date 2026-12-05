@@ -1,12 +1,46 @@
 {
   "tarea": "retocar-fotos",
   "titulo": "¿Qué IA uso para retocar fotos?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "d6f10bcee6181ebb",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05",
+  "firma": "fef6f8fa0059e52b",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Todavía no hay un plan gratis confirmado para retocar fotos. Si puedes pagar, ChatGPT con GPT-Image-2.5 Sunburst queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [],
+  "resumen": "Para retocar fotos, la que va mejor ahora es ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Grok con Grok Imagine Image 2.0, en el puesto 7 y Gemini con Gemini Nano Banana 2.1, en el puesto 10. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-Image-2.5 Sunburst",
+      "posicion": 1,
+      "nota": 1519.01,
+      "categoria": "image_edit:overall"
+    },
+    {
+      "slug": "grok",
+      "nombre": "Grok",
+      "modelo": "Grok Imagine Image 2.0",
+      "posicion": 7,
+      "nota": 1437.93,
+      "categoria": "image_edit:overall"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini Nano Banana 2.1",
+      "posicion": 10,
+      "nota": 1416.83,
+      "categoria": "image_edit:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen-Image-2.1",
+      "posicion": 23,
+      "nota": 1363.04,
+      "categoria": "image_edit:overall"
+    }
+  ],
   "pagando": [
     {
       "slug": "chatgpt",
@@ -42,13 +76,6 @@
     }
   ],
   "que_sabe_hacer": {
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -65,18 +92,17 @@
     ]
   },
   "por_que": [
-    "ChatGPT está en el puesto 1 con GPT-Image-2.5 Sunburst en el plan de pago.",
-    "Grok está en el puesto 7 con Grok Imagine Image 2.0 en el plan de pago.",
-    "Gemini está en el puesto 10 con Gemini Nano Banana 2.1 en el plan de pago.",
-    "La columna Gratis se queda vacía hasta que un anuncio oficial confirme qué modelo usa el plan gratis.",
-    "Los datos de LMArena son del 2026-12-02."
+    "ChatGPT está en el puesto 1 con GPT-Image-2.5 Sunburst.",
+    "Grok está en el puesto 7 con Grok Imagine Image 2.0.",
+    "Gemini está en el puesto 10 con Gemini Nano Banana 2.1.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

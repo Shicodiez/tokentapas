@@ -1,12 +1,37 @@
 {
   "tarea": "temas-de-salud",
   "titulo": "¿Qué IA uso para entender temas de salud?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "b630db72b2b17ae3",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05",
+  "firma": "2139f81c9797da07",
+  "fuente_ranking": "lmarena",
   "aviso": "No sustituye al médico y no sirve para diagnósticos. Ante un problema de salud, acude a un profesional.",
-  "resumen": "Para entender temas de salud, la mejor opción gratis es DeepSeek con DeepSeek-V4.1-Flash-20260910 (Max), en el puesto 19. Si puedes pagar, Gemini con Gemini 4 Argon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para entender temas de salud, la que va mejor ahora es Gemini con Gemini 4 Argon (High), en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 7. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Argon (High)",
+      "posicion": 1,
+      "nota": 1538.12,
+      "categoria": "text:industry_medicine_and_healthcare"
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 3,
+      "nota": 1529.3,
+      "categoria": "text:industry_medicine_and_healthcare"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 7,
+      "nota": 1511.3,
+      "categoria": "text:industry_medicine_and_healthcare"
+    },
     {
       "slug": "deepseek",
       "nombre": "DeepSeek",
@@ -16,35 +41,11 @@
       "categoria": "text:industry_medicine_and_healthcare"
     },
     {
-      "slug": "claude",
-      "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 52,
-      "nota": 1460.77,
-      "categoria": "text:industry_medicine_and_healthcare"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 106,
-      "nota": 1437.04,
-      "categoria": "text:industry_medicine_and_healthcare"
-    },
-    {
       "slug": "kimi",
       "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 134,
-      "nota": 1420.72,
-      "categoria": "text:industry_medicine_and_healthcare"
-    },
-    {
-      "slug": "mistral",
-      "nombre": "Mistral Vibe",
-      "modelo": "Mistral Medium 3.5",
-      "posicion": 156,
-      "nota": 1406.59,
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 24,
+      "nota": 1484.49,
       "categoria": "text:industry_medicine_and_healthcare"
     }
   ],
@@ -91,13 +92,6 @@
     }
   ],
   "que_sabe_hacer": {
-    "claude": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1000 mil palabras"
-    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -105,28 +99,21 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "kimi": [
+    "claude": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de unas 1000 mil palabras"
+    ],
+    "qwen": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
-    "qwen": [
+    "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
@@ -135,18 +122,17 @@
     ]
   },
   "por_que": [
-    "DeepSeek está en el puesto 19 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Claude está en el puesto 52 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "Gemini está en el puesto 106 con Gemini 3.5 Flash-Lite en el plan gratis.",
-    "Gemini está en el puesto 1 con Gemini 4 Argon (High) en el plan de pago.",
-    "Claude está en el puesto 3 con Claude Fable 5.1 (Max) en el plan de pago."
+    "Gemini está en el puesto 1 con Gemini 4 Argon (High).",
+    "Claude está en el puesto 3 con Claude Fable 5.1 (Max).",
+    "Qwen está en el puesto 7 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

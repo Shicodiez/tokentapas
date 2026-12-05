@@ -1,18 +1,51 @@
 {
   "tarea": "leer-pdfs-y-documentos",
   "titulo": "¿Qué IA uso para leer y resumir PDFs y documentos?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "ecb74d88b82a557c",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05",
+  "firma": "241163dea548f7dd",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para leer y resumir pdfs y documentos, la mejor opción gratis es ChatGPT con GPT-5.6 Luna (xHigh), en el puesto 26. Si puedes pagar, Claude con Claude Fable 5.1 (Max) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para leer y resumir pdfs y documentos, la que va mejor ahora es Claude con Claude Fable 5.1 (Max), en el puesto 1. Le siguen ChatGPT con GPT-5.5 (High), en el puesto 8 y Gemini con Gemini 3.8 Flash (High), en el puesto 9. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 1,
+      "nota": 1513.95,
+      "categoria": "document:overall"
+    },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 26,
-      "nota": 1453.6,
+      "modelo": "GPT-5.5 (High)",
+      "posicion": 8,
+      "nota": 1484.71,
+      "categoria": "document:overall"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 3.8 Flash (High)",
+      "posicion": 9,
+      "nota": 1483.86,
+      "categoria": "document:overall"
+    },
+    {
+      "slug": "grok",
+      "nombre": "Grok",
+      "modelo": "Grok 4.5",
+      "posicion": 27,
+      "nota": 1451.99,
+      "categoria": "document:overall"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K2.6",
+      "posicion": 28,
+      "nota": 1450.42,
       "categoria": "document:overall"
     }
   ],
@@ -59,13 +92,6 @@
     }
   ],
   "que_sabe_hacer": {
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
     "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -93,28 +119,20 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
-    ],
-    "qwen": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
     ]
   },
   "por_que": [
-    "ChatGPT está en el puesto 26 con GPT-5.6 Luna (xHigh) en el plan gratis.",
-    "Claude está en el puesto 1 con Claude Fable 5.1 (Max) en el plan de pago.",
-    "ChatGPT está en el puesto 8 con GPT-5.5 (High) en el plan de pago.",
-    "Gemini está en el puesto 9 con Gemini 3.8 Flash (High) en el plan de pago.",
-    "Los datos de LMArena son del 2026-12-02."
+    "Claude está en el puesto 1 con Claude Fable 5.1 (Max).",
+    "ChatGPT está en el puesto 8 con GPT-5.5 (High).",
+    "Gemini está en el puesto 9 con Gemini 3.8 Flash (High).",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

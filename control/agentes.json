@@ -355,9 +355,9 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-04T13:20",
-    "proxima": "2026-12-05T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ya hay un truco publicado hoy; no se añade otro.",
+    "ultima": "2026-12-05T14:17",
+    "proxima": "2026-12-06T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Ningún truco confirmado hoy.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:20",
@@ -473,6 +473,116 @@
         "fecha": "2026-12-04T13:20",
         "nivel": "info",
         "texto": "Ya hay un truco publicado hoy; no se añade otro.",
+        "slug": null,
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco práctico que una persona normal pueda hacer sin programar..",
+        "slug": "grok",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/xai-org/xai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es la ficha técnica de un modelo para desarrolladores (arquitectura, benchmarks, despliegue local con GPU y frameworks de inferencia). No contiene un truco práctico que una persona normal pueda aplicar en la app de chat..",
+        "slug": "deepseek",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son de….",
+        "slug": "mistral",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/mistralai/cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es documentación técnica para desarrolladores: todo el contenido útil requiere instalar paquetes, configurar claves de API y escribir código Python, así que no da para un truco honesto para gente normal..",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/QwenLM/Qwen-Agent",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores y desarrolladores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores; no ofrece un truco claro y útil para gente normal..",
+        "slug": "kimi",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/MoonshotAI/kimi-cli",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT..",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política; no ofrece un truco práctico para gente normal que use ChatGPT..",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal sin perfil técnico..",
+        "slug": "claude",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/anthropics/claude-cookbooks",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T14:16",
+        "nivel": "info",
+        "texto": "Ningún truco confirmado hoy.",
         "slug": null,
         "tipo": "truco",
         "confirmado": false,

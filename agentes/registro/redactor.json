@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-04T12:20:03.171Z",
-  "fecha_dia": "2026-12-04",
+  "fecha": "2026-12-05T13:16:37.694Z",
+  "fecha_dia": "2026-12-05",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,7 +11,7 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 3,
+      "items": 1,
       "motivo": null
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "3 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -178,17 +178,30 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 6,
+  "candidatos": 4,
   "borradores": [
     {
-      "archivo": "2026-12-04-gemini-permite-cambiar-las-instrucciones-a-mitad-de.md",
-      "archivo_citas": "2026-12-04-gemini-permite-cambiar-las-instrucciones-a-mitad-de.json",
-      "titulo": "Gemini permite cambiar las instrucciones a mitad de conversación",
+      "archivo": "2026-12-05-openai-e-intuit-crean-nightfalcon-para-vigilar-tareas.md",
+      "archivo_citas": "2026-12-05-openai-e-intuit-crean-nightfalcon-para-vigilar-tareas.json",
+      "titulo": "OpenAI e Intuit crean NightFalcon para vigilar tareas complejas",
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://openai.com/business/customer-stories/intuit"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true
+    },
+    {
+      "archivo": "2026-12-05-google-labs-prueba-pillowfort-un-taller-para-crear-juegos.md",
+      "archivo_citas": "2026-12-05-google-labs-prueba-pillowfort-un-taller-para-crear-juegos.json",
+      "titulo": "Google Labs prueba Pillowfort, un taller para crear juegos",
       "ia": "gemini",
       "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
       ],
       "citas": 2,
       "cifras_en_citas": true
@@ -197,145 +210,229 @@
   "descartados": [
     {
       "ia": "gemini",
-      "titulo": "Googlebook’s December update makes organizing, multitasking, and gaming easier.",
+      "titulo": "Introducing mid-conversation instructions in the Gemini API",
       "origen": "rss",
-      "tipo": "cambio-planes",
-      "motivo": "La fuente habla de una actualización de Googlebook (escritorio virtual, carpetas fijadas en la barra lateral y controles de juego), no de Gemini ni de precios o planes de IA. No hay datos suficientes para una novedad honesta sobre Gemini."
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "Intuit and OpenAI build NightFalcon to secure complex workflows",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "La fuente solo contiene un titular y una frase genérica sobre una colaboración entre Intuit y OpenAI; no hay datos suficientes sobre precios, planes, fechas, funciones concretas ni condiciones para escribir una novedad honesta."
+      "tipo": "modelo-nuevo",
+      "motivo": "ya se había usado antes"
     },
     {
       "ia": "gemini",
-      "titulo": "Try Pillowfort, an experimental game creation tool built with game creators",
+      "titulo": "Googlebook’s December update makes organizing, multitasking, and gaming easier.",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo describe brevemente qué es Pillowfort y no aporta datos suficientes sobre un cambio concreto (precio, plan, fecha, funciones o condiciones) para escribir una novedad honesta."
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "Momentic builds software tests that adapt as products change",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "La fuente solo anuncia que Momentic usa GPT-6.2 Sol y GPT-6 Luna para probar software, sin datos sobre precios, planes, fechas de disponibilidad ni cambios concretos del producto que permitan una novedad honesta."
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "The demand for frontier intelligence",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "La fuente solo contiene un titular y una frase introductoria sobre un estudio de investigación económica; no aporta datos concretos sobre precios, planes, funciones, fechas ni cambios verificables para construir una novedad honesta."
+      "motivo": "La fuente trata de una actualización de un dispositivo Googlebook (escritorios virtuales, carpetas fijadas en la barra lateral y controles de juego), no de una novedad de la IA Gemini. No hay información útil sobre la IA que contar sin salir de la fuente."
     }
   ],
   "trucos": {
     "publicados": [],
-    "descartados": [],
+    "descartados": [
+      {
+        "ia": "grok",
+        "url": "https://github.com/xai-org/xai-cookbook",
+        "titulo": "README oficial de xai-org/xai-cookbook",
+        "motivo": "La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco práctico que una persona normal pueda hacer sin programar.",
+        "inyeccion": false
+      },
+      {
+        "ia": "deepseek",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "titulo": "README oficial de deepseek-ai/DeepSeek-V3",
+        "motivo": "La página es la ficha técnica de un modelo para desarrolladores (arquitectura, benchmarks, despliegue local con GPU y frameworks de inferencia). No contiene un truco práctico que una persona normal pueda aplicar en la app de chat.",
+        "inyeccion": false
+      },
+      {
+        "ia": "mistral",
+        "url": "https://github.com/mistralai/cookbook",
+        "titulo": "README oficial de mistralai/cookbook",
+        "motivo": "La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son de…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "titulo": "README oficial de QwenLM/Qwen-Agent",
+        "motivo": "La página es documentación técnica para desarrolladores: todo el contenido útil requiere instalar paquetes, configurar claves de API y escribir código Python, así que no da para un truco honesto para gente normal.",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/gspo/",
+        "titulo": "Anuncio del RSS oficial de Qwen",
+        "motivo": "La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores y desarrolladores; no describe ninguna función práctica que una persona normal pueda usar con la IA.",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "kimi",
+        "url": "https://github.com/MoonshotAI/kimi-cli",
+        "titulo": "README oficial de MoonshotAI/kimi-cli",
+        "motivo": "La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores; no ofrece un truco claro y útil para gente normal.",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://github.com/openai/openai-cookbook",
+        "titulo": "README oficial de openai/openai-cookbook",
+        "motivo": "La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT.",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar.",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política; no ofrece un truco práctico para gente normal que use ChatGPT.",
+        "inyeccion": false
+      },
+      {
+        "ia": "claude",
+        "url": "https://github.com/anthropics/claude-cookbooks",
+        "titulo": "README oficial de anthropics/claude-cookbooks",
+        "motivo": "La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal sin perfil técnico.",
+        "inyeccion": false
+      }
+    ],
     "ideas": {
-      "hacker_news": 0,
-      "paginas": 0,
-      "repos": 0,
-      "ejemplos_hn": []
+      "hacker_news": 8,
+      "paginas": 11,
+      "repos": 9,
+      "ejemplos_hn": [
+        {
+          "ia": "chatgpt",
+          "titulo": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+          "puntos": 279
+        },
+        {
+          "ia": "chatgpt",
+          "titulo": "Dutch company sues OpenAI for 155M euros and wants its data out of ChatGPT",
+          "puntos": 48
+        },
+        {
+          "ia": "claude",
+          "titulo": "People report Claude sabotages any ML-related projects/tasks",
+          "puntos": 1121
+        },
+        {
+          "ia": "claude",
+          "titulo": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "puntos": 463
+        },
+        {
+          "ia": "claude",
+          "titulo": "Evidence Claude silently degrades output, instructed to hide it from the user",
+          "puntos": 76
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Google account banned due to Gemini usage?",
+          "puntos": 597
+        },
+        {
+          "ia": "gemini",
+          "titulo": "I built an LLM where Gemini 4 wrote the initial weights as code",
+          "puntos": 534
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini 4 Live and Gemini 4 Live Translate",
+          "puntos": 133
+        }
+      ]
     },
     "build": {
       "ok": null,
       "error": null
     },
     "avisos": [
-      "Ya hay un truco publicado hoy; no se añade otro."
+      "Truco descartado (Grok): La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco práctico que una persona normal pueda hacer sin programar..",
+      "Truco descartado (DeepSeek): La página es la ficha técnica de un modelo para desarrolladores (arquitectura, benchmarks, despliegue local con GPU y frameworks de inferencia). No contiene un truco práctico que una persona normal pueda aplicar en la app de chat..",
+      "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son de….",
+      "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido útil requiere instalar paquetes, configurar claves de API y escribir código Python, así que no da para un truco honesto para gente normal..",
+      "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores y desarrolladores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
+      "Truco descartado (Kimi): La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores; no ofrece un truco claro y útil para gente normal..",
+      "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT..",
+      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
+      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política; no ofrece un truco práctico para gente normal que use ChatGPT..",
+      "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal sin perfil técnico..",
+      "Ningún truco confirmado hoy."
+    ],
+    "estado": "ok"
+  },
+  "trucos_gente": {
+    "seleccionado": {
+      "act": "Weekend DIY Project Planner (YAML)",
+      "fecha": "2026-12-05"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
+      "titulo": "Planificador de bricolaje para el finde",
+      "para_que": "Convierte un proyecto de bricolaje en casa en un plan realista de dos días con materiales, pasos, tiempos y comprobaciones de seguridad.",
+      "act": "Weekend DIY Project Planner (YAML)"
+    },
+    "descartados": [
+      {
+        "act": "Online Library Admission and Fee Rules Manager",
+        "motivo": "El prompt original habla de cuotas, fechas de pago y cancelaciones por impago, es decir, de dinero y condiciones de cobro, algo que no se puede adaptar sin romper las reglas."
+      }
+    ],
+    "avisos": [
+      "Propuesta de truco de la gente: «Planificador de bricolaje para el finde»."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [],
-    "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "mates-y-deberes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ciencia-e-historia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "programar",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-imagenes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "retocar-fotos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-videos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
-        "motivo": "no han cambiado los resultados"
-      }
-    ]
+    "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
+    ],
+    "omitidas": []
   },
   "avisos": [
-    "Meta AI: hay cambios, pero ninguna fuente oficial válida para citarlos.",
-    "Ya hay un truco publicado hoy; no se añade otro."
+    "Propuesta de truco de la gente: «Planificador de bricolaje para el finde».",
+    "Truco descartado (Grok): La página es un repositorio de ejemplos de código para desarrolladores (TypeScript, Python, SDK, API key, npm, Jupyter). No hay un truco práctico que una persona normal pueda hacer sin programar..",
+    "Truco descartado (DeepSeek): La página es la ficha técnica de un modelo para desarrolladores (arquitectura, benchmarks, despliegue local con GPU y frameworks de inferencia). No contiene un truco práctico que una persona normal pueda aplicar en la app de chat..",
+    "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, RAG). No ofrece un truco práctico que una persona normal pueda hacer con la IA tal como se usa hoy, y las citas disponibles son de….",
+    "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido útil requiere instalar paquetes, configurar claves de API y escribir código Python, así que no da para un truco honesto para gente normal..",
+    "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores y desarrolladores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
+    "Truco descartado (Kimi): La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores; no ofrece un truco claro y útil para gente normal..",
+    "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT..",
+    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
+    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política; no ofrece un truco práctico para gente normal que use ChatGPT..",
+    "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal sin perfil técnico..",
+    "Ningún truco confirmado hoy."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-04"
+    "fecha": "2026-12-05"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 14,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Ningún truco confirmado hoy.",
+  "duracion_seg": 37,
   "estado": "ok"
 }

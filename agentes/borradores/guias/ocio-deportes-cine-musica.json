@@ -1,50 +1,51 @@
 {
   "tarea": "ocio-deportes-cine-musica",
   "titulo": "¿Qué IA uso para ocio: deportes, cine, música y series?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "673b9d732e61e136",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05",
+  "firma": "c59fee643da83e33",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para ocio: deportes, cine, música y series, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 27. Si puedes pagar, Gemini con Gemini 4 Carbon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para ocio: deportes, cine, música y series, la que va mejor ahora es Gemini con Gemini 4 Carbon (High), en el puesto 1. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 17. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 1,
+      "nota": 1527.89,
+      "categoria": "text:industry_entertainment_and_sports_and_media"
+    },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 27,
-      "nota": 1451.92,
+      "modelo": "Claude Opus 5.5 (High)",
+      "posicion": 3,
+      "nota": 1508.7,
+      "categoria": "text:industry_entertainment_and_sports_and_media"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 17,
+      "nota": 1471.28,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 30,
-      "nota": 1449.78,
-      "categoria": "text:industry_entertainment_and_sports_and_media"
-    },
-    {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
-      "posicion": 39,
-      "nota": 1442.6,
-      "categoria": "text:industry_entertainment_and_sports_and_media"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 74,
-      "nota": 1415.29,
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 28,
+      "nota": 1450.6,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 96,
-      "nota": 1401.05,
+      "modelo": "GPT-5.6 Sol (xHigh)",
+      "posicion": 35,
+      "nota": 1448.15,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     }
   ],
@@ -91,20 +92,6 @@
     }
   ],
   "que_sabe_hacer": {
-    "claude": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1000 mil palabras"
-    ],
-    "kimi": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
-    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -112,19 +99,12 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "chatgpt": [
+    "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Razona paso a paso",
       "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
+      "Memoria de unas 1000 mil palabras"
     ],
     "qwen": [
       "Entiende imágenes",
@@ -133,27 +113,33 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "grok": [
+    "kimi": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "chatgpt": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Razona paso a paso",
       "Usa herramientas",
-      "Memoria de unas 500 mil palabras"
+      "Memoria de unas 1050 mil palabras"
     ]
   },
   "por_que": [
-    "Claude está en el puesto 27 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "Kimi está en el puesto 30 con Kimi K3.1 Pro (Max) en el plan gratis.",
-    "DeepSeek está en el puesto 39 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Gemini está en el puesto 1 con Gemini 4 Carbon (High) en el plan de pago.",
-    "Claude está en el puesto 3 con Claude Opus 5.5 (High) en el plan de pago."
+    "Gemini está en el puesto 1 con Gemini 4 Carbon (High).",
+    "Claude está en el puesto 3 con Claude Opus 5.5 (High).",
+    "Qwen está en el puesto 17 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

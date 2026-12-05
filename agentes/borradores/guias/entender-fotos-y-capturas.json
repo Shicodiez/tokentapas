@@ -1,50 +1,51 @@
 {
   "tarea": "entender-fotos-y-capturas",
   "titulo": "¿Qué IA uso para entender fotos y capturas?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "d3da5079bc937f99",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05",
+  "firma": "2c8bf2976253742a",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para entender fotos y capturas, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 31. Si puedes pagar, Claude con Claude Fable 5 (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para entender fotos y capturas, la que va mejor ahora es Claude con Claude Fable 5 (High), en el puesto 1. Le siguen Gemini con Gemini 3.8 Flash (High), en el puesto 6 y Qwen con Qwen3.8-Max, en el puesto 12. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 31,
-      "nota": 1285.42,
-      "categoria": "vision:overall"
-    },
-    {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
-      "posicion": 38,
-      "nota": 1278.32,
+      "modelo": "Claude Fable 5 (High)",
+      "posicion": 1,
+      "nota": 1325.7,
       "categoria": "vision:overall"
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 46,
-      "nota": 1267.98,
+      "modelo": "Gemini 3.8 Flash (High)",
+      "posicion": 6,
+      "nota": 1315.65,
+      "categoria": "vision:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 12,
+      "nota": 1307.47,
       "categoria": "vision:overall"
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 58,
-      "nota": 1255.9,
+      "modelo": "GPT-5.4 (High)",
+      "posicion": 20,
+      "nota": 1300.63,
       "categoria": "vision:overall"
     },
     {
-      "slug": "mistral",
-      "nombre": "Mistral Vibe",
-      "modelo": "Mistral Medium 3.5",
-      "posicion": 85,
-      "nota": 1222.08,
+      "slug": "grok",
+      "nombre": "Grok",
+      "modelo": "Grok 4.5",
+      "posicion": 30,
+      "nota": 1287.85,
       "categoria": "vision:overall"
     }
   ],
@@ -105,20 +106,6 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
-    ],
     "qwen": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -132,28 +119,20 @@
       "Razona paso a paso",
       "Usa herramientas",
       "Memoria de unas 500 mil palabras"
-    ],
-    "kimi": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
     ]
   },
   "por_que": [
-    "Claude está en el puesto 31 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "DeepSeek está en el puesto 38 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Gemini está en el puesto 46 con Gemini 3.5 Flash-Lite en el plan gratis.",
-    "Claude está en el puesto 1 con Claude Fable 5 (High) en el plan de pago.",
-    "Gemini está en el puesto 6 con Gemini 3.8 Flash (High) en el plan de pago."
+    "Claude está en el puesto 1 con Claude Fable 5 (High).",
+    "Gemini está en el puesto 6 con Gemini 3.8 Flash (High).",
+    "Qwen está en el puesto 12 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
