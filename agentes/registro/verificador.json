@@ -1,148 +1,56 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-04T15:22:25.040Z",
-  "fecha_dia": "2026-12-04",
-  "modo": "programado (tras el Explorador)",
-  "estado": "ok",
-  "resumen": "LMArena publicada, Epoch no publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+  "fecha": "2026-12-05T09:51:38.787Z",
+  "fecha_dia": "2026-12-05",
+  "estado": "fallo",
+  "resumen": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
   "secciones": {
     "lmarena": {
       "estado": "ok",
       "publicado": true,
       "categorias": 30,
-      "fecha_datos": "2026-12-02"
+      "fecha_datos": "2026-12-04"
     },
     "epoch": {
-      "estado": "fallo",
-      "publicado": false,
-      "motivo": "las cifras de Epoch no coinciden (4 de 433 filas)"
+      "estado": "ok",
+      "publicado": true,
+      "benchmarks": 6,
+      "fecha_datos": "2026-12-01"
     },
     "openrouter": {
       "estado": "ok",
       "publicado": true,
       "modelos": 50,
-      "fecha": "2026-12-03"
+      "fecha": "2026-12-04"
     },
     "modelsdev": {
       "estado": "ok",
       "publicado": true,
-      "modelos": 26
+      "modelos": 22
     }
   },
   "apps": [
-    "chatgpt: 1/1",
-    "claude: 1/1",
-    "copilot: 0/0",
-    "deepseek: 1/1",
-    "gemini: 1/1",
-    "grok: 0/1",
-    "kimi: 1/1",
-    "meta-ai: 0/0",
-    "mistral: 1/1",
-    "qwen: 0/1"
-  ],
-  "resultados": [
-    {
-      "tarea": "dudas-del-dia-a-dia",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "escribir-correos-cartas-cv",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "escritura-creativa",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "mates-y-deberes",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "ciencia-e-historia",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "programar",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "crear-web-o-app",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "crear-imagenes",
-      "gratis": 0,
-      "pagando": 4
-    },
-    {
-      "tarea": "retocar-fotos",
-      "gratis": 0,
-      "pagando": 4
-    },
-    {
-      "tarea": "crear-videos",
-      "gratis": 0,
-      "pagando": 4
-    },
-    {
-      "tarea": "leer-pdfs-y-documentos",
-      "gratis": 1,
-      "pagando": 6
-    },
-    {
-      "tarea": "entender-fotos-y-capturas",
-      "gratis": 5,
-      "pagando": 8
-    },
-    {
-      "tarea": "buscar-en-internet",
-      "gratis": 0,
-      "pagando": 5
-    },
-    {
-      "tarea": "traducir-e-idiomas",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "trabajo-y-negocio",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "papeles-y-tramites",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "temas-de-salud",
-      "gratis": 6,
-      "pagando": 8
-    },
-    {
-      "tarea": "ocio-deportes-cine-musica",
-      "gratis": 6,
-      "pagando": 8
-    }
+    "chatgpt: 1",
+    "claude: 1",
+    "copilot: 0",
+    "deepseek: 1",
+    "gemini: 1",
+    "grok: 1",
+    "kimi: 1",
+    "meta-ai: 0",
+    "mistral: 1",
+    "qwen: 1"
   ],
   "build": {
-    "ok": true,
-    "error": null
+    "ok": false,
+    "error": "m   \u001b[34m├─\u001b[39m \u001b[2m/escuela/index.html\u001b[22m \u001b[2m(+2ms)\u001b[22m \n\u001b[2m09:51:38\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/fuentes/index.html\u001b[22m \u001b[2m(+3ms)\u001b[22m \n\u001b[2m09:51:38\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/guias/index.html\u001b[22m \u001b[2m(+1ms)\u001b[22m \n\u001b[2m09:51:38\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/ia/chatgpt/index.html\u001b[22m\n\u001b[31m\u001b[1m09:51:38\u001b[22m [ERROR]\u001b[39m TypeError: Cannot read properties of undefined (reading 'actualizado')\n    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at [slug] (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/astro-component_DUvAo6XK.mjs:15:10)\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderToString (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2519:31)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at handlePages (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:3865:22)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async handleMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4869:18)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\n    at async BuildApp.render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6685:69)\n\u001b[31m\u001b[1m09:51:38\u001b[22m [ERROR] [build]\u001b[39m Caught error rendering /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m"
   },
   "avisos": [
     {
-      "fecha": "2026-12-04T16:22",
+      "fecha": "2026-12-05T10:51",
       "nivel": "info",
-      "texto": "LMArena cambió 1 de 4736 filas mientras se comprobaba; se publica la descarga nueva.",
+      "texto": "LMArena cambió 1 de 4738 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
       "tipo": "fuente",
       "confirmado": false,
@@ -150,19 +58,9 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T16:22",
-      "nivel": "ojo",
-      "texto": "Epoch AI no se publica: las cifras de Epoch no coinciden (4 de 433 filas) (otis_mock_aime_2024_2025: ya no aparece «qwen3.7-plus»; frontiermath_tiers_1_3_v2: ya no aparece «o4-mini-2025-04-16_high»; frontiermath_tier_4_v2: ya no aparece «o4-mini-2025-04-16_high»; gpqa_diamond: ya no aparece «inkling-small_xhigh»)",
-      "slug": null,
-      "tipo": "fuente",
-      "confirmado": false,
-      "fuente": "https://epoch.ai/data",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-04T16:22",
+      "fecha": "2026-12-05T10:51",
       "nivel": "info",
-      "texto": "ChatGPT: el modelo de pago «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+      "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "chatgpt",
       "tipo": "modelo",
       "confirmado": false,
@@ -170,19 +68,9 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T16:22",
+      "fecha": "2026-12-05T10:51",
       "nivel": "info",
-      "texto": "DeepSeek: el modelo gratis «DeepSeek V4.1 Flash» no tiene equivalencia en models.dev; se queda sin capacidades.",
-      "slug": "deepseek",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://www.newsbytesapp.com/news/science/deepseek-s-new-ai-model-offers-stronger-benchmark-performance/story",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-04T16:22",
-      "nivel": "info",
-      "texto": "DeepSeek: el modelo de pago «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+      "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
       "tipo": "modelo",
       "confirmado": false,
@@ -190,9 +78,9 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T16:22",
+      "fecha": "2026-12-05T10:51",
       "nivel": "info",
-      "texto": "Grok: el modelo de pago «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+      "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
       "tipo": "modelo",
       "confirmado": false,
@@ -200,15 +88,15 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-04T16:22",
-      "nivel": "info",
-      "texto": "Kimi: el modelo gratis «Kimi K3.1 Pro» no tiene equivalencia en models.dev; se queda sin capacidades.",
-      "slug": "kimi",
-      "tipo": "modelo",
+      "fecha": "2026-12-05T10:51",
+      "nivel": "ojo",
+      "texto": "La web no compila con los datos nuevos: no se ha guardado nada. ing /ia/chatgpt/: TypeError: Cannot read properties of undefined (reading 'actualizado')\nCannot read properties of undefined (reading 'actualizado')\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/_slug__CMKw-uaO.mjs:51:18\n    at callComponentAsTemplateResultOrResponse (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:2529:30)\n    at renderPage (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/chunks/server_Dr-vySjg.mjs:3022:16)\n    at async callMiddleware (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:4744:9)\n    at async render (file:///home/runner/work/tokentapas/tokentapas/dist/.prerender/prerender-entry.D8oskMH8.mjs:6368:15)\u001b[22m",
+      "slug": null,
+      "tipo": "build",
       "confirmado": false,
-      "fuente": "https://dev.to/hassann/how-to-use-kimi-k31-pro-for-free-5ah0",
+      "fuente": null,
       "cita": null
     }
   ],
-  "duracion_seg": 5
+  "duracion_seg": 4
 }
