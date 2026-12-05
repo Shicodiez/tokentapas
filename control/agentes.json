@@ -666,7 +666,7 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-05T15:14",
+    "ultima": "2026-12-05T16:58",
     "proxima": "2026-12-06T07:00",
     "resumen": "No había borradores nuevos que revisar. Trucos de la gente: rechazado.",
     "avisos": [
@@ -781,13 +781,23 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-05T15:14",
+        "fecha": "2026-12-05T16:58",
         "nivel": "info",
         "texto": "Revisor: aprobada la propuesta de «Por temática» (0 altas, 0 cambios, 0 bajas, 0 fechas al día).",
         "slug": null,
         "tipo": "tematicas",
         "confirmado": true,
         "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-05T16:58",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el truco de la gente: licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer); ese prompt ya se ha publicado o ya se ha usado",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
         "cita": null
       }
     ]
