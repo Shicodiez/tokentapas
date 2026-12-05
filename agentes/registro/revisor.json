@@ -1,50 +1,20 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-05T13:17:24.258Z",
+  "fecha": "2026-12-05T14:14:15.663Z",
   "fecha_dia": "2026-12-05",
   "modo": "programado (tras el Redactor)",
-  "revisados": [
-    {
-      "archivo": "2026-12-05-google-labs-prueba-pillowfort-un-taller-para-crear-juegos.md",
-      "titulo": "Google Labs prueba Pillowfort, un taller para crear juegos",
-      "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
-      "estado": "aprobado",
-      "motivos": [],
-      "instrucciones": null,
-      "segunda_opinion": "acepta"
-    },
-    {
-      "archivo": "2026-12-05-openai-e-intuit-crean-nightfalcon-para-vigilar-tareas.md",
-      "titulo": "OpenAI e Intuit crean NightFalcon para vigilar tareas complejas",
-      "ia": "chatgpt",
-      "fuente": "https://openai.com/business/customer-stories/intuit",
-      "estado": "rechazado",
-      "motivos": [
-        "segunda opinión: El título dice 'vigilar tareas complejas' pero la herramienta es de ciberseguridad para flujos de trabajo empresariales; una persona normal no entiende qué es ni le resulta útil, y el enfoque es para empresas."
-      ],
-      "instrucciones": null,
-      "segunda_opinion": "rechaza"
-    }
-  ],
-  "aprobados": 1,
-  "rechazados": 1,
-  "guias_revisadas": 18,
-  "guias_aprobadas": 4,
-  "guias_rechazadas": 14,
+  "revisados": [],
+  "aprobados": 0,
+  "rechazados": 0,
+  "guias_revisadas": 0,
+  "guias_aprobadas": 0,
+  "guias_rechazadas": 0,
   "tematicas": {
     "estado": "aprobado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "citas_comprobadas": 2,
-      "altas": 0,
-      "bajas": 0,
-      "cambios": 2,
-      "actualizaciones": 0,
-      "max_altas_dia": 3
-    }
+    "comprobacion": null
   },
   "trucos_gente": {
     "estado": "rechazado",
@@ -62,11 +32,11 @@
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 2,
-    "rechazos": 1,
+    "disponibles": 0,
+    "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 2 consultas. Guías: 4 aprobadas y 14 rechazadas. Por temática: aprobado. Trucos de la gente: rechazado.",
+  "resumen": "No había borradores nuevos que revisar. Trucos de la gente: rechazado.",
   "estado": "ok",
-  "duracion_seg": 7
+  "duracion_seg": 2
 }
