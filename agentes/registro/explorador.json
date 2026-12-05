@@ -1,87 +1,74 @@
 {
   "agente": "explorador",
   "version": 2,
-  "fecha": "2026-12-04T05:08:40.593Z",
-  "fecha_dia": "2026-12-04",
-  "modo": "programado",
+  "fecha": "2026-12-05T09:50:59.799Z",
+  "fecha_dia": "2026-12-05",
+  "modo": "manual",
   "fuentes": {},
   "apps": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "gratis": 0,
-      "pago": 1,
+      "mejor": 0,
       "avisos": 0
     },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "gratis": 0,
-      "pago": 0,
+      "mejor": 0,
       "avisos": 1
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "gratis": 0,
-      "pago": 0,
-      "avisos": 2
+      "mejor": 0,
+      "avisos": 0
     },
     {
       "slug": "copilot",
       "nombre": "Copilot",
-      "gratis": 0,
-      "pago": 0,
-      "avisos": 1
+      "mejor": 0,
+      "avisos": 0
     },
     {
       "slug": "grok",
       "nombre": "Grok",
-      "gratis": 0,
-      "pago": 0,
+      "mejor": 0,
       "avisos": 1
     },
     {
       "slug": "deepseek",
       "nombre": "DeepSeek",
-      "gratis": 0,
-      "pago": 0,
+      "mejor": 0,
       "avisos": 1
     },
     {
       "slug": "mistral",
       "nombre": "Mistral Vibe",
-      "gratis": 0,
-      "pago": 0,
-      "avisos": 2
+      "mejor": 0,
+      "avisos": 0
     },
     {
       "slug": "meta-ai",
       "nombre": "Meta AI",
-      "gratis": 0,
-      "pago": 0,
+      "mejor": 0,
       "avisos": 1
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
-      "gratis": 0,
-      "pago": 0,
-      "avisos": 1
+      "mejor": 0,
+      "avisos": 0
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
-      "gratis": 0,
-      "pago": 0,
+      "mejor": 0,
       "avisos": 1
     }
   ],
   "fallos": [],
   "avisos": [
-    "models.dev: sin equivalencia en models.dev para «DeepSeek V4.1 Flash» (no se inventa)",
-    "models.dev: sin equivalencia en models.dev para «DeepSeek-V4.1-Flash» (no se inventa)",
-    "models.dev: «Kimi K3.1 Pro» encaja con varios modelos de models.dev (alibaba/kimi-k3.1-pro, moonshotai/kimi-k3.1-pro)",
     "models.dev: «GPT-5.5 (High)» encaja con varios modelos de models.dev (openai/gpt-5.5, openai/gpt-5.5-pro)",
     "models.dev: sin equivalencia en models.dev para «Grok 4.20 Beta (Reasoning, 0309)» (no se inventa)",
     "models.dev: sin equivalencia en models.dev para «DeepSeek-V4.1-Flash-20260910 (Max)» (no se inventa)",
@@ -101,11 +88,9 @@
     "models.dev: sin equivalencia en models.dev para «Gemini 3.1 Pro (Grounding)» (no se inventa)",
     "models.dev: sin equivalencia en models.dev para «Grok 4.20 Beta 1» (no se inventa)",
     "models.dev: «GPT-5.5» encaja con varios modelos de models.dev (openai/gpt-5.5, openai/gpt-5.5-pro)",
-    "models.dev: sin equivalencia en models.dev para «Grok 3 Preview (02-24)» (no se inventa)",
-    "la redirección no está permitida: la ruta no está permitida en blog.google (solo: /products/gemini/rss/, /rss/) (blog.google)",
-    "la redirección no está permitida: la ruta no está permitida en mistral.ai (solo: /rss.xml, /rss) (mistral.ai)"
+    "models.dev: sin equivalencia en models.dev para «Grok 3 Preview (02-24)» (no se inventa)"
   ],
-  "resumen": "LMArena 30 categorías, Epoch 6 pruebas, OpenRouter 50 modelos, models.dev 26 modelos, 1 apps con modelo confirmado.",
+  "resumen": "LMArena 30 categorías, Epoch 6 pruebas, OpenRouter 50 modelos, models.dev 22 modelos, 10 IAs revisadas.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 3
 }
