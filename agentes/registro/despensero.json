@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-05T09:51:30.416Z",
-  "fecha_dia": "2026-12-05",
+  "fecha": "2026-12-06T14:40:19.956Z",
+  "fecha_dia": "2026-12-06",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 0,
@@ -31,26 +31,6 @@
       "motivo": null
     },
     {
-      "nombre": "Leonardo.Ai",
-      "titulo": "Leonardo.Ai",
-      "url": "https://leonardo.ai",
-      "pagina_url": "https://leonardo.ai",
-      "tema": "imagen",
-      "tipo": "rellenar",
-      "ok": false,
-      "motivo": "la fuente respondió 403"
-    },
-    {
-      "nombre": "Midjourney",
-      "titulo": "Midjourney",
-      "url": "https://www.midjourney.com",
-      "pagina_url": "https://www.midjourney.com",
-      "tema": "imagen",
-      "tipo": "rellenar",
-      "ok": false,
-      "motivo": "robots.txt respondió 403: no se permite leer"
-    },
-    {
       "nombre": "Runway",
       "titulo": "Runway",
       "url": "https://runway.com",
@@ -58,7 +38,7 @@
       "tema": "video",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla planes y precios."
+      "motivo": "Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla planes y ofertas."
     },
     {
       "nombre": "Luma Dream Machine",
@@ -68,7 +48,7 @@
       "tema": "video",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "Luma ya no es una herramienta de una sola cosa: se presenta como agentes creativos que generan y refinan vídeo, imagen, audio y texto, además de investigación en IA física. Es una suite general, no encaja en la temática de vídeo."
+      "motivo": "Luma se presenta como una plataforma creativa multimodal (vídeo, imagen, audio y texto) con agentes generales, no como una herramienta dedicada a una sola cosa; además la web está centrada en precios y planes."
     },
     {
       "nombre": "Pika",
@@ -91,34 +71,54 @@
       "motivo": null
     },
     {
-      "nombre": "Udio",
-      "titulo": "Udio",
-      "url": "https://www.udio.com",
-      "pagina_url": "https://www.udio.com",
-      "tema": "musica",
-      "tipo": "rellenar",
-      "ok": false,
-      "motivo": "la página no trae texto suficiente para comprobar qué hace"
-    },
-    {
       "nombre": "ElevenLabs",
       "titulo": "ElevenLabs",
       "url": "https://elevenlabs.io",
       "pagina_url": "https://elevenlabs.io",
       "tema": "voz",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "La web se centra en voz, pero también ofrece imagen, vídeo, música y agentes conversacionales; es una plataforma amplia y no una herramienta que hace una sola cosa."
+      "ok": true,
+      "motivo": null
     },
     {
-      "nombre": "GitHub Copilot",
-      "titulo": "GitHub Copilot",
-      "url": "https://github.com/features/copilot",
-      "pagina_url": "https://github.com/features/copilot",
+      "nombre": "Lovable",
+      "titulo": "Lovable",
+      "url": "https://lovable.dev",
+      "pagina_url": "https://lovable.dev",
       "tema": "programacion",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "robots.txt prohíbe /features/copilot"
+      "motivo": "la fuente respondió 403"
+    },
+    {
+      "nombre": "Gamma",
+      "titulo": "Gamma",
+      "url": "https://gamma.app",
+      "pagina_url": "https://gamma.app",
+      "tema": "presentaciones",
+      "tipo": "rellenar",
+      "ok": false,
+      "motivo": "la fuente respondió 403"
+    },
+    {
+      "nombre": "Napkin AI",
+      "titulo": "Napkin AI",
+      "url": "https://www.napkin.ai",
+      "pagina_url": "https://www.napkin.ai",
+      "tema": "presentaciones",
+      "tipo": "rellenar",
+      "ok": true,
+      "motivo": null
+    },
+    {
+      "nombre": "Perplexity",
+      "titulo": "Perplexity",
+      "url": "https://www.perplexity.ai",
+      "pagina_url": "https://www.perplexity.ai",
+      "tema": "busqueda",
+      "tipo": "rellenar",
+      "ok": false,
+      "motivo": "la página no trae texto suficiente para comprobar qué hace"
     }
   ],
   "altas": [],
@@ -147,37 +147,31 @@
     {
       "nombre": "Runway",
       "url": "https://runway.com",
-      "motivo": "Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla planes y precios."
+      "motivo": "Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla planes y ofertas."
     },
     {
       "nombre": "Luma Dream Machine",
       "url": "https://lumalabs.ai",
-      "motivo": "Luma ya no es una herramienta de una sola cosa: se presenta como agentes creativos que generan y refinan vídeo, imagen, audio y texto, además de investigación en IA física. Es una suite general, no encaja en la temática de vídeo."
+      "motivo": "Luma se presenta como una plataforma creativa multimodal (vídeo, imagen, audio y texto) con agentes generales, no como una herramienta dedicada a una sola cosa; además la web está centrada en precios y planes."
     },
     {
       "nombre": "Pika",
       "url": "https://pika.art",
       "motivo": "Pika es una suite creativa que hace vídeo, imagen y audio a la vez, no una herramienta centrada en una sola cosa; además la web gira en torno a planes y precios."
-    },
-    {
-      "nombre": "ElevenLabs",
-      "url": "https://elevenlabs.io",
-      "motivo": "La web se centra en voz, pero también ofrece imagen, vídeo, música y agentes conversacionales; es una plataforma amplia y no una herramienta que hace una sola cosa."
     }
   ],
   "avisos": [
-    "Leonardo.Ai: la fuente respondió 403",
-    "Midjourney: robots.txt respondió 403: no se permite leer",
-    "Udio: la página no trae texto suficiente para comprobar qué hace",
-    "GitHub Copilot: robots.txt prohíbe /features/copilot",
-    "21 propuestas para Claude en control/despensero-candidatas.json."
+    "Lovable: la fuente respondió 403",
+    "Gamma: la fuente respondió 403",
+    "Perplexity: la página no trae texto suficiente para comprobar qué hace",
+    "22 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
     "escrita": true,
     "archivo": "agentes/borradores/tematicas.json",
     "motivo": null
   },
-  "resumen": "Ha dejado 6 herramientas comprobadas, 1 cambio, 21 propuestas para Claude. 5 avisos.",
+  "resumen": "Ha dejado 7 herramientas comprobadas, 1 cambio, 22 propuestas para Claude. 4 avisos.",
   "estado": "ok",
-  "duracion_seg": 8
+  "duracion_seg": 10
 }
