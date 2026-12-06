@@ -3,22 +3,8 @@
   "fuente": "models.dev",
   "url": "https://models.dev/api.json",
   "licencia": "MIT",
-  "descargado": "2026-12-05T13:15:15.131Z",
+  "descargado": "2026-12-06T13:19:24.975Z",
   "modelos": {
-    "openai/gpt-5.6-sol": {
-      "id": "openai/gpt-5.6-sol",
-      "nombre": "GPT-5.6 Sol",
-      "proveedor": "openai",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1050000,
-      "fecha_lanzamiento": "2026-07-09",
-      "actualizado": "2026-07-09"
-    },
     "openai/gpt-6.2-astra": {
       "id": "openai/gpt-6.2-astra",
       "nombre": "GPT-6.2 Astra",
@@ -33,9 +19,23 @@
       "fecha_lanzamiento": "2026-11-17",
       "actualizado": "2026-11-17"
     },
-    "anthropic/claude-fable-5": {
-      "id": "anthropic/claude-fable-5",
-      "nombre": "Claude Fable 5",
+    "openai/gpt-5.6-sol": {
+      "id": "openai/gpt-5.6-sol",
+      "nombre": "GPT-5.6 Sol",
+      "proveedor": "openai",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1050000,
+      "fecha_lanzamiento": "2026-07-09",
+      "actualizado": "2026-07-09"
+    },
+    "anthropic/claude-fable-5-1": {
+      "id": "anthropic/claude-fable-5-1",
+      "nombre": "Claude Fable 5.1",
       "proveedor": "anthropic",
       "lee_imagenes": true,
       "lee_archivos": true,
@@ -44,8 +44,8 @@
       "razona": true,
       "herramientas": true,
       "memoria_contexto": 1000000,
-      "fecha_lanzamiento": "2026-06-07",
-      "actualizado": "2026-06-09"
+      "fecha_lanzamiento": "2026-09-01",
+      "actualizado": "2026-09-01"
     },
     "anthropic/claude-opus-5-5": {
       "id": "anthropic/claude-opus-5-5",
@@ -75,9 +75,9 @@
       "fecha_lanzamiento": "2026-07-24",
       "actualizado": "2026-07-24"
     },
-    "anthropic/claude-fable-5-1": {
-      "id": "anthropic/claude-fable-5-1",
-      "nombre": "Claude Fable 5.1",
+    "anthropic/claude-fable-5": {
+      "id": "anthropic/claude-fable-5",
+      "nombre": "Claude Fable 5",
       "proveedor": "anthropic",
       "lee_imagenes": true,
       "lee_archivos": true,
@@ -86,22 +86,8 @@
       "razona": true,
       "herramientas": true,
       "memoria_contexto": 1000000,
-      "fecha_lanzamiento": "2026-09-01",
-      "actualizado": "2026-09-01"
-    },
-    "google/gemini-3.8-flash": {
-      "id": "google/gemini-3.8-flash",
-      "nombre": "Gemini 3.8 Flash",
-      "proveedor": "google",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": true,
-      "lee_video": true,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1048576,
-      "fecha_lanzamiento": "2026-09-02",
-      "actualizado": "2026-09-02"
+      "fecha_lanzamiento": "2026-06-07",
+      "actualizado": "2026-06-09"
     },
     "google/gemini-4-hydrogen": {
       "id": "google/gemini-4-hydrogen",
@@ -117,20 +103,6 @@
       "fecha_lanzamiento": "2026-11-12",
       "actualizado": "2026-11-12"
     },
-    "google/gemini-4-carbon": {
-      "id": "google/gemini-4-carbon",
-      "nombre": "Gemini 4 Carbon",
-      "proveedor": "google",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": true,
-      "lee_video": true,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1048576,
-      "fecha_lanzamiento": "2026-11-10",
-      "actualizado": "2026-11-10"
-    },
     "google/gemini-4-argon": {
       "id": "google/gemini-4-argon",
       "nombre": "Gemini 4 Argon",
@@ -144,6 +116,34 @@
       "memoria_contexto": 1048576,
       "fecha_lanzamiento": "2026-10-13",
       "actualizado": "2026-10-13"
+    },
+    "google/gemini-3.8-flash": {
+      "id": "google/gemini-3.8-flash",
+      "nombre": "Gemini 3.8 Flash",
+      "proveedor": "google",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": true,
+      "lee_video": true,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-09-02",
+      "actualizado": "2026-09-02"
+    },
+    "google/gemini-4-carbon": {
+      "id": "google/gemini-4-carbon",
+      "nombre": "Gemini 4 Carbon",
+      "proveedor": "google",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": true,
+      "lee_video": true,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-11-10",
+      "actualizado": "2026-11-10"
     },
     "xai/grok-4.5": {
       "id": "xai/grok-4.5",
@@ -271,6 +271,20 @@
       "fecha_lanzamiento": "2026-08-03",
       "actualizado": "2026-08-03"
     },
+    "moonshotai/kimi-k2.6": {
+      "id": "moonshotai/kimi-k2.6",
+      "nombre": "Kimi K2.6",
+      "proveedor": "moonshotai",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": true,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 262144,
+      "fecha_lanzamiento": "2026-04-20",
+      "actualizado": "2026-04-20"
+    },
     "moonshotai/kimi-k3": {
       "id": "moonshotai/kimi-k3",
       "nombre": "Kimi K3",
@@ -298,20 +312,6 @@
       "memoria_contexto": 1048576,
       "fecha_lanzamiento": "2026-10-23",
       "actualizado": "2026-10-23"
-    },
-    "moonshotai/kimi-k2.6": {
-      "id": "moonshotai/kimi-k2.6",
-      "nombre": "Kimi K2.6",
-      "proveedor": "moonshotai",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": true,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 262144,
-      "fecha_lanzamiento": "2026-04-20",
-      "actualizado": "2026-04-20"
     }
   },
   "indice": {
