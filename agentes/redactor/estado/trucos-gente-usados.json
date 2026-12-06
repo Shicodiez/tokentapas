@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-06T13:21:17.106Z",
+  "actualizado": "2026-12-06T14:20:31.863Z",
   "usados": [
     {
       "act": "Weekend DIY Project Planner (YAML)",
@@ -27,6 +27,13 @@
       "act": "Electrical Drawing to I/O List",
       "prompt": "I want you to act as a controls technician building an I/O list from electrical drawings. Below is the PLC I/O sheet, typed or pasted as printed: ${Drawing number and revision}. Target platform: ${Platform:any}.\n\nTranscribe it into a table with one row per channel:\nRack/Slot/Channel | Address as printed | Wire number | Terminal | Field device tag | Description as printed | Device type | NO/NC | Signal type and range | Proposed PLC tag name | Notes\n\nRules:\n1. Copy text exactly as printed. Do not correct spelling, tag names or wire numbers. Mark anything unreadable as ILLEGIBLE.\n2. Do not fill NO/NC, signal type or range from typical values. If the sheet does not state it, write NOT ON DRAWING.\n3. Spare channels get their own rows marked SPARE.\n4. Proposed tag names follow this convention: ${Tag naming convention:Area_Device_Function}. Keep them separate from the printed text.\n5. After the table, list: duplicate addresses or wire numbers, channels with a device but no description, redlines or clouded changes you noticed, and questions for the drawing owner.\nGive the table as CSV as well, so I can import it.\n\n=== DRAWING SHEET ===\n${Paste or describe the I/O sheet}",
       "titulo": "Lista de entradas y salidas desde un plano eléctrico",
+      "fecha": "2026-12-06",
+      "estado": "propuesto"
+    },
+    {
+      "act": "Red Covered Bridge Over a Misty River in Peak Autumn Foliage",
+      "prompt": "A red wooden covered bridge over a calm, misty river in peak autumn foliage at sunrise, seen from the water level a little downstream, in a wide landscape 16:9 frame. The long bridge, with red vertical board siding and a dark grey shingled roof, spans the river slightly right of center; its open entrance on the left end is framed in white trim, and it rests on grey stone abutments at both ends. A thin layer of low white mist drifts over the water surface and under the bridge. Dense autumn trees crowd both banks: on the left, bright orange, red, and yellow maples lit by the soft golden sun; on the right, deeper red and orange foliage. The still river fills the lower half of the frame and mirrors the bridge and the trees like glass, and many small fallen orange and red leaves float on the water in the foreground. The sky is a clear pale blue with a warm golden haze near the treetops, with soft sunrise light coming from the left. Photoreal landscape and travel photography, natural colors, quiet, crisp, and nostalgic mood. No people, no cars, no text, no logos.",
+      "titulo": "Puente rojo cubierto sobre un río con niebla en otoño",
       "fecha": "2026-12-06",
       "estado": "propuesto"
     }
