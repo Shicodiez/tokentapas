@@ -1,7 +1,7 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-06T14:20:42.955Z",
+  "fecha": "2026-12-06T15:59:59.287Z",
   "fecha_dia": "2026-12-06",
   "modo": "programado (tras el Redactor)",
   "revisados": [],
@@ -12,9 +12,16 @@
   "guias_rechazadas": 0,
   "tematicas": {
     "estado": "aprobado",
-    "saltado": true,
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": {
+      "citas_comprobadas": 4,
+      "altas": 0,
+      "bajas": 0,
+      "cambios": 4,
+      "actualizaciones": 0,
+      "max_altas_dia": 3
+    }
   },
   "trucos_gente": {
     "estado": "rechazado",
@@ -36,7 +43,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar. Trucos de la gente: rechazado.",
+  "resumen": "No había borradores nuevos que revisar. Por temática: aprobado. Trucos de la gente: rechazado.",
   "estado": "ok",
-  "duracion_seg": 4
+  "duracion_seg": 3
 }
