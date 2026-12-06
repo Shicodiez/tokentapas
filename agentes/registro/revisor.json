@@ -1,8 +1,8 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-05T15:58:34.763Z",
-  "fecha_dia": "2026-12-05",
+  "fecha": "2026-12-06T13:21:26.009Z",
+  "fecha_dia": "2026-12-06",
   "modo": "programado (tras el Redactor)",
   "revisados": [],
   "aprobados": 0,
@@ -20,11 +20,10 @@
     "estado": "rechazado",
     "saltado": false,
     "motivos": [
-      "licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)",
       "ese prompt ya se ha publicado o ya se ha usado"
     ],
     "comprobacion": {
-      "licencia": false,
+      "licencia": true,
       "original_en_csv": true,
       "sin_descarte": true,
       "sin_repetir": false,
