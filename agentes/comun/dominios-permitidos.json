@@ -37,6 +37,16 @@
       "rutas": ["/api.json"]
     },
     {
+      "host": "trends.google.com",
+      "motivo": "Feed RSS oficial de «Tendencias del momento» de Google Trends. Solo /trending/rss; prohibido /explore, /trends/explore y las rutas internas.",
+      "rutas": ["/trending/rss"]
+    },
+    {
+      "host": "wikimedia.org",
+      "motivo": "API oficial de visitas a artículos de Wikipedia (Wikimedia REST pageviews, datos CC0, sin clave). Solo la ruta de métricas.",
+      "rutas": ["/api/rest_v1/metrics/pageviews/**"]
+    },
+    {
       "host": "api.github.com",
       "motivo": "API oficial de GitHub: lanzamientos y README de repos oficiales de las compañías; fichas, README y licencias de «Lo que monta la gente» y «Complementos».",
       "rutas": ["/**"]

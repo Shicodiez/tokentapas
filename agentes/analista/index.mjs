@@ -14,6 +14,13 @@ import {
 import { agregar, consultar, elegirSitio, listarSitios } from './lib/cloudflare.mjs';
 import { revisarSeo } from './lib/seo.mjs';
 import { escribirPropuestas } from './lib/propuestas.mjs';
+import {
+  CITA_GOOGLE_TRENDS,
+  URL_GOOGLE_TRENDS,
+  leerResumenTendencias,
+} from './lib/tendencias.mjs';
+import { CITA_WIKIMEDIA, URL_WIKIMEDIA, leerWikipedia } from './lib/wikipedia.mjs';
+import { combinarTemas, leerContenidoWeb } from './lib/temas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -23,6 +30,7 @@ const FICHERO_ANALISTA = path.join(RAIZ, 'control', 'analista.json');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'analista.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
+const WIKI_CONFIG = path.join(RAIZ, 'agentes', 'analista', 'tendencias', 'wikipedia.json');
 
 const SITIO = (process.env.ANALISTA_SITIO ?? 'https://tokentapas.pages.dev').replace(/\/+$/, '');
 const HOST = (() => {
@@ -32,6 +40,7 @@ const HOST = (() => {
     return 'tokentapas.pages.dev';
   }
 })();
+const SIN_RED = /^(1|true|si|sí)$/i.test(String(process.env.ANALISTA_SIN_RED ?? '').trim());
 
 function registroBase(hoy) {
   return {
@@ -43,9 +52,27 @@ function registroBase(hoy) {
     estado: 'ok',
     aviso: null,
     propuestas: 0,
+    visitas: null,
+    tendencias: 0,
     resumen: '',
     duracion_seg: 0,
   };
+}
+
+function fuentes() {
+  return [
+    {
+      nombre: 'Google Trends',
+      url: URL_GOOGLE_TRENDS,
+      cita: CITA_GOOGLE_TRENDS,
+    },
+    {
+      nombre: 'Wikimedia',
+      url: URL_WIKIMEDIA,
+      cita: CITA_WIKIMEDIA,
+      licencia: 'CC0',
+    },
+  ];
 }
 
 async function actualizarControl(resumen, estado, avisosNuevos = []) {
@@ -60,7 +87,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   const fila = {
     id: 'analista',
     nombre: 'Analista',
-    que: 'Cada lunes lee las visitas de Cloudflare y revisa el SEO de la web. Solo escribe propuestas para Sergio; nunca cambia nada.',
+    que: 'Cada lunes lee las visitas, el SEO y las tendencias de IA (Google Trends y Wikipedia), y propone temas para guías y escuela. Solo escribe propuestas para Sergio; nunca cambia nada.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: proximoLunes(9),
@@ -79,82 +106,59 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   await escribirJson(FICHERO_CONTROL, lista);
 }
 
-async function terminarSinClaves(hoy, arranque) {
-  const aviso = 'Falta la clave de Cloudflare (CF_API_TOKEN y CF_ACCOUNT_ID).';
-  const salida = {
-    fecha: hoy,
-    estado: 'sin-claves',
-    aviso,
-    periodo: null,
-    visitas: null,
-    paginas: [],
-    referentes: [],
-    seo: null,
-    propuestas: [],
-  };
-  await escribirJson(FICHERO_ANALISTA, salida);
+async function leerTemas({ hoy, contenidoWeb }) {
+  let tendencias;
+  try {
+    tendencias = await leerResumenTendencias({ raiz: RAIZ, hoy, dias: 7 });
+  } catch (error) {
+    tendencias = {
+      ok: false,
+      motivo: `Google Trends ha fallado: ${corto(error.message, 200)}`,
+      terminos: [],
+    };
+  }
 
-  const registro = registroBase(hoy);
-  registro.estado = 'ok';
-  registro.aviso = aviso;
-  registro.resumen = 'No se ha podido leer Cloudflare: falta la clave de Cloudflare.';
-  registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
-  await escribirJson(FICHERO_REGISTRO, registro);
+  let wikipedia;
+  if (SIN_RED) {
+    wikipedia = {
+      ok: false,
+      motivo: 'lectura de Wikipedia saltada (ANALISTA_SIN_RED)',
+      temas: [],
+      subidas: [],
+      bajadas: [],
+    };
+  } else {
+    const config = await leerJson(WIKI_CONFIG, null);
+    if (!config) {
+      wikipedia = {
+        ok: false,
+        motivo: 'falta agentes/analista/tendencias/wikipedia.json',
+        temas: [],
+        subidas: [],
+        bajadas: [],
+      };
+    } else {
+      try {
+        wikipedia = await leerWikipedia({ config, hoy, log: console.log });
+      } catch (error) {
+        wikipedia = {
+          ok: false,
+          motivo: `Wikipedia ha fallado: ${corto(error.message, 200)}`,
+          temas: [],
+          subidas: [],
+          bajadas: [],
+        };
+      }
+    }
+  }
 
-  await actualizarControl(registro.resumen, 'ok', [
-    {
-      fecha: fechaHoraMadrid(),
-      nivel: 'info',
-      texto: aviso,
-      slug: null,
-      tipo: 'claves',
-      confirmado: true,
-      fuente: null,
-      cita: null,
-    },
-  ]);
+  const temas = combinarTemas({
+    tendencias: tendencias.terminos,
+    wikipedia,
+    contenidoWeb,
+  });
 
-  console.log(`[analista] ${registro.resumen}`);
-  return 0;
-}
-
-async function terminarConAviso({ hoy, arranque, aviso, estadoControl = 'fallo', detalle = null }) {
-  const salida = {
-    fecha: hoy,
-    estado: estadoControl === 'ok' ? 'ok' : 'error',
-    aviso,
-    periodo: null,
-    visitas: null,
-    paginas: [],
-    referentes: [],
-    seo: null,
-    propuestas: [],
-    ...(detalle ? { detalle } : {}),
-  };
-  await escribirJson(FICHERO_ANALISTA, salida);
-
-  const registro = registroBase(hoy);
-  registro.estado = estadoControl;
-  registro.aviso = aviso;
-  registro.resumen = aviso;
-  registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
-  await escribirJson(FICHERO_REGISTRO, registro);
-
-  await actualizarControl(aviso, estadoControl, [
-    {
-      fecha: fechaHoraMadrid(),
-      nivel: estadoControl === 'ok' ? 'info' : 'ojo',
-      texto: aviso,
-      slug: null,
-      tipo: 'analitica',
-      confirmado: true,
-      fuente: null,
-      cita: null,
-    },
-  ]);
-
-  console.log(`[analista] ${aviso}`);
-  return estadoControl === 'ok' ? 0 : 1;
+  return { tendencias, wikipedia, temas };
 }
 
 async function main() {
@@ -166,74 +170,96 @@ async function main() {
     return 0;
   }
 
+  const contenidoWeb = await leerContenidoWeb({ raiz: RAIZ });
+  const { wikipedia, temas } = await leerTemas({ hoy, contenidoWeb });
+
   const token = String(process.env.CF_API_TOKEN ?? '').trim();
   const account = String(process.env.CF_ACCOUNT_ID ?? '').trim();
-  if (!token || !account) return terminarSinClaves(hoy, arranque);
+  const sinClaves = !token || !account;
 
-  let siteTag = String(process.env.CF_SITE_TAG ?? '').trim();
-  if (!siteTag) {
+  let cf = null;
+  let cfError = null;
+  let detalle = null;
+
+  if (!sinClaves) {
     try {
+      // El 7 dic el secreto CF_SITE_TAG no era la etiqueta del sitio y salían 0 visitas
+      // (Cloudflare tenía 58). Por eso SIEMPRE se mira la lista de sitios: el secreto solo
+      // vale si coincide con la etiqueta (o con el token del contador) de un sitio de la cuenta.
       const sitios = await listarSitios({ token, account });
-      const sitio = elegirSitio(sitios, HOST);
+      detalle = { sitios: sitios.map((s) => s?.host ?? s?.site_tag ?? null).filter(Boolean).slice(0, 20) };
+      const pedido = String(process.env.CF_SITE_TAG ?? '').trim();
+      const porSecreto = pedido
+        ? sitios.find((s) => s?.site_tag === pedido || s?.site_token === pedido)
+        : null;
+      const sitio = porSecreto ?? elegirSitio(sitios, HOST);
       if (!sitio) {
-        return terminarConAviso({
-          hoy,
-          arranque,
-          aviso: `No encuentro el sitio ${HOST} en Cloudflare Web Analytics.`,
-          detalle: { sitios: sitios.map((s) => s?.host ?? s?.site_tag ?? null).filter(Boolean).slice(0, 20) },
-        });
+        throw new Error(`No encuentro el sitio ${HOST} en Cloudflare Web Analytics.`);
       }
-      siteTag = String(sitio.site_tag ?? '').trim();
-      if (!siteTag) {
-        return terminarConAviso({ hoy, arranque, aviso: 'El sitio de Cloudflare no tiene identificador (site tag).' });
+      if (pedido && !porSecreto) {
+        console.log('[analista] CF_SITE_TAG no es ningún sitio de la cuenta: se usa el sitio de la web.');
       }
+      const siteTag = String(sitio.site_tag ?? '').trim();
+      if (!siteTag) throw new Error('El sitio de Cloudflare no tiene identificador (site tag).');
+
+      const hasta = sumarDias(hoy, -1);
+      const desde = sumarDias(hasta, -6);
+      const anteriorHasta = sumarDias(desde, -1);
+      const anteriorDesde = sumarDias(anteriorHasta, -6);
+
+      const filasActual = await consultar({ token, account, siteTag, desde, hasta });
+      const filasAnterior = await consultar({ token, account, siteTag, desde: anteriorDesde, hasta: anteriorHasta });
+      const actual = agregar(filasActual);
+      const anterior = agregar(filasAnterior);
+      const diferencia = actual.visitas - anterior.visitas;
+      const porcentaje = anterior.visitas > 0
+        ? Math.round((diferencia / anterior.visitas) * 1000) / 10
+        : null;
+
+      cf = {
+        periodo: { desde, hasta, anterior_desde: anteriorDesde, anterior_hasta: anteriorHasta },
+        actual,
+        anterior,
+        diferencia,
+        porcentaje,
+      };
     } catch (error) {
-      return terminarConAviso({ hoy, arranque, aviso: `Cloudflare no responde: ${corto(error.message, 300)}` });
+      cfError = error.message;
     }
   }
 
-  const hasta = sumarDias(hoy, -1);
-  const desde = sumarDias(hasta, -6);
-  const anteriorHasta = sumarDias(desde, -1);
-  const anteriorDesde = sumarDias(anteriorHasta, -6);
-
-  let actual;
-  let anterior;
-  try {
-    const filasActual = await consultar({ token, account, siteTag, desde, hasta });
-    const filasAnterior = await consultar({ token, account, siteTag, desde: anteriorDesde, hasta: anteriorHasta });
-    actual = agregar(filasActual);
-    anterior = agregar(filasAnterior);
-  } catch (error) {
-    return terminarConAviso({ hoy, arranque, aviso: `No se han podido leer las visitas: ${corto(error.message, 300)}` });
-  }
-
-  const diferencia = actual.visitas - anterior.visitas;
-  const porcentaje = anterior.visitas > 0
-    ? Math.round((diferencia / anterior.visitas) * 1000) / 10
-    : null;
-
   let seo = null;
-  try {
-    seo = await revisarSeo({ base: SITIO });
-  } catch (error) {
-    seo = { ok: false, problemas: [`no se ha podido revisar la web publicada: ${corto(error.message, 200)}`], paginas: [], enlaces: { revisados: 0, rotos: [] }, sitemap: null, robots: null };
+  if (!SIN_RED) {
+    try {
+      seo = await revisarSeo({ base: SITIO });
+    } catch (error) {
+      seo = {
+        ok: false,
+        problemas: [`no se ha podido revisar la web publicada: ${corto(error.message, 200)}`],
+        paginas: [],
+        enlaces: { revisados: 0, rotos: [] },
+        sitemap: null,
+        robots: null,
+      };
+    }
   }
 
   const datos = {
-    periodo: { desde, hasta, anterior_desde: anteriorDesde, anterior_hasta: anteriorHasta },
+    periodo: cf?.periodo ?? null,
     numero_de_propuestas: 4,
     propuestas_min: 3,
     propuestas_max: 5,
-    visitas: {
-      total: actual.visitas,
-      anterior: anterior.visitas,
-      diferencia,
-      porcentaje,
-      por_dia: actual.por_dia,
-    },
-    paginas: actual.paginas,
-    referentes: actual.referentes,
+    visitas: cf
+      ? {
+          total: cf.actual.visitas,
+          anterior: cf.anterior.visitas,
+          diferencia: cf.diferencia,
+          porcentaje: cf.porcentaje,
+          por_dia: cf.actual.por_dia,
+        }
+      : null,
+    paginas: cf?.actual.paginas ?? [],
+    referentes: cf?.actual.referentes ?? [],
     seo: seo
       ? {
           ok: seo.ok,
@@ -244,59 +270,54 @@ async function main() {
           robots_ok: seo.robots?.ok ?? null,
         }
       : null,
+    tendencias: temas,
+    wikipedia: {
+      subidas: (wikipedia.subidas ?? []).slice(0, 10),
+      bajadas: (wikipedia.bajadas ?? []).slice(0, 10),
+    },
+    fuentes: fuentes().map(({ nombre, cita }) => ({ nombre, cita })),
   };
 
-  const propuestas = await escribirPropuestas({ datos });
+  let propuestas = { ok: true, propuestas: [], descartadas: [] };
+  if (cf) {
+    propuestas = await escribirPropuestas({ datos });
+  }
 
-  const avisos = [];
-  let estado = 'ok';
+  let estado;
   let aviso = null;
+  let estadoControl = 'ok';
 
-  if (!propuestas.ok) {
+  if (sinClaves) {
+    estado = 'sin-claves';
+    aviso = 'Falta la clave de Cloudflare (CF_API_TOKEN y CF_ACCOUNT_ID).';
+  } else if (cfError) {
+    estado = 'error';
+    aviso = `No se han podido leer las visitas: ${corto(cfError, 300)}`;
+    estadoControl = 'fallo';
+  } else if (!propuestas.ok) {
     estado = 'fallo';
     aviso = `No se han podido escribir propuestas: ${propuestas.motivo}`;
-    avisos.push({
-      fecha: fechaHoraMadrid(),
-      nivel: 'ojo',
-      texto: aviso,
-      slug: null,
-      tipo: 'analitica',
-      confirmado: true,
-      fuente: null,
-      cita: null,
-    });
+    estadoControl = 'fallo';
   } else {
-    avisos.push({
-      fecha: fechaHoraMadrid(),
-      nivel: 'info',
-      texto: `Analista semanal: ${propuestas.propuestas.length} propuestas y ${(seo?.problemas ?? []).length} avisos de SEO.`,
-      slug: null,
-      tipo: 'analitica',
-      confirmado: true,
-      fuente: null,
-      cita: null,
-    });
+    estado = 'ok';
   }
 
   const salida = {
     fecha: hoy,
     estado,
     aviso,
-    periodo: {
-      desde,
-      hasta,
-      anterior_desde: anteriorDesde,
-      anterior_hasta: anteriorHasta,
-    },
-    visitas: {
-      total: actual.visitas,
-      anterior: anterior.visitas,
-      diferencia,
-      porcentaje,
-      por_dia: actual.por_dia,
-    },
-    paginas: actual.paginas,
-    referentes: actual.referentes,
+    periodo: cf?.periodo ?? null,
+    visitas: cf
+      ? {
+          total: cf.actual.visitas,
+          anterior: cf.anterior.visitas,
+          diferencia: cf.diferencia,
+          porcentaje: cf.porcentaje,
+          por_dia: cf.actual.por_dia,
+        }
+      : null,
+    paginas: cf?.actual.paginas ?? [],
+    referentes: cf?.actual.referentes ?? [],
     seo: seo
       ? {
           ok: seo.ok,
@@ -308,26 +329,68 @@ async function main() {
         }
       : null,
     propuestas: propuestas.propuestas,
+    tendencias: temas.map((tema) => ({
+      tema: tema.tema,
+      dias: tema.dias,
+      paises: tema.paises,
+      fuente: tema.fuente,
+      ...(tema.ya_en_web?.length ? { ya_en_web: tema.ya_en_web } : {}),
+      ...(tema.wikipedia ? { wikipedia: tema.wikipedia } : {}),
+    })),
+    wikipedia: {
+      ok: wikipedia.ok,
+      motivo: wikipedia.motivo ?? null,
+      subidas: (wikipedia.subidas ?? []).slice(0, 10),
+      bajadas: (wikipedia.bajadas ?? []).slice(0, 10),
+    },
+    fuentes: fuentes(),
+    ...(detalle ? { detalle } : {}),
   };
 
   await escribirJson(FICHERO_ANALISTA, salida);
 
+  const avisos = [];
+  if (estado === 'ok') {
+    avisos.push({
+      fecha: fechaHoraMadrid(),
+      nivel: 'info',
+      texto: `Analista semanal: ${propuestas.propuestas.length} propuestas, ${temas.length} temas que suben y ${(seo?.problemas ?? []).length} avisos de SEO.`,
+      slug: null,
+      tipo: 'analitica',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    });
+  } else {
+    avisos.push({
+      fecha: fechaHoraMadrid(),
+      nivel: sinClaves ? 'info' : 'ojo',
+      texto: aviso,
+      slug: null,
+      tipo: sinClaves ? 'claves' : 'analitica',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    });
+  }
+
   const resumen = estado === 'ok'
-    ? `Semana del ${desde} al ${hasta}: ${actual.visitas} visitas (${diferencia >= 0 ? '+' : ''}${diferencia} respecto a la anterior). ${propuestas.propuestas.length} propuestas.`
-    : `No se han podido escribir las propuestas: ${propuestas.motivo}`;
+    ? `Semana del ${cf.periodo.desde} al ${cf.periodo.hasta}: ${cf.actual.visitas} visitas (${cf.diferencia >= 0 ? '+' : ''}${cf.diferencia} respecto a la anterior). ${propuestas.propuestas.length} propuestas y ${temas.length} temas que suben.`
+    : aviso;
 
   const registro = registroBase(hoy);
-  registro.estado = estado;
+  registro.estado = estadoControl;
   registro.aviso = aviso;
   registro.propuestas = propuestas.propuestas.length;
-  registro.visitas = actual.visitas;
+  registro.visitas = cf?.actual.visitas ?? null;
+  registro.tendencias = temas.length;
   registro.resumen = resumen;
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
   await escribirJson(FICHERO_REGISTRO, registro);
 
-  await actualizarControl(resumen, estado, avisos);
+  await actualizarControl(resumen, estadoControl, avisos);
   console.log(`[analista] ${resumen} (${registro.duracion_seg} s)`);
-  return estado === 'ok' ? 0 : 1;
+  return estadoControl === 'ok' ? 0 : 1;
 }
 
 main()
