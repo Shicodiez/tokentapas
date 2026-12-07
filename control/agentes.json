@@ -1378,16 +1378,26 @@
   {
     "id": "analista",
     "nombre": "Analista",
-    "que": "Cada lunes lee las visitas de Cloudflare y revisa el SEO de la web. Solo escribe propuestas para Sergio; nunca cambia nada.",
-    "estado": "ok",
-    "ultima": "2026-12-07T14:53",
+    "que": "Cada lunes lee las visitas, el SEO y las tendencias de IA (Google Trends y Wikipedia), y propone temas para guías y escuela. Solo escribe propuestas para Sergio; nunca cambia nada.",
+    "estado": "fallo",
+    "ultima": "2026-12-07T15:21",
     "proxima": "2026-12-14T10:00",
-    "resumen": "Semana del 2026-11-30 al 2026-12-06: 0 visitas (+0 respecto a la anterior). 4 propuestas.",
+    "resumen": "No se han podido leer las visitas: Cloudflare respondió 403: {\"success\":false,\"errors\":[{\"code\":10000,\"message\":\"Authentication error\",\"documentation_url\":\"https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/list\"}],\"messages\":[],\"result\":null}",
     "avisos": [
       {
         "fecha": "2026-12-07T14:53",
         "nivel": "info",
         "texto": "Analista semanal: 4 propuestas y 0 avisos de SEO.",
+        "slug": null,
+        "tipo": "analitica",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-07T15:21",
+        "nivel": "ojo",
+        "texto": "No se han podido leer las visitas: Cloudflare respondió 403: {\"success\":false,\"errors\":[{\"code\":10000,\"message\":\"Authentication error\",\"documentation_url\":\"https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/list\"}],\"messages\":[],\"result\":null}",
         "slug": null,
         "tipo": "analitica",
         "confirmado": true,

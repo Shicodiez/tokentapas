@@ -1,13 +1,14 @@
 {
   "agente": "analista",
   "version": 1,
-  "fecha": "2026-12-07T13:53:27.214Z",
+  "fecha": "2026-12-07T14:21:51.269Z",
   "fecha_dia": "2026-12-07",
   "modo": "programado (semanal)",
-  "estado": "ok",
-  "aviso": null,
-  "propuestas": 4,
-  "resumen": "Semana del 2026-11-30 al 2026-12-06: 0 visitas (+0 respecto a la anterior). 4 propuestas.",
-  "duracion_seg": 25,
-  "visitas": 0
+  "estado": "fallo",
+  "aviso": "No se han podido leer las visitas: Cloudflare respondió 403: {\"success\":false,\"errors\":[{\"code\":10000,\"message\":\"Authentication error\",\"documentation_url\":\"https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/list\"}],\"messages\":[],\"result\":null}",
+  "propuestas": 0,
+  "visitas": null,
+  "tendencias": 1,
+  "resumen": "No se han podido leer las visitas: Cloudflare respondió 403: {\"success\":false,\"errors\":[{\"code\":10000,\"message\":\"Authentication error\",\"documentation_url\":\"https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/list\"}],\"messages\":[],\"result\":null}",
+  "duracion_seg": 26
 }
