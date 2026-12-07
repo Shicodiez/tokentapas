@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-07T16:52:41.617Z",
+  "fecha": "2026-12-07T20:14:58.356Z",
   "fecha_dia": "2026-12-07",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -65,7 +65,7 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 1,
+      "items": 2,
       "motivo": null
     },
     {
@@ -178,15 +178,29 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 1,
-  "borradores": [],
+  "candidatos": 2,
+  "borradores": [
+    {
+      "archivo": "2026-12-07-pomelli-convierte-tus-fotos-y-videos-en-videos-promocionales.md",
+      "archivo_citas": "2026-12-07-pomelli-convierte-tus-fotos-y-videos-en-videos-promocionales.json",
+      "titulo": "Pomelli convierte tus fotos y vídeos en vídeos promocionales",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true
+    }
+  ],
   "descartados": [
     {
       "ia": "gemini",
       "titulo": "Relive your favorite 2026 moments with Google Photos Recap",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo anuncia el despliegue de Google Photos Recap, sin datos sobre funciones nuevas de Gemini ni información útil que contar sin hablar de planes o precios."
+      "motivo": "La fuente solo anuncia el despliegue de Google Photos Recap, una función de recuerdos de fotos, sin datos sobre una novedad de IA ni información suficiente para redactar la noticia."
     }
   ],
   "trucos": {
@@ -322,7 +336,7 @@
     "guardado": true,
     "fecha": "2026-12-07"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 7,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ya hay un truco publicado hoy; no se añade otro.",
+  "duracion_seg": 9,
   "estado": "ok"
 }
