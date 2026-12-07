@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-07T10:11:38.888Z",
+  "fecha": "2026-12-07T15:07:32.428Z",
   "fecha_dia": "2026-12-07",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -54,10 +54,10 @@
       "ia": "gemini",
       "nombre": "Gemini",
       "tipo": "rss",
-      "url": "https://blog.google/products/gemini/rss/",
-      "ok": false,
+      "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
+      "ok": true,
       "items": 0,
-      "motivo": "la redirección no está permitida: la ruta no está permitida en blog.google (solo: /products/gemini/rss/, /rss/) (blog.google)"
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "gemini",
@@ -65,8 +65,8 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 1,
+      "motivo": null
     },
     {
       "ia": "gemini",
@@ -117,10 +117,10 @@
       "ia": "mistral",
       "nombre": "Mistral Vibe",
       "tipo": "rss",
-      "url": "https://mistral.ai/rss.xml",
-      "ok": false,
+      "url": "https://mistral.ai/news/rss",
+      "ok": true,
       "items": 0,
-      "motivo": "la redirección no está permitida: la ruta no está permitida en mistral.ai (solo: /rss.xml, /rss) (mistral.ai)"
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "mistral",
@@ -178,209 +178,102 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 0,
+  "candidatos": 1,
   "borradores": [],
-  "descartados": [],
+  "descartados": [
+    {
+      "ia": "gemini",
+      "titulo": "Relive your favorite 2026 moments with Google Photos Recap",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "La fuente no trata sobre Gemini ni sobre una función de IA: es un anuncio de Google Photos Recap, y el texto disponible no aporta datos útiles sobre ninguna novedad de IA que se pueda contar sin especular."
+    }
+  ],
   "trucos": {
-    "publicados": [
-      {
-        "fecha": "2026-12-07",
-        "titulo": "Pide a Gemini que te haga un gráfico a partir de tu hoja de cálculo",
-        "texto": "Adjunta una hoja de cálculo a Gemini y pídele que cree un gráfico con tus datos. Después puedes ajustarlo: cambiar el tipo de gráfico o las etiquetas y actualizarlo.",
-        "categoria": "Otro",
-        "dificultad": "Fácil",
-        "ia": "gemini",
-        "nombre": "Gemini",
-        "url": "https://support.google.com/gemini/answer/14903178?hl=en",
-        "cita": "You can ask the Gemini web app to create a chart based on your attacheded spreadsheet(s)",
-        "archivo": "data/trucos.json"
-      }
-    ],
-    "descartados": [
-      {
-        "ia": "mistral",
-        "url": "https://github.com/mistralai/cookbook",
-        "titulo": "README oficial de mistralai/cookbook",
-        "motivo": "La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, agentes con código). No ofrece un truco claro y honesto que una persona normal pueda aplicar con la IA tal como se usa hoy, y las…",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://github.com/QwenLM/Qwen-Agent",
-        "titulo": "README oficial de QwenLM/Qwen-Agent",
-        "motivo": "La página es documentación técnica para desarrolladores: todo el contenido práctico requiere instalar paquetes, configurar claves de API, escribir código Python o desplegar modelos. No hay un truco claro que una persona normal pueda hacer…",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/gspo/",
-        "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje (GSPO) dirigido a investigadores; no describe ninguna función práctica que una persona normal pueda usar con la IA.",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/qwen-mt/",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "titulo": "README oficial de MoonshotAI/kimi-cli",
-        "motivo": "La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores. No ofrece un truco práctico para gente normal.",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://github.com/openai/openai-cookbook",
-        "titulo": "README oficial de openai/openai-cookbook",
-        "motivo": "La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT.",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar.",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según políticas, dirigido a desarrolladores; no ofrece un truco práctico para gente normal que use ChatGPT.",
-        "inyeccion": false
-      },
-      {
-        "ia": "claude",
-        "url": "https://github.com/anthropics/claude-cookbooks",
-        "titulo": "README oficial de anthropics/claude-cookbooks",
-        "motivo": "La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal.",
-        "inyeccion": false
-      },
-      {
-        "ia": "gemini",
-        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "gemini",
-        "url": "https://support.google.com/gemini/answer/13695044?hl=en",
-        "motivo": "ya se había usado antes"
-      }
-    ],
+    "publicados": [],
+    "descartados": [],
     "ideas": {
-      "hacker_news": 9,
-      "paginas": 11,
-      "repos": 9,
-      "ejemplos_hn": [
-        {
-          "ia": "chatgpt",
-          "titulo": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-          "puntos": 282
-        },
-        {
-          "ia": "chatgpt",
-          "titulo": "Dutch company sues OpenAI for 155M euros and wants its data out of ChatGPT",
-          "puntos": 48
-        },
-        {
-          "ia": "claude",
-          "titulo": "People report Claude sabotages any ML-related projects/tasks",
-          "puntos": 1125
-        },
-        {
-          "ia": "claude",
-          "titulo": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-          "puntos": 464
-        },
-        {
-          "ia": "claude",
-          "titulo": "Claude refuses to share information on Dario Amodei's wife",
-          "puntos": 162
-        },
-        {
-          "ia": "gemini",
-          "titulo": "I built an LLM where Gemini 4 wrote the initial weights as code",
-          "puntos": 536
-        },
-        {
-          "ia": "gemini",
-          "titulo": "Gemini 4 Live and Gemini 4 Live Translate",
-          "puntos": 134
-        },
-        {
-          "ia": "gemini",
-          "titulo": "Mid-conversation system instructions in the Gemini API",
-          "puntos": 95
-        }
-      ]
+      "hacker_news": 0,
+      "paginas": 0,
+      "repos": 0,
+      "ejemplos_hn": []
     },
     "build": {
-      "ok": true,
+      "ok": null,
       "error": null
     },
     "avisos": [
-      "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, agentes con código). No ofrece un truco claro y honesto que una persona normal pueda aplicar con la IA tal como se usa hoy, y las….",
-      "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido práctico requiere instalar paquetes, configurar claves de API, escribir código Python o desplegar modelos. No hay un truco claro que una persona normal pueda hacer….",
-      "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje (GSPO) dirigido a investigadores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
-      "Truco descartado (Kimi): La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores. No ofrece un truco práctico para gente normal..",
-      "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT..",
-      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
-      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según políticas, dirigido a desarrolladores; no ofrece un truco práctico para gente normal que use ChatGPT..",
-      "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal..",
-      "Truco publicado: «Pide a Gemini que te haga un gráfico a partir de tu hoja de cálculo»."
+      "Ya hay un truco publicado hoy; no se añade otro."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Blue Stepped Alley in Chefchaouen with Two Cats at Sunrise",
+      "act": "Architectural Study Sheet: [HISTORIC_SITE_NAME]",
       "fecha": "2026-12-07"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Callejón azul con escaleras y dos gatos al amanecer",
-      "para_que": "Sirve para crear una imagen fotorrealista de un callejón con escaleras azules y dos gatos al amanecer.",
-      "act": "Blue Stepped Alley in Chefchaouen with Two Cats at Sunrise"
+      "titulo": "Lámina de estudio arquitectónico",
+      "para_que": "Sirve para crear una infografía estilo antiguo con el alzado, detalles y plano de un lugar histórico.",
+      "act": "Architectural Study Sheet: [HISTORIC_SITE_NAME]"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Callejón azul con escaleras y dos gatos al amanecer»."
+      "Propuesta de truco de la gente: «Lámina de estudio arquitectónico»."
+    ],
+    "estado": "ok"
+  },
+  "montajes": {
+    "seleccionado": {
+      "hilo_hn": "50682432",
+      "titulo": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
+      "titulo": "Venndetta: puzles diarios de diagramas de Venn con datos reales",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50682432"
+    },
+    "descartados": [],
+    "avisos": [
+      "Propuesta de montaje: «Venndetta: puzles diarios de diagramas de Venn con datos reales»."
+    ],
+    "estado": "ok"
+  },
+  "complementos": {
+    "seleccionado": {
+      "repo": "https://github.com/cheaper-inference/OmniCopilot",
+      "nombre": "OmniCopilot"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
+      "nombre": "OmniCopilot",
+      "repo": "https://github.com/cheaper-inference/OmniCopilot"
+    },
+    "descartados": [],
+    "avisos": [
+      "Propuesta de complemento: «OmniCopilot»."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [],
+    "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar",
+      "crear-web-o-app",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
+    ],
     "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "mates-y-deberes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ciencia-e-historia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "programar",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
       {
         "tarea": "crear-imagenes",
         "motivo": "no han cambiado los resultados"
@@ -394,57 +287,23 @@
         "motivo": "no han cambiado los resultados"
       },
       {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
         "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
         "motivo": "no han cambiado los resultados"
       }
     ]
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Callejón azul con escaleras y dos gatos al amanecer».",
-    "Truco descartado (Mistral Vibe): La página es un repositorio de cuadernos y ejemplos técnicos para desarrolladores (API, SDK, notebooks, MCP, agentes con código). No ofrece un truco claro y honesto que una persona normal pueda aplicar con la IA tal como se usa hoy, y las….",
-    "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el contenido práctico requiere instalar paquetes, configurar claves de API, escribir código Python o desplegar modelos. No hay un truco claro que una persona normal pueda hacer….",
-    "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje (GSPO) dirigido a investigadores; no describe ninguna función práctica que una persona normal pueda usar con la IA..",
-    "Truco descartado (Kimi): La página es un repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación y migración pensadas para programadores. No ofrece un truco práctico para gente normal..",
-    "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con clave de API; no ofrece un truco práctico para gente normal que use ChatGPT..",
-    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar..",
-    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según políticas, dirigido a desarrolladores; no ofrece un truco práctico para gente normal que use ChatGPT..",
-    "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico para gente normal..",
-    "Truco publicado: «Pide a Gemini que te haga un gráfico a partir de tu hoja de cálculo»."
+    "Propuesta de truco de la gente: «Lámina de estudio arquitectónico».",
+    "Propuesta de montaje: «Venndetta: puzles diarios de diagramas de Venn con datos reales».",
+    "Propuesta de complemento: «OmniCopilot».",
+    "Ya hay un truco publicado hoy; no se añade otro."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
     "fecha": "2026-12-07"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Pide a Gemini que te haga un gráfico a partir de tu hoja de cálculo».",
-  "duracion_seg": 29,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
+  "duracion_seg": 25,
   "estado": "ok"
 }

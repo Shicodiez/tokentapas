@@ -14,11 +14,10 @@
         "privacidad": {
           "actualizado": "2026-12-01",
           "fuente": "https://chatgpt.com/pricing",
-          "resumen": "En los planes de persona, el contenido se usa para entrenar los modelos, pero se puede desactivar.",
+          "resumen": "El contenido se usa para entrenar los modelos, pero se puede desactivar.",
           "puntos": [
             "El contenido se usa para entrenar los modelos",
-            "Hay opción para desactivar ese uso",
-            "En los planes Free y Go se recogen datos sobre anuncios e intereses"
+            "Hay opción para desactivar ese uso"
           ]
         },
         "especialidades": {
@@ -32,16 +31,6 @@
         },
         "modelos": {
           "mejor": [
-            {
-              "nombre": "GPT-5.5 (High)",
-              "id_lmarena": "GPT-5.5 (High)",
-              "id_modelsdev": null,
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
-          ],
-          "pago": [
             {
               "nombre": "GPT-5.5 (High)",
               "id_lmarena": "GPT-5.5 (High)",
@@ -69,12 +58,10 @@
         "privacidad": {
           "actualizado": "2026-12-01",
           "fuente": "https://www.anthropic.com/legal/privacy",
-          "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, salvo que lo desactives. En la tabla de planes aparece la opción de desactivar el entrenamiento (\"Opt-out\") en todos los planes.",
+          "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, salvo que lo desactives. Aparece la opción de desactivar el entrenamiento (\"Opt-out\").",
           "puntos": [
             "Usa datos públicos de internet, acuerdos con empresas y datos de usuarios para entrenar modelos",
             "Puede usar tus entradas y salidas (conversaciones) salvo que desactives esa opción",
-            "En la tabla de planes, todos los planes (Gratis, Pro, Max y Ultra) muestran \"Opt-out\" en entrenamiento de modelos",
-            "Recoge datos de pago si compras acceso",
             "Usa cookies y tecnologías similares para gestionar el servicio"
           ]
         },
@@ -89,16 +76,6 @@
         },
         "modelos": {
           "mejor": [
-            {
-              "nombre": "Claude Opus 5.5 (High)",
-              "id_lmarena": "Claude Opus 5.5 (High)",
-              "id_modelsdev": "anthropic/claude-opus-5-5",
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
-          ],
-          "pago": [
             {
               "nombre": "Claude Opus 5.5 (High)",
               "id_lmarena": "Claude Opus 5.5 (High)",
@@ -152,16 +129,6 @@
               "licencia": "CC BY 4.0",
               "fecha": "2026-12-04"
             }
-          ],
-          "pago": [
-            {
-              "nombre": "Gemini 4 Carbon (High)",
-              "id_lmarena": "Gemini 4 Carbon (High)",
-              "id_modelsdev": "google/gemini-4-carbon",
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
           ]
         }
       },
@@ -198,8 +165,7 @@
           ]
         },
         "modelos": {
-          "mejor": [],
-          "pago": []
+          "mejor": []
         }
       },
       "citas": {
@@ -246,16 +212,6 @@
               "licencia": "CC BY 4.0",
               "fecha": "2026-12-04"
             }
-          ],
-          "pago": [
-            {
-              "nombre": "Grok 4.20 Beta (Reasoning, 0309)",
-              "id_lmarena": "Grok 4.20 Beta (Reasoning, 0309)",
-              "id_modelsdev": null,
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
           ]
         }
       },
@@ -289,22 +245,11 @@
           "fuente": "https://www.deepseek.com/en/download/",
           "puntos": [
             "Trabajar en segundo plano y editar archivos locales",
-            "Chatear gratis con modelos de IA",
             "Aprender, crear y resolver tareas"
           ]
         },
         "modelos": {
           "mejor": [
-            {
-              "nombre": "DeepSeek-V4.1-Flash-20260910 (Max)",
-              "id_lmarena": "DeepSeek-V4.1-Flash-20260910 (Max)",
-              "id_modelsdev": null,
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
-          ],
-          "pago": [
             {
               "nombre": "DeepSeek-V4.1-Flash-20260910 (Max)",
               "id_lmarena": "DeepSeek-V4.1-Flash-20260910 (Max)",
@@ -361,16 +306,6 @@
               "licencia": "CC BY 4.0",
               "fecha": "2026-12-04"
             }
-          ],
-          "pago": [
-            {
-              "nombre": "Mistral Large 3",
-              "id_lmarena": "Mistral Large 3",
-              "id_modelsdev": "mistral/mistral-large-2512",
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
           ]
         }
       },
@@ -407,8 +342,7 @@
           ]
         },
         "modelos": {
-          "mejor": [],
-          "pago": []
+          "mejor": []
         }
       },
       "citas": {
@@ -447,16 +381,6 @@
         },
         "modelos": {
           "mejor": [
-            {
-              "nombre": "Qwen3.8-Max",
-              "id_lmarena": "Qwen3.8-Max",
-              "id_modelsdev": "alibaba/qwen3.8-max",
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
-          ],
-          "pago": [
             {
               "nombre": "Qwen3.8-Max",
               "id_lmarena": "Qwen3.8-Max",
@@ -504,16 +428,6 @@
         },
         "modelos": {
           "mejor": [
-            {
-              "nombre": "Kimi K3 (Max)",
-              "id_lmarena": "Kimi K3 (Max)",
-              "id_modelsdev": "moonshotai/kimi-k3",
-              "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-              "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
-            }
-          ],
-          "pago": [
             {
               "nombre": "Kimi K3 (Max)",
               "id_lmarena": "Kimi K3 (Max)",
