@@ -111,3 +111,35 @@ export function camposConPago(objeto, campos = null) {
 }
 
 export const TIPOS_PAGO = ['moneda', 'importe', 'dinero', 'plan', 'oferta'];
+
+export const CLAVES_PAGO_DATOS = [
+  'pagando',
+  'precios',
+  'precio_mes',
+  'plan_gratis',
+  'ofertas',
+  'historico_precios',
+];
+
+// Devuelve las rutas de los campos viejos de pago que aún queden dentro de un
+// archivo de data/. La web ya no los lee; si aparecen, el Vigilante avisa.
+export function clavesDePagoEnDatos(valor, ruta = '') {
+  const encontradas = [];
+  const visitar = (nodo, partes) => {
+    if (Array.isArray(nodo)) {
+      nodo.forEach((hijo, indice) => visitar(hijo, [...partes, indice]));
+      return;
+    }
+    if (!nodo || typeof nodo !== 'object') return;
+    for (const [clave, hijo] of Object.entries(nodo)) {
+      const camino = [...partes, clave];
+      const esModeloDePago = clave === 'pago' && partes[partes.length - 1] === 'modelos';
+      if (CLAVES_PAGO_DATOS.includes(clave) || esModeloDePago) {
+        encontradas.push(camino.join('.'));
+      }
+      visitar(hijo, camino);
+    }
+  };
+  visitar(valor, ruta ? [ruta] : []);
+  return encontradas;
+}

@@ -5,7 +5,6 @@ export const APPS_POR_GUIA = 5;
 
 export function rankingDe(resultado) {
   if (Array.isArray(resultado?.ranking)) return resultado.ranking;
-  if (Array.isArray(resultado?.pagando)) return resultado.pagando;
   return [];
 }
 
@@ -18,6 +17,7 @@ export function esFormatoNuevo(guia) {
     guia &&
       typeof guia === 'object' &&
       Array.isArray(guia.ranking) &&
-      !Object.prototype.hasOwnProperty.call(guia, 'gratis'),
+      !Object.prototype.hasOwnProperty.call(guia, 'gratis') &&
+      !Object.prototype.hasOwnProperty.call(guia, 'pagando'),
   );
 }

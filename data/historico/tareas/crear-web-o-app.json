@@ -1,94 +1,59 @@
 [
   {
-    "fecha": "2026-12-03",
-    "tarea": "crear-web-o-app",
-    "apps": {}
-  },
-  {
     "fecha": "2026-12-04",
     "tarea": "crear-web-o-app",
     "apps": {
       "claude": {
-        "gratis": {
-          "posicion": 3,
-          "nota": 1771.47,
-          "modelo": "Claude Sonnet 5.5 (xHigh)"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 1,
           "nota": 1817.37,
           "modelo": "Claude Opus 5.5 (Max)"
         }
       },
       "kimi": {
-        "gratis": {
-          "posicion": 19,
-          "nota": 1680.72,
-          "modelo": "Kimi K3.1 Pro (Max)"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 19,
           "nota": 1680.72,
           "modelo": "Kimi K3.1 Pro (Max)"
         }
       },
       "deepseek": {
-        "gratis": {
-          "posicion": 23,
-          "nota": 1660.24,
-          "modelo": "DeepSeek-V4.1-Flash-20261017 (Max)"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 23,
           "nota": 1660.24,
           "modelo": "DeepSeek-V4.1-Flash-20261017 (Max)"
         }
       },
       "chatgpt": {
-        "gratis": {
-          "posicion": 70,
-          "nota": 1519.43,
-          "modelo": "GPT-5.6 Luna (xHigh, Codex Harness)"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 4,
           "nota": 1769.76,
           "modelo": "GPT-6.2 Astra (Max)"
         }
       },
       "gemini": {
-        "gratis": {
-          "posicion": 102,
-          "nota": 1434.35,
-          "modelo": "Gemini 3.5 Flash-Lite"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 6,
           "nota": 1759.73,
           "modelo": "Gemini 4 Carbon (High)"
         }
       },
       "mistral": {
-        "gratis": {
-          "posicion": 147,
-          "nota": 1262.83,
-          "modelo": "Mistral Medium 3.5"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 54,
           "nota": 1571.11,
           "modelo": "Mistral Large 4"
         }
       },
       "qwen": {
-        "pagando": {
+        "ranking": {
           "posicion": 9,
           "nota": 1750.14,
           "modelo": "Qwen4-Max (xHigh)"
         }
       },
       "grok": {
-        "pagando": {
+        "ranking": {
           "posicion": 30,
           "nota": 1640.4,
           "modelo": "Grok 4.7 (xHigh)"

@@ -2,11 +2,7 @@ import { estable } from '../../comun/util.mjs';
 
 export function coreDeResultado(resultado) {
   const apps = {};
-  const lista = Array.isArray(resultado?.ranking)
-    ? resultado.ranking
-    : Array.isArray(resultado?.pagando)
-      ? resultado.pagando
-      : [];
+  const lista = Array.isArray(resultado?.ranking) ? resultado.ranking : [];
   for (const fila of lista) {
     if (!fila?.slug) continue;
     apps[fila.slug] = {

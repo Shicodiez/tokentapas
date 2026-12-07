@@ -1,124 +1,13 @@
 [
   {
-    "fecha": "2026-12-03",
-    "tarea": "ocio-deportes-cine-musica",
-    "apps": {}
-  },
-  {
     "fecha": "2026-12-04",
     "tarea": "ocio-deportes-cine-musica",
     "apps": {
       "claude": {
-        "gratis": {
-          "posicion": 27,
-          "nota": 1451.92,
-          "modelo": "Claude Sonnet 5.5 (xHigh)"
-        },
-        "pagando": {
-          "posicion": 3,
-          "nota": 1508.7,
-          "modelo": "Claude Opus 5.5 (High)"
-        }
-      },
-      "kimi": {
-        "gratis": {
-          "posicion": 30,
-          "nota": 1449.78,
-          "modelo": "Kimi K3.1 Pro (Max)"
-        },
-        "pagando": {
-          "posicion": 28,
-          "nota": 1450.6,
-          "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "deepseek": {
-        "gratis": {
-          "posicion": 39,
-          "nota": 1442.6,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        },
-        "pagando": {
-          "posicion": 39,
-          "nota": 1442.6,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        }
-      },
-      "gemini": {
-        "gratis": {
-          "posicion": 74,
-          "nota": 1415.29,
-          "modelo": "Gemini 3.5 Flash-Lite"
-        },
-        "pagando": {
-          "posicion": 1,
-          "nota": 1527.89,
-          "modelo": "Gemini 4 Carbon (High)"
-        }
-      },
-      "chatgpt": {
-        "gratis": {
-          "posicion": 96,
-          "nota": 1401.05,
-          "modelo": "GPT-5.6 Luna (xHigh)"
-        },
-        "pagando": {
-          "posicion": 35,
-          "nota": 1448.15,
-          "modelo": "GPT-5.6 Sol (xHigh)"
-        }
-      },
-      "mistral": {
-        "gratis": {
-          "posicion": 132,
-          "nota": 1382.01,
-          "modelo": "Mistral Medium 3.5"
-        },
-        "pagando": {
-          "posicion": 124,
-          "nota": 1389.98,
-          "modelo": "Mistral Medium 3.1 (2508)"
-        }
-      },
-      "qwen": {
-        "pagando": {
-          "posicion": 17,
-          "nota": 1471.28,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "grok": {
-        "pagando": {
-          "posicion": 50,
-          "nota": 1433.74,
-          "modelo": "Grok 4.5"
-        }
-      }
-    }
-  },
-  {
-    "fecha": "2026-12-05",
-    "tarea": "ocio-deportes-cine-musica",
-    "apps": {
-      "gemini": {
-        "ranking": {
-          "posicion": 1,
-          "nota": 1527.89,
-          "modelo": "Gemini 4 Carbon (High)"
-        }
-      },
-      "claude": {
         "ranking": {
           "posicion": 3,
           "nota": 1508.7,
           "modelo": "Claude Opus 5.5 (High)"
-        }
-      },
-      "qwen": {
-        "ranking": {
-          "posicion": 17,
-          "nota": 1471.28,
-          "modelo": "Qwen3.8-Max"
         }
       },
       "kimi": {
@@ -128,13 +17,6 @@
           "modelo": "Kimi K3 (Max)"
         }
       },
-      "chatgpt": {
-        "ranking": {
-          "posicion": 35,
-          "nota": 1448.15,
-          "modelo": "GPT-5.6 Sol (xHigh)"
-        }
-      },
       "deepseek": {
         "ranking": {
           "posicion": 39,
@@ -142,11 +24,18 @@
           "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
         }
       },
-      "grok": {
+      "gemini": {
         "ranking": {
-          "posicion": 50,
-          "nota": 1433.74,
-          "modelo": "Grok 4.5"
+          "posicion": 1,
+          "nota": 1527.89,
+          "modelo": "Gemini 4 Carbon (High)"
+        }
+      },
+      "chatgpt": {
+        "ranking": {
+          "posicion": 35,
+          "nota": 1448.15,
+          "modelo": "GPT-5.6 Sol (xHigh)"
         }
       },
       "mistral": {
@@ -154,6 +43,20 @@
           "posicion": 124,
           "nota": 1389.98,
           "modelo": "Mistral Medium 3.1 (2508)"
+        }
+      },
+      "qwen": {
+        "ranking": {
+          "posicion": 17,
+          "nota": 1471.28,
+          "modelo": "Qwen3.8-Max"
+        }
+      },
+      "grok": {
+        "ranking": {
+          "posicion": 50,
+          "nota": 1433.74,
+          "modelo": "Grok 4.5"
         }
       }
     }

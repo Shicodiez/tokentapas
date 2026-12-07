@@ -244,11 +244,7 @@ async function main() {
 
   const nombresCandidatos = new Set();
   for (const ia of ias) {
-    const entradas = Array.isArray(ia.modelos?.mejor)
-      ? ia.modelos.mejor
-      : Array.isArray(ia.modelos?.pago)
-        ? ia.modelos.pago
-        : [];
+    const entradas = Array.isArray(ia.modelos?.mejor) ? ia.modelos.mejor : [];
     for (const entrada of entradas) {
       if (entrada?.nombre) nombresCandidatos.add(entrada.nombre);
     }

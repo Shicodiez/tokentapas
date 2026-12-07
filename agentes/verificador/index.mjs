@@ -17,7 +17,7 @@ import {
   normalizar,
 } from '../comun/util.mjs';
 import { mejorGlobal, orgsDe } from '../comun/empresa.mjs';
-import { sanearFicha } from '../comun/fichas.mjs';
+import { sanearFicha, quitarCamposDePago } from '../comun/fichas.mjs';
 import { escribirMarca, leerMarca } from '../comun/marcas.mjs';
 import {
   verificarEpoch,
@@ -317,24 +317,15 @@ async function main() {
     if (!actual) continue;
     const appCfg = equivalencias.apps?.[app.slug] ?? {};
     const automatico = automaticoPorApp.get(app.slug) ?? true;
-    const nueva = sanearFicha({ ...actual });
+    const nueva = quitarCamposDePago(sanearFicha({ ...actual }));
 
     // La web no muestra precios, planes ni ofertas: se dejan de escribir.
-    delete nueva.precios;
-    delete nueva.plan_gratis;
-    delete nueva.ofertas;
-    delete nueva.historico_precios;
-    delete nueva.precios_url;
     delete nueva.modelos_meta;
 
     const manual = !automatico || appCfg.pagando_auto === false;
     let mejor = [];
     if (manual) {
-      const guardado = Array.isArray(actual.modelos?.mejor)
-        ? actual.modelos.mejor
-        : Array.isArray(actual.modelos?.pago)
-          ? actual.modelos.pago
-          : [];
+      const guardado = Array.isArray(actual.modelos?.mejor) ? actual.modelos.mejor : [];
       mejor = guardado.map((entrada) => {
         const limpia = { ...entrada };
         delete limpia.nota_plan;
@@ -383,8 +374,6 @@ async function main() {
 
     nueva.modelos = {
       mejor,
-      // Transición (4 dic 2026): la web antigua sigue leyendo «pago».
-      pago: mejor,
     };
     resumenApps.push(`${app.slug}: ${mejor.length}`);
     nuevasIAs.set(app.slug, nueva);
@@ -459,7 +448,7 @@ async function main() {
   partes.push(`Epoch ${secciones.epoch.publicado ? 'publicado' : 'no publicado'}`);
   partes.push(`OpenRouter ${secciones.openrouter.publicado ? 'publicado' : secciones.openrouter.estado}`);
   partes.push(`models.dev ${secciones.modelsdev.publicado ? 'publicado' : 'no publicado'}`);
-  if (resultados.ok) partes.push(`${resultados.resultados.filter((r) => (r.ranking ?? r.pagando ?? []).length > 0).length} tareas con resultados`);
+  if (resultados.ok) partes.push(`${resultados.resultados.filter((r) => (r.ranking ?? []).length > 0).length} tareas con resultados`);
   const resumenTexto = resumen(partes);
 
   const registro = {
@@ -473,7 +462,7 @@ async function main() {
     secciones,
     apps: resumenApps,
     resultados: resultados.ok
-      ? resultados.resultados.map((r) => ({ tarea: r.tarea, ranking: (r.ranking ?? r.pagando ?? []).length }))
+      ? resultados.resultados.map((r) => ({ tarea: r.tarea, ranking: (r.ranking ?? []).length }))
       : [],
     build: { ok: true, error: null },
     avisos,

@@ -1,138 +1,13 @@
 [
   {
-    "fecha": "2026-12-03",
-    "tarea": "escritura-creativa",
-    "apps": {}
-  },
-  {
     "fecha": "2026-12-04",
     "tarea": "escritura-creativa",
     "apps": {
       "claude": {
-        "gratis": {
-          "posicion": 27,
-          "nota": 1464.56,
-          "modelo": "Claude Sonnet 5.5 (xHigh)"
-        },
-        "pagando": {
-          "posicion": 2,
-          "nota": 1532.46,
-          "modelo": "Claude Opus 5.5 (High)"
-        }
-      },
-      "deepseek": {
-        "gratis": {
-          "posicion": 54,
-          "nota": 1437.13,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        },
-        "pagando": {
-          "posicion": 41,
-          "nota": 1446.48,
-          "modelo": "DeepSeek-V4-Pro"
-        }
-      },
-      "kimi": {
-        "gratis": {
-          "posicion": 57,
-          "nota": 1436.77,
-          "modelo": "Kimi K3.1 Pro (Max)"
-        },
-        "pagando": {
-          "posicion": 34,
-          "nota": 1453.57,
-          "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "gemini": {
-        "gratis": {
-          "posicion": 74,
-          "nota": 1421.1,
-          "modelo": "Gemini 3.5 Flash-Lite"
-        },
-        "pagando": {
-          "posicion": 1,
-          "nota": 1535.05,
-          "modelo": "Gemini 4 Carbon (High)"
-        }
-      },
-      "chatgpt": {
-        "gratis": {
-          "posicion": 111,
-          "nota": 1396.37,
-          "modelo": "GPT-5.6 Luna (xHigh)"
-        },
-        "pagando": {
-          "posicion": 35,
-          "nota": 1453.49,
-          "modelo": "GPT-5.5 (High)"
-        }
-      },
-      "mistral": {
-        "gratis": {
-          "posicion": 148,
-          "nota": 1373.1,
-          "modelo": "Mistral Medium 3.5"
-        },
-        "pagando": {
-          "posicion": 120,
-          "nota": 1391.03,
-          "modelo": "Mistral Medium 3.1 (2508)"
-        }
-      },
-      "qwen": {
-        "pagando": {
-          "posicion": 17,
-          "nota": 1483.37,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "grok": {
-        "pagando": {
-          "posicion": 47,
-          "nota": 1441.81,
-          "modelo": "Grok 4.5"
-        }
-      }
-    }
-  },
-  {
-    "fecha": "2026-12-05",
-    "tarea": "escritura-creativa",
-    "apps": {
-      "gemini": {
-        "ranking": {
-          "posicion": 1,
-          "nota": 1535.05,
-          "modelo": "Gemini 4 Carbon (High)"
-        }
-      },
-      "claude": {
         "ranking": {
           "posicion": 2,
           "nota": 1532.46,
           "modelo": "Claude Opus 5.5 (High)"
-        }
-      },
-      "qwen": {
-        "ranking": {
-          "posicion": 17,
-          "nota": 1483.37,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "kimi": {
-        "ranking": {
-          "posicion": 34,
-          "nota": 1453.57,
-          "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "chatgpt": {
-        "ranking": {
-          "posicion": 35,
-          "nota": 1453.49,
-          "modelo": "GPT-5.5 (High)"
         }
       },
       "deepseek": {
@@ -142,11 +17,25 @@
           "modelo": "DeepSeek-V4-Pro"
         }
       },
-      "grok": {
+      "kimi": {
         "ranking": {
-          "posicion": 47,
-          "nota": 1441.81,
-          "modelo": "Grok 4.5"
+          "posicion": 34,
+          "nota": 1453.57,
+          "modelo": "Kimi K3 (Max)"
+        }
+      },
+      "gemini": {
+        "ranking": {
+          "posicion": 1,
+          "nota": 1535.05,
+          "modelo": "Gemini 4 Carbon (High)"
+        }
+      },
+      "chatgpt": {
+        "ranking": {
+          "posicion": 35,
+          "nota": 1453.49,
+          "modelo": "GPT-5.5 (High)"
         }
       },
       "mistral": {
@@ -154,6 +43,20 @@
           "posicion": 120,
           "nota": 1391.03,
           "modelo": "Mistral Medium 3.1 (2508)"
+        }
+      },
+      "qwen": {
+        "ranking": {
+          "posicion": 17,
+          "nota": 1483.37,
+          "modelo": "Qwen3.8-Max"
+        }
+      },
+      "grok": {
+        "ranking": {
+          "posicion": 47,
+          "nota": 1441.81,
+          "modelo": "Grok 4.5"
         }
       }
     }

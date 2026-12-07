@@ -20,10 +20,7 @@ function listaApps(resultado) {
 }
 
 function modelosDe(ia) {
-  return [
-    ...(Array.isArray(ia?.modelos?.mejor) ? ia.modelos.mejor : []),
-    ...(Array.isArray(ia?.modelos?.pago) ? ia.modelos.pago : []),
-  ];
+  return Array.isArray(ia?.modelos?.mejor) ? ia.modelos.mejor : [];
 }
 
 function frasesCapacidades(modelo) {
@@ -176,8 +173,6 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       aviso: tarea.aviso ?? resultado.aviso ?? null,
       resumen: resumenDe({ tarea, ranking, fuenteRanking }),
       ranking,
-      // Transición: la web antigua lee «pagando» hasta que Claude la cambie.
-      pagando: ranking,
       que_sabe_hacer: capacidadesDeApps({ resultado, ias, modelsdev }),
       por_que: porQue({ ranking, fechaDatos, fuenteRanking }),
       fuentes: Array.isArray(resultado.fuentes) ? resultado.fuentes : [],

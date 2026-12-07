@@ -230,14 +230,13 @@ await prueba('ranking único: mejor modelo por compañía y sin campos de plan',
   });
   await escribir(path.join(raiz, 'data', 'ias', 'claude.json'), {
     slug: 'claude', nombre: 'Claude', empresa: 'Anthropic', orden: 2,
-    modelos: { mejor: [], pago: [] },
+    modelos: { mejor: [] },
   });
   const r = await calcularResultados({ raiz, hoy: '2026-12-01', escribir: false, log: () => {} });
   const t = r.resultados[0];
   assert.equal(t.gratis, undefined, 'ya no existe la lista gratis');
+  assert.equal(t.pagando, undefined, 'ya no existe la copia de transición pagando');
   assert.equal(t.ranking.length, 2, 'el ranking sale del mejor modelo de cada compañía en LMArena');
-  assert.equal(t.pagando.length, 2, 'la transición deja pagando igual que ranking');
-  assert.deepEqual(t.pagando, t.ranking);
   for (const fila of t.ranking) {
     assert.equal(fila.nombre_plan, undefined);
     assert.equal(fila.nota_plan, undefined);
@@ -264,7 +263,6 @@ await prueba('descarga directa caída: se mantienen los últimos resultados buen
     fuente_ranking: 'lmarena',
     fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: '2026-11-30' }],
     ranking: [{ slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490 }],
-    pagando: [],
   };
   await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), anterior);
 
@@ -352,10 +350,6 @@ await prueba('guías: los números salen del código, sin pago, y el Revisor las
       { slug: 'chatgpt', nombre: 'ChatGPT', modelo: 'Modelo X', posicion: 1, nota: 1500, categoria: 'text:coding' },
       { slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490, categoria: 'text:coding' },
     ],
-    pagando: [
-      { slug: 'chatgpt', nombre: 'ChatGPT', modelo: 'Modelo X', posicion: 1, nota: 1500, categoria: 'text:coding' },
-      { slug: 'claude', nombre: 'Claude', modelo: 'Modelo Y', posicion: 2, nota: 1490, categoria: 'text:coding' },
-    ],
   };
   await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), resultado);
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
@@ -368,7 +362,7 @@ await prueba('guías: los números salen del código, sin pago, y el Revisor las
   assert.deepEqual(g.generadas, ['programar']);
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
   assert.equal(guia.ranking[0].posicion, 1);
-  assert.equal(guia.pagando[0].nota, 1500);
+  assert.equal(guia.pagando, undefined, 'la guía ya no lleva la copia de transición');
   assert.equal(guia.gratis, undefined);
   assert.match(guia.resumen, /la que va mejor ahora es ChatGPT con Modelo X/);
   const textoGuia = [
@@ -398,11 +392,11 @@ await prueba('guías sin datos: explican la causa real y no hablan de votos de L
     tarea: 'programar', titulo: 'Programar', descripcion: 'x', fecha: '2026-12-03',
     fecha_datos: null, fuente_ranking: 'lmarena',
     fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: null }],
-    ranking: [], pagando: [],
+    ranking: [],
   };
   await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), resultado);
   await escribir(path.join(raiz, 'data', 'ias', 'chatgpt.json'), {
-    slug: 'chatgpt', nombre: 'ChatGPT', modelos: { mejor: [], pago: [] },
+    slug: 'chatgpt', nombre: 'ChatGPT', modelos: { mejor: [] },
   });
   await generarGuias({ raiz, hoy: '2026-12-03', log: () => {} });
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
@@ -430,7 +424,6 @@ function resultadoConApps(n = 8) {
     fuente_ranking: 'lmarena',
     fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: '2026-11-22' }],
     ranking,
-    pagando: ranking.map((fila) => ({ ...fila })),
   };
 }
 
@@ -452,12 +445,12 @@ await prueba('guías: Redactor y Revisor comparan las mismas 5 apps del resultad
   assert.deepEqual(g.generadas, ['programar']);
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
   assert.equal(guia.ranking.length, 5, 'el Redactor escribe las 5 primeras apps');
-  assert.equal(guia.pagando.length, 5);
+  assert.equal(guia.pagando, undefined);
 
   const revision = revisarGuia({ guia, resultado, hoy: '2026-12-01' });
   assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
 
-  const guiaCompleta = { ...guia, ranking: resultado.ranking, pagando: resultado.pagando };
+  const guiaCompleta = { ...guia, ranking: resultado.ranking };
   const rechazo = revisarGuia({ guia: guiaCompleta, resultado, hoy: '2026-12-01' });
   assert.equal(rechazo.estado, 'rechazado', 'el Revisor no acepta más apps de las que escribe el Redactor');
 });
@@ -538,13 +531,16 @@ await prueba('fichas: los puntos de privacidad y especialidades no hablan de pla
   assert.equal(ficha.privacidad.puntos.length, 3, 'no se modifica la ficha original');
 });
 
-await prueba('Archivista: guarda solo cuando cambia algo, sin gratis ni pagando', async () => {
+await prueba('Archivista: guarda solo cuando cambia algo y ya no lee pagando', async () => {
   const r1 = { tarea: 'programar', ranking: [{ slug: 'claude', posicion: 2, nota: 1490, modelo: 'Modelo Y' }] };
   const a = entradaDeResultado(r1, '2026-12-01');
   const b = entradaDeResultado(r1, '2026-12-02');
   assert.equal(hayCambio(a, b), false, 'sin cambios no debe haber entrada nueva');
   assert.ok(a.apps.claude.ranking, 'el histórico guarda ranking');
   assert.equal(a.apps.claude.gratis, undefined);
+  assert.equal(a.apps.claude.pagando, undefined);
+  const soloViejo = entradaDeResultado({ tarea: 'programar', pagando: r1.ranking }, '2026-12-02');
+  assert.deepEqual(soloViejo.apps, {}, 'sin ranking no se archiva nada');
   const r2 = { ...r1, ranking: [{ slug: 'claude', posicion: 1, nota: 1500, modelo: 'Modelo Y' }] };
   assert.equal(hayCambio(a, entradaDeResultado(r2, '2026-12-02')), true);
 });
@@ -691,14 +687,14 @@ await prueba('Cadena: se marca tras un Explorador del despertador', async () => 
   assert.equal(marca?.modo, 'programado');
 });
 
-await prueba('recuento real: 18 tareas con ranking y transición a pagando', async () => {
+await prueba('recuento real: 18 tareas con ranking y sin transición de pago', async () => {
   const lmarena = await leerJson(path.join(RAIZ, 'data', 'lmarena.json'), null);
   assert.ok(lmarena, 'hace falta data/lmarena.json (se genera con el Verificador)');
   const r = await calcularResultados({ raiz: RAIZ, hoy: '2026-12-01', escribir: false, log: () => {} });
   assert.equal(r.resultados.length, 18);
   for (const t of r.resultados) {
-    console.log(`   ${t.tarea}: ranking ${t.ranking.length}, pagando ${t.pagando.length}`);
-    assert.deepEqual(t.pagando, t.ranking);
+    console.log(`   ${t.tarea}: ranking ${t.ranking.length}`);
+    assert.equal(t.pagando, undefined);
   }
   assert.ok(r.resultados.some((t) => t.ranking.length > 0), 'debe haber apps en el ranking');
 });

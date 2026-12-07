@@ -1,124 +1,13 @@
 [
   {
-    "fecha": "2026-12-03",
-    "tarea": "papeles-y-tramites",
-    "apps": {}
-  },
-  {
     "fecha": "2026-12-04",
     "tarea": "papeles-y-tramites",
     "apps": {
       "claude": {
-        "gratis": {
-          "posicion": 38,
-          "nota": 1478.43,
-          "modelo": "Claude Sonnet 5.5 (xHigh)"
-        },
-        "pagando": {
-          "posicion": 4,
-          "nota": 1527.1,
-          "modelo": "Claude Opus 5 (Max)"
-        }
-      },
-      "kimi": {
-        "gratis": {
-          "posicion": 46,
-          "nota": 1470.64,
-          "modelo": "Kimi K3.1 Pro (Max)"
-        },
-        "pagando": {
-          "posicion": 18,
-          "nota": 1496.47,
-          "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "deepseek": {
-        "gratis": {
-          "posicion": 77,
-          "nota": 1447.76,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        },
-        "pagando": {
-          "posicion": 52,
-          "nota": 1463.44,
-          "modelo": "DeepSeek-V4-Pro"
-        }
-      },
-      "chatgpt": {
-        "gratis": {
-          "posicion": 87,
-          "nota": 1444.57,
-          "modelo": "GPT-5.6 Luna (xHigh)"
-        },
-        "pagando": {
-          "posicion": 20,
-          "nota": 1492.23,
-          "modelo": "GPT-5.5 (High)"
-        }
-      },
-      "mistral": {
-        "gratis": {
-          "posicion": 102,
-          "nota": 1436.85,
-          "modelo": "Mistral Medium 3.5"
-        },
-        "pagando": {
-          "posicion": 90,
-          "nota": 1441.27,
-          "modelo": "Mistral Large 3"
-        }
-      },
-      "gemini": {
-        "gratis": {
-          "posicion": 110,
-          "nota": 1430.89,
-          "modelo": "Gemini 3.5 Flash-Lite"
-        },
-        "pagando": {
-          "posicion": 1,
-          "nota": 1543.39,
-          "modelo": "Gemini 4 Argon (High)"
-        }
-      },
-      "qwen": {
-        "pagando": {
-          "posicion": 14,
-          "nota": 1502,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "grok": {
-        "pagando": {
-          "posicion": 51,
-          "nota": 1463.68,
-          "modelo": "Grok 4.5"
-        }
-      }
-    }
-  },
-  {
-    "fecha": "2026-12-05",
-    "tarea": "papeles-y-tramites",
-    "apps": {
-      "gemini": {
-        "ranking": {
-          "posicion": 1,
-          "nota": 1543.39,
-          "modelo": "Gemini 4 Argon (High)"
-        }
-      },
-      "claude": {
         "ranking": {
           "posicion": 4,
           "nota": 1527.1,
           "modelo": "Claude Opus 5 (Max)"
-        }
-      },
-      "qwen": {
-        "ranking": {
-          "posicion": 14,
-          "nota": 1502,
-          "modelo": "Qwen3.8-Max"
         }
       },
       "kimi": {
@@ -128,20 +17,6 @@
           "modelo": "Kimi K3 (Max)"
         }
       },
-      "chatgpt": {
-        "ranking": {
-          "posicion": 20,
-          "nota": 1492.23,
-          "modelo": "GPT-5.5 (High)"
-        }
-      },
-      "grok": {
-        "ranking": {
-          "posicion": 51,
-          "nota": 1463.68,
-          "modelo": "Grok 4.5"
-        }
-      },
       "deepseek": {
         "ranking": {
           "posicion": 52,
@@ -149,11 +24,39 @@
           "modelo": "DeepSeek-V4-Pro"
         }
       },
+      "chatgpt": {
+        "ranking": {
+          "posicion": 20,
+          "nota": 1492.23,
+          "modelo": "GPT-5.5 (High)"
+        }
+      },
       "mistral": {
         "ranking": {
           "posicion": 90,
           "nota": 1441.27,
           "modelo": "Mistral Large 3"
+        }
+      },
+      "gemini": {
+        "ranking": {
+          "posicion": 1,
+          "nota": 1543.39,
+          "modelo": "Gemini 4 Argon (High)"
+        }
+      },
+      "qwen": {
+        "ranking": {
+          "posicion": 14,
+          "nota": 1502,
+          "modelo": "Qwen3.8-Max"
+        }
+      },
+      "grok": {
+        "ranking": {
+          "posicion": 51,
+          "nota": 1463.68,
+          "modelo": "Grok 4.5"
         }
       }
     }

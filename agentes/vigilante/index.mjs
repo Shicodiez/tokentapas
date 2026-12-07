@@ -15,6 +15,7 @@ import {
   normalizarTexto,
 } from './lib/comun.mjs';
 import { motivosDePago } from '../comun/sin-pago.mjs';
+import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -246,6 +247,17 @@ async function main() {
         'pago',
       ),
     );
+  }
+
+  // Campos viejos de la transición de pago (pagando, modelos.pago, precios…)
+  // que todavía queden en cualquier JSON de data/ que lee la web.
+  for (const ruta of await listarJsonRecursivo(path.join(RAIZ, 'data'))) {
+    const datos = await leerJson(ruta, null);
+    if (!datos) continue;
+    const relativa = path.relative(RAIZ, ruta).replaceAll('\\', '/');
+    for (const avisoPago of avisosDeCamposDePago(datos, relativa)) {
+      avisos.push(aviso(avisoPago.nivel, avisoPago.texto, avisoPago.agente, avisoPago.tipo));
+    }
   }
 
   const publicador = registros.get('publicador');

@@ -46,8 +46,6 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
 }
 ```
 - **`modelos.mejor`**: el mejor modelo actual de la compañía según LMArena. Se escribe solo con código (nunca una IA). Cada entrada lleva `nombre`, `id_lmarena`, `id_modelsdev`, `fuente`, `licencia` y `fecha`; sin notas de plan.
-- **Transición (4 dic 2026):** durante unos días se sigue escribiendo también `modelos.pago` con el mismo contenido que `modelos.mejor`, para que la web antigua no se rompa hasta que Claude la cambie. `modelos.gratis` **ya no se escribe**.
-- **Ya no se escriben** `precios`, `plan_gratis`, `ofertas`, `historico_precios` ni `precios_url`. El Verificador los borra de las fichas al reescribirlas.
 - `especialidades` (opcional; decisión de Sergio, 30 nov 2026): **para qué destaca cada IA según su propia compañía**, nunca opinión propia ni rankings de terceros. **3 puntos** cortos, en lenguaje sencillo. Si la web oficial no da para 3, se ponen solo los que se puedan comprobar; nunca se rellena inventando. Lo busca el Explorador con cita literal y lo comprueba el Verificador; `cita` solo va en la bandeja, no en `data/`. Si no se ha comprobado, el campo no se pone.
 - `antes_se_llamaba` (opcional; decisión de Sergio, 30 nov 2026): si la IA cambia de nombre **en su web oficial**, `nombre` pasa a ser el nuevo y aquí va el anterior (ej.: `"nombre": "Mistral Vibe"`, `"antes_se_llamaba": "Le Chat"`). Lo mismo con `empresa` si cambia de dueño. **Nunca se cambia el `slug`**. Los agentes deben **conservar** este campo y cualquier otro que no conozcan al reescribir la ficha.
 
@@ -65,7 +63,7 @@ Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias pal
 ```
 - `tipo` decide la ilustración de bar de la novedad. Solo puede ser uno de estos **4** (decisión de Sergio, 4 dic 2026):
   `funcion-nueva` (la IA hace algo nuevo), `modelo-nuevo` (sale una versión nueva de la IA), `privacidad` (cambia qué hacen con tus conversaciones), `otra` (lo que no encaje).
-- **Ya no existen** los tipos `sube-precio`, `baja-precio`, `cambio-planes`, `oferta` ni `gratis`. Una noticia que solo hable de eso se descarta. Si dentro hay una función nueva útil, se cuenta solo la función.
+- Una noticia que solo hable de dinero o de planes se descarta. Si dentro hay una función nueva útil, se cuenta solo la función.
 - La imagen de cada novedad la genera la web (ilustración del tipo + título y nombre de la IA con letra de pizarra). El Redactor **no** pone imágenes.
 - Fuentes del Redactor: cambios que detectan los robots, blogs y páginas de novedades oficiales de las 10 compañías y su GitHub oficial. Nada de prensa ni repos de terceros. **Máximo 3 novedades al día.**
 - Mientras no existan el Revisor y el Publicador, el Redactor **no escribe en `data/novedades/`**: deja cada novedad, con este mismo formato, en `agentes/borradores/novedades/`.
@@ -222,23 +220,13 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
       { "nombre": "GPT-6 Astra (Max)", "id_lmarena": "GPT-6 Astra (Max)", "id_modelsdev": "openai/gpt-6-astra",
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "licencia": "CC BY 4.0", "fecha": "2026-11-30" }
-    ],
-    "pago": [
-      { "nombre": "GPT-6 Astra (Max)", "id_lmarena": "GPT-6 Astra (Max)", "id_modelsdev": "openai/gpt-6-astra",
-        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "licencia": "CC BY 4.0", "fecha": "2026-11-30" }
     ]
   }
 }
 ```
 - **`mejor`** es el mejor modelo actual de la compañía en LMArena (por organización del modelo). Sin planes ni notas de pago.
-- **`pago`** es solo la transición para la web antigua: mismo contenido que `mejor`. Se quitará cuando Claude termine la web nueva.
-- **`gratis` ya no existe.** Tampoco se lee `data/modelos-gratis.json`.
 - Copilot queda «por confirmar» si Microsoft mezcla modelos. Meta AI se escribe a mano conservando lo anterior.
 - Si un modelo no se puede emparejar con LMArena o models.dev, su id queda en `null` y se avisa; nunca se inventa.
-
-## 10 bis. `data/modelos-gratis.json` — **obsoleto**
-- El Verificador **ya no lo lee ni lo escribe**. No se borra por si hace falta mirar el histórico, pero no se actualiza y ningún agente debe depender de él.
 
 ## 11. `data/resultados/<tarea>.json` — ranking único
 ```json
@@ -253,13 +241,11 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
       "fecha_datos": "2026-11-22", "licencia": "CC BY 4.0",
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "cita": null }
   ],
-  "pagando": [],
   "apoyo_epoch": [],
   "aviso": null
 }
 ```
 - Lo calcula **código, sin IA**: una sola lista `ranking` con el mejor modelo actual de cada compañía en LMArena para las categorías de esa tarea.
-- **Transición (4 dic 2026):** `pagando` lleva una copia de `ranking` para que la web antigua no se rompa hasta que Claude la cambie. `gratis` **ya no existe**.
 - Se quitaron `nombre_plan`, `nota_plan`, `fuente_plan` y `fecha_plan`. Ningún resultado habla de planes ni de precios.
 - `nota` = puntuación de LMArena; `posicion` = puesto en esa categoría. Ordenado por puesto y luego por nota.
 - Si no hay apps confirmadas, la lista va vacía. Nunca se rellena con estimaciones.
@@ -275,14 +261,12 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
   "tarea": "programar", "titulo": "Programar",
   "descripcion": "Escribir, revisar y arreglar código.",
   "ranking": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 6, "nota": 1500.12 }],
-  "pagando": [],
   "mas_usadas": { "fuente": "OpenRouter", "cita": "Source: …", "modelos": [] },
   "fuentes": []
 }
 ```
 - La tarea destacada rota cada día entre las que tienen resultados.
 - `fecha_datos` y `fuente_ranking` vienen de la tarea destacada.
-- `pagando` es solo la transición para la web antigua (copia de `ranking`).
 - `data/resultados/indice.json` lista las 18 tareas y cuántas apps tiene el ranking; cada fila lleva también `fecha_datos` y `fuente_ranking`.
 
 ## 13. `data/guias/<tarea>.json` — una guía por tarea
@@ -293,18 +277,16 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
   "aviso": null,
   "resumen": "Para programar, la que va mejor ahora es ChatGPT con GPT-6 Astra (Max), en el puesto 6. Le siguen …",
   "ranking": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 6, "nota": 1500.12 }],
-  "pagando": [],
   "que_sabe_hacer": { "chatgpt": ["Lee archivos y PDFs", "Razona paso a paso"] },
   "por_que": ["ChatGPT está en el puesto 6 con GPT-6 Astra (Max).", "Los datos de LMArena son del 2026-11-22."],
   "fuentes": [{ "nombre": "LMArena", "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22", "url": "…" }]
 }
 ```
 - Plantilla fija, frases cortas y sin jerga. **Los números, posiciones y fechas los inserta el código** desde `data/resultados/`.
-- Ya no se habla de «gratis» ni de «de pago». La frase es «la que va mejor ahora es…».
+- El texto no habla de dinero ni de planes. La frase es «la que va mejor ahora es…».
 - Si `fuente_ranking` es `"epoch"`, el texto dice «según los exámenes de Epoch AI» (no «según los votos de LMArena»).
 - Si no hay ningún número de LMArena, el resumen dice: «Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.».
 - Se regenera solo cuando cambian los resultados (`firma`). Pasa por el Revisor y el Publicador antes de llegar a `data/guias/`.
-- `pagando` es solo la transición para la web antigua (copia de `ranking`).
 - `aviso` es obligatorio para `papeles-y-tramites` (no sustituye a un abogado) y `temas-de-salud` (no sustituye al médico).
 
 ## 14. `data/historico/tareas/<tarea>.json` — historial por tarea
@@ -322,8 +304,7 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
 ]
 ```
 - Array por fecha, **solo cuando cambia algo**. Lo escribe el Archivista.
-- Ya no se guardan `gratis` ni `pagando`, ni planes, ni precios.
-- El histórico antiguo de precios (`data/historico/<slug>.json`) se deja como está y ya no se actualiza.
+- Cada app guarda solo `ranking` (posición, nota y modelo). No se guardan planes ni precios.
 
 ## 15. `data/trucos-gente.json` — «Trucos de la gente»
 Un array con los trucos publicados, del más nuevo al más viejo. Máximo 30 a la vez. Fuente: **prompts.chat** (`f/awesome-chatgpt-prompts`), prompts en **dominio público (CC0 1.0 Universal)**.

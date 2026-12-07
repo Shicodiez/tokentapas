@@ -124,3 +124,23 @@ export function sanearFicha(ficha) {
 
   return copia;
 }
+
+export const CAMPOS_PAGO_FICHA = [
+  'precios',
+  'precios_url',
+  'plan_gratis',
+  'ofertas',
+  'historico_precios',
+];
+
+export function quitarCamposDePago(ficha) {
+  if (!ficha || typeof ficha !== 'object') return ficha;
+  const copia = { ...ficha };
+  for (const campo of CAMPOS_PAGO_FICHA) delete copia[campo];
+  if (copia.modelos && typeof copia.modelos === 'object') {
+    copia.modelos = { ...copia.modelos };
+    delete copia.modelos.pago;
+    delete copia.modelos.gratis;
+  }
+  return copia;
+}

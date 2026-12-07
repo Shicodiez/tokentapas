@@ -1,124 +1,20 @@
 [
   {
-    "fecha": "2026-12-03",
-    "tarea": "escribir-correos-cartas-cv",
-    "apps": {}
-  },
-  {
     "fecha": "2026-12-04",
     "tarea": "escribir-correos-cartas-cv",
     "apps": {
       "claude": {
-        "gratis": {
-          "posicion": 21,
-          "nota": 1482.62,
-          "modelo": "Claude Sonnet 5.5 (xHigh)"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 3,
           "nota": 1529.76,
           "modelo": "Claude Opus 5.5 (High)"
         }
       },
       "deepseek": {
-        "gratis": {
+        "ranking": {
           "posicion": 33,
           "nota": 1472.45,
           "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        },
-        "pagando": {
-          "posicion": 33,
-          "nota": 1472.45,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        }
-      },
-      "kimi": {
-        "gratis": {
-          "posicion": 34,
-          "nota": 1470.89,
-          "modelo": "Kimi K3.1 Pro (Max)"
-        },
-        "pagando": {
-          "posicion": 20,
-          "nota": 1483.49,
-          "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "chatgpt": {
-        "gratis": {
-          "posicion": 68,
-          "nota": 1436.62,
-          "modelo": "GPT-5.6 Luna (xHigh)"
-        },
-        "pagando": {
-          "posicion": 22,
-          "nota": 1482.18,
-          "modelo": "GPT-5.6 Sol (xHigh)"
-        }
-      },
-      "gemini": {
-        "gratis": {
-          "posicion": 74,
-          "nota": 1427.61,
-          "modelo": "Gemini 3.5 Flash-Lite"
-        },
-        "pagando": {
-          "posicion": 1,
-          "nota": 1542.14,
-          "modelo": "Gemini 4 Carbon (High)"
-        }
-      },
-      "mistral": {
-        "gratis": {
-          "posicion": 103,
-          "nota": 1415.25,
-          "modelo": "Mistral Medium 3.5"
-        },
-        "pagando": {
-          "posicion": 97,
-          "nota": 1419.04,
-          "modelo": "Mistral Large 4"
-        }
-      },
-      "qwen": {
-        "pagando": {
-          "posicion": 18,
-          "nota": 1480.23,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "grok": {
-        "pagando": {
-          "posicion": 52,
-          "nota": 1445.13,
-          "modelo": "Grok 4.5"
-        }
-      }
-    }
-  },
-  {
-    "fecha": "2026-12-05",
-    "tarea": "escribir-correos-cartas-cv",
-    "apps": {
-      "gemini": {
-        "ranking": {
-          "posicion": 1,
-          "nota": 1542.14,
-          "modelo": "Gemini 4 Carbon (High)"
-        }
-      },
-      "claude": {
-        "ranking": {
-          "posicion": 3,
-          "nota": 1529.76,
-          "modelo": "Claude Opus 5.5 (High)"
-        }
-      },
-      "qwen": {
-        "ranking": {
-          "posicion": 18,
-          "nota": 1480.23,
-          "modelo": "Qwen3.8-Max"
         }
       },
       "kimi": {
@@ -135,18 +31,11 @@
           "modelo": "GPT-5.6 Sol (xHigh)"
         }
       },
-      "deepseek": {
+      "gemini": {
         "ranking": {
-          "posicion": 33,
-          "nota": 1472.45,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        }
-      },
-      "grok": {
-        "ranking": {
-          "posicion": 52,
-          "nota": 1445.13,
-          "modelo": "Grok 4.5"
+          "posicion": 1,
+          "nota": 1542.14,
+          "modelo": "Gemini 4 Carbon (High)"
         }
       },
       "mistral": {
@@ -154,6 +43,20 @@
           "posicion": 97,
           "nota": 1419.04,
           "modelo": "Mistral Large 4"
+        }
+      },
+      "qwen": {
+        "ranking": {
+          "posicion": 18,
+          "nota": 1480.23,
+          "modelo": "Qwen3.8-Max"
+        }
+      },
+      "grok": {
+        "ranking": {
+          "posicion": 52,
+          "nota": 1445.13,
+          "modelo": "Grok 4.5"
         }
       }
     }

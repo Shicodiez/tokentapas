@@ -277,11 +277,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
 
     for (const ia of ias) {
       const appCfg = equivalencias?.apps?.[ia.slug] ?? {};
-      const entradasManuales = Array.isArray(ia.modelos?.mejor)
-        ? ia.modelos.mejor
-        : Array.isArray(ia.modelos?.pago)
-          ? ia.modelos.pago
-          : [];
+      const entradasManuales = Array.isArray(ia.modelos?.mejor) ? ia.modelos.mejor : [];
 
       let mejor = null;
       if (usarEpoch) {
@@ -342,10 +338,6 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       generado: new Date().toISOString(),
       fuentes: fuentesDe({ lmarena, epoch, tarea, ranking }),
       ranking: rankingTarea,
-      // Transición (4 dic 2026): la web antigua sigue leyendo «pagando» hasta
-      // que Claude la cambie a «ranking». Se puede quitar cuando la web nueva
-      // esté publicada y comprobada.
-      pagando: rankingTarea,
       apoyo_epoch: apoyo,
       aviso: tarea.aviso ?? null,
     };
@@ -353,7 +345,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
     const rutaResultado = path.join(raiz, 'data', 'resultados', `${tarea.slug}.json`);
     const previo = await leerJson(rutaResultado, null);
     if (rankingTarea.length === 0) {
-      const previoRanking = Array.isArray(previo?.ranking) ? previo.ranking : Array.isArray(previo?.pagando) ? previo.pagando : [];
+      const previoRanking = Array.isArray(previo?.ranking) ? previo.ranking : [];
       if (previoRanking.length > 0) {
         resultado = {
           ...previo,
@@ -387,7 +379,7 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       }
     : null;
 
-  const listaDe = (r) => (Array.isArray(r?.ranking) ? r.ranking : Array.isArray(r?.pagando) ? r.pagando : []);
+  const listaDe = (r) => (Array.isArray(r?.ranking) ? r.ranking : []);
   const conDatos = resultados.filter((r) => listaDe(r).length > 0);
   const base = conDatos.length > 0 ? conDatos : resultados;
   const dias = diasEntre('2026-12-01', hoy);
@@ -402,8 +394,6 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
     titulo: destacada?.titulo ?? null,
     descripcion: destacada?.descripcion ?? null,
     ranking: top(listaDe(destacada)),
-    // Transición: la web antigua lee «pagando».
-    pagando: top(listaDe(destacada)),
     mas_usadas: masUsadas,
     fuentes: destacada?.fuentes ?? [],
     actualizado: new Date().toISOString(),
@@ -417,8 +407,6 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
       fecha_datos: r.fecha_datos ?? null,
       fuente_ranking: r.fuente_ranking ?? null,
       ranking: listaDe(r).length,
-      // Transición: la web antigua lee «pagando».
-      pagando: listaDe(r).length,
       aviso: r.aviso ?? null,
     })),
   };

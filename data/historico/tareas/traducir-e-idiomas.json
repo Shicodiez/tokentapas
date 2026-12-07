@@ -1,110 +1,13 @@
 [
   {
-    "fecha": "2026-12-03",
-    "tarea": "traducir-e-idiomas",
-    "apps": {}
-  },
-  {
     "fecha": "2026-12-04",
     "tarea": "traducir-e-idiomas",
     "apps": {
       "kimi": {
-        "gratis": {
-          "posicion": 15,
-          "nota": 1484.37,
-          "modelo": "Kimi K3.1 Pro (Max)"
-        },
-        "pagando": {
+        "ranking": {
           "posicion": 12,
           "nota": 1498.58,
           "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "claude": {
-        "gratis": {
-          "posicion": 21,
-          "nota": 1530.96,
-          "modelo": "Claude Sonnet 5.5 (xHigh)"
-        },
-        "pagando": {
-          "posicion": 1,
-          "nota": 1558.17,
-          "modelo": "Claude Fable 5.1 (Max)"
-        }
-      },
-      "deepseek": {
-        "gratis": {
-          "posicion": 38,
-          "nota": 1473.14,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        },
-        "pagando": {
-          "posicion": 38,
-          "nota": 1473.14,
-          "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)"
-        }
-      },
-      "mistral": {
-        "gratis": {
-          "posicion": 48,
-          "nota": 1457.34,
-          "modelo": "Mistral Medium 3.5"
-        },
-        "pagando": {
-          "posicion": 48,
-          "nota": 1457.34,
-          "modelo": "Mistral Medium 3.5"
-        }
-      },
-      "gemini": {
-        "gratis": {
-          "posicion": 48,
-          "nota": 1429.09,
-          "modelo": "Gemini 3.5 Flash-Lite"
-        },
-        "pagando": {
-          "posicion": 1,
-          "nota": 1630.64,
-          "modelo": "Gemini 4 Hydrogen (High)"
-        }
-      },
-      "chatgpt": {
-        "gratis": {
-          "posicion": 53,
-          "nota": 1455.59,
-          "modelo": "GPT-5.6 Luna (xHigh)"
-        },
-        "pagando": {
-          "posicion": 11,
-          "nota": 1501.66,
-          "modelo": "GPT-5.5 (High)"
-        }
-      },
-      "qwen": {
-        "pagando": {
-          "posicion": 10,
-          "nota": 1504.17,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "grok": {
-        "pagando": {
-          "posicion": 35,
-          "nota": 1449.54,
-          "modelo": "Grok 4.20 Beta 1"
-        }
-      }
-    }
-  },
-  {
-    "fecha": "2026-12-05",
-    "tarea": "traducir-e-idiomas",
-    "apps": {
-      "gemini": {
-        "ranking": {
-          "posicion": 1,
-          "nota": 1630.64,
-          "modelo": "Gemini 4 Hydrogen (High)"
         }
       },
       "claude": {
@@ -112,34 +15,6 @@
           "posicion": 1,
           "nota": 1558.17,
           "modelo": "Claude Fable 5.1 (Max)"
-        }
-      },
-      "qwen": {
-        "ranking": {
-          "posicion": 10,
-          "nota": 1504.17,
-          "modelo": "Qwen3.8-Max"
-        }
-      },
-      "chatgpt": {
-        "ranking": {
-          "posicion": 11,
-          "nota": 1501.66,
-          "modelo": "GPT-5.5 (High)"
-        }
-      },
-      "kimi": {
-        "ranking": {
-          "posicion": 12,
-          "nota": 1498.58,
-          "modelo": "Kimi K3 (Max)"
-        }
-      },
-      "grok": {
-        "ranking": {
-          "posicion": 35,
-          "nota": 1449.54,
-          "modelo": "Grok 4.20 Beta 1"
         }
       },
       "deepseek": {
@@ -154,6 +29,34 @@
           "posicion": 48,
           "nota": 1457.34,
           "modelo": "Mistral Medium 3.5"
+        }
+      },
+      "gemini": {
+        "ranking": {
+          "posicion": 1,
+          "nota": 1630.64,
+          "modelo": "Gemini 4 Hydrogen (High)"
+        }
+      },
+      "chatgpt": {
+        "ranking": {
+          "posicion": 11,
+          "nota": 1501.66,
+          "modelo": "GPT-5.5 (High)"
+        }
+      },
+      "qwen": {
+        "ranking": {
+          "posicion": 10,
+          "nota": 1504.17,
+          "modelo": "Qwen3.8-Max"
+        }
+      },
+      "grok": {
+        "ranking": {
+          "posicion": 35,
+          "nota": 1449.54,
+          "modelo": "Grok 4.20 Beta 1"
         }
       }
     }
