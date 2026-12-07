@@ -33,6 +33,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          WIKIMEDIA_USER_AGENT: "TokenTapas-Analista/1.0 (https://tokentapas.pages.dev; analista@tokentapas.com)"
         run: node agentes/analista/index.mjs
 
       - name: Apuntar el resultado en el resumen
@@ -48,9 +49,17 @@ jobs:
                 lineas.push('', '**SEO:**');
                 for (const p of a.seo.problemas) lineas.push('- ' + p);
               }
+              if (a.tendencias && a.tendencias.length) {
+                lineas.push('', '**Temas que suben:**');
+                for (const t of a.tendencias) lineas.push('- ' + t.tema + ' (' + t.fuente + ', ' + t.dias + ' días)');
+              }
               if (a.propuestas && a.propuestas.length) {
                 lineas.push('', '**Propuestas:**');
-                for (const p of a.propuestas) lineas.push('- **' + p.titulo + '**: ' + p.porque);
+                for (const p of a.propuestas) lineas.push('- **' + (p.tipo ? '[' + p.tipo + '] ' : '') + p.titulo + '**: ' + p.porque);
+              }
+              if (a.fuentes && a.fuentes.length) {
+                lineas.push('', '**Fuentes:**');
+                for (const f of a.fuentes) lineas.push('- ' + f.nombre + ': ' + f.cita);
               }
               fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
             "

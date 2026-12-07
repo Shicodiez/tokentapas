@@ -94,12 +94,17 @@ jobs:
             "
           fi
 
+      - name: Leer las tendencias de IA del día (Google Trends)
+        if: always() && steps.freno.outputs.parado == 'false'
+        continue-on-error: true
+        run: node agentes/analista/tendencias.mjs
+
       - name: Guardar cambios (solo si hay)
         if: always() && steps.freno.outputs.parado == 'false'
         run: |
           git config user.name "Despensero TokenTapas"
           git config user.email "despensero@tokentapas.com"
-          for ruta in agentes/despensero/estado agentes/borradores/tematicas.json agentes/borradores/tematicas-detalle.json agentes/registro control; do
+          for ruta in agentes/despensero/estado agentes/analista/estado agentes/borradores/tematicas.json agentes/borradores/tematicas-detalle.json agentes/registro control; do
             if [ -e "$ruta" ]; then git add -A -- "$ruta"; fi
           done
           if git diff --cached --quiet; then
