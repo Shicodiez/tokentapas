@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "actualizado": "2026-12-06T15:40",
+  "actualizado": "2026-12-07T11:15",
   "herramientas": {
     "ideogram.ai": {
       "nombre": "Ideogram",
       "url": "https://ideogram.ai",
       "tema": "imagen",
       "fuente": "https://ideogram.ai",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -55,7 +55,7 @@
       "url": "https://runway.com",
       "tema": "video",
       "fuente": "https://runway.com",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -67,7 +67,7 @@
       "url": "https://lumalabs.ai",
       "tema": "video",
       "fuente": "https://lumalabs.ai",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -79,7 +79,7 @@
       "url": "https://pika.art",
       "tema": "video",
       "fuente": "https://pika.art",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -91,7 +91,7 @@
       "url": "https://suno.com",
       "tema": "musica",
       "fuente": "https://suno.com",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -121,7 +121,7 @@
       "url": "https://elevenlabs.io",
       "tema": "voz",
       "fuente": "https://elevenlabs.io",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -187,7 +187,7 @@
       "url": "https://www.napkin.ai",
       "tema": "presentaciones",
       "fuente": "https://www.napkin.ai",
-      "ultima_comprobacion": "2026-12-06",
+      "ultima_comprobacion": "2026-12-07",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -206,6 +206,60 @@
         {
           "fecha": "2026-12-06",
           "motivo": "la página no trae texto suficiente para comprobar qué hace",
+          "definitivo": false
+        }
+      ],
+      "intentos_alta": 0,
+      "propuesta": false
+    },
+    "notebooklm.google.com": {
+      "nombre": "NotebookLM",
+      "url": "https://notebooklm.google.com",
+      "tema": "busqueda",
+      "fuente": "https://notebooklm.google.com",
+      "ultima_comprobacion": "2026-12-07",
+      "ultimo_error": "la redirección no está permitida: el dominio no está en la lista blanca (los robots no abren webs de compañías) (notebook.google.com)",
+      "fallos_seguidos": 0,
+      "fallos": [
+        {
+          "fecha": "2026-12-07",
+          "motivo": "la redirección no está permitida: el dominio no está en la lista blanca (los robots no abren webs de compañías) (notebook.google.com)",
+          "definitivo": false
+        }
+      ],
+      "intentos_alta": 0,
+      "propuesta": false
+    },
+    "elicit.com": {
+      "nombre": "Elicit",
+      "url": "https://elicit.com",
+      "tema": "busqueda",
+      "fuente": "https://elicit.com",
+      "ultima_comprobacion": "2026-12-07",
+      "ultimo_error": "la página habla de lista de espera: todavía no la puede usar cualquiera",
+      "fallos_seguidos": 0,
+      "fallos": [
+        {
+          "fecha": "2026-12-07",
+          "motivo": "la página habla de lista de espera: todavía no la puede usar cualquiera",
+          "definitivo": false
+        }
+      ],
+      "intentos_alta": 0,
+      "propuesta": false
+    },
+    "deepl.com": {
+      "nombre": "DeepL",
+      "url": "https://www.deepl.com",
+      "tema": "otras",
+      "fuente": "https://www.deepl.com",
+      "ultima_comprobacion": "2026-12-07",
+      "ultimo_error": "la redirección no está permitida: la ruta no está permitida en deepl.com (solo: /) (deepl.com)",
+      "fallos_seguidos": 0,
+      "fallos": [
+        {
+          "fecha": "2026-12-07",
+          "motivo": "la redirección no está permitida: la ruta no está permitida en deepl.com (solo: /) (deepl.com)",
           "definitivo": false
         }
       ],
@@ -284,6 +338,36 @@
       "nivel": "ojo",
       "texto": "Despensero: Perplexity: la página no trae texto suficiente para comprobar qué hace.",
       "fecha": "2026-12-06T15:40"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Despensero: revisar Runway: Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla planes y precios.. No se cambia nada.",
+      "fecha": "2026-12-07T11:15"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Despensero: revisar Luma Dream Machine: Luma se presenta como una plataforma creativa multimodal (vídeo, imagen, audio y texto) con agentes generales, no como una herramienta dedicada a una sola cosa; además la web gira en torno a precios y planes.. No se cambia nada.",
+      "fecha": "2026-12-07T11:15"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Despensero: revisar Pika: Pika es una suite creativa que hace vídeo, imagen y audio a la vez, no una herramienta centrada en una sola cosa; además la web gira en torno a planes y precios.. No se cambia nada.",
+      "fecha": "2026-12-07T11:15"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Despensero: NotebookLM: la redirección no está permitida: el dominio no está en la lista blanca (los robots no abren webs de compañías) (notebook.google.com).",
+      "fecha": "2026-12-07T11:15"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Despensero: Elicit: la página habla de lista de espera: todavía no la puede usar cualquiera.",
+      "fecha": "2026-12-07T11:15"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Despensero: DeepL: la redirección no está permitida: la ruta no está permitida en deepl.com (solo: /) (deepl.com).",
+      "fecha": "2026-12-07T11:15"
     }
   ]
 }
