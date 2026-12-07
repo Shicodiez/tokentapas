@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-07",
   "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre. No se leen páginas de precios ni de planes: solo las webs oficiales de las herramientas y los rankings públicos.",
   "destinos": [
     {
@@ -64,7 +64,7 @@
     {
       "host": "blog.google",
       "motivo": "RSS/Atom oficial de Google (hecho para programas). Solo los feeds, no páginas.",
-      "rutas": ["/products/gemini/rss/", "/rss/"]
+      "rutas": ["/products/gemini/rss/", "/products-and-platforms/products/gemini/rss/", "/rss/"]
     },
     {
       "host": "blogs.microsoft.com",
@@ -74,7 +74,7 @@
     {
       "host": "mistral.ai",
       "motivo": "RSS/Atom oficial de Mistral AI (hecho para programas). Solo el feed, no páginas.",
-      "rutas": ["/rss.xml", "/rss"]
+      "rutas": ["/rss.xml", "/rss", "/news/rss"]
     },
     {
       "host": "qwenlm.github.io",

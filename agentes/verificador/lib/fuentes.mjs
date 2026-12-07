@@ -12,6 +12,10 @@ function indice(filas) {
   return mapa;
 }
 
+function datoTexto(valor) {
+  return valor === null || valor === undefined || valor === '' ? 'sin dato' : String(valor);
+}
+
 export async function verificarLmarena({ propuesta, tareas, muestra = false }) {
   const opciones = { tareas, log: () => {}, maxFilas: muestra ? 100 : 450 };
   let nueva = await descargarLmarena(opciones);
@@ -57,7 +61,7 @@ export async function verificarLmarena({ propuesta, tareas, muestra = false }) {
       comparadas += 1;
       if (!actual) {
         graves += 1;
-        if (motivos.length < 5) motivos.push(`${clave}: ya no aparece «${fila.modelo}»`);
+        if (motivos.length < 5) motivos.push(`${clave}: ya no aparece «${datoTexto(fila.modelo)}»`);
         continue;
       }
       const saltoPos = Math.abs(Number(fila.posicion) - Number(actual.posicion));
@@ -65,10 +69,18 @@ export async function verificarLmarena({ propuesta, tareas, muestra = false }) {
       if (saltoPos === 0 && saltoNota <= 0.02) continue;
       if (saltoPos <= 3 && saltoNota <= 2) {
         leves += 1;
-        if (motivos.length < 5) motivos.push(`${clave}: «${fila.modelo}» cambia poco (${fila.posicion}/${fila.puntuacion} → ${actual.posicion}/${actual.puntuacion})`);
+        if (motivos.length < 5) {
+          motivos.push(
+            `${clave}: «${datoTexto(fila.modelo)}» cambia poco (${datoTexto(fila.posicion)}/${datoTexto(fila.puntuacion)} → ${datoTexto(actual.posicion)}/${datoTexto(actual.puntuacion)})`,
+          );
+        }
       } else {
         graves += 1;
-        if (motivos.length < 5) motivos.push(`${clave}: «${fila.modelo}» cambia mucho (${fila.posicion}/${fila.puntuacion} → ${actual.posicion}/${actual.puntuacion})`);
+        if (motivos.length < 5) {
+          motivos.push(
+            `${clave}: «${datoTexto(fila.modelo)}» cambia mucho (${datoTexto(fila.posicion)}/${datoTexto(fila.puntuacion)} → ${datoTexto(actual.posicion)}/${datoTexto(actual.puntuacion)})`,
+          );
+        }
       }
     }
   }

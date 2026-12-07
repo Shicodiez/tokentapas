@@ -17,6 +17,7 @@ import {
   normalizar,
 } from '../comun/util.mjs';
 import { mejorGlobal, orgsDe } from '../comun/empresa.mjs';
+import { sanearFicha } from '../comun/fichas.mjs';
 import { escribirMarca, leerMarca } from '../comun/marcas.mjs';
 import {
   verificarEpoch,
@@ -316,7 +317,7 @@ async function main() {
     if (!actual) continue;
     const appCfg = equivalencias.apps?.[app.slug] ?? {};
     const automatico = automaticoPorApp.get(app.slug) ?? true;
-    const nueva = { ...actual };
+    const nueva = sanearFicha({ ...actual });
 
     // La web no muestra precios, planes ni ofertas: se dejan de escribir.
     delete nueva.precios;

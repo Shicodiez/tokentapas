@@ -22,6 +22,7 @@ import { clasificar } from '../redactor/lib/noticias.mjs';
 import { TIPOS } from '../redactor/lib/ranking.mjs';
 import { leerJson } from '../comun/util.mjs';
 import { hablaDePago, motivosDePago } from '../comun/sin-pago.mjs';
+import { sanearFicha } from '../comun/fichas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -410,6 +411,131 @@ await prueba('guías sin datos: explican la causa real y no hablan de votos de L
   assert.ok(!/votos públicos de LMArena/.test(JSON.stringify(guia)));
   const revision = revisarGuia({ guia, resultado, hoy: '2026-12-03' });
   assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
+});
+
+function resultadoConApps(n = 8) {
+  const ranking = Array.from({ length: n }, (_, i) => ({
+    slug: `app${i + 1}`,
+    nombre: `App ${i + 1}`,
+    modelo: `Modelo ${i + 1}`,
+    posicion: i + 1,
+    nota: 1500 - i,
+    categoria: 'text:coding',
+  }));
+  return {
+    tarea: 'programar',
+    titulo: 'Programar',
+    descripcion: 'x',
+    fecha: '2026-12-01',
+    fuente_ranking: 'lmarena',
+    fuentes: [{ nombre: 'LMArena', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0', fecha_datos: '2026-11-22' }],
+    ranking,
+    pagando: ranking.map((fila) => ({ ...fila })),
+  };
+}
+
+async function prepararGuia(raiz, resultado) {
+  await rm(raiz, { recursive: true, force: true });
+  await escribir(path.join(raiz, 'data', 'tareas.json'), {
+    version: 1,
+    tareas: [{ slug: 'programar', titulo: 'Programar', descripcion: 'x', lmarena: ['text:coding'] }],
+  });
+  await escribir(path.join(raiz, 'data', 'resultados', 'programar.json'), resultado);
+}
+
+await prueba('guías: Redactor y Revisor comparan las mismas 5 apps del resultado', async () => {
+  const raiz = path.join(TEMP, 'guias-cinco');
+  const resultado = resultadoConApps(8);
+  await prepararGuia(raiz, resultado);
+
+  const g = await generarGuias({ raiz, hoy: '2026-12-01', log: () => {} });
+  assert.deepEqual(g.generadas, ['programar']);
+  const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
+  assert.equal(guia.ranking.length, 5, 'el Redactor escribe las 5 primeras apps');
+  assert.equal(guia.pagando.length, 5);
+
+  const revision = revisarGuia({ guia, resultado, hoy: '2026-12-01' });
+  assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
+
+  const guiaCompleta = { ...guia, ranking: resultado.ranking, pagando: resultado.pagando };
+  const rechazo = revisarGuia({ guia: guiaCompleta, resultado, hoy: '2026-12-01' });
+  assert.equal(rechazo.estado, 'rechazado', 'el Revisor no acepta más apps de las que escribe el Redactor');
+});
+
+await prueba('guías: una guía rechazada se reescribe al día siguiente, una vez al día', async () => {
+  const raiz = path.join(TEMP, 'guias-rechazada');
+  const resultado = resultadoConApps(8);
+  await prepararGuia(raiz, resultado);
+
+  const g1 = await generarGuias({ raiz, hoy: '2026-12-01', log: () => {} });
+  assert.deepEqual(g1.generadas, ['programar']);
+  await escribir(path.join(raiz, 'agentes', 'revisor', 'estado', 'guias', 'programar.json'), {
+    tarea: 'programar',
+    estado: 'rechazado',
+    motivos: ['prueba'],
+  });
+
+  const g2 = await generarGuias({ raiz, hoy: '2026-12-02', log: () => {} });
+  assert.deepEqual(g2.generadas, ['programar'], 'al día siguiente se vuelve a escribir aunque la firma no cambie');
+  const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
+  assert.equal(guia.actualizado, '2026-12-02');
+
+  const g3 = await generarGuias({ raiz, hoy: '2026-12-02', log: () => {} });
+  assert.deepEqual(g3.generadas, []);
+  assert.ok(
+    g3.omitidas.some((o) => o.tarea === 'programar' && /ya se rehízo hoy/.test(o.motivo)),
+    'no se puede reescribir dos veces el mismo día',
+  );
+});
+
+await prueba('guías: la guía publicada en formato viejo se rehace', async () => {
+  const raiz = path.join(TEMP, 'guias-formato-viejo');
+  const resultado = resultadoConApps(8);
+  await prepararGuia(raiz, resultado);
+
+  await generarGuias({ raiz, hoy: '2026-12-01', log: () => {} });
+  await escribir(path.join(raiz, 'data', 'guias', 'programar.json'), {
+    tarea: 'programar',
+    resumen: 'Texto viejo que habla de gratis.',
+    gratis: [{ slug: 'app1', nombre: 'App 1', posicion: 1 }],
+    pagando: [{ slug: 'app2', nombre: 'App 2', posicion: 2 }],
+  });
+
+  const g2 = await generarGuias({ raiz, hoy: '2026-12-02', log: () => {} });
+  assert.deepEqual(g2.generadas, ['programar'], 'si lo publicado es viejo se rehace aunque la firma no cambie');
+  const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
+  assert.equal(guia.actualizado, '2026-12-02');
+  assert.ok(Array.isArray(guia.ranking));
+  assert.equal(guia.gratis, undefined);
+});
+
+await prueba('fichas: los puntos de privacidad y especialidades no hablan de planes', async () => {
+  const ficha = {
+    slug: 'prueba',
+    privacidad: {
+      resumen: 'En el plan Pro puedes desactivar que entrenen con tus conversaciones.',
+      puntos: [
+        'Gratis hasta 5 proyectos',
+        'En el plan Pro puedes desactivar que entrenen con tus conversaciones.',
+        'Puedes borrar los chats cuando quieras',
+      ],
+    },
+    especialidades: {
+      puntos: ['Chatear gratis con modelos de IA', 'Crear imágenes'],
+    },
+  };
+
+  const limpia = sanearFicha(ficha);
+  assert.deepEqual(limpia.privacidad.puntos, [
+    'Puedes desactivar que entrenen con tus conversaciones.',
+    'Puedes borrar los chats cuando quieras',
+  ]);
+  assert.equal(limpia.privacidad.resumen, 'Puedes desactivar que entrenen con tus conversaciones.');
+  assert.deepEqual(limpia.especialidades.puntos, ['Crear imágenes']);
+  for (const punto of [...limpia.privacidad.puntos, ...limpia.especialidades.puntos]) {
+    assert.ok(!hablaDePago(punto), `no puede hablar de pago: ${JSON.stringify(motivosDePago(punto))}`);
+  }
+  assert.equal(ficha.privacidad.puntos.length, 3, 'no se modifica la ficha original');
 });
 
 await prueba('Archivista: guarda solo cuando cambia algo, sin gratis ni pagando', async () => {

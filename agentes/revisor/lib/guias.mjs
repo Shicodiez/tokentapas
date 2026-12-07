@@ -1,20 +1,15 @@
 import { esFecha, normalizar, normalizarTexto } from '../../comun/util.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { APPS_POR_GUIA, esFormatoNuevo, rankingDe } from '../../comun/guias.mjs';
 
 function mismoNumero(a, b, tolerancia = 0.011) {
   if (a === null || a === undefined || b === null || b === undefined) return a === b;
   return Math.abs(Number(a) - Number(b)) <= tolerancia;
 }
 
-function listaDe(objeto) {
-  if (Array.isArray(objeto?.ranking)) return objeto.ranking;
-  if (Array.isArray(objeto?.pagando)) return objeto.pagando;
-  return [];
-}
-
 function appsIguales(guia, resultado) {
-  const lista = listaDe(guia);
-  const esperado = listaDe(resultado);
+  const lista = rankingDe(guia);
+  const esperado = rankingDe(resultado).slice(0, APPS_POR_GUIA);
   const motivos = [];
 
   if (lista.length !== esperado.length) {
@@ -55,6 +50,10 @@ export function revisarGuia({ guia, resultado, hoy }) {
 
   if (!guia || typeof guia !== 'object') {
     return { estado: 'rechazado', motivos: ['la guía no es un objeto JSON'], comprobacion };
+  }
+
+  if (!esFormatoNuevo(guia)) {
+    motivos.push('la guía está en el formato viejo (sin ranking o con gratis)');
   }
 
   if (typeof guia.tarea !== 'string' || !guia.tarea.trim()) motivos.push('falta la tarea');

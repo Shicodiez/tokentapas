@@ -6,19 +6,10 @@ import {
   listarJson,
   normalizar,
 } from '../../comun/util.mjs';
-
-const MAX_APPS = 5;
-
-function rankingDe(resultado) {
-  return Array.isArray(resultado?.ranking)
-    ? resultado.ranking
-    : Array.isArray(resultado?.pagando)
-      ? resultado.pagando
-      : [];
-}
+import { appsDeRanking, esFormatoNuevo } from '../../comun/guias.mjs';
 
 function listaApps(resultado) {
-  return rankingDe(resultado).slice(0, MAX_APPS).map((a) => ({
+  return appsDeRanking(resultado).map((a) => ({
     slug: a.slug,
     nombre: a.nombre,
     modelo: a.modelo,
@@ -148,8 +139,25 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
     }));
 
     const existente = await leerJson(path.join(dirBorradores, `${tarea.slug}.json`), null);
-    if (existente?.firma === firma) {
+    const revision = await leerJson(
+      path.join(raiz, 'agentes', 'revisor', 'estado', 'guias', `${tarea.slug}.json`),
+      null,
+    );
+    const rechazada = revision?.estado === 'rechazado';
+    const publicada = await leerJson(path.join(raiz, 'data', 'guias', `${tarea.slug}.json`), null);
+    const publicadaVieja = Boolean(publicada && !esFormatoNuevo(publicada));
+    const motivoRehacer = rechazada
+      ? 'la última revisión fue un rechazo'
+      : publicadaVieja
+        ? 'la guía publicada está en formato viejo'
+        : null;
+
+    if (existente?.firma === firma && !motivoRehacer) {
       omitidas.push({ tarea: tarea.slug, motivo: 'no han cambiado los resultados' });
+      continue;
+    }
+    if (existente?.firma === firma && motivoRehacer && existente.actualizado === hoy) {
+      omitidas.push({ tarea: tarea.slug, motivo: `ya se rehízo hoy (${motivoRehacer})` });
       continue;
     }
 
