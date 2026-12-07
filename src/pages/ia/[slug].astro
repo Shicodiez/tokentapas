@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { ias, novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, tareas, resultadoDe, type IA } from '../../lib/data';
+import { ias, novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
 }
@@ -13,10 +13,11 @@ const desc = `Qué puede hacer ${ia.nombre}${antes}, qué IA lleva dentro y para
 // Web sin nada de pago (4 dic 2026): ni precios, ni planes, ni «lo que da gratis». Fecha más reciente de algo comprobado (chapa de arriba).
 const mejor = mejorModelo(ia);
 // Por seguridad, ningún texto de los datos que hable de pago llega a la página.
-const limpio = (xs: string[] = []) => xs.filter((x) => !hablaDePago(x));
-const descripcion = hablaDePago(ia.descripcion) ? null : ia.descripcion;
+const limpio = (xs: string[] = []) => xs.map((x) => sinLugares(x)).filter((x): x is string => !!x && !hablaDePago(x));
+const texto = (t?: string | null) => { const x = sinLugares(t); return x && !hablaDePago(x) ? x : null; };
+const descripcion = texto(ia.descripcion);
 const especialidades = limpio(ia.especialidades?.puntos);
-const privResumen = hablaDePago(ia.privacidad.resumen) ? null : ia.privacidad.resumen;
+const privResumen = texto(ia.privacidad.resumen);
 const privPuntos = limpio(ia.privacidad.puntos);
 const revisado = [ia.privacidad.actualizado, ia.especialidades?.actualizado, mejor?.fecha]
   .filter(Boolean).sort().pop() as string | undefined;

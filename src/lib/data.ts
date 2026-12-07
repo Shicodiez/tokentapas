@@ -32,6 +32,7 @@ import tematicasData from '../../data/tematicas.json';
 export const tematicas = tematicasData as Tematica[];
 
 import { TIPOS, type Tipo } from './imagen-novedad';
+import { paisMencionado } from '../../agentes/comun/paises.mjs';
 // tipo: uno de los 4 de docs/FORMATO-DATOS.md. Si falta, «otra». Si no es válido, la web no se publica.
 // Los tipos antiguos de precios y planes (ya no existen) no rompen la web: esa novedad no se publica.
 const TIPOS_DE_PAGO = ['sube-precio', 'baja-precio', 'cambio-planes', 'oferta', 'gratis'];
@@ -122,7 +123,26 @@ export function resultadoDe(slug: string): Resultado | null {
   return r && ranking.length ? { ...r, ranking, fuentes: r.fuentes ?? [] } : null;
 }
 // Palabras de pago: si un texto escrito por los agentes aún las trae (guía antigua), no se publica.
-export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b/i.test(t);
+export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i.test(t);
+// Web genérica para todo el planeta (Sergio, 4 dic 2026): ningún país, región, continente, ciudad ni gentilicio fuera de las páginas legales.
+// Red de seguridad para los textos que escriben los agentes (su filtro solo mira nombres de países). Arreglo de Claude, 7 dic 2026.
+const GENTILICIO = /\b(chin[oa]s?|europe[oa]s?|franc[eé]s|francesa?s?|franceses|estadounidenses?|norteamerican[oa]s?|británic[oa]s?|alemana?s?|alemanes|japonesa?s?|japonés|irlandesa?s?|irlandés|suiz[oa]s?|EE\.?\s?UU\.?|EEUU)\b/i;
+export const hablaDeLugar = (t?: string | null) => !!t && (GENTILICIO.test(t) || paisMencionado(t) !== null);
+// Quita las frases (o el trozo de frase entre comas) que nombran un lugar; si no queda nada útil, null.
+export function sinLugares(t?: string | null): string | null {
+  if (!t) return null;
+  const frases = t.match(/[^.!?]+[.!?]*/g) ?? [t];
+  const quedan = frases.map((f) => {
+    if (!hablaDeLugar(f)) return f.trim();
+    const fin = (f.match(/[.!?]+\s*$/) ?? ['.'])[0].trim() || '.';
+    const trozos = f.replace(/[.!?]+\s*$/, '').split(/\s*[,;]\s*/).filter((c) => c && !hablaDeLugar(c));
+    const resto = trozos.join(', ').replace(/^(pero|y|aunque|mientras)\s+/i, '').trim();
+    const inicio = f.trim().startsWith(resto.split(/\s+/)[0]) ? resto : resto.charAt(0).toUpperCase() + resto.slice(1);
+    return resto.split(/\s+/).length >= 4 ? inicio + fin : '';
+  }).filter(Boolean);
+  const r = quedan.join(' ').trim();
+  return r || null;
+}
 export const guiaDe = (slug: string): Guia | null => guiaFiles[slug] ?? null;
 
 // ── Fichas: su mejor modelo de ahora. Sale de `modelos.mejor` (lo escribe código desde LMArena). Sin dato: «por confirmar».
