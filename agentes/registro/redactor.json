@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-07T15:07:32.428Z",
+  "fecha": "2026-12-07T16:52:41.617Z",
   "fecha_dia": "2026-12-07",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -186,7 +186,7 @@
       "titulo": "Relive your favorite 2026 moments with Google Photos Recap",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente no trata sobre Gemini ni sobre una función de IA: es un anuncio de Google Photos Recap, y el texto disponible no aporta datos útiles sobre ninguna novedad de IA que se pueda contar sin especular."
+      "motivo": "La fuente solo anuncia el despliegue de Google Photos Recap, sin datos sobre funciones nuevas de Gemini ni información útil que contar sin hablar de planes o precios."
     }
   ],
   "trucos": {
@@ -208,72 +208,63 @@
     "estado": "ok"
   },
   "trucos_gente": {
-    "seleccionado": {
-      "act": "Architectural Study Sheet: [HISTORIC_SITE_NAME]",
-      "fecha": "2026-12-07"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Lámina de estudio arquitectónico",
-      "para_que": "Sirve para crear una infografía estilo antiguo con el alzado, detalles y plano de un lugar histórico.",
-      "act": "Architectural Study Sheet: [HISTORIC_SITE_NAME]"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Lámina de estudio arquitectónico»."
+      "Ya hay una propuesta de truco de la gente esperando al Revisor o al Publicador."
     ],
     "estado": "ok"
   },
   "montajes": {
-    "seleccionado": {
-      "hilo_hn": "50682432",
-      "titulo": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Venndetta: puzles diarios de diagramas de Venn con datos reales",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50682432"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Venndetta: puzles diarios de diagramas de Venn con datos reales»."
+      "Ya hay una propuesta de montaje esperando al Revisor o al Publicador."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": {
-      "repo": "https://github.com/cheaper-inference/OmniCopilot",
-      "nombre": "OmniCopilot"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "OmniCopilot",
-      "repo": "https://github.com/cheaper-inference/OmniCopilot"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «OmniCopilot»."
+      "Ya hay una propuesta de complemento esperando al Revisor o al Publicador."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [
-      "dudas-del-dia-a-dia",
-      "escribir-correos-cartas-cv",
-      "escritura-creativa",
-      "mates-y-deberes",
-      "ciencia-e-historia",
-      "programar",
-      "crear-web-o-app",
-      "leer-pdfs-y-documentos",
-      "entender-fotos-y-capturas",
-      "traducir-e-idiomas",
-      "trabajo-y-negocio",
-      "papeles-y-tramites",
-      "temas-de-salud",
-      "ocio-deportes-cine-musica"
-    ],
+    "generadas": [],
     "omitidas": [
+      {
+        "tarea": "dudas-del-dia-a-dia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "escribir-correos-cartas-cv",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "escritura-creativa",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "mates-y-deberes",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ciencia-e-historia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "programar",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "crear-web-o-app",
+        "motivo": "no han cambiado los resultados"
+      },
       {
         "tarea": "crear-imagenes",
         "motivo": "no han cambiado los resultados"
@@ -287,15 +278,43 @@
         "motivo": "no han cambiado los resultados"
       },
       {
+        "tarea": "leer-pdfs-y-documentos",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "entender-fotos-y-capturas",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
         "tarea": "buscar-en-internet",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "traducir-e-idiomas",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "trabajo-y-negocio",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "papeles-y-tramites",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "temas-de-salud",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ocio-deportes-cine-musica",
         "motivo": "no han cambiado los resultados"
       }
     ]
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Lámina de estudio arquitectónico».",
-    "Propuesta de montaje: «Venndetta: puzles diarios de diagramas de Venn con datos reales».",
-    "Propuesta de complemento: «OmniCopilot».",
+    "Ya hay una propuesta de truco de la gente esperando al Revisor o al Publicador.",
+    "Ya hay una propuesta de montaje esperando al Revisor o al Publicador.",
+    "Ya hay una propuesta de complemento esperando al Revisor o al Publicador.",
     "Ya hay un truco publicado hoy; no se añade otro."
   ],
   "snapshot": {
@@ -304,6 +323,6 @@
     "fecha": "2026-12-07"
   },
   "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 25,
+  "duracion_seg": 7,
   "estado": "ok"
 }
