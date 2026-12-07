@@ -7,6 +7,12 @@ export const MARCAS = {
   cadena: 'cadena-ok',
 };
 
+export const ORIGEN_DESPERTADOR = 'despertador';
+
+export function esDespertador(valor) {
+  return String(valor ?? '').trim().toLowerCase() === ORIGEN_DESPERTADOR;
+}
+
 export async function leerMarca(raiz, nombre) {
   return leerJson(path.join(raiz, 'agentes', 'registro', `${nombre}.json`), null);
 }
@@ -18,10 +24,13 @@ export async function escribirMarca(raiz, nombre, datos) {
   });
 }
 
-export function decidir({ tipo, evento, origen = '', marcas = {}, hoy, horaMadrid = null }) {
+export function decidir({ tipo, evento, origen = '', despertador = false, marcas = {}, hoy, horaMadrid = null }) {
   if (tipo === 'explorador') {
-    if (evento === 'workflow_dispatch') return { seguir: true, motivo: 'lanzamiento a mano: siempre funciona' };
-    if (evento !== 'schedule') return { seguir: false, motivo: 'el Explorador solo corre por horario o a mano' };
+    const programado = evento === 'schedule' || despertador === true;
+    if (!programado) {
+      if (evento === 'workflow_dispatch') return { seguir: true, motivo: 'lanzamiento a mano: siempre funciona' };
+      return { seguir: false, motivo: 'el Explorador solo corre por horario o a mano' };
+    }
     if (Number.isFinite(horaMadrid) && horaMadrid < 6) {
       return { seguir: false, motivo: `son las ${horaMadrid}:xx en Madrid; la pasada buena es a las 06:10` };
     }

@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { comprobarDominio } from '../comun/red.mjs';
+import { esDespertador } from '../comun/marcas.mjs';
 import {
   diasEntre,
   escribirJson,
@@ -17,6 +18,7 @@ import {
   altasDelDia,
   anadirAviso,
   debeRetirar,
+  motivoSaltarPasada,
   normalizarEstado,
   registrarAlta,
   registrarFallo,
@@ -307,22 +309,27 @@ async function main() {
 
   const hoyEnv = String(process.env.DESPENSERO_HOY ?? '').trim();
   const hoy = esFecha(hoyEnv) ? hoyEnv : hoyMadrid();
-
-  if (!String(process.env.DESPENSERO_SOLO ?? '').trim() && process.env.GITHUB_EVENT_NAME === 'schedule') {
-    const horaMadrid = Number(
-      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hour12: false }).format(new Date()),
-    );
-    if (horaMadrid < 7) {
-      console.log(`[despensero] Son las ${horaMadrid}:xx en Madrid; todavía no toca (07:40). La pasada de las 05:40 UTC es solo para el horario de verano.`);
-      return 0;
-    }
-    const previo = await leerJson(FICHERO_REGISTRO, null);
-    if (previo?.fecha_dia === hoy && previo?.modo === 'programado' && previo?.estado === 'ok') {
-      console.log(`[despensero] Ya se hizo la pasada programada de hoy (${hoy}). La hora de respaldo no hace nada.`);
-      return 0;
-    }
-  }
   const solo = (process.env.DESPENSERO_SOLO ?? '').trim();
+  const despertador = esDespertador(process.env.TOKENTAPAS_ORIGEN);
+  const horaMadrid = Number(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hour12: false }).format(new Date()),
+  );
+  const motivoSalto = motivoSaltarPasada({
+    evento: process.env.GITHUB_EVENT_NAME,
+    despertador,
+    solo,
+    horaMadrid,
+    hoy,
+    previo: await leerJson(FICHERO_REGISTRO, null),
+  });
+  if (motivoSalto === 'hora') {
+    console.log(`[despensero] Son las ${horaMadrid}:xx en Madrid; todavía no toca (07:40). La pasada de las 05:40 UTC es solo para el horario de verano.`);
+    return 0;
+  }
+  if (motivoSalto === 'repetida') {
+    console.log(`[despensero] Ya se hizo la pasada programada de hoy (${hoy}). La hora de respaldo no hace nada.`);
+    return 0;
+  }
   const sinAltas = process.env.DESPENSERO_SIN_ALTAS === '1';
   const fuentes = (await leerJson(FICHERO_FUENTES, null)) ?? {};
   const actual = normalizarLista(await leerJson(FICHERO_TEMATICAS, null));
@@ -340,7 +347,13 @@ async function main() {
     version: 1,
     fecha: new Date().toISOString(),
     fecha_dia: hoy,
-    modo: solo ? `manual (${solo})` : process.env.GITHUB_ACTIONS ? 'programado' : 'local',
+    modo: solo
+      ? `manual (${solo})`
+      : process.env.GITHUB_EVENT_NAME === 'schedule' || despertador
+        ? 'programado'
+        : process.env.GITHUB_ACTIONS
+          ? 'manual'
+          : 'local',
     descubrimiento: { candidatos: 0, propuestas: 0, descartes: 0, fuentes: [] },
     comprobaciones: [],
     altas: [],

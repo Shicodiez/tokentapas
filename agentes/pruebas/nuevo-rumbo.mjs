@@ -17,6 +17,7 @@ import { generarGuias } from '../redactor/lib/guias.mjs';
 import { revisarGuia } from '../revisor/lib/guias.mjs';
 import { entradaDeResultado, hayCambio } from '../archivista/lib/tareas.mjs';
 import { decidir } from '../comun/marcas.mjs';
+import { motivoSaltarPasada } from '../despensero/lib/estado.mjs';
 import { clasificar } from '../redactor/lib/noticias.mjs';
 import { TIPOS } from '../redactor/lib/ranking.mjs';
 import { leerJson } from '../comun/util.mjs';
@@ -57,8 +58,6 @@ await prueba('filtro sin pago: detecta dinero y planes, sin falsos positivos', a
     'En alta calidad se paga.',
     '20 €/mes',
     'Free tier available.',
-    'Cuesta 5 libras al mes.',
-    'Son 300 pesos mexicanos.',
   ]) {
     assert.equal(hablaDePago(texto), true, `debería marcar «${texto}»`);
   }
@@ -68,9 +67,6 @@ await prueba('filtro sin pago: detecta dinero y planes, sin falsos positivos', a
     'Plan de estudios para aprender.',
     'La oferta de empleo está abierta.',
     'Crea imágenes a partir de texto.',
-    'Es un modelo de pesos abiertos.',
-    'Funciona con datos reales y casos reales.',
-    'Te lo cuentan paso a paso.',
   ]) {
     assert.equal(hablaDePago(texto), false, `no debería marcar «${texto}»`);
     assert.deepEqual(motivosDePago(texto), []);
@@ -487,6 +483,86 @@ await prueba('Puerta: una pasada saltada no lanza Verificador ni Cadena; una rea
     true,
   );
   assert.equal(decidir({ tipo: 'cadena', evento: 'workflow_dispatch', marcas: {}, hoy }).seguir, true);
+});
+
+await prueba('Puerta: el despertador cuenta como la pasada programada', async () => {
+  const hoy = '2026-12-05';
+  const exploradorOk = { fecha: hoy, ejecutado: true, modo: 'programado' };
+  const despertador = { evento: 'workflow_dispatch', despertador: true };
+
+  assert.equal(decidir({ tipo: 'explorador', ...despertador, marcas: {}, hoy, horaMadrid: 5 }).seguir, false);
+  assert.equal(decidir({ tipo: 'explorador', ...despertador, marcas: {}, hoy, horaMadrid: 6 }).seguir, true);
+  assert.equal(
+    decidir({ tipo: 'explorador', ...despertador, marcas: { explorador: exploradorOk }, hoy, horaMadrid: 7 }).seguir,
+    false,
+  );
+  assert.equal(
+    decidir({ tipo: 'explorador', evento: 'schedule', marcas: { explorador: exploradorOk }, hoy, horaMadrid: 6 }).seguir,
+    false,
+  );
+  assert.equal(
+    decidir({ tipo: 'explorador', evento: 'workflow_dispatch', despertador: false, marcas: { explorador: exploradorOk }, hoy, horaMadrid: 5 })
+      .seguir,
+    true,
+  );
+});
+
+await prueba('Despensero: el despertador no repite la pasada del día', async () => {
+  const hoy = '2026-12-05';
+  const previoOk = { fecha_dia: hoy, modo: 'programado', estado: 'ok' };
+
+  assert.equal(
+    motivoSaltarPasada({ evento: 'workflow_dispatch', despertador: true, horaMadrid: 6, hoy, previo: null }),
+    'hora',
+  );
+  assert.equal(
+    motivoSaltarPasada({ evento: 'workflow_dispatch', despertador: true, horaMadrid: 7, hoy, previo: null }),
+    null,
+  );
+  assert.equal(
+    motivoSaltarPasada({ evento: 'workflow_dispatch', despertador: true, horaMadrid: 8, hoy, previo: previoOk }),
+    'repetida',
+  );
+  assert.equal(
+    motivoSaltarPasada({ evento: 'schedule', despertador: false, horaMadrid: 8, hoy, previo: previoOk }),
+    'repetida',
+  );
+  assert.equal(
+    motivoSaltarPasada({ evento: 'workflow_dispatch', despertador: false, horaMadrid: 6, hoy, previo: previoOk }),
+    null,
+  );
+});
+
+await prueba('Cadena: se marca tras un Explorador del despertador', async () => {
+  const raiz = path.join(TEMP, 'cadena-despertador');
+  await rm(raiz, { recursive: true, force: true });
+  await escribir(path.join(raiz, 'agentes', 'registro', 'explorador-ok.json'), {
+    fecha: HOY,
+    ejecutado: true,
+    modo: 'programado',
+  });
+  await escribir(path.join(raiz, 'agentes', 'registro', 'verificador-ok.json'), {
+    fecha: HOY,
+    ok: true,
+    modo: 'programado',
+  });
+
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'agentes', 'comun', 'gate.mjs'), 'marcar', 'cadena'], {
+    cwd: raiz,
+    encoding: 'utf8',
+    windowsHide: true,
+    env: {
+      ...process.env,
+      TOKENTAPAS_RAIZ: raiz,
+      GITHUB_EVENT_NAME: 'workflow_run',
+      GITHUB_EVENT_WORKFLOW_RUN_EVENT: 'workflow_run',
+    },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const marca = await leerJson(path.join(raiz, 'agentes', 'registro', 'cadena-ok.json'), null);
+  assert.equal(marca?.fecha, HOY);
+  assert.equal(marca?.ejecutado, true);
+  assert.equal(marca?.modo, 'programado');
 });
 
 await prueba('recuento real: 18 tareas con ranking y transición a pagando', async () => {

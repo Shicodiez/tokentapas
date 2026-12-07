@@ -1,13 +1,14 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hoyMadrid } from './util.mjs';
-import { decidir, escribirMarca, leerMarca } from './marcas.mjs';
+import { decidir, esDespertador, escribirMarca, leerMarca } from './marcas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ ? path.resolve(process.env.TOKENTAPAS_RAIZ) : path.resolve(AQUI, '..', '..');
 const HOY = hoyMadrid();
 const EVENTO = String(process.env.GITHUB_EVENT_NAME ?? 'local').trim();
 const ORIGEN = String(process.env.GITHUB_EVENT_WORKFLOW_RUN_EVENT ?? '').trim();
+const DESPERTADOR = esDespertador(process.env.TOKENTAPAS_ORIGEN);
 const HORA_MADRID = Number(
   new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hour12: false }).format(new Date()),
 );
@@ -28,11 +29,16 @@ if (process.argv[2] === 'marcar') {
   } else if (EVENTO !== 'workflow_run' || ORIGEN === 'workflow_dispatch') {
     console.error(`[gate] la cadena no se marca (evento=${EVENTO}, origen=${ORIGEN || 'ninguno'})`);
   } else {
+    const explorador = await leerMarca(RAIZ, 'explorador-ok');
     const verificador = await leerMarca(RAIZ, 'verificador-ok');
+    const pasadaProgramada =
+      explorador?.fecha === HOY && explorador?.ejecutado === true && explorador?.modo === 'programado';
+    const pasadaManual = explorador?.fecha === HOY && explorador?.ejecutado === true && explorador?.modo === 'manual';
+    const modo = pasadaProgramada ? 'programado' : pasadaManual ? 'manual' : verificador?.modo === 'manual' ? 'manual' : 'programado';
     await escribirMarca(RAIZ, 'cadena-ok', {
       fecha: HOY,
       ejecutado: true,
-      modo: verificador?.modo === 'manual' ? 'manual' : 'programado',
+      modo,
       motivo: 'cadena completa terminada',
     });
     console.log('[gate] cadena marcada como ejecutada hoy');
@@ -45,6 +51,7 @@ const resultado = decidir({
   tipo,
   evento: EVENTO,
   origen: ORIGEN,
+  despertador: DESPERTADOR,
   marcas: await marcas(),
   hoy: HOY,
   horaMadrid: HORA_MADRID,

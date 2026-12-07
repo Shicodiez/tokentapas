@@ -12,7 +12,7 @@ import {
   mezclarAvisos,
   normalizar,
 } from '../comun/util.mjs';
-import { escribirMarca } from '../comun/marcas.mjs';
+import { esDespertador, escribirMarca } from '../comun/marcas.mjs';
 import { mejorGlobal, modelosEmpresaPorTarea, orgsDe } from '../comun/empresa.mjs';
 import { descargarLmarena, modelosLmarena } from './lib/lmarena.mjs';
 import { descargarEpoch } from './lib/epoch.mjs';
@@ -93,15 +93,16 @@ async function main() {
 
   const hoy = hoyMadrid();
   const solo = String(process.env.IA_SOLO ?? '').trim();
+  const programado = process.env.GITHUB_EVENT_NAME === 'schedule' || esDespertador(process.env.TOKENTAPAS_ORIGEN);
   const horaMadrid = Number(
     new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hour12: false }).format(new Date()),
   );
-  if (!solo && process.env.GITHUB_EVENT_NAME === 'schedule' && horaMadrid < 6) {
+  if (!solo && programado && horaMadrid < 6) {
     console.log(`[explorador] Son las ${horaMadrid}:xx en Madrid; todavía no toca (06:10). La pasada de las 04:10 UTC es solo para el horario de verano.`);
     return 0;
   }
   const registroPrevio = await leerJson(path.join(DIR_REGISTRO, 'explorador.json'), null);
-  if (!solo && process.env.GITHUB_EVENT_NAME === 'schedule' && registroPrevio?.fecha_dia === hoy && registroPrevio?.modo === 'programado') {
+  if (!solo && programado && registroPrevio?.fecha_dia === hoy && registroPrevio?.modo === 'programado') {
     console.log(`[explorador] Ya se hizo la pasada programada de hoy (${hoy}). La segunda hora de respaldo no hace nada.`);
     return 0;
   }
@@ -126,7 +127,7 @@ async function main() {
     version: 2,
     fecha: new Date().toISOString(),
     fecha_dia: hoy,
-    modo: process.env.GITHUB_EVENT_NAME === 'schedule' ? 'programado' : process.env.GITHUB_ACTIONS ? 'manual' : 'local',
+    modo: programado ? 'programado' : process.env.GITHUB_ACTIONS ? 'manual' : 'local',
     fuentes: {},
     apps: [],
     fallos: [],

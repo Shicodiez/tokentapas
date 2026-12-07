@@ -104,6 +104,14 @@ export function debeRetirar(estado, dominio, umbral = UMBRAL_BAJA) {
   return e.fallos_seguidos >= umbral && fechas.size >= umbral;
 }
 
+export function motivoSaltarPasada({ evento, despertador = false, solo = '', horaMadrid = null, hoy, previo = null }) {
+  if (solo) return null;
+  if (evento !== 'schedule' && despertador !== true) return null;
+  if (Number.isFinite(horaMadrid) && horaMadrid < 7) return 'hora';
+  if (previo?.fecha_dia === hoy && previo?.modo === 'programado' && previo?.estado === 'ok') return 'repetida';
+  return null;
+}
+
 export function altasDelDia(estado, fecha) {
   return (estado.altas ?? []).filter((a) => a?.fecha === fecha);
 }
