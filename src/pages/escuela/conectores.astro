@@ -26,40 +26,36 @@ Reglas:
 - Dime de dónde sacas cada dato (qué correo o qué archivo).
 - Si no lo encuentras, dímelo. No te lo inventes.`;
 
-interface Ia { nombre: string; slug: string; nombreFuncion: string; gratis: string; queConecta: string; como: string; quitar: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+interface Ia { nombre: string; slug: string; nombreFuncion: string; queConecta: string; como: string; quitar: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
 
 const ias: Ia[] = [
   { nombre: 'ChatGPT', slug: 'chatgpt', nombreFuncion: 'Apps (dentro de los «plugins»)',
-    gratis: 'En parte. La tabla oficial de planes marca los plugins en el plan gratis, pero la propia OpenAI avisa de que algunos piden un plan de pago y de que depende del país y del dispositivo.',
     queConecta: 'Google Drive, Gmail, Google Calendar, Slack, Canva y muchas más, según el directorio de plugins.',
     como: 'Ajustes → «Plugins» → eliges la app (o el plugin que la incluye) y conectas tu cuenta. ChatGPT puede pedirte permiso antes de leer algo o de hacer una acción.',
     quitar: 'Ajustes → «Plugins» → la app → desconectar. Desde el propio servicio (tu cuenta de Google, por ejemplo) también puedes quitarle el acceso.',
+    ojo: 'Algunos no llegan a todas partes ni a todos los dispositivos.',
     fuentes: [
       { txt: 'Ayuda de OpenAI: apps conectadas en ChatGPT', url: 'https://help.openai.com/en/articles/11487775' },
       { txt: 'Plugins en ChatGPT', url: 'https://chatgpt.com/features/plugins/' },
-      { txt: 'Planes de ChatGPT', url: 'https://chatgpt.com/pricing' },
     ] },
   { nombre: 'Claude', slug: 'claude', nombreFuncion: 'Conectores',
-    gratis: 'Sí. Su ayuda dice que los conectores del directorio están para todos los usuarios. Los conectores propios (los que añades tú con la dirección de un servidor MCP) también, pero en el plan gratis solo puedes tener uno.',
     queConecta: 'Google Drive, Gmail, Google Calendar, Slack, Notion, GitHub y muchos más del «Directorio de conectores». También cualquier servicio que tenga servidor MCP.',
     como: '«Customize» → «Connectors» (o el botón «+» del chat → «Connectors») → eliges uno → «Connect» y das permiso con tu cuenta. Claude puede usarlo solo cuando encaje con lo que le pides.',
     quitar: '«Customize» → «Connectors» → el servicio → desconectar. Para un solo chat, lo apagas en el menú «Connectors» de esa conversación.',
-    ojo: 'Claude solo ve lo que tu cuenta ya puede ver. Los conectores propios no los revisa Anthropic: conecta solo servidores de empresas de confianza.',
+    ojo: 'Claude solo ve lo que tu cuenta ya puede ver. Los conectores propios no los revisa Anthropic: conecta solo servidores de empresas de confianza. También puedes añadir los tuyos con la dirección de un servidor MCP.',
     fuentes: [
       { txt: 'Ayuda de Claude: usar conectores', url: 'https://support.claude.com/en/articles/11176164' },
     ] },
   { nombre: 'Gemini', slug: 'gemini', nombreFuncion: 'Apps conectadas (Connected Apps)',
-    gratis: 'La ayuda no pide un plan de pago para las cuentas personales. Lo que sí pide: tener la sesión iniciada y el historial de Gemini activado.',
     queConecta: 'Gmail, Docs, Drive, Calendar, Tasks y Keep (todo con la app «Google Workspace»), además de YouTube Music, Google Home, Spotify o WhatsApp (solo en Android), según el país y el dispositivo. También servidores MCP.',
     como: 'gemini.google.com → «Personalizar» (o «Más») en la barra lateral → «Conectores» → «Añadir» junto a la app. O simplemente pídele algo de tu Gmail y te ofrecerá conectarlo.',
     quitar: 'En «Conectores», «Más opciones» junto a la app → «Desconectar».',
-    ojo: 'Para usar Gmail hay que tener activadas las «funciones inteligentes» en los ajustes de Gmail. Gemini puede equivocarse o coger un correo viejo: mira las fuentes que enseña debajo de la respuesta.',
+    ojo: 'Para usar Gmail hay que tener activadas las «funciones inteligentes» en los ajustes de Gmail. Gemini puede equivocarse o coger un correo viejo: mira las fuentes que enseña debajo de la respuesta. Hace falta tener la sesión iniciada y el historial de Gemini activado.',
     fuentes: [
       { txt: 'Ayuda de Gemini: usar y gestionar apps conectadas', url: 'https://support.google.com/gemini/answer/13695044' },
       { txt: 'Ayuda de Gemini: conectar Google Workspace', url: 'https://support.google.com/gemini/answer/15229592' },
     ] },
   { nombre: 'Copilot', slug: 'copilot', nombreFuncion: 'Conectores',
-    gratis: 'Por confirmar: la ayuda de Microsoft habla de cuentas personales con Microsoft 365 Personal, Familia, Premium o Pro, y no aclara si vale con una cuenta gratis.',
     queConecta: 'OneDrive, Outlook.com (correo, calendario y contactos), Google Drive, Gmail, Google Calendar y Google Contactos.',
     como: 'En copilot.com: botón «+» → «Usar conectores» y enciendes los que quieras. En el móvil: tu perfil → «Conectores». Si le pides algo de un servicio no conectado, Copilot te pide permiso para conectarlo.',
     quitar: 'Los apagas en el mismo sitio. Para OneDrive y Outlook, la cuenta de Microsoft tiene que ser la misma con la que entras en Copilot.',
@@ -68,35 +64,31 @@ const ias: Ia[] = [
       { txt: 'Ayuda de Microsoft: conectar Copilot con otros servicios', url: 'https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services' },
     ] },
   { nombre: 'Grok', slug: 'grok', nombreFuncion: 'Conectores (Connectors)',
-    gratis: 'Sí: su documentación dice que están para todos los usuarios de Grok.',
     queConecta: 'Gmail y Google Calendar, Google Drive, OneDrive, Outlook (correo y calendario), Microsoft Teams y SharePoint. En su catálogo, también Notion, GitHub, Canva y otros. Y servidores MCP propios.',
     como: 'grok.com/connectors → «New Connector» → eliges el servicio y das permiso con tu cuenta.',
     quitar: 'grok.com/connectors → el servicio → «Disconnect». Con Google también puedes quitarle el acceso desde tu cuenta de Google.',
-    ojo: 'En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. xAI dice que no entrena con tus datos de Gmail, Calendar ni Drive.',
+    ojo: 'En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. xAI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.',
     fuentes: [
       { txt: 'Documentación de Grok: conectores', url: 'https://docs.grok.com/grok/connectors' },
       { txt: 'Documentación de Grok: Gmail y Calendar', url: 'https://docs.x.ai/grok/connectors/gmail-google-calendar' },
       { txt: 'Documentación de Grok: Google Drive', url: 'https://docs.x.ai/grok/connectors/google-drive' },
     ] },
   { nombre: 'DeepSeek', slug: 'deepseek', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—',
     queConecta: 'No hemos encontrado en su web oficial una forma de conectar el chat de DeepSeek con tu correo, tu calendario o tus documentos. Lo que hay por internet son extensiones y servicios de otras empresas, no de DeepSeek.',
     como: '—',
     quitar: '—',
     fuentes: [] },
   { nombre: 'Mistral Vibe', slug: 'mistral', nombreFuncion: 'Conectores',
-    gratis: 'Sí. En el plan gratis eres el administrador de tu propia cuenta, así que puedes activarlos tú.',
     queConecta: 'Gmail y Google Calendar (los mantiene Mistral), Google Drive, un directorio de conectores MCP de otras empresas (Notion, GitHub…) y conectores MCP propios.',
     como: 'Barra lateral → «Intelligence» → «Connectors» → eliges uno (por ejemplo Gmail) → «Connect». Luego, en cada chat, lo marcas en el panel de herramientas.',
     quitar: 'En la página de conectores, desconectas el servicio. Su ayuda tiene una guía para cada uno (Gmail, Calendar, Drive…).',
-    ojo: 'Los conectores del directorio no son productos de Mistral: los hacen otras empresas y Mistral puede quitarlos sin avisar. Con los propios, la responsabilidad es tuya.',
+    ojo: 'Los conectores del directorio no son productos de Mistral: los hacen otras empresas y Mistral puede quitarlos sin avisar. Con los propios, la responsabilidad es tuya. Eres el administrador de tu propia cuenta, así que puedes activarlos tú.',
     fuentes: [
       { txt: 'Ayuda de Mistral: qué son los conectores', url: 'https://help.mistral.ai/en/articles/393507-introduction-to-connectors' },
       { txt: 'Ayuda de Mistral: conecta tus herramientas', url: 'https://help.mistral.ai/en/articles/424371-connect-le-chat-to-your-tools' },
       { txt: 'Ayuda de Mistral: todos los artículos de conectores', url: 'https://help.mistral.ai/en/collections/911943-connectors' },
     ] },
   { nombre: 'Meta AI', slug: 'meta-ai', nombreFuncion: 'Conexiones con apps',
-    gratis: 'Por confirmar: la ayuda no dice si hay que pagar ni en qué países está.',
     queConecta: 'Apps de otras empresas, por ejemplo de calendario y de correo. La ayuda no da la lista completa.',
     como: 'App de Meta AI → menú → «Ajustes» → «Apps» → «Conectar» junto a la app → «Sí, conectar», y entras en tu cuenta de ese servicio.',
     quitar: 'En el mismo sitio, «Desconectar». Después, Meta AI ya no puede ver esos datos.',
@@ -105,7 +97,6 @@ const ias: Ia[] = [
       { txt: 'Ayuda de Meta: conexiones con apps de terceros en Meta AI', url: 'https://www.meta.com/help/artificial-intelligence/1066348732357744/' },
     ] },
   { nombre: 'Qwen', slug: 'qwen', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—',
     queConecta: 'No hemos encontrado conectores en la ayuda oficial del chat de Qwen. Los que hay son de QwenWork (para empresas) y de Qwen Code (para programar).',
     como: '—',
     quitar: '—',
@@ -114,10 +105,10 @@ const ias: Ia[] = [
       { txt: 'Documentación de Qwen Code: MCP (para programar)', url: 'https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/' },
     ] },
   { nombre: 'Kimi', slug: 'kimi', nombreFuncion: 'Plugins',
-    gratis: 'Por confirmar: algunos plugins gastan créditos de la suscripción según el uso, y la ayuda no dice si la cuenta gratis puede usarlos.',
     queConecta: 'Notion, GitHub, Canva y otros (la lista cambia según la región). Su ayuda no menciona Gmail ni Google Drive.',
     como: 'En el chat, botón «+» o escribe «/» → buscas en la tienda de plugins → lo abres e instalas. Algunos te piden entrar con tu cuenta de ese servicio.',
     quitar: 'Desinstalas el plugin o le quitas la autorización cuando quieras. Al desinstalarlo se quita también el permiso.',
+    ojo: 'Algunos plugins gastan de tu límite según el uso.',
     fuentes: [
       { txt: 'Centro de ayuda de Kimi: qué son los plugins', url: 'https://www.kimi.com/en/help/plugins-and-skills/overview' },
     ] },
@@ -220,7 +211,6 @@ const siguientes = lecciones.slice(5, 9);
             <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
             <dl>
               <dt>Se llama</dt><dd>{i.nombreFuncion}</dd>
-              <dt>¿Gratis?</dt><dd>{i.gratis}</dd>
               <dt>Qué conecta</dt><dd>{i.queConecta}</dd>
               <dt>Cómo se conecta</dt><dd>{i.como}</dd>
               <dt>Cómo se quita</dt><dd>{i.quitar}</dd>

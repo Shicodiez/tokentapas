@@ -9,9 +9,9 @@ const COMPROBADO = '4 de diciembre de 2026';
 
 const ejemplos = [
   { t: 'Estudiar una asignatura', d: 'Sube los apuntes y el temario. Instrucción: «Explícamelo fácil y hazme preguntas tipo examen».' },
-  { t: 'Buscar trabajo', d: 'Sube tu CV y las ofertas que te interesan. Instrucción: «Ayúdame a adaptar el CV y la carta a cada oferta».' },
-  { t: 'Una reforma o una mudanza', d: 'Sube presupuestos, planos y fotos. Instrucción: «Compara precios y avísame si falta algo».' },
-  { t: 'Tu pequeño negocio', d: 'Sube tu carta de precios y tus textos. Instrucción: «Escribe siempre con el tono de mi tienda».' },
+  { t: 'Buscar trabajo', d: 'Sube tu CV y los anuncios de empleo que te interesan. Instrucción: «Ayúdame a adaptar el CV y la carta a cada anuncio».' },
+  { t: 'Una reforma o una mudanza', d: 'Sube presupuestos, planos y fotos. Instrucción: «Compara los presupuestos y avísame si falta algo».' },
+  { t: 'Tu pequeño negocio', d: 'Sube tu catálogo y tus textos. Instrucción: «Escribe siempre con el tono de mi tienda».' },
 ];
 
 const plantilla = `Este proyecto es para [qué: preparar el examen de…, buscar trabajo de…, la reforma de…].
@@ -23,58 +23,48 @@ Cuando te pregunte algo:
 - Si algo no está en los documentos, avísame antes de usar otra información.
 - Explícalo en español sencillo.`;
 
-interface Ia { nombre: string; slug: string; nombreFuncion: string; gratis: string; queMetes: string; donde: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+interface Ia { nombre: string; slug: string; nombreFuncion: string; queMetes: string; donde: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
 
 const ias: Ia[] = [
   { nombre: 'ChatGPT', slug: 'chatgpt', nombreFuncion: 'Proyectos',
-    gratis: 'Sí, en todos los planes. Cuántos archivos puedes subir depende de tu plan.',
     queMetes: 'Chats, archivos (PDF, hojas de cálculo, documentos, imágenes o texto pegado) e instrucciones propias del proyecto.',
     donde: 'En la barra lateral, el «+» junto a «Proyectos». Las instrucciones, en los tres puntos (•••) del proyecto → Configuración del proyecto.',
     ojo: 'Las instrucciones del proyecto mandan sobre tus instrucciones generales, pero solo dentro de ese proyecto.',
     fuentes: [{ txt: 'Ayuda de OpenAI: Proyectos en ChatGPT', url: 'https://help.openai.com/en/articles/10169521' }] },
   { nombre: 'Claude', slug: 'claude', nombreFuncion: 'Proyectos',
-    gratis: 'Sí. En el plan gratis puedes tener hasta 5 proyectos.',
     queMetes: 'Documentos, texto o código en el «conocimiento del proyecto», e instrucciones para todos los chats del proyecto.',
     donde: '«Proyectos» en el menú de la izquierda (o claude.ai/projects) → «+ Nuevo proyecto».',
     ojo: 'Los chats de un mismo proyecto no se pasan información entre ellos: lo que quieras que sepa siempre, súbelo al conocimiento del proyecto. Cada proyecto tiene su propia memoria.',
     fuentes: [{ txt: 'Ayuda de Claude: crear y gestionar proyectos', url: 'https://support.claude.com/en/articles/9519177' }] },
   { nombre: 'Gemini', slug: 'gemini', nombreFuncion: 'Cuadernos (en la app de Gemini) y NotebookLM',
-    gratis: 'Los cuadernos de Gemini piden una cuenta de Google personal (no de trabajo ni del colegio). NotebookLM tiene versión gratis: hasta 100 cuadernos, 50 fuentes por cuaderno y 50 preguntas al día.',
     queMetes: 'En los cuadernos: tus fuentes, instrucciones y conversaciones. En NotebookLM: documentos, PDF, enlaces y texto pegado, y la IA responde basándose solo en ellos.',
     donde: 'Cuadernos: menú de gemini.google.com. NotebookLM: notebooklm.google.com → «Crear cuaderno».',
-    ojo: 'En NotebookLM cada cuaderno va por su cuenta: no puede mezclar información de varios cuadernos a la vez.',
+    ojo: 'En NotebookLM cada cuaderno va por su cuenta: no puede mezclar información de varios cuadernos a la vez. Los cuadernos de Gemini piden una cuenta de Google personal (no de trabajo ni del colegio).',
     fuentes: [
       { txt: 'Ayuda de Gemini: cuadernos', url: 'https://support.google.com/gemini/answer/16972047' },
       { txt: 'Ayuda de NotebookLM: crear un cuaderno', url: 'https://support.google.com/notebooklm/answer/16206563' },
       { txt: 'Ayuda de NotebookLM: límites', url: 'https://support.google.com/notebooklm/answer/16269187' },
     ] },
   { nombre: 'Copilot', slug: 'copilot', nombreFuncion: 'Copilot Notebooks',
-    gratis: 'No en la versión gratuita: para particulares hace falta Microsoft 365 Personal, Familia o Premium (de pago), o una cuenta de empresa con licencia.',
     queMetes: 'Archivos y páginas de referencia, e instrucciones propias del cuaderno.',
     donde: 'En la app de Microsoft 365 Copilot (en la web) o en OneNote para Windows → «Notebooks».',
-    ojo: 'Algunas funciones (como los mapas mentales) no están en los planes para particulares.',
+    ojo: 'Algunas funciones (como los mapas mentales) no están en las cuentas personales.',
     fuentes: [{ txt: 'Ayuda de Microsoft: preguntas frecuentes de Copilot Notebooks', url: 'https://support.microsoft.com/en-gb/microsoft-365-copilot/frequently-asked-questions-about-microsoft-365-copilot-notebooks' }] },
   { nombre: 'Grok', slug: 'grok', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: 'Por confirmar.',
     queMetes: 'Hay noticias de «espacios de trabajo» con archivos e instrucciones, pero no hemos encontrado cómo funcionan en su ayuda oficial.',
     donde: 'Por confirmar.',
     fuentes: [] },
   { nombre: 'DeepSeek', slug: 'deepseek', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—',
     queMetes: 'No hemos encontrado en su web oficial una función de proyectos. Puedes subir archivos a cada chat, pero hay que volver a subirlos en cada conversación nueva.',
     donde: '—',
     fuentes: [] },
   { nombre: 'Mistral Vibe', slug: 'mistral', confirmar: true, nombreFuncion: 'Bibliotecas (por confirmar en el chat)',
-    gratis: 'Por confirmar.',
     queMetes: 'Su documentación habla de «Bibliotecas» de documentos creadas en Vibe, pero no explica cómo se usan en el chat para el público general. Sus «proyectos» oficiales son para programar (repositorios de GitHub).',
     donde: 'Por confirmar.',
     fuentes: [{ txt: 'Documentación de Mistral: Bibliotecas', url: 'https://docs.mistral.ai/studio/libraries' }] },
-  { nombre: 'Meta AI', slug: 'meta-ai', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—', queMetes: 'No hemos encontrado una función de proyectos en su ayuda oficial.', donde: '—', fuentes: [] },
-  { nombre: 'Qwen', slug: 'qwen', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—', queMetes: 'No hemos encontrado una función de proyectos en su ayuda oficial.', donde: '—', fuentes: [] },
+  { nombre: 'Meta AI', slug: 'meta-ai', confirmar: true, nombreFuncion: 'Por confirmar', queMetes: 'No hemos encontrado una función de proyectos en su ayuda oficial.', donde: '—', fuentes: [] },
+  { nombre: 'Qwen', slug: 'qwen', confirmar: true, nombreFuncion: 'Por confirmar', queMetes: 'No hemos encontrado una función de proyectos en su ayuda oficial.', donde: '—', fuentes: [] },
   { nombre: 'Kimi', slug: 'kimi', confirmar: true, nombreFuncion: 'Proyectos (por confirmar)',
-    gratis: 'Por confirmar.',
     queMetes: 'Su centro de ayuda tiene un apartado «Projects», pero no hemos podido leer qué incluye.',
     donde: 'Por confirmar.',
     fuentes: [{ txt: 'Centro de ayuda de Kimi: funciones', url: 'https://www.kimi.com/en/help/features' }] },
@@ -141,7 +131,7 @@ const siguientes = lecciones.slice(3, 7);
       <ul>
         <li><strong>No lo lee todo siempre.</strong> Con muchos documentos, la IA busca los trozos que cree importantes. Si algo es clave, díselo: «mira la página 3 del contrato».</li>
         <li><strong>Puede equivocarse igual.</strong> Que tenga tus documentos no la hace infalible: comprueba los datos importantes.</li>
-        <li><strong>Los límites cambian según el plan:</strong> cuántos proyectos, cuántos archivos y de qué tamaño. Mira la ficha de cada IA abajo.</li>
+        <li><strong>Los límites cambian según la IA y la cuenta:</strong> cuántos proyectos, cuántos archivos y de qué tamaño. Mira la ficha de cada IA abajo.</li>
       </ul>
     </article>
 
@@ -155,7 +145,6 @@ const siguientes = lecciones.slice(3, 7);
             <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
             <dl>
               <dt>Se llama</dt><dd>{i.nombreFuncion}</dd>
-              <dt>¿Gratis?</dt><dd>{i.gratis}</dd>
               <dt>Qué metes</dt><dd>{i.queMetes}</dd>
               <dt>Dónde</dt><dd>{i.donde}</dd>
               {i.ojo && <><dt>Ojo</dt><dd>{i.ojo}</dd></>}

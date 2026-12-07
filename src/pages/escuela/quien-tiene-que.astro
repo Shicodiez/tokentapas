@@ -8,8 +8,8 @@ import { lecciones } from '../../lib/escuela';
 const COMPROBADO = '4 de diciembre de 2026';
 const FECHA_CORTA = '4 dic 2026';
 
-// e: g = gratis · p = pagando · h = sí (plan sin aclarar) · m = con matices · n = no · x = no encontrado · c = por confirmar
-type Estado = 'g' | 'p' | 'h' | 'm' | 'n' | 'x' | 'c';
+// e: s = sí · m = con matices · n = no · x = no encontrado · c = por confirmar (sin nada de pago, 7 dic 2026)
+type Estado = 's' | 'm' | 'n' | 'x' | 'c';
 interface Celda { e: Estado; n: string; f: string | null }
 interface Fila { k: string; t: string; clase: string; c: Celda[] }
 
@@ -28,32 +28,32 @@ const ias = [
 
 const filas: Fila[] = [
   { k: 'instrucciones', t: "Instrucciones fijas", clase: 'instrucciones-y-memoria', c: [
-    { e: 'h', n: "Instrucciones personalizadas", f: "https://help.openai.com/en/articles/8590148" },
-    { e: 'h', n: "En tu perfil, más «estilos»", f: "https://support.claude.com/en/articles/10185728" },
-    { e: 'h', n: "«Instrucciones para Gemini»", f: "https://support.google.com/gemini/answer/16598625?hl=es" },
-    { e: 'c', n: "Sí en empresa; en la gratis, por confirmar", f: "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls" },
+    { e: 's', n: "Instrucciones personalizadas", f: "https://help.openai.com/en/articles/8590148" },
+    { e: 's', n: "En tu perfil, más «estilos»", f: "https://support.claude.com/en/articles/10185728" },
+    { e: 's', n: "«Instrucciones para Gemini»", f: "https://support.google.com/gemini/answer/16598625?hl=es" },
+    { e: 'c', n: "En cuentas de trabajo; en las personales, por confirmar", f: "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls" },
     { e: 'c', n: "Sin ayuda oficial", f: null },
     { e: 'x', n: "No encontrado", f: null },
     { e: 'c', n: "Por confirmar en el chat", f: "https://docs.mistral.ai/vibe/chat-legacy/memories" },
     { e: 'c', n: "Por confirmar", f: null },
     { e: 'c', n: "Por confirmar", f: null },
-    { e: 'h', n: "Dentro de la memoria", f: "https://www.kimi.com/en/help/features/memory-space" } ] },
+    { e: 's', n: "Dentro de la memoria", f: "https://www.kimi.com/en/help/features/memory-space" } ] },
   { k: 'memoria', t: "Memoria", clase: 'instrucciones-y-memoria', c: [
-    { e: 'g', n: "También en el gratis", f: "https://openai.com/index/memory-and-new-controls-for-chatgpt/" },
-    { e: 'g', n: "Activada en Free, Pro y Max", f: "https://support.claude.com/en/articles/11817273" },
-    { e: 'h', n: "No llega a todas partes; cuenta personal", f: "https://support.google.com/gemini/answer/16598469" },
-    { e: 'h', n: "Si está disponible, viene activada", f: "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls" },
+    { e: 's', n: "", f: "https://openai.com/index/memory-and-new-controls-for-chatgpt/" },
+    { e: 's', n: "Activada de serie", f: "https://support.claude.com/en/articles/11817273" },
+    { e: 's', n: "No llega a todas partes; cuenta personal", f: "https://support.google.com/gemini/answer/16598469" },
+    { e: 's', n: "Si está disponible, viene activada", f: "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls" },
     { e: 'c', n: "Anunciada, sin ayuda oficial", f: "https://x.ai/legal/faq" },
     { e: 'x', n: "Cada chat empieza de cero", f: null },
-    { e: 'h', n: "«Memorias», en pruebas", f: "https://docs.mistral.ai/vibe/chat-legacy/memories" },
-    { e: 'h', n: "No llega a todas partes", f: "https://www.meta.com/help/artificial-intelligence/1152856459900216/" },
+    { e: 's', n: "«Memorias», en pruebas", f: "https://docs.mistral.ai/vibe/chat-legacy/memories" },
+    { e: 's', n: "No llega a todas partes", f: "https://www.meta.com/help/artificial-intelligence/1152856459900216/" },
     { e: 'c', n: "Anunciada, sin ayuda oficial", f: null },
-    { e: 'h', n: "Llegando poco a poco", f: "https://www.kimi.com/en/help/features/memory-space" } ] },
+    { e: 's', n: "Llegando poco a poco", f: "https://www.kimi.com/en/help/features/memory-space" } ] },
   { k: 'proyectos', t: "Proyectos", clase: 'proyectos', c: [
-    { e: 'g', n: "En todos los planes", f: "https://help.openai.com/en/articles/10169521" },
-    { e: 'g', n: "Hasta 5 en el gratis", f: "https://support.claude.com/en/articles/9519177" },
-    { e: 'g', n: "NotebookLM tiene versión gratis", f: "https://support.google.com/notebooklm/answer/16269187" },
-    { e: 'p', n: "Copilot Notebooks, con Microsoft 365", f: "https://support.microsoft.com/en-gb/microsoft-365-copilot/frequently-asked-questions-about-microsoft-365-copilot-notebooks" },
+    { e: 's', n: "", f: "https://help.openai.com/en/articles/10169521" },
+    { e: 's', n: "Sí, con límite", f: "https://support.claude.com/en/articles/9519177" },
+    { e: 's', n: "Con NotebookLM", f: "https://support.google.com/notebooklm/answer/16269187" },
+    { e: 's', n: "Copilot Notebooks, con Microsoft 365", f: "https://support.microsoft.com/en-gb/microsoft-365-copilot/frequently-asked-questions-about-microsoft-365-copilot-notebooks" },
     { e: 'c', n: "Sin ayuda oficial", f: null },
     { e: 'x', n: "No encontrado", f: null },
     { e: 'c', n: "«Bibliotecas», sin explicar en el chat", f: "https://docs.mistral.ai/studio/libraries" },
@@ -62,142 +62,140 @@ const filas: Fila[] = [
     { e: 'c', n: "Apartado en su ayuda, sin detalle", f: "https://www.kimi.com/en/help/features" } ] },
   { k: 'asistentes', t: "Asistentes a medida", clase: 'asistentes-a-medida', c: [
     { e: 'm', n: "Skills y plugins; los GPTs se retiran", f: "https://help.openai.com/en/articles/20001519" },
-    { e: 'g', n: "Skills, en todos los planes", f: "https://support.claude.com/en/articles/12512176" },
-    { e: 'g', n: "Skills (antes Gems); no pide pago", f: "https://support.google.com/gemini/answer/17094296" },
-    { e: 'h', n: "Agentes; depende de la licencia", f: "https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot" },
+    { e: 's', n: "Skills", f: "https://support.claude.com/en/articles/12512176" },
+    { e: 's', n: "Skills (antes Gems)", f: "https://support.google.com/gemini/answer/17094296" },
+    { e: 's', n: "Agentes; depende de la cuenta", f: "https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot" },
     { e: 'c', n: "Sin ayuda oficial para el chat", f: null },
     { e: 'x', n: "No encontrado", f: null },
-    { e: 'g', n: "Agentes, sin suscripción", f: "https://help.mistral.ai/en/articles/347479" },
+    { e: 's', n: "Agentes", f: "https://help.mistral.ai/en/articles/347479" },
     { e: 'n', n: "AI Studio ya no deja crear", f: "https://about.fb.com/news/2024/07/create-your-own-custom-ai-with-ai-studio/" },
     { e: 'x', n: "Solo para programar", f: null },
-    { e: 'h', n: "Skills", f: "https://www.kimi.com/en/help/plugins-and-skills/what-are-skills" } ] },
+    { e: 's', n: "Skills", f: "https://www.kimi.com/en/help/plugins-and-skills/what-are-skills" } ] },
   { k: 'conectores', t: "Conectar tus apps", clase: 'conectores', c: [
-    { e: 'm', n: "Algunos piden plan de pago", f: "https://help.openai.com/en/articles/11487775" },
-    { e: 'g', n: "En el gratis, 1 conector propio", f: "https://support.claude.com/en/articles/11176164" },
-    { e: 'g', n: "No pide pago; sesión e historial activados", f: "https://support.google.com/gemini/answer/13695044" },
-    { e: 'h', n: "Parece ligado a Microsoft 365", f: "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services" },
-    { e: 'g', n: "Para todos los usuarios", f: "https://docs.grok.com/grok/connectors" },
+    { e: 'm', n: "Depende de la app y del dispositivo", f: "https://help.openai.com/en/articles/11487775" },
+    { e: 's', n: "Del directorio y propios", f: "https://support.claude.com/en/articles/11176164" },
+    { e: 's', n: "Con sesión e historial activados", f: "https://support.google.com/gemini/answer/13695044" },
+    { e: 's', n: "Parece ligado a Microsoft 365", f: "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services" },
+    { e: 's', n: "Para todos los usuarios", f: "https://docs.grok.com/grok/connectors" },
     { e: 'x', n: "No encontrado", f: null },
-    { e: 'g', n: "Sí, también en el gratis", f: "https://help.mistral.ai/en/articles/393507-introduction-to-connectors" },
-    { e: 'h', n: "Plan sin aclarar", f: "https://www.meta.com/help/artificial-intelligence/1066348732357744/" },
+    { e: 's', n: "", f: "https://help.mistral.ai/en/articles/393507-introduction-to-connectors" },
+    { e: 's', n: "Plan sin aclarar", f: "https://www.meta.com/help/artificial-intelligence/1066348732357744/" },
     { e: 'x', n: "Solo en versiones de empresa o de programar", f: null },
-    { e: 'h', n: "Plugins; gastan créditos", f: "https://www.kimi.com/en/help/plugins-and-skills/overview" } ] },
+    { e: 's', n: "Plugins", f: "https://www.kimi.com/en/help/plugins-and-skills/overview" } ] },
   { k: 'app', t: "App de ordenador", clase: 'en-tu-ordenador', c: [
-    { e: 'g', n: "Mac y Windows", f: "https://help.openai.com/articles/20001276" },
-    { e: 'g', n: "Mac, Windows y Linux (beta)", f: "https://support.claude.com/en/articles/10065433" },
-    { e: 'g', n: "Solo Mac; no pide pago", f: "https://support.google.com/gemini/answer/17011627" },
-    { e: 'g', n: "Windows", f: "https://support.microsoft.com/topic/675708af-8c16-4675-afeb-85a5a476ccb0" },
-    { e: 'p', n: "Solo Grok Bot, app aparte", f: "https://docs.x.ai/grok-bot/faq" },
-    { e: 'h', n: "DeepSeek Harness, en vista previa", f: "https://www.deepseek.com/harness/" },
-    { e: 'h', n: "Vibe Desktop, Mac y Windows", f: "https://docs.mistral.ai/vibe/code/desktop" },
+    { e: 's', n: "Mac y Windows", f: "https://help.openai.com/articles/20001276" },
+    { e: 's', n: "Mac, Windows y Linux (beta)", f: "https://support.claude.com/en/articles/10065433" },
+    { e: 's', n: "Solo Mac", f: "https://support.google.com/gemini/answer/17011627" },
+    { e: 's', n: "Windows", f: "https://support.microsoft.com/topic/675708af-8c16-4675-afeb-85a5a476ccb0" },
+    { e: 's', n: "Solo Grok Bot, app aparte", f: "https://docs.x.ai/grok-bot/faq" },
+    { e: 's', n: "DeepSeek Harness, en vista previa", f: "https://www.deepseek.com/harness/" },
+    { e: 's', n: "Vibe Desktop, Mac y Windows", f: "https://docs.mistral.ai/vibe/code/desktop" },
     { e: 'c', n: "Noticias de una beta para Mac", f: null },
     { e: 'x', n: "No encontrada para el chat", f: null },
-    { e: 'h', n: "Kimi Work, Windows y Mac", f: "https://www.kimi.com/en/products/kimi-work" } ] },
+    { e: 's', n: "Kimi Work, Windows y Mac", f: "https://www.kimi.com/en/products/kimi-work" } ] },
   { k: 'navegador', t: "Extensión del navegador", clase: 'en-tu-ordenador', c: [
-    { e: 'h', n: "Extensión oficial para Chrome", f: "https://learn.chatgpt.com/docs/chrome-extension" },
-    { e: 'p', n: "Claude in Chrome, planes de pago", f: "https://support.claude.com/en/articles/12012173" },
-    { e: 'g', n: "Gemini en Chrome; no llega a todas partes", f: "https://support.google.com/gemini/answer/16283624" },
-    { e: 'h', n: "Dentro de Edge", f: "https://support.microsoft.com/topic/675708af-8c16-4675-afeb-85a5a476ccb0" },
+    { e: 's', n: "Extensión oficial para Chrome", f: "https://learn.chatgpt.com/docs/chrome-extension" },
+    { e: 's', n: "Claude in Chrome", f: "https://support.claude.com/en/articles/12012173" },
+    { e: 's', n: "Gemini en Chrome; no llega a todas partes", f: "https://support.google.com/gemini/answer/16283624" },
+    { e: 's', n: "Dentro de Edge", f: "https://support.microsoft.com/topic/675708af-8c16-4675-afeb-85a5a476ccb0" },
     { e: 'x', n: "No encontrada", f: null },
     { e: 'x', n: "No encontrada", f: null },
     { e: 'x', n: "No encontrada", f: null },
     { e: 'x', n: "No encontrada", f: null },
     { e: 'x', n: "No encontrada", f: null },
-    { e: 'h', n: "Para Chrome y Edge", f: "https://www.kimi.com/en/help/kimi-browser-extension/kimi-browser-extension-introduction" } ] },
+    { e: 's', n: "Para Chrome y Edge", f: "https://www.kimi.com/en/help/kimi-browser-extension/kimi-browser-extension-introduction" } ] },
   { k: 'clics', t: "Hace clics por ti", clase: 'en-tu-ordenador', c: [
-    { e: 'p', n: "«Computer Use», en el modo Work", f: "https://learn.chatgpt.com/docs/computer-use" },
-    { e: 'p', n: "Extensión y uso del ordenador", f: "https://support.claude.com/en/articles/14128542" },
-    { e: 'p', n: "Planes de pago y no en todas partes", f: "https://support.google.com/gemini/answer/16821166" },
-    { e: 'p', n: "Ahora va con Copilot Cowork", f: "https://support.microsoft.com/en-us/microsoft-copilot/browse-with-copilot" },
-    { e: 'p', n: "Grok Bot, en la nube", f: "https://docs.x.ai/grok-bot/faq" },
+    { e: 's', n: "«Computer Use», en el modo Work", f: "https://learn.chatgpt.com/docs/computer-use" },
+    { e: 's', n: "Extensión y uso del ordenador", f: "https://support.claude.com/en/articles/14128542" },
+    { e: 's', n: "No llega a todas partes", f: "https://support.google.com/gemini/answer/16821166" },
+    { e: 's', n: "Ahora va con Copilot Cowork", f: "https://support.microsoft.com/en-us/microsoft-copilot/browse-with-copilot" },
+    { e: 's', n: "Grok Bot, en la nube", f: "https://docs.x.ai/grok-bot/faq" },
     { e: 'x', n: "Su página no lo dice", f: null },
     { e: 'x', n: "Su documentación no lo dice", f: null },
     { e: 'x', n: "No encontrado", f: null },
     { e: 'x', n: "No encontrado", f: null },
-    { e: 'h', n: "Con su extensión", f: "https://www.kimi.com/en/help/kimi-browser-extension/kimi-browser-extension-introduction" } ] },
+    { e: 's', n: "Con su extensión", f: "https://www.kimi.com/en/help/kimi-browser-extension/kimi-browser-extension-introduction" } ] },
   { k: 'busqueda', t: "Búsqueda a fondo", clase: 'agentes-y-tareas', c: [
-    { e: 'h', n: "Deep research; plan por confirmar", f: "https://help.openai.com/en/articles/10500283" },
-    { e: 'p', n: "Research, planes de pago", f: "https://support.claude.com/en/articles/11088861" },
-    { e: 'g', n: "Para mayores de 18", f: "https://support.google.com/gemini/answer/15719111" },
-    { e: 'p', n: "Researcher, con Microsoft 365 Premium", f: "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-researcher-in-microsoft-365-copilot" },
+    { e: 's', n: "Deep research", f: "https://help.openai.com/en/articles/10500283" },
+    { e: 's', n: "Research", f: "https://support.claude.com/en/articles/11088861" },
+    { e: 's', n: "Para mayores de 18", f: "https://support.google.com/gemini/answer/15719111" },
+    { e: 's', n: "Researcher, con Microsoft 365", f: "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-researcher-in-microsoft-365-copilot" },
     { e: 'c', n: "DeepSearch, sin ayuda oficial", f: null },
     { e: 'x', n: "No encontrada", f: null },
-    { e: 'g', n: "Su página de precios la pone en el gratis", f: "https://mistral.ai/pricing" },
-    { e: 'h', n: "Según su anuncio; no en todas partes", f: "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/" },
+    { e: 's', n: "Skill de Vibe Work", f: "https://docs.mistral.ai/le-chat/research-analysis/deep-research" },
+    { e: 's', n: "Según su anuncio; no en todas partes", f: "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/" },
     { e: 'c', n: "Noticias, sin ayuda oficial", f: null },
-    { e: 'h', n: "Gasta créditos", f: "https://www.kimi.com/en/help/deep-research/deep-research-overview" } ] },
+    { e: 's', n: "Deep Research", f: "https://www.kimi.com/en/help/deep-research/deep-research-overview" } ] },
   { k: 'programadas', t: "Tareas programadas", clase: 'agentes-y-tareas', c: [
-    { e: 'g', n: "También en Free", f: "https://help.openai.com/en/articles/10291617" },
-    { e: 'p', n: "Planes de pago", f: "https://support.claude.com/en/articles/13854387" },
-    { e: 'g', n: "Llegando poco a poco; no pide pago", f: "https://support.google.com/gemini/answer/16316416" },
-    { e: 'p', n: "Dentro de Copilot Cowork", f: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/get-started-with-cowork-frontier" },
-    { e: 'g', n: "Por horario, para todos", f: "https://grok.com/news/grok-automations" },
-    { e: 'h', n: "Solo en DeepSeek Harness", f: "https://www.deepseek.com/harness/" },
-    { e: 'h', n: "En vista previa; cuántas, según plan", f: "https://docs.mistral.ai/vibe/work/scheduled-tasks" },
-    { e: 'h', n: "Según su anuncio", f: "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/" },
+    { e: 's', n: "", f: "https://help.openai.com/en/articles/10291617" },
+    { e: 's', n: "", f: "https://support.claude.com/en/articles/13854387" },
+    { e: 's', n: "Llegando poco a poco", f: "https://support.google.com/gemini/answer/16316416" },
+    { e: 's', n: "Dentro de Copilot Cowork", f: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/get-started-with-cowork-frontier" },
+    { e: 's', n: "Por horario, para todos", f: "https://grok.com/news/grok-automations" },
+    { e: 's', n: "Solo en DeepSeek Harness", f: "https://www.deepseek.com/harness/" },
+    { e: 's', n: "En vista previa", f: "https://docs.mistral.ai/vibe/work/scheduled-tasks" },
+    { e: 's', n: "Según su anuncio", f: "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/" },
     { e: 'x', n: "No encontradas", f: null },
-    { e: 'h', n: "Con Kimi Work", f: "https://www.kimi.com/en/products/kimi-work" } ] },
+    { e: 's', n: "Con Kimi Work", f: "https://www.kimi.com/en/products/kimi-work" } ] },
   { k: 'agente', t: "Agente que trabaja solo", clase: 'agentes-y-tareas', c: [
-    { e: 'p', n: "ChatGPT Work", f: "https://help.openai.com/articles/20001275" },
-    { e: 'p', n: "Claude Cowork", f: "https://support.claude.com/en/articles/13345190" },
-    { e: 'm', n: "No pide plan; no llega a todas partes", f: "https://support.google.com/gemini/answer/16596215" },
-    { e: 'p', n: "Copilot Cowork", f: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/get-started-with-cowork-frontier" },
-    { e: 'p', n: "Grok Bot, app aparte", f: "https://docs.x.ai/grok-bot/faq" },
-    { e: 'h', n: "DeepSeek Harness, en vista previa", f: "https://www.deepseek.com/harness/" },
-    { e: 'h', n: "Vibe Work", f: "https://docs.mistral.ai/vibe/work/scheduled-tasks" },
-    { e: 'h', n: "Según su anuncio; no en todas partes", f: "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/" },
+    { e: 's', n: "ChatGPT Work", f: "https://help.openai.com/articles/20001275" },
+    { e: 's', n: "Claude Cowork", f: "https://support.claude.com/en/articles/13345190" },
+    { e: 'm', n: "No llega a todas partes", f: "https://support.google.com/gemini/answer/16596215" },
+    { e: 's', n: "Copilot Cowork", f: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/get-started-with-cowork-frontier" },
+    { e: 's', n: "Grok Bot, app aparte", f: "https://docs.x.ai/grok-bot/faq" },
+    { e: 's', n: "DeepSeek Harness, en vista previa", f: "https://www.deepseek.com/harness/" },
+    { e: 's', n: "Vibe Work", f: "https://docs.mistral.ai/vibe/work/scheduled-tasks" },
+    { e: 's', n: "Según su anuncio; no en todas partes", f: "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/" },
     { e: 'x', n: "No encontrado", f: null },
-    { e: 'h', n: "Kimi Agent", f: "https://www.kimi.com/en/help/agent/agent-overview" } ] },
+    { e: 's', n: "Kimi Agent", f: "https://www.kimi.com/en/help/agent/agent-overview" } ] },
   { k: 'imagenes', t: "Crear imágenes", clase: 'imagenes-voz-y-video', c: [
-    { e: 'g', n: "Con límite", f: "https://help.openai.com/en/articles/9275245" },
+    { e: 's', n: "Con límite", f: "https://help.openai.com/en/articles/9275245" },
     { e: 'n', n: "Solo diagramas y gráficos", f: "https://support.claude.com/en/articles/9002504" },
-    { e: 'g', n: "En todos los planes", f: "https://support.google.com/gemini/answer/14286560" },
-    { e: 'g', n: "Con la sesión iniciada", f: "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842" },
-    { e: 'g', n: "Grok Imagine, con límite", f: "https://x.ai/pricing" },
+    { e: 's', n: "", f: "https://support.google.com/gemini/answer/14286560" },
+    { e: 's', n: "Con la sesión iniciada", f: "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842" },
+    { e: 's', n: "Grok Imagine, con límite", f: "https://docs.grok.com/grok/faq" },
     { e: 'x', n: "Su información no lo menciona", f: null },
-    { e: 'g', n: "Con límite diario", f: "https://help.mistral.ai/en/articles/347534-image-generation" },
-    { e: 'h', n: "No habla de planes", f: "https://www.meta.com/help/artificial-intelligence/1337455336906126/" },
+    { e: 's', n: "Con límite diario", f: "https://help.mistral.ai/en/articles/347534-image-generation" },
+    { e: 's', n: "", f: "https://www.meta.com/help/artificial-intelligence/1337455336906126/" },
     { e: 'c', n: "Solo lo dice su ficha de la tienda", f: null },
-    { e: 'h', n: "Con su plugin, en modo agente", f: "https://www.kimi.com/en/help/others/capability" } ] },
+    { e: 's', n: "Con su plugin, en modo agente", f: "https://www.kimi.com/en/help/others/capability" } ] },
   { k: 'voz', t: "Hablar por voz", clase: 'imagenes-voz-y-video', c: [
-    { e: 'g', n: "Live; modelo más pequeño en el gratis", f: "https://help.openai.com/en/articles/8400625" },
-    { e: 'g', n: "En todos los planes (en pruebas)", f: "https://support.claude.com/en/articles/11101966" },
-    { e: 'g', n: "Gemini Live, en el móvil", f: "https://support.google.com/gemini/answer/15274899" },
-    { e: 'g', n: "Copilot Voice, con sesión", f: "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842" },
-    { e: 'g', n: "Con límite", f: "https://x.ai/pricing" },
+    { e: 's', n: "Live", f: "https://help.openai.com/en/articles/8400625" },
+    { e: 's', n: "En pruebas", f: "https://support.claude.com/en/articles/11101966" },
+    { e: 's', n: "Gemini Live, en el móvil", f: "https://support.google.com/gemini/answer/15274899" },
+    { e: 's', n: "Copilot Voice, con sesión", f: "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842" },
+    { e: 's', n: "Con límite", f: "https://docs.grok.com/grok/faq" },
     { e: 'c', n: "Anunciada, sin ayuda", f: "https://api-docs.deepseek.com/news/news261113" },
-    { e: 'g', n: "Sobre todo dictado", f: "https://docs.mistral.ai/vibe/work/voice-mode" },
-    { e: 'h', n: "En la app y en la web", f: "https://www.meta.com/help/artificial-intelligence/3898022273743835/" },
+    { e: 's', n: "Sobre todo dictado", f: "https://docs.mistral.ai/vibe/work/voice-mode" },
+    { e: 's', n: "En la app y en la web", f: "https://www.meta.com/help/artificial-intelligence/3898022273743835/" },
     { e: 'c', n: "Por confirmar", f: null },
-    { e: 'h', n: "«Llamadas de voz», sin detalle", f: "https://www.kimi.com/en/help/others/capability" } ] },
+    { e: 's', n: "«Llamadas de voz», sin detalle", f: "https://www.kimi.com/en/help/others/capability" } ] },
   { k: 'video', t: "Crear vídeo", clase: 'imagenes-voz-y-video', c: [
     { e: 'n', n: "Sora cerró en 2026", f: "https://help.openai.com/en/articles/20001152" },
     { e: 'n', n: "No crea vídeos", f: "https://support.claude.com/en/articles/9002504" },
-    { e: 'p', n: "Con un plan Google AI", f: "https://support.google.com/gemini/answer/16126339" },
+    { e: 's', n: "Con Veo", f: "https://support.google.com/gemini/answer/16126339" },
     { e: 'n', n: "Solo en cuentas de trabajo", f: "https://support.microsoft.com/Clipchamp/how-to-create-video-with-copilot" },
-    { e: 'p', n: "Desde el plan Premium", f: "https://x.ai/pricing" },
+    { e: 's', n: "Grok Imagine", f: "https://docs.grok.com/grok/faq" },
     { e: 'x', n: "Su información no lo menciona", f: null },
     { e: 'x', n: "Su ayuda no lo menciona", f: null },
-    { e: 'h', n: "Vídeos cortos desde una imagen", f: "https://www.meta.com/help/artificial-intelligence/1337455336906126/" },
+    { e: 's', n: "Vídeos cortos desde una imagen", f: "https://www.meta.com/help/artificial-intelligence/1337455336906126/" },
     { e: 'c', n: "Por confirmar", f: null },
-    { e: 'h', n: "Con su plugin", f: "https://www.kimi.com/en/help/others/capability" } ] },
+    { e: 's', n: "Con su plugin", f: "https://www.kimi.com/en/help/others/capability" } ] },
   { k: 'archivos', t: "Subir archivos", clase: 'imagenes-voz-y-video', c: [
-    { e: 'g', n: "Con límite", f: "https://help.openai.com/en/articles/8555545" },
-    { e: 'g', n: "En todos los planes", f: "https://support.claude.com/en/articles/8241126" },
-    { e: 'g', n: "Mayores de 18; con límite", f: "https://support.google.com/gemini/answer/14903178" },
-    { e: 'h', n: "Hasta 20 por conversación", f: "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842" },
-    { e: 'h', n: "Hasta 150 MB por archivo", f: "https://docs.grok.com/grok/faq" },
-    { e: 'h', n: "PDF, Office, imágenes", f: "https://api-docs.deepseek.com/news/news261113" },
-    { e: 'h', n: "Imágenes y documentos", f: "https://help.mistral.ai/en/articles/268662-le-chat-capabilities-overview" },
+    { e: 's', n: "Con límite", f: "https://help.openai.com/en/articles/8555545" },
+    { e: 's', n: "", f: "https://support.claude.com/en/articles/8241126" },
+    { e: 's', n: "Mayores de 18; con límite", f: "https://support.google.com/gemini/answer/14903178" },
+    { e: 's', n: "Hasta 20 por conversación", f: "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842" },
+    { e: 's', n: "Hasta 150 MB por archivo", f: "https://docs.grok.com/grok/faq" },
+    { e: 's', n: "PDF, Office, imágenes", f: "https://api-docs.deepseek.com/news/news261113" },
+    { e: 's', n: "Imágenes y documentos", f: "https://help.mistral.ai/en/articles/268662-le-chat-capabilities-overview" },
     { e: 'm', n: "Imagen o vídeo; documentos, por confirmar", f: "https://www.meta.com/help/artificial-intelligence/1337455336906126/" },
     { e: 'c', n: "Por confirmar", f: null },
-    { e: 'h', n: "Hasta 50 a la vez", f: "https://www.kimi.com/en/help/others/capability" } ] },
+    { e: 's', n: "Hasta 50 a la vez", f: "https://www.kimi.com/en/help/others/capability" } ] },
 ];
 
 const estados: { e: Estado; txt: string; que: string }[] = [
-  { e: 'g', txt: 'Gratis', que: 'Su ayuda oficial dice que entra en el plan gratis (o no pide plan de pago). Casi siempre con límites.' },
-  { e: 'p', txt: 'Pagando', que: 'Solo con un plan de pago.' },
-  { e: 'h', txt: 'Sí', que: 'La función existe, pero su ayuda no aclara si entra en el plan gratis.' },
+  { e: 's', txt: 'Sí', que: 'Su ayuda oficial dice que lo tiene. Puede que no en todas las cuentas ni en todas partes: mira la fuente.' },
   { e: 'm', txt: 'Con matices', que: 'Una parte sí y otra no. Lee la nota.' },
   { e: 'n', txt: 'No', que: 'No lo hace, o lo ha retirado.' },
   { e: 'x', txt: 'No encontrado', que: 'No lo hemos encontrado en su web ni en su ayuda oficial.' },
@@ -206,15 +204,15 @@ const estados: { e: Estado; txt: string; que: string }[] = [
 const txtEstado = Object.fromEntries(estados.map((s) => [s.e, s.txt])) as Record<Estado, string>;
 
 const numClase = (slug: string) => lecciones.findIndex((l) => l.slug === slug) + 1;
-const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').length);
+const siPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 's').length);
 ---
-<Base titulo="Quién tiene qué: tabla de funciones de ChatGPT, Claude, Gemini y más" descripcion="Tabla resumen de lo que trae cada IA (memoria, proyectos, conectores, agentes, imágenes, voz, vídeo…), gratis o pagando. Cada casilla con su fuente oficial y la fecha.">
+<Base titulo="Quién tiene qué: tabla de funciones de ChatGPT, Claude, Gemini y más" descripcion="Tabla resumen de lo que trae cada IA (memoria, proyectos, conectores, agentes, imágenes, voz, vídeo…). Cada casilla con su fuente oficial y la fecha.">
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 9</p>
       <p class="antetitulo">Clase 9</p>
       <h1>Quién tiene qué</h1>
-      <p class="intro">Todo lo que has visto en la escuela, en una sola tabla: qué función trae cada IA y si es gratis o hay que pagar. Para elegir de un vistazo.</p>
+      <p class="intro">Todo lo que has visto en la escuela, en una sola tabla: qué función trae cada IA. Para elegir de un vistazo.</p>
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
@@ -227,7 +225,7 @@ const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').leng
       <ul class="leyenda">
         {estados.map((s) => <li><span class={`est est-${s.e}`}>{s.txt}</span> {s.que}</li>)}
       </ul>
-      <p class="fuente">«Gratis» no quiere decir «sin límites»: en el plan gratis casi todo va con un tope de uso. Y muchas funciones no llegan a todas partes a la vez; si no te sale, mira su ayuda.</p>
+      <p class="fuente">«Sí» no quiere decir «sin límites»: casi todo va con un tope de uso. Y muchas funciones no llegan a todas partes a la vez; si no te sale, mira su ayuda.</p>
     </article>
 
     <article class="racion ancha" id="tabla">
@@ -262,8 +260,8 @@ const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').leng
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">Gratis, contado</th>
-              {gratisPorIa.map((g) => <td><strong>{g}</strong> de {filas.length}</td>)}
+              <th scope="row">Funciones que tiene</th>
+              {siPorIa.map((g) => <td><strong>{g}</strong> de {filas.length}</td>)}
             </tr>
           </tfoot>
         </table>
@@ -272,7 +270,7 @@ const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').leng
       <div class="fichas-movil">
         {ias.map((i, n) => (
           <details class="ficha-qtq" id={i.slug}>
-            <summary><span class="ficha-nombre">{i.nombre}</span> <span class="ficha-cuenta">{gratisPorIa[n]} de {filas.length} gratis</span></summary>
+            <summary><span class="ficha-nombre">{i.nombre}</span> <span class="ficha-cuenta">{siPorIa[n]} de {filas.length} funciones</span></summary>
             <ul>
               {filas.map((f) => (
                 <li>
@@ -292,9 +290,9 @@ const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').leng
       <span class="rotulo">De la casa</span>
       <h2>Cómo sacarle partido</h2>
       <ul>
-        <li><strong>Empieza por lo que necesitas,</strong> no por la IA. Busca la fila (por ejemplo, «Subir archivos») y mira qué casillas salen en «Gratis».</li>
+        <li><strong>Empieza por lo que necesitas,</strong> no por la IA. Busca la fila (por ejemplo, «Subir archivos») y mira qué casillas salen en «Sí».</li>
         <li><strong>No te cases con una sola.</strong> Puedes usar una para hablar por voz y otra para crear imágenes.</li>
-        <li><strong>Antes de pagar,</strong> abre la «Fuente» de esa casilla: los planes cambian a menudo.</li>
+        <li><strong>Antes de decidirte,</strong> abre la «Fuente» de esa casilla: las funciones cambian a menudo.</li>
       </ul>
     </article>
 
@@ -302,7 +300,7 @@ const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').leng
       <span class="rotulo">Ojo al dato</span>
       <h2>Esto se mueve rápido</h2>
       <ul>
-        <li><strong>Mira la fecha.</strong> Cada casilla dice cuándo la comprobamos. Lo que hoy es de pago mañana puede ser gratis, y al revés.</li>
+        <li><strong>Mira la fecha.</strong> Cada casilla dice cuándo la comprobamos. Lo que hoy no está mañana puede estar, y al revés.</li>
         <li><strong>«No encontrado» no es «no existe».</strong> Quiere decir que su ayuda oficial no lo cuenta. Si lo ves en la app, perfecto, pero no lo damos por bueno sin fuente.</li>
         <li><strong>Los nombres cambian.</strong> GPTs, Gems, agentes, skills… Por eso cada casilla enlaza a la ayuda oficial.</li>
       </ul>
@@ -325,9 +323,7 @@ const gratisPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 'g').leng
   .leyenda { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
   .leyenda li { line-height: 1.45; }
   .est { display: inline-block; font-weight: 700; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
-  .est-g { background: var(--oliva-claro); color: var(--barra); }
-  .est-p { background: var(--cobre); color: var(--barra); }
-  .est-h { background: var(--ambar-claro); color: var(--barra); }
+  .est-s { background: var(--oliva-claro); color: var(--barra); }
   .est-m { background: transparent; border-color: var(--ambar); color: var(--ambar-claro); }
   .est-n { background: rgba(245,233,216,.12); color: var(--crema); }
   .est-x { background: transparent; border-color: var(--linea); color: var(--gris); }

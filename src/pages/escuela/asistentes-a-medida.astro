@@ -11,7 +11,7 @@ const COMPROBADO = '4 de diciembre de 2026';
 const ejemplos = [
   { t: 'Tu corrector de textos', d: 'Revisa tus correos o trabajos siempre igual: faltas, frases largas y tono. Sin que tengas que explicarlo cada vez.' },
   { t: 'El cocinero de casa', d: 'Le dices lo que hay en la nevera y te propone recetas con tus gustos y para cuántos sois.' },
-  { t: 'Respuestas para tu negocio', d: 'Contesta a clientes con el tono de tu tienda, tus horarios y tus precios de referencia.' },
+  { t: 'Respuestas para tu negocio', d: 'Contesta a clientes con el tono de tu tienda, tus horarios y tus servicios.' },
   { t: 'El profe paciente', d: 'Te explica cualquier tema paso a paso, con un ejemplo, y te hace una pregunta al final para ver si lo has pillado.' },
 ];
 
@@ -31,80 +31,69 @@ Reglas:
 
 Ejemplo de lo que quiero: [pega aquí un ejemplo bueno, si lo tienes]`;
 
-interface Ia { nombre: string; slug: string; nombreFuncion: string; gratis: string; queLleva: string; como: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
+interface Ia { nombre: string; slug: string; nombreFuncion: string; queLleva: string; como: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
 
 const ias: Ia[] = [
   { nombre: 'ChatGPT', slug: 'chatgpt', nombreFuncion: 'Skills y plugins (antes, GPTs)',
-    gratis: 'Los GPTs que ya existen se pueden usar gratis, con los límites del plan gratis. Crear GPTs nuevos ya no se puede en ninguna cuenta personal (ni gratis ni pagando). Las skills: la tabla oficial de planes las marca en todos los planes, también el gratis, pero su ayuda solo explica cómo crearlas en los planes de empresa.',
     queLleva: 'Instrucciones, ejemplos y, si hace falta, archivos o código. Un plugin puede juntar varias skills y conexiones con otras apps.',
     como: 'Barra lateral → «Plugins» → pestaña «Skills» → «Create». Puedes crearla hablando con ChatGPT, con un editor o subiendo un archivo.',
-    ojo: 'OpenAI tiene previsto retirar los GPTs y pasarlos a plugins. En las cuentas de empresa, la fecha prevista es el 11 de diciembre de 2026; en las demás, sigue el aviso que te salga en la app.',
+    ojo: 'OpenAI tiene previsto retirar los GPTs y pasarlos a plugins. En las cuentas de empresa, la fecha prevista es el 11 de diciembre de 2026; en las demás, sigue el aviso que te salga en la app. Crear GPTs nuevos ya no se puede en las cuentas personales; los que ya existen se pueden seguir usando.',
     fuentes: [
-      { txt: 'Ayuda de OpenAI: plan gratis (¿puedo crear un GPT?)', url: 'https://help.openai.com/en/articles/9275245' },
+      { txt: 'Ayuda de OpenAI: ¿puedo crear un GPT?', url: 'https://help.openai.com/en/articles/9275245' },
       { txt: 'Ayuda de OpenAI: retirada de los GPTs', url: 'https://help.openai.com/en/articles/20001519' },
       { txt: 'Ayuda de OpenAI: skills en ChatGPT', url: 'https://help.openai.com/en/articles/20001066' },
-      { txt: 'Planes de ChatGPT', url: 'https://chatgpt.com/pricing' },
     ] },
   { nombre: 'Claude', slug: 'claude', nombreFuncion: 'Skills',
-    gratis: 'Sí, en todos los planes, también el gratis. Hace falta tener activada la opción de ejecutar código y crear archivos (Ajustes → Capacidades).',
     queLleva: 'Una carpeta con un archivo SKILL.md (nombre, descripción e instrucciones) y, si quieres, archivos de referencia o código.',
     como: '«Customize» → «Skills» → «+» → «Create skill» → «Upload a skill» y subes la carpeta en un ZIP. Claude la usa sola cuando encaja con lo que le pides, y puedes activarla o desactivarla con un interruptor.',
-    ojo: 'Las skills que subes son solo tuyas. Instala solo skills de fuentes de confianza: una skill con mala intención puede hacer que la IA haga cosas que no quieres o saque tus datos.',
+    ojo: 'Las skills que subes son solo tuyas. Instala solo skills de fuentes de confianza: una skill con mala intención puede hacer que la IA haga cosas que no quieres o saque tus datos. Hace falta tener activada la opción de ejecutar código y crear archivos (Ajustes → Capacidades).',
     fuentes: [
       { txt: 'Ayuda de Claude: qué son las skills', url: 'https://support.claude.com/en/articles/12512176' },
       { txt: 'Ayuda de Claude: usar skills', url: 'https://support.claude.com/en/articles/12512180' },
       { txt: 'Ayuda de Claude: crear tus skills', url: 'https://support.claude.com/en/articles/12512198' },
     ] },
   { nombre: 'Gemini', slug: 'gemini', nombreFuncion: 'Skills (antes, Gems)',
-    gratis: 'Sí, con una cuenta personal de Google y 18 años o más. La ayuda no pide un plan de pago.',
     queLleva: 'Nombre, descripción, instrucciones y archivos de referencia (hasta 100 MB en total; no valen audio, vídeo ni archivos comprimidos).',
     como: 'gemini.google.com → «Personalizar» en la barra lateral → «Skills» → «Crear»: con ayuda de Gemini, a mano o subiendo un SKILL.md. Para usarla, escribe «/» y su nombre en el chat; Gemini también la usa sola cuando viene a cuento.',
-    ojo: 'En las cuentas personales, los Gems quedaron en «solo lectura» el 17 de noviembre de 2026 y desaparecen el 17 de diciembre de 2026. Se convierten solos en skills, pero los archivos grandes o de ciertos tipos no pasan: descárgalos antes.',
+    ojo: 'En las cuentas personales, los Gems quedaron en «solo lectura» el 17 de noviembre de 2026 y desaparecen el 17 de diciembre de 2026. Se convierten solos en skills, pero los archivos grandes o de ciertos tipos no pasan: descárgalos antes. Hace falta una cuenta personal de Google y tener 18 años o más.',
     fuentes: [
       { txt: 'Ayuda de Gemini: crear y gestionar skills', url: 'https://support.google.com/gemini/answer/17094296' },
       { txt: 'Ayuda de Gemini: de Gems a skills', url: 'https://support.google.com/gemini/answer/18560919' },
       { txt: 'Blog de Google: skills en Gemini', url: 'https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/' },
     ] },
   { nombre: 'Copilot', slug: 'copilot', nombreFuncion: 'Agentes (Agent Builder)',
-    gratis: 'Por confirmar: la ayuda de Microsoft dice que depende del tipo de cuenta y de la licencia, pero no aclara si sirve con una cuenta personal.',
     queLleva: 'Nombre, descripción, instrucciones, documentos de consulta y preguntas de ejemplo.',
     como: 'En la app de Microsoft Copilot: «Agentes» → «Nuevo agente». Describes lo que quieres que haga o partes de una plantilla.',
+    ojo: 'Depende del tipo de cuenta, y la ayuda no aclara si sirve con una cuenta personal.',
     fuentes: [
       { txt: 'Ayuda de Microsoft: crea tu propio agente', url: 'https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot' },
       { txt: 'Documentación de Microsoft: Agent Builder', url: 'https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents' },
     ] },
   { nombre: 'Grok', slug: 'grok', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: 'Por confirmar.',
     queLleva: 'Hay noticias de «agentes personalizados» con nombre e instrucciones propias, pero no hemos encontrado cómo funcionan en su ayuda oficial. Las skills de su documentación oficial son para Grok Build, una herramienta para programar.',
     como: 'Por confirmar.',
     fuentes: [{ txt: 'Documentación de Grok Build: skills (para programar)', url: 'https://docs.grok.com/build/agents-window/help/customization/skills' }] },
   { nombre: 'DeepSeek', slug: 'deepseek', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—',
     queLleva: 'No hemos encontrado en su web oficial una forma de crear asistentes a medida. Lo más parecido: guardar tus instrucciones en un documento y pegarlas al empezar cada chat.',
     como: '—',
     fuentes: [] },
   { nombre: 'Mistral Vibe', slug: 'mistral', nombreFuncion: 'Agentes',
-    gratis: 'Sí. No hace falta suscripción, solo tener la sesión iniciada.',
     queLleva: 'Instrucciones, tono y límites, documentos de consulta (PDF, TXT o DOCX) y herramientas como buscar en internet, ejecutar código, el lienzo (Canvas) o crear imágenes.',
     como: 'Barra lateral → «Agents» → «Create agent». Puedes empezar de cero o desde una plantilla de Mistral.',
-    ojo: 'No eliges el modelo: los agentes usan el mismo que el chat normal.',
+    ojo: 'No eliges el modelo: los agentes usan el mismo que el chat normal. Solo hace falta tener la sesión iniciada.',
     fuentes: [
-      { txt: 'Ayuda de Mistral: ¿hace falta suscripción?', url: 'https://help.mistral.ai/en/articles/347479' },
       { txt: 'Ayuda de Mistral: crea tu primer agente', url: 'https://help.mistral.ai/en/articles/424373' },
       { txt: 'Ayuda de Mistral: qué modelo usa tu agente', url: 'https://help.mistral.ai/en/articles/629193' },
     ] },
   { nombre: 'Meta AI', slug: 'meta-ai', nombreFuncion: 'AI Studio (cerrado para crear)',
-    gratis: '—',
     queLleva: 'Con AI Studio se podían crear personajes de IA. Meta avisó el 10 de agosto de 2026 de que ya no se pueden crear personajes nuevos ni editar los que hay. Los que ya existen siguen funcionando.',
     como: 'Ya no se puede.',
     fuentes: [{ txt: 'Meta: nota de actualización sobre AI Studio', url: 'https://about.fb.com/news/2024/07/create-your-own-custom-ai-with-ai-studio/' }] },
   { nombre: 'Qwen', slug: 'qwen', confirmar: true, nombreFuncion: 'Por confirmar',
-    gratis: '—',
     queLleva: 'No hemos encontrado asistentes a medida en el chat de Qwen. Sus skills oficiales son para Qwen Code, una herramienta para programar.',
     como: '—',
     fuentes: [{ txt: 'Documentación de Qwen Code: skills (para programar)', url: 'https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/' }] },
   { nombre: 'Kimi', slug: 'kimi', nombreFuncion: 'Skills',
-    gratis: 'Por confirmar: su ayuda no dice si hace falta suscripción.',
     queLleva: 'Instrucciones, buenas prácticas y, si quieres, scripts y documentos de referencia.',
     como: 'Descríbela en el chat, sube un documento para que Kimi la saque de él, o escribe «/skill-creator». Para usarla, escribe «/» y elígela; Kimi también la usa sola cuando encaja.',
     fuentes: [{ txt: 'Centro de ayuda de Kimi: qué son las skills', url: 'https://www.kimi.com/en/help/plugins-and-skills/what-are-skills' }] },
@@ -130,7 +119,7 @@ const siguientes = lecciones.slice(4, 8);
       <p>Es una <strong>receta guardada</strong> para una tarea que repites. Dentro lleva:</p>
       <ul>
         <li><strong>Instrucciones:</strong> qué tiene que hacer, paso a paso, y cómo te lo devuelve.</li>
-        <li><strong>Ejemplos o documentos</strong> (si hacen falta): un texto modelo, tu carta de precios, una plantilla…</li>
+        <li><strong>Ejemplos o documentos</strong> (si hacen falta): un texto modelo, tu catálogo, una plantilla…</li>
         <li><strong>A veces, herramientas:</strong> buscar en internet, crear imágenes o hacer cálculos.</li>
       </ul>
       <p><strong>¿Y en qué se diferencia de un proyecto</strong> (<a href="/escuela/proyectos/">clase 3</a>)? Un proyecto es una carpeta para <em>un tema</em> (tu mudanza, tu asignatura). Un asistente a medida es una forma de hacer <em>una tarea</em> (corregir un correo, sacar una receta), y la puedes usar en cualquier chat.</p>
@@ -196,7 +185,7 @@ const siguientes = lecciones.slice(4, 8);
         <li><strong>No la hace más lista.</strong> Le ahorra explicaciones, pero puede equivocarse igual. Comprueba lo importante.</li>
         <li><strong>Las de otros pueden traer sorpresas.</strong> Si instalas una skill o un asistente hecho por otra persona, puede llevar instrucciones escondidas. Usa solo los de fuentes de confianza y lee qué hace antes.</li>
         <li><strong>A veces se usa sola.</strong> Algunas IAs eligen la skill sin que se lo pidas. Si no quieres, desactívala.</li>
-        <li><strong>Cambian muy rápido</strong>: nombres, menús y si es gratis o de pago. Por eso enlazamos siempre la ayuda oficial.</li>
+        <li><strong>Cambian muy rápido</strong>: nombres, menús y quién los tiene. Por eso enlazamos siempre la ayuda oficial.</li>
       </ul>
     </article>
 
@@ -210,7 +199,6 @@ const siguientes = lecciones.slice(4, 8);
             <h3><a href={`/ia/${i.slug}/`}>{i.nombre}</a>{i.confirmar && <span class="chapa c2">Por confirmar</span>}</h3>
             <dl>
               <dt>Se llama</dt><dd>{i.nombreFuncion}</dd>
-              <dt>¿Gratis?</dt><dd>{i.gratis}</dd>
               <dt>Qué lleva</dt><dd>{i.queLleva}</dd>
               <dt>Cómo se crea</dt><dd>{i.como}</dd>
               {i.ojo && <><dt>Ojo</dt><dd>{i.ojo}</dd></>}
