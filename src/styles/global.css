@@ -58,8 +58,6 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .carta a{display:flex;align-items:baseline;gap:8px;min-height:48px;padding:6px 0;color:var(--tiza);text-decoration:none;font-size:1.45rem}
 .carta .nombre{white-space:nowrap;font-weight:700}
 .carta .puntos{flex:1}
-.carta .precio{white-space:nowrap;color:var(--ambar);font-weight:700}
-.carta .precio.gratis{font-family:var(--texto);font-size:1rem;background:var(--oliva);color:#FFF4E6;border-radius:999px;padding:3px 14px}
 .carta a:hover .nombre{text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px}
 .pizarra .nota{font-family:var(--texto);margin:12px 0 0;color:var(--gris);font-size:.9rem}
 .tabla.pequena{max-width:440px}
@@ -212,8 +210,6 @@ td.num,th.num{text-align:right}
 .boton:hover{background:var(--ambar);color:var(--barra)}
 .lista-enlaces{list-style:none;padding:0;margin:0}
 .lista-enlaces li{padding:12px 0;border-bottom:1px solid var(--linea)}
-.etiqueta{font-size:.85rem;padding:1px 8px;border-radius:3px;background:#EEF0E6;color:#3E4A1E;margin-left:6px;white-space:nowrap}
-.etiqueta.pago{background:#F6E3E4;color:var(--vermut)}
 
 /* Toques de bar modernos: cinta de arriba y tiras LED (el mosaico del pie se quitó el 30 nov a petición de Sergio) */
 .cinta{background:var(--terracota);color:#FFF4E6;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;display:flex;justify-content:center;gap:6px 28px;flex-wrap:wrap;margin:0;list-style:none}
@@ -250,8 +246,8 @@ td.num,th.num{text-align:right}
 .ficha-top{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .ficha-texto{flex:1 1 420px;min-width:0}
 .ficha-texto > p:not(.migas):not(.antetitulo):not(.aviso-ia){max-width:60ch}
-.ficha-precio{flex:0 1 400px;min-width:0;transform:rotate(1deg)}
-.ficha-precio .tabla.pequena{max-width:none}
+.ficha-detras{flex:0 1 400px;min-width:0;transform:rotate(1deg)}
+.ficha-detras .tabla.pequena{max-width:none}
 .raciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;padding-top:44px}
 .racion{min-width:0;background:var(--mesa);border:1px solid rgba(255,180,94,.2);border-radius:18px;padding:22px clamp(18px,3vw,28px) 18px}
 .racion.ancha{grid-column:1/-1}
@@ -259,23 +255,12 @@ td.num,th.num{text-align:right}
 .racion .rotulo{display:block;font-family:var(--mano);font-weight:700;font-size:1.15rem;color:var(--ambar);margin:0}
 .racion.oliva{border-color:rgba(169,187,92,.4)}
 .racion.oliva .rotulo{color:var(--oliva-claro)}
-.racion ul:not(.lista-precios):not(.tickets):not(.comandas){padding-left:0;list-style:none;margin:0 0 12px}
-.racion ul:not(.lista-precios):not(.tickets):not(.comandas) li{position:relative;padding:4px 0 4px 24px}
-.racion ul:not(.lista-precios):not(.tickets):not(.comandas) li::before{content:"";position:absolute;left:4px;top:.75em;width:9px;height:9px;border-radius:50%;background:var(--ambar);box-shadow:0 0 8px rgba(255,138,42,.7)}
+.racion ul:not(.tickets):not(.comandas){padding-left:0;list-style:none;margin:0 0 12px}
+.racion ul:not(.tickets):not(.comandas) li{position:relative;padding:4px 0 4px 24px}
+.racion ul:not(.tickets):not(.comandas) li::before{content:"";position:absolute;left:4px;top:.75em;width:9px;height:9px;border-radius:50%;background:var(--ambar);box-shadow:0 0 8px rgba(255,138,42,.7)}
 .racion.oliva ul li::before{background:var(--oliva-claro)!important;box-shadow:none!important}
 .racion .fuente{margin:10px 0 0}
 .racion table{max-width:none}
-/* Lo que cuesta: como una carta, con puntitos hasta el precio */
-.lista-precios{list-style:none;margin:0 0 10px;padding:0}
-.lista-precios li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 10px;padding:10px 0;border-bottom:1px dashed rgba(245,233,216,.18)}
-.lista-precios li:last-child{border-bottom:0}
-.lista-precios .plan{font-weight:700;font-size:1.1rem}
-.lista-precios .puntos{border-bottom:2px dotted rgba(245,233,216,.25);transform:translateY(-5px)}
-.lista-precios .precio{font-family:var(--mano);font-weight:700;font-size:1.4rem;color:var(--ambar);white-space:nowrap;text-align:right}
-.lista-precios .precio small{font-family:var(--texto);font-weight:400;font-size:.8rem;color:var(--gris)}
-.lista-precios .precio.gratis{color:var(--oliva-claro)}
-.lista-precios .precio.sin{font-family:var(--texto);font-size:.95rem;color:var(--gris);font-weight:400}
-.lista-precios .nota-plan{grid-column:1/-1;color:var(--gris);font-size:.92rem}
 /* Ofertas: tiques recortados */
 .tickets{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .ticket{position:relative;height:100%;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(224,130,58,.22),rgba(180,85,45,.12));border:2px dashed rgba(255,180,94,.5)}
@@ -293,8 +278,8 @@ td.num,th.num{text-align:right}
 .fichas a:hover{border-color:var(--ambar);color:var(--crema);transform:translateY(-2px)}
 .fichas .f-nombre{font-family:var(--titulos);font-weight:800;font-size:1.35rem;line-height:1.1}
 .fichas .f-empresa{color:var(--gris);font-size:.92rem}
-.fichas .f-precio{margin-top:auto;padding-top:8px;font-family:var(--mano);font-weight:700;font-size:1.2rem;color:var(--ambar)}
-.fichas .f-precio.ver{color:var(--gris);font-family:var(--texto);font-weight:400;font-size:.95rem}
+.fichas .f-modelo{margin-top:auto;padding-top:8px;font-family:var(--mano);font-weight:700;font-size:1.2rem;color:var(--ambar)}
+.fichas .f-modelo.ver{color:var(--gris);font-family:var(--texto);font-weight:400;font-size:.95rem}
 @media (prefers-reduced-motion:no-preference){.fichas a{transition:transform .15s,border-color .15s}}
 
 /* Novedad: fecha en comanda y cuerpo para leer cómodo */
@@ -316,9 +301,6 @@ td.num,th.num{text-align:right}
 .cuatro .intro{margin:0 auto 26px}
 .cuatro .botones{justify-content:center}
 
-/* Etiquetas gratis / de pago (temáticas), en oscuro */
-.etiqueta{background:rgba(169,187,92,.2);color:var(--oliva-claro);border-radius:999px;padding:2px 10px}
-.etiqueta.pago{background:rgba(224,130,58,.2);color:var(--ambar-claro)}
 .chapas a{color:inherit;text-decoration:none}.chapas a:hover{text-decoration:underline}
 .fuentes-novedad{margin-top:32px}
 .raciones{padding-bottom:56px}
@@ -327,11 +309,6 @@ td.num,th.num{text-align:right}
 /* Pizarra de resultados «Gratis / Pagando» (nuevo rumbo, 1 dic 2026) */
 .pizarra.resultados .sub{margin-bottom:4px}
 .pizarra.resultados h2{margin-bottom:6px}
-.res-columnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;margin-top:14px}
-.res-col h3{font-family:var(--mano);font-size:1.5rem;margin:0 0 4px;padding:2px 14px;display:inline-block;border-radius:999px}
-.res-col h3 span{font-family:var(--texto);font-size:.85rem;font-weight:400}
-.res-col.gratis h3{background:var(--oliva);color:#FFF4E6}
-.res-col.pagando h3{background:var(--cobre,#E0823A);color:#1B1410}
 .res-unica{margin-top:14px}
 .res-unica h3{font-family:var(--mano);font-size:1.5rem;margin:0 0 4px;padding:2px 14px;display:inline-block;border-radius:999px;background:var(--cobre,#E0823A);color:#1B1410}
 .res-unica h3 span{font-family:var(--texto);font-size:.85rem;font-weight:400}

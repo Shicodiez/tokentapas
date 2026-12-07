@@ -26,7 +26,7 @@ const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1
           <li><a href={`/ia/${ia.slug}/`}>
             <span class="f-nombre">{ia.nombre}</span>
             <span class="f-empresa">De {ia.empresa}</span>
-            {m ? <span class="f-precio modelo">Lleva {m.nombre}</span> : <span class="f-precio ver">Ver la ficha</span>}
+            {m ? <span class="f-modelo modelo">Lleva {m.nombre}</span> : <span class="f-modelo ver">Ver la ficha</span>}
           </a></li>
         );
       })}

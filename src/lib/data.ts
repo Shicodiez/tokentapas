@@ -68,50 +68,8 @@ export const novedades: Novedad[] = Object.entries(mdFiles)
   .map(({ texto, ...n }) => n as Novedad)
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
-// Precio con su moneda, tal cual: 20 $, 18 €, 9,99 £ (otras monedas, con su código: 150 CNY)
-const SIMBOLOS: Record<string, string> = { USD: '$', EUR: '€', GBP: '£' };
-export function dinero(n: number, moneda: string | null): string {
-  const cifra = n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  const m = (moneda ?? '').toUpperCase();
-  return `${cifra} ${SIMBOLOS[m] ?? m}`.trim();
-}
-
-// Plan de pago más barato (para la pizarra). Solo compara planes con la misma moneda que el primero de pago.
-export function precioDesde(ia: IA): { precio: number; moneda: string | null } | null {
-  const pago = ia.precios.planes.filter((x) => typeof x.precio_mes === 'number' && x.precio_mes > 0);
-  if (!pago.length) return null;
-  const moneda = pago[0].moneda;
-  const mismos = pago.filter((x) => x.moneda === moneda);
-  return { precio: Math.min(...mismos.map((x) => x.precio_mes as number)), moneda };
-}
-
-export const NOTA_IMPUESTOS = 'Precios oficiales, tal cual los publica cada compañía. Los impuestos dependen de tu país.';
 export const fecha = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
-// «Para picar» (portada): tres cazuelas sacadas de los datos comprobados. Si no hay dato, esa cazuela no sale.
-const hoy = new Date().toISOString().slice(0, 10);
-const comprobadas = () => ias.filter((i) => i.verificado);
-export const esGratisSolo = (ia: IA) => ia.verificado && precioDesde(ia) === null && ia.precios.planes.some((x) => x.precio_mes === 0);
-export function masBarata(): { ia: IA; precio: number; moneda: string | null } | null {
-  // Solo se comparan precios en la misma moneda (dólares), para no mezclar.
-  const c = comprobadas().map((ia) => ({ ia, d: precioDesde(ia) })).filter((x) => x.d && x.d.moneda === 'USD');
-  if (!c.length) return null;
-  const m = c.reduce((a, b) => (b.d!.precio < a.d!.precio ? b : a));
-  return { ia: m.ia, precio: m.d!.precio, moneda: m.d!.moneda };
-}
-export const gratisDeVerdad = (): IA | null => comprobadas().find(esGratisSolo) ?? null;
-export function ofertaDelDia(): { ia: IA; ofertas: Oferta[] } | null {
-  for (const ia of comprobadas()) {
-    const vivas = ia.ofertas.filter((o) => !o.hasta || o.hasta >= hoy);
-    if (vivas.length) return { ia, ofertas: vivas };
-  }
-  return null;
-}
-// Fecha de la última revisión de precios (para la etiqueta de la pizarra)
-export function ultimaRevision(): string | null {
-  const f = ias.map((i) => i.precios.actualizado).filter(Boolean) as string[];
-  return f.length ? f.sort().at(-1)! : null;
-}
 export const fechaCorta = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 
 // ── Resultados con UN SOLO ranking (4 dic 2026, web sin nada de pago). Formato: docs/FORMATO-DATOS.md, apartados 11 y 12.
