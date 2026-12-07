@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { trucos, iaPorSlug, fecha } from '../../lib/data';
+---
+<Base titulo="Trucos de la casa: cómo sacarle partido a cada IA, paso a paso" descripcion="Trucos prácticos para ChatGPT, Claude, Gemini y las demás IAs, explicados paso a paso a partir de sus guías oficiales.">
+  <header class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/">← Volver a la portada</a></p>
+      <h1>Trucos de la casa</h1>
+      <p class="intro">Un truco nuevo cada día, sacado de las guías oficiales y explicado paso a paso.</p>
+    </div>
+  </header>
+  <div class="led" aria-hidden="true"></div>
+  <div class="envoltorio lectura fin-pagina" style="padding-top:40px">
+    {trucos.length ? (
+      <ul class="cuece-lista">{trucos.map((t) => {
+        const ia = t.ia ? iaPorSlug(t.ia) : undefined;
+        return (
+          <li><a href={`/trucos/${t.slug}/`}><strong>{t.titulo}</strong></a>
+            <p>{t.texto}</p>
+            <p class="mano">{fecha(t.fecha)} · {t.categoria} · {t.dificultad}{ia && ` · ${ia.nombre}`}</p></li>
+        );
+      })}</ul>
+    ) : <p>Aún no hay trucos. Vuelve mañana.</p>}
+  </div>
+</Base>

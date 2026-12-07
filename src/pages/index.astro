@@ -18,7 +18,7 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
       <div class="envoltorio">
         <h2 id="t-trucos">Trucos de la casa <span class="brillo mano">recién salidos</span></h2>
         <div class="trucos-fila">
-          <a class="truco-dia" href={trucoDia.enlace ?? trucoDia.fuentes[0]} rel="noopener nofollow" target="_blank">
+          <a class="truco-dia" href={`/trucos/${trucoDia.slug}/`}>
             <span class="truco-etiqueta">Truco del día · {trucoDia.categoria}</span>
             <span class="truco-titulo">{trucoDia.titulo}</span>
             <span class="truco-texto">{trucoDia.texto}</span>
@@ -27,7 +27,7 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
           {otrosTrucos.length > 0 && (
             <ul class="trucos-mini">
               {otrosTrucos.map((t, i) => (
-                <li><a href={t.enlace ?? t.fuentes[0]} rel="noopener nofollow" target="_blank">
+                <li><a href={`/trucos/${t.slug}/`}>
                   <span class={`chapa c${i % 4}`}>{t.categoria}</span>
                   <strong>{t.titulo}</strong>
                   <span class="mano">{t.dificultad}</span>
@@ -36,7 +36,7 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
             </ul>
           )}
         </div>
-        <p class="aviso-ia">Trucos sacados de las guías oficiales de cada compañía y contados con ayuda de IA. <a href="/legal/aviso-legal/#ia">Cómo lo hacemos</a></p>
+        <p class="aviso-ia">Trucos sacados de las guías oficiales de cada compañía y contados con ayuda de IA. <a href="/trucos/">Todos los trucos</a> · <a href="/legal/aviso-legal/#ia">Cómo lo hacemos</a></p>
       </div>
     </section>
   )}

@@ -22,10 +22,15 @@ const tapaFiles = import.meta.glob<Tapa>('../../data/tapa-del-dia.json', { eager
 export const tapaDelDia: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 
 // Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
-export interface Truco { fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[] }
-const trucoFiles = import.meta.glob<Truco[]>('../../data/trucos.json', { eager: true, import: 'default' });
+// Cada truco tiene su página interna /trucos/<slug>/ con el «cómo se hace» (pasos y lo que necesitas).
+export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[] }
+export const slugDe = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+const textos = (x: unknown) => (Array.isArray(x) ? x.filter((p) => typeof p === 'string' && p.trim()).map((p) => p.trim()) : []);
+const trucoFiles = import.meta.glob<any[]>('../../data/trucos.json', { eager: true, import: 'default' });
 export const trucos: Truco[] = [...(Object.values(trucoFiles)[0] ?? [])]
   .filter((t) => t && t.titulo && t.fuentes?.length)
+  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas) }))
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
 import tematicasData from '../../data/tematicas.json';

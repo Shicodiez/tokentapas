@@ -14,7 +14,20 @@
       "tipo": "web",
       "url": "https://support.google.com/gemini/answer/14903178?hl=en",
       "fecha": null
-    }
+    },
+    "pasos": [
+      "Entra en gemini.google.com desde el ordenador, con tu cuenta de Google.",
+      "En la caja de texto de abajo, escribe qué gráfico quieres. Por ejemplo: «Hazme un gráfico de barras con las ventas de cada mes».",
+      "Pulsa «Añadir archivos» (Add files) y después «Subir» (Upload) para elegir tu hoja de cálculo.",
+      "Envía el mensaje y Gemini te dibuja el gráfico con tus datos.",
+      "¿Quieres cambiarlo? Pulsa «Editar» (Edit) debajo del gráfico, explica qué cambiar (el tipo de gráfico, las etiquetas…) y pulsa «Actualizar» (Update)."
+    ],
+    "necesitas": [
+      "Tener la sesión iniciada en Gemini.",
+      "La guía oficial explica estos pasos en el ordenador; para el móvil no los detalla.",
+      "Hasta 10 archivos por mensaje y de hasta 100 MB cada uno.",
+      "Si Gemini dice que no ha podido leer el archivo, vuelve a adjuntarlo."
+    ]
   },
   {
     "fecha": "2026-12-06",
@@ -31,7 +44,20 @@
       "tipo": "web",
       "url": "https://support.google.com/gemini/answer/13695044?hl=en",
       "fecha": null
-    }
+    },
+    "pasos": [
+      "Entra en gemini.google.com.",
+      "Escribe tu petición en la caja de texto de abajo.",
+      "Para elegir la app, escribe @ y elígela de la lista que aparece.",
+      "Envía el mensaje. Si la app está disponible, Gemini la usa sola.",
+      "Si esa app todavía no está conectada, Gemini la conecta o te pide permiso. Sigue lo que te diga la pantalla."
+    ],
+    "necesitas": [
+      "Tener la sesión iniciada en Gemini.",
+      "Para la mayoría de apps, tener activado el historial de Gemini.",
+      "No está igual en todas partes, idiomas y dispositivos.",
+      "Con una cuenta del trabajo o del centro de estudios, el proceso es distinto: lo explica otra guía oficial."
+    ]
   },
   {
     "fecha": "2026-12-04",
@@ -48,7 +74,18 @@
       "tipo": "rss",
       "url": "https://qwenlm.github.io/blog/index.xml",
       "fecha": "2025-07-24"
-    }
+    },
+    "pasos": [
+      "Abre el artículo oficial de Qwen-MT (enlace al final de esta página).",
+      "Pulsa «DEMO»: te lleva a la página de prueba que ha montado el propio equipo de Qwen.",
+      "Prueba allí la traducción con tu propio texto.",
+      "Si programas: también se usa por API con el modelo «qwen-mt-turbo», indicando el idioma de origen (o «auto») y el de destino.",
+      "Por API también puedes fijar cómo se traduce cada palabra clave y decirle el tema (informática, legal…) para que afine el vocabulario y el tono."
+    ],
+    "necesitas": [
+      "Trabaja con 92 idiomas y dialectos.",
+      "La demo y la API están enlazadas desde el artículo oficial de Qwen."
+    ]
   },
   {
     "fecha": "2026-12-03",
@@ -65,7 +102,21 @@
       "tipo": "web",
       "url": "https://support.google.com/gemini/answer/16972047?hl=en",
       "fecha": null
-    }
+    },
+    "pasos": [
+      "Abre la app de Gemini en el móvil o entra en gemini.google.com.",
+      "Abre el menú y, en «Cuadernos» (Notebooks), pulsa «Nuevo cuaderno» (New notebook).",
+      "Ponle un nombre para encontrarlo luego.",
+      "Pulsa «Añadir fuentes» (Add sources) y sube lo que Gemini debe tener en cuenta: PDF, documentos, hojas de cálculo, imágenes, audio, texto, archivos de Drive, webs o texto copiado.",
+      "Escribe tu primera petición. Todo lo que hables dentro del cuaderno tiene en cuenta esas fuentes.",
+      "Si quieres darle normas fijas: menú → «Todos los cuadernos» → abre el cuaderno (en la web, «Más» junto a él) → «Ajustes del cuaderno». Escribe tus instrucciones y guarda."
+    ],
+    "necesitas": [
+      "Tener la sesión iniciada en Gemini.",
+      "Tener conectado Gemini Notebook. Casi siempre se conecta solo; si no, pide algo con «@Gemini Notebook» en un chat y te ofrecerá conectarlo.",
+      "Algunas funciones (como la memoria del cuaderno o las fuentes de Drive) necesitan el historial de Gemini activado.",
+      "Para encontrarlo luego: menú → «Cuadernos» → «Todos los cuadernos»."
+    ]
   },
   {
     "fecha": "2026-12-01",
@@ -77,6 +128,18 @@
     "enlace": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
     "fuentes": [
       "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+    ],
+    "pasos": [
+      "Si aún no tienes un proyecto: en la web, pasa el ratón por «Proyectos» en la barra lateral y pulsa el «+»; en la app del móvil, pulsa el «+». Ponle nombre y pulsa «Crear proyecto».",
+      "Chatea dentro de ese proyecto.",
+      "Cuando una respuesta te sirva (un resumen, un borrador, un análisis…), abre el menú de ese mensaje.",
+      "Elige «Añadir a las fuentes del proyecto» (Add to project sources).",
+      "La tendrás guardada en las fuentes del proyecto para usarla en los próximos chats de ese proyecto."
+    ],
+    "necesitas": [
+      "Solo funciona con chats que estén dentro de un proyecto.",
+      "Un chat que ya tienes se puede meter en el proyecto arrastrándolo, o con «Mover al proyecto» en su menú.",
+      "Los chats hechos con un GPT no se pueden mover a un proyecto."
     ]
   }
 ]
