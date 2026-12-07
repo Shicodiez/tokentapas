@@ -1,11 +1,97 @@
 {
   "fecha": "2026-12-07",
-  "estado": "error",
-  "aviso": "No se han podido leer las visitas: Cloudflare respondió 403: {\"success\":false,\"errors\":[{\"code\":10000,\"message\":\"Authentication error\",\"documentation_url\":\"https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/list\"}],\"messages\":[],\"result\":null}",
-  "periodo": null,
-  "visitas": null,
-  "paginas": [],
-  "referentes": [],
+  "estado": "ok",
+  "aviso": null,
+  "periodo": {
+    "desde": "2026-11-30",
+    "hasta": "2026-12-06",
+    "anterior_desde": "2026-11-23",
+    "anterior_hasta": "2026-11-29"
+  },
+  "visitas": {
+    "total": 58,
+    "anterior": 0,
+    "diferencia": 58,
+    "porcentaje": null,
+    "por_dia": [
+      {
+        "fecha": "2026-11-30",
+        "visitas": 13
+      },
+      {
+        "fecha": "2026-12-01",
+        "visitas": 12
+      },
+      {
+        "fecha": "2026-12-02",
+        "visitas": 2
+      },
+      {
+        "fecha": "2026-12-03",
+        "visitas": 5
+      },
+      {
+        "fecha": "2026-12-04",
+        "visitas": 24
+      },
+      {
+        "fecha": "2026-12-05",
+        "visitas": 2
+      }
+    ]
+  },
+  "paginas": [
+    {
+      "ruta": "/",
+      "visitas": 27
+    },
+    {
+      "ruta": "/tematicas/",
+      "visitas": 9
+    },
+    {
+      "ruta": "/ias/",
+      "visitas": 4
+    },
+    {
+      "ruta": "/novedades/",
+      "visitas": 2
+    },
+    {
+      "ruta": "/que-ia-uso/",
+      "visitas": 2
+    },
+    {
+      "ruta": "/que-ia-uso/temas-de-salud/",
+      "visitas": 2
+    },
+    {
+      "ruta": "/escuela/",
+      "visitas": 1
+    },
+    {
+      "ruta": "/escuela/agentes-y-tareas/",
+      "visitas": 1
+    },
+    {
+      "ruta": "/escuela/el-prompt-perfecto/",
+      "visitas": 1
+    },
+    {
+      "ruta": "/escuela/quien-tiene-que/",
+      "visitas": 1
+    }
+  ],
+  "referentes": [
+    {
+      "origen": "directo",
+      "visitas": 36
+    },
+    {
+      "origen": "tokentapas.pages.dev",
+      "visitas": 22
+    }
+  ],
   "seo": {
     "ok": true,
     "problemas": [],
@@ -68,7 +154,38 @@
       "menciona_sitemap": true
     }
   },
-  "propuestas": [],
+  "propuestas": [
+    {
+      "tipo": "mejora",
+      "titulo": "Reforzar la portada como puerta de entrada",
+      "porque": "La portada se lleva casi la mitad de las visitas, pero el resto de páginas recibe muy poco. Mejoraría la portada para que desde ahí se llegue de forma clara a temáticas, IAs y escuela, y así repartir mejor esas visitas.",
+      "datos_usados": [
+        "Portada: 27 visitas de 58 totales",
+        "/tematicas/: 9 visitas",
+        "/ias/: 4 visitas",
+        "/escuela/: 1 visita"
+      ]
+    },
+    {
+      "tipo": "mejora",
+      "titulo": "Ampliar la página de temas de salud",
+      "porque": "La página de temas de salud tiene visitas pero es una sola página dentro de 'qué IA uso'. La mejoraría con más contenido práctico y ejemplos para que quien llega ahí encuentre respuestas y no se vaya.",
+      "datos_usados": [
+        "/que-ia-uso/temas-de-salud/: 2 visitas",
+        "/que-ia-uso/: 2 visitas"
+      ]
+    },
+    {
+      "tipo": "seo",
+      "titulo": "Aprovechar que no hay errores técnicos para ordenar el contenido",
+      "porque": "El SEO está limpio: sin problemas, sin enlaces rotos y con 40 direcciones en el mapa del sitio. Como no hay fallos técnicos que arreglar, el siguiente paso es revisar que los títulos y descripciones de las páginas con más visitas digan claramente qué IA sirve para qué.",
+      "datos_usados": [
+        "SEO sin problemas y 0 enlaces rotos",
+        "Sitemap con 40 direcciones y 0 rotas",
+        "Portada con 27 visitas y /tematicas/ con 9"
+      ]
+    }
+  ],
   "tendencias": [
     {
       "tema": "Mistral",
