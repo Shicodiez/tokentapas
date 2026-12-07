@@ -104,6 +104,9 @@ export function esChatGeneral({ nombre, url } = {}) {
     if (nSinEspacios === c) return true;
     if (c.length >= 4 && nSinEspacios.includes(c)) {
       if (c === 'copilot' && nSinEspacios.includes('github')) continue;
+      // NotebookLM pasa a llamarse «Gemini Notebook» en Wikidata: es una
+      // herramienta concreta, no el chat general de Gemini.
+      if (c === 'gemini' && nSinEspacios.includes('notebook')) continue;
       return true;
     }
   }
@@ -176,6 +179,9 @@ export function validarHerramienta(herramienta, {
   const cita = typeof herramienta.cita === 'string' ? herramienta.cita.replace(/\s+/g, ' ').trim() : '';
   const alta = typeof herramienta.alta === 'string' ? herramienta.alta.trim() : null;
   const comprobado = typeof herramienta.comprobado === 'string' ? herramienta.comprobado.trim() : null;
+  const wikidata = typeof herramienta.wikidata === 'string' ? herramienta.wikidata.trim() : '';
+  const esFichaWikidata = /^Q\d+$/.test(wikidata);
+  const fuenteWikidata = esFichaWikidata ? `https://www.wikidata.org/wiki/${wikidata}` : null;
 
   if (nombre.length < 2) errores.push('falta el nombre');
   if (nombre.length > 60) errores.push('el nombre tiene más de 60 caracteres');
@@ -190,16 +196,30 @@ export function validarHerramienta(herramienta, {
     errores.push(...validarFrase(frase));
   }
 
-  if (exigirCita) {
-    if (!/^https?:\/\//i.test(fuente)) errores.push('falta la web oficial de la herramienta');
-    if (fuente && url && !mismoSitio(fuente, url)) {
-      errores.push('la web oficial de la cita no es del mismo sitio que la herramienta');
+  if (wikidata && !esFichaWikidata) {
+    errores.push('el identificador de Wikidata no es válido (tiene que ser Q…)');
+  }
+  if (esFichaWikidata) {
+    if (!fuente) errores.push('falta la fuente de Wikidata');
+    else if (fuente !== fuenteWikidata) {
+      errores.push('la fuente de una ficha de Wikidata tiene que ser su página de Wikidata');
     }
-    if (!cita) errores.push('falta la cita literal de qué hace la herramienta');
-    if (!comprobado) errores.push('falta la fecha de comprobación');
+    if (exigirCita && !comprobado) errores.push('falta la fecha de comprobación');
+  } else {
+    if (/^https?:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(fuente)) {
+      errores.push('falta el identificador de Wikidata');
+    }
+    if (exigirCita) {
+      if (!/^https?:\/\//i.test(fuente)) errores.push('falta la web oficial de la herramienta');
+      if (fuente && url && !mismoSitio(fuente, url)) {
+        errores.push('la web oficial de la cita no es del mismo sitio que la herramienta');
+      }
+      if (!cita) errores.push('falta la cita literal de qué hace la herramienta');
+      if (!comprobado) errores.push('falta la fecha de comprobación');
+    }
   }
   if (cita) errores.push(...validarCitaWeb(cita, { texto: null }));
-  if (fuente && !/^https?:\/\//i.test(fuente)) errores.push('la web oficial no es una dirección válida');
+  if (fuente && !/^https?:\/\//i.test(fuente)) errores.push('la fuente no es una dirección válida');
   if (alta !== null && !/^\d{4}-\d{2}-\d{2}$/.test(alta)) errores.push('la fecha de alta no es válida');
   if (comprobado !== null && !/^\d{4}-\d{2}-\d{2}$/.test(comprobado)) errores.push('la fecha de comprobación no es válida');
 
@@ -212,6 +232,7 @@ export function validarHerramienta(herramienta, {
     frase,
     fuente: fuente || undefined,
     cita: cita || undefined,
+    wikidata: wikidata || undefined,
     alta: alta || undefined,
     comprobado: comprobado || undefined,
   };
@@ -253,7 +274,7 @@ export function validarListaTematicas(lista, { actual = null } = {}) {
       const sinCambios =
         previo &&
         previo.tema === slug &&
-        ['nombre', 'url', 'frase', 'fuente', 'cita'].every((k) => previo.herramienta?.[k] === h?.[k]);
+        ['nombre', 'url', 'frase', 'fuente', 'cita', 'wikidata'].every((k) => previo.herramienta?.[k] === h?.[k]);
       const r = validarHerramienta(
         { ...h, tema: slug },
         { temas: lista, exigirCita: false, leniente: Boolean(sinCambios) },
@@ -317,6 +338,7 @@ export function camposComparables(h) {
     frase: h?.frase ?? null,
     fuente: h?.fuente ?? null,
     cita: h?.cita ?? null,
+    wikidata: h?.wikidata ?? null,
   });
 }
 

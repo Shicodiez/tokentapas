@@ -50,7 +50,12 @@ export async function revisarTematicasArchivo({
   raiz,
   hoy,
   pedirImpl = pedir,
+  permitirWeb = null,
 } = {}) {
+  // En producción no se abre la web de ninguna herramienta: las fichas nuevas
+  // llevan Wikidata y las viejas van a revisión manual de Claude. Las pruebas
+  // inyectan su propio pedirImpl y pueden seguir simulando la web antigua.
+  const puedeAbrirWeb = permitirWeb === null ? pedirImpl !== pedir : permitirWeb === true;
   const rutaPropuesta = path.join(raiz, 'agentes', 'borradores', 'tematicas.json');
   const rutaDetalle = path.join(raiz, 'agentes', 'borradores', 'tematicas-detalle.json');
   const rutaEstado = path.join(raiz, 'agentes', 'revisor', 'estado', 'tematicas.json');
@@ -75,6 +80,7 @@ export async function revisarTematicasArchivo({
   const motivos = [];
   const comprobacion = {
     citas_comprobadas: 0,
+    fichas_wikidata: 0,
     altas: 0,
     bajas: 0,
     cambios: 0,
@@ -117,7 +123,7 @@ export async function revisarTematicasArchivo({
     const fallos = Number(info.fallos ?? 0);
     const fechas = new Set(Array.isArray(info.fechas) ? info.fechas : []);
     if (fallos < 2 || fechas.size < 2) {
-      motivos.push(`la baja de ${baja.dominio} no tiene dos comprobaciones seguidas fallidas`);
+      motivos.push(`la baja de ${baja.dominio} no tiene dos comprobaciones seguidas en días distintos`);
     }
   }
 
@@ -128,6 +134,16 @@ export async function revisarTematicasArchivo({
     const r = validarHerramienta({ ...alta.herramienta, tema: alta.tema }, { temas, exigirCita: true, esNueva: true });
     motivos.push(...r.errores.map((e) => `${alta.dominio}: ${e}`));
     if (r.errores.length > 0) continue;
+    if (/^Q\d+$/.test(String(alta.herramienta.wikidata ?? ''))) {
+      // Ficha de Wikidata: no se abre la web de la herramienta. La fuente ya
+      // se ha comprobado en validarHerramienta (página de Wikidata correcta).
+      comprobacion.fichas_wikidata += 1;
+      continue;
+    }
+    if (!puedeAbrirWeb) {
+      motivos.push(`${alta.dominio}: ficha sin Wikidata; la revisa Claude a mano`);
+      continue;
+    }
     const abierto = await abrirWeb(alta.herramienta.fuente, pedirImpl);
     if (!abierto.ok) {
       motivos.push(`${alta.dominio}: no se ha podido abrir su web oficial (${abierto.motivo})`);
@@ -168,6 +184,15 @@ export async function revisarTematicasArchivo({
     if (r.errores.length > 0) continue;
     if (!cambiosDetalle.has(cambio.dominio) && fraseCambia) {
       motivos.push(`el cambio de ${cambio.dominio} no viene explicado en el detalle`);
+    }
+    if (/^Q\d+$/.test(String(h.wikidata ?? ''))) {
+      // Ficha de Wikidata: no se abre la web ni se exige cita literal.
+      comprobacion.fichas_wikidata += 1;
+      continue;
+    }
+    if (!puedeAbrirWeb) {
+      motivos.push(`${cambio.dominio}: cambio sin Wikidata; la revisa Claude a mano`);
+      continue;
     }
     if (!h.cita) {
       motivos.push(`${cambio.dominio}: un cambio necesita cita nueva de qué hace`);

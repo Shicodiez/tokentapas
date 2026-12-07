@@ -8,7 +8,7 @@ const RUTA_LISTA = process.env.TOKENTAPAS_DOMINIOS
   : path.join(AQUI, 'dominios-permitidos.json');
 
 const UA =
-  'TokenTapas/2.0 (+https://tokentapas.pages.dev; robot de datos; respeta robots.txt)';
+  'TokenTapas/2.0 (+https://tokentapas.pages.dev; tokentapas@gmail.com; robot de datos; respeta robots.txt)';
 
 const CABECERAS = {
   'User-Agent': UA,
@@ -279,14 +279,15 @@ async function descargarSola(url, opciones, redirecciones = 0) {
   }
 
   const tipo = respuesta.headers.get('content-type') ?? '';
+  const retryAfter = respuesta.headers.get('retry-after');
   const longitud = Number(respuesta.headers.get('content-length') ?? 0);
   if (longitud > MAX_BYTES) {
-    return { ok: false, estado: respuesta.status, motivo: `respuesta demasiado grande (${longitud} bytes)`, texto: '' };
+    return { ok: false, estado: respuesta.status, motivo: `respuesta demasiado grande (${longitud} bytes)`, texto: '', retryAfter };
   }
 
   const buffer = Buffer.from(await respuesta.arrayBuffer());
   if (buffer.byteLength > MAX_BYTES) {
-    return { ok: false, estado: respuesta.status, motivo: `respuesta demasiado grande (${buffer.byteLength} bytes)`, texto: '' };
+    return { ok: false, estado: respuesta.status, motivo: `respuesta demasiado grande (${buffer.byteLength} bytes)`, texto: '', retryAfter };
   }
 
   const texto = /text|json|xml|html|csv|plain/i.test(tipo) || !tipo
@@ -298,9 +299,22 @@ async function descargarSola(url, opciones, redirecciones = 0) {
     tipo,
     texto,
     buffer,
+    retryAfter,
     urlFinal: respuesta.url || url,
     motivo: respuesta.ok ? null : `la fuente respondió ${respuesta.status}`,
   };
+}
+
+// Única excepción a robots.txt (revisión de Claude, 7 dic 2026): la API
+// oficial de Wikidata para programas. Cualquier otra dirección respeta
+// siempre robots.txt, aunque alguien pase sinRobots.
+function esApiWikidata(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname === 'www.wikidata.org' && u.pathname === '/w/api.php';
+  } catch {
+    return false;
+  }
 }
 
 export async function pedir(url, opciones = {}) {
@@ -312,13 +326,18 @@ export async function pedir(url, opciones = {}) {
     return { ok: false, rechazada: true, regla: permiso.regla, motivo, texto: '', url: crudo };
   }
 
-  const robots = await comprobarRobots(crudo);
+  // La API de Wikidata es el acceso oficial para programas; su robots.txt
+  // está pensado para rastreadores de páginas. Solo se salta cuando el código
+  // lo pide expresamente (sinRobots) y la lista blanca ya ha permitido la ruta.
+  const robots = opciones.sinRobots === true && esApiWikidata(crudo)
+    ? { permitido: true, motivo: null }
+    : await comprobarRobots(crudo);
   if (!robots.permitido) {
     apuntarAviso({ tipo: 'robots', url: crudo, motivo: robots.motivo });
     return { ok: false, rechazada: true, regla: 'robots', motivo: robots.motivo, texto: '', url: crudo };
   }
 
-  const clave = crudo;
+  const clave = `${crudo}${opciones.sinRobots === true && esApiWikidata(crudo) ? '|sinRobots' : ''}`;
   if (!opciones.sinCache && cacheRespuestas.has(clave)) return cacheRespuestas.get(clave);
 
   let resultado;

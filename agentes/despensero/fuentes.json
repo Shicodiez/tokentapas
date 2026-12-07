@@ -1,7 +1,7 @@
 {
   "version": 2,
   "actualizado": "2026-12-04",
-  "nota": "Fuentes del Despensero. De la prensa y de Hacker News solo se usa el título y el enlace (nunca el texto del artículo). La comprobación se hace siempre en la web oficial de la herramienta y con la lista blanca de agentes/comun/dominios-permitidos.json. No se leen páginas de precios ni de planes: cada herramienta lleva una cita literal corta de qué hace.",
+  "nota": "Fuentes del Despensero. De la prensa y de Hacker News solo se usa el título y el enlace (nunca el texto del artículo). Desde el 7 dic 2026 «qué hace» cada herramienta sale de Wikidata (API oficial, datos CC0) y la web de la herramienta no se abre nunca. Se usa la lista blanca de agentes/comun/dominios-permitidos.json. No se leen páginas de precios ni de planes.",
   "descubrimiento": {
     "hn": {
       "habilitado": true,
@@ -14,7 +14,7 @@
         "new AI",
         "AI launch"
       ],
-      "nota": "API pública de Hacker News (hn.algolia.com). Solo se leen título y enlace; los comentarios no se usan. Un enlace de HN suele apuntar a la web oficial de la herramienta."
+      "nota": "API pública de Hacker News (hn.algolia.com). Solo se leen título y enlace; los comentarios no se usan. Un enlace de HN suele apuntar a la web oficial de la herramienta; su ficha se busca luego en Wikidata."
     },
     "rss": [
       {

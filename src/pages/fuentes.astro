@@ -2,6 +2,7 @@
 // Fuentes y licencias (nuevo rumbo, 1 dic 2026). Cumple las condiciones de atribución de cada fuente:
 // CC BY 4.0 (LMArena, Epoch AI, OpenRouter): autor, enlace, licencia e indicar si hay cambios. OpenRouter además pide su frase exacta.
 // MIT (models.dev): conservar el aviso de copyright y de permiso.
+// CC0 (prompts.chat, Wikidata): no exige atribución, pero la ponemos (Wikidata lo agradece).
 import Base from '../layouts/Base.astro';
 import { portada, fecha } from '../lib/data';
 const CCBY = 'https://creativecommons.org/licenses/by/4.0/deed.es';
@@ -28,9 +29,12 @@ const fuentes = [
   { nombre: 'GitHub', url: 'https://docs.github.com/rest', licencia: 'libre (la de cada programa)',
     para: 'Los «Complementos» de Lo que se cuece y los lanzamientos de los repositorios oficiales de las compañías. Solo programas con licencia libre; con cada uno ponemos su licencia.',
     cita: 'Datos de la API oficial de GitHub.' },
+  { nombre: 'Wikidata', url: 'https://www.wikidata.org', licencia: 'CC0 1.0', licUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.es',
+    para: '«Por temática»: qué hace cada herramienta y cuál es su web oficial. No abrimos las webs de las herramientas; lo contamos con nuestras palabras a partir de su ficha en Wikidata.',
+    cita: 'Datos de Wikidata (wikidata.org), dominio público (CC0 1.0). Con cada herramienta guardamos el enlace a su ficha.' },
 ];
 ---
-<Base titulo="De dónde salen los datos: fuentes y licencias" descripcion="Las fuentes públicas que usa TokenTapas (LMArena, Epoch AI, OpenRouter, models.dev, prompts.chat, Hacker News y GitHub), qué sacamos de cada una y sus licencias.">
+<Base titulo="De dónde salen los datos: fuentes y licencias" descripcion="Las fuentes públicas que usa TokenTapas (LMArena, Epoch AI, OpenRouter, models.dev, prompts.chat, Hacker News, GitHub y Wikidata), qué sacamos de cada una y sus licencias.">
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Cada dato con su fuente</p>

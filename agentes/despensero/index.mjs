@@ -1,6 +1,5 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { comprobarDominio } from '../comun/red.mjs';
 import { esDespertador } from '../comun/marcas.mjs';
 import {
   diasEntre,
@@ -12,17 +11,21 @@ import {
   leerJson,
   mezclarAvisos,
 } from '../comun/util.mjs';
-import { comprobarWeb } from './lib/comprobar.mjs';
+import { comprobarWikidata } from './lib/comprobar.mjs';
 import { descubrir } from './lib/candidatas.mjs';
 import {
   altasDelDia,
   anadirAviso,
-  debeRetirar,
+  debeRetirarCerrada,
+  estaRetirada,
+  marcarRetirada,
+  marcarRevisionManual,
   motivoSaltarPasada,
   normalizarEstado,
   registrarAlta,
-  registrarFallo,
+  registrarCerrada,
   registrarOk,
+  resetearCierre,
 } from './lib/estado.mjs';
 import { proponerHerramienta } from './lib/propuesta.mjs';
 import {
@@ -85,9 +88,9 @@ function catalogoPorHost(fuentes) {
 }
 
 function urlOficial(herramienta, catalogo) {
-  if (herramienta.fuente) return herramienta.fuente;
+  if (herramienta?.url) return herramienta.url;
   if (catalogo?.url) return catalogo.url;
-  return herramienta.url;
+  return herramienta?.fuente;
 }
 
 function coincideSolo(item, solo) {
@@ -102,13 +105,17 @@ function coincideSolo(item, solo) {
 
 function resumenDe({ comprobadas, altas, bajas, cambios, actualizaciones, propuestas, avisos }) {
   const partes = [];
-  if (comprobadas > 0) partes.push(`${comprobadas} ${comprobadas === 1 ? 'herramienta comprobada' : 'herramientas comprobadas'}`);
+  if (comprobadas > 0) partes.push(`${comprobadas} ${comprobadas === 1 ? 'herramienta' : 'herramientas'} revisada${comprobadas === 1 ? '' : 's'} en Wikidata`);
   if (altas > 0) partes.push(`${altas} ${altas === 1 ? 'alta' : 'altas'}`);
   if (bajas > 0) partes.push(`${bajas} ${bajas === 1 ? 'baja' : 'bajas'}`);
   if (cambios > 0) partes.push(`${cambios} ${cambios === 1 ? 'cambio' : 'cambios'}`);
   if (actualizaciones > 0) partes.push(`${actualizaciones} ${actualizaciones === 1 ? 'fecha puesta al día' : 'fechas puestas al día'}`);
   if (propuestas > 0) partes.push(`${propuestas} ${propuestas === 1 ? 'propuesta para Claude' : 'propuestas para Claude'}`);
-  if (partes.length === 0) return 'No había nada que comprobar hoy.';
+  if (partes.length === 0) {
+    return avisos > 0
+      ? `No ha podido comprobar nada hoy: ${avisos} ${avisos === 1 ? 'aviso' : 'avisos'}.`
+      : 'No había nada que comprobar hoy.';
+  }
   const aviso = avisos > 0 ? ` ${avisos} ${avisos === 1 ? 'aviso' : 'avisos'}.` : '';
   const sinCambiosDeFondo = altas === 0 && bajas === 0 && cambios === 0;
   const inicio = comprobadas > 0 && sinCambiosDeFondo ? 'Ha comprobado' : 'Ha dejado';
@@ -126,7 +133,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   const fila = {
     id: 'despensero',
     nombre: 'Despensero',
-    que: 'Rellena y mantiene «Por temática»: busca herramientas nuevas, comprueba su web oficial y deja la propuesta al Revisor. Máximo 3 altas al día.',
+    que: 'Rellena y mantiene «Por temática»: busca herramientas nuevas, consulta Wikidata (datos CC0) para saber qué hacen y deja la propuesta al Revisor. Máximo 3 altas al día.',
     estado: estado === 'ok' ? 'ok' : 'fallo',
     ultima: fechaHoraMadrid(),
     proxima: (() => {
@@ -155,43 +162,35 @@ async function guardarCandidatas(propuestas, hoy, tematicas) {
   const previas = Array.isArray(actual?.candidatas) ? actual.candidatas : [];
   const mapa = new Map(previas.map((p) => [String(p.url ?? p.nombre ?? '').toLowerCase(), p]));
   const yaEnWeb = herramientasPorDominio(tematicas);
+
   for (const p of lista) {
     const clave = String(p.url ?? p.nombre ?? '').toLowerCase();
     const d = dominio(p.url);
     if (d && yaEnWeb.has(d)) continue;
-    if (p.url) {
-      const permiso = await comprobarDominio(p.url);
-      // Si el dominio ya se puede abrir, no hace falta molestar a Claude: la
-      // próxima pasada del Despensero lo comprobará solo.
-      if (permiso.permitido) continue;
-    }
+    const esPrensa = /art[ií]culo de prensa/i.test(String(p.motivo ?? ''));
     mapa.set(clave, {
       nombre: p.nombre ?? null,
       titulo: p.titulo ?? null,
       url: p.url ?? null,
       dominio: d,
       fuente: p.fuente ?? null,
-      motivo: p.motivo ?? null,
-      rutas_sugeridas:
-        d && !/art[ií]culo de prensa/i.test(String(p.motivo ?? '')) ? ['/'] : [],
+      motivo: p.motivo ?? 'sin Wikidata: revisión a mano de Claude',
+      rutas_sugeridas: d && !esPrensa ? ['/'] : [],
       visto: hoy,
     });
   }
+
   const vigentes = [];
   for (const c of mapa.values()) {
     const d = c.dominio ?? dominio(c.url);
     if (d && yaEnWeb.has(d)) continue;
-    if (c.url) {
-      const permiso = await comprobarDominio(c.url);
-      if (permiso.permitido) continue;
-    }
     vigentes.push(c);
   }
   const candidatas = vigentes.slice(-100);
   await escribirJson(FICHERO_CANDIDATAS, {
     version: 1,
     actualizado: fechaHoraMadrid(),
-    nota: 'Propuestas del Despensero para que Claude revise la lista blanca y la web oficial. No se ha abierto ningún enlace que no estuviera permitido.',
+    nota: 'Propuestas del Despensero para que Claude revise a mano. Se busca qué hace cada herramienta en Wikidata (CC0); la web de la herramienta no se abre nunca.',
     candidatas,
   });
   return candidatas.length;
@@ -206,10 +205,18 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
 
   const puedeReintentar = (d) => {
     const e = estado.herramientas[d];
-    if (!e?.ultima_comprobacion || !e?.ultimo_error) return true;
+    if (!e?.ultima_comprobacion) return true;
+    // Estado de la etapa antigua (cuando se abrían webs): se vuelve a mirar
+    // una vez con Wikidata sin arrastrar los enfriamientos de entonces.
+    if (e.metodo !== 'wikidata') return true;
+    const dias = diasEntre(e.ultima_comprobacion, hoy);
+    if (e.revision_manual === true) {
+      // Sin ficha en Wikidata: no se toca, se vuelve a mirar al ciclo normal.
+      return dias === null || dias >= diasRevision;
+    }
+    if (!e.ultimo_error) return true;
     const ultimo = e.fallos?.[e.fallos.length - 1];
     const espera = ultimo?.definitivo ? 1 : reintentarDias;
-    const dias = diasEntre(e.ultima_comprobacion, hoy);
     return dias === null || dias >= espera;
   };
 
@@ -235,8 +242,11 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
         existente: h,
         catalogo: cat,
       };
-      if (!h.cita || !h.comprobado || !h.fuente) {
-        empujar({ ...base, tipo: 'rellenar' }, { cooldown: true });
+      const pendienteCierre =
+        estado.herramientas[d]?.ultimo_estado_cierre === 'cerrada' &&
+        Number(estado.herramientas[d]?.racha_cerrada ?? 0) < 2;
+      if (!h.wikidata || !h.comprobado || !h.fuente || pendienteCierre) {
+        empujar({ ...base, tipo: h.wikidata ? 'revisar' : 'rellenar' }, { cooldown: true });
         continue;
       }
       const dias = diasEntre(h.comprobado, hoy);
@@ -252,7 +262,7 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
     // repiten; si faltan, entran por turnos (máximo 3 al día).
     for (const o of fuentes.oficiales ?? []) {
       const d = dominio(o.url);
-      if (!d || yaEnWeb.has(d)) continue;
+      if (!d || yaEnWeb.has(d) || estaRetirada(estado, d)) continue;
       empujar(
         {
           nombre: o.nombre,
@@ -270,7 +280,7 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
 
     for (const c of candidatos) {
       const d = dominio(c.url);
-      if (!d || yaEnWeb.has(d)) continue;
+      if (!d || yaEnWeb.has(d) || estaRetirada(estado, d)) continue;
       empujar(
         {
           nombre: c.nombre,
@@ -423,59 +433,91 @@ async function main() {
       nombre: item.nombre,
       titulo: item.titulo,
       url: item.url,
-      pagina_url: item.pagina_url,
+      pagina_url: item.url,
       tema: item.tema ?? null,
     };
-    const permiso = await comprobarDominio(item.pagina_url);
-    if (!permiso.permitido) {
-      const motivo = `el dominio no está en la lista blanca (${permiso.motivo})`;
+
+    const wiki = await comprobarWikidata({ nombre: item.nombre, url: item.url, dominio: item.dominio });
+    if (!wiki.ok) {
+      const motivo = wiki.motivo ?? 'Wikidata no ha dado una ficha';
       registro.comprobaciones.push({ ...candidato, tipo: item.tipo, ok: false, motivo });
+      // Cualquier pasada que no sea «cerrada» rompe la racha de cierres.
+      if (item.tipo !== 'alta') resetearCierre(estado, item.dominio);
+
+      if (wiki.bloqueada) {
+        registro.estado = 'fallo';
+        registro.avisos.push(`Wikidata está bloqueada: ${motivo}`);
+        anadirAviso(estado, { nivel: 'ojo', texto: `Despensero: Wikidata está bloqueada (${motivo}).` });
+        continue;
+      }
+      if (wiki.transitorio) {
+        registro.avisos.push(`${item.nombre}: ${motivo}. Se deja para otro día.`);
+        continue;
+      }
+
+      // Sin ficha (o sin una web que coincida): no hay alta.
       if (item.tipo === 'alta') {
+        const motivoClaude = 'sin Wikidata: revisión a mano de Claude';
         propuestasControl.push({
           nombre: item.nombre,
           titulo: item.titulo,
           url: item.url,
           fuente: item.fuente,
+          motivo: motivoClaude,
+        });
+        registro.descartes.push({ nombre: item.nombre, url: item.url, motivo: motivoClaude });
+      } else {
+        const nuevo = marcarRevisionManual(estado, {
+          dominio: item.dominio,
+          nombre: item.nombre,
+          url: item.url,
+          tema: item.tema,
+          fuente: item.url,
+          fecha: hoy,
           motivo,
         });
-      } else {
-        anadirAviso(estado, { nivel: 'ojo', texto: `Despensero: ${item.nombre} no se puede comprobar: ${motivo}.` });
+        if (nuevo) {
+          const texto = `${item.nombre} no está en Wikidata: la revisa Claude a mano.`;
+          anadirAviso(estado, { nivel: 'ojo', texto });
+          registro.avisos.push(texto);
+        }
       }
       continue;
     }
 
-    const comprobado = await comprobarWeb({ url: item.pagina_url });
-    if (!comprobado.ok) {
-      const e = registrarFallo(estado, {
+    // Hay ficha en Wikidata: la comprobación cuenta. Nunca se retira por no
+    // encontrarla, por un 429 ni porque la API no responda.
+    if (wiki.cerrada) {
+      const e = registrarCerrada(estado, {
         dominio: item.dominio,
         nombre: item.nombre,
         url: item.url,
         tema: item.tema,
-        fuente: item.pagina_url,
-        motivo: comprobado.motivo,
+        fuente: wiki.fuente,
         fecha: hoy,
-        definitivo: comprobado.definitivo === true,
       });
-      registro.comprobaciones.push({ ...candidato, tipo: item.tipo, ok: false, motivo: comprobado.motivo });
-      registro.avisos.push(`${item.nombre}: ${comprobado.motivo}`);
-      anadirAviso(estado, { nivel: 'ojo', texto: `Despensero: ${item.nombre}: ${comprobado.motivo}.` });
-
-      if (item.tipo !== 'alta' && debeRetirar(estado, item.dominio)) {
+      comprobadas += 1;
+      if (item.tipo !== 'alta' && debeRetirarCerrada(estado, item.dominio)) {
         propuesta = quitarHerramienta(propuesta, item.url);
-        bajas.push({
+        marcarRetirada(estado, item.dominio);
+        const baja = {
           dominio: item.dominio,
           nombre: item.nombre,
           tema: item.tema,
-          motivo: comprobado.motivo,
-          fallos: e.fallos_seguidos,
-          fechas: e.fallos.filter((f) => f.definitivo).map((f) => f.fecha),
-        });
-        registro.bajas.push(bajas[bajas.length - 1]);
+          motivo: 'Wikidata la marca como cerrada o descontinuada (P576/P2669)',
+          fallos: e.racha_cerrada,
+          fechas: e.cerrada_fechas.slice(-2),
+        };
+        bajas.push(baja);
+        registro.bajas.push(baja);
         anadirAviso(estado, {
           nivel: 'ojo',
-          texto: `Despensero: se retira ${item.nombre} tras ${e.fallos_seguidos} comprobaciones seguidas sin web.`,
+          texto: `Despensero: se retira ${item.nombre} porque Wikidata la marca como cerrada dos pasadas seguidas.`,
         });
+      } else {
+        registro.avisos.push(`${item.nombre}: Wikidata la marca como cerrada; si se repite en otra pasada, se retira.`);
       }
+      registro.comprobaciones.push({ ...candidato, tipo: item.tipo, ok: true, motivo: 'Wikidata la marca como cerrada' });
       continue;
     }
 
@@ -484,14 +526,45 @@ async function main() {
       nombre: item.nombre,
       url: item.url,
       tema: item.tema,
-      fuente: item.pagina_url,
+      fuente: wiki.fuente,
       fecha: hoy,
     });
     comprobadas += 1;
 
+    if (!wiki.descripcion) {
+      const motivo = 'Wikidata no trae una descripción para saber qué hace: revisión a mano de Claude';
+      if (item.tipo === 'alta') {
+        propuestasControl.push({
+          nombre: item.nombre,
+          titulo: item.titulo,
+          url: item.url,
+          fuente: item.fuente,
+          motivo,
+        });
+        registro.descartes.push({ nombre: item.nombre, url: item.url, motivo });
+      } else {
+        const nuevo = marcarRevisionManual(estado, {
+          dominio: item.dominio,
+          nombre: item.nombre,
+          url: item.url,
+          tema: item.tema,
+          fuente: wiki.fuente,
+          fecha: hoy,
+          motivo,
+        });
+        if (nuevo) {
+          const texto = `${item.nombre} no tiene una descripción clara en Wikidata: la revisa Claude a mano.`;
+          anadirAviso(estado, { nivel: 'ojo', texto });
+          registro.avisos.push(texto);
+        }
+      }
+      registro.comprobaciones.push({ ...candidato, tipo: item.tipo, ok: false, motivo });
+      continue;
+    }
+
     const resultado = await proponerHerramienta({
       candidato,
-      texto: comprobado.texto,
+      wikidata: wiki,
       temas: actual.map((t) => ({ slug: t.slug, nombre: t.nombre })),
       hoy,
       existente: item.existente ?? null,
@@ -502,20 +575,33 @@ async function main() {
       registro.comprobaciones.push({ ...candidato, tipo: item.tipo, ok: false, motivo: motivo || 'sin propuesta' });
       if (resultado.descartado) {
         registro.descartes.push({ nombre: item.nombre, url: item.url, motivo });
-        if (item.tipo !== 'alta') {
-          anadirAviso(estado, {
-            nivel: 'ojo',
-            texto: `Despensero: revisar ${item.nombre}: ${motivo}. No se cambia nada.`,
+        const motivoClaude = `sin confirmar en Wikidata: ${motivo || 'revisión a mano de Claude'}`;
+        if (item.tipo === 'alta') {
+          propuestasControl.push({
+            nombre: item.nombre,
+            titulo: item.titulo,
+            url: item.url,
+            fuente: item.fuente,
+            motivo: motivoClaude,
           });
+        } else {
+          const nuevo = marcarRevisionManual(estado, {
+            dominio: item.dominio,
+            nombre: item.nombre,
+            url: item.url,
+            tema: item.tema,
+            fuente: wiki.fuente,
+            fecha: hoy,
+            motivo: motivoClaude,
+          });
+          if (nuevo) {
+            const texto = `${item.nombre} no se puede confirmar con Wikidata: la revisa Claude a mano.`;
+            anadirAviso(estado, { nivel: 'ojo', texto });
+            registro.avisos.push(texto);
+          }
         }
       } else {
         registro.avisos.push(`${item.nombre}: ${motivo || 'DeepSeek no ha respondido'}`);
-        if (item.tipo !== 'alta' && /chat general|suite/i.test(motivo ?? '')) {
-          anadirAviso(estado, {
-            nivel: 'ojo',
-            texto: `Despensero: ${item.nombre} podría haber dejado de ser exclusiva. Lo revisa Claude; no se quita.`,
-          });
-        }
       }
       continue;
     }
@@ -529,7 +615,12 @@ async function main() {
       altasHoy += 1;
       registrarAlta(estado, { dominio: item.dominio, nombre: resultado.herramienta.nombre, tema: resultado.tema, fecha: hoy });
       propuesta = ponerHerramienta(propuesta, resultado.tema, resultado.herramienta);
-      registro.altas.push({ ...resultado.herramienta, tema: resultado.tema });
+      registro.altas.push({
+        ...resultado.herramienta,
+        dominio: item.dominio,
+        tema: resultado.tema,
+        cambio_nombre: resultado.cambio_nombre ?? null,
+      });
     } else {
       const nueva = {
         ...item.existente,
@@ -537,14 +628,22 @@ async function main() {
         alta: item.existente?.alta ?? resultado.herramienta.alta,
         comprobado: hoy,
       };
+      // La cita literal era de la web oficial; con la ficha de Wikidata ya no
+      // se usa y no debe quedar una cita vieja.
+      if (resultado.herramienta.wikidata) delete nueva.cita;
       propuesta = ponerHerramienta(propuesta, resultado.tema ?? item.tema, nueva);
-      if (item.existente && item.existente.frase !== nueva.frase) {
+      const cambioNombre = resultado.cambio_nombre ?? null;
+      if (item.existente && (item.existente.frase !== nueva.frase || cambioNombre)) {
         registro.cambios.push({
           dominio: item.dominio,
           nombre: nueva.nombre,
+          nombre_antes: item.existente.nombre,
+          cambio_nombre: cambioNombre,
           antes: item.existente.frase,
           despues: nueva.frase,
           cita: nueva.cita,
+          fuente: nueva.fuente,
+          wikidata: nueva.wikidata,
         });
       }
     }
@@ -552,6 +651,23 @@ async function main() {
   }
 
   const cambios = cambiosEntre(actual, propuesta);
+  // Las fichas que solo cambian de fuente (de la web oficial a Wikidata) no
+  // han cambiado de frase ni de nombre, pero sí son un cambio para el Revisor.
+  for (const c of cambios.cambios) {
+    if (registro.cambios.some((x) => x.dominio === c.dominio)) continue;
+    registro.cambios.push({
+      dominio: c.dominio,
+      nombre: c.despues.nombre,
+      nombre_antes: c.antes.nombre ?? null,
+      cambio_nombre: null,
+      antes: c.antes.frase,
+      despues: c.despues.frase,
+      cita: c.despues.cita ?? null,
+      fuente: c.despues.fuente ?? null,
+      wikidata: c.despues.wikidata ?? null,
+      ficha_wikidata: true,
+    });
+  }
   registro.actualizaciones = cambios.actualizaciones.map((a) => ({
     dominio: a.dominio,
     nombre: a.despues.nombre,
@@ -571,25 +687,36 @@ async function main() {
       version: 1,
       fecha: hoy,
       actualizado: fechaHoraMadrid(),
-      altas: cambios.altas.map((a) => ({
-        dominio: a.dominio,
-        tema: a.tema,
-        nombre: a.herramienta.nombre,
-        fuente: a.herramienta.fuente ?? a.herramienta.url ?? null,
-        cita: a.herramienta.cita ?? null,
-        alta: a.herramienta.alta ?? hoy,
-        fecha: hoy,
-      })),
+      altas: cambios.altas.map((a) => {
+        const info = registro.altas.find((x) => x.dominio === a.dominio) ?? null;
+        return {
+          dominio: a.dominio,
+          tema: a.tema,
+          nombre: a.herramienta.nombre,
+          fuente: a.herramienta.fuente ?? a.herramienta.url ?? null,
+          wikidata: a.herramienta.wikidata ?? null,
+          cita: a.herramienta.cita ?? null,
+          cambio_nombre: info?.cambio_nombre ?? null,
+          alta: a.herramienta.alta ?? hoy,
+          fecha: hoy,
+        };
+      }),
       bajas,
-      cambios: cambios.cambios.map((c) => ({
-        dominio: c.dominio,
-        tema_anterior: c.tema_anterior,
-        tema: c.tema,
-        antes: c.antes.frase,
-        despues: c.despues.frase,
-        cita: c.despues.cita ?? null,
-        fuente: c.despues.fuente ?? c.despues.url ?? null,
-      })),
+      cambios: cambios.cambios.map((c) => {
+        const info = registro.cambios.find((x) => x.dominio === c.dominio) ?? null;
+        return {
+          dominio: c.dominio,
+          tema_anterior: c.tema_anterior,
+          tema: c.tema,
+          antes: c.antes.frase,
+          despues: c.despues.frase,
+          fuente: c.despues.fuente ?? c.despues.url ?? null,
+          wikidata: c.despues.wikidata ?? null,
+          cita: c.despues.cita ?? null,
+          nombre_antes: info?.nombre_antes ?? null,
+          cambio_nombre: info?.cambio_nombre ?? null,
+        };
+      }),
       actualizaciones: cambios.actualizaciones.map((a) => ({
         dominio: a.dominio,
         tema: a.tema,
@@ -626,7 +753,7 @@ async function main() {
     comprobadas,
     altas: registro.altas.length,
     bajas: registro.bajas.length,
-    cambios: registro.cambios.length,
+    cambios: cambios.cambios.length,
     actualizaciones: registro.actualizaciones.length,
     propuestas: guardadas,
     avisos: registro.avisos.length,

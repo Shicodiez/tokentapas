@@ -2,7 +2,7 @@
 // título y el enlace. Si el enlace no es la web oficial (o su dominio no está
 // en la lista blanca), no se abre: queda como propuesta para Claude.
 
-import { comprobarDominio, pedir } from '../../comun/red.mjs';
+import { pedir } from '../../comun/red.mjs';
 import { parsearFeed } from '../../comun/rss.mjs';
 import { normalizarTexto } from '../../comun/util.mjs';
 import { dominio, esChatGeneral } from './tematicas.mjs';
@@ -41,6 +41,21 @@ export function nombreDeTitulo(titulo) {
   const palabras = corte.split(/\s+/).filter(Boolean);
   if (palabras.length >= 2 && /^[A-Z]/.test(palabras[0])) return limpiar(palabras.slice(0, 4).join(' '), 60);
   return limpiar(corte, 60) || null;
+}
+
+// Candidata que no se puede dar de alta sola (sin Wikidata o sin una
+// descripción que baste): va a la lista de Claude, nunca a la web.
+export function candidataParaClaude(item, motivo = 'sin Wikidata: revisión a mano de Claude') {
+  return {
+    nombre: item?.nombre ?? null,
+    titulo: item?.titulo ?? null,
+    url: item?.url ?? null,
+    dominio: dominio(item?.url),
+    fuente: item?.fuente ?? null,
+    motivo,
+    rutas_sugeridas: [],
+    visto: item?.visto ?? null,
+  };
 }
 
 export function fechaDesde(texto, hoy) {
@@ -205,12 +220,14 @@ export async function descubrir({
     }
 
     if (HOSTS_PRENSA.has(host)) {
+      // De la prensa solo se usa el título y el enlace. El artículo no se abre
+      // nunca: sin una web oficial que coincida con Wikidata, va a Claude.
       propuestas.push({
         nombre,
         titulo: cruda.titulo,
         url: cruda.url,
         fuente: cruda.fuente,
-        motivo: 'el enlace es un artículo de prensa; falta la web oficial de la herramienta',
+        motivo: 'sin Wikidata: revisión a mano de Claude (artículo de prensa, no se abre)',
       });
       continue;
     }
@@ -233,18 +250,8 @@ export async function descubrir({
       continue;
     }
 
-    const permiso = await comprobarDominio(cruda.url);
-    if (!permiso.permitido) {
-      propuestas.push({
-        nombre,
-        titulo: cruda.titulo,
-        url: cruda.url,
-        fuente: cruda.fuente,
-        motivo: `el dominio oficial no está en la lista blanca (${permiso.motivo})`,
-      });
-      continue;
-    }
-
+    // El dominio de la herramienta ya no está en la lista blanca porque no se
+    // abre. La candidata sigue: se busca en Wikidata por nombre y su dominio.
     candidatos.push({
       nombre,
       titulo: cruda.titulo,

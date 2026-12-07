@@ -1,7 +1,7 @@
 {
-  "version": 3,
+  "version": 4,
   "actualizado": "2026-12-07",
-  "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre. No se leen páginas de precios ni de planes: solo feeds oficiales, APIs y rankings públicos. Las portadas de las herramientas de «Por temática» se quitaron el 7 dic 2026 (revisión legal de Claude): sus condiciones de uso prohíben robots en toda la web o no se han podido comprobar.",
+  "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre, con una sola excepción: la API de Wikidata (/w/api.php), que Wikimedia ofrece a los programas (API:Etiquette); la excepción está fijada en agentes/comun/red.mjs. No se leen páginas de precios ni de planes: solo feeds oficiales, APIs y rankings públicos. Las portadas de las herramientas de «Por temática» se quitaron el 7 dic 2026 (revisión legal de Claude): sus condiciones de uso prohíben robots en toda la web o no se han podido comprobar. El 7 dic 2026 se añade la API de Wikidata (datos CC0) para saber qué hace cada herramienta de «Por temática».",
   "destinos": [
     {
       "host": "huggingface.co",
@@ -45,6 +45,11 @@
       "host": "wikimedia.org",
       "motivo": "API oficial de visitas a artículos de Wikipedia (Wikimedia REST pageviews, datos CC0, sin clave). Solo la ruta de métricas.",
       "rutas": ["/api/rest_v1/metrics/pageviews/**"]
+    },
+    {
+      "host": "www.wikidata.org",
+      "motivo": "Wikidata: API oficial, datos CC0 (qué hace cada herramienta de Por temática).",
+      "rutas": ["/w/api.php"]
     },
     {
       "host": "api.github.com",

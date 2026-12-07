@@ -32,6 +32,16 @@ export function normalizarEstado(crudo) {
       fallos: Array.isArray(valor.fallos) ? valor.fallos.slice(-5) : [],
       intentos_alta: Number.isFinite(Number(valor.intentos_alta)) ? Number(valor.intentos_alta) : 0,
       propuesta: valor.propuesta === true,
+      revision_manual: valor.revision_manual === true,
+      motivo_revision_manual: valor.motivo_revision_manual ?? null,
+      racha_cerrada: Number.isFinite(Number(valor.racha_cerrada)) ? Number(valor.racha_cerrada) : 0,
+      cerrada_fechas: Array.isArray(valor.cerrada_fechas) ? [...new Set(valor.cerrada_fechas)].slice(-5) : [],
+      ultimo_estado_cierre:
+        valor.ultimo_estado_cierre === 'cerrada' || valor.ultimo_estado_cierre === 'abierta'
+          ? valor.ultimo_estado_cierre
+          : null,
+      retirada: valor.retirada === true,
+      metodo: valor.metodo === 'wikidata' ? 'wikidata' : null,
     };
   }
   return {
@@ -56,6 +66,13 @@ function entrada(estado, dominio, datos = {}) {
       fallos: [],
       intentos_alta: 0,
       propuesta: false,
+      revision_manual: false,
+      motivo_revision_manual: null,
+      racha_cerrada: 0,
+      cerrada_fechas: [],
+      ultimo_estado_cierre: null,
+      retirada: false,
+      metodo: 'wikidata',
     };
   }
   return estado.herramientas[dominio];
@@ -71,6 +88,12 @@ export function registrarOk(estado, { dominio, nombre, url, tema, fuente, fecha 
   e.ultimo_error = null;
   e.fallos_seguidos = 0;
   e.fallos = [];
+  e.revision_manual = false;
+  e.motivo_revision_manual = null;
+  e.racha_cerrada = 0;
+  e.cerrada_fechas = [];
+  e.ultimo_estado_cierre = 'abierta';
+  e.metodo = 'wikidata';
   estado.actualizado = fechaHoraMadrid();
   return e;
 }
@@ -102,6 +125,95 @@ export function debeRetirar(estado, dominio, umbral = UMBRAL_BAJA) {
   if (!e) return false;
   const fechas = new Set(e.fallos.filter((f) => f.definitivo).map((f) => f.fecha));
   return e.fallos_seguidos >= umbral && fechas.size >= umbral;
+}
+
+// Herramienta que ya está en la web pero no aparece en Wikidata: no se toca,
+// no cuenta como fallo y el aviso «la revisa Claude a mano» sale una sola vez.
+export function marcarRevisionManual(estado, { dominio, nombre, url, tema, fuente, fecha, motivo = null }) {
+  const e = entrada(estado, dominio, { nombre, url, tema, fuente });
+  e.nombre = nombre ?? e.nombre;
+  e.url = url ?? e.url;
+  e.tema = tema ?? e.tema;
+  e.fuente = fuente ?? e.fuente;
+  e.ultima_comprobacion = fecha;
+  e.ultimo_error = null;
+  // Un «no está en Wikidata» rompe la racha de cierres: no es una pasada en la
+  // que Wikidata la marque como cerrada.
+  e.racha_cerrada = 0;
+  e.cerrada_fechas = [];
+  e.ultimo_estado_cierre = null;
+  e.metodo = 'wikidata';
+  if (e.revision_manual === true) return false;
+  e.revision_manual = true;
+  e.motivo_revision_manual = motivo ?? 'sin Wikidata';
+  estado.actualizado = fechaHoraMadrid();
+  return true;
+}
+
+// Una pasada sin respuesta (429, maxlag, API caída) o bloqueada tampoco cuenta
+// como cierre: se rompe la racha para no retirar nunca por un fallo de red.
+export function resetearCierre(estado, dominio) {
+  const e = estado.herramientas[dominio];
+  if (!e) return false;
+  e.racha_cerrada = 0;
+  e.cerrada_fechas = [];
+  e.ultimo_estado_cierre = null;
+  estado.actualizado = fechaHoraMadrid();
+  return true;
+}
+
+// Wikidata solo puede retirar una herramienta si la marca como cerrada o
+// descontinuada (P576/P2669) en dos comprobaciones seguidas, en días distintos.
+// Nunca se retira por no encontrarla, por un 429 ni porque la API no responda.
+export function registrarCerrada(estado, { dominio, nombre, url, tema, fuente, fecha }) {
+  const e = entrada(estado, dominio, { nombre, url, tema, fuente });
+  const mismaFecha = e.ultima_comprobacion === fecha;
+  e.nombre = nombre ?? e.nombre;
+  e.url = url ?? e.url;
+  e.tema = tema ?? e.tema;
+  e.fuente = fuente ?? e.fuente;
+  e.ultima_comprobacion = fecha;
+  e.ultimo_error = null;
+  e.revision_manual = false;
+  e.motivo_revision_manual = null;
+
+  if (!mismaFecha) {
+    if (e.ultimo_estado_cierre === 'cerrada' && e.racha_cerrada > 0) {
+      e.racha_cerrada += 1;
+    } else {
+      e.racha_cerrada = 1;
+    }
+    e.cerrada_fechas.push(fecha);
+    e.cerrada_fechas = [...new Set(e.cerrada_fechas)].slice(-5);
+  } else if (e.racha_cerrada <= 0) {
+    e.racha_cerrada = 1;
+    e.cerrada_fechas.push(fecha);
+    e.cerrada_fechas = [...new Set(e.cerrada_fechas)].slice(-5);
+  }
+
+  e.ultimo_estado_cierre = 'cerrada';
+  e.metodo = 'wikidata';
+  estado.actualizado = fechaHoraMadrid();
+  return e;
+}
+
+export function debeRetirarCerrada(estado, dominio, umbral = UMBRAL_BAJA) {
+  const e = estado.herramientas[dominio];
+  if (!e) return false;
+  const fechas = new Set(Array.isArray(e.cerrada_fechas) ? e.cerrada_fechas : []);
+  return e.racha_cerrada >= umbral && fechas.size >= umbral;
+}
+
+export function marcarRetirada(estado, dominio) {
+  const e = estado.herramientas[dominio];
+  if (!e) return false;
+  e.retirada = true;
+  estado.actualizado = fechaHoraMadrid();
+  return true;
+}
+
+export function estaRetirada(estado, dominio) {
+  return estado.herramientas?.[dominio]?.retirada === true;
 }
 
 export function motivoSaltarPasada({ evento, despertador = false, solo = '', horaMadrid = null, hoy, previo = null }) {
