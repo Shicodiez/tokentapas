@@ -1,7 +1,7 @@
 {
-  "version": 4,
+  "version": 5,
   "actualizado": "2026-12-07",
-  "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre, con una sola excepción: la API de Wikidata (/w/api.php), que Wikimedia ofrece a los programas (API:Etiquette); la excepción está fijada en agentes/comun/red.mjs. No se leen páginas de precios ni de planes: solo feeds oficiales, APIs y rankings públicos. Las portadas de las herramientas de «Por temática» se quitaron el 7 dic 2026 (revisión legal de Claude): sus condiciones de uso prohíben robots en toda la web o no se han podido comprobar. El 7 dic 2026 se añade la API de Wikidata (datos CC0) para saber qué hace cada herramienta de «Por temática».",
+  "nota": "Lista blanca única para todos los agentes. Cualquier petición a un dominio o ruta que no esté aquí se rechaza y se apunta como aviso. Los robots.txt de cada host se respetan siempre, con una sola excepción: la API de Wikidata (/w/api.php), que Wikimedia ofrece a los programas (API:Etiquette); la excepción está fijada en agentes/comun/red.mjs. No se leen páginas de precios ni de planes: solo feeds oficiales, APIs y rankings públicos. Las portadas de las herramientas de «Por temática» se quitaron el 7 dic 2026 (revisión legal de Claude): sus condiciones de uso prohíben robots en toda la web o no se han podido comprobar. El 7 dic 2026 se añade la API de Wikidata (datos CC0) para saber qué hace cada herramienta de «Por temática». El 7 dic 2026 (noche, revisión legal de Claude, punto 5) se quitan los RSS de TechCrunch, The Verge y Ars Technica: las condiciones de TechCrunch prohíben robots para vigilar o sacar datos y sus RSS son solo para lectores de noticias; Condé Nast (Ars Technica) prohíbe usar su contenido con IA; las de Vox Media (The Verge) no se pudieron leer. Se quita también la ruta interna /api/frontend/** de OpenRouter (no se usa; solo la API oficial /api/v1/**).",
   "destinos": [
     {
       "host": "huggingface.co",
@@ -27,7 +27,6 @@
       "host": "openrouter.ai",
       "motivo": "OpenRouter Data API: ranking público de modelos (CC BY 4.0).",
       "rutas": [
-        "/api/frontend/v1/public/stats/rankings/**",
         "/api/v1/**"
       ]
     },
@@ -95,21 +94,6 @@
       "host": "qwenlm.github.io",
       "motivo": "RSS/Atom oficial del blog de Qwen (hecho para programas). Solo el feed, no páginas.",
       "rutas": ["/blog/index.xml", "/blog/feed.xml"]
-    },
-    {
-      "host": "techcrunch.com",
-      "motivo": "RSS público de la sección de IA de TechCrunch. Solo se usa título y enlace para proponer candidatas; nunca se abre ni se copia el artículo.",
-      "rutas": ["/category/artificial-intelligence/feed/"]
-    },
-    {
-      "host": "theverge.com",
-      "motivo": "RSS público de la sección de IA de The Verge. Solo se usa título y enlace para proponer candidatas; nunca se abre ni se copia el artículo.",
-      "rutas": ["/rss/ai-artificial-intelligence/index.xml"]
-    },
-    {
-      "host": "feeds.arstechnica.com",
-      "motivo": "RSS público de Technology Lab de Ars Technica. Solo se usa título y enlace para proponer candidatas; nunca se abre ni se copia el artículo.",
-      "rutas": ["/arstechnica/technology-lab"]
     },
     {
       "host": "raw.githubusercontent.com",

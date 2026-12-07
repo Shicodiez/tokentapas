@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "actualizado": "2026-12-04",
-  "nota": "Fuentes del Despensero. De la prensa y de Hacker News solo se usa el título y el enlace (nunca el texto del artículo). Desde el 7 dic 2026 «qué hace» cada herramienta sale de Wikidata (API oficial, datos CC0) y la web de la herramienta no se abre nunca. Se usa la lista blanca de agentes/comun/dominios-permitidos.json. No se leen páginas de precios ni de planes.",
+  "actualizado": "2026-12-07",
+  "nota": "Fuentes del Despensero. De los RSS oficiales y de Hacker News solo se usa el título y el enlace (nunca el texto del artículo). Desde el 7 dic 2026 «qué hace» cada herramienta sale de Wikidata (API oficial, datos CC0) y la web de la herramienta no se abre nunca. Se usa la lista blanca de agentes/comun/dominios-permitidos.json. No se leen páginas de precios ni de planes. El 7 dic 2026 se quitan los RSS de prensa (TechCrunch, The Verge, Ars Technica) por sus condiciones de uso.",
   "descubrimiento": {
     "hn": {
       "habilitado": true,
@@ -17,27 +17,6 @@
       "nota": "API pública de Hacker News (hn.algolia.com). Solo se leen título y enlace; los comentarios no se usan. Un enlace de HN suele apuntar a la web oficial de la herramienta; su ficha se busca luego en Wikidata."
     },
     "rss": [
-      {
-        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "host": "techcrunch.com",
-        "nombre": "TechCrunch · Inteligencia artificial (RSS)",
-        "motivo": "RSS público de una sección de tecnología. Solo se usa el título y el enlace para proponer candidatas; nunca se copia ni se abre el artículo.",
-        "condiciones": "Feed pensado para lectores y agregadores. robots.txt permite el acceso con el robot TokenTapas (el grupo * solo bloquea /wp-admin/, /wp-json/, /search/ y parámetros de búsqueda). Se respeta en cada pasada."
-      },
-      {
-        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-        "host": "www.theverge.com",
-        "nombre": "The Verge · Inteligencia artificial (RSS)",
-        "motivo": "RSS público de una sección de tecnología. Solo se usa el título y el enlace; nunca se copia ni se abre el artículo.",
-        "condiciones": "Feed público. robots.txt no bloquea al robot TokenTapas (el grupo * no prohíbe estas rutas). Se respeta en cada pasada."
-      },
-      {
-        "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
-        "host": "feeds.arstechnica.com",
-        "nombre": "Ars Technica · Technology Lab (RSS)",
-        "motivo": "RSS público de una sección de tecnología. Solo se usa el título y el enlace; nunca se copia ni se abre el artículo.",
-        "condiciones": "Feed público. robots.txt no bloquea al robot TokenTapas. Se respeta en cada pasada."
-      },
       {
         "url": "https://openai.com/news/rss.xml",
         "host": "openai.com",
