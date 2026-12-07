@@ -24,6 +24,10 @@ const RE_PROMPTS = /\bprompts?\b/i;
 const DESCARTES = [
   // Técnicos o de programadores
   /\b(?:python|javascript|typescript|java|c\+\+|c#|sql|html|css|react|node\.?js|api|sdk|docker|kubernetes|linux|bash|regex|matlab|compilador|programaci[oó]n|programador|programmer|desarrollador|desarrolladora|developer|software|c[oó]digo|code|coding|script|algoritmo|algorithm|base de datos|database|servidor|server|backend|frontend|devops|git|github|machine learning|neural network|data science|agents?|spawn|workflow|automation|automatizaci[oó]n)\b/i,
+  // Formatos de programador, planos y oficios técnicos
+  /\b(?:yaml|yml|json|xml|graphql|schema|output_format|output_schema|frontmatter|prompt seed|system prompt|electrical drawing|schematic|plc|i\/o|io list|function block|fbd|structured text|rack\/slot|wire-break|analog scaling|controls? (?:technician|engineer))\b/im,
+  /(?:^|\n)\s*---\s*(?:\n|$)/m,
+  /(?:^|\n)\s*(?:role|task|goal|inputs|ask_first|rules|output|output_format|format)\s*:/im,
   // Médico, abogado o asesor financiero
   /\b(?:m[eé]dico|doctor|diagn[oó]stico|receta|medicamento|s[ií]ntoma|enfermedad|abogad[oa]|demanda|contrato legal|asesor[ií]a legal|notario|financier[oa]|inversi[oó]n|acciones|bolsa|hipoteca|impuestos|declaraci[oó]n de la renta|pensi[oó]n|seguro de vida)\b/i,
   // Imitar a personas reales
@@ -34,6 +38,22 @@ const DESCARTES = [
 
 const RE_PISTA_UTIL =
   /\b(?:escribir|redactar|correo|email|carta|curr[ií]culum|CV|estudiar|aprender|explicar|resumir|organizar|planificar|trabajo|proyecto|idea|brainstorm|creativ|traducir|idioma|entrevista|reuni[oó]n|apuntes|ensayo|blog|historia|cuento|poema|gu[ií]on|presentaci[oó]n|viaje|receta|dieta|ejercicio|h[aá]bito|rutina|debate|argumentar|negociar|ventas|atenci[oó]n al cliente|productividad|estudio|tarea|deberes|universidad|clase|profesor|alumno|write|letter|study|learn|explain|summari[sz]e|organi[sz]e|plan|project|idea|translate|language|interview|meeting|notes|essay|story|poem|presentation|travel|recipe|diet|exercise|habit|routine|debate|argue|negotiate|sales|customer|productivity|homework|university|class|teacher|student)\b/i;
+
+const RE_IMAGEN =
+  /\b(?:image prompt|generate an image|image generation|photoreal|photo(?:graph|graphs|graphy)?|landscape 16:9|wide landscape|tilt-shift|camera|composition|lighting|shots?|lens|render|artwork|illustration|portrait|imagen|fotorrealista|fotograf[ií]a|encuadre|c[aá]mara|iluminaci[oó]n|retrato|ilustraci[oó]n|panor[aá]mico)\b/i;
+
+export function esPromptDeImagen({ act, prompt } = {}) {
+  return RE_IMAGEN.test(`${act ?? ''}\n${prompt ?? ''}`);
+}
+
+export function permiteOtroDeImagen(publicados) {
+  const lista = Array.isArray(publicados) ? publicados : [];
+  const total = lista.length;
+  const imagenes = lista.filter((p) =>
+    esPromptDeImagen({ act: p?.nombre_original, prompt: p?.prompt }),
+  ).length;
+  return imagenes * 3 + 2 <= total;
+}
 
 function limpiar(valor, max = 400) {
   if (typeof valor !== 'string') return null;

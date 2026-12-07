@@ -22,6 +22,8 @@ import { generarGuias } from './lib/guias.mjs';
 import { candidatoUtil, ordenarCandidatos } from './lib/ranking.mjs';
 import { ejecutarTrucos } from './lib/trucos.mjs';
 import { ejecutarTrucosGente } from './lib/trucos-gente.mjs';
+import { ejecutarMontajes } from './lib/montajes.mjs';
+import { ejecutarComplementos } from './lib/complementos.mjs';
 import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
 import {
   anadirUsada,
@@ -75,6 +77,8 @@ const maxBruto = Number.parseInt(valorArg('max') ?? process.env.REDACTOR_MAX ?? 
 const maxDiario = Number.isFinite(maxBruto) ? Math.max(0, Math.min(3, maxBruto)) : 3;
 const sinTrucos = args.includes('--sin-trucos') || process.env.REDACTOR_SIN_TRUCOS === '1';
 const sinTrucosGente = args.includes('--sin-trucos-gente') || process.env.REDACTOR_SIN_TRUCOS_GENTE === '1';
+const sinMontajes = args.includes('--sin-montajes') || process.env.REDACTOR_SIN_MONTAJES === '1';
+const sinComplementos = args.includes('--sin-complementos') || process.env.REDACTOR_SIN_COMPLEMENTOS === '1';
 const trucosSolo = (valorArg('trucos-solo') ?? process.env.REDACTOR_TRUCOS_SOLO ?? solo ?? '').trim();
 const trucoUrl = (valorArg('truco-url') ?? process.env.REDACTOR_TRUCO_URL ?? '').trim() || null;
 const trucoIa = (valorArg('truco-ia') ?? process.env.REDACTOR_TRUCO_IA ?? '').trim() || null;
@@ -129,6 +133,8 @@ function registroBase(hoy) {
     descartados: [],
     trucos: null,
     trucos_gente: null,
+    montajes: null,
+    complementos: null,
     guias: null,
     avisos: [],
     snapshot: { anterior: null, guardado: false, fecha: hoy },
@@ -221,6 +227,56 @@ function aplicarTrucos(registro, resultado) {
 async function correrTrucosGente({ hoy }) {
   if (sinTrucosGente) return null;
   return ejecutarTrucosGente({ raiz: RAIZ, hoy });
+}
+
+async function correrMontajes({ hoy }) {
+  if (sinMontajes) return null;
+  try {
+    return await ejecutarMontajes({ raiz: RAIZ, hoy });
+  } catch (error) {
+    return {
+      registro: { avisos: [`Lo que monta la gente no ha terminado: ${error.message}`], estado: 'fallo' },
+      estado: 'fallo',
+      texto: 'Lo que monta la gente no ha terminado.',
+    };
+  }
+}
+
+async function correrComplementos({ hoy }) {
+  if (sinComplementos) return null;
+  try {
+    return await ejecutarComplementos({ raiz: RAIZ, hoy });
+  } catch (error) {
+    return {
+      registro: { avisos: [`Complementos no ha terminado: ${error.message}`], estado: 'fallo' },
+      estado: 'fallo',
+      texto: 'Complementos no ha terminado.',
+    };
+  }
+}
+
+function avisosDeParte(resultado, defecto) {
+  if (!resultado?.avisoControl) return [];
+  return [{
+    fecha: fechaHoraMadrid(),
+    nivel: resultado.avisoControl.nivel ?? 'ojo',
+    texto: resultado.avisoControl.texto,
+    slug: null,
+    tipo: resultado.avisoControl.tipo ?? defecto,
+    confirmado: false,
+    fuente: resultado.avisoControl.fuente ?? null,
+    cita: null,
+  }];
+}
+
+function aplicarParte(registro, campo, resultado, defecto) {
+  if (!resultado) return [];
+  registro[campo] = resultado.registro;
+  for (const aviso of resultado.registro?.avisos ?? []) {
+    if (typeof aviso === 'string') registro.avisos.push(aviso);
+  }
+  if (resultado.texto) registro.resumen = `${registro.resumen} ${resultado.texto}`.trim();
+  return avisosDeParte(resultado, defecto);
 }
 
 function aplicarTrucosGente(registro, resultado) {
@@ -323,6 +379,10 @@ async function main() {
     aplicarTrucos(registro, trucos);
     const trucosGente = await correrTrucosGente({ hoy });
     const avisosGente = aplicarTrucosGente(registro, trucosGente);
+    const montajes = await correrMontajes({ hoy });
+    const avisosMontajes = aplicarParte(registro, 'montajes', montajes, 'montajes');
+    const complementos = await correrComplementos({ hoy });
+    const avisosComplementos = aplicarParte(registro, 'complementos', complementos, 'complementos');
     try {
       registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
     } catch (error) {
@@ -331,7 +391,12 @@ async function main() {
     registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
     await escribirJson(FICHERO_REGISTRO, registro);
     if (actualizarPanel) {
-      await actualizarControl(registro.resumen, registro.estado, [...(trucos?.avisosControl ?? []), ...avisosGente]);
+      await actualizarControl(registro.resumen, registro.estado, [
+        ...(trucos?.avisosControl ?? []),
+        ...avisosGente,
+        ...avisosMontajes,
+        ...avisosComplementos,
+      ]);
     }
     console.log(`[redactor] ${registro.resumen}`);
     return registro.estado === 'ok' ? 0 : 1;
@@ -496,6 +561,10 @@ async function main() {
   const trucos = await correrTrucos({ hoy, ias, fuentes });
   const trucosGente = await correrTrucosGente({ hoy });
   const avisosGente = aplicarTrucosGente(registro, trucosGente);
+  const montajes = await correrMontajes({ hoy });
+  const avisosMontajes = aplicarParte(registro, 'montajes', montajes, 'montajes');
+  const complementos = await correrComplementos({ hoy });
+  const avisosComplementos = aplicarParte(registro, 'complementos', complementos, 'complementos');
   try {
     registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
   } catch (error) {
@@ -532,7 +601,12 @@ async function main() {
 
   await escribirJson(FICHERO_REGISTRO, registro);
   if (actualizarPanel) {
-    await actualizarControl(registro.resumen, registro.estado, [...(trucos?.avisosControl ?? []), ...avisosGente]);
+    await actualizarControl(registro.resumen, registro.estado, [
+      ...(trucos?.avisosControl ?? []),
+      ...avisosGente,
+      ...avisosMontajes,
+      ...avisosComplementos,
+    ]);
   }
 
   console.log(`[redactor] ${registro.resumen} (${registro.duracion_seg} s)`);

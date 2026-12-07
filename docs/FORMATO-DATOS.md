@@ -330,10 +330,68 @@ Un array con los trucos publicados, del más nuevo al más viejo. Máximo 30 a l
 - `url_original`: el archivo `prompts.csv` del repositorio (todos los prompts están ahí).
 - `licencia`: siempre `"dominio público (CC0 1.0 Universal)"`.
 - Cada pasada se vuelve a comprobar en el README del repositorio que los prompts siguen siendo CC0. Si cambia o no se puede leer, **no se publica nada** y se avisa.
-- Se descartan los prompts técnicos o de programadores, los de médico, abogado o asesor financiero, los que imitan a personas reales, el contenido sexual o violento, los que buscan saltarse normas y los que no se entienden fuera de su contexto.
+- Se descartan los prompts técnicos o de programadores (también los escritos en YAML, JSON, código, «I/O», planos eléctricos, PLC o formatos con `role:` / `task:` / `output_schema`), los de médico, abogado o asesor financiero, los que imitan a personas reales, el contenido sexual o violento, los que buscan saltarse normas y los que no se entienden fuera de su contexto.
+- **Reparto de temas:** como mucho **1 de cada 3** trucos publicados puede ser de imagen (prompts de generar fotos, ilustraciones o escenas). El resto tiene que servir para tareas de texto del día a día: escribir, resumir, organizarse, aprender o decidir. El código comprueba el reparto con la lista de publicados y, si toca uno de texto, descarta los de imagen en esa pasada.
 - El título, el «para qué», el «cómo se usa» y el prompt pasan por el filtro «sin pago».
 - Flujo: Redactor → `agentes/borradores/trucos-gente/propuesta.json` → Revisor → `agentes/revisor/estado/trucos-gente.json` → Publicador → `data/trucos-gente.json`.
-- Los usados se guardan en `agentes/redactor/estado/trucos-gente-usados.json` para no repetir.
+- Los usados se guardan en `agentes/redactor/estado/trucos-gente-usados.json` para no repetir. Cada entrada lleva `estado`: `propuesto` (esperando al Revisor), `aprobado` (aprobado, esperando al Publicador), `publicado` o `rechazado` (con `motivo`). La propuesta que se está revisando **no cuenta como repetida de sí misma**: solo cuentan los demás `usados` y todo lo publicado.
+- **Aviso del Vigilante:** si pasan **3 días seguidos** sin publicar nada en «Trucos de la gente», «Lo que monta la gente» ni «Complementos», avisa con nivel `ojo`.
+
+## 16. `data/montajes.json` — «Lo que monta la gente»
+Un array con los proyectos publicados, del más nuevo al más viejo. Máximo **30** a la vez (sale el más viejo). Fuente: **API de Hacker News**, solo publicaciones «Show HN» de los últimos **14 días** con al menos **20 puntos**. No se usan los comentarios ni se publica el nombre de usuario del autor.
+```json
+[
+  {
+    "fecha": "2026-12-08",
+    "titulo": "Un asistente que ordena las fotos del móvil por temas",
+    "que_es": "…",
+    "por_que_mola": "…",
+    "idea_para_ti": "…",
+    "hilo_hn": "https://news.ycombinator.com/item?id=123",
+    "repo": "https://github.com/usuario/proyecto",
+    "puntos_hn": 120,
+    "fecha_hn": "2026-12-06",
+    "fuente": "Hacker News (Show HN)"
+  }
+]
+```
+- `titulo`: 10-90 caracteres, qué es, en castellano.
+- `que_es`: una frase de 8-35 palabras. `por_que_mola`: 8-35 palabras. `idea_para_ti`: 8-40 palabras, con una idea que el lector pueda copiar con su IA de siempre.
+- `hilo_hn`: enlace al hilo de Hacker News. `repo`: solo si el enlace original era un repositorio de `github.com` comprobado (existe y no está archivado); si no, `null`. No se guarda ningún otro enlace al proyecto.
+- `puntos_hn` y `fecha_hn` son los del momento de elegirlo. `fuente` siempre `"Hacker News (Show HN)"`.
+- **Descartes:** cripto, trading, apuestas, contenido adulto, consejos médicos, legales o de dinero, espiar o vigilar a personas, robots para spam, saltarse normas o límites, imitar a personas reales y herramientas de ataque o «hacking». También los que solo entiende un programador (librerías, SDK, infraestructura, frameworks, «API for developers»).
+- **Comprobaciones de código:** ninguna secuencia de **8 o más palabras seguidas** igual al texto original; filtro «sin pago»; filtro de países; sin cifras de dinero; sin promesas de ganar dinero. No se abre ninguna web del proyecto salvo `api.github.com` cuando el enlace es un repositorio.
+- **Ritmo:** como mucho **1 al día**. El Redactor deja la propuesta en `agentes/borradores/montajes/propuesta.json`; el Revisor la comprueba (código + segunda opinión de DeepSeek, que solo puede rechazar); el Publicador la pasa a `data/montajes.json`.
+- Los usados se guardan en `agentes/redactor/estado/montajes-usados.json` con `estado` (`propuesto`, `aprobado`, `publicado`, `rechazado`) para no repetir ni el mismo hilo ni el mismo enlace. La propuesta en revisión no cuenta como repetida de sí misma.
+
+## 17. `data/complementos.json` — «Complementos»
+Un array con las extensiones y programas pequeños publicados, del más nuevo al más viejo. Máximo **40** a la vez. Fuente: **API de GitHub** (búsqueda de repositorios + ficha + README + licencia). Nada de tiendas de extensiones ni otras webs.
+```json
+[
+  {
+    "fecha": "2026-12-08",
+    "nombre": "…",
+    "donde": "navegador",
+    "que_hace": "…",
+    "para_quien": "…",
+    "ojo": "…",
+    "repo": "https://github.com/usuario/proyecto",
+    "licencia": "MIT",
+    "estrellas": 1520,
+    "ultimo_cambio": "2026-12-01",
+    "comprobado": "2026-12-08",
+    "fuente": "GitHub"
+  }
+]
+```
+- `nombre`: el nombre del proyecto tal cual. `donde`: uno de `navegador`, `vscode`, `obsidian`, `movil`, `ordenador`, `otro`.
+- `que_hace`: 8-35 palabras. `para_quien`: 4-20 palabras. `ojo`: 6-30 palabras con la precaución que toque (permisos, instalación a mano, modelo en tu ordenador…).
+- **Cómo se elige (código):** búsquedas por temas configurables en `agentes/redactor/complementos/fuentes.json`; al menos **200 estrellas**, cambios en los últimos **90 días**, **no archivado** y **licencia libre** comprobada en la API (MIT, Apache-2.0, BSD, GPL, LGPL, MPL, ISC). Sin licencia no entra.
+- **Solo si funciona sin clave de API**, o si admite modelos en tu propio ordenador (Ollama, LM Studio…). Si el README pide sí o sí una clave o una cuenta para usarlo, no entra.
+- **Descartes:** los mismos de «Lo que monta la gente» y además los que dicen saltarse los límites de una IA, usar sus webs «sin cuenta» o «gratis sin límite», robar o leer las sesiones del navegador, y los de las 10 compañías de la carta (esta sección es de la gente, no oficial).
+- **Comprobaciones de código:** mismas que en el apartado 16 (8 palabras, sin pago, países, sin cifras de dinero ni promesas), aplicadas a los textos escritos; el README solo se usa para entender el proyecto.
+- **Ritmo:** como mucho **1 nuevo al día**. **Repaso cada 30 días**: si el repositorio desaparece, se archiva, cambia a una licencia no libre o lleva más de **180 días** sin cambios, se quita y se apunta en el registro del Publicador.
+- **Flujo:** Redactor → `agentes/borradores/complementos/propuesta.json` → Revisor → `agentes/revisor/estado/complementos.json` → Publicador → `data/complementos.json`. Usados en `agentes/redactor/estado/complementos-usados.json`, con los mismos estados que en el apartado 16.
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).

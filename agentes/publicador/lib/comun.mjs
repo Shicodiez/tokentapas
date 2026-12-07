@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -75,6 +75,10 @@ export async function escribirTexto(ruta, texto) {
 
 export async function escribirJson(ruta, valor) {
   await escribirTexto(ruta, `${JSON.stringify(valor, null, 2)}\n`);
+}
+
+export async function borrar(ruta) {
+  await unlink(ruta).catch(() => {});
 }
 
 export async function listarJson(dir) {

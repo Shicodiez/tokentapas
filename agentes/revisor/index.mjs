@@ -17,6 +17,8 @@ import { parsearBorrador, revisarBorrador } from './lib/revisar.mjs';
 import { revisarGuia } from './lib/guias.mjs';
 import { avisosDeTematicas, revisarTematicasArchivo } from './lib/tematicas.mjs';
 import { avisosDeTrucosGente, revisarTrucosGenteArchivo } from './lib/trucos-gente.mjs';
+import { avisosDeMontajes, revisarMontajesArchivo } from './lib/montajes.mjs';
+import { avisosDeComplementos, revisarComplementosArchivo } from './lib/complementos.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -94,6 +96,8 @@ function registroBase(hoy, solo) {
     guias_rechazadas: 0,
     tematicas: null,
     trucos_gente: null,
+    montajes: null,
+    complementos: null,
     instrucciones: 0,
     segunda_opinion: { disponibles: 0, rechazos: 0, no_disponible: 0 },
     resumen: '',
@@ -173,6 +177,9 @@ async function main() {
   }
 
   const hoy = hoyMadrid();
+  const args = process.argv.slice(2);
+  const sinMontajes = args.includes('--sin-montajes') || process.env.REVISOR_SIN_MONTAJES === '1';
+  const sinComplementos = args.includes('--sin-complementos') || process.env.REVISOR_SIN_COMPLEMENTOS === '1';
   const solo = (process.env.REVISOR_SOLO ?? process.env.IA_SOLO ?? '').trim();
   const fuentesExplorador = (await leerJson(FICHERO_FUENTES_EXPLORADOR, {})) ?? {};
   const fuentesRedactor = (await leerJson(FICHERO_FUENTES_REDACTOR, {})) ?? {};
@@ -368,6 +375,42 @@ async function main() {
     : null;
   avisosExtra.push(...avisosDeTrucosGente(trucosGenteRev, fechaHoraMadrid()));
 
+  let montajesRev = null;
+  if (!sinMontajes) {
+    try {
+      montajesRev = await revisarMontajesArchivo({ raiz: RAIZ, hoy });
+    } catch (error) {
+      montajesRev = { estado: 'rechazado', motivos: [`error inesperado al revisar Lo que monta la gente: ${error.message}`] };
+    }
+  }
+  registro.montajes = montajesRev
+    ? {
+        estado: montajesRev.estado,
+        saltado: montajesRev.saltado === true,
+        motivos: montajesRev.motivos ?? [],
+        comprobacion: montajesRev.comprobacion ?? null,
+      }
+    : null;
+  avisosExtra.push(...avisosDeMontajes(montajesRev, fechaHoraMadrid()));
+
+  let complementosRev = null;
+  if (!sinComplementos) {
+    try {
+      complementosRev = await revisarComplementosArchivo({ raiz: RAIZ, hoy });
+    } catch (error) {
+      complementosRev = { estado: 'rechazado', motivos: [`error inesperado al revisar Complementos: ${error.message}`] };
+    }
+  }
+  registro.complementos = complementosRev
+    ? {
+        estado: complementosRev.estado,
+        saltado: complementosRev.saltado === true,
+        motivos: complementosRev.motivos ?? [],
+        comprobacion: complementosRev.comprobacion ?? null,
+      }
+    : null;
+  avisosExtra.push(...avisosDeComplementos(complementosRev, fechaHoraMadrid()));
+
   if (registro.revisados.length === 0) {
     registro.resumen = pendientes.length === 0
       ? (registro.guias_revisadas > 0
@@ -388,6 +431,12 @@ async function main() {
   }
   if (trucosGenteRev && trucosGenteRev.estado !== 'sin-propuesta' && trucosGenteRev.saltado !== true) {
     extras.push(`Trucos de la gente: ${trucosGenteRev.estado}`);
+  }
+  if (montajesRev && montajesRev.estado !== 'sin-propuesta' && montajesRev.saltado !== true) {
+    extras.push(`Lo que monta la gente: ${montajesRev.estado}`);
+  }
+  if (complementosRev && complementosRev.estado !== 'sin-propuesta' && complementosRev.saltado !== true) {
+    extras.push(`Complementos: ${complementosRev.estado}`);
   }
   if (extras.length > 0) registro.resumen = `${registro.resumen} ${extras.join('. ')}.`.trim();
 

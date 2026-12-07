@@ -64,6 +64,27 @@ async function segundaOpinion({ original, truco, preguntarImpl }) {
   }
 }
 
+async function marcarUsado(rutaUsados, original, { estado, motivo, hoy }) {
+  const datos = await leerJson(rutaUsados, null);
+  if (!datos || !Array.isArray(datos.usados)) return;
+  const actN = normalizarTexto(original?.act);
+  const promptN = normalizarPrompt(original?.prompt);
+  if (!actN || !promptN) return;
+  let tocado = false;
+  for (const u of datos.usados) {
+    if (normalizarTexto(u?.act) === actN && normalizarPrompt(u?.prompt) === promptN) {
+      u.estado = estado;
+      u.revisado = hoy;
+      if (motivo) u.motivo = String(motivo).slice(0, 300);
+      tocado = true;
+    }
+  }
+  if (tocado) {
+    datos.actualizado = new Date().toISOString();
+    await escribirJson(rutaUsados, datos);
+  }
+}
+
 export async function revisarTrucosGenteArchivo({
   raiz,
   hoy,
@@ -131,10 +152,16 @@ export async function revisarTrucosGenteArchivo({
         const claves = new Set();
         for (const p of Array.isArray(publicados) ? publicados : []) {
           claves.add(claveTrucoGente(p));
-          claves.add(`prompt:${normalizarPrompt(p?.original?.prompt ?? '')}`);
+          claves.add(`prompt:${normalizarPrompt(p?.original?.prompt ?? p?.prompt ?? '')}`);
         }
+        const actPropuesta = normalizarTexto(propuesta?.original?.act);
+        const promptPropuesta = normalizarPrompt(propuesta?.original?.prompt);
         for (const u of Array.isArray(usados?.usados) ? usados.usados : []) {
-          if (u?.act && u?.prompt) claves.add(`prompt:${normalizarPrompt(u.prompt)}`);
+          if (!u?.act || !u?.prompt) continue;
+          const esLaPropuesta =
+            normalizarTexto(u.act) === actPropuesta && normalizarPrompt(u.prompt) === promptPropuesta;
+          if (esLaPropuesta) continue;
+          claves.add(`prompt:${normalizarPrompt(u.prompt)}`);
         }
         const claveNueva = claveTrucoGente(validado.truco);
         const repetida =
@@ -170,6 +197,11 @@ export async function revisarTrucosGenteArchivo({
     fuente: CSV_WEB,
   };
   await escribirJson(rutaEstado, revision);
+  await marcarUsado(rutaUsados, propuesta.original ?? {}, {
+    estado,
+    motivo: estado === 'rechazado' ? revision.motivos.join('; ') : null,
+    hoy,
+  });
   return { ...revision, saltado: false };
 }
 

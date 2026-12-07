@@ -12,9 +12,11 @@ import {
   elegirCandidato,
   comprobarLicencia,
   construirUsuarioTrucosGente,
+  esPromptDeImagen,
   leerPrompts,
   motivoDescarte,
   normalizarPrompt,
+  permiteOtroDeImagen,
   validarTraduccion,
 } from '../../comun/prompts-chat.mjs';
 import { normalizarTexto } from '../../comun/util.mjs';
@@ -158,8 +160,12 @@ export async function ejecutarTrucosGente({
     }
   }
 
+  const puedeImagen = permiteOtroDeImagen(publicados);
   const aptos = prompts.filas.filter(
-    (f) => !vistos.has(`${normalizarTexto(f.act)}|${normalizarPrompt(f.prompt)}`) && !motivoDescarte(f),
+    (f) =>
+      !vistos.has(`${normalizarTexto(f.act)}|${normalizarPrompt(f.prompt)}`) &&
+      !motivoDescarte(f) &&
+      (puedeImagen || !esPromptDeImagen(f)),
   );
   if (aptos.length === 0) {
     registro.avisos.push('No quedan prompts aptos que no se hayan usado.');
@@ -176,7 +182,7 @@ export async function ejecutarTrucosGente({
     if (!resultado.ok) {
       const motivo = resultado.motivo ?? (resultado.errores ?? []).join('; ') ?? 'sin traducción';
       registro.descartados.push({ act: original.act, motivo });
-      estado.rechazados.push({ act: original.act, prompt: original.prompt, motivo, fecha: hoy });
+      estado.rechazados.push({ act: original.act, prompt: original.prompt, motivo, fecha: hoy, estado: 'rechazado' });
       if (resultado.transitorio) {
         registro.estado = 'fallo';
         break;

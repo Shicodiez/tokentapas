@@ -70,6 +70,16 @@ async function ultimoTruco() {
   return ultima;
 }
 
+async function ultimaFechaDe(fichero) {
+  const datos = await leerJson(fichero, []);
+  if (!Array.isArray(datos)) return null;
+  let ultima = null;
+  for (const item of datos) {
+    if (esFecha(item?.fecha) && (!ultima || item.fecha > ultima)) ultima = item.fecha;
+  }
+  return ultima;
+}
+
 async function textosDeWeb() {
   const textos = [];
   const anadir = (origen, campo, valor) => {
@@ -134,6 +144,21 @@ async function textosDeWeb() {
     anadir(`truco de la gente ${truco.titulo}`, 'titulo', truco.titulo);
     anadir(`truco de la gente ${truco.titulo}`, 'para_que', truco.para_que);
     anadir(`truco de la gente ${truco.titulo}`, 'como_usarlo', truco.como_usarlo);
+  }
+
+  const montajes = await leerJson(path.join(RAIZ, 'data', 'montajes.json'), []);
+  for (const montaje of Array.isArray(montajes) ? montajes : []) {
+    anadir(`montaje ${montaje.titulo}`, 'titulo', montaje.titulo);
+    anadir(`montaje ${montaje.titulo}`, 'que_es', montaje.que_es);
+    anadir(`montaje ${montaje.titulo}`, 'por_que_mola', montaje.por_que_mola);
+    anadir(`montaje ${montaje.titulo}`, 'idea_para_ti', montaje.idea_para_ti);
+  }
+
+  const complementos = await leerJson(path.join(RAIZ, 'data', 'complementos.json'), []);
+  for (const complemento of Array.isArray(complementos) ? complementos : []) {
+    anadir(`complemento ${complemento.nombre}`, 'que_hace', complemento.que_hace);
+    anadir(`complemento ${complemento.nombre}`, 'para_quien', complemento.para_quien);
+    anadir(`complemento ${complemento.nombre}`, 'ojo', complemento.ojo);
   }
 
   return textos;
@@ -309,6 +334,27 @@ async function main() {
     const dias = diasEntre(ultimaPublicacion, hoy);
     if (dias !== null && dias >= 4) {
       avisos.push(aviso('info', `Hace ${dias} días que no se publica ninguna novedad ni truco.`, 'sistema', 'sin-publicar'));
+    }
+  }
+
+  // Cada sección por separado. Si aún no ha publicado nada, se cuenta desde que
+  // empezó a funcionar (8 dic 2026, cuando se arregló «Trucos de la gente»).
+  const INICIO_CUECE = '2026-12-08';
+  const secciones = [
+    ['Trucos de la gente', 'trucos-gente.json'],
+    ['Lo que monta la gente', 'montajes.json'],
+    ['Complementos', 'complementos.json'],
+  ];
+  for (const [nombre, archivo] of secciones) {
+    const ultima = (await ultimaFechaDe(path.join(RAIZ, 'data', archivo))) ?? INICIO_CUECE;
+    const dias = diasEntre(ultima, hoy);
+    if (dias !== null && dias >= 3) {
+      avisos.push(aviso(
+        'urgente',
+        `Hace ${dias} días que no se publica nada en «${nombre}».`,
+        'sistema',
+        'sin-publicar',
+      ));
     }
   }
 
