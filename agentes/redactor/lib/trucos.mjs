@@ -8,6 +8,7 @@ import { pedir } from '../../comun/red.mjs';
 import { parsearFeed, textoDeItem } from '../../comun/rss.mjs';
 import { feedsDe } from './fuentes.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { paisMencionado } from '../../comun/paises.mjs';
 import {
   claveURL,
   contarPalabras,
@@ -26,11 +27,18 @@ import { configDe, hostsDe } from './fuentes.mjs';
 export const CATEGORIAS = ['Skills', 'GPTs', 'Gems', 'GitHub', 'Agentes', 'Proyectos', 'Conectores', 'Otro'];
 export const DIFICULTADES = ['Fácil', 'Medio', 'Avanzado'];
 
-const MAX_TRUCOS = 30;
 const MAX_INTENTOS = 10;
 const MAX_DESCUBIERTOS = 6;
 const MAX_CITA_PALABRAS = 25;
 const MIN_CITA_PALABRAS = 4;
+
+const MIN_PASOS = 3;
+const MAX_PASOS = 7;
+const MIN_PASO = 15;
+const MAX_PASO = 260;
+const MIN_NECESITA = 10;
+const MAX_NECESITA = 200;
+const MAX_NECESITAS = 4;
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
@@ -42,6 +50,10 @@ const RE_PROHIBIDA =
   /(?:\/privacy|\/terms|\/legal|\/cookies|\/login|\/signin|\/sign-in|\/signup|\/sign-up|\/register|\/careers|\/jobs|\/contact|\/status|\/sitemap|\/rss|\/feed|\/download|\/account|\/billing|\/checkout|\/cart|\/search|\/issues?|\/pulls?|\/discussions?|\/actions|\/settings|\/network|\/commits?|\/releases)/i;
 const RE_PISTA_ENLACE =
   /(?:c[oó]mo|gu[ií]a|tutorial|truco|consejo|tips?|how to|guide|steps?|pasos|create|crear|use|usar|using|project|proyecto|gem|skill|agent|agente|connector|conector|personal|learn|aprende)/i;
+const RE_HTML_MARKDOWN =
+  /!\[|<img\b|<[a-z][^>]*>|\[[^\]]+\]\([^)]*\)|`|^\s*#{1,6}\s|\*\*|__|~~/i;
+const RE_NUMERADO = /^\s*(?:[-*•+]|\d+[.)])\s+/;
+const RE_DOMINIO = /\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b/gi;
 
 const canonico = (lista, valor) => lista.find((x) => normalizarTexto(x) === normalizarTexto(valor)) ?? null;
 
@@ -142,6 +154,127 @@ function limpiarCampo(valor) {
   return quitarMarkdown(String(valor ?? '')).replace(/\s+/g, ' ').trim();
 }
 
+function erroresFormatoLista(valor, { campo, minimo, maximo, maxItems, minItems }) {
+  const errores = [];
+  if (valor === undefined || valor === null) return errores;
+  if (!Array.isArray(valor)) {
+    errores.push(`${campo} tiene que ser una lista de textos`);
+    return errores;
+  }
+  if (minItems !== undefined && valor.length < minItems) {
+    errores.push(`${campo} tiene que tener al menos ${minItems} elementos`);
+  }
+  if (maxItems !== undefined && valor.length > maxItems) {
+    errores.push(`${campo} no puede tener más de ${maxItems} elementos`);
+  }
+  valor.forEach((item, i) => {
+    const pos = `${campo}[${i}]`;
+    if (typeof item !== 'string') {
+      errores.push(`${pos} no es un texto`);
+      return;
+    }
+    const texto = item.trim();
+    if (texto.length < minimo) errores.push(`${pos} es demasiado corto`);
+    if (texto.length > maximo) errores.push(`${pos} tiene más de ${maximo} caracteres`);
+    if (/\n/.test(item)) errores.push(`${pos} no puede tener saltos de línea`);
+    if (RE_HTML_MARKDOWN.test(texto)) errores.push(`${pos} no puede llevar HTML ni markdown`);
+    if (RE_NUMERADO.test(texto)) errores.push(`${pos} no puede ir numerado ni con viñetas`);
+    const pagos = motivosDePago(texto);
+    if (pagos.length > 0) errores.push(`${pos} habla de dinero o planes («${pagos[0].texto}»)`);
+    const pais = paisMencionado(texto);
+    if (pais) errores.push(`${pos} nombra un país o una región («${pais}»)`);
+  });
+  return errores;
+}
+
+export function erroresPasosYNecesitas(truco) {
+  return [
+    ...erroresFormatoLista(truco?.pasos, {
+      campo: 'pasos',
+      minimo: MIN_PASO,
+      maximo: MAX_PASO,
+      minItems: MIN_PASOS,
+      maxItems: MAX_PASOS,
+    }),
+    ...erroresFormatoLista(truco?.necesitas, {
+      campo: 'necesitas',
+      minimo: MIN_NECESITA,
+      maximo: MAX_NECESITA,
+      minItems: 0,
+      maxItems: MAX_NECESITAS,
+    }),
+  ];
+}
+
+function dominiosEn(texto) {
+  const vistos = new Set();
+  for (const m of String(texto ?? '').matchAll(RE_DOMINIO)) {
+    const dominio = m[0].toLowerCase().replace(/\.$/, '');
+    if (dominio) vistos.add(dominio);
+  }
+  return [...vistos];
+}
+
+function hostDeURL(url) {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function erroresContraPagina(pasos, necesitas, paginaTexto, paginaURL) {
+  const errores = [];
+  const pagina = String(paginaTexto ?? '');
+  const paginaNormal = normalizarTexto(pagina);
+  const numerosPagina = numeros(pagina);
+  const hostOficial = hostDeURL(paginaURL);
+
+  const textos = [
+    ...pasos.map((texto, i) => ({ campo: 'pasos', pos: i + 1, texto })),
+    ...necesitas.map((texto, i) => ({ campo: 'necesitas', pos: i + 1, texto })),
+  ];
+
+  for (const { campo, pos, texto } of textos) {
+    const valor = String(texto);
+    for (const m of valor.matchAll(/«([^»]+)»\s*\(([^)]*)\)/g)) {
+      const original = m[2].trim();
+      if (!original) continue;
+      if (!paginaNormal.includes(normalizarTexto(original))) {
+        errores.push(
+          `en ${campo}[${pos}] el nombre original «${original}» no aparece literalmente en la página oficial`,
+        );
+      }
+    }
+
+    const faltan = [...numeros(valor)].filter((n) => !numerosPagina.has(n));
+    if (faltan.length > 0) {
+      errores.push(`en ${campo}[${pos}] estas cifras no están en la página oficial: ${faltan.join(', ')}`);
+    }
+
+    if (RE_URL.test(valor)) errores.push(`en ${campo}[${pos}] no puede haber enlaces con http`);
+
+    for (const dominio of dominiosEn(valor)) {
+      if (paginaNormal.includes(normalizarTexto(dominio))) continue;
+      const esDeLaPagina =
+        hostOficial &&
+        (dominio === hostOficial ||
+          hostOficial.endsWith(`.${dominio}`) ||
+          dominio.endsWith(`.${hostOficial}`));
+      if (esDeLaPagina) continue;
+      errores.push(`en ${campo}[${pos}] el dominio «${dominio}» no aparece en la página oficial`);
+    }
+  }
+
+  pasos.forEach((paso, i) => {
+    if (copiaDeFuente(paso, pagina, 8)) {
+      errores.push(`el paso ${i + 1} copia un trozo de la página; hay que escribirlo con otras palabras`);
+    }
+  });
+
+  return errores;
+}
+
 export function validarTruco(truco, { hoy, ias, fuentes, nuevo = false } = {}) {
   const errores = [];
   if (!truco || typeof truco !== 'object' || Array.isArray(truco)) return ['el truco no es un objeto'];
@@ -201,13 +334,14 @@ export function validarTruco(truco, { hoy, ias, fuentes, nuevo = false } = {}) {
     }
   }
 
+  errores.push(...erroresPasosYNecesitas(truco));
+
   return errores;
 }
 
 export function validarListaTrucos(lista, contexto = {}) {
   const errores = [];
   if (!Array.isArray(lista)) return ['el archivo de trucos no es una lista'];
-  if (lista.length > MAX_TRUCOS) errores.push(`hay más de ${MAX_TRUCOS} trucos`);
   const titulos = new Set();
   const urls = new Set();
   lista.forEach((truco, i) => {
@@ -246,6 +380,21 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
   const categoria = canonico(CATEGORIAS, salida.categoria);
   const dificultad = canonico(DIFICULTADES, salida.dificultad);
   const cita = String(salida.cita ?? '').replace(/\s+/g, ' ').trim();
+  const pasos = Array.isArray(salida.pasos)
+    ? salida.pasos.map((p) => (typeof p === 'string' ? p.trim() : p))
+    : [];
+  const necesitas =
+    salida.necesitas === undefined || salida.necesitas === null
+      ? []
+      : Array.isArray(salida.necesitas)
+        ? salida.necesitas.map((n) => (typeof n === 'string' ? n.trim() : n))
+        : salida.necesitas;
+  if (salida.pasos !== undefined && !Array.isArray(salida.pasos)) {
+    errores.push('pasos tiene que ser una lista de textos');
+  }
+  if (salida.necesitas !== undefined && salida.necesitas !== null && !Array.isArray(salida.necesitas)) {
+    errores.push('necesitas tiene que ser una lista de textos');
+  }
 
   if (titulo.length < 10) errores.push('el título es demasiado corto');
   if (titulo.length > 100) errores.push('el título tiene más de 100 caracteres');
@@ -258,6 +407,16 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
   if (/\bEspaña\b/i.test(`${titulo} ${texto}`)) errores.push('no se puede usar la palabra "España"');
   if (!categoria) errores.push(`la categoría "${salida.categoria ?? ''}" no es válida`);
   if (!dificultad) errores.push(`la dificultad "${salida.dificultad ?? ''}" no es válida`);
+
+  errores.push(...erroresPasosYNecesitas({ pasos, necesitas }));
+  const listasDeTexto =
+    Array.isArray(pasos) &&
+    pasos.every((p) => typeof p === 'string') &&
+    Array.isArray(necesitas) &&
+    necesitas.every((n) => typeof n === 'string');
+  if (listasDeTexto) {
+    errores.push(...erroresContraPagina(pasos, necesitas, paginaTexto, candidato.url));
+  }
 
   const palabrasCita = contarPalabras(cita);
   if (palabrasCita < MIN_CITA_PALABRAS) errores.push('la cita es demasiado corta');
@@ -287,6 +446,8 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
     ia: candidato.slug,
     enlace: candidato.url,
     fuentes: [candidato.url],
+    pasos,
+    necesitas,
     respaldo: {
       tipo: candidato.origen ?? 'web',
       url: candidato.feed ?? candidato.api ?? candidato.url,
@@ -314,6 +475,7 @@ TU TRABAJO
 - Si la página está en inglés, pásalo al castellano con tus palabras, sin añadir nada que no diga.
 - El título y el texto deben explicar lo mismo que respalda la cita, sin adornos.
 - Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes. Si el truco solo se entiende hablando de eso, descártalo.
+- Si la página no da pasos suficientes para que una persona normal haga el truco, descarta el truco. Es mejor no publicar que dar un truco sin «cómo se hace».
 
 CITA
 - Devuelve una cita literal de la página oficial que demuestre el truco.
@@ -321,13 +483,26 @@ CITA
 - Cualquier cifra que aparezca en el título o en el texto tiene que estar también en la cita.
 - Si no puedes sacar una cita clara, descarta el truco.
 
+PASOS Y LO QUE NECESITAS
+- «pasos»: de 3 a 7 pasos, en orden, en castellano sencillo y con palabras propias. Cada paso es una acción concreta: dónde entrar, qué pulsar, qué escribir.
+- Si la página oficial da el nombre de un botón o de un menú, ponlo así: «nombre en castellano» (nombre original tal cual sale en la página). Por ejemplo: «Añadir archivos» (Add files).
+- Se puede poner UN ejemplo de lo que escribir en el chat, marcado con «Por ejemplo:», siempre que encaje con lo que dice la página.
+- Nada de numerar los pasos ni de poner viñetas: la web ya los numera.
+- «necesitas»: de 0 a 4 frases cortas con requisitos o avisos que salgan en la página: tener la sesión iniciada, una opción que hay que tener activada, límites de tamaño, qué hacer si da error…
+- Ni los pasos ni lo que necesitas pueden hablar de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
+- Ningún paso ni requisito puede nombrar un país, una región, un continente ni una ciudad. Si algo solo está en algunos sitios, di «no está igual en todas partes».
+- Toda cifra y todo dominio que pongas en los pasos o en lo que necesitas tiene que salir en el TEXTO OFICIAL (o ser el dominio de la propia página oficial). Nada de enlaces con http.
+- No copies trozos de la página en los pasos: escríbelos con tus palabras.
+
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
 {
   "titulo": "Título corto que diga qué consigues (10-100 caracteres)",
   "texto": "Una o dos frases sencillas: qué es y para qué te sirve (25-320 caracteres)",
   "categoria": "Skills|GPTs|Gems|GitHub|Agentes|Proyectos|Conectores|Otro",
   "dificultad": "Fácil|Medio|Avanzado",
-  "cita": "fragmento literal de la página"
+  "cita": "fragmento literal de la página",
+  "pasos": ["Paso 1 (15-260 caracteres)", "Paso 2", "Paso 3"],
+  "necesitas": ["Requisito o aviso corto (10-200 caracteres)"]
 }
 
 Si la página no da para un truco honesto para gente normal, responde:
@@ -369,7 +544,7 @@ async function proponerTruco({ candidato, hoy, ideas, paginaTexto, ias, fuentes,
         sistema: SISTEMA_TRUCOS,
         usuario: construirUsuarioTruco({ candidato, hoy, ideas, paginaTexto }) +
           (feedback.length ? `\n\nCORRIGE ESTOS PROBLEMAS DE LA RESPUESTA ANTERIOR:\n${feedback.map((e) => `- ${e}`).join('\n')}` : ''),
-        maxTokens: 1200,
+        maxTokens: 2500,
       });
       salida = respuesta.json;
     } catch (error) {
@@ -687,7 +862,7 @@ function correrBuild(raiz, timeoutMs) {
 }
 
 async function publicarTruco({ raiz, ruta, actuales, truco, ias, fuentes, hoy, build, timeoutBuildMs }) {
-  const lista = [truco, ...actuales].slice(0, MAX_TRUCOS);
+  const lista = [truco, ...actuales];
   const errores = validarListaTrucos(lista, { hoy, ias, fuentes });
   if (errores.length > 0) {
     return { ok: false, motivo: 'el formato no es válido', error: errores.join('; ') };
