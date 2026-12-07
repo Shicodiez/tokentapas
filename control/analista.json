@@ -1,0 +1,126 @@
+{
+  "fecha": "2026-12-07",
+  "estado": "ok",
+  "aviso": null,
+  "periodo": {
+    "desde": "2026-11-30",
+    "hasta": "2026-12-06",
+    "anterior_desde": "2026-11-23",
+    "anterior_hasta": "2026-11-29"
+  },
+  "visitas": {
+    "total": 0,
+    "anterior": 0,
+    "diferencia": 0,
+    "porcentaje": null,
+    "por_dia": []
+  },
+  "paginas": [],
+  "referentes": [],
+  "seo": {
+    "ok": true,
+    "problemas": [],
+    "paginas": [
+      {
+        "ruta": "/",
+        "estado": 200,
+        "titulo": "TokenTapas: ¿qué IA uso para…?",
+        "descripcion": "Qué IA va mejor para cada cosa (escribir, estudiar, programar, crear imágenes…) y para qué sirve cada una. Rankings públicos explicados fácil y con la fuente de cada dato.",
+        "problemas": []
+      },
+      {
+        "ruta": "/ias/",
+        "estado": 200,
+        "titulo": "La carta: las 10 IAs que más se usan, qué hacen y qué IA llevan dentro",
+        "descripcion": "ChatGPT, Claude, Gemini, Copilot, Grok, DeepSeek, Mistral Vibe, Meta AI, Qwen y Kimi: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.",
+        "problemas": []
+      },
+      {
+        "ruta": "/novedades/",
+        "estado": 200,
+        "titulo": "Novedades de la IA, contadas fácil y con fuentes",
+        "descripcion": "Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, modelos nuevos y funciones nuevas, contado en pocas líneas y con enlace a la fuente.",
+        "problemas": []
+      },
+      {
+        "ruta": "/tematicas/",
+        "estado": 200,
+        "titulo": "La IA que necesitas para cada cosa: imagen, vídeo, música y más",
+        "descripcion": "IAs para crear imágenes, vídeo, música o voz, para programar o hacer presentaciones. Para qué sirve cada una.",
+        "problemas": []
+      },
+      {
+        "ruta": "/guias/",
+        "estado": 200,
+        "titulo": "¿Qué IA uso para…? La mejor IA para cada cosa",
+        "descripcion": "Qué IA va mejor para escribir, estudiar, programar, crear imágenes, traducir y 13 cosas más, según rankings públicos explicados fácil.",
+        "problemas": []
+      },
+      {
+        "ruta": "/legal/privacidad/",
+        "estado": 200,
+        "titulo": "Política de privacidad",
+        "descripcion": "Qué datos recoge TokenTapas, para qué los usa y qué derechos tienes. Explicado de forma clara y sencilla.",
+        "problemas": []
+      }
+    ],
+    "enlaces": {
+      "revisados": 40,
+      "rotos": []
+    },
+    "sitemap": {
+      "ok": true,
+      "urls": 40,
+      "revisadas": 40,
+      "rotas": []
+    },
+    "robots": {
+      "ok": true,
+      "menciona_sitemap": true
+    }
+  },
+  "propuestas": [
+    {
+      "titulo": "Revisar por qué no se registran visitas",
+      "porque": "En el periodo del 30 de noviembre al 6 de diciembre el total de visitas es 0, igual que en el periodo anterior, y no hay ningún día con datos. Antes de tocar contenidos o diseño, conviene comprobar que la medición de visitas funciona, porque sin ese dato no se puede saber si los cambios ayudan o no.",
+      "datos_usados": [
+        "visitas.total = 0",
+        "visitas.anterior = 0",
+        "visitas.diferencia = 0",
+        "visitas.por_dia vacío"
+      ]
+    },
+    {
+      "titulo": "Mirar por qué no hay páginas ni referentes registrados",
+      "porque": "No aparece ninguna página ni ninguna fuente de tráfico en los datos. Puede ser el mismo problema de medición o que la web aún no recibe visitas. Saber cuál de las dos cosas es cambia por completo lo que conviene hacer después.",
+      "datos_usados": [
+        "paginas vacío",
+        "referentes vacío",
+        "visitas.total = 0"
+      ]
+    },
+    {
+      "titulo": "Mantener el sitemap y vigilar las 40 URLs",
+      "porque": "El sitemap tiene 40 direcciones y ninguna está rota, y no hay enlaces rotos ni problemas de SEO detectados. Es una base sana; lo útil ahora es revisar esas 40 URLs de vez en cuando para que sigan sin romperse cuando se añadan o cambien páginas.",
+      "datos_usados": [
+        "sitemap.urls = 40",
+        "sitemap.rotas = 0",
+        "seo.enlaces_rotos = 0",
+        "seo.paginas_con_problemas = 0",
+        "seo.ok = true",
+        "seo.robots_ok = true"
+      ]
+    },
+    {
+      "titulo": "No lanzar cambios de contenido hasta tener datos de visitas",
+      "porque": "Con 0 visitas en los dos periodos comparados no hay forma de medir si una mejora funciona. Propongo esperar a que la medición esté arreglada y haya al menos un periodo con datos antes de decidir cambios de contenido o de estructura.",
+      "datos_usados": [
+        "visitas.total = 0",
+        "visitas.anterior = 0",
+        "visitas.porcentaje = null",
+        "periodo.desde = 2026-11-30",
+        "periodo.hasta = 2026-12-06"
+      ]
+    }
+  ]
+}
