@@ -43,7 +43,7 @@ const p = (v: string | null) => v ?? 'pendiente de completar';
       <li>NIF: {p(titular.nif)}</li>
       <li>Correo de contacto: {titular.email ? <a href={`mailto:${titular.email}`}>{titular.email}</a> : p(null)}</li>
       <li>Localidad: {p(titular.domicilio)}</li>
-      <li>Web: tokentapas.com</li>
+      <li>Web: {Astro.site?.host ?? 'tokentapas.pages.dev'}</li>
     </ul>
 
     <p class="fuente">Última actualización: {ACTUALIZADO_LEGAL}.</p>
