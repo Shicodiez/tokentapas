@@ -11,4 +11,4 @@ export const titular = {
 };
 export const titularCompleto = Object.values(titular).every(Boolean);
 export const anunciosActivos = false; // Pasará a true cuando AdSense y el banner de cookies certificado estén listos
-export const ACTUALIZADO_LEGAL = '1 de diciembre de 2026';
+export const ACTUALIZADO_LEGAL = '7 de diciembre de 2026';

@@ -19,9 +19,18 @@ const fuentes = [
   { nombre: 'models.dev', url: 'https://models.dev', licencia: 'MIT', licUrl: 'https://github.com/sst/models.dev/blob/dev/LICENSE',
     para: 'Qué sabe hacer cada modelo: si lee imágenes o PDFs, si razona paso a paso, cuánto texto aguanta…',
     cita: 'Copyright (c) 2025 models.dev. Licencia MIT: se permite usar, copiar y modificar estos datos siempre que se mantenga este aviso; se ofrecen «tal cual», sin garantías.' },
+  { nombre: 'prompts.chat', url: 'https://github.com/f/awesome-chatgpt-prompts', licencia: 'CC0 1.0', licUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.es',
+    para: 'Los «Trucos de la gente» de Lo que se cuece: prompts que comparte la gente, traducidos al español.',
+    cita: 'prompts.chat (f/awesome-chatgpt-prompts), dominio público (CC0 1.0). Con cada prompt ponemos su nombre original y su enlace.' },
+  { nombre: 'Hacker News', url: 'https://github.com/HackerNews/API', licencia: 'de cada autor',
+    para: '«Lo que monta la gente»: proyectos con IA que sus autores enseñan en «Show HN». Los contamos con nuestras palabras, sin copiar sus textos, y enlazamos siempre al original.',
+    cita: 'Datos de la API oficial de Hacker News.' },
+  { nombre: 'GitHub', url: 'https://docs.github.com/rest', licencia: 'libre (la de cada programa)',
+    para: 'Los «Complementos» de Lo que se cuece y los lanzamientos de los repositorios oficiales de las compañías. Solo programas con licencia libre; con cada uno ponemos su licencia.',
+    cita: 'Datos de la API oficial de GitHub.' },
 ];
 ---
-<Base titulo="De dónde salen los datos: fuentes y licencias" descripcion="Las fuentes públicas que usa TokenTapas (LMArena, Epoch AI, OpenRouter y models.dev), qué sacamos de cada una y sus licencias.">
+<Base titulo="De dónde salen los datos: fuentes y licencias" descripcion="Las fuentes públicas que usa TokenTapas (LMArena, Epoch AI, OpenRouter, models.dev, prompts.chat, Hacker News y GitHub), qué sacamos de cada una y sus licencias.">
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Cada dato con su fuente</p>
@@ -38,7 +47,7 @@ const fuentes = [
         <h2><a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a></h2>
         <p>{f.para}</p>
         <p class="fuente cita-fuente">{f.cita}</p>
-        <p class="fuente"><a href={f.licUrl} rel="noopener nofollow license" target="_blank">Ver la licencia {f.licencia}</a></p>
+        {f.licUrl && <p class="fuente"><a href={f.licUrl} rel="noopener nofollow license" target="_blank">Ver la licencia {f.licencia}</a></p>}
       </article>
     ))}
 
