@@ -12,7 +12,7 @@ export const URL_WIKIMEDIA = 'https://wikimedia.org/api/rest_v1/metrics/pageview
 export const CITA_WIKIMEDIA = 'Wikimedia pageviews (CC0)';
 
 const UA_DEFECTO =
-  'TokenTapas-Analista/1.0 (https://tokentapas.pages.dev; https://github.com/Shicodiez/tokentapas)';
+  'TokenTapas-Analista/1.0 (https://tokentapas.pages.dev; tokentapas@gmail.com)';
 const ESPERA_MS = 120;
 const UMBRAL = 30;
 

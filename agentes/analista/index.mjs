@@ -186,20 +186,31 @@ async function main() {
       // El 7 dic el secreto CF_SITE_TAG no era la etiqueta del sitio y salían 0 visitas
       // (Cloudflare tenía 58). Por eso SIEMPRE se mira la lista de sitios: el secreto solo
       // vale si coincide con la etiqueta (o con el token del contador) de un sitio de la cuenta.
-      const sitios = await listarSitios({ token, account });
-      detalle = { sitios: sitios.map((s) => s?.host ?? s?.site_tag ?? null).filter(Boolean).slice(0, 20) };
+      // El token de Cloudflare puede no tener permiso para listar sitios (403, visto el 7 dic):
+      // entonces se usa el secreto CF_SITE_TAG tal cual.
       const pedido = String(process.env.CF_SITE_TAG ?? '').trim();
-      const porSecreto = pedido
-        ? sitios.find((s) => s?.site_tag === pedido || s?.site_token === pedido)
-        : null;
-      const sitio = porSecreto ?? elegirSitio(sitios, HOST);
-      if (!sitio) {
-        throw new Error(`No encuentro el sitio ${HOST} en Cloudflare Web Analytics.`);
+      let sitios = null;
+      try {
+        sitios = await listarSitios({ token, account });
+      } catch (error) {
+        if (!pedido) throw error;
+        console.log(`[analista] No se puede listar sitios (${corto(error.message, 120)}); se usa CF_SITE_TAG.`);
       }
-      if (pedido && !porSecreto) {
-        console.log('[analista] CF_SITE_TAG no es ningún sitio de la cuenta: se usa el sitio de la web.');
+      let siteTag = pedido;
+      if (sitios) {
+        detalle = { sitios: sitios.map((s) => s?.host ?? s?.site_tag ?? null).filter(Boolean).slice(0, 20) };
+        const porSecreto = pedido
+          ? sitios.find((s) => s?.site_tag === pedido || s?.site_token === pedido)
+          : null;
+        const sitio = porSecreto ?? elegirSitio(sitios, HOST);
+        if (!sitio) {
+          throw new Error(`No encuentro el sitio ${HOST} en Cloudflare Web Analytics.`);
+        }
+        if (pedido && !porSecreto) {
+          console.log('[analista] CF_SITE_TAG no es ningún sitio de la cuenta: se usa el sitio de la web.');
+        }
+        siteTag = String(sitio.site_tag ?? '').trim();
       }
-      const siteTag = String(sitio.site_tag ?? '').trim();
       if (!siteTag) throw new Error('El sitio de Cloudflare no tiene identificador (site tag).');
 
       const hasta = sumarDias(hoy, -1);
