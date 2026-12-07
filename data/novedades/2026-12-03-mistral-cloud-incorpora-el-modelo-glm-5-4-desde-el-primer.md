@@ -11,4 +11,4 @@ Mistral Cloud ha empezado a ofrecer el modelo GLM-5.4 el mismo día de su llegad
 
 El modelo destaca por tres características que la empresa menciona en el anuncio: razonamiento avanzado, capacidad para recibir imágenes y una ventana de contexto de 1M de tokens. Esta última expresión se refiere a la cantidad de texto que el modelo puede tener en cuenta a la vez al responder.
 
-Con esta incorporación, Mistral Cloud amplía su catálogo de modelos disponibles para sus usuarios. El anuncio no detalla precios ni condiciones adicionales sobre el uso de GLM-5.4 en la plataforma.
+Con esta incorporación, Mistral Cloud amplía su catálogo de modelos disponibles para sus usuarios.

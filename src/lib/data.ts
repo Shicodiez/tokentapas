@@ -42,11 +42,18 @@ import tematicasData from '../../data/tematicas.json';
 export const tematicas = tematicasData as Tematica[];
 
 import { TIPOS, type Tipo } from './imagen-novedad';
-// tipo: uno de los 9 de docs/FORMATO-DATOS.md. Si falta, «otra». Si no es válido, la web no se publica.
-function tipoDe(t: unknown, archivo: string): Tipo {
+// tipo: uno de los 4 de docs/FORMATO-DATOS.md. Si falta, «otra». Si no es válido, la web no se publica.
+// Los tipos antiguos de precios y planes (ya no existen) no rompen la web: esa novedad no se publica.
+const TIPOS_DE_PAGO = ['sube-precio', 'baja-precio', 'cambio-planes', 'oferta', 'gratis'];
+function tipoDe(t: unknown, archivo: string): Tipo | null {
   if (t === undefined || t === null || t === '') return 'otra';
   if ((TIPOS as readonly string[]).includes(t as string)) return t as Tipo;
+  if (TIPOS_DE_PAGO.includes(t as string)) return null;
   throw new Error(`Novedad ${archivo}: tipo «${t}» no válido. Tiene que ser uno de: ${TIPOS.join(', ')}`);
+}
+// Web sin nada de pago: una novedad que hable de dinero o planes (título, resumen o texto) no se publica.
+function novedadConPago(...textos: (string | null | undefined)[]) {
+  return textos.some((t) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bUSD\b/i.test(t));
 }
 
 const mdFiles = import.meta.glob<any>('../../data/novedades/*.md', { eager: true });
@@ -55,7 +62,10 @@ export const novedades: Novedad[] = Object.entries(mdFiles)
     slug: path.split('/').pop()!.replace(/\.md$/, ''),
     titulo: m.frontmatter.titulo, fecha: m.frontmatter.fecha, resumen: m.frontmatter.resumen,
     ia: m.frontmatter.ia, tipo: tipoDe(m.frontmatter.tipo, path), fuentes: m.frontmatter.fuentes ?? [], Content: m.Content,
+    texto: typeof m.rawContent === 'function' ? m.rawContent() : '',
   }))
+  .filter((n) => n.tipo !== null && !novedadConPago(n.titulo, n.resumen, n.texto))
+  .map(({ texto, ...n }) => n as Novedad)
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
 // Precio con su moneda, tal cual: 20 $, 18 €, 9,99 £ (otras monedas, con su código: 150 CNY)

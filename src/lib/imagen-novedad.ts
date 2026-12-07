@@ -5,7 +5,8 @@ import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 
-export const TIPOS = ['sube-precio', 'baja-precio', 'cambio-planes', 'oferta', 'gratis', 'funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'] as const;
+// Solo 4 tipos (4 dic 2026, web sin nada de pago). Los antiguos de precios y planes ya no existen.
+export const TIPOS = ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'] as const;
 export type Tipo = (typeof TIPOS)[number];
 
 const dibujos = import.meta.glob<string>('./tipos/*.svg', { eager: true, query: '?raw', import: 'default' });
