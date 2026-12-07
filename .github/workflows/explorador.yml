@@ -15,6 +15,10 @@ on:
         description: "Slug de una sola IA para probar (vacío = las 10)"
         required: false
         default: ""
+      origen:
+        description: "No tocar: lo usa el despertador de Cloudflare"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,6 +37,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Decidir si toca la pasada de hoy
         id: gate
+        env:
+          TOKENTAPAS_ORIGEN: ${{ github.event.inputs.origen }}
         run: echo "seguir=$(node agentes/comun/gate.mjs explorador)" >> "$GITHUB_OUTPUT"
 
   explorar:
@@ -69,6 +75,7 @@ jobs:
         if: steps.freno.outputs.parado == 'false'
         env:
           IA_SOLO: ${{ inputs.solo }}
+          TOKENTAPAS_ORIGEN: ${{ github.event.inputs.origen }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node agentes/explorador/index.mjs
 
