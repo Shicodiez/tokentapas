@@ -1,43 +1,30 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-07T15:08:06.586Z",
+  "fecha": "2026-12-07T16:53:01.996Z",
   "fecha_dia": "2026-12-07",
   "modo": "programado (tras el Redactor)",
   "revisados": [],
   "aprobados": 0,
   "rechazados": 0,
-  "guias_revisadas": 18,
-  "guias_aprobadas": 18,
+  "guias_revisadas": 0,
+  "guias_aprobadas": 0,
   "guias_rechazadas": 0,
   "tematicas": {
     "estado": "aprobado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "citas_comprobadas": 4,
-      "altas": 0,
-      "bajas": 0,
-      "cambios": 4,
-      "actualizaciones": 0,
-      "max_altas_dia": 3
-    }
+    "comprobacion": null
   },
   "trucos_gente": {
     "estado": "aprobado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "licencia": true,
-      "original_en_csv": true,
-      "sin_descarte": true,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta"
-    }
+    "comprobacion": null
   },
   "montajes": {
     "estado": "aprobado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [],
     "comprobacion": {
       "hilo": true,
@@ -49,7 +36,7 @@
   },
   "complementos": {
     "estado": "aprobado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [],
     "comprobacion": {
       "repo": true,
@@ -65,7 +52,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos. Guías: 18 aprobadas y 0 rechazadas. Por temática: aprobado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+  "resumen": "No había borradores nuevos que revisar.",
   "estado": "ok",
-  "duracion_seg": 8
+  "duracion_seg": 0
 }
