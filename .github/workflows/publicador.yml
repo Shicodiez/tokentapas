@@ -59,7 +59,24 @@ jobs:
 
       - name: Publicar el truco de la gente aprobado
         if: steps.freno.outputs.parado == 'false'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node agentes/publicador/trucos-gente.mjs
+
+      - name: Publicar «Lo que monta la gente» aprobado
+        if: steps.freno.outputs.parado == 'false'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node agentes/publicador/montajes.mjs
+
+      - name: Publicar y repasar «Complementos»
+        if: steps.freno.outputs.parado == 'false'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node agentes/publicador/complementos.mjs
 
       - name: Apuntar el resultado en el resumen
         if: always() && steps.freno.outputs.parado == 'false'
@@ -85,7 +102,7 @@ jobs:
         run: |
           git config user.name "Publicador TokenTapas"
           git config user.email "publicador@tokentapas.com"
-          for carpeta in data/novedades data/guias data/tematicas.json data/trucos-gente.json data/tapa-del-dia.json data/tapas-servidas.json agentes/borradores agentes/publicador/estado agentes/registro control agentes/redactor/estado; do
+          for carpeta in data/novedades data/guias data/tematicas.json data/trucos-gente.json data/montajes.json data/complementos.json data/tapa-del-dia.json data/tapas-servidas.json agentes/borradores agentes/publicador/estado agentes/registro control agentes/redactor/estado; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then

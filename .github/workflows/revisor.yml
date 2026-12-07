@@ -79,7 +79,7 @@ jobs:
         run: |
           git config user.name "Revisor TokenTapas"
           git config user.email "revisor@tokentapas.com"
-          for carpeta in agentes/revisor/estado agentes/registro control; do
+          for carpeta in agentes/revisor/estado agentes/redactor/estado agentes/registro control; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then
