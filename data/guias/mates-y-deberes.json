@@ -1,75 +1,55 @@
 {
   "tarea": "mates-y-deberes",
   "titulo": "¿Qué IA uso para estudiar y hacer deberes de mates?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "17090635306ec7c2",
+  "fecha": "2026-12-07",
+  "actualizado": "2026-12-07",
+  "firma": "fd7a00239b96661c",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para estudiar y hacer deberes de mates, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 21. Si puedes pagar, Gemini con Gemini 4 Argon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para estudiar y hacer deberes de mates, la que va mejor ahora es Gemini con Gemini 4 Argon (High), en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 14. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
     {
-      "slug": "claude",
-      "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 21,
-      "nota": 1494.84,
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Argon (High)",
+      "posicion": 1,
+      "nota": 1544.55,
       "categoria": "text:math"
     },
     {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
-      "posicion": 37,
-      "nota": 1478.42,
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 3,
+      "nota": 1533.81,
+      "categoria": "text:math"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 14,
+      "nota": 1505.51,
       "categoria": "text:math"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 54,
-      "nota": 1466.23,
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 20,
+      "nota": 1494.94,
       "categoria": "text:math"
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 67,
-      "nota": 1457.46,
-      "categoria": "text:math"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 99,
-      "nota": 1433.8,
+      "modelo": "GPT-5.4 (High)",
+      "posicion": 26,
+      "nota": 1487.49,
       "categoria": "text:math"
     }
   ],
   "que_sabe_hacer": {
-    "claude": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1000 mil palabras"
-    ],
-    "kimi": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -77,12 +57,12 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "mistral": [
+    "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Razona paso a paso",
       "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
+      "Memoria de unas 1000 mil palabras"
     ],
     "qwen": [
       "Entiende imágenes",
@@ -91,27 +71,26 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "grok": [
+    "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
+      "Entiende vídeo",
       "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 500 mil palabras"
+      "Usa herramientas"
     ]
   },
   "por_que": [
-    "Claude está en el puesto 21 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "DeepSeek está en el puesto 37 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Kimi está en el puesto 54 con Kimi K3.1 Pro (Max) en el plan gratis.",
-    "Gemini está en el puesto 1 con Gemini 4 Argon (High) en el plan de pago.",
-    "Claude está en el puesto 3 con Claude Fable 5.1 (Max) en el plan de pago."
+    "Gemini está en el puesto 1 con Gemini 4 Argon (High).",
+    "Claude está en el puesto 3 con Claude Fable 5.1 (Max).",
+    "Qwen está en el puesto 14 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {

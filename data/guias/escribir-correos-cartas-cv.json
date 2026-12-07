@@ -1,60 +1,75 @@
 {
   "tarea": "escribir-correos-cartas-cv",
   "titulo": "¿Qué IA uso para escribir correos, cartas y el CV?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "a3e1b8913011374c",
+  "fecha": "2026-12-07",
+  "actualizado": "2026-12-07",
+  "firma": "151d672811ad39f9",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para escribir correos, cartas y el cv, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 21. Si puedes pagar, Gemini con Gemini 4 Carbon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para escribir correos, cartas y el cv, la que va mejor ahora es Gemini con Gemini 4 Carbon (High), en el puesto 1. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 18. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 1,
+      "nota": 1542.14,
+      "categoria": "text:industry_writing_and_literature_and_language"
+    },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 21,
-      "nota": 1482.62,
-      "categoria": "text:instruction_following"
+      "modelo": "Claude Opus 5.5 (High)",
+      "posicion": 3,
+      "nota": 1529.76,
+      "categoria": "text:industry_writing_and_literature_and_language"
     },
     {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
-      "posicion": 33,
-      "nota": 1472.45,
-      "categoria": "text:instruction_following"
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 18,
+      "nota": 1480.23,
+      "categoria": "text:industry_writing_and_literature_and_language"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 34,
-      "nota": 1470.89,
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 20,
+      "nota": 1483.49,
       "categoria": "text:instruction_following"
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 68,
-      "nota": 1436.62,
+      "modelo": "GPT-5.6 Sol (xHigh)",
+      "posicion": 22,
+      "nota": 1482.18,
       "categoria": "text:instruction_following"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 74,
-      "nota": 1427.61,
-      "categoria": "text:industry_writing_and_literature_and_language"
     }
   ],
   "que_sabe_hacer": {
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ],
     "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Razona paso a paso",
       "Usa herramientas",
       "Memoria de unas 1000 mil palabras"
+    ],
+    "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
     ],
     "kimi": [
       "Entiende imágenes",
@@ -69,49 +84,20 @@
       "Razona paso a paso",
       "Usa herramientas",
       "Memoria de unas 1050 mil palabras"
-    ],
-    "gemini": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Entiende vídeo",
-      "Razona paso a paso"
-    ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
-    ],
-    "qwen": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
-    ],
-    "grok": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 500 mil palabras"
     ]
   },
   "por_que": [
-    "Claude está en el puesto 21 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "DeepSeek está en el puesto 33 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Kimi está en el puesto 34 con Kimi K3.1 Pro (Max) en el plan gratis.",
-    "Gemini está en el puesto 1 con Gemini 4 Carbon (High) en el plan de pago.",
-    "Claude está en el puesto 3 con Claude Opus 5.5 (High) en el plan de pago."
+    "Gemini está en el puesto 1 con Gemini 4 Carbon (High).",
+    "Claude está en el puesto 3 con Claude Opus 5.5 (High).",
+    "Qwen está en el puesto 18 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

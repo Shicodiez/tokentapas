@@ -1,60 +1,61 @@
 {
   "tarea": "traducir-e-idiomas",
   "titulo": "¿Qué IA uso para traducir e idiomas?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "72a5bca356d5197d",
+  "fecha": "2026-12-07",
+  "actualizado": "2026-12-07",
+  "firma": "73f042d32548a94e",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para traducir e idiomas, la mejor opción gratis es Kimi con Kimi K3.1 Pro (Max), en el puesto 15. Si puedes pagar, Gemini con Gemini 4 Hydrogen (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para traducir e idiomas, la que va mejor ahora es Gemini con Gemini 4 Hydrogen (High), en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 1 y Qwen con Qwen3.8-Max, en el puesto 10. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
     {
-      "slug": "kimi",
-      "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 15,
-      "nota": 1484.37,
-      "categoria": "text:spanish"
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Hydrogen (High)",
+      "posicion": 1,
+      "nota": 1630.64,
+      "categoria": "text:chinese"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 21,
-      "nota": 1530.96,
-      "categoria": "text:chinese"
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 1,
+      "nota": 1558.17,
+      "categoria": "text:japanese"
     },
     {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
-      "posicion": 38,
-      "nota": 1473.14,
-      "categoria": "text:english"
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 10,
+      "nota": 1504.17,
+      "categoria": "text:french"
     },
     {
-      "slug": "mistral",
-      "nombre": "Mistral Vibe",
-      "modelo": "Mistral Medium 3.5",
-      "posicion": 48,
-      "nota": 1457.34,
-      "categoria": "text:german"
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.5 (High)",
+      "posicion": 11,
+      "nota": 1501.66,
+      "categoria": "text:japanese"
     },
     {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 48,
-      "nota": 1429.09,
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 12,
+      "nota": 1498.58,
       "categoria": "text:japanese"
     }
   ],
   "que_sabe_hacer": {
-    "kimi": [
+    "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
+      "Entiende audio",
       "Entiende vídeo",
-      "Razona paso a paso",
-      "Usa herramientas"
+      "Razona paso a paso"
     ],
     "claude": [
       "Entiende imágenes",
@@ -63,28 +64,14 @@
       "Usa herramientas",
       "Memoria de unas 1000 mil palabras"
     ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
-    ],
-    "gemini": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Entiende vídeo",
-      "Razona paso a paso"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 1050 mil palabras"
-    ],
     "qwen": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
+    "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
@@ -93,18 +80,17 @@
     ]
   },
   "por_que": [
-    "Kimi está en el puesto 15 con Kimi K3.1 Pro (Max) en el plan gratis.",
-    "Claude está en el puesto 21 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "DeepSeek está en el puesto 38 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Gemini está en el puesto 1 con Gemini 4 Hydrogen (High) en el plan de pago.",
-    "Claude está en el puesto 1 con Claude Fable 5.1 (Max) en el plan de pago."
+    "Gemini está en el puesto 1 con Gemini 4 Hydrogen (High).",
+    "Claude está en el puesto 1 con Claude Fable 5.1 (Max).",
+    "Qwen está en el puesto 10 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

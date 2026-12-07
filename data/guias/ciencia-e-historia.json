@@ -1,54 +1,62 @@
 {
   "tarea": "ciencia-e-historia",
   "titulo": "¿Qué IA uso para ciencia, historia y explicaciones?",
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04",
-  "firma": "0497e273b724061d",
+  "fecha": "2026-12-07",
+  "actualizado": "2026-12-07",
+  "firma": "178d2d7d392e856e",
+  "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para ciencia, historia y explicaciones, la mejor opción gratis es Claude con Claude Sonnet 5.5 (xHigh), en el puesto 24. Si puedes pagar, Gemini con Gemini 4 Carbon (High) queda en el puesto 1. En los planes de pago normalmente tienes el mejor modelo de esa compañía. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
-  "gratis": [
+  "resumen": "Para ciencia, historia y explicaciones, la que va mejor ahora es Gemini con Gemini 4 Carbon (High), en el puesto 1. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 11. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "ranking": [
     {
-      "slug": "claude",
-      "nombre": "Claude",
-      "modelo": "Claude Sonnet 5.5 (xHigh)",
-      "posicion": 24,
-      "nota": 1509.35,
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 1,
+      "nota": 1580.5,
       "categoria": "text:expert"
     },
     {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20260910 (Max)",
-      "posicion": 32,
-      "nota": 1502.08,
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Opus 5.5 (High)",
+      "posicion": 3,
+      "nota": 1558.21,
+      "categoria": "text:expert"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen3.8-Max",
+      "posicion": 11,
+      "nota": 1514.19,
+      "categoria": "text:industry_life_and_physical_and_social_science"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.6 Sol (xHigh)",
+      "posicion": 18,
+      "nota": 1515.9,
       "categoria": "text:expert"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 42,
-      "nota": 1489.64,
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 20,
+      "nota": 1515.09,
       "categoria": "text:expert"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Luna (xHigh)",
-      "posicion": 61,
-      "nota": 1477.22,
-      "categoria": "text:expert"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.5 Flash-Lite",
-      "posicion": 83,
-      "nota": 1450.65,
-      "categoria": "text:industry_life_and_physical_and_social_science"
     }
   ],
   "que_sabe_hacer": {
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
+    ],
     "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -56,7 +64,7 @@
       "Usa herramientas",
       "Memoria de unas 1000 mil palabras"
     ],
-    "kimi": [
+    "qwen": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
@@ -70,48 +78,26 @@
       "Usa herramientas",
       "Memoria de unas 1050 mil palabras"
     ],
-    "gemini": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Entiende vídeo",
-      "Razona paso a paso"
-    ],
-    "mistral": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 262 mil palabras"
-    ],
-    "qwen": [
+    "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
-    ],
-    "grok": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de unas 500 mil palabras"
     ]
   },
   "por_que": [
-    "Claude está en el puesto 24 con Claude Sonnet 5.5 (xHigh) en el plan gratis.",
-    "DeepSeek está en el puesto 32 con DeepSeek-V4.1-Flash-20260910 (Max) en el plan gratis.",
-    "Kimi está en el puesto 42 con Kimi K3.1 Pro (Max) en el plan gratis.",
-    "Gemini está en el puesto 1 con Gemini 4 Carbon (High) en el plan de pago.",
-    "Claude está en el puesto 3 con Claude Opus 5.5 (High) en el plan de pago."
+    "Gemini está en el puesto 1 con Gemini 4 Carbon (High).",
+    "Claude está en el puesto 3 con Claude Opus 5.5 (High).",
+    "Qwen está en el puesto 11 con Qwen3.8-Max.",
+    "Los datos de LMArena son del 2026-12-04."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-02",
+      "fecha_datos": "2026-12-04",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {
