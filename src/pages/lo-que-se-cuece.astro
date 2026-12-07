@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import AvisoIA from '../components/AvisoIA.astro';
+import { trucosGente, montajes, complementos, DONDE_COMPLEMENTO, fecha } from '../lib/data';
+
+const MAX = 12;
+const trucos = trucosGente.slice(0, MAX);
+const proyectos = montajes.slice(0, MAX);
+const grupos = Object.entries(DONDE_COMPLEMENTO)
+  .map(([clave, nombre]) => ({ clave, nombre, lista: complementos.filter((c) => c.donde === clave) }))
+  .filter((g) => g.lista.length);
+const partes = [
+  { id: 'trucos-de-la-gente', txt: 'Trucos de la gente' },
+  { id: 'lo-que-monta-la-gente', txt: 'Lo que monta la gente' },
+  { id: 'complementos', txt: 'Complementos' },
+  { id: 'conecta-tus-programas', txt: 'Conecta tus programas' },
+];
+---
+<Base titulo="Lo que se cuece: trucos, proyectos y complementos de IA que hace la gente" descripcion="Prompts que comparte la gente, proyectos que montan con IA y complementos para el navegador, VS Code y más. Algo nuevo cada día.">
+  <section class="cabeza-pagina">
+    <div class="envoltorio">
+      <p class="antetitulo">Lo que se cuece</p>
+      <h1>Lo que la gente hace con la IA</h1>
+      <p class="intro">Prompts que comparte la gente, cosas que monta con IA y complementos para sacarle más jugo. Cada día entra algo nuevo.</p>
+      <p class="intro">Lo hace gente de a pie, no las compañías: úsalo con cabeza.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <nav class="envoltorio bloque-portada" aria-label="Partes de la sección">
+    <ul class="placas">
+      {partes.map((p, i) => <li><a class={`placa p${i % 4}`} href={`#${p.id}`}>{p.txt}</a></li>)}
+    </ul>
+  </nav>
+
+  <section class="envoltorio lectura cuece" id="trucos-de-la-gente" aria-labelledby="t-trucos">
+    <h2 id="t-trucos">Trucos de la gente</h2>
+    <p>Prompts que la gente ha compartido en <a href="https://github.com/f/awesome-chatgpt-prompts" rel="noopener nofollow" target="_blank">prompts.chat</a>, traducidos. Son de dominio público: cópialos, cámbialos y úsalos en tu IA.</p>
+    {trucos.length ? (
+      <ul class="cuece-lista">{trucos.map((t, i) => (
+        <li class="cuece-item">
+          <h3>{t.titulo}</h3>
+          <p class="cuece-fecha">{fecha(t.fecha)}</p>
+          <p>{t.para_que}</p>
+          <div class="plantilla"><pre id={`truco-${i}`}>{t.prompt}</pre>
+            <button type="button" class="boton copiar" data-copiar={`truco-${i}`}>Copiar el prompt</button></div>
+          <p><strong>Cómo usarlo:</strong> {t.como_usarlo}</p>
+          <p class="cuece-fuente">Original: «{t.nombre_original ?? 'prompts.chat'}»{t.autor ? `, de ${t.autor}` : ''}. <a href={t.url_original} rel="noopener nofollow" target="_blank">Ver en prompts.chat</a>. Licencia: {t.licencia}.</p>
+        </li>
+      ))}</ul>
+    ) : <p class="vacio">El primero sale del horno muy pronto.</p>}
+  </section>
+
+  <section class="envoltorio lectura cuece" id="lo-que-monta-la-gente" aria-labelledby="t-montajes">
+    <h2 id="t-montajes">Lo que monta la gente</h2>
+    <p>Proyectos con IA que sus autores enseñan en Hacker News, contados con nuestras palabras. Y una idea para que tú hagas algo parecido con tu IA de siempre.</p>
+    {proyectos.length ? (
+      <ul class="cuece-lista">{proyectos.map((m) => (
+        <li class="cuece-item">
+          <h3>{m.titulo}</h3>
+          <p class="cuece-fecha">{fecha(m.fecha)}</p>
+          <p>{m.que_es}</p>
+          <p><strong>Por qué mola:</strong> {m.por_que_mola}</p>
+          <p class="cuece-idea"><strong>Idea para ti:</strong> {m.idea_para_ti}</p>
+          <p class="cuece-fuente"><a href={m.hilo_hn} rel="noopener nofollow" target="_blank">Verlo en Hacker News</a>{m.repo && <> · <a href={m.repo} rel="noopener nofollow" target="_blank">Su código en GitHub</a></>}</p>
+        </li>
+      ))}</ul>
+    ) : <p class="vacio">El primero sale del horno muy pronto.</p>}
+  </section>
+
+  <section class="envoltorio lectura cuece" id="complementos" aria-labelledby="t-complementos">
+    <h2 id="t-complementos">Complementos</h2>
+    <p>Extensiones y programas pequeños hechos por la gente, con licencia libre y sin tener que pagar nada aparte. Antes de instalar algo, mira qué permisos pide.</p>
+    {grupos.length ? grupos.map((g) => (
+      <>
+        <h3 class="cuece-grupo">{g.nombre}</h3>
+        <ul class="cuece-lista">{g.lista.map((c) => (
+          <li class="cuece-item">
+            <h4><a href={c.repo} rel="noopener nofollow" target="_blank">{c.nombre}</a></h4>
+            <p>{c.que_hace}</p>
+            <p><strong>Para quién:</strong> {c.para_quien}</p>
+            <p class="cuece-ojo"><strong>Ojo:</strong> {c.ojo}</p>
+            <p class="cuece-fuente">Licencia {c.licencia} · Comprobado el {fecha(c.comprobado)}</p>
+          </li>
+        ))}</ul>
+      </>
+    )) : <p class="vacio">El primero sale del horno muy pronto.</p>}
+  </section>
+
+  <section class="envoltorio lectura cuece" id="conecta-tus-programas" aria-labelledby="t-conecta">
+    <h2 id="t-conecta">Conecta tus programas</h2>
+    <p>¿Quieres que tu IA lea tu correo, tus documentos o tu calendario? Lo explicamos paso a paso, IA por IA, en la escuela.</p>
+    <p><a class="boton" href="/escuela/conectores/">Conectar la IA con tus apps</a></p>
+  </section>
+
+  <div class="envoltorio lectura"><AvisoIA texto="Textos escritos con ayuda de IA a partir de la fuente original, que siempre enlazamos." /></div>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
+        const original = b.textContent;
+        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiado!'; }
+        catch { b.textContent = 'Selecciónalo y cópialo a mano'; }
+        setTimeout(() => { b.textContent = original; }, 2500);
+      });
+    });
+  </script>
+</Base>

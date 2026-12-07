@@ -382,3 +382,14 @@ td.num,th.num{text-align:right}
 .ia-mem dt{font-weight:700;color:var(--ambar);font-size:.92rem;padding-top:2px}
 .ia-mem dd{margin:0;line-height:1.45}
 @media (max-width:520px){.ia-mem dl{grid-template-columns:1fr}.ia-mem dt{padding-top:6px}}
+/* Lo que se cuece */
+.cuece{padding-top:40px}
+.cuece-lista{list-style:none;padding:0;margin:0}
+.cuece-item{padding:22px 0;border-bottom:1px solid var(--linea)}
+.cuece-item h3,.cuece-item h4{margin:0 0 4px}
+.cuece-item .plantilla{margin:14px 0}
+.cuece-fecha{margin:0 0 10px;font-size:.85rem;color:var(--gris)}
+.cuece-idea{border-left:4px solid var(--ambar);padding-left:12px}
+.cuece-ojo{border-left:4px solid var(--terracota);padding-left:12px}
+.cuece-fuente{font-size:.9rem;color:var(--gris)}
+.cuece-grupo{margin:28px 0 0;color:var(--ambar-claro)}
