@@ -1,22 +1,12 @@
 // Lee los datos que genera el robot (carpeta /data). Formato: docs/FORMATO-DATOS.md
-// Precio tal cual lo publica la compañía: cifra + moneda ("USD", "EUR"...). impuestos_incluidos: true/false según diga su web, null si no lo dice.
-export interface Plan { nombre: string; precio_mes: number | null; moneda: string | null; impuestos_incluidos: boolean | null; nota?: string }
-export interface Oferta { titulo: string; detalle: string; hasta?: string | null; enlace: string | null; afiliado: boolean }
-export interface CambioPrecio { fecha: string; plan: string; moneda: string | null; antes: number | null; despues: number | null }
 export interface IA {
   slug: string; nombre: string; empresa: string; web: string; orden: number; descripcion: string;
   antes_se_llamaba?: string | null; // nombre anterior si la IA cambió de nombre (ej.: Mistral Vibe, antes Le Chat)
   verificado: boolean;
-  precios: { actualizado: string | null; fuente: string | null; planes: Plan[] };
-  plan_gratis: { actualizado: string | null; fuente: string | null; resumen: string | null; limites: string[] };
-  ofertas: Oferta[];
   privacidad: { actualizado: string | null; fuente: string | null; resumen: string | null; puntos: string[] };
   especialidades?: { actualizado: string | null; fuente: string | null; puntos: string[] };
-  historico_precios: CambioPrecio[];
-  // Su mejor modelo actual (4 dic 2026: `modelos.mejor`; transición: `modelos.pago`). Apartado 10 de docs/FORMATO-DATOS.md.
-  // Los campos de precios y planes de arriba siguen en los datos, pero la web ya NO los enseña (web sin nada de pago).
-  modelos?: { mejor?: ModeloPlan[]; pago?: ModeloPlan[]; gratis?: ModeloPlan[] } | null;
-  precios_url?: string | null;
+  // Su mejor modelo actual (`modelos.mejor`). Apartado 10 de docs/FORMATO-DATOS.md.
+  modelos?: { mejor?: ModeloPlan[] } | null;
 }
 export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_modelsdev?: string | null; fuente?: string | null; nota?: string | null; fecha?: string | null }
 export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; alta?: string; comprobado?: string }
@@ -73,7 +63,7 @@ export const fecha = (s: string) => new Date(s).toLocaleDateString('es-ES', { da
 export const fechaCorta = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 
 // ── Resultados con UN SOLO ranking (4 dic 2026, web sin nada de pago). Formato: docs/FORMATO-DATOS.md, apartados 11 y 12.
-// Los escriben los agentes. Transición: si el archivo aún no trae `ranking`, se lee `pagando` (es la misma lista). `gratis` ya no se usa.
+// Los escriben los agentes. Solo `ranking` (7 dic 2026: quitada la transición `pagando`).
 // Si los archivos aún no existen, la web compila igual y estas variables quedan vacías.
 export interface Fuente { nombre: string; url: string; licencia?: string | null; fecha_datos?: string | null; atribucion?: string | null; cita?: string | null }
 export interface FilaResultado {
@@ -86,9 +76,8 @@ export interface Portada {
   mas_usadas?: { fuente: string; cita?: string | null; modelos: any[] } | null;
   fuentes: Fuente[];
 }
-// La lista única: `ranking`; mientras dure la transición, `pagando`.
-export const rankingDe = (x: any): FilaResultado[] =>
-  Array.isArray(x?.ranking) && x.ranking.length ? x.ranking : Array.isArray(x?.pagando) ? x.pagando : [];
+// La lista única: `ranking`.
+export const rankingDe = (x: any): FilaResultado[] => (Array.isArray(x?.ranking) ? x.ranking : []);
 const portadaFiles = import.meta.glob<any>('../../data/resultados/portada.json', { eager: true, import: 'default' });
 const portadaBruta = Object.values(portadaFiles)[0] ?? null;
 // Solo vale si trae tarea y alguna app en el ranking.
@@ -120,7 +109,7 @@ export const preguntaTarea = (t: Tarea) => `¿Qué IA uso para ${t.titulo.charAt
 export interface Resultado { tarea: string; titulo: string; descripcion?: string | null; fecha: string; fecha_datos?: string | null; fuente_ranking?: string | null; fuentes: Fuente[]; ranking: FilaResultado[]; aviso?: string | null }
 export interface Guia {
   tarea: string; titulo: string; fecha: string; actualizado?: string | null; aviso?: string | null; resumen?: string | null;
-  fuente_ranking?: string | null; ranking?: FilaResultado[]; pagando?: FilaResultado[]; gratis?: unknown; que_sabe_hacer?: Record<string, string[]>; por_que?: string[]; fuentes?: Fuente[];
+  fuente_ranking?: string | null; ranking?: FilaResultado[]; que_sabe_hacer?: Record<string, string[]>; por_que?: string[]; fuentes?: Fuente[];
 }
 const porNombre = <T,>(files: Record<string, T>) =>
   Object.fromEntries(Object.entries(files).map(([p, v]) => [p.split('/').pop()!.replace(/\.json$/, ''), v])) as Record<string, T>;
@@ -136,10 +125,9 @@ export function resultadoDe(slug: string): Resultado | null {
 export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b/i.test(t);
 export const guiaDe = (slug: string): Guia | null => guiaFiles[slug] ?? null;
 
-// ── Fichas: su mejor modelo de ahora (4 dic 2026). Sale de `modelos.mejor` (lo escribe código desde LMArena);
-// mientras dure la transición, de `modelos.pago` (mismo contenido). Sin dato: «por confirmar».
+// ── Fichas: su mejor modelo de ahora. Sale de `modelos.mejor` (lo escribe código desde LMArena). Sin dato: «por confirmar».
 export function mejorModelo(ia: IA): ModeloPlan | null {
-  const m = ia.modelos?.mejor?.[0] ?? ia.modelos?.pago?.[0] ?? null;
+  const m = ia.modelos?.mejor?.[0] ?? null;
   return m?.nombre ? m : null;
 }
 // En qué tareas sale esta IA y en qué puesto (para la ficha).

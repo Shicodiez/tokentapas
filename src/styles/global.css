@@ -261,12 +261,6 @@ td.num,th.num{text-align:right}
 .racion.oliva ul li::before{background:var(--oliva-claro)!important;box-shadow:none!important}
 .racion .fuente{margin:10px 0 0}
 .racion table{max-width:none}
-/* Ofertas: tiques recortados */
-.tickets{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.ticket{position:relative;height:100%;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(224,130,58,.22),rgba(180,85,45,.12));border:2px dashed rgba(255,180,94,.5)}
-.ticket strong{display:block;font-family:var(--titulos);font-size:1.15rem;line-height:1.2;margin-bottom:6px}
-.ticket p{margin:0 0 8px;color:#D9C8B2}
-.ticket .hasta{font-family:var(--mano);color:var(--ambar-claro)}
 .vacio-racion{color:var(--gris);margin:0 0 6px}
 
 /* La carta: todas las fichas en placas */
