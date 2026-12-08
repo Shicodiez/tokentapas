@@ -9,7 +9,7 @@ const { n } = Astro.props as any;
 const ia = n.ia ? iaPorSlug(n.ia) : undefined;
 const { Content } = n;
 ---
-<Base titulo={n.titulo} descripcion={n.resumen} imagen={`/novedades/${n.slug}/imagen.png`}>
+<Base titulo={n.titulo} descripcion={n.resumen} imagen={`/novedades/${n.slug}/imagen.png`} migas={[{ nombre: 'Novedades', url: '/novedades/' }, { nombre: n.titulo, url: `/novedades/${n.slug}/` }]} datos={{ '@type': 'Article', headline: n.titulo, description: n.resumen, datePublished: n.fecha, inLanguage: 'es', image: new URL(`/novedades/${n.slug}/imagen.png`, Astro.site).href, author: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio">

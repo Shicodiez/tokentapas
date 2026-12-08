@@ -24,7 +24,7 @@ const revisado = [ia.privacidad.actualizado, ia.especialidades?.actualizado, mej
 const puestos = puestosDe(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 ---
-<Base titulo={`${ia.nombre}: qué puede hacer y qué IA hay detrás`} descripcion={desc}>
+<Base titulo={`${ia.nombre}: qué puede hacer y qué IA hay detrás`} descripcion={desc} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio ficha-top">

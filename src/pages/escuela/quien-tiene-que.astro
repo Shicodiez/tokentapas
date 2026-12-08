@@ -206,7 +206,7 @@ const txtEstado = Object.fromEntries(estados.map((s) => [s.e, s.txt])) as Record
 const numClase = (slug: string) => lecciones.findIndex((l) => l.slug === slug) + 1;
 const siPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 's').length);
 ---
-<Base titulo="Quién tiene qué: tabla de funciones de ChatGPT, Claude, Gemini y más" descripcion="Tabla resumen de lo que trae cada IA (memoria, proyectos, conectores, agentes, imágenes, voz, vídeo…). Cada casilla con su fuente oficial y la fecha.">
+<Base titulo="Quién tiene qué: tabla de funciones de ChatGPT, Claude, Gemini y más" migas={[{ nombre: 'La escuela', url: '/escuela/' }, { nombre: 'Quién tiene qué', url: Astro.url.pathname }]} descripcion="Tabla resumen de lo que trae cada IA (memoria, proyectos, conectores, agentes, imágenes, voz, vídeo…). Cada casilla con su fuente oficial y la fecha.">
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 9</p>

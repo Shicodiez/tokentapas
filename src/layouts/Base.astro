@@ -1,9 +1,21 @@
 ---
 import '../styles/global.css';
-interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string }
-const { titulo, descripcion, noindex = false, imagen = '/og.png' } = Astro.props;
+interface Miga { nombre: string; url: string }
+interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string; migas?: Miga[]; datos?: Record<string, unknown> | Record<string, unknown>[] }
+const { titulo, descripcion, noindex = false, imagen = '/og.png', migas = [], datos } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(imagen, Astro.site);
+// Datos estructurados para Google (JSON-LD). Solo tipos que Google sigue usando:
+// WebSite en la portada, BreadcrumbList (camino de migas) y Article en novedades y trucos.
+const inicio = new URL('/', Astro.site).href;
+const ld: Record<string, unknown>[] = [];
+if (Astro.url.pathname === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TokenTapas', url: inicio, inLanguage: 'es' });
+if (!noindex && migas.length) ld.push({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ nombre: 'Inicio', url: '/' }, ...migas].map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.url, Astro.site).href })),
+});
+if (!noindex && datos) for (const d of Array.isArray(datos) ? datos : [datos]) ld.push({ '@context': 'https://schema.org', ...d });
+const ldTexto = ld.map((x) => JSON.stringify(x).replace(/</g, '\\u003c'));
 const ruta = Astro.url.pathname;
 const menu = [
   { href: '/', txt: 'Inicio' },
@@ -37,6 +49,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <meta name="theme-color" content="#15110E" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
+  {ldTexto.map((t) => <script type="application/ld+json" set:html={t} />)}
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>

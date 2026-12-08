@@ -28,7 +28,7 @@ const saber = Object.entries(g?.que_sabe_hacer ?? {})
   .filter((x) => x.ia && x.puntos.length);
 const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
 ---
-<Base titulo={pregunta} descripcion={`${t.descripcion} Qué IA va mejor para esto según rankings públicos, explicado fácil.`}>
+<Base titulo={pregunta} descripcion={`${t.descripcion} Qué IA va mejor para esto según rankings públicos, explicado fácil.`} migas={[{ nombre: '¿Qué IA uso?', url: '/que-ia-uso/' }, { nombre: pregunta, url: `/que-ia-uso/${t.slug}/` }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="migas"><a href="/que-ia-uso/">← Todas las tareas</a></p>
