@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-08T10:30",
+  "actualizado": "2026-12-08T23:45",
   "nota": "Herramientas sin ficha en Wikidata revisadas a mano por Claude (abriendo su web una sola vez). La cocina enseña «herramientas» con los botones Vale/No y guarda la decisión en control/decisiones.json con tipo «tematica». Solo las que llevan Vale entran en la web; la frase y la cita van tal cual. «descartadas» son las que Claude ya ha quitado y no vuelven a la lista de propuestas.",
   "herramientas": [
     {
@@ -32,6 +32,26 @@
       "cita": "A terminal AI assistant for Linux servers",
       "comprobado": "2026-12-08",
       "nota_claude": "Encaja en Programación, pero es muy técnica para el público de la web. Yo le daría No."
+    },
+    {
+      "nombre": "GoModel",
+      "url": "https://gomodel.enterpilot.io/",
+      "tema": "programacion",
+      "frase": "Para quien hace apps con IA: una sola puerta para hablar con muchos modelos distintos y cambiar de uno a otro sin tocar el código.",
+      "fuente": "https://gomodel.enterpilot.io/",
+      "cita": "an open-source AI gateway written in Go",
+      "comprobado": "2026-12-08",
+      "nota_claude": "Revisada otra vez con la regla de todos los niveles (antes la descarté por técnica). Encaja en Programación. Avanzado: hay que saber montar un programa en tu ordenador o servidor. Código abierto."
+    },
+    {
+      "nombre": "Fleetlayer",
+      "url": "https://fleetlayer.ai/",
+      "tema": "programacion",
+      "frase": "Junta en un mismo sitio los asistentes de programación (Claude Code, Codex…) que tienes en varios ordenadores, para que se hablen entre ellos y puedas seguirlos desde el móvil.",
+      "fuente": "https://fleetlayer.ai/",
+      "cita": "Manage your agents across every machine.",
+      "comprobado": "2026-12-08",
+      "nota_claude": "Revisada otra vez con la regla de todos los niveles (antes la descarté por técnica). Encaja en Programación. Avanzado: es para quien ya usa Claude Code o Codex. Código abierto."
     }
   ],
   "descartadas": [
@@ -44,19 +64,13 @@
     {
       "dominio": "pumpup.com",
       "nombre": "Pump Up",
-      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "motivo": "solo para empresas (sirve para automatizar una compañía)",
       "fecha": "2026-12-08"
     },
     {
       "dominio": "artspark.ai",
       "nombre": "Type anything, knit a",
       "motivo": "es una tienda de productos impresos",
-      "fecha": "2026-12-08"
-    },
-    {
-      "dominio": "gomodel.enterpilot.io",
-      "nombre": "GoModel",
-      "motivo": "pieza para programadores o empresas, no para el público de la web",
       "fecha": "2026-12-08"
     },
     {
@@ -74,19 +88,13 @@
     {
       "dominio": "wideband.dev",
       "nombre": "Flat fee inference limited",
-      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "motivo": "lo que ofrece es una forma de pago para usar modelos; la web no habla de pagos",
       "fecha": "2026-12-08"
     },
     {
       "dominio": "tinysfo.com",
       "nombre": "I made a tiny",
       "motivo": "no es de IA",
-      "fecha": "2026-12-08"
-    },
-    {
-      "dominio": "fleetlayer.ai",
-      "nombre": "Fleetlayer",
-      "motivo": "pieza para programadores o empresas, no para el público de la web",
       "fecha": "2026-12-08"
     },
     {
@@ -104,7 +112,7 @@
     {
       "dominio": "superdurable.io",
       "nombre": "Dex by SuperDurable",
-      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "motivo": "no es una herramienta de IA: es un motor de tareas para servidores que sirve para muchas cosas",
       "fecha": "2026-12-08"
     }
   ]
