@@ -170,16 +170,23 @@ const esDe = (u: unknown, prefijo: string) => typeof u === 'string' && u.startsW
 const porFecha = <T extends { fecha: string }>(l: T[]) => [...l].sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 const listaDe = (f: Record<string, any>) => { const v = Object.values(f)[0]; return Array.isArray(v) ? v : []; };
 
-export interface TrucoGente { fecha: string; titulo: string; para_que: string; prompt: string; como_usarlo: string; autor: string | null; nombre_original?: string; url_original: string; licencia: string }
-export const trucosGente: TrucoGente[] = porFecha(listaDe(import.meta.glob('../../data/trucos-gente.json', { eager: true, import: 'default' }))
-  .filter((t: any) => t?.titulo && t?.prompt && esDe(t.url_original, 'https://github.com/f/awesome-chatgpt-prompts/') && !hablaDePago(`${t.titulo} ${t.para_que} ${t.prompt} ${t.como_usarlo}`)));
+// Nivel de cada cosa (regla «Público» del 8 dic 2026: la web es para todos los niveles).
+export type Nivel = 'facil' | 'medio' | 'avanzado';
+export const NIVEL_TEXTO: Record<Nivel, string> = { facil: 'Para empezar', medio: 'Con algo de práctica', avanzado: 'Avanzado' };
+export const nivelDe = (x: unknown): Nivel | null => (x === 'facil' || x === 'medio' || x === 'avanzado' ? x : null);
 
-export interface Montaje { fecha: string; titulo: string; que_es: string; por_que_mola: string; idea_para_ti: string; hilo_hn: string; repo: string | null; puntos_hn: number; fecha_hn: string | null }
+export interface TrucoGente { fecha: string; titulo: string; para_que: string; prompt: string; como_usarlo: string; autor: string | null; nombre_original?: string; url_original: string; licencia: string; nivel?: Nivel | null }
+export const trucosGente: TrucoGente[] = porFecha(listaDe(import.meta.glob('../../data/trucos-gente.json', { eager: true, import: 'default' }))
+  .filter((t: any) => t?.titulo && t?.prompt && esDe(t.url_original, 'https://github.com/f/awesome-chatgpt-prompts/') && !hablaDePago(`${t.titulo} ${t.para_que} ${t.prompt} ${t.como_usarlo}`))
+  .map((t: any) => ({ ...t, nivel: nivelDe(t.nivel) })));
+
+export interface Montaje { fecha: string; titulo: string; que_es: string; por_que_mola: string; idea_para_ti: string; hilo_hn: string; repo: string | null; puntos_hn: number; fecha_hn: string | null; nivel?: Nivel | null }
 export const montajes: Montaje[] = porFecha(listaDe(import.meta.glob('../../data/montajes.json', { eager: true, import: 'default' }))
   .filter((m: any) => m?.titulo && esDe(m.hilo_hn, 'https://news.ycombinator.com/item?id=') && !hablaDePago(`${m.titulo} ${m.que_es} ${m.por_que_mola} ${m.idea_para_ti}`))
-  .map((m: any) => ({ ...m, repo: esDe(m.repo, 'https://github.com/') ? m.repo : null })));
+  .map((m: any) => ({ ...m, repo: esDe(m.repo, 'https://github.com/') ? m.repo : null, nivel: nivelDe(m.nivel) })));
 
-export interface Complemento { fecha: string; nombre: string; donde: string; que_hace: string; para_quien: string; ojo: string; repo: string; licencia: string; comprobado: string }
+export interface Complemento { fecha: string; nombre: string; donde: string; que_hace: string; para_quien: string; ojo: string; repo: string; licencia: string; comprobado: string; nivel?: Nivel | null }
 export const complementos: Complemento[] = porFecha(listaDe(import.meta.glob('../../data/complementos.json', { eager: true, import: 'default' }))
-  .filter((c: any) => c?.nombre && esDe(c.repo, 'https://github.com/') && !hablaDePago(`${c.nombre} ${c.que_hace} ${c.para_quien} ${c.ojo}`)));
+  .filter((c: any) => c?.nombre && esDe(c.repo, 'https://github.com/') && !hablaDePago(`${c.nombre} ${c.que_hace} ${c.para_quien} ${c.ojo}`))
+  .map((c: any) => ({ ...c, nivel: nivelDe(c.nivel) })));
 export const DONDE_COMPLEMENTO: Record<string, string> = { navegador: 'Navegador', vscode: 'VS Code', obsidian: 'Obsidian', movil: 'Móvil', ordenador: 'Ordenador', otro: 'Otros' };

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AvisoIA from '../components/AvisoIA.astro';
-import { trucosGente, montajes, complementos, DONDE_COMPLEMENTO, fecha } from '../lib/data';
+import { trucosGente, montajes, complementos, DONDE_COMPLEMENTO, NIVEL_TEXTO, fecha } from '../lib/data';
 
 const MAX = 12;
 const trucos = trucosGente.slice(0, MAX);
@@ -21,7 +21,7 @@ const partes = [
     <div class="envoltorio">
       <p class="antetitulo">Lo que se cuece</p>
       <h1>Lo que la gente hace con la IA</h1>
-      <p class="intro">Prompts que comparte la gente, cosas que monta con IA y complementos para sacarle más jugo. Cada día entra algo nuevo.</p>
+      <p class="intro">Prompts que comparte la gente, cosas que monta con IA y complementos para sacarle más jugo. Cada día entra algo nuevo. Hay de todo: para empezar, con algo de práctica y avanzado.</p>
       <p class="intro">Lo hace gente de a pie, no las compañías: úsalo con cabeza.</p>
     </div>
   </section>
@@ -39,7 +39,7 @@ const partes = [
       <ul class="cuece-lista">{trucos.map((t, i) => (
         <li class="cuece-item">
           <h3>{t.titulo}</h3>
-          <p class="cuece-fecha">{fecha(t.fecha)}</p>
+          <p class="cuece-fecha">{fecha(t.fecha)}{t.nivel && <> · <span class={`nivel nivel-${t.nivel}`}>{NIVEL_TEXTO[t.nivel]}</span></>}</p>
           <p>{t.para_que}</p>
           <div class="plantilla"><pre id={`truco-${i}`}>{t.prompt}</pre>
             <button type="button" class="boton copiar" data-copiar={`truco-${i}`}>Copiar el prompt</button></div>
@@ -57,7 +57,7 @@ const partes = [
       <ul class="cuece-lista">{proyectos.map((m) => (
         <li class="cuece-item">
           <h3>{m.titulo}</h3>
-          <p class="cuece-fecha">{fecha(m.fecha)}</p>
+          <p class="cuece-fecha">{fecha(m.fecha)}{m.nivel && <> · <span class={`nivel nivel-${m.nivel}`}>{NIVEL_TEXTO[m.nivel]}</span></>}</p>
           <p>{m.que_es}</p>
           <p><strong>Por qué mola:</strong> {m.por_que_mola}</p>
           <p class="cuece-idea"><strong>Idea para ti:</strong> {m.idea_para_ti}</p>
@@ -76,6 +76,7 @@ const partes = [
         <ul class="cuece-lista">{g.lista.map((c) => (
           <li class="cuece-item">
             <h4><a href={c.repo} rel="noopener nofollow" target="_blank">{c.nombre}</a></h4>
+            {c.nivel && <p class="cuece-fecha"><span class={`nivel nivel-${c.nivel}`}>{NIVEL_TEXTO[c.nivel]}</span></p>}
             <p>{c.que_hace}</p>
             <p><strong>Para quién:</strong> {c.para_quien}</p>
             <p class="cuece-ojo"><strong>Ojo:</strong> {c.ojo}</p>

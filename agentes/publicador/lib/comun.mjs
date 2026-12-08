@@ -2,6 +2,7 @@ import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/pro
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 export const normalizar = (s) =>
   String(s ?? '')
@@ -96,6 +97,10 @@ export async function listarMd(dir) {
     return [];
   }
 }
+
+// Misma huella que agentes/revisor/lib/comun.mjs (sha256 en hexadecimal): el Publicador
+// la compara con la que guardó el Revisor para no publicar algo cambiado después.
+export const hash = (texto) => createHash('sha256').update(String(texto ?? '')).digest('hex');
 
 export function hoyMadrid() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
