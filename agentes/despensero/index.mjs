@@ -12,7 +12,13 @@ import {
   mezclarAvisos,
 } from '../comun/util.mjs';
 import { comprobarWikidata } from './lib/comprobar.mjs';
-import { descubrir } from './lib/candidatas.mjs';
+import { descubrir, motivoDescarte } from './lib/candidatas.mjs';
+import {
+  aprobadasPorSergio,
+  cargarAprobacion,
+  dominiosYaRevisados,
+  herramientaDeEntrada,
+} from './lib/aprobadas.mjs';
 import {
   altasDelDia,
   anadirAviso,
@@ -155,7 +161,7 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   await escribirJson(FICHERO_CONTROL, lista);
 }
 
-async function guardarCandidatas(propuestas, hoy, tematicas) {
+async function guardarCandidatas(propuestas, hoy, tematicas, { fuentes = {}, yaRevisados = new Set() } = {}) {
   const lista = Array.isArray(propuestas) ? propuestas : [];
   const actual = await leerJson(FICHERO_CANDIDATAS, null);
   if (lista.length === 0 && !actual) return 0;
@@ -167,6 +173,7 @@ async function guardarCandidatas(propuestas, hoy, tematicas) {
     const clave = String(p.url ?? p.nombre ?? '').toLowerCase();
     const d = dominio(p.url);
     if (d && yaEnWeb.has(d)) continue;
+    if (d && yaRevisados.has(d)) continue;
     const esPrensa = /art[ií]culo de prensa/i.test(String(p.motivo ?? ''));
     mapa.set(clave, {
       nombre: p.nombre ?? null,
@@ -184,6 +191,11 @@ async function guardarCandidatas(propuestas, hoy, tematicas) {
   for (const c of mapa.values()) {
     const d = c.dominio ?? dominio(c.url);
     if (d && yaEnWeb.has(d)) continue;
+    // Lo que Claude ya revisó o Sergio ya decidió no vuelve a la lista.
+    if (d && yaRevisados.has(d)) continue;
+    // Las noticias de compañías y lo que no habla de IA tampoco (limpia
+    // también las propuestas viejas guardadas antes de este filtro).
+    if (motivoDescarte({ titulo: c.titulo ?? c.nombre, url: c.url }, fuentes)) continue;
     vigentes.push(c);
   }
   const candidatas = vigentes.slice(-100);
@@ -415,6 +427,31 @@ async function main() {
   let altasHoy = altasPrevias;
   let comprobadas = 0;
   const bajas = [];
+
+  // Primero, las herramientas que Claude revisó a mano y Sergio aprobó con
+  // «Vale» en La cocina. Van tal cual las dejó Claude y cuentan para el
+  // máximo de 3 altas al día; las que no quepan entran otro día.
+  const aprobacion = await cargarAprobacion(RAIZ);
+  const yaRevisados = dominiosYaRevisados(aprobacion);
+  for (const e of aprobadasPorSergio(aprobacion)) {
+    if (!coincideSolo(e, solo)) continue;
+    if (herramientasPorDominio(propuesta).has(e.dominio)) continue;
+    if (estaRetirada(estado, e.dominio)) continue;
+    if (sinAltas || altasHoy >= maxAltas) {
+      registro.avisos.push(`${e.nombre}: aprobada por Sergio; entra otro día (máximo de altas).`);
+      continue;
+    }
+    const herramienta = herramientaDeEntrada(e, hoy);
+    const antes = propuesta;
+    propuesta = ponerHerramienta(propuesta, e.tema, herramienta);
+    if (propuesta === antes) {
+      registro.avisos.push(`${e.nombre}: la temática «${e.tema}» no existe; no se puede dar de alta.`);
+      continue;
+    }
+    altasHoy += 1;
+    registrarAlta(estado, { dominio: e.dominio, nombre: e.nombre, tema: e.tema, fecha: hoy });
+    registro.altas.push({ ...herramienta, dominio: e.dominio, tema: e.tema, cambio_nombre: null, aprobada_por: 'sergio' });
+  }
 
   if (pendientes.length > 0 && !process.env.DEEPSEEK_API_KEY) {
     registro.avisos.push('Falta DEEPSEEK_API_KEY: no se puede comprobar ni proponer nada.');
@@ -697,6 +734,7 @@ async function main() {
           wikidata: a.herramienta.wikidata ?? null,
           cita: a.herramienta.cita ?? null,
           cambio_nombre: info?.cambio_nombre ?? null,
+          aprobada_por: info?.aprobada_por ?? null,
           alta: a.herramienta.alta ?? hoy,
           fecha: hoy,
         };
@@ -741,7 +779,7 @@ async function main() {
     }
   }
 
-  const guardadas = await guardarCandidatas(propuestasControl, hoy, actual);
+  const guardadas = await guardarCandidatas(propuestasControl, hoy, actual, { fuentes, yaRevisados });
   if (guardadas > 0) {
     registro.avisos.push(`${guardadas} propuestas para Claude en control/despensero-candidatas.json.`);
   }

@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-08T10:30",
+  "nota": "Herramientas sin ficha en Wikidata revisadas a mano por Claude (abriendo su web una sola vez). La cocina enseña «herramientas» con los botones Vale/No y guarda la decisión en control/decisiones.json con tipo «tematica». Solo las que llevan Vale entran en la web; la frase y la cita van tal cual. «descartadas» son las que Claude ya ha quitado y no vuelven a la lista de propuestas.",
+  "herramientas": [
+    {
+      "nombre": "Local Bakery",
+      "url": "https://localbakery.co/",
+      "tema": "video",
+      "frase": "Programa para el ordenador que crea, edita y pone música a vídeos hechos con IA.",
+      "fuente": "https://localbakery.co/",
+      "cita": "A desktop studio that generates, edits, recasts, scores and publishes AI video",
+      "comprobado": "2026-12-08",
+      "nota_claude": "Va bien para Vídeo. Es para gente algo mañosa: usa la tarjeta gráfica del ordenador o claves propias."
+    },
+    {
+      "nombre": "Turaen",
+      "url": "https://turaen.com/",
+      "tema": "programacion",
+      "frase": "Ayudante de programación para Windows que edita archivos y ejecuta órdenes con IA en tu propio ordenador.",
+      "fuente": "https://turaen.com/",
+      "cita": "It edits real files, runs real terminal commands, and keeps working overnight on your own hardware",
+      "comprobado": "2026-12-08",
+      "nota_claude": "Encaja en Programación. Proyecto pequeño y nuevo."
+    },
+    {
+      "nombre": "Opsh",
+      "url": "https://opsh.dev/",
+      "tema": "programacion",
+      "frase": "Le dices qué quieres hacer en un servidor Linux y la IA lo hace, enseñándote antes el plan.",
+      "fuente": "https://opsh.dev/",
+      "cita": "A terminal AI assistant for Linux servers",
+      "comprobado": "2026-12-08",
+      "nota_claude": "Encaja en Programación, pero es muy técnica para el público de la web. Yo le daría No."
+    }
+  ],
+  "descartadas": [
+    {
+      "dominio": "offlaneai.com",
+      "nombre": "AI tools that run",
+      "motivo": "junta unas 50 herramientas distintas; no se dedica a una sola cosa",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "pumpup.com",
+      "nombre": "Pump Up",
+      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "artspark.ai",
+      "nombre": "Type anything, knit a",
+      "motivo": "es una tienda de productos impresos",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "gomodel.enterpilot.io",
+      "nombre": "GoModel",
+      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "books.opendb.app",
+      "nombre": "15,000 HN-recommended books, 100 AI insights per book",
+      "motivo": "no es una herramienta para ninguna temática",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "piano.alexitc.com",
+      "nombre": "Web app to practice",
+      "motivo": "no es de IA",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "wideband.dev",
+      "nombre": "Flat fee inference limited",
+      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "tinysfo.com",
+      "nombre": "I made a tiny",
+      "motivo": "no es de IA",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "fleetlayer.ai",
+      "nombre": "Fleetlayer",
+      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "openai.com",
+      "nombre": "OpenAI (noticias)",
+      "motivo": "noticias de OpenAI, no herramientas",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "gitvolt.com",
+      "nombre": "GitVolt 2.0, rewritten using",
+      "motivo": "no usa IA",
+      "fecha": "2026-12-08"
+    },
+    {
+      "dominio": "superdurable.io",
+      "nombre": "Dex by SuperDurable",
+      "motivo": "pieza para programadores o empresas, no para el público de la web",
+      "fecha": "2026-12-08"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import {
   validarListaTematicas,
 } from '../../despensero/lib/tematicas.mjs';
 import { pareceListaDeEspera } from '../../despensero/lib/comprobar.mjs';
+import { altaAprobadaPorSergio, cargarAprobacion } from '../../despensero/lib/aprobadas.mjs';
 import { escribirJson, hash, leerJson } from './comun.mjs';
 import { estable, normalizarTexto } from '../../comun/util.mjs';
 
@@ -81,6 +82,7 @@ export async function revisarTematicasArchivo({
   const comprobacion = {
     citas_comprobadas: 0,
     fichas_wikidata: 0,
+    aprobadas_sergio: 0,
     altas: 0,
     bajas: 0,
     cambios: 0,
@@ -129,6 +131,7 @@ export async function revisarTematicasArchivo({
 
   const cambiosDetalle = new Set(detalleCambios.map((c) => c?.dominio).filter(Boolean));
   const temas = propuesta.map((t) => ({ slug: t.slug, nombre: t.nombre }));
+  const aprobacion = await cargarAprobacion(raiz);
 
   for (const alta of cambios.altas) {
     const r = validarHerramienta({ ...alta.herramienta, tema: alta.tema }, { temas, exigirCita: true, esNueva: true });
@@ -138,6 +141,12 @@ export async function revisarTematicasArchivo({
       // Ficha de Wikidata: no se abre la web de la herramienta. La fuente ya
       // se ha comprobado en validarHerramienta (página de Wikidata correcta).
       comprobacion.fichas_wikidata += 1;
+      continue;
+    }
+    if (altaAprobadaPorSergio({ alta, ...aprobacion })) {
+      // Sin Wikidata, pero revisada a mano por Claude (frase y cita) y con el
+      // «Vale» de Sergio en La cocina. Tiene que coincidir al pie de la letra.
+      comprobacion.aprobadas_sergio += 1;
       continue;
     }
     if (!puedeAbrirWeb) {

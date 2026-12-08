@@ -15,6 +15,35 @@ const HOSTS_PRENSA = new Set([
   'arstechnica.com', 'feeds.arstechnica.com', 'venturebeat.com', 'www.venturebeat.com',
 ]);
 
+// El título tiene que hablar de IA. Si no, no es una herramienta para
+// «Por temática» (por ejemplo, una app de piano o un cliente de Git).
+const RE_HABLA_DE_IA =
+  /\b(?:ai|a\.i\.|ia|llms?|gpts?|genai|agents?|agentic|chatbots?|machine\s+learning|neural|inteligencia\s+artificial|artificial\s+intelligence|text[-\s]to[-\s](?:image|video|speech|music))\b/i;
+
+function hostsDeCompanias(fuentes) {
+  const set = new Set();
+  for (const f of fuentes?.descubrimiento?.rss ?? []) {
+    const h = dominio(f?.url);
+    if (h) set.add(h);
+    const extra = String(f?.host ?? '').toLowerCase().replace(/^www\./, '');
+    if (extra) set.add(extra);
+  }
+  return set;
+}
+
+// Motivo para no proponer nunca una candidata (ni a Claude ni a la web), o null.
+// Sirve también para limpiar las propuestas viejas que ya estaban guardadas.
+export function motivoDescarte({ titulo, url } = {}, fuentes = {}) {
+  const host = dominio(url);
+  if (!host) return 'sin enlace válido';
+  const companias = hostsDeCompanias(fuentes);
+  if ([...companias].some((h) => host === h || host.endsWith(`.${h}`))) {
+    return 'es una noticia del blog de una compañía, no una herramienta';
+  }
+  if (!RE_HABLA_DE_IA.test(String(titulo ?? ''))) return 'el título no habla de IA';
+  return null;
+}
+
 function limpiar(valor, max = 120) {
   const s = String(valor ?? '').replace(/\s+/g, ' ').trim();
   if (!s) return '';
@@ -209,6 +238,12 @@ export async function descubrir({
     const clave = `${host}|${nombre.toLowerCase()}`;
     if (vistos.has(clave)) continue;
     vistos.add(clave);
+
+    const descarte = motivoDescarte(cruda, fuentes);
+    if (descarte) {
+      descartes.push({ ...cruda, nombre, motivo: descarte });
+      continue;
+    }
 
     if (
       (bloqueados.nombres ?? []).some((n) => String(n).toLowerCase() === nombre.toLowerCase()) ||
