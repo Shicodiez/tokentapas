@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-08T16:34:59.645Z",
+  "fecha": "2026-12-08T19:05:15.433Z",
   "fecha_dia": "2026-12-08",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -56,8 +56,8 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 3,
+      "motivo": null
     },
     {
       "ia": "gemini",
@@ -65,7 +65,7 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 2,
+      "items": 3,
       "motivo": null
     },
     {
@@ -178,31 +178,49 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 3,
-  "borradores": [],
-  "descartados": [
+  "candidatos": 7,
+  "borradores": [
     {
-      "ia": "copilot",
-      "titulo": "AI safety can’t wait—We need bold action now to protect the public",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "la noticia no encaja en ninguna de las categorías claras"
+      "archivo": "2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes.md",
+      "archivo_citas": "2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes.json",
+      "titulo": "Gemini estrena Nano Banana 3 para crear y editar imágenes",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "modelo-nuevo",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true
     },
     {
+      "archivo": "2026-12-08-nano-banana-3-llega-a-google-flow-con-un-editor-de-imagenes.md",
+      "archivo_citas": "2026-12-08-nano-banana-3-llega-a-google-flow-con-un-editor-de-imagenes.json",
+      "titulo": "Nano Banana 3 llega a Google Flow con un editor de imágenes",
       "ia": "gemini",
-      "titulo": "Pomelli can now turn your photos and video clips into short promo videos.",
-      "origen": "rss",
+      "nombre": "Gemini",
       "tipo": "funcion-nueva",
-      "motivo": "ya se había usado antes"
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+      ],
+      "citas": 4,
+      "cifras_en_citas": true
     },
     {
+      "archivo": "2026-12-08-google-lleva-nano-banana-3-a-las-busquedas-para-crear-y.md",
+      "archivo_citas": "2026-12-08-google-lleva-nano-banana-3-a-las-busquedas-para-crear-y.json",
+      "titulo": "Google lleva Nano Banana 3 a las búsquedas para crear y editar imágenes",
       "ia": "gemini",
-      "titulo": "Relive your favorite 2026 moments with Google Photos Recap",
-      "origen": "rss",
+      "nombre": "Gemini",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo anuncia el despliegue global de Google Photos Recap, sin datos sobre una función nueva de IA ni detalles citables más allá del titular y una frase genérica."
+      "fuentes": [
+        "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+      ],
+      "citas": 3,
+      "cifras_en_citas": true
     }
   ],
+  "descartados": [],
   "trucos": {
     "publicados": [],
     "descartados": [],
@@ -336,7 +354,7 @@
     "guardado": true,
     "fecha": "2026-12-08"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 15,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Ya hay un truco publicado hoy; no se añade otro.",
+  "duracion_seg": 14,
   "estado": "ok"
 }

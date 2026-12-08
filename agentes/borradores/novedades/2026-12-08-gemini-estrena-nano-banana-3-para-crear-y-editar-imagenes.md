@@ -1,0 +1,16 @@
+---
+titulo: "Gemini estrena Nano Banana 3 para crear y editar imágenes"
+fecha: "2026-12-08"
+resumen: "Google presenta Nano Banana 3 en la app de Gemini, con paquetes de estilos y controles de edición más precisos para trabajar con imágenes."
+ia: "gemini"
+tipo: "modelo-nuevo"
+fuentes: ["https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"]
+---
+
+Google ha presentado Nano Banana 3 dentro de la aplicación Gemini. Se trata de una nueva versión pensada para crear y retocar imágenes desde esa app.
+
+Una de las novedades son los paquetes de estilos, que permiten dar un aspecto concreto a las imágenes que se generan. Así se puede elegir un estilo sin tener que describirlo cada vez con palabras.
+
+También llega un control de edición más preciso. Esto significa que al modificar una imagen se puede indicar con más exactitud qué parte cambiar y cómo hacerlo.
+
+Con estos cambios, la app de Gemini busca facilitar el trabajo visual de quienes crean o ajustan imágenes dentro de ella. La novedad se centra en esas dos herramientas: los estilos y la edición detallada.
