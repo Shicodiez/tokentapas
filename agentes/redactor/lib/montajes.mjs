@@ -28,7 +28,7 @@ TU TRABAJO
 - Cuenta qué es, por qué puede interesar y una idea que el lector pueda copiar con su IA de siempre.
 - NUNCA copies frases del texto original: ni una secuencia de 8 palabras seguidas.
 - No inventes datos que no estén en el texto o en el README.
-- Escribe en castellano sencillo, para gente normal.
+- Escribe en castellano sencillo, para todos los niveles; si hace falta saber algo técnico, dilo en una frase.
 
 REGLAS
 - Nada de países, regiones, continentes ni ciudades.
@@ -36,7 +36,7 @@ REGLAS
 - Nada de promesas de ganar dinero ni beneficios garantizados.
 - Nada de enlaces dentro de los textos.
 - Si el proyecto es de cripto, apuestas, contenido adulto, salud, abogacía, dinero, vigilancia, spam, saltarse normas, imitar personas reales o hacking, descártalo.
-- Si solo lo entiende un programador (librerías, SDK, infraestructura, frameworks, APIs para desarrolladores), descártalo.
+- Puedes contar proyectos técnicos; si hace falta usar código, la terminal o una API, dilo en una frase y marca el nivel «avanzado».
 
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
 {
@@ -44,7 +44,8 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "titulo": "10-90 caracteres, qué es, en castellano",
   "que_es": "una frase de 8-35 palabras",
   "por_que_mola": "una frase de 8-35 palabras",
-  "idea_para_ti": "una frase de 8-40 palabras que empiece por «Pídele a tu IA que…» o similar"
+  "idea_para_ti": "una frase de 8-40 palabras que empiece por «Pídele a tu IA que…» o similar",
+  "nivel": "facil|medio|avanzado"
 }
 
 Si hay que descartarlo:

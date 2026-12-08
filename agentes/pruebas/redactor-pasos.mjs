@@ -10,6 +10,7 @@ import {
   validarListaTrucos,
   validarPropuesta,
 } from '../redactor/lib/trucos.mjs';
+import { SISTEMA_SEGUNDA_OPINION } from '../revisor/lib/revisar.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -43,6 +44,28 @@ const FUENTES = {
     hosts: ['gemini.google.com', 'support.google.com'],
     trucos: { paginas: [URL_PAGINA], repos: [], rss: false },
   },
+};
+
+const PAGINA_API = `Use the Gemini API from the terminal
+To use the Gemini API, you need an API key. Open a terminal and set your API key.
+Send a request with a short question and Gemini returns an answer in the terminal.
+If the command fails, check that the API key is set.
+You can change the question and send another request.`;
+
+const BUENA_API = {
+  titulo: 'Pide respuestas a Gemini desde la terminal',
+  texto:
+    'Puedes usar la API de Gemini desde una terminal y recibir la respuesta allí. Antes necesitas una clave de API y saber abrir la terminal.',
+  categoria: 'Otro',
+  dificultad: 'Avanzado',
+  cita: 'To use the Gemini API, you need an API key',
+  pasos: [
+    'Abre una terminal en tu ordenador.',
+    'Comprueba que tienes una clave de API y que está configurada.',
+    'Envía una petición con una pregunta corta y espera la respuesta.',
+    'Si da error, revisa que la clave de API siga puesta.',
+  ],
+  necesitas: ['Necesitas saber abrir una terminal y tener una clave de API.'],
 };
 
 const BUENA = {
@@ -163,6 +186,52 @@ await prueba('Una propuesta buena se acepta y se guarda con pasos y necesitas', 
   assert.ok(claves.indexOf('pasos') > claves.indexOf('fuentes'));
   assert.ok(claves.indexOf('pasos') < claves.indexOf('respaldo'));
   assert.ok(claves.indexOf('necesitas') < claves.indexOf('respaldo'));
+});
+
+await prueba('Un truco de la API se acepta como Avanzado y explica en necesitas qué hace falta', async () => {
+  const contextoApi = { ...contexto, paginaTexto: PAGINA_API };
+  const validado = validarPropuesta({ salida: clonar(BUENA_API), ...contextoApi });
+  assert.equal(validado.ok, true, (validado.errores ?? []).join('; '));
+  assert.equal(validado.truco.dificultad, 'Avanzado');
+  assert.ok(validado.truco.necesitas.some((n) => /terminal/i.test(n)));
+
+  const sinNecesitas = clonar(BUENA_API);
+  sinNecesitas.necesitas = [];
+  const malo = validarPropuesta({ salida: sinNecesitas, ...contextoApi });
+  assert.equal(malo.ok, false);
+  assert.ok(
+    (malo.errores ?? []).some((e) => /avanzado.*necesitas|necesitas.*avanzado/i.test(e)),
+    (malo.errores ?? []).join('; '),
+  );
+
+  const { raiz, ruta, usadas } = prepararCarpeta('publica-api-avanzado');
+  await rm(raiz, { recursive: true, force: true });
+  process.env.DEEPSEEK_API_KEY = 'prueba';
+  process.env.REDACTOR_TRUCOS_SIN_HN = '1';
+  globalThis.fetch = async () => respuestaIA(BUENA_API);
+  const resultado = await ejecutarTrucos({
+    raiz,
+    rutaTrucos: ruta,
+    rutaUsadas: usadas,
+    ias: IAS,
+    fuentes: FUENTES,
+    hoy: HOY,
+    urlForzada: URL_PAGINA,
+    iaForzada: 'gemini',
+    build: false,
+    abrir: async (url) => ({ ok: true, estado: 200, texto: PAGINA_API, url }),
+  });
+  assert.equal(resultado.registro.publicados.length, 1, JSON.stringify(resultado.registro));
+  const lista = JSON.parse(await readFile(ruta, 'utf8'));
+  assert.equal(lista[0].dificultad, 'Avanzado');
+  assert.deepEqual(lista[0].necesitas, BUENA_API.necesitas);
+});
+
+await prueba('La segunda opinión de una novedad técnica no rechaza por el tema', async () => {
+  assert.ok(!/solo resulta útil para empresas o programadores/i.test(SISTEMA_SEGUNDA_OPINION));
+  assert.match(SISTEMA_SEGUNDA_OPINION, /aunque el tema sea avanzado/);
+  assert.match(SISTEMA_SEGUNDA_OPINION, /desde principiantes hasta gente con experiencia/);
+  assert.match(SISTEMA_SEGUNDA_OPINION, /nunca rechaces por el público/i);
 });
 
 await prueba('Se rechaza un nombre original entre paréntesis que no está en la página', async () => {

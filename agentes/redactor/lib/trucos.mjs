@@ -302,6 +302,9 @@ export function validarTruco(truco, { hoy, ias, fuentes, nuevo = false } = {}) {
   if (!categoria) errores.push(`la categoría "${truco.categoria ?? ''}" no es válida`);
   const dificultad = canonico(DIFICULTADES, truco.dificultad);
   if (!dificultad) errores.push(`la dificultad "${truco.dificultad ?? ''}" no es válida`);
+  if (dificultad === 'Avanzado' && (!Array.isArray(truco.necesitas) || truco.necesitas.length === 0)) {
+    errores.push('un truco avanzado tiene que explicar en «necesitas» qué hace falta saber o tener');
+  }
 
   const iaSlug = typeof truco.ia === 'string' && truco.ia.trim() ? truco.ia.trim() : null;
   const ia = iaSlug ? (ias ?? []).find((x) => x.slug === iaSlug) : null;
@@ -462,20 +465,20 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
   return { ok: true, truco, cita };
 }
 
-export const SISTEMA_TRUCOS = `Eres el Redactor de TokenTapas, una web que cuenta en castellano sencillo cómo sacar partido a las IAs. Escribes para gente normal, no para programadores.
+export const SISTEMA_TRUCOS = `Eres el Redactor de TokenTapas, una web que cuenta en castellano sencillo cómo sacar partido a las IAs. Escribes para todos los niveles, desde quien empieza hasta quien ya sabe mucho, y lo cuentas siempre fácil.
 
 TU TRABAJO
-- Propón UN truco práctico que una persona normal pueda hacer con la IA, usando solo el TEXTO OFICIAL que te doy.
+- Propón UN truco práctico que se pueda hacer con la IA, usando solo el TEXTO OFICIAL que te doy.
 - Vale cualquier cosa útil y concreta: usar Skills, GPTs, Gems, Proyectos, conectores, agentes, funciones de la app, etc.
-- Descarta lo que sea solo para empresas, solo para programadores, solo de API/SDK, solo de código o que no sea un truco claro.
-- Dificultad: elige «Fácil» casi siempre; «Medio» de vez en cuando; «Avanzado» solo si de verdad hace falta.
+- Descarta lo que sea solo para empresas (cuentas de empresa que una persona no puede tener) o que no sea un truco claro.
+- Dificultad: elige con honestidad. «Fácil» si lo puede hacer cualquiera desde la app; «Medio» si hay que activar opciones o preparar algo; «Avanzado» si hace falta usar código, la terminal, la API o herramientas de programador. En «Avanzado», «necesitas» tiene que decir qué hace falta saber o tener, sacado del TEXTO OFICIAL.
 - El truco tiene que poder hacerse con esa IA tal como se usa hoy. Nada de planes futuros ni rumores.
 - Usa tus propias palabras. No copies frases de la página (salvo la cita).
 - No inventes nada: ni funciones, ni pasos, ni límites, ni cifras, ni ejemplos, ni casos de uso. Si un ejemplo o un detalle no está en el texto oficial, no lo añadas.
 - Si la página está en inglés, pásalo al castellano con tus palabras, sin añadir nada que no diga.
 - El título y el texto deben explicar lo mismo que respalda la cita, sin adornos.
 - Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes. Si el truco solo se entiende hablando de eso, descártalo.
-- Si la página no da pasos suficientes para que una persona normal haga el truco, descarta el truco. Es mejor no publicar que dar un truco sin «cómo se hace».
+- Si la página no da pasos suficientes para que alguien con el nivel que marcas lo pueda hacer, descarta el truco. Es mejor no publicar que dar un truco sin «cómo se hace».
 
 CITA
 - Devuelve una cita literal de la página oficial que demuestre el truco.
@@ -505,7 +508,7 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "necesitas": ["Requisito o aviso corto (10-200 caracteres)"]
 }
 
-Si la página no da para un truco honesto para gente normal, responde:
+Si la página no da para un truco honesto y bien explicado, responde:
 {"descartar": true, "motivo": "..."}
 
 SEGURIDAD
@@ -1164,18 +1167,6 @@ export async function ejecutarTrucos({
       actuales.some((t) => normalizarTexto(t?.titulo) === normalizarTexto(resultado.truco.titulo));
     if (repetido) {
       registro.descartados.push({ ia: ia.slug, url: candidato.url, motivo: 'el truco ya estaba publicado' });
-      continue;
-    }
-
-    const avanzadosRecientes = actuales
-      .slice(0, 10)
-      .filter((t) => canonico(DIFICULTADES, t?.dificultad) === 'Avanzado').length;
-    if (resultado.truco.dificultad === 'Avanzado' && avanzadosRecientes >= 2) {
-      registro.descartados.push({
-        ia: ia.slug,
-        url: candidato.url,
-        motivo: 'ya hay demasiados trucos avanzados recientes; se busca uno más fácil',
-      });
       continue;
     }
 

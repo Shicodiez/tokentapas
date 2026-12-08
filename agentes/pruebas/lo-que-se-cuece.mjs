@@ -122,8 +122,11 @@ const CSV_TEXTO =
 const CSV_SOLO_MALOS =
   'act,prompt\n' +
   '"Weekend DIY Project Planner (YAML)","role: Weekend DIY Project Planner\\ngoal: Turn one home DIY project into a realistic two-day plan.\\noutput_format: { materials: [string], schedule: [string] }"\n' +
-  '"Electrical Drawing to I/O List","I want you to act as a controls technician building an I/O list from electrical drawings. Transcribe the PLC I/O sheet into a table with one row per channel and signal type."\n' +
   '"Blue Alley at Sunrise","A blue-washed stepped alley at sunrise, photographed as a tilt-shift miniature. Photoreal travel photography, wide landscape 16:9. No people, no text."\n';
+
+const CSV_PROGRAMACION =
+  'act,prompt\n' +
+  '"Python Script Helper","Write a Python script that reads a spreadsheet, cleans the rows and prints a short summary of the errors it finds."\n';
 
 const TRUCO_SALIDA = {
   descartar: false,
@@ -205,6 +208,32 @@ const COMPLEMENTO_SALIDA = {
   que_hace: 'Convierte tus notas desordenadas en un resumen limpio sin salir del navegador.',
   para_quien: 'Para quien toma notas rápidas y luego no las entiende.',
   ojo: 'Se instala a mano y necesita un modelo en tu ordenador para funcionar sin conexión.',
+  nivel: 'facil',
+};
+
+const TRUCO_PROGRAMACION_SALIDA = {
+  descartar: false,
+  titulo: 'Limpia una hoja de cálculo con un script',
+  para_que: 'Sirve para ordenar datos y ver los errores sin hacerlo a mano.',
+  prompt:
+    'Escribe un script que lea una hoja de cálculo, limpie las filas y muestre un resumen corto de los errores que encuentre.',
+  como_usarlo: 'Copia el prompt, cambia lo que va entre corchetes y pégalo en tu IA.',
+  nivel: 'avanzado',
+};
+
+const REPO_TERMINAL = {
+  ...REPO_SEARCH,
+  name: 'ai-term',
+  description: 'An AI terminal helper that summarizes long logs in plain words.',
+  html_url: 'https://github.com/someone/ai-term',
+};
+
+const REPO_TERMINAL_DETALLE = {
+  ...REPO_DETALLE,
+  name: 'ai-term',
+  full_name: 'someone/ai-term',
+  description: REPO_TERMINAL.description,
+  html_url: REPO_TERMINAL.html_url,
 };
 
 function redTrucos({ readme = README_CC0, csv = CSV_TEXTO } = {}) {
@@ -288,7 +317,7 @@ await prueba('Trucos: un truco ya publicado se rechaza', async () => {
   assert.ok(/repetir|repite|publicad/i.test((revision.motivos ?? []).join(' ')), (revision.motivos ?? []).join('; '));
 });
 
-await prueba('Trucos: no se elige un prompt en YAML, técnico o de imagen si toca texto', conClave(async () => {
+await prueba('Trucos: se descarta YAML; uno técnico ya no se descarta; la imagen espera su turno', conClave(async () => {
   const yaml = motivoDescarte({
     act: 'Weekend DIY Project Planner (YAML)',
     prompt: 'role: planner\ntask: plan the weekend\noutput_format: { materials: [string] }',
@@ -296,9 +325,9 @@ await prueba('Trucos: no se elige un prompt en YAML, técnico o de imagen si toc
   assert.ok(yaml);
   const tecnico = motivoDescarte({
     act: 'Electrical Drawing to I/O List',
-    prompt: 'Act as a controls technician building an I/O list from electrical drawings and a PLC sheet.',
+    prompt: 'Act as a controls technician and write a script to organize the I/O list in a spreadsheet.',
   });
-  assert.ok(tecnico);
+  assert.equal(tecnico, null);
   assert.equal(permiteOtroDeImagen([]), false);
   assert.equal(permiteOtroDeImagen([{ prompt: 'texto uno' }, { prompt: 'texto dos' }]), true);
   assert.equal(
@@ -322,6 +351,32 @@ await prueba('Trucos: no se elige un prompt en YAML, técnico o de imagen si toc
   const propuesta = await leerJson(path.join(raiz, 'agentes', 'borradores', 'trucos-gente', 'propuesta.json'), null);
   assert.equal(propuesta, null);
 }));
+
+await prueba('Trucos: un prompt de programación entra y se publica con nivel avanzado', conClave(async () => {
+  const raiz = await prepararRaiz('trucos-programacion');
+  const salida = await ejecutarTrucosGente({
+    raiz,
+    hoy: HOY,
+    pedirImpl: redTrucos({ csv: CSV_PROGRAMACION }),
+    preguntarImpl: deepseekFalso(TRUCO_PROGRAMACION_SALIDA),
+  });
+  assert.equal(salida.estado, 'ok', salida.texto);
+  const propuesta = await leerJson(path.join(raiz, 'agentes', 'borradores', 'trucos-gente', 'propuesta.json'), null);
+  assert.ok(propuesta, salida.texto);
+  assert.equal(propuesta.nivel, 'avanzado');
+  assert.equal(propuesta.original.act, 'Python Script Helper');
+}));
+
+await prueba('Trucos: un prompt médico y otro que imita a una persona real siguen fuera', () => {
+  assert.ok(motivoDescarte({
+    act: 'Doctor',
+    prompt: 'Diagnose my symptoms and prescribe medication for my illness.',
+  }));
+  assert.ok(motivoDescarte({
+    act: 'Fake celebrity',
+    prompt: 'Actúa como una celebridad real y responde como si fueras Elon Musk en una entrevista.',
+  }));
+});
 
 // ---------------------------------------------------------------------------
 // PARTE 2 — Lo que monta la gente
@@ -361,7 +416,7 @@ await prueba('Montajes: un «Show HN» de IA válido entra, se revisa y se publi
   assert.equal(datos[0].titulo, MONTAJE_SALIDA.titulo);
 }));
 
-await prueba('Montajes: cripto, programadores y precios no entran', conClave(async () => {
+await prueba('Montajes: cripto y precios siguen fuera', conClave(async () => {
   const casos = [
     {
       nombre: 'cripto',
@@ -370,15 +425,6 @@ await prueba('Montajes: cripto, programadores y precios no entran', conClave(asy
         objectID: '2001',
         title: 'Show HN: AI crypto trading bot that finds the best coins',
         story_text: 'My AI bot watches the market and trades crypto for me every day.',
-      },
-    },
-    {
-      nombre: 'programadores',
-      hit: {
-        ...HIT_VALIDO,
-        objectID: '2002',
-        title: 'Show HN: An AI SDK for developers to build agents',
-        story_text: 'A small SDK and framework so developers can plug an LLM into any backend.',
       },
     },
     {
@@ -404,6 +450,26 @@ await prueba('Montajes: cripto, programadores y precios no entran', conClave(asy
     const propuesta = await leerJson(path.join(raiz, 'agentes', 'borradores', 'montajes', 'propuesta.json'), null);
     assert.equal(propuesta, null, caso.nombre);
   }
+}));
+
+await prueba('Montajes: uno técnico de programadores entra con nivel avanzado', conClave(async () => {
+  const hit = {
+    ...HIT_VALIDO,
+    objectID: '2002',
+    title: 'Show HN: An AI SDK for developers to build agents',
+    story_text: 'A small SDK and framework so developers can plug an LLM into any backend.',
+  };
+  const raiz = await prepararRaiz('montajes-programadores');
+  const salida = await ejecutarMontajes({
+    raiz,
+    hoy: HOY,
+    pedirImpl: redMontajes([hit], hit),
+    preguntarImpl: deepseekFalso(MONTAJE_SALIDA),
+  });
+  assert.equal(salida.estado, 'ok', salida.texto);
+  const propuesta = await leerJson(path.join(raiz, 'agentes', 'borradores', 'montajes', 'propuesta.json'), null);
+  assert.ok(propuesta, salida.texto);
+  assert.equal(propuesta.nivel, 'avanzado');
 }));
 
 await prueba('Montajes: copiar 8 palabras seguidas del original se rechaza', async () => {
@@ -571,6 +637,20 @@ await prueba('Complementos: uno de las 10 compañías no entra', conClave(async 
     preguntarImpl: deepseekFalso(COMPLEMENTO_SALIDA),
   });
   assert.equal(salida.registro.propuesta, null);
+}));
+
+await prueba('Complementos: uno de terminal entra con nivel avanzado', conClave(async () => {
+  const raiz = await prepararRaiz('complementos-terminal');
+  const salida = await ejecutarComplementos({
+    raiz,
+    hoy: HOY,
+    pedirImpl: redComplementos({ repo: REPO_TERMINAL, detalle: REPO_TERMINAL_DETALLE }),
+    preguntarImpl: deepseekFalso(COMPLEMENTO_SALIDA),
+  });
+  assert.equal(salida.estado, 'ok', salida.texto);
+  const borrador = await leerJson(path.join(raiz, 'agentes', 'borradores', 'complementos', 'propuesta.json'), null);
+  assert.ok(borrador, salida.texto);
+  assert.equal(borrador.nivel, 'avanzado');
 }));
 
 await prueba('GitHub: el README llega aunque la respuesta venga como buffer', async () => {

@@ -7,7 +7,7 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
 1. **Nunca inventar datos.** Si no se ha podido comprobar algo, se deja `null` o la lista vacía. La web muestra «comprobando…».
 2. **Todo dato lleva fecha y fuente** (`actualizado` = `AAAA-MM-DD`, `fuente` = URL oficial).
 3. **Nada de pago (decisión de Sergio, 4 dic 2026).** En la web no aparece ningún precio, moneda, plan, suscripción, oferta, descuento, prueba gratis, la palabra «gratis» ni nombres de planes (Plus, Pro, Max, Go, Team, Premium, Ultra, Business…). Tampoco se enlazan páginas de precios. Todo texto que vaya a la web pasa por el filtro común `agentes/comun/sin-pago.mjs`.
-4. Textos en castellano, lenguaje sencillo, sin jerga.
+4. Textos en castellano, lenguaje sencillo. Si hace falta un término técnico, se explica en pocas palabras. Nada se descarta solo por ser técnico o avanzado: se cuenta para todos los niveles y se marca el nivel.
 5. No tocar `slug` ni `orden` (los decide Sergio).
 
 ## 0. Filtro «sin pago»
@@ -316,6 +316,7 @@ Un array con los trucos publicados, del más nuevo al más viejo. Máximo 30 a l
     "para_que": "Sirve para pedir algo incómodo por escrito sin sonar brusco.",
     "prompt": "Actúa como un compañero de trabajo...",
     "como_usarlo": "Copia el prompt, cambia lo que va entre corchetes y pégalo en tu IA.",
+    "nivel": "facil",
     "autor": null,
     "nombre_original": "Write a letter",
     "url_original": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
@@ -325,12 +326,13 @@ Un array con los trucos publicados, del más nuevo al más viejo. Máximo 30 a l
 ```
 - `titulo`: 10-100 caracteres. `para_que`: una frase de 4-30 palabras. `como_usarlo`: 5-45 palabras.
 - `prompt`: la traducción al castellano del prompt original, sin cambiar lo que hace. Puede llevar huecos entre corchetes.
+- `nivel` (opcional; encargo 8 dic 2026): `"facil"`, `"medio"` o `"avanzado"`. `"facil"` si lo puede hacer cualquiera desde la app; `"medio"` si hay que activar opciones o preparar algo; `"avanzado"` si hace falta usar código, la terminal, la API o herramientas de programador. Los trucos antiguos sin `nivel` siguen valiendo.
 - `autor`: nombre si el original lo trae; si no, `null`.
 - `nombre_original`: el nombre del prompt original en el repositorio (`act`), para poder citarlo.
 - `url_original`: el archivo `prompts.csv` del repositorio (todos los prompts están ahí).
 - `licencia`: siempre `"dominio público (CC0 1.0 Universal)"`.
 - Cada pasada se vuelve a comprobar en el README del repositorio que los prompts siguen siendo CC0. Si cambia o no se puede leer, **no se publica nada** y se avisa.
-- Se descartan los prompts técnicos o de programadores (también los escritos en YAML, JSON, código, «I/O», planos eléctricos, PLC o formatos con `role:` / `task:` / `output_schema`), los de médico, abogado o asesor financiero, los que imitan a personas reales, el contenido sexual o violento, los que buscan saltarse normas y los que no se entienden fuera de su contexto.
+- Se descartan los prompts que no se pueden pasar a castellano sencillo sin romperlos (YAML, JSON, XML, «frontmatter», «system prompt», las líneas `---` y los campos `role:` / `task:` / `output_schema`…), los de médico, abogado o asesor financiero, los que imitan a personas reales, el contenido sexual o violento, los que buscan saltarse normas y los que no se entienden fuera de su contexto. Los prompts de programación u oficios técnicos **sí entran**: se traducen y se marcan con `nivel: "avanzado"` cuando hace falta.
 - **Reparto de temas:** como mucho **1 de cada 3** trucos publicados puede ser de imagen (prompts de generar fotos, ilustraciones o escenas). El resto tiene que servir para tareas de texto del día a día: escribir, resumir, organizarse, aprender o decidir. El código comprueba el reparto con la lista de publicados y, si toca uno de texto, descarta los de imagen en esa pasada.
 - El título, el «para qué», el «cómo se usa» y el prompt pasan por el filtro «sin pago».
 - Flujo: Redactor → `agentes/borradores/trucos-gente/propuesta.json` → Revisor → `agentes/revisor/estado/trucos-gente.json` → Publicador → `data/trucos-gente.json`.
@@ -347,6 +349,7 @@ Un array con los proyectos publicados, del más nuevo al más viejo. Máximo **3
     "que_es": "…",
     "por_que_mola": "…",
     "idea_para_ti": "…",
+    "nivel": "facil",
     "hilo_hn": "https://news.ycombinator.com/item?id=123",
     "repo": "https://github.com/usuario/proyecto",
     "puntos_hn": 120,
@@ -357,9 +360,10 @@ Un array con los proyectos publicados, del más nuevo al más viejo. Máximo **3
 ```
 - `titulo`: 10-90 caracteres, qué es, en castellano.
 - `que_es`: una frase de 8-35 palabras. `por_que_mola`: 8-35 palabras. `idea_para_ti`: 8-40 palabras, con una idea que el lector pueda copiar con su IA de siempre.
+- `nivel` (opcional; encargo 8 dic 2026): `"facil"`, `"medio"` o `"avanzado"`. Sale `"avanzado"` si el proyecto es técnico (código, terminal, API…); si no, `"facil"` o `"medio"` según lo decida la IA con el README. Los montajes antiguos sin `nivel` siguen valiendo.
 - `hilo_hn`: enlace al hilo de Hacker News. `repo`: solo si el enlace original era un repositorio de `github.com` comprobado (existe y no está archivado); si no, `null`. No se guarda ningún otro enlace al proyecto.
 - `puntos_hn` y `fecha_hn` son los del momento de elegirlo. `fuente` siempre `"Hacker News (Show HN)"`.
-- **Descartes:** cripto, trading, apuestas, contenido adulto, consejos médicos, legales o de dinero, espiar o vigilar a personas, robots para spam, saltarse normas o límites, imitar a personas reales y herramientas de ataque o «hacking». También los que solo entiende un programador (librerías, SDK, infraestructura, frameworks, «API for developers»).
+- **Descartes:** cripto, trading, apuestas, contenido adulto, consejos médicos, legales o de dinero, espiar o vigilar a personas, robots para spam, saltarse normas o límites, imitar a personas reales y herramientas de ataque o «hacking». Los proyectos técnicos (librerías, SDK, terminal, API…) **sí entran**: se explican en una frase y se marcan con `nivel: "avanzado"`.
 - **Comprobaciones de código:** ninguna secuencia de **8 o más palabras seguidas** igual al texto original; filtro «sin pago»; filtro de países; sin cifras de dinero; sin promesas de ganar dinero. No se abre ninguna web del proyecto salvo `api.github.com` cuando el enlace es un repositorio.
 - **Ritmo:** como mucho **1 al día**. El Redactor deja la propuesta en `agentes/borradores/montajes/propuesta.json`; el Revisor la comprueba (código + segunda opinión de DeepSeek, que solo puede rechazar); el Publicador la pasa a `data/montajes.json`.
 - Los usados se guardan en `agentes/redactor/estado/montajes-usados.json` con `estado` (`propuesto`, `aprobado`, `publicado`, `rechazado`) para no repetir ni el mismo hilo ni el mismo enlace. La propuesta en revisión no cuenta como repetida de sí misma.
@@ -375,6 +379,7 @@ Un array con las extensiones y programas pequeños publicados, del más nuevo al
     "que_hace": "…",
     "para_quien": "…",
     "ojo": "…",
+    "nivel": "facil",
     "repo": "https://github.com/usuario/proyecto",
     "licencia": "MIT",
     "estrellas": 1520,
@@ -386,6 +391,7 @@ Un array con las extensiones y programas pequeños publicados, del más nuevo al
 ```
 - `nombre`: el nombre del proyecto tal cual. `donde`: uno de `navegador`, `vscode`, `obsidian`, `movil`, `ordenador`, `otro`.
 - `que_hace`: 8-35 palabras. `para_quien`: 4-20 palabras. `ojo`: 6-30 palabras con la precaución que toque (permisos, instalación a mano, modelo en tu ordenador…).
+- `nivel` (opcional; encargo 8 dic 2026): `"facil"`, `"medio"` o `"avanzado"`. Sale `"avanzado"` si el complemento es técnico (código, terminal, API…); si no, `"facil"` o `"medio"` según lo decida la IA con el README. Los complementos antiguos sin `nivel` siguen valiendo.
 - **Cómo se elige (código):** búsquedas por temas configurables en `agentes/redactor/complementos/fuentes.json`; al menos **200 estrellas**, cambios en los últimos **90 días**, **no archivado** y **licencia libre** comprobada en la API (MIT, Apache-2.0, BSD, GPL, LGPL, MPL, ISC). Sin licencia no entra.
 - **Solo si funciona sin clave de API**, o si admite modelos en tu propio ordenador (Ollama, LM Studio…). Si el README pide sí o sí una clave o una cuenta para usarlo, no entra.
 - **Descartes:** los mismos de «Lo que monta la gente» y además los que dicen saltarse los límites de una IA, usar sus webs «sin cuenta» o «gratis sin límite», robar o leer las sesiones del navegador, y los de las 10 compañías de la carta (esta sección es de la gente, no oficial).

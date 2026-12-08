@@ -16,16 +16,16 @@ export const CSV_WEB = `https://github.com/${REPO}/blob/main/prompts.csv`;
 export const LICENCIA = 'dominio público (CC0 1.0 Universal)';
 export const MAX_PUBLICADOS = 30;
 
+const NIVELES = ['facil', 'medio', 'avanzado'];
+
 const RE_CC0 = /CC0\s*1\.0(?:\s*Universal)?/i;
 const RE_DOMINIO_PUBLICO = /(?:public\s+domain|dominio\s+p[uú]blico|dedicad[oa]s?\s+al\s+dominio\s+p[uú]blico)/i;
 const RE_PROMPTS = /\bprompts?\b/i;
 
 // Temas que no se publican (encargo, Parte 2, punto 1).
 const DESCARTES = [
-  // Técnicos o de programadores
-  /\b(?:python|javascript|typescript|java|c\+\+|c#|sql|html|css|react|node\.?js|api|sdk|docker|kubernetes|linux|bash|regex|matlab|compilador|programaci[oó]n|programador|programmer|desarrollador|desarrolladora|developer|software|c[oó]digo|code|coding|script|algoritmo|algorithm|base de datos|database|servidor|server|backend|frontend|devops|git|github|machine learning|neural network|data science|agents?|spawn|workflow|automation|automatizaci[oó]n)\b/i,
-  // Formatos de programador, planos y oficios técnicos
-  /\b(?:yaml|yml|json|xml|graphql|schema|output_format|output_schema|frontmatter|prompt seed|system prompt|electrical drawing|schematic|plc|i\/o|io list|function block|fbd|structured text|rack\/slot|wire-break|analog scaling|controls? (?:technician|engineer))\b/im,
+  // Formatos que se rompen al traducirlos
+  /\b(?:yaml|yml|json|xml|graphql|schema|output_format|output_schema|frontmatter|prompt seed|system prompt)\b/im,
   /(?:^|\n)\s*---\s*(?:\n|$)/m,
   /(?:^|\n)\s*(?:role|task|goal|inputs|ask_first|rules|output|output_format|format)\s*:/im,
   // Médico, abogado o asesor financiero
@@ -37,7 +37,7 @@ const DESCARTES = [
 ];
 
 const RE_PISTA_UTIL =
-  /\b(?:escribir|redactar|correo|email|carta|curr[ií]culum|CV|estudiar|aprender|explicar|resumir|organizar|planificar|trabajo|proyecto|idea|brainstorm|creativ|traducir|idioma|entrevista|reuni[oó]n|apuntes|ensayo|blog|historia|cuento|poema|gu[ií]on|presentaci[oó]n|viaje|receta|dieta|ejercicio|h[aá]bito|rutina|debate|argumentar|negociar|ventas|atenci[oó]n al cliente|productividad|estudio|tarea|deberes|universidad|clase|profesor|alumno|write|letter|study|learn|explain|summari[sz]e|organi[sz]e|plan|project|idea|translate|language|interview|meeting|notes|essay|story|poem|presentation|travel|recipe|diet|exercise|habit|routine|debate|argue|negotiate|sales|customer|productivity|homework|university|class|teacher|student)\b/i;
+  /\b(?:escribir|redactar|correo|email|carta|curr[ií]culum|CV|estudiar|aprender|explicar|resumir|organizar|planificar|trabajo|proyecto|idea|brainstorm|creativ|traducir|idioma|entrevista|reuni[oó]n|apuntes|ensayo|blog|historia|cuento|poema|gu[ií]on|presentaci[oó]n|viaje|receta|dieta|ejercicio|h[aá]bito|rutina|debate|argumentar|negociar|ventas|atenci[oó]n al cliente|productividad|estudio|tarea|deberes|universidad|clase|profesor|alumno|programar|programaci[oó]n|c[oó]digo|code|script|hoja de c[aá]lculo|spreadsheet|excel|f[oó]rmula|debug|error|write|letter|study|learn|explain|summari[sz]e|organi[sz]e|plan|project|idea|translate|language|interview|meeting|notes|essay|story|poem|presentation|travel|recipe|diet|exercise|habit|routine|debate|argue|negotiate|sales|customer|productivity|homework|university|class|teacher|student)\b/i;
 
 const RE_IMAGEN =
   /\b(?:image prompt|generate an image|image generation|photoreal|photo(?:graph|graphs|graphy)?|landscape 16:9|wide landscape|tilt-shift|camera|composition|lighting|shots?|lens|render|artwork|illustration|portrait|imagen|fotorrealista|fotograf[ií]a|encuadre|c[aá]mara|iluminaci[oó]n|retrato|ilustraci[oó]n|panor[aá]mico)\b/i;
@@ -139,8 +139,8 @@ export async function leerPrompts({ pedirImpl = pedir } = {}) {
 export function motivoDescarte({ act, prompt }) {
   const texto = `${act ?? ''}\n${prompt ?? ''}`;
   if (paisMencionado(texto)) return 'nombra un país, región o ciudad';
-  if (DESCARTES.some((re) => re.test(texto))) return 'es técnico, delicado o no apto para el público general';
-  if (!RE_PISTA_UTIL.test(texto)) return 'no se ve claro que sea útil para el público general';
+  if (DESCARTES.some((re) => re.test(texto))) return 'es delicado o no apto para el público general';
+  if (!RE_PISTA_UTIL.test(texto)) return 'no se ve claro que sea útil';
   return null;
 }
 
@@ -170,14 +170,15 @@ export function elegirCandidato(filas, { usados = [], hoy = '' } = {}) {
   return aptos[Math.abs(semilla) % aptos.length];
 }
 
-export const SISTEMA_TRUCOS_GENTE = `Eres el Redactor de TokenTapas. Traduces al castellano sencillo un prompt de la comunidad para que lo use gente normal.
+export const SISTEMA_TRUCOS_GENTE = `Eres el Redactor de TokenTapas. Traduces al castellano sencillo un prompt de la comunidad para que lo pueda usar cualquiera, sea del nivel que sea.
 
 TU TRABAJO
 - Te doy un prompt original en inglés (o en otro idioma) y su nombre.
 - Traduce y adapta el prompt al castellano sencillo SIN cambiar lo que hace.
 - Añade una frase de «para qué sirve» y otra de «cómo se usa».
+- Marca el nivel con honestidad: «facil» si lo puede hacer cualquiera desde la app; «medio» si hay que activar opciones o preparar algo; «avanzado» si hace falta usar código, la terminal, la API o herramientas de programador.
 - No inventes funciones, pasos, límites, cifras ni ejemplos que no estén en el original.
-- Si el original es técnico, médico, legal, financiero, imita a personas reales, es sexual, violento, para saltarse normas o no se entiende fuera de su contexto, descártalo.
+- Si el original es médico, legal, financiero, imita a personas reales, es sexual, violento, para saltarse normas o no se entiende fuera de su contexto, descártalo.
 
 REGLAS
 - Nada de nombres de países, regiones, continentes ni ciudades.
@@ -192,7 +193,8 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "titulo": "Título corto en castellano",
   "para_que": "Una frase: para qué sirve",
   "prompt": "El prompt traducido, listo para copiar",
-  "como_usarlo": "Una o dos frases: cómo se usa"
+  "como_usarlo": "Una o dos frases: cómo se usa",
+  "nivel": "facil|medio|avanzado"
 }
 
 Si hay que descartarlo:
@@ -221,7 +223,11 @@ export function validarTraduccion({ salida, original, hoy }) {
   const paraQue = limpiar(salida.para_que, 200);
   const prompt = typeof salida.prompt === 'string' ? salida.prompt.replace(/\r\n/g, '\n').trim() : '';
   const comoUsarlo = limpiar(salida.como_usarlo, 300);
+  const nivel = normalizarTexto(salida.nivel);
 
+  if (salida.nivel !== undefined && salida.nivel !== null && salida.nivel !== '' && !NIVELES.includes(nivel)) {
+    errores.push(`el nivel "${salida.nivel}" no es válido`);
+  }
   if (!titulo || titulo.length < 10) errores.push('el título es demasiado corto');
   if (titulo && titulo.length > 100) errores.push('el título tiene más de 100 caracteres');
   if (!paraQue || contarPalabras(paraQue) < 4) errores.push('falta la frase de para qué sirve');
@@ -242,7 +248,7 @@ export function validarTraduccion({ salida, original, hoy }) {
     errores.push('el prompt no se ha traducido');
   }
   if (motivoDescarte({ act: original?.act, prompt: original?.prompt })) {
-    errores.push('el prompt original no es apto para el público general');
+    errores.push('el prompt original es delicado o no apto');
   }
 
   if (errores.length > 0) return { ok: false, errores };
@@ -254,6 +260,7 @@ export function validarTraduccion({ salida, original, hoy }) {
       para_que: paraQue,
       prompt,
       como_usarlo: comoUsarlo,
+      nivel: NIVELES.includes(nivel) ? nivel : 'facil',
       autor: null,
       url_original: CSV_WEB,
       licencia: LICENCIA,
@@ -276,6 +283,7 @@ export function limpiarTrucoPublicado(truco) {
     para_que: truco.para_que,
     prompt: truco.prompt,
     como_usarlo: truco.como_usarlo,
+    ...(truco.nivel ? { nivel: truco.nivel } : {}),
     autor: truco.autor ?? null,
     nombre_original: truco.original?.act ?? truco.nombre_original ?? null,
     url_original: truco.url_original,

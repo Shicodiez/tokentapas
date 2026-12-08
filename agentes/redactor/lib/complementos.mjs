@@ -29,7 +29,7 @@ TU TRABAJO
 - Cuenta qué hace, para quién es y una precaución útil (permisos que pide, si se instala a mano, si necesita un modelo en tu ordenador…).
 - NUNCA copies frases del README: ni una secuencia de 8 palabras seguidas.
 - No inventes datos que no estén en el README o en la ficha.
-- Escribe en castellano sencillo, para gente normal.
+- Escribe en castellano sencillo, para todos los niveles; si hace falta saber algo técnico, dilo en una frase.
 
 REGLAS
 - Nada de países, regiones, continentes ni ciudades.
@@ -38,6 +38,7 @@ REGLAS
 - Nada de enlaces dentro de los textos.
 - Si es de cripto, apuestas, contenido adulto, salud, abogacía, dinero, vigilancia, spam, saltarse normas, imitar personas reales o hacking, descártalo.
 - Si dice saltarse los límites de una IA, usar su web «sin cuenta» o «gratis sin límite», o leer sesiones del navegador, descártalo.
+- Puedes contar complementos técnicos; si hace falta usar código, la terminal o una API, dilo en una frase y marca el nivel «avanzado».
 
 DÓNDE SE INSTALA (elige uno)
 navegador | vscode | obsidian | movil | ordenador | otro
@@ -49,7 +50,8 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "donde": "uno de los seis valores",
   "que_hace": "una frase de 8-35 palabras",
   "para_quien": "una frase corta de 4-20 palabras",
-  "ojo": "una frase de 6-30 palabras con la precaución que toque"
+  "ojo": "una frase de 6-30 palabras con la precaución que toque",
+  "nivel": "facil|medio|avanzado"
 }
 
 Si hay que descartarlo:

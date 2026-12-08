@@ -101,8 +101,15 @@ export function motivoDescarteComun(texto) {
 
 export function motivoDescarteTecnico(texto) {
   const valor = String(texto ?? '');
-  if (DESCARTES_TECNICOS.some((re) => re.test(valor))) return 'solo lo entiende un programador';
+  if (DESCARTES_TECNICOS.some((re) => re.test(valor))) return 'es técnico o de programación';
   return null;
+}
+
+export const NIVELES = ['facil', 'medio', 'avanzado'];
+
+export function nivelDeProyecto(texto, nivelDeclarado = null) {
+  if (motivoDescarteTecnico(texto)) return 'avanzado';
+  return normalizarTexto(nivelDeclarado) === 'medio' ? 'medio' : 'facil';
 }
 
 export function motivoDescarteCategoria(texto) {
@@ -286,7 +293,6 @@ export function validarMontaje({ salida, item, repo, hoy, cfg = {} }) {
   const copia = secuenciaCopiada(original, completo, 8);
   if (copia) errores.push(`copia una secuencia de 8 palabras del original («${copia}»)`);
   if (motivoDescarteComun(original)) errores.push('el proyecto original no es apto para el público general');
-  if (motivoDescarteTecnico(original)) errores.push('el proyecto original es solo para programadores');
 
   if (errores.length > 0) return { ok: false, errores: [...new Set(errores)] };
 
@@ -298,6 +304,7 @@ export function validarMontaje({ salida, item, repo, hoy, cfg = {} }) {
       que_es: queEs,
       por_que_mola: porQue,
       idea_para_ti: idea,
+      nivel: nivelDeProyecto(original, salida.nivel),
       hilo_hn: `https://news.ycombinator.com/item?id=${item.id}`,
       repo: repo?.url ?? null,
       puntos_hn: Number(item.puntos ?? 0),
@@ -337,6 +344,7 @@ export function validarComplemento({ salida, repo, readme, hoy }) {
 
   const completo = `${nombre ?? ''} ${queHace ?? ''} ${paraQuien ?? ''} ${ojo ?? ''}`;
   errores.push(...comprobacionesDeTexto(completo));
+  const original = `${repo?.nombre ?? ''} ${repo?.descripcion ?? ''}`;
   const copia = secuenciaCopiada(readme, completo, 8);
   if (copia) errores.push(`copia una secuencia de 8 palabras del README («${copia}»)`);
   if (esDeLas10Companias({ owner: repo?.owner, repo: repo?.nombre, nombre, descripcion: repo?.descripcion })) {
@@ -360,6 +368,7 @@ export function validarComplemento({ salida, repo, readme, hoy }) {
       que_hace: queHace,
       para_quien: paraQuien,
       ojo,
+      nivel: nivelDeProyecto(original, salida.nivel),
       repo: repo.url,
       licencia: repo.licencia,
       estrellas: Number(repo.estrellas ?? 0),
@@ -391,6 +400,7 @@ export function limpiarMontajePublicado(valor) {
     que_es: valor.que_es,
     por_que_mola: valor.por_que_mola,
     idea_para_ti: valor.idea_para_ti,
+    ...(valor.nivel ? { nivel: valor.nivel } : {}),
     hilo_hn: valor.hilo_hn,
     repo: valor.repo ?? null,
     puntos_hn: Number(valor.puntos_hn ?? 0),
@@ -407,6 +417,7 @@ export function limpiarComplementoPublicado(valor) {
     que_hace: valor.que_hace,
     para_quien: valor.para_quien,
     ojo: valor.ojo,
+    ...(valor.nivel ? { nivel: valor.nivel } : {}),
     repo: valor.repo,
     licencia: valor.licencia,
     estrellas: Number(valor.estrellas ?? 0),
@@ -437,7 +448,6 @@ export function itemHNApto(item, { hoy, dias = 14, puntosMinimos = 20 } = {}) {
   if (!Number.isFinite(creado) || creado < desde) return false;
   if (!hablaDeIA(`${item.titulo}\n${item.texto}`)) return false;
   if (motivoDescarteComun(`${item.titulo}\n${item.texto}`)) return false;
-  if (motivoDescarteTecnico(`${item.titulo}\n${item.texto}`)) return false;
   return true;
 }
 

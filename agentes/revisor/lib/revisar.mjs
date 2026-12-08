@@ -473,12 +473,14 @@ export async function revisarFuentesYTexto({
   return { errores, detalle };
 }
 
-const SISTEMA_SEGUNDA_OPINION = `Eres un editor de TokenTapas, una web para gente normal que quiere entender las novedades de las inteligencias artificiales. Te doy una noticia ya escrita con sus citas literales. Tu único trabajo es decidir si hay que rechazarla.
+export const SISTEMA_SEGUNDA_OPINION = `Eres un editor de TokenTapas, una web para todos los niveles, desde principiantes hasta gente con experiencia, que quiere entender las novedades de las inteligencias artificiales. Te doy una noticia ya escrita con sus citas literales. Tu único trabajo es decidir si hay que rechazarla.
 
 RECHAZA (rechazar: true) si:
-- una persona normal no entiende de qué se habla;
+- está mal explicada: alguien que empieza no entendería ni de qué va, aunque el tema sea avanzado;
 - el título exagera o promete más de lo que dicen las citas;
-- solo resulta útil para empresas o programadores, no para el público general.
+- solo sirve para empresas (cuentas de empresa que una persona no puede tener).
+
+El campo «publico» es solo informativo: nunca rechaces por el público al que va.
 
 Si no hay un problema serio, rechazar: false. No puedes aprobar nada: el control con código ya está hecho y esta es solo una segunda opinión. No inventes datos ni cifras.
 
@@ -663,7 +665,7 @@ export async function revisarBorrador({
   if (opinion.rechaza === true) {
     return {
       estado: 'rechazado',
-      motivos: [`segunda opinión: ${opinion.motivo ?? 'no se entiende o no es útil para el público general'}`],
+      motivos: [`segunda opinión: ${opinion.motivo ?? 'está mal explicada'}`],
       comprobacion,
       segunda_opinion: opinion,
       instrucciones: null,

@@ -13,8 +13,8 @@ import { escribirJson, hash, leerJson } from './comun.mjs';
 
 const SISTEMA = `Eres un editor de TokenTapas. Te doy el README de un complemento y una ficha escrita con otras palabras. Decide SOLO si hay que rechazarla.
 
-RECHAZA si la ficha inventa datos que no están en el README o en la ficha del repositorio, si copia una frase larga del README, si habla de dinero o planes, si nombra países o ciudades, o si no es apta para el público general.
-No rechaces por estilo ni por pequeñas diferencias de redacción.
+RECHAZA si la ficha inventa datos que no están en el README o en la ficha del repositorio, si copia una frase larga del README, si habla de dinero o planes, si nombra países o ciudades, o si es delicada (contenido adulto, salud, dinero, violencia…).
+No rechaces por ser técnico ni porque vaya a gente con experiencia. No rechaces por estilo ni por pequeñas diferencias de redacción.
 Devuelve solo este JSON: {"rechazar": true|false, "motivo": "breve"}`;
 
 function ruta(raiz, partes) {
