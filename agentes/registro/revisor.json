@@ -1,11 +1,42 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-08T16:35:26.970Z",
+  "fecha": "2026-12-08T19:05:41.745Z",
   "fecha_dia": "2026-12-08",
   "modo": "programado (tras el Redactor)",
-  "revisados": [],
-  "aprobados": 0,
+  "revisados": [
+    {
+      "archivo": "2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes.md",
+      "titulo": "Gemini estrena Nano Banana 3 para crear y editar imágenes",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
+    },
+    {
+      "archivo": "2026-12-08-google-lleva-nano-banana-3-a-las-busquedas-para-crear-y.md",
+      "titulo": "Google lleva Nano Banana 3 a las búsquedas para crear y editar imágenes",
+      "ia": "gemini",
+      "fuente": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
+    },
+    {
+      "archivo": "2026-12-08-nano-banana-3-llega-a-google-flow-con-un-editor-de-imagenes.md",
+      "titulo": "Nano Banana 3 llega a Google Flow con un editor de imágenes",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
+    }
+  ],
+  "aprobados": 3,
   "rechazados": 0,
   "guias_revisadas": 0,
   "guias_aprobadas": 0,
@@ -48,11 +79,11 @@
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 0,
+    "disponibles": 3,
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar.",
+  "resumen": "Ha revisado 3 borradores: 3 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 3 consultas.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 3
 }
