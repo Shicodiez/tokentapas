@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-08T05:12:23.378Z",
+  "fecha": "2026-12-08T06:11:59.368Z",
   "fecha_dia": "2026-12-08",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -193,155 +193,24 @@
       "titulo": "Relive your favorite 2026 moments with Google Photos Recap",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo anuncia el despliegue de Google Photos Recap, una función de recuerdos de fotos, sin información útil sobre una novedad de IA que se pueda contar sin hablar de planes o precios."
+      "motivo": "La fuente solo anuncia el despliegue global de Google Photos Recap y no aporta detalles sobre la función ni sobre ninguna novedad de IA que se pueda contar sin hablar de planes o precios."
     }
   ],
   "trucos": {
-    "publicados": [
-      {
-        "fecha": "2026-12-08",
-        "titulo": "Habla con Gemini en voz alta y sin escribir con Gemini Live",
-        "texto": "Gemini Live te deja mantener una conversación hablada con Gemini, como si fuera una llamada. Puedes interrumpirle, cambiar de tema y pedirle ideas o ensayar algo en voz alta.",
-        "categoria": "Otro",
-        "dificultad": "Fácil",
-        "ia": "gemini",
-        "nombre": "Gemini",
-        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
-        "cita": "With Gemini Live, you can have a natural, free-flowing conversation with Gemini.",
-        "archivo": "data/trucos.json"
-      }
-    ],
-    "descartados": [
-      {
-        "ia": "qwen",
-        "url": "https://github.com/QwenLM/Qwen-Agent",
-        "titulo": "README oficial de QwenLM/Qwen-Agent",
-        "motivo": "La página es documentación técnica para desarrolladores: todo el truco práctico requiere instalar paquetes con pip, escribir código Python, configurar claves de API y desplegar servicios. No hay ningún truco que una persona normal pueda ha…",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/gspo/",
-        "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores. No describe ninguna función ni truco que una persona normal pueda usar con la IA.",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/qwen-mt/",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "titulo": "README oficial de MoonshotAI/kimi-cli",
-        "motivo": "La página es el repositorio archivado de una herramienta de terminal para programadores, con instrucciones de instalación por comandos y migración a otra herramienta. No ofrece un truco práctico para una persona normal que use la IA en su…",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://github.com/openai/openai-cookbook",
-        "titulo": "README oficial de openai/openai-cookbook",
-        "motivo": "La página es un repositorio de ejemplos de código para la API de OpenAI, pensado para programadores. No ofrece un truco práctico que una persona normal pueda hacer con ChatGPT tal como se usa hoy, y los pasos dependen de claves de API y en…",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar paso a paso.",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, sin pasos que una persona normal pueda seguir en ChatGPT.",
-        "inyeccion": false
-      },
-      {
-        "ia": "claude",
-        "url": "https://github.com/anthropics/claude-cookbooks",
-        "titulo": "README oficial de anthropics/claude-cookbooks",
-        "motivo": "La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico que una persona normal pueda hacer sin programar.",
-        "inyeccion": false
-      },
-      {
-        "ia": "gemini",
-        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "gemini",
-        "url": "https://support.google.com/gemini/answer/13695044?hl=en",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "gemini",
-        "url": "https://support.google.com/gemini/answer/14903178?hl=en",
-        "motivo": "ya se había usado antes"
-      }
-    ],
+    "publicados": [],
+    "descartados": [],
     "ideas": {
-      "hacker_news": 9,
-      "paginas": 11,
-      "repos": 9,
-      "ejemplos_hn": [
-        {
-          "ia": "chatgpt",
-          "titulo": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-          "puntos": 284
-        },
-        {
-          "ia": "chatgpt",
-          "titulo": "Dutch company sues OpenAI for 155M euros and wants its data out of ChatGPT",
-          "puntos": 48
-        },
-        {
-          "ia": "claude",
-          "titulo": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-          "puntos": 464
-        },
-        {
-          "ia": "claude",
-          "titulo": "Claude refuses to share information on Dario Amodei's wife",
-          "puntos": 164
-        },
-        {
-          "ia": "claude",
-          "titulo": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "puntos": 134
-        },
-        {
-          "ia": "gemini",
-          "titulo": "Gemini 4 Live and Gemini 4 Live Translate",
-          "puntos": 134
-        },
-        {
-          "ia": "gemini",
-          "titulo": "Mid-conversation system instructions in the Gemini API",
-          "puntos": 99
-        },
-        {
-          "ia": "gemini",
-          "titulo": "It seems a Gemini ban might not be limited to just Gemini",
-          "puntos": 75
-        }
-      ]
+      "hacker_news": 0,
+      "paginas": 0,
+      "repos": 0,
+      "ejemplos_hn": []
     },
     "build": {
-      "ok": true,
+      "ok": null,
       "error": null
     },
     "avisos": [
-      "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el truco práctico requiere instalar paquetes con pip, escribir código Python, configurar claves de API y desplegar servicios. No hay ningún truco que una persona normal pueda ha….",
-      "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores. No describe ninguna función ni truco que una persona normal pueda usar con la IA..",
-      "Truco descartado (Kimi): La página es el repositorio archivado de una herramienta de terminal para programadores, con instrucciones de instalación por comandos y migración a otra herramienta. No ofrece un truco práctico para una persona normal que use la IA en su….",
-      "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, pensado para programadores. No ofrece un truco práctico que una persona normal pueda hacer con ChatGPT tal como se usa hoy, y los pasos dependen de claves de API y en….",
-      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar paso a paso..",
-      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, sin pasos que una persona normal pueda seguir en ChatGPT..",
-      "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico que una persona normal pueda hacer sin programar..",
-      "Truco publicado: «Habla con Gemini en voz alta y sin escribir con Gemini Live»."
+      "Ya hay un truco publicado hoy; no se añade otro."
     ],
     "estado": "ok"
   },
@@ -453,21 +322,14 @@
     "Ya hay una propuesta de truco de la gente esperando al Revisor o al Publicador.",
     "Ya hay una propuesta de montaje esperando al Revisor o al Publicador.",
     "Ya hay una propuesta de complemento esperando al Revisor o al Publicador.",
-    "Truco descartado (Qwen): La página es documentación técnica para desarrolladores: todo el truco práctico requiere instalar paquetes con pip, escribir código Python, configurar claves de API y desplegar servicios. No hay ningún truco que una persona normal pueda ha….",
-    "Truco descartado (Qwen): La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores. No describe ninguna función ni truco que una persona normal pueda usar con la IA..",
-    "Truco descartado (Kimi): La página es el repositorio archivado de una herramienta de terminal para programadores, con instrucciones de instalación por comandos y migración a otra herramienta. No ofrece un truco práctico para una persona normal que use la IA en su….",
-    "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, pensado para programadores. No ofrece un truco práctico que una persona normal pueda hacer con ChatGPT tal como se usa hoy, y los pasos dependen de claves de API y en….",
-    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar paso a paso..",
-    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, sin pasos que una persona normal pueda seguir en ChatGPT..",
-    "Truco descartado (Claude): La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico que una persona normal pueda hacer sin programar..",
-    "Truco publicado: «Habla con Gemini en voz alta y sin escribir con Gemini Live»."
+    "Ya hay un truco publicado hoy; no se añade otro."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
     "fecha": "2026-12-08"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Habla con Gemini en voz alta y sin escribir con Gemini Live».",
-  "duracion_seg": 22,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
+  "duracion_seg": 7,
   "estado": "ok"
 }
