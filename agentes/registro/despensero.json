@@ -1,17 +1,14 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-07T17:30:19.526Z",
-  "fecha_dia": "2026-12-07",
+  "fecha": "2026-12-08T06:40:42.159Z",
+  "fecha_dia": "2026-12-08",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 0,
-    "propuestas": 22,
+    "candidatos": 22,
+    "propuestas": 0,
     "descartes": 2,
     "fuentes": [
-      "https://techcrunch.com/category/artificial-intelligence/feed/",
-      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-      "https://feeds.arstechnica.com/arstechnica/technology-lab",
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
       "https://blogs.microsoft.com/feed/",
@@ -27,8 +24,28 @@
       "pagina_url": "https://ideogram.ai",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+    },
+    {
+      "nombre": "Leonardo.Ai",
+      "titulo": "Leonardo.Ai",
+      "url": "https://leonardo.ai",
+      "pagina_url": "https://leonardo.ai",
+      "tema": "imagen",
+      "tipo": "rellenar",
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+    },
+    {
+      "nombre": "Midjourney",
+      "titulo": "Midjourney",
+      "url": "https://www.midjourney.com",
+      "pagina_url": "https://www.midjourney.com",
+      "tema": "imagen",
+      "tipo": "rellenar",
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "Runway",
@@ -38,7 +55,7 @@
       "tema": "video",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla ofertas y planes."
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "Luma Dream Machine",
@@ -48,7 +65,7 @@
       "tema": "video",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "Luma se presenta como una plataforma creativa multimodal con agentes que generan vídeo, imagen, audio y texto, además de investigación de modelos; no es una herramienta dedicada a una sola cosa, y la web incluye precios y planes."
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "Pika",
@@ -58,7 +75,7 @@
       "tema": "video",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "Pika es una suite creativa que hace vídeo, imagen y audio a la vez, no una herramienta centrada en una sola cosa; además la web gira en torno a planes y precios."
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "Suno",
@@ -67,8 +84,18 @@
       "pagina_url": "https://suno.com",
       "tema": "musica",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+    },
+    {
+      "nombre": "Udio",
+      "titulo": "Udio",
+      "url": "https://www.udio.com",
+      "pagina_url": "https://www.udio.com",
+      "tema": "musica",
+      "tipo": "rellenar",
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "ElevenLabs",
@@ -77,51 +104,23 @@
       "pagina_url": "https://elevenlabs.io",
       "tema": "voz",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
-      "nombre": "Napkin AI",
-      "titulo": "Napkin AI",
-      "url": "https://www.napkin.ai",
-      "pagina_url": "https://www.napkin.ai",
-      "tema": "presentaciones",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "Otter.ai",
-      "titulo": "Otter.ai",
-      "url": "https://otter.ai",
-      "pagina_url": "https://otter.ai",
-      "tema": "otras",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "remove.bg",
-      "titulo": "remove.bg",
-      "url": "https://www.remove.bg",
-      "pagina_url": "https://www.remove.bg",
-      "tema": "otras",
+      "nombre": "GitHub Copilot",
+      "titulo": "GitHub Copilot",
+      "url": "https://github.com/features/copilot",
+      "pagina_url": "https://github.com/features/copilot",
+      "tema": "programacion",
       "tipo": "rellenar",
       "ok": false,
-      "motivo": "la redirección no está permitida: el dominio no está en la lista blanca (los robots no abren webs de compañías) (canva.com)"
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     }
   ],
   "altas": [],
   "bajas": [],
-  "cambios": [
-    {
-      "dominio": "suno.com",
-      "nombre": "Suno",
-      "antes": "Crea canciones con letra y voz a partir de una descripción.",
-      "despues": "Crea canciones completas con letra y voz a partir de una descripción.",
-      "cita": "Make any song you can imagine"
-    }
-  ],
+  "cambios": [],
   "actualizaciones": [],
   "descartes": [
     {
@@ -133,33 +132,27 @@
       "nombre": "ChatGPT Go, now available",
       "url": "https://openai.com/index/introducing-chatgpt-go",
       "motivo": "chat general, una de las 10 o una suite"
-    },
-    {
-      "nombre": "Runway",
-      "url": "https://runway.com",
-      "motivo": "Runway es una suite creativa que abarca vídeo, imagen, audio, API para desarrolladores y robótica; no es una herramienta centrada en una sola cosa, y la web mezcla ofertas y planes."
-    },
-    {
-      "nombre": "Luma Dream Machine",
-      "url": "https://lumalabs.ai",
-      "motivo": "Luma se presenta como una plataforma creativa multimodal con agentes que generan vídeo, imagen, audio y texto, además de investigación de modelos; no es una herramienta dedicada a una sola cosa, y la web incluye precios y planes."
-    },
-    {
-      "nombre": "Pika",
-      "url": "https://pika.art",
-      "motivo": "Pika es una suite creativa que hace vídeo, imagen y audio a la vez, no una herramienta centrada en una sola cosa; además la web gira en torno a planes y precios."
     }
   ],
   "avisos": [
-    "remove.bg: la redirección no está permitida: el dominio no está en la lista blanca (los robots no abren webs de compañías) (canva.com)",
+    "Ideogram: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Leonardo.Ai: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Midjourney: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Runway: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Luma Dream Machine: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Pika: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Suno: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Udio: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "ElevenLabs: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "GitHub Copilot: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
     "24 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
-    "escrita": true,
-    "archivo": "agentes/borradores/tematicas.json",
-    "motivo": null
+    "escrita": false,
+    "archivo": null,
+    "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 8 herramientas comprobadas, 1 cambio, 24 propuestas para Claude. 2 avisos.",
+  "resumen": "Ha dejado 24 propuestas para Claude. 11 avisos.",
   "estado": "ok",
-  "duracion_seg": 18
+  "duracion_seg": 103
 }
