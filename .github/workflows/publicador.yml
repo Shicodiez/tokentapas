@@ -51,10 +51,12 @@ jobs:
 
       - name: Publicar las guías aprobadas
         if: steps.freno.outputs.parado == 'false'
+        continue-on-error: true
         run: node agentes/publicador/guias.mjs
 
       - name: Publicar «Por temática» aprobada
         if: steps.freno.outputs.parado == 'false'
+        continue-on-error: true
         run: node agentes/publicador/tematicas.mjs
 
       - name: Publicar el truco de la gente aprobado
