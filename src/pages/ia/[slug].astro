@@ -77,7 +77,7 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
         <span class="rotulo">Ojo al dato</span>
         <h2 id="t-privacidad">Qué hace con lo que le escribes</h2>
         <p>{privResumen}</p>{privPuntos.length > 0 && <ul>{privPuntos.map((p) => <li>{p}</li>)}</ul>}
-        {ia.privacidad.actualizado && <p class="fuente">Leído el {fecha(ia.privacidad.actualizado)}{ia.privacidad.fuente && <>, en <a href={ia.privacidad.fuente} rel="noopener nofollow">su política de privacidad</a></>}.</p>}
+        {ia.privacidad.actualizado && <p class="fuente">Leído el {fecha(ia.privacidad.actualizado)}{ia.privacidad.fuente && <>, en <a href={ia.privacidad.fuente} rel="noopener nofollow">su información oficial de privacidad</a></>}.</p>}
       </section>
       )}
 

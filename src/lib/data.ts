@@ -138,7 +138,8 @@ export function sinLugares(t?: string | null): string | null {
   if (!t) return null;
   // «EE.UU.» y «EE. UU.» llevan puntos: se juntan antes de partir en frases para no cortar la frase por la mitad.
   t = t.replace(/EE\.\s?UU\.?/g, 'EEUU');
-  const frases = t.match(/[^.!?]+[.!?]*/g) ?? [t];
+  // Solo se corta tras «.», «!» o «?» seguidos de espacio o del final: así no se rompen correos ni webs (privacy@qwen.com).
+  const frases = t.split(/(?<=[.!?])\s+/).filter(Boolean);
   const quedan = frases.map((f) => {
     if (!hablaDeLugar(f)) return f.trim();
     const fin = (f.match(/[.!?]+\s*$/) ?? ['.'])[0].trim() || '.';
