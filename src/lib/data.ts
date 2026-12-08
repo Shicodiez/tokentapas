@@ -131,11 +131,13 @@ export function resultadoDe(slug: string): Resultado | null {
 export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i.test(t);
 // Web genérica para todo el planeta (Sergio, 4 dic 2026): ningún país, región, continente, ciudad ni gentilicio fuera de las páginas legales.
 // Red de seguridad para los textos que escriben los agentes (su filtro solo mira nombres de países). Arreglo de Claude, 7 dic 2026.
-const GENTILICIO = /\b(chin[oa]s?|europe[oa]s?|franc[eé]s|francesa?s?|franceses|estadounidenses?|norteamerican[oa]s?|británic[oa]s?|alemana?s?|alemanes|japonesa?s?|japonés|irlandesa?s?|irlandés|suiz[oa]s?|EE\.?\s?UU\.?|EEUU)\b/i;
+const GENTILICIO = /\b(chin[oa]s?|europe[oa]s?|UE|franc[eé]s|francesa?s?|franceses|estadounidenses?|norteamerican[oa]s?|británic[oa]s?|alemana?s?|alemanes|japonesa?s?|japonés|irlandesa?s?|irlandés|suiz[oa]s?|EE\.?\s?UU\.?|EEUU)\b/i;
 export const hablaDeLugar = (t?: string | null) => !!t && (GENTILICIO.test(t) || paisMencionado(t) !== null);
 // Quita las frases (o el trozo de frase entre comas) que nombran un lugar; si no queda nada útil, null.
 export function sinLugares(t?: string | null): string | null {
   if (!t) return null;
+  // «EE.UU.» y «EE. UU.» llevan puntos: se juntan antes de partir en frases para no cortar la frase por la mitad.
+  t = t.replace(/EE\.\s?UU\.?/g, 'EEUU');
   const frases = t.match(/[^.!?]+[.!?]*/g) ?? [t];
   const quedan = frases.map((f) => {
     if (!hablaDeLugar(f)) return f.trim();
