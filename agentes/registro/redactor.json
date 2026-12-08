@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-08T06:11:59.368Z",
+  "fecha": "2026-12-08T15:27:37.381Z",
   "fecha_dia": "2026-12-08",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -83,8 +83,8 @@
       "tipo": "rss",
       "url": "https://blogs.microsoft.com/feed/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 1,
+      "motivo": null
     },
     {
       "ia": "copilot",
@@ -178,9 +178,16 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 2,
+  "candidatos": 3,
   "borradores": [],
   "descartados": [
+    {
+      "ia": "copilot",
+      "titulo": "AI safety can’t wait—We need bold action now to protect the public",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "la noticia no encaja en ninguna de las categorías claras"
+    },
     {
       "ia": "gemini",
       "titulo": "Pomelli can now turn your photos and video clips into short promo videos.",
@@ -193,7 +200,7 @@
       "titulo": "Relive your favorite 2026 moments with Google Photos Recap",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "La fuente solo anuncia el despliegue global de Google Photos Recap y no aporta detalles sobre la función ni sobre ninguna novedad de IA que se pueda contar sin hablar de planes o precios."
+      "motivo": "La fuente solo anuncia el despliegue global de Google Photos Recap y no aporta detalles sobre la función ni sobre ninguna novedad de IA que se pueda contar sin especular."
     }
   ],
   "trucos": {
@@ -330,6 +337,6 @@
     "fecha": "2026-12-08"
   },
   "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 7,
+  "duracion_seg": 12,
   "estado": "ok"
 }
