@@ -42,6 +42,17 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--crema);font-weight:700;text-decoration:none}
 .menu a:hover{color:var(--ambar-claro);background:var(--mesa)}
 .menu a[aria-current="page"]{background:var(--ambar);color:var(--barra)}
+/* Móvil: el menú va en UNA fila que se desliza con el dedo (antes ocupaba ~4 líneas) */
+@media (max-width:760px){
+  .cab .envoltorio{gap:4px;min-height:0;padding-top:10px;padding-bottom:6px}
+  .logo{font-size:1.45rem}.logo img{width:34px;height:34px}
+  .cab nav{width:calc(100% + 40px);margin:0 -20px;position:relative}
+  .cab nav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(to right,transparent,var(--barra))}
+  .menu{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 28px 0 20px;scrollbar-width:none;padding:0 28px 2px 20px;-webkit-overflow-scrolling:touch}
+  .menu::-webkit-scrollbar{display:none}
+  .menu li{flex:0 0 auto;scroll-snap-align:start}
+  .menu a{padding:0 14px;white-space:nowrap}
+}
 
 /* LA PIZARRA: carta oscura sobre una tabla de madera iluminada por detrás */
 .madera{background:repeating-linear-gradient(92deg,#7A4E2C 0 7px,#6B4423 7px 15px,#83552F 15px 19px,#5E3B1E 19px 30px)}
@@ -213,6 +224,8 @@ td.num,th.num{text-align:right}
 
 /* Toques de bar modernos: cinta de arriba y tiras LED (el mosaico del pie se quitó el 30 nov a petición de Sergio) */
 .cinta{background:var(--terracota);color:#FFF4E6;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;display:flex;justify-content:center;gap:6px 28px;flex-wrap:wrap;margin:0;list-style:none}
+@media (max-width:760px){.cinta{flex-wrap:nowrap;gap:18px;font-size:.72rem;letter-spacing:.06em;padding:6px 12px;white-space:nowrap}.cinta li:nth-child(2){display:none}}
+@media (max-width:360px){.cinta{gap:12px;letter-spacing:.03em;font-size:.68rem}}
 .led{height:3px;background:var(--ambar);box-shadow:0 0 10px #FF9A3C,0 0 30px #FF8A2A,0 0 60px rgba(255,138,42,.4)}
 .brillo{text-shadow:0 0 6px var(--ambar),0 0 22px rgba(255,138,42,.6)}
 .led-pie{margin-top:64px}

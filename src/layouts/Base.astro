@@ -68,6 +68,10 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
       </nav>
     </div>
   </header>
+  <script is:inline>
+    // En móvil, deja a la vista la sección en la que estás dentro de la fila del menú
+    (function(){var m=document.querySelector('.menu'),a=m&&m.querySelector('[aria-current="page"]');if(!a||m.scrollWidth<=m.clientWidth)return;var r=m.getBoundingClientRect(),b=a.getBoundingClientRect();if(b.left<r.left||b.right>r.right-28){m.scrollLeft+=b.left-r.left-(r.width-b.width)/2;}})();
+  </script>
   <div class="led" aria-hidden="true"></div>
   <main id="contenido">
     <slot />
