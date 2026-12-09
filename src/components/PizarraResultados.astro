@@ -2,11 +2,18 @@
 // Pizarra de resultados con UN SOLO ranking (4 dic 2026: web sin nada de pago).
 // Lee data/resultados/portada.json o data/resultados/<tarea>.json (apartados 11 y 12 de docs/FORMATO-DATOS.md).
 // Las notas y los puestos los pone el código de los agentes, no la IA.
-import { iaPorSlug, ordenarFilas, fechaCorta, AVISO_LMARENA, ETIQUETA_RANKING, etiquetasMezcladas, type FilaResultado, type Fuente } from '../lib/data';
+import { iaPorSlug, ordenarFilas, fechaCorta, AVISO_LMARENA, ETIQUETA_RANKING, etiquetasMezcladas, type FilaResultado, type Fuente, type FueraCarta } from '../lib/data';
 interface Datos { fecha: string; fecha_datos?: string | null; fuente_ranking?: string | null; tarea: string; titulo: string; descripcion?: string | null; ranking: FilaResultado[]; fuentes: Fuente[] }
-interface Props { datos: Datos; enlace?: boolean; limite?: number }
-const { datos, enlace = true, limite = 5 } = Astro.props;
+interface Props { datos: Datos; enlace?: boolean; limite?: number; fuera?: FueraCarta[] }
+const { datos, enlace = true, limite = 5, fuera = [] } = Astro.props;
 const filas = ordenarFilas(datos.ranking).slice(0, limite);
+// Sergio, 9 dic 2026: las de «Fuera de la carta» van en la misma pizarra, por puesto, y cada nombre
+// lleva directo a la web oficial de esa IA (la ficha de TokenTapas queda en el enlace «ficha»).
+type Linea = { tipo: 'carta'; f: FilaResultado; pos: number } | { tipo: 'fuera'; x: FueraCarta; pos: number };
+const lineas: Linea[] = [
+  ...filas.map((f) => ({ tipo: 'carta' as const, f, pos: Number(f.posicion) || 9999 })),
+  ...fuera.map((x) => ({ tipo: 'fuera' as const, x, pos: x.posicion })),
+].sort((a, b) => a.pos - b.pos || (a.tipo === 'carta' ? -1 : 1));
 const fechaDatos = datos.fecha_datos ?? datos.fuentes.map((f) => f.fecha_datos).filter(Boolean).sort().at(-1) ?? datos.fecha;
 const epoch = datos.fuente_ranking === 'epoch';
 const mezcla = etiquetasMezcladas(filas);
@@ -21,12 +28,31 @@ const mezcla = etiquetasMezcladas(filas);
       <h3>La que va mejor ahora</h3>
       {filas.length ? (
         <ol class="carta res-lista">
-          {filas.map((f) => (
-            <li><a href={`/ia/${f.slug}/`}>
+          {lineas.map((l) => l.tipo === 'carta' ? (() => {
+            const f = l.f; const ia = iaPorSlug(f.slug); const web = ia?.web;
+            const dentro = <>
               <span class="puesto num" title={`Puesto ${f.posicion} en el ranking`}>{f.posicion}.º</span>
-              <span class="res-app"><span class="nombre">{iaPorSlug(f.slug)?.nombre ?? f.nombre}</span><span class="modelo">{f.modelo}{mezcla && f.categoria && ETIQUETA_RANKING[f.categoria] && <span class="res-cat"> · ranking «{ETIQUETA_RANKING[f.categoria]}»</span>}</span></span>
-            </a></li>
-          ))}
+              <span class="res-app"><span class="nombre">{ia?.nombre ?? f.nombre}</span><span class="modelo">{f.modelo}{mezcla && f.categoria && ETIQUETA_RANKING[f.categoria] && <span class="res-cat"> · ranking «{ETIQUETA_RANKING[f.categoria]}»</span>}</span></span>
+            </>;
+            return (
+              <li class="res-fila">
+                {web ? <a href={web} rel="noopener nofollow" target="_blank" title={`Abrir ${ia?.nombre ?? f.nombre}`}>{dentro}</a> : <a href={`/ia/${f.slug}/`}>{dentro}</a>}
+                {web && <a class="res-ficha" href={`/ia/${f.slug}/`}>ficha</a>}
+              </li>
+            );
+          })() : (() => {
+            const x = l.x;
+            const dentro = <>
+              <span class="puesto num" title={`Puesto ${x.posicion} en el ranking`}>{x.posicion}.º</span>
+              <span class="res-app"><span class="nombre">{x.modelo}</span><span class="modelo"><span class="res-fuera">Fuera de la carta</span>{x.etiqueta && <span class="res-cat"> · ranking «{x.etiqueta}»</span>}</span></span>
+            </>;
+            return (
+              <li class="res-fila fuera">
+                {x.url ? <a href={x.url} rel="noopener nofollow" target="_blank" title={`Abrir ${x.modelo}`}>{dentro}</a> : <span class="res-sin">{dentro}</span>}
+                {x.tematica && <a class="res-ficha" href={`/tematicas/#${x.tematica}`}>temática</a>}
+              </li>
+            );
+          })())}
         </ol>
       ) : <p class="res-vacio">Todavía sin datos para esto. En cuanto los haya, salen aquí.</p>}
     </div>
@@ -34,7 +60,9 @@ const mezcla = etiquetasMezcladas(filas);
     <p class="nota">
       {epoch ? 'El número es el puesto de su mejor modelo en los exámenes públicos de ' : 'El número es el puesto de su mejor modelo en el ranking público de '}
       {datos.fuentes.length ? datos.fuentes.map((f, i) => <>{i > 0 && ', '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a>{f.licencia && ` (${f.licencia})`}</>) : (epoch ? 'Epoch AI' : 'LMArena')}.
-      Datos adaptados por TokenTapas. {!epoch && AVISO_LMARENA} <a href="/fuentes/">Fuentes y licencias</a>
+      Datos adaptados por TokenTapas. {!epoch && AVISO_LMARENA} Cada nombre abre la web oficial de esa IA.
+      {fuera.length > 0 && <> Las marcadas «Fuera de la carta» no son de nuestras 10: {fuera.some((x) => x.motivo === 'especializada') ? 'son herramientas más específicas que adelantan a alguna de ellas' : 'están al nivel de la mejor o por delante'} en el mismo ranking; si no llevan enlace es que aún no hemos comprobado su web oficial. Más herramientas pensadas solo para cada cosa en <a href="/tematicas/">Por temática</a>.</>}
+      <a href="/fuentes/">Fuentes y licencias</a>
     </p>
   </div>
 </div>

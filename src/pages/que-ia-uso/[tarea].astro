@@ -48,7 +48,7 @@ const consejo = consejos[t.slug];
   <section class="envoltorio bloque-portada tarea-cuerpo">
     <div class="tarea-pizarra">
       {r ? (
-        <PizarraResultados datos={{ ...r, titulo: t.titulo, descripcion: null }} enlace={false} limite={20} />
+        <PizarraResultados datos={{ ...r, titulo: t.titulo, descripcion: null }} enlace={false} limite={20} fuera={fuera} />
       ) : (
         <div class="tabla"><div class="pizarra">
           <h2 class="brillo">En preparación</h2>
@@ -74,26 +74,6 @@ const consejo = consejos[t.slug];
       </div>
     )}
 
-    {fuera.length > 0 && (
-      <div class="raciones">
-        <article class="racion ancha fuera-carta">
-          <span class="rotulo">Fuera de la carta</span>
-          <h2>También puntúan alto</h2>
-          <p>Arriba solo comparamos las 10 IAs de la carta. {fuera.every((f) => f.motivo === 'mejor')
-            ? 'En esta tarea, estas otras están al nivel de la mejor de la carta o por delante, en el mismo ranking:'
-            : 'En esta tarea, estas herramientas más específicas van por delante de alguna de ellas en el mismo ranking:'}</p>
-          <ol class="fuera-lista">
-            {fuera.map((f) => (
-              <li>
-                <span class="puesto num">{f.posicion}.º</span>
-                <span><strong>{f.tematica ? <a href={`/tematicas/#${f.tematica}`}>{f.modelo}</a> : f.modelo}</strong>{f.etiqueta && <span class="res-cat fuera-cat">ranking «{f.etiqueta}»</span>}</span>
-              </li>
-            ))}
-          </ol>
-          <p class="fuente">Mismo ranking público de <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" rel="noopener nofollow" target="_blank">LMArena</a> (CC BY 4.0), se actualiza cada día. Más herramientas pensadas solo para esto en <a href="/tematicas/">Por temática</a>.</p>
-        </article>
-      </div>
-    )}
 
     {g && guiaAlDia && (g.resumen || g.por_que?.length) && (
       <div class="raciones">

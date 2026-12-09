@@ -251,6 +251,7 @@ export function etiquetasMezcladas(filas: FilaResultado[]): boolean {
 // MEJOR de la carta. Se calcula al compilar con data/lmarena.json (los agentes lo bajan cada mañana).
 import lmarenaData from '../../data/lmarena.json';
 import equivalenciasData from '../../agentes/equivalencias.json';
+import { WEBS_FUERA_CARTA } from '../data/webs-fuera-carta';
 export const TAREAS_FUERA_CARTA = ['crear-imagenes', 'retocar-fotos', 'crear-videos'];
 const normOrg = (s: string) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const orgsCarta: string[] = Object.values((equivalenciasData as any)?.apps ?? {})
@@ -261,7 +262,7 @@ function nombreModelo(m: string): string {
   if (!/\s/.test(s)) s = s.replace(/-/g, ' ');
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
-export interface FueraCarta { modelo: string; organizacion: string; posicion: number; categoria: string; etiqueta: string | null; tematica: string | null; motivo: 'especializada' | 'mejor' }
+export interface FueraCarta { modelo: string; organizacion: string; posicion: number; categoria: string; etiqueta: string | null; tematica: string | null; motivo: 'especializada' | 'mejor'; url: string | null }
 export const esTareaEspecializada = (t: Tarea) => TAREAS_FUERA_CARTA.includes(t.slug);
 export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): FueraCarta[] {
   const cats = (lmarenaData as any)?.categorias ?? {};
@@ -278,14 +279,15 @@ export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): Fu
   const posCarta = filasCarta.map((f) => Number(f.posicion)).filter((n) => Number.isFinite(n) && n > 0);
   const peor = posCarta.length ? Math.max(...posCarta) : 0;
   const mejor = posCarta.length ? Math.min(...posCarta) : 0;
-  const herramientas = tematicas.flatMap((s: any) => (s.herramientas ?? []).map((h: any) => ({ n: normOrg(h.nombre), slug: s.slug })));
+  const herramientas = tematicas.flatMap((s: any) => (s.herramientas ?? []).map((h: any) => ({ n: normOrg(h.nombre), slug: s.slug, url: typeof h.url === 'string' && h.url.startsWith('https://') ? h.url : null })));
   const especializada = esTareaEspecializada(t);
   return [...mejores.values()]
     .map((f) => {
       const modelo = nombreModelo(f.modelo);
       const clave = normOrg(f.organizacion);
       const h = herramientas.find((x) => x.n && (normOrg(modelo).startsWith(x.n) || x.n.startsWith(clave)));
-      return { modelo, organizacion: f.organizacion, posicion: f.posicion, categoria: f.categoria, puntuacion: f.puntuacion,
+      const web = h?.url ?? WEBS_FUERA_CARTA.find((w) => normOrg(modelo).startsWith(w.prefijo))?.url ?? null;
+      return { modelo, organizacion: f.organizacion, posicion: f.posicion, categoria: f.categoria, puntuacion: f.puntuacion, url: web,
         etiqueta: (t.lmarena ?? []).length > 1 ? ETIQUETA_RANKING[f.categoria] ?? null : null, tematica: h?.slug ?? null };
     })
     .filter((f) => peor === 0 || ((especializada || f.tematica) ? f.posicion < peor : f.posicion <= mejor))

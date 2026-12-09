@@ -420,3 +420,12 @@ td.num,th.num{text-align:right}
 .fuera-lista li{display:flex;align-items:baseline;gap:10px}
 .fuera-cat{display:block}
 .fuera-lista .puesto{color:var(--ambar);font-weight:700;min-width:2.4em}
+
+/* Pizarra con las de «Fuera de la carta» dentro y enlace a la web oficial (9 dic 2026) */
+.res-lista .res-fila{display:flex;align-items:center;gap:10px}
+.res-lista .res-fila>a:first-child,.res-lista .res-sin{flex:1;min-width:0}
+.res-lista .res-sin{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--tiza);font-size:1.3rem}
+.carta a.res-ficha{flex:0 0 auto;min-height:0;padding:4px 10px;font-family:var(--texto);font-size:.8rem;color:var(--gris);border:1px solid rgba(245,233,216,.25);border-radius:999px}
+.carta a.res-ficha:hover{color:var(--tiza);border-color:var(--ambar)}
+.res-fila.fuera .nombre{color:var(--oliva-claro);white-space:normal;overflow-wrap:anywhere}
+.res-fuera{display:inline-block;font-family:var(--mano);font-weight:700;font-size:.85rem;color:var(--oliva-claro);letter-spacing:0}
