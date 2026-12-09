@@ -5,6 +5,8 @@ resumen: "Google presenta Nano Banana 3, un modelo de imagen que permite editar 
 ia: "gemini"
 tipo: "funcion-nueva"
 fuentes: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"]
+indexar: false
+motivo_no_indexar: "repetida: se ha juntado con 2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes"
 ---
 
 Google ha presentado Nano Banana 3, un nuevo modelo para trabajar con imágenes dentro de Gemini. La compañía lo describe como su modelo de imagen más preciso hasta la fecha.

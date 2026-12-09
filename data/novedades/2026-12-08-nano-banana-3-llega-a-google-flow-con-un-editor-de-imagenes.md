@@ -5,6 +5,8 @@ resumen: "Google incorpora Nano Banana 3 a su herramienta Flow, junto a un nuevo
 ia: "gemini"
 tipo: "funcion-nueva"
 fuentes: ["https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"]
+indexar: false
+motivo_no_indexar: "repetida: se ha juntado con 2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes"
 ---
 
 Google ha añadido Nano Banana 3 a Google Flow, su herramienta para crear y trabajar con imágenes. El anuncio llega acompañado de otras novedades pensadas para quienes diseñan y crean contenido visual.

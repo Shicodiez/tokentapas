@@ -15,6 +15,15 @@ import {
   proximaEjecucion,
 } from './lib/comun.mjs';
 import { elegirTapa, leerCitas, leerFrontmatter, publicadasHoy, yaPublicado } from './lib/publicar.mjs';
+import { evaluarCalidad, seccionesDeNovedad, motivoEnCastellano } from '../comun/calidad.mjs';
+import {
+  actualizarCalidadPendiente,
+  aplicarDecisionesCalidad,
+  escribirIndexarEnCrudo,
+  leerContextoCalidad,
+  leerNovedades,
+  parsearFrontmatter,
+} from '../comun/calidad-archivo.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -33,6 +42,7 @@ const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'publicador.json
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const MAX_DIA = 3;
+const MAX_INDEXABLES_DIA = 2;
 const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '300000', 10);
 
 const hash = (texto) => createHash('sha256').update(String(texto ?? '')).digest('hex');
@@ -111,6 +121,34 @@ async function existentesEnWeb() {
   return salida;
 }
 
+async function decisionCalidad(slug) {
+  const decision = await leerJson(path.join(RAIZ, 'control', 'decisiones', `calidad-${slug}.json`), null);
+  return decision?.decision === 'si';
+}
+
+function evaluarNovedad({ base, frontmatter, cuerpo, revision, contexto, hoy }) {
+  const secciones = seccionesDeNovedad(cuerpo);
+  const calidad = evaluarCalidad(
+    'novedad',
+    {
+      titulo: frontmatter.titulo,
+      resumen: frontmatter.resumen,
+      texto: cuerpo,
+      secciones,
+      archivo: `${base}.md`,
+    },
+    {
+      hoy,
+      fuenteComprobada: revision?.estado === 'aprobado',
+      recientes: contexto.recientes,
+      textosPublicados: contexto.textosPublicados,
+      aporta: revision?.segunda_opinion?.aporta,
+      texto: cuerpo,
+    },
+  );
+  return calidad;
+}
+
 async function main() {
   const arranque = Date.now();
 
@@ -122,6 +160,9 @@ async function main() {
   const hoy = hoyMadrid();
   const modo = process.env.GITHUB_ACTIONS ? 'programado (tras el Revisor)' : 'local';
   const registro = registroBase(hoy, modo);
+
+  await aplicarDecisionesCalidad({ raiz: RAIZ });
+  await actualizarCalidadPendiente({ raiz: RAIZ, hoy });
 
   const estado = (await leerJson(FICHERO_PUBLICADAS, { version: 1, publicadas: [] })) ?? { version: 1, publicadas: [] };
   if (!Array.isArray(estado.publicadas)) estado.publicadas = [];
@@ -177,6 +218,20 @@ async function main() {
   }
   registro.pendientes = candidatos.length;
 
+  const contextoCalidad = await leerContextoCalidad(RAIZ);
+  for (const candidato of candidatos) {
+    const cuerpo = parsearFrontmatter(candidato.crudo).cuerpo;
+    candidato.cuerpo = cuerpo;
+    candidato.calidad = evaluarNovedad({
+      base: candidato.base,
+      frontmatter: candidato.frontmatter,
+      cuerpo,
+      revision: candidato.revision,
+      contexto: contextoCalidad,
+      hoy,
+    });
+  }
+
   if (candidatos.length === 0) {
     registro.resumen = aprobados.length === 0
       ? 'No había borradores aprobados pendientes.'
@@ -201,6 +256,24 @@ async function main() {
 
   const elegidos = candidatos.slice(0, disponibles);
   const escritos = [];
+
+  let indexablesHoy = (await leerNovedades(RAIZ)).filter(
+    (n) => n.fecha === hoy && n.indexar !== false,
+  ).length;
+  for (const elegido of elegidos) {
+    const forzada = await decisionCalidad(elegido.base);
+    let indexar = forzada ? true : elegido.calidad.indexar;
+    let motivo = indexar ? null : motivoEnCastellano(elegido.calidad.motivos);
+    if (!forzada && indexar && indexablesHoy >= MAX_INDEXABLES_DIA) {
+      indexar = false;
+      motivo = `ya hay ${MAX_INDEXABLES_DIA} novedades indexables hoy`;
+    }
+    if (indexar) indexablesHoy += 1;
+    elegido.crudo = escribirIndexarEnCrudo(elegido.crudo, { indexar, motivo });
+    elegido.indexar = indexar;
+    elegido.motivo_no_indexar = motivo;
+    elegido.frontmatter.indexar = indexar;
+  }
 
   for (const elegido of elegidos) {
     const destino = path.join(DIR_NOVEDADES, `${elegido.base}.md`);
@@ -302,6 +375,8 @@ async function main() {
       fecha: elegido.frontmatter.fecha,
       fecha_publicacion: hoy,
       fuente,
+      indexar: elegido.indexar !== false,
+      motivo_no_indexar: elegido.indexar === false ? elegido.motivo_no_indexar ?? null : null,
       cita: cita ? { dato: cita.dato ?? null, fuente: cita.fuente ?? null, cita: cita.cita ?? null } : null,
     };
     estado.publicadas.push(entrada);
@@ -320,6 +395,7 @@ async function main() {
 
   estado.publicadas = estado.publicadas.slice(-500);
   await escribirJson(FICHERO_PUBLICADAS, estado);
+  await actualizarCalidadPendiente({ raiz: RAIZ, hoy });
 
   const total = registro.publicados.length;
   const restantes = Math.max(0, candidatos.length - total);

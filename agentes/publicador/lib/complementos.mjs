@@ -8,6 +8,7 @@ import {
   parsearRepoGitHub,
 } from '../../comun/lo-que-se-cuece.mjs';
 import { claveURL as claveURLUtil, estable, hash } from '../../comun/util.mjs';
+import { evaluarCalidad, motivoEnCastellano } from '../../comun/calidad.mjs';
 import {
   borrar,
   correrBuild,
@@ -231,7 +232,22 @@ export async function publicarComplementos({
       await marcarUsado(rutaUsados, propuesta, { estado: 'rechazado', motivo: 'ya estaba publicado', hoy });
       await borrar(rutaPropuesta);
     } else {
-      lista = [limpiarComplementoPublicado(propuesta), ...lista].slice(0, MAX_COMPLEMENTOS);
+      const limpio = limpiarComplementoPublicado(propuesta);
+      const calidad = evaluarCalidad('complemento', limpio, {
+        hoy,
+        fuenteComprobada: true,
+        textosPublicados: lista.map((p) =>
+          [p?.nombre, p?.que_hace, p?.para_quien, p?.ojo].filter(Boolean).join('\n'),
+        ),
+        recientes: [],
+        aporta: revision?.comprobacion?.aporta,
+      });
+      const complementoPublicado = {
+        ...limpio,
+        indexar: calidad.indexar,
+        ...(calidad.indexar ? {} : { motivo_no_indexar: motivoEnCastellano(calidad.motivos) }),
+      };
+      lista = [complementoPublicado, ...lista].slice(0, MAX_COMPLEMENTOS);
       huboPublicacion = true;
     }
   }

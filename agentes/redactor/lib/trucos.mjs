@@ -23,6 +23,8 @@ import {
   quitarMarkdown,
 } from './comun.mjs';
 import { configDe, hostsDe } from './fuentes.mjs';
+import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
+import { evaluarCalidad, motivoEnCastellano } from '../../comun/calidad.mjs';
 
 export const CATEGORIAS = ['Skills', 'GPTs', 'Gems', 'GitHub', 'Agentes', 'Proyectos', 'Conectores', 'Otro'];
 export const DIFICULTADES = ['Fácil', 'Medio', 'Avanzado'];
@@ -295,6 +297,16 @@ export function validarTruco(truco, { hoy, ias, fuentes, nuevo = false } = {}) {
   if (/!\[|<img\b|<[a-z][^>]*>/i.test(`${titulo} ${texto}`)) errores.push('el texto no puede llevar imágenes ni HTML');
   if (/^\s*#{1,6}\s/m.test(`${titulo} ${texto}`)) errores.push('el texto no puede llevar títulos de markdown');
   if (/\bEspaña\b/i.test(`${titulo} ${texto}`)) errores.push('no se puede usar la palabra "España"');
+  const paraQue = limpiarCampo(truco.para_que_te_sirve);
+  if (nuevo && !paraQue) errores.push('falta el ejemplo de «para qué te sirve»');
+  if (paraQue) {
+    if (paraQue.length < 40) errores.push('el ejemplo de «para qué te sirve» es demasiado corto');
+    if (contarFrases(paraQue) < 2) errores.push('el ejemplo de «para qué te sirve» necesita al menos dos frases');
+    const pagosParaQue = motivosDePago(paraQue);
+    if (pagosParaQue.length > 0) errores.push(`«para qué te sirve» habla de dinero o planes («${pagosParaQue[0].texto}»)`);
+  }
+  const estilo = nuevo ? motivoEstilo(`${titulo} ${texto} ${paraQue}`) : null;
+  if (estilo) errores.push(estilo);
   const pagos = motivosDePago(`${titulo} ${texto}`);
   if (pagos.length > 0) errores.push(`el truco habla de dinero o planes («${pagos[0].texto}»)`);
 
@@ -383,6 +395,7 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
   const categoria = canonico(CATEGORIAS, salida.categoria);
   const dificultad = canonico(DIFICULTADES, salida.dificultad);
   const cita = String(salida.cita ?? '').replace(/\s+/g, ' ').trim();
+  const paraQueTeSirve = limpiarCampo(salida.para_que_te_sirve);
   const pasos = Array.isArray(salida.pasos)
     ? salida.pasos.map((p) => (typeof p === 'string' ? p.trim() : p))
     : [];
@@ -408,6 +421,21 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
   if (RE_URL.test(`${titulo} ${texto}`)) errores.push('el texto no puede llevar enlaces');
   if (/!\[|<img\b|<[a-z][^>]*>/i.test(`${titulo} ${texto}`)) errores.push('el texto no puede llevar imágenes ni HTML');
   if (/\bEspaña\b/i.test(`${titulo} ${texto}`)) errores.push('no se puede usar la palabra "España"');
+  if (!paraQueTeSirve) errores.push('falta el ejemplo de «para qué te sirve»');
+  else {
+    if (paraQueTeSirve.length < 40) errores.push('el ejemplo de «para qué te sirve» es demasiado corto');
+    if (paraQueTeSirve.length > 500) errores.push('el ejemplo de «para qué te sirve» es demasiado largo');
+    if (contarFrases(paraQueTeSirve) < 2) errores.push('el ejemplo de «para qué te sirve» necesita al menos dos frases');
+    const pagosParaQue = motivosDePago(paraQueTeSirve);
+    if (pagosParaQue.length > 0) errores.push(`«para qué te sirve» habla de dinero o planes («${pagosParaQue[0].texto}»)`);
+    const paisParaQue = paisMencionado(paraQueTeSirve);
+    if (paisParaQue) errores.push(`«para qué te sirve» nombra un país o una región («${paisParaQue}»)`);
+    if (copiaDeFuente(paraQueTeSirve, paginaTexto, 8)) {
+      errores.push('«para qué te sirve» copia un trozo de la página; hay que escribirlo con otras palabras');
+    }
+  }
+  const estilo = motivoEstilo(`${titulo} ${texto} ${paraQueTeSirve}`);
+  if (estilo) errores.push(estilo);
   if (!categoria) errores.push(`la categoría "${salida.categoria ?? ''}" no es válida`);
   if (!dificultad) errores.push(`la dificultad "${salida.dificultad ?? ''}" no es válida`);
 
@@ -444,6 +472,7 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
     fecha: hoy,
     titulo,
     texto,
+    para_que_te_sirve: paraQueTeSirve,
     categoria,
     dificultad,
     ia: candidato.slug,
@@ -497,10 +526,16 @@ PASOS Y LO QUE NECESITAS
 - Toda cifra y todo dominio que pongas en los pasos o en lo que necesitas tiene que salir en el TEXTO OFICIAL (o ser el dominio de la propia página oficial). Nada de enlaces con http.
 - No copies trozos de la página en los pasos: escríbelos con tus palabras.
 
+PARA QUÉ TE SIRVE
+- Escribe «para_que_te_sirve» con un ejemplo de la vida real, en 2 o 3 frases. Cuenta una situación concreta en la que este truco te ahorra tiempo o te saca de un apuro, sin inventar nada que no diga la página.
+
+${BLOQUE_ESTILO}
+
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
 {
   "titulo": "Título corto que diga qué consigues (10-100 caracteres)",
   "texto": "Una o dos frases sencillas: qué es y para qué te sirve (25-320 caracteres)",
+  "para_que_te_sirve": "Un ejemplo de la vida real en 2 o 3 frases",
   "categoria": "Skills|GPTs|Gems|GitHub|Agentes|Proyectos|Conectores|Otro",
   "dificultad": "Fácil|Medio|Avanzado",
   "cita": "fragmento literal de la página",
@@ -864,8 +899,26 @@ function correrBuild(raiz, timeoutMs) {
   };
 }
 
-async function publicarTruco({ raiz, ruta, actuales, truco, ias, fuentes, hoy, build, timeoutBuildMs }) {
-  const lista = [truco, ...actuales];
+async function publicarTruco({ raiz, ruta, actuales, truco, ias, fuentes, hoy, build, timeoutBuildMs, paginaTexto = null }) {
+  const textosPublicados = actuales.map((t) =>
+    [t?.titulo, t?.texto, Array.isArray(t?.pasos) ? t.pasos.join(' ') : '', t?.para_que_te_sirve]
+      .filter(Boolean)
+      .join('\n'),
+  );
+  const calidad = evaluarCalidad('truco', truco, {
+    hoy,
+    fuenteComprobada: true,
+    textosPublicados,
+    recientes: [],
+    textoFuente: paginaTexto,
+  });
+  const trucoConCalidad = {
+    ...truco,
+    indexar: calidad.indexar,
+    ...(calidad.indexar ? {} : { motivo_no_indexar: motivoEnCastellano(calidad.motivos) }),
+  };
+
+  const lista = [trucoConCalidad, ...actuales];
   const errores = validarListaTrucos(lista, { hoy, ias, fuentes });
   if (errores.length > 0) {
     return { ok: false, motivo: 'el formato no es válido', error: errores.join('; ') };
@@ -875,10 +928,10 @@ async function publicarTruco({ raiz, ruta, actuales, truco, ias, fuentes, hoy, b
   await mkdir(path.dirname(ruta), { recursive: true });
   await writeFile(ruta, `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
 
-  if (!build) return { ok: true, lista };
+  if (!build) return { ok: true, lista, truco: trucoConCalidad };
 
   const compilacion = correrBuild(raiz, timeoutBuildMs);
-  if (compilacion.ok) return { ok: true, lista };
+  if (compilacion.ok) return { ok: true, lista, truco: trucoConCalidad };
 
   if (antes === null) await unlink(ruta).catch(() => {});
   else await writeFile(ruta, antes, 'utf8');
@@ -1180,6 +1233,7 @@ export async function ejecutarTrucos({
       hoy,
       build,
       timeoutBuildMs,
+      paginaTexto: resultado.paginaTexto ?? null,
     });
 
     if (!publicacion.ok) {
@@ -1200,21 +1254,22 @@ export async function ejecutarTrucos({
       break;
     }
 
-    publicado = resultado.truco;
+    publicado = publicacion.truco ?? resultado.truco;
     registro.build = { ok: true, error: null };
     registro.publicados.push({
-      fecha: resultado.truco.fecha,
-      titulo: resultado.truco.titulo,
-      texto: resultado.truco.texto,
-      categoria: resultado.truco.categoria,
-      dificultad: resultado.truco.dificultad,
+      fecha: publicado.fecha,
+      titulo: publicado.titulo,
+      texto: publicado.texto,
+      categoria: publicado.categoria,
+      dificultad: publicado.dificultad,
       ia: ia.slug,
       nombre: ia.nombre,
-      url: resultado.truco.fuentes[0],
+      url: publicado.fuentes[0],
       cita: resultado.cita ?? null,
       archivo: 'data/trucos.json',
+      indexar: publicado.indexar,
     });
-    anadirUsada(usadas, { truco: resultado.truco, cita: resultado.cita ?? null });
+    anadirUsada(usadas, { truco: publicado, cita: resultado.cita ?? null });
     await escribirJson(rutaUsadas, { version: 1, usadas: usadas.usadas });
     registro.avisos.push(`Truco publicado: «${resultado.truco.titulo}».`);
     avisosControl.push({

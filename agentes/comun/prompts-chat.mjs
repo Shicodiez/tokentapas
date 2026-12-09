@@ -8,6 +8,7 @@ import { paisMencionado } from './paises.mjs';
 import { pedir } from './red.mjs';
 import { claveURL, contarPalabras, normalizarTexto } from './util.mjs';
 import { motivosDePago } from './sin-pago.mjs';
+import { BLOQUE_ESTILO, motivoEstilo } from './estilo.mjs';
 
 export const REPO = 'f/awesome-chatgpt-prompts';
 export const README_URL = `https://api.github.com/repos/${REPO}/readme`;
@@ -187,6 +188,8 @@ REGLAS
 - Conserva los huecos entre corchetes tal cual (por ejemplo [tema]).
 - El título no puede copiar el nombre original palabra por palabra si es muy largo.
 
+${BLOQUE_ESTILO}
+
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
 {
   "descartar": false,
@@ -244,6 +247,8 @@ export function validarTraduccion({ salida, original, hoy }) {
     errores.push(`habla de dinero o planes («${pagos[0].texto}»)`);
   }
   if (/(?:https?:\/\/|www\.)/i.test(completo)) errores.push('lleva un enlace');
+  const estilo = motivoEstilo(completo);
+  if (estilo) errores.push(estilo);
   if (prompt && normalizarPrompt(prompt) === normalizarPrompt(original?.prompt)) {
     errores.push('el prompt no se ha traducido');
   }

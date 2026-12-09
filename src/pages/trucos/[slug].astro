@@ -28,6 +28,13 @@ const otros = trucos.filter((x) => x.slug !== t.slug).slice(0, 4);
     <div class="led" aria-hidden="true"></div>
     <div class="envoltorio lectura raciones fin-pagina">
       <AvisoIA />
+      {t.para_que_te_sirve && (
+        <section class="racion ancha oliva" aria-labelledby="t-sirve">
+          <span class="rotulo">Un ejemplo de verdad</span>
+          <h2 id="t-sirve">Para qué te sirve</h2>
+          <p>{t.para_que_te_sirve}</p>
+        </section>
+      )}
       <section class="racion ancha" aria-labelledby="t-pasos">
         <span class="rotulo">Manos a la obra</span>
         <h2 id="t-pasos">Cómo se hace, paso a paso</h2>

@@ -65,9 +65,9 @@ export function empresaDe(candidato) {
   return candidato?.slug ?? candidato?.empresa ?? null;
 }
 
-function dentroDeVentana(fecha, hoy) {
-  const dias = diasEntre(fecha, hoy);
-  return dias !== null && dias >= 0 && dias <= VENTANA_DIAS;
+function dentroDeVentana(fecha, hoy, dias = VENTANA_DIAS) {
+  const diferencia = diasEntre(fecha, hoy);
+  return diferencia !== null && diferencia >= 0 && diferencia <= dias;
 }
 
 export function recientesDeUsadas(usadas) {
@@ -135,14 +135,14 @@ export function priorizarCandidatos({ candidatos = [], recientes = [], hoy } = {
   return { ordenados: [...primeraPorEmpresa, ...resto], descartados };
 }
 
-export function esRepetida({ titulo, texto = '', hoy, recientes = [], exceptoArchivo = null } = {}) {
+export function esRepetida({ titulo, texto = '', hoy, recientes = [], exceptoArchivo = null, dias = VENTANA_DIAS } = {}) {
   const producto = productoDeTexto(`${titulo ?? ''} ${String(texto ?? '').slice(0, 800)}`);
   if (!producto) return null;
   for (const r of recientes) {
     if (!r || (exceptoArchivo && r.archivo === exceptoArchivo)) continue;
-    if (!dentroDeVentana(r.fecha, hoy)) continue;
+    if (!dentroDeVentana(r.fecha, hoy, dias)) continue;
     if (r.producto === producto) {
-      return { producto, fecha: r.fecha, titulo: r.titulo ?? null };
+      return { producto, fecha: r.fecha, titulo: r.titulo ?? null, archivo: r.archivo ?? null };
     }
   }
   return null;

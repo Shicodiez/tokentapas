@@ -13,6 +13,7 @@ import {
   normalizarTexto,
 } from './comun.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 
 export const TIPOS = ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'];
 
@@ -72,6 +73,47 @@ function parrafosDe(cuerpo) {
     .split(/\n{2,}/)
     .map((p) => p.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+}
+
+function contarFrases(texto) {
+  const limpio = String(texto ?? '').replace(/\s+/g, ' ').trim();
+  if (!limpio) return 0;
+  const trozos = limpio.split(/[.!?]+(?:["'”’»)]*)\s+/).map((t) => t.trim()).filter(Boolean);
+  return Math.max(1, trozos.length);
+}
+
+// Separa la entrada de la novedad de las tres secciones propias.
+function partirNovedad(cuerpo) {
+  const lineas = String(cuerpo ?? '').split(/\r?\n/);
+  const prosa = [];
+  const secciones = {};
+  const desconocidas = [];
+  let actual = null;
+  let buffer = [];
+  const cerrar = () => {
+    if (actual && actual !== 'desconocida') secciones[actual] = buffer.join('\n').trim();
+    buffer = [];
+  };
+  for (const linea of lineas) {
+    const m = linea.match(/^##\s+(.+?)\s*$/);
+    if (m) {
+      cerrar();
+      const nombre = normalizarTexto(m[1]);
+      if (nombre === 'que cambia para ti') actual = 'que_cambia';
+      else if (nombre === 'como probarlo') actual = 'como_probarlo';
+      else if (nombre === 'para quien es') actual = 'para_quien';
+      else {
+        actual = 'desconocida';
+        desconocidas.push(m[1]);
+      }
+    } else if (actual) {
+      buffer.push(linea);
+    } else {
+      prosa.push(linea);
+    }
+  }
+  cerrar();
+  return { prosa: prosa.join('\n').trim(), secciones, desconocidas };
 }
 
 function hostsDeIa(fuentesExplorador, fuentesRedactor, ia) {
@@ -225,7 +267,25 @@ export function validarFormato({ datos, cuerpo, hoy }) {
     if (!esURL(url)) errores.push(`la fuente "${url}" no es una dirección web válida`);
   }
 
-  const parrafos = parrafosDe(cuerpo);
+  const { prosa, secciones, desconocidas } = partirNovedad(cuerpo);
+  for (const nombre of desconocidas) errores.push(`la sección «${nombre}» no está permitida`);
+  if (/^#\s+|^###+\s+/m.test(cuerpo)) errores.push('el texto no puede llevar títulos de markdown');
+  for (const [clave, nombre] of [
+    ['que_cambia', 'Qué cambia para ti'],
+    ['como_probarlo', 'Cómo probarlo'],
+    ['para_quien', 'Para quién es'],
+  ]) {
+    const textoSeccion = String(secciones[clave] ?? '').replace(/\s+/g, ' ').trim();
+    if (!textoSeccion) {
+      errores.push(`falta la sección «${nombre}»`);
+      continue;
+    }
+    if (textoSeccion.length < 60) errores.push(`la sección «${nombre}» es demasiado corta`);
+    if (contarFrases(textoSeccion) < 2) errores.push(`la sección «${nombre}» necesita al menos dos frases`);
+    if (/(?:https?:\/\/|www\.)/i.test(textoSeccion)) errores.push(`la sección «${nombre}» no puede llevar enlaces`);
+  }
+
+  const parrafos = parrafosDe(prosa);
   if (parrafos.length < 3) errores.push(`hay ${parrafos.length} párrafos; hacen falta entre 3 y 6`);
   if (parrafos.length > 6) errores.push(`hay ${parrafos.length} párrafos; hacen falta entre 3 y 6`);
   for (const [i, parrafo] of parrafos.entries()) {
@@ -234,15 +294,24 @@ export function validarFormato({ datos, cuerpo, hoy }) {
     if (/^\s*[-*+]\s/m.test(parrafo)) errores.push(`el párrafo ${i + 1} parece una lista`);
   }
 
-  const texto = parrafos.join('\n\n');
+  const texto = [
+    prosa,
+    '## Qué cambia para ti',
+    secciones.que_cambia ?? '',
+    '## Cómo probarlo',
+    secciones.como_probarlo ?? '',
+    '## Para quién es',
+    secciones.para_quien ?? '',
+  ].join('\n\n').trim();
   const completo = `${titulo}\n${resumen}\n${texto}`;
   if (texto.length < 350) errores.push('el texto es demasiado corto para una novedad');
-  if (texto.length > 5000) errores.push('el texto es demasiado largo');
+  if (texto.length > 8000) errores.push('el texto es demasiado largo');
   if (/\bEspaña\b/i.test(completo)) errores.push('no se puede usar la palabra "España"');
   if (/(?:https?:\/\/|www\.)/i.test(completo)) errores.push('el texto no puede llevar enlaces');
   if (/!\[|<img\b/i.test(completo)) errores.push('el texto no puede llevar imágenes');
   if (/<\/?[a-z][\s\S]*?>/i.test(completo)) errores.push('el texto no puede llevar HTML');
-  if (/^\s*#{1,6}\s/m.test(completo)) errores.push('el texto no puede llevar títulos de markdown');
+  const motivoDeEstilo = motivoEstilo(completo);
+  if (motivoDeEstilo) errores.push(motivoDeEstilo);
 
   return {
     errores,
@@ -253,7 +322,9 @@ export function validarFormato({ datos, cuerpo, hoy }) {
     ia,
     fuentes,
     parrafos,
+    secciones,
     texto,
+    textoPlano: prosa,
     completo,
   };
 }
@@ -473,19 +544,24 @@ export async function revisarFuentesYTexto({
   return { errores, detalle };
 }
 
-export const SISTEMA_SEGUNDA_OPINION = `Eres un editor de TokenTapas, una web para todos los niveles, desde principiantes hasta gente con experiencia, que quiere entender las novedades de las inteligencias artificiales. Te doy una noticia ya escrita con sus citas literales. Tu único trabajo es decidir si hay que rechazarla.
+export const SISTEMA_SEGUNDA_OPINION = `Eres un editor de TokenTapas, una web para todos los niveles, desde principiantes hasta gente con experiencia, que quiere entender las novedades de las inteligencias artificiales. Te doy una noticia ya escrita con sus citas literales. Tu trabajo es decidir si hay que rechazarla y si aporta algo propio.
 
 RECHAZA (rechazar: true) si:
 - está mal explicada: alguien que empieza no entendería ni de qué va, aunque el tema sea avanzado;
 - el título exagera o promete más de lo que dicen las citas;
 - solo sirve para empresas (cuentas de empresa que una persona no puede tener).
 
-El campo «publico» es solo informativo: nunca rechaces por el público al que va.
+APORTA (aporta: true|false):
+- true si un lector aprende algo útil que no está ya en el anuncio oficial.
+- false si la novedad solo reescribe el anuncio, repite lo mismo o no da ningún ejemplo ni consecuencia práctica.
 
+El campo «publico» es solo informativo: nunca rechaces por el público al que va.
 Si no hay un problema serio, rechazar: false. No puedes aprobar nada: el control con código ya está hecho y esta es solo una segunda opinión. No inventes datos ni cifras.
 
+${BLOQUE_ESTILO}
+
 Devuelve solo este JSON, sin markdown:
-{"rechazar": true|false, "motivo": "explicación breve en castellano", "claridad": "buena|regular|mala", "titulo_exagera": true|false, "publico": "general|empresas|programadores|mixto"}`;
+{"rechazar": true|false, "motivo": "explicación breve en castellano", "aporta": true|false, "claridad": "buena|regular|mala", "titulo_exagera": true|false, "publico": "general|empresas|programadores|mixto"}`;
 
 export async function segundaOpinion({ formato, citas, ia }) {
   if (!process.env.DEEPSEEK_API_KEY) {
@@ -519,6 +595,7 @@ export async function segundaOpinion({ formato, citas, ia }) {
     return {
       disponible: true,
       rechaza: salida.rechazar === true,
+      aporta: salida.aporta === false ? false : true,
       motivo: limpiar(salida.motivo, 400) ?? null,
       claridad: limpiar(salida.claridad, 40) ?? null,
       titulo_exagera: salida.titulo_exagera === true,

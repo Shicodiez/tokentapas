@@ -14,8 +14,9 @@ import { escribirJson, hash, leerJson } from './comun.mjs';
 const SISTEMA = `Eres un editor de TokenTapas. Te doy el README de un complemento y una ficha escrita con otras palabras. Decide SOLO si hay que rechazarla.
 
 RECHAZA si la ficha inventa datos que no están en el README o en la ficha del repositorio, si copia una frase larga del README, si habla de dinero o planes, si nombra países o ciudades, o si es delicada (contenido adulto, salud, dinero, violencia…).
-No rechaces por ser técnico ni porque vaya a gente con experiencia. No rechaces por estilo ni por pequeñas diferencias de redacción.
-Devuelve solo este JSON: {"rechazar": true|false, "motivo": "breve"}`;
+No rechaces por ser técnico ni porque vaya a gente con experiencia. No rechaces por pequeñas diferencias de redacción, pero el control de código sí rechaza un texto con dos o más muletillas de IA.
+APORTA (aporta: true|false): true si la ficha enseña al lector algo útil que no está ya en el README; false si solo lo repite.
+Devuelve solo este JSON: {"rechazar": true|false, "aporta": true|false, "motivo": "breve"}`;
 
 function ruta(raiz, partes) {
   return path.join(raiz, ...partes);
@@ -46,7 +47,7 @@ async function segundaOpinion({ repo, readme, propuesta, preguntarImpl }) {
     if (!salida || typeof salida.rechazar !== 'boolean') {
       return { disponible: false, rechaza: false, motivo: 'respuesta poco clara' };
     }
-    return { disponible: true, rechaza: salida.rechazar === true, motivo: String(salida.motivo ?? '').slice(0, 300) };
+    return { disponible: true, rechaza: salida.rechazar === true, aporta: salida.aporta === false ? false : true, motivo: String(salida.motivo ?? '').slice(0, 300) };
   } catch (error) {
     return { disponible: false, rechaza: false, motivo: `DeepSeek ha fallado: ${error.message}` };
   }
@@ -152,6 +153,7 @@ export async function revisarComplementosArchivo({
           ? 'rechaza'
           : 'acepta'
         : 'no disponible';
+      if (opinion.disponible) comprobacion.aporta = opinion.aporta !== false;
       if (opinion.rechaza) motivos.push(`segunda opinión: ${opinion.motivo || 'la ficha no se sostiene'}`);
     }
   }

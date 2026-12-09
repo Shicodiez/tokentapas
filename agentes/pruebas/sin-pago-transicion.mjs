@@ -91,7 +91,8 @@ await prueba('Redactor: una guía publicada con pagando se rehace', async () => 
   assert.deepEqual(g.generadas, ['programar']);
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
   assert.equal(guia.pagando, undefined);
-  assert.equal(guia.actualizado, '2026-12-02');
+  assert.equal(guia.generado, '2026-12-02');
+  assert.equal(guia.actualizado, '2026-12-01', 'si el ranking no cambia, no se pone fecha nueva');
 });
 
 await prueba('Migración: limpia los datos, dos veces seguidas no cambia nada', async () => {

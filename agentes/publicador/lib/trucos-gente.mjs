@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { MAX_PUBLICADOS, claveTrucoGente, limpiarTrucoPublicado, normalizarPrompt } from '../../comun/prompts-chat.mjs';
 import { normalizarTexto, estable, hash } from '../../comun/util.mjs';
+import { evaluarCalidad, motivoEnCastellano } from '../../comun/calidad.mjs';
 import {
   borrar,
   correrBuild,
@@ -146,7 +147,21 @@ export async function publicarTrucosGente({
   }
 
   const limpio = limpiarTrucoPublicado(propuesta);
-  const nuevaLista = [limpio, ...anterior].slice(0, MAX_PUBLICADOS);
+  const calidad = evaluarCalidad('truco-gente', limpio, {
+    hoy,
+    fuenteComprobada: true,
+    textosPublicados: anterior.map((p) =>
+      [p?.titulo, p?.para_que, p?.prompt, p?.como_usarlo].filter(Boolean).join('\n'),
+    ),
+    recientes: [],
+    aporta: revision?.comprobacion?.aporta,
+  });
+  const trucoPublicado = {
+    ...limpio,
+    indexar: calidad.indexar,
+    ...(calidad.indexar ? {} : { motivo_no_indexar: motivoEnCastellano(calidad.motivos) }),
+  };
+  const nuevaLista = [trucoPublicado, ...anterior].slice(0, MAX_PUBLICADOS);
   const nuevoTexto = `${JSON.stringify(nuevaLista, null, 2)}\n`;
   const antes = anteriorTexto;
   await escribirTexto(rutaDestino, nuevoTexto);

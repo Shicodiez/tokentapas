@@ -5,6 +5,8 @@ resumen: "Google añade a su buscador la posibilidad de crear y editar imágenes
 ia: "gemini"
 tipo: "funcion-nueva"
 fuentes: ["https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"]
+indexar: false
+motivo_no_indexar: "repetida: se ha juntado con 2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes"
 ---
 
 Google ha presentado Nano Banana 3, al que describe como su mejor modelo de imagen hasta la fecha. La novedad es que este modelo llega al buscador de Google, donde se podrán crear y editar imágenes.

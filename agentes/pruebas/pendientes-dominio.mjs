@@ -98,10 +98,11 @@ await prueba('Guías: cada puesto dice de qué ranking es cuando se mezclan cate
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'crear-videos.json'), null);
   assert.match(guia.resumen, /en el puesto 1 de crear vídeo/);
   assert.match(guia.resumen, /en el puesto 1 de retocar vídeo/);
-  const texto = [guia.titulo, guia.resumen, ...(guia.por_que ?? [])].join(' ');
+  const texto = [guia.titulo, guia.resumen].join(' ');
   assert.ok(!/text_to_video|video_edit/.test(texto), 'el texto no puede llevar el código de la categoría');
-  assert.ok(guia.por_que.some((f) => /crear vídeo/.test(f)));
-  assert.ok(guia.por_que.some((f) => /retocar vídeo/.test(f)));
+  assert.match(guia.resumen, /crear vídeo/);
+  assert.match(guia.resumen, /retocar vídeo/);
+  assert.equal(guia.por_que, undefined);
   const revision = revisarGuia({ guia, resultado, hoy: '2026-12-09' });
   assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
 });
@@ -121,7 +122,7 @@ await prueba('Guías: si todas las apps comparten categoría, el texto se queda 
   await generarGuias({ raiz, hoy: '2026-12-09', log: () => {} });
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
   assert.ok(!/puesto \d+ de /.test(guia.resumen), guia.resumen);
-  assert.ok(!/puesto \d+ de /.test(guia.por_que.join(' ')), guia.por_que.join(' '));
+  assert.equal(guia.por_que, undefined);
 });
 
 await prueba('Guías: una categoría desconocida no sale en bruto y deja un aviso info', async () => {

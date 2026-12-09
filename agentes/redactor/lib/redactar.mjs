@@ -12,6 +12,7 @@ import {
 } from './comun.mjs';
 import { esTipoValido } from './ranking.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 
 export const SISTEMA_REDACTOR = `Eres el Redactor de TokenTapas, una web que cuenta en castellano sencillo novedades útiles de las IAs. Escribes para gente que no sabe de tecnología.
 
@@ -33,6 +34,11 @@ TU TRABAJO
 - No uses cifras que no sean datos de la fuente (por ejemplo, no escribas "las 10 IAs" ni "3 cosas").
 - Si no hay información útil sin hablar de dinero o de planes, responde {"descartar": true, "motivo": "..."}.
 
+TRES SECCIONES PROPIAS (salen en el cuerpo con estos títulos exactos)
+- «Qué cambia para ti»: qué puedes hacer ahora que antes no podías, con un ejemplo de la vida real. Al menos dos frases.
+- «Cómo probarlo»: pasos sencillos para encontrarlo en la app, SOLO si la fuente oficial lo explica. Si no lo explica, escribe exactamente: «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» No inventes menús, botones ni rutas. Al menos dos frases.
+- «Para quién es»: principiante, con experiencia o para todos, con una frase de por qué. Al menos dos frases.
+
 CITAS
 - Devuelve una lista de citas literales de la fuente que respalden cada dato importante (fecha, cambio de privacidad, nombre del modelo, función nueva...).
 - Cada cita debe ser un trozo EXACTO del TEXTO DE LA FUENTE que te doy, copiado palabra por palabra, de 12 a 240 caracteres, sin puntos suspensivos.
@@ -41,12 +47,17 @@ CITAS
 - Si no puedes citar un dato, no lo escribas.
 - En "dato" explica en pocas palabras qué respalda la cita.
 
+${BLOQUE_ESTILO}
+
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
 {
   "titulo": "Título corto y claro, sin exagerar",
   "resumen": "Una o dos frases para la portada.",
   "tipo": "funcion-nueva|modelo-nuevo|privacidad|otra",
   "parrafos": ["Párrafo 1", "Párrafo 2", "Párrafo 3"],
+  "que_cambia": "Qué cambia para ti, con un ejemplo real (al menos dos frases).",
+  "como_probarlo": "Cómo probarlo o el aviso de que la compañía no lo ha explicado (al menos dos frases).",
+  "para_quien": "Para quién es y por qué (al menos dos frases).",
   "citas": [
     {"dato": "Qué dato respalda", "fuente": "https://...", "cita": "texto literal"}
   ]
@@ -96,6 +107,13 @@ function limpiarParrafo(valor) {
   t = t.replace(/^["'“”«»]+|["'“”«»]+$/g, '').trim();
   t = t.replace(/\s+/g, ' ');
   return t;
+}
+
+function contarFrases(texto) {
+  const limpio = String(texto ?? '').replace(/\s+/g, ' ').trim();
+  if (!limpio) return 0;
+  const trozos = limpio.split(/[.!?]+(?:["'”’»)]*)\s+/).map((t) => t.trim()).filter(Boolean);
+  return Math.max(1, trozos.length);
 }
 
 function parrafosDe(salida) {
@@ -187,8 +205,39 @@ export function validarSalida({ salida, candidato, hoy }) {
     if (/^\s*[-*+]\s/m.test(parrafo)) errores.push(`el párrafo ${i + 1} parece una lista`);
   }
 
-  const texto = parrafos.join('\n\n');
+  const secciones = [
+    ['que_cambia', 'Qué cambia para ti'],
+    ['como_probarlo', 'Cómo probarlo'],
+    ['para_quien', 'Para quién es'],
+  ].map(([clave, nombre]) => ({
+    clave,
+    nombre,
+    texto: quitarMarkdown(String(salida?.[clave] ?? '')).replace(/\s+/g, ' ').trim(),
+  }));
+  for (const seccion of secciones) {
+    if (!seccion.texto) {
+      errores.push(`falta la sección «${seccion.nombre}»`);
+      continue;
+    }
+    if (seccion.texto.length < 60) errores.push(`la sección «${seccion.nombre}» es demasiado corta`);
+    if (seccion.texto.length > 1200) errores.push(`la sección «${seccion.nombre}» es demasiado larga`);
+    if (contarFrases(seccion.texto) < 2) errores.push(`la sección «${seccion.nombre}» necesita al menos dos frases`);
+    if (/(?:https?:\/\/|www\.)/i.test(seccion.texto)) errores.push(`la sección «${seccion.nombre}» no puede llevar enlaces`);
+  }
+
+  const textoIntro = parrafos.join('\n\n');
+  const texto = [
+    textoIntro,
+    '## Qué cambia para ti',
+    secciones[0].texto,
+    '## Cómo probarlo',
+    secciones[1].texto,
+    '## Para quién es',
+    secciones[2].texto,
+  ].join('\n\n');
   const completo = `${tituloBruto}\n${resumenBruto}\n${texto}`;
+  const motivoDeEstilo = motivoEstilo(completo);
+  if (motivoDeEstilo) errores.push(motivoDeEstilo);
 
   if (texto.length < 350) errores.push('el texto es demasiado corto para una novedad');
   if (texto.length > 5000) errores.push('el texto es demasiado largo');
@@ -283,6 +332,14 @@ export function validarSalida({ salida, candidato, hoy }) {
     tipo,
     parrafos,
     texto,
+    que_cambia: secciones[0].texto,
+    como_probarlo: secciones[1].texto,
+    para_quien: secciones[2].texto,
+    secciones: {
+      que_cambia: secciones[0].texto,
+      como_probarlo: secciones[1].texto,
+      para_quien: secciones[2].texto,
+    },
     citas,
     comprobacion: {
       citas_verificadas: citas.length,
@@ -290,6 +347,7 @@ export function validarSalida({ salida, candidato, hoy }) {
       sin_pago: true,
       sin_copias: true,
       parrafos: parrafos.length,
+      secciones_propias: true,
     },
   };
 }

@@ -17,6 +17,7 @@ import {
 import { motivosDePago } from '../comun/sin-pago.mjs';
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
+import { contarCalidadSemana } from '../comun/calidad-archivo.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -363,24 +364,47 @@ async function main() {
     }
   }
 
+  // Filtro de calidad para Google: cuántas piezas de la última semana no se
+  // indexan. Si pasa de la mitad o no queda ninguna indexable, aviso «ojo».
+  const calidadSemana = await contarCalidadSemana({ raiz: RAIZ, hoy, dias: 7 });
+  if (calidadSemana.total > 0) {
+    if (calidadSemana.noIndexables * 2 > calidadSemana.total) {
+      avisos.push(aviso(
+        'ojo',
+        'Más de la mitad de lo publicado esta semana no pasa el filtro de calidad.',
+        'sistema',
+        'calidad',
+      ));
+    }
+    if (calidadSemana.indexables === 0) {
+      avisos.push(aviso(
+        'ojo',
+        'Esta semana no hay ninguna pieza indexable: todo lo publicado lleva noindex.',
+        'sistema',
+        'calidad',
+      ));
+    }
+  }
+
   const unicos = new Map();
   for (const a of avisos) {
     const clave = `${a.nivel}|${a.agente}|${a.tipo}|${a.texto}`;
     if (!unicos.has(clave)) unicos.set(clave, a);
   }
   const listaFinal = [...unicos.values()].sort((a, b) => {
-    const orden = (x) => (x.nivel === 'urgente' ? 0 : 1);
+    const orden = (x) => (x.nivel === 'urgente' ? 0 : x.nivel === 'ojo' ? 1 : 2);
     return orden(a) - orden(b) || String(a.agente).localeCompare(String(b.agente)) || a.texto.localeCompare(b.texto);
   });
 
   const urgentes = listaFinal.filter((a) => a.nivel === 'urgente');
+  const ojos = listaFinal.filter((a) => a.nivel === 'ojo');
   const infos = listaFinal.filter((a) => a.nivel === 'info');
   const graves = urgentes.filter((a) => TIPOS_GRAVES.has(a.tipo));
-  const estado = graves.length > 0 ? 'fallo' : urgentes.length > 0 ? 'atencion' : 'ok';
+  const estado = graves.length > 0 ? 'fallo' : urgentes.length > 0 || ojos.length > 0 ? 'atencion' : 'ok';
 
   let resumen;
   if (estado === 'fallo') resumen = `Hay ${urgentes.length} ${urgentes.length === 1 ? 'aviso urgente' : 'avisos urgentes'}. Hay que mirarlo.`;
-  else if (estado === 'atencion') resumen = `Hay ${urgentes.length} ${urgentes.length === 1 ? 'aviso urgente' : 'avisos urgentes'} (ninguno grave).`;
+  else if (estado === 'atencion') resumen = `Hay ${urgentes.length + ojos.length} ${urgentes.length + ojos.length === 1 ? 'aviso que mirar' : 'avisos que mirar'} (ninguno grave).`;
   else if (infos.length > 0) resumen = `Todo en orden. Hay ${infos.length} ${infos.length === 1 ? 'aviso informativo' : 'avisos informativos'}.`;
   else resumen = 'Todo en orden.';
 
@@ -407,7 +431,7 @@ async function main() {
     resumen,
     avisos: listaFinal.slice(0, 30).map((a) => ({
       fecha: salida.actualizado,
-      nivel: a.nivel === 'urgente' ? 'ojo' : 'info',
+      nivel: a.nivel === 'urgente' ? 'ojo' : a.nivel === 'ojo' ? 'ojo' : 'info',
       texto: a.texto,
       slug: null,
       tipo: a.tipo,

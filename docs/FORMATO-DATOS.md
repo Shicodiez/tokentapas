@@ -278,10 +278,11 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
   "resumen": "Para programar, la que va mejor ahora es ChatGPT con GPT-6 Astra (Max), en el puesto 6. Le siguen …",
   "ranking": [{ "slug": "chatgpt", "nombre": "ChatGPT", "modelo": "…", "posicion": 6, "nota": 1500.12 }],
   "que_sabe_hacer": { "chatgpt": ["Lee archivos y PDFs", "Razona paso a paso"] },
-  "por_que": ["ChatGPT está en el puesto 6 con GPT-6 Astra (Max).", "Los datos de LMArena son del 2026-11-22."],
   "fuentes": [{ "nombre": "LMArena", "licencia": "CC BY 4.0", "fecha_datos": "2026-11-22", "url": "…" }]
 }
 ```
+- El Redactor ya **no genera `por_que`** (decisión del 9 dic 2026): la web no lo enseña y el resumen se escribe con otra forma de empezar en cada guía.
+- `fecha` es la de creación y `actualizado` solo cambia cuando cambia el ranking. `generado` guarda el último día en que se reescribió el borrador (aunque el ranking siga igual).
 - Plantilla fija, frases cortas y sin jerga. **Los números, posiciones y fechas los inserta el código** desde `data/resultados/`.
 - El texto no habla de dinero ni de planes. La frase es «la que va mejor ahora es…».
 - Si `fuente_ranking` es `"epoch"`, el texto dice «según los exámenes de Epoch AI» (no «según los votos de LMArena»).
@@ -398,6 +399,28 @@ Un array con las extensiones y programas pequeños publicados, del más nuevo al
 - **Comprobaciones de código:** mismas que en el apartado 16 (8 palabras, sin pago, países, sin cifras de dinero ni promesas), aplicadas a los textos escritos; el README solo se usa para entender el proyecto.
 - **Ritmo:** como mucho **1 nuevo al día**. **Repaso cada 30 días**: si el repositorio desaparece, se archiva, cambia a una licencia no libre o lleva más de **180 días** sin cambios, se quita y se apunta en el registro del Publicador.
 - **Flujo:** Redactor → `agentes/borradores/complementos/propuesta.json` → Revisor → `agentes/revisor/estado/complementos.json` → Publicador → `data/complementos.json`. Usados en `agentes/redactor/estado/complementos-usados.json`, con los mismos estados que en el apartado 16.
+
+## 18. Filtro de calidad para Google (9 dic 2026)
+Todas las piezas (novedades, trucos de la casa, trucos de la gente, montajes y complementos) llevan dos campos nuevos:
+- `indexar`: `true` o `false`. Si falta, cuenta como `true`. Con `false`, la página se ve pero lleva `noindex` y no entra en el sitemap.
+- `motivo_no_indexar`: solo cuando `indexar` es `false`. Frase corta en castellano sencillo con el motivo.
+
+El filtro está en `agentes/comun/calidad.mjs` (`evaluarCalidad`). Solo da `indexar: true` si se cumple todo:
+1. La fuente está comprobada por el Revisor.
+2. No hay otra pieza del mismo producto en 14 días y el texto no se parece más de un 40 % a otra publicada (grupos de 5 palabras).
+3. Aporta algo propio: los campos de abajo tienen contenido real, sin copiar frases de la fuente ni relleno.
+4. Llega a la extensión mínima: novedad ≥ 220 palabras; truco ≥ 180 con los pasos.
+5. La segunda opinión de DeepSeek no ha dicho `aporta: false`.
+
+Las **novedades** llevan en el cuerpo estas tres secciones con títulos exactos:
+`## Qué cambia para ti`, `## Cómo probarlo` y `## Para quién es`.
+En «Cómo probarlo», si la fuente oficial no explica los pasos, se escribe: «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» No se inventan menús.
+
+Reglas de agrupación:
+- Si un producto ya tiene novedad en los últimos 14 días, no se crea otra: se añade al final `**Actualización del D de mes de AAAA:** qué hay de nuevo` (por ejemplo, «8 de diciembre de 2026») y se suma la fuente al frontmatter.
+- Como mucho **2 novedades indexables al día**. Las demás se publican con `indexar: false`.
+- El Publicador escribe `indexar` y `motivo_no_indexar` en cada pieza.
+- Las piezas con `indexar: false` de los últimos 14 días se listan en `control/calidad-pendiente.json`. Si Sergio pulsa «Vale», se escribe `control/decisiones/calidad-<slug>.json` con `{"decision":"si"}` y el Publicador vuelve a poner `indexar: true`. Es opcional: sin decisión no pasa nada.
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).

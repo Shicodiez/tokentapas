@@ -5,6 +5,8 @@ resumen: "Google Pics incorpora Nano Banana 3, que añade edición por capas, im
 ia: "gemini"
 tipo: "funcion-nueva"
 fuentes: ["https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/"]
+indexar: false
+motivo_no_indexar: "repetida: se ha juntado con 2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes"
 ---
 
 Google Pics ya cuenta con Nano Banana 3, una nueva versión del sistema de creación de imágenes de Google. El anuncio llega desde el blog oficial de la compañía.

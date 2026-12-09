@@ -126,6 +126,7 @@ export function contarBorradoresHoy(usadas, hoy) {
   let total = 0;
   for (const entrada of lista) {
     if (entrada?.fecha !== hoy) continue;
+    if (entrada?.tipo === 'actualizacion') continue;
     const clave = entrada.archivo ?? entrada.clave ?? entrada.url ?? entrada.titulo;
     if (!clave || vistos.has(clave)) continue;
     vistos.add(clave);

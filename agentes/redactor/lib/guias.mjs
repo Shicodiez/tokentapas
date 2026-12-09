@@ -10,7 +10,7 @@ import { appsDeRanking, esFormatoNuevo } from '../../comun/guias.mjs';
 
 // Cambiar este número cuando cambie el texto de las guías: así se rehacen
 // todas una vez aunque los números del ranking sigan igual.
-const VERSION_TEXTO_GUIA = 2;
+const VERSION_TEXTO_GUIA = 3;
 
 // Categorías de LMArena (las de agentes/tareas.json) con su nombre sencillo.
 // Sin palabras en inglés: la web es para cualquiera que hable castellano.
@@ -154,9 +154,17 @@ function resumenDe({ tarea, ranking, fuenteRanking, avisos }) {
   const esEpoch = fuenteRanking === 'epoch';
   const variasCategorias = categoriasDistintas(ranking);
   const top = ranking[0];
-  const frases = [
-    `Para ${tarea.titulo.toLowerCase()}, la que va mejor ahora es ${top.nombre} con ${top.modelo}, ${puestoConRanking(top, variasCategorias, avisos, tarea)}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
+  const puesto = puestoConRanking(top, variasCategorias, avisos, tarea);
+  const tareaTexto = tarea.titulo.toLowerCase();
+  const fuente = esEpoch ? ' según los exámenes de Epoch AI' : '';
+  const semilla = [...String(tarea.slug ?? tareaTexto)].reduce((n, c) => n + c.charCodeAt(0), 0);
+  const variantes = [
+    `Para ${tareaTexto}, hoy manda ${top.nombre} con ${top.modelo}, ${puesto}${fuente}.`,
+    `Si lo que buscas es ${tareaTexto}, ${top.nombre} con ${top.modelo} va por delante: ${puesto}${fuente}.`,
+    `En ${tareaTexto}, ${top.nombre} con ${top.modelo} se lleva el primer puesto: ${puesto}${fuente}.`,
+    `Para ${tareaTexto}, lo que mejor funciona ahora es ${top.nombre} con ${top.modelo}, ${puesto}${fuente}.`,
   ];
+  const frases = [variantes[semilla % variantes.length]];
   const siguientes = ranking
     .slice(1, 3)
     .map((a) => `${a.nombre} con ${a.modelo}, ${puestoConRanking(a, variasCategorias, avisos, tarea)}`);
@@ -167,24 +175,6 @@ function resumenDe({ tarea, ranking, fuenteRanking, avisos }) {
       : 'Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.',
   );
   return frases.join(' ');
-}
-
-function porQue({ ranking, fechaDatos, fuenteRanking, tarea, avisos }) {
-  const conNumeros = ranking.some((a) => Number.isFinite(Number(a.posicion)));
-  if (!conNumeros) {
-    return [
-      'Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.',
-      'Mientras tanto no se inventan puestos ni notas: el ranking se queda vacío.',
-    ];
-  }
-
-  const variasCategorias = categoriasDistintas(ranking);
-  const frases = ranking
-    .slice(0, 3)
-    .map((a) => `${a.nombre} está ${puestoConRanking(a, variasCategorias, avisos, tarea)} con ${a.modelo}.`);
-  const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
-  frases.push(`Los datos de ${nombreFuente} son del ${fechaDatos ?? 'último día disponible'}.`);
-  return frases.slice(0, 5);
 }
 
 function nombreGuia(titulo) {
@@ -241,29 +231,41 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       omitidas.push({ tarea: tarea.slug, motivo: 'no han cambiado los resultados' });
       continue;
     }
-    if (existente?.firma === firma && motivoRehacer && existente.actualizado === hoy) {
+    if (existente?.firma === firma && motivoRehacer && (existente.generado ?? existente.actualizado) === hoy) {
       omitidas.push({ tarea: tarea.slug, motivo: `ya se rehízo hoy (${motivoRehacer})` });
       continue;
     }
 
     const fuenteRanking = resultado.fuente_ranking ?? 'lmarena';
-    const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
-    const fechaDatos =
-      resultado.fuentes?.find((f) => f.nombre === nombreFuente)?.fecha_datos ?? resultado.fecha_datos ?? null;
+
+    const firmaRanking = (lista) =>
+      JSON.stringify(
+        (Array.isArray(lista) ? lista : []).map((a) => [a?.slug, a?.modelo, a?.posicion, a?.nota]),
+      );
+    const rankingPrevio = Array.isArray(existente?.ranking)
+      ? existente.ranking
+      : Array.isArray(publicada?.ranking)
+        ? publicada.ranking
+        : null;
+    const mismoRanking = rankingPrevio !== null && firmaRanking(rankingPrevio) === firmaRanking(ranking);
+    const fechaOriginal = existente?.fecha ?? publicada?.fecha ?? hoy;
+    const actualizado = mismoRanking
+      ? existente?.actualizado ?? publicada?.actualizado ?? fechaOriginal
+      : hoy;
 
     const avisosGuia = [];
     const guia = {
       tarea: tarea.slug,
       titulo: nombreGuia(tarea.titulo),
-      fecha: hoy,
-      actualizado: hoy,
+      fecha: fechaOriginal,
+      actualizado,
+      generado: hoy,
       firma,
       fuente_ranking: fuenteRanking,
       aviso: tarea.aviso ?? resultado.aviso ?? null,
       resumen: resumenDe({ tarea, ranking, fuenteRanking, avisos: avisosGuia }),
       ranking,
       que_sabe_hacer: capacidadesDeApps({ resultado, ias, modelsdev }),
-      por_que: porQue({ ranking, fechaDatos, fuenteRanking, tarea, avisos: avisosGuia }),
       fuentes: Array.isArray(resultado.fuentes) ? resultado.fuentes : [],
     };
 

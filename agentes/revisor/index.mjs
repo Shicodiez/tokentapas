@@ -247,6 +247,7 @@ async function main() {
       hoy,
       recientes,
       exceptoArchivo: `${base}.md`,
+      dias: 14,
     });
     let resultado;
     if (motivoDuplicada) {

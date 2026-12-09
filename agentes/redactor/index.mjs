@@ -26,6 +26,7 @@ import { ejecutarTrucosGente } from './lib/trucos-gente.mjs';
 import { ejecutarMontajes } from './lib/montajes.mjs';
 import { ejecutarComplementos } from './lib/complementos.mjs';
 import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
+import { agregarActualizacion, buscarNovedadDelProducto, reevaluarNovedad } from './lib/actualizaciones.mjs';
 import {
   anadirUsada,
   cargarUsadas,
@@ -131,6 +132,7 @@ function registroBase(hoy) {
     cambios_detectados: [],
     candidatos: 0,
     borradores: [],
+    actualizaciones: [],
     descartados: [],
     trucos: null,
     trucos_gente: null,
@@ -530,6 +532,18 @@ async function main() {
       continue;
     }
 
+    // Si el producto ya tiene novedad en los últimos 14 días, no se escribe
+    // otra: se añade una actualización a la existente. La línea usa el resumen
+    // en castellano que escribe el Redactor (el título de la fuente suele venir
+    // en inglés), así que primero se redacta y luego se decide.
+    const yaTieneNovedad = await buscarNovedadDelProducto({
+      raiz: RAIZ,
+      titulo: candidato.titulo,
+      texto: candidato.textoFuente,
+      hoy,
+      dias: 14,
+    });
+
     intentos += 1;
     console.log(`  → ${candidato.origen} ${candidato.nombre} [${candidato.tipo}] ${candidato.titulo}`);
 
@@ -550,6 +564,37 @@ async function main() {
       });
       console.log(`  descartado: ${resultado.motivo}`);
       if (resultado.transitorio && candidato.origen === 'robot') falloTransitorio = true;
+      continue;
+    }
+
+    if (yaTieneNovedad) {
+      const cambio = await agregarActualizacion({
+        ruta: yaTieneNovedad.ruta,
+        fecha: hoy,
+        texto: resultado.resumen,
+        url: candidato.urls?.[0] ?? null,
+      });
+      const calidad = await reevaluarNovedad({
+        raiz: RAIZ,
+        ruta: yaTieneNovedad.ruta,
+        archivo: path.basename(yaTieneNovedad.ruta),
+        hoy,
+      });
+      registro.actualizaciones.push({
+        archivo: path.basename(yaTieneNovedad.ruta),
+        titulo: yaTieneNovedad.titulo,
+        fuente: candidato.urls?.[0] ?? null,
+        linea: cambio?.linea ?? null,
+        indexar: calidad?.indexar ?? null,
+      });
+      anadirUsada(usadas, {
+        candidato,
+        resultado: { titulo: resultado.titulo ?? candidato.titulo, tipo: 'actualizacion' },
+        escrito: { archivo: path.basename(yaTieneNovedad.ruta) },
+        hoy,
+      });
+      await guardarUsadas(FICHERO_USADAS, usadas);
+      console.log(`  actualización: ${path.basename(yaTieneNovedad.ruta)} (${calidad?.indexar === false ? 'no indexar' : 'indexar'})`);
       continue;
     }
 

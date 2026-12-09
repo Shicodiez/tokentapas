@@ -45,6 +45,7 @@ export function leerFrontmatter(crudo) {
     ia: datos.ia ? String(datos.ia) : null,
     tipo: datos.tipo ? String(datos.tipo) : null,
     fuentes,
+    indexar: datos.indexar !== false,
   };
 }
 
@@ -96,6 +97,7 @@ export function elegirTapa({ candidatos, servidas, hoy }) {
     if (!c?.frontmatter) continue;
     if (!esFecha(hoy)) continue;
     if (!c.frontmatter.fuentes?.length) continue;
+    if (c.frontmatter.indexar === false) continue;
     if (vistas.has(normalizarTexto(c.frontmatter.titulo))) continue;
     const puntos = puntuarTapa(c.frontmatter);
     if (puntos < 4) continue;

@@ -61,13 +61,11 @@ export function revisarGuia({ guia, resultado, hoy }) {
   if (!esFecha(guia.fecha)) motivos.push('falta la fecha AAAA-MM-DD');
   else if (guia.fecha > hoy) motivos.push('la fecha es futura');
   if (typeof guia.resumen !== 'string' || guia.resumen.trim().length < 40) motivos.push('el resumen es demasiado corto');
-  if (!Array.isArray(guia.por_que) || guia.por_que.length < 2) motivos.push('faltan las explicaciones');
   if (!Array.isArray(guia.fuentes) || guia.fuentes.length === 0) motivos.push('faltan las fuentes');
 
   const texto = [
     guia.titulo,
     guia.resumen,
-    ...(Array.isArray(guia.por_que) ? guia.por_que : []),
     ...(guia.que_sabe_hacer && typeof guia.que_sabe_hacer === 'object'
       ? Object.values(guia.que_sabe_hacer).flat()
       : []),

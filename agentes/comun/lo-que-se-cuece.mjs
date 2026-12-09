@@ -2,6 +2,7 @@ import { claveURL, contarPalabras, normalizarTexto } from './util.mjs';
 import { paisMencionado } from './paises.mjs';
 import { motivosDePago } from './sin-pago.mjs';
 import { pedir } from './red.mjs';
+import { motivoEstilo } from './estilo.mjs';
 
 export const MAX_MONTAJES = 30;
 export const MAX_COMPLEMENTOS = 40;
@@ -289,6 +290,8 @@ export function validarMontaje({ salida, item, repo, hoy, cfg = {} }) {
 
   const completo = `${titulo ?? ''} ${queEs ?? ''} ${porQue ?? ''} ${idea ?? ''}`;
   errores.push(...comprobacionesDeTexto(completo));
+  const estiloMontaje = motivoEstilo(completo);
+  if (estiloMontaje) errores.push(estiloMontaje);
   const original = `${item?.titulo ?? ''}\n${item?.texto ?? ''}`;
   const copia = secuenciaCopiada(original, completo, 8);
   if (copia) errores.push(`copia una secuencia de 8 palabras del original («${copia}»)`);
@@ -344,6 +347,8 @@ export function validarComplemento({ salida, repo, readme, hoy }) {
 
   const completo = `${nombre ?? ''} ${queHace ?? ''} ${paraQuien ?? ''} ${ojo ?? ''}`;
   errores.push(...comprobacionesDeTexto(completo));
+  const estiloComplemento = motivoEstilo(completo);
+  if (estiloComplemento) errores.push(estiloComplemento);
   const original = `${repo?.nombre ?? ''} ${repo?.descripcion ?? ''}`;
   const copia = secuenciaCopiada(readme, completo, 8);
   if (copia) errores.push(`copia una secuencia de 8 palabras del README («${copia}»)`);

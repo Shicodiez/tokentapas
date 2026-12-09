@@ -23,11 +23,12 @@ export function hashTrucosGente(propuesta) {
   return hash(estable(propuesta));
 }
 
-const SISTEMA_TRADUCCION = `Eres un editor de TokenTapas. Te doy un prompt original y su traducción al castellano. Decide solo si la traducción CAMBIA el sentido.
+const SISTEMA_TRADUCCION = `Eres un editor de TokenTapas. Te doy un prompt original y su traducción al castellano. Decide solo si la traducción CAMBIA el sentido y si aporta algo útil.
 
 RECHAZA si la traducción añade instrucciones, límites, ejemplos o datos que el original no tiene, o si quita una parte importante.
-No rechaces por estilo ni por pequeños cambios de redacción.
-Devuelve solo este JSON: {"rechazar": true|false, "motivo": "breve"}`;
+No rechaces por pequeños cambios de redacción, pero el control de código sí rechaza un texto con dos o más muletillas de IA.
+APORTA (aporta: true|false): true si alguien aprende a hacer algo útil con el prompt; false si solo repite el título o no da ninguna instrucción práctica.
+Devuelve solo este JSON: {"rechazar": true|false, "aporta": true|false, "motivo": "breve"}`;
 
 async function segundaOpinion({ original, truco, preguntarImpl }) {
   if (!process.env.DEEPSEEK_API_KEY) {
@@ -57,6 +58,7 @@ async function segundaOpinion({ original, truco, preguntarImpl }) {
     return {
       disponible: true,
       rechaza: salida.rechazar === true,
+      aporta: salida.aporta === false ? false : true,
       motivo: String(salida.motivo ?? '').slice(0, 300),
     };
   } catch (error) {
@@ -176,6 +178,7 @@ export async function revisarTrucosGenteArchivo({
         if (motivos.length === 0) {
           const opinion = await segundaOpinion({ original, truco: validado.truco, preguntarImpl });
           comprobacion.segunda_opinion = opinion.disponible ? (opinion.rechaza ? 'rechaza' : 'acepta') : 'no disponible';
+          if (opinion.disponible) comprobacion.aporta = opinion.aporta !== false;
           if (opinion.rechaza) motivos.push(`segunda opinión: ${opinion.motivo || 'la traducción cambia el sentido'}`);
         }
       }

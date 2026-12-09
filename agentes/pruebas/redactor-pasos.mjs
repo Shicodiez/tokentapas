@@ -56,6 +56,8 @@ const BUENA_API = {
   titulo: 'Pide respuestas a Gemini desde la terminal',
   texto:
     'Puedes usar la API de Gemini desde una terminal y recibir la respuesta allí. Antes necesitas una clave de API y saber abrir la terminal.',
+  para_que_te_sirve:
+    'Te sirve para consultar a Gemini sin abrir el navegador. Por ejemplo, cuando estás trabajando en una carpeta y no quieres cambiar de ventana.',
   categoria: 'Otro',
   dificultad: 'Avanzado',
   cita: 'To use the Gemini API, you need an API key',
@@ -72,6 +74,8 @@ const BUENA = {
   titulo: 'Pide a Gemini un gráfico con los datos de tu hoja de cálculo',
   texto:
     'Adjunta una hoja de cálculo y pide un gráfico con tus datos. Luego puedes cambiar el tipo o las etiquetas y actualizarlo.',
+  para_que_te_sirve:
+    'Te sirve para enseñar tus números sin montar el gráfico a mano. Por ejemplo, cuando tienes que presentar las ventas del mes en una reunión y quieres una imagen clara.',
   categoria: 'Otro',
   dificultad: 'Fácil',
   cita: 'Gemini can create a chart from a spreadsheet',

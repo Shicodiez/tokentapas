@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { MAX_MONTAJES, limpiarMontajePublicado } from '../../comun/lo-que-se-cuece.mjs';
 import { claveURL, estable, hash, normalizarTexto } from '../../comun/util.mjs';
+import { evaluarCalidad, motivoEnCastellano } from '../../comun/calidad.mjs';
 import {
   borrar,
   correrBuild,
@@ -143,7 +144,21 @@ export async function publicarMontajes({
   }
 
   const limpio = limpiarMontajePublicado(propuesta);
-  const nuevaLista = [limpio, ...anterior].slice(0, MAX_MONTAJES);
+  const calidad = evaluarCalidad('montaje', limpio, {
+    hoy,
+    fuenteComprobada: true,
+    textosPublicados: anterior.map((p) =>
+      [p?.titulo, p?.que_es, p?.por_que_mola, p?.idea_para_ti].filter(Boolean).join('\n'),
+    ),
+    recientes: [],
+    aporta: revision?.comprobacion?.aporta,
+  });
+  const montajePublicado = {
+    ...limpio,
+    indexar: calidad.indexar,
+    ...(calidad.indexar ? {} : { motivo_no_indexar: motivoEnCastellano(calidad.motivos) }),
+  };
+  const nuevaLista = [montajePublicado, ...anterior].slice(0, MAX_MONTAJES);
   const antes = anteriorTexto;
   await escribirTexto(rutaDestino, `${JSON.stringify(nuevaLista, null, 2)}\n`);
 

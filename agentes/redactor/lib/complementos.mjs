@@ -15,6 +15,7 @@ import {
 } from '../../comun/lo-que-se-cuece.mjs';
 import { claveURL, estable, hash } from '../../comun/util.mjs';
 import { escribirJson, leerJson } from './comun.mjs';
+import { BLOQUE_ESTILO } from '../../comun/estilo.mjs';
 
 const RUTA_PROPUESTA = ['agentes', 'borradores', 'complementos', 'propuesta.json'];
 const RUTA_ESTADO = ['agentes', 'redactor', 'estado', 'complementos-usados.json'];
@@ -39,6 +40,8 @@ REGLAS
 - Si es de cripto, apuestas, contenido adulto, salud, abogacía, dinero, vigilancia, spam, saltarse normas, imitar personas reales o hacking, descártalo.
 - Si dice saltarse los límites de una IA, usar su web «sin cuenta» o «gratis sin límite», o leer sesiones del navegador, descártalo.
 - Puedes contar complementos técnicos; si hace falta usar código, la terminal o una API, dilo en una frase y marca el nivel «avanzado».
+
+${BLOQUE_ESTILO}
 
 DÓNDE SE INSTALA (elige uno)
 navegador | vscode | obsidian | movil | ordenador | otro

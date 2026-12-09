@@ -364,7 +364,8 @@ await prueba('guías: los números salen del código, sin pago, y el Revisor las
   assert.equal(guia.ranking[0].posicion, 1);
   assert.equal(guia.pagando, undefined, 'la guía ya no lleva la copia de transición');
   assert.equal(guia.gratis, undefined);
-  assert.match(guia.resumen, /la que va mejor ahora es ChatGPT con Modelo X/);
+  assert.match(guia.resumen, /ChatGPT con Modelo X/);
+  assert.equal(guia.por_que, undefined, 'la guía ya no genera por_que');
   const textoGuia = [
     guia.titulo,
     guia.resumen,
@@ -401,7 +402,7 @@ await prueba('guías sin datos: explican la causa real y no hablan de votos de L
   await generarGuias({ raiz, hoy: '2026-12-03', log: () => {} });
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
   assert.match(guia.resumen, /Hoy no han llegado los datos de LMArena/);
-  assert.ok(guia.por_que.length >= 2);
+  assert.equal(guia.por_que, undefined);
   assert.ok(!/votos públicos de LMArena/.test(JSON.stringify(guia)));
   const revision = revisarGuia({ guia, resultado, hoy: '2026-12-03' });
   assert.equal(revision.estado, 'aprobado', revision.motivos.join('; '));
@@ -471,7 +472,8 @@ await prueba('guías: una guía rechazada se reescribe al día siguiente, una ve
   const g2 = await generarGuias({ raiz, hoy: '2026-12-02', log: () => {} });
   assert.deepEqual(g2.generadas, ['programar'], 'al día siguiente se vuelve a escribir aunque la firma no cambie');
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
-  assert.equal(guia.actualizado, '2026-12-02');
+  assert.equal(guia.fecha, '2026-12-01', 'la fecha de creación no se mueve');
+  assert.equal(guia.actualizado, '2026-12-01', 'si el ranking no cambia, la fecha de actualización tampoco');
 
   const g3 = await generarGuias({ raiz, hoy: '2026-12-02', log: () => {} });
   assert.deepEqual(g3.generadas, []);
@@ -497,7 +499,8 @@ await prueba('guías: la guía publicada en formato viejo se rehace', async () =
   const g2 = await generarGuias({ raiz, hoy: '2026-12-02', log: () => {} });
   assert.deepEqual(g2.generadas, ['programar'], 'si lo publicado es viejo se rehace aunque la firma no cambie');
   const guia = await leerJson(path.join(raiz, 'agentes', 'borradores', 'guias', 'programar.json'), null);
-  assert.equal(guia.actualizado, '2026-12-02');
+  assert.equal(guia.fecha, '2026-12-01');
+  assert.equal(guia.actualizado, '2026-12-01', 'el ranking no ha cambiado: no se pone fecha nueva');
   assert.ok(Array.isArray(guia.ranking));
   assert.equal(guia.gratis, undefined);
 });
