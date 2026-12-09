@@ -193,3 +193,66 @@ export const complementos: Complemento[] = porFecha(listaDe(import.meta.glob('..
   .filter((c: any) => c?.nombre && esDe(c.repo, 'https://github.com/') && !hablaDePago(`${c.nombre} ${c.que_hace} ${c.para_quien} ${c.ojo}`))
   .map((c: any) => ({ ...c, nivel: nivelDe(c.nivel) })));
 export const DONDE_COMPLEMENTO: Record<string, string> = { navegador: 'Navegador', vscode: 'VS Code', obsidian: 'Obsidian', movil: 'Móvil', ordenador: 'Ordenador', otro: 'Otros' };
+
+
+// ── De qué ranking sale cada puesto (9 dic 2026). Una tarea puede juntar varios rankings de LMArena
+// (p. ej. «crear vídeos» = crear desde texto + desde imagen + retocar). Si en la pizarra se mezclan,
+// cada puesto lleva su etiqueta para que dos «1.º» no confundan.
+export const ETIQUETA_RANKING: Record<string, string> = {
+  'text:overall': 'en general', 'text:spanish': 'en español', 'text:expert': 'preguntas de experto',
+  'text:industry_life_and_physical_and_social_science': 'ciencias',
+  'text:industry_writing_and_literature_and_language': 'escribir', 'text:instruction_following': 'seguir instrucciones',
+  'text:creative_writing': 'escritura creativa', 'text:coding': 'programar', 'text:industry_software_and_it_services': 'trabajo de software',
+  'text:chinese': 'en chino', 'text:english': 'en inglés', 'text:french': 'en francés', 'text:german': 'en alemán', 'text:japanese': 'en japonés',
+  'text:math': 'matemáticas', 'search:overall': 'buscar', 'search_factuality:overall': 'acertar datos',
+  'text_to_video:overall': 'crear desde texto', 'image_to_video:overall': 'crear desde una imagen', 'video_edit:overall': 'retocar vídeo',
+  'text_to_image:overall': 'crear desde texto', 'image_edit:overall': 'retocar imagen',
+};
+export function etiquetasMezcladas(filas: FilaResultado[]): boolean {
+  return new Set(filas.map((f) => f.categoria).filter(Boolean)).size > 1;
+}
+
+// ── «Fuera de la carta» (Sergio, 9 dic 2026): en las tareas de imagen y vídeo, las herramientas
+// especializadas que puntúan alto en LMArena aunque no sean de las 10 de la carta. Se calcula solo
+// al compilar, con data/lmarena.json (lo descargan los agentes cada mañana): se actualiza a diario.
+import lmarenaData from '../../data/lmarena.json';
+import equivalenciasData from '../../agentes/equivalencias.json';
+export const TAREAS_FUERA_CARTA = ['crear-imagenes', 'retocar-fotos', 'crear-videos'];
+const normOrg = (s: string) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const orgsCarta: string[] = Object.values((equivalenciasData as any)?.apps ?? {})
+  .flatMap((a: any) => a?.lmarena_orgs ?? []).map(normOrg).filter(Boolean);
+const esDeLaCarta = (org: string) => { const o = normOrg(org); return orgsCarta.some((c) => o === c || o.startsWith(c)); };
+function nombreModelo(m: string): string {
+  let s = String(m ?? '').replace(/[-_ ]?\d{8}$/, '');
+  if (!/\s/.test(s)) s = s.replace(/-/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+export interface FueraCarta { modelo: string; organizacion: string; posicion: number; categoria: string; etiqueta: string | null; tematica: string | null }
+export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): FueraCarta[] {
+  if (!TAREAS_FUERA_CARTA.includes(t.slug)) return [];
+  const cats = (lmarenaData as any)?.categorias ?? {};
+  const mejores = new Map<string, any>();
+  for (const clave of t.lmarena ?? []) {
+    for (const fila of cats[clave]?.filas ?? []) {
+      const pos = Number(fila.posicion);
+      if (!fila.organizacion || !Number.isFinite(pos) || esDeLaCarta(fila.organizacion)) continue;
+      const o = normOrg(fila.organizacion);
+      const ya = mejores.get(o);
+      if (!ya || pos < ya.posicion) mejores.set(o, { ...fila, posicion: pos, categoria: clave });
+    }
+  }
+  // Solo las que van por delante de alguna de la carta (si no, no aportan nada a la comparación).
+  const tope = Math.max(0, ...filasCarta.map((f) => Number(f.posicion) || 0));
+  const herramientas = tematicas.flatMap((s: any) => (s.herramientas ?? []).map((h: any) => ({ n: normOrg(h.nombre), slug: s.slug })));
+  return [...mejores.values()]
+    .filter((f) => tope === 0 || f.posicion < tope)
+    .sort((a, b) => a.posicion - b.posicion || Number(b.puntuacion ?? 0) - Number(a.puntuacion ?? 0))
+    .slice(0, max)
+    .map((f) => {
+      const modelo = nombreModelo(f.modelo);
+      const clave = normOrg(f.organizacion);
+      const h = herramientas.find((x) => x.n && (normOrg(modelo).startsWith(x.n) || x.n.startsWith(clave)));
+      return { modelo, organizacion: f.organizacion, posicion: f.posicion, categoria: f.categoria,
+        etiqueta: (t.lmarena ?? []).length > 1 ? ETIQUETA_RANKING[f.categoria] ?? null : null, tematica: h?.slug ?? null };
+    });
+}

@@ -2,13 +2,14 @@
 // Pizarra de resultados con UN SOLO ranking (4 dic 2026: web sin nada de pago).
 // Lee data/resultados/portada.json o data/resultados/<tarea>.json (apartados 11 y 12 de docs/FORMATO-DATOS.md).
 // Las notas y los puestos los pone el código de los agentes, no la IA.
-import { iaPorSlug, ordenarFilas, fechaCorta, AVISO_LMARENA, type FilaResultado, type Fuente } from '../lib/data';
+import { iaPorSlug, ordenarFilas, fechaCorta, AVISO_LMARENA, ETIQUETA_RANKING, etiquetasMezcladas, type FilaResultado, type Fuente } from '../lib/data';
 interface Datos { fecha: string; fecha_datos?: string | null; fuente_ranking?: string | null; tarea: string; titulo: string; descripcion?: string | null; ranking: FilaResultado[]; fuentes: Fuente[] }
 interface Props { datos: Datos; enlace?: boolean; limite?: number }
 const { datos, enlace = true, limite = 5 } = Astro.props;
 const filas = ordenarFilas(datos.ranking).slice(0, limite);
 const fechaDatos = datos.fecha_datos ?? datos.fuentes.map((f) => f.fecha_datos).filter(Boolean).sort().at(-1) ?? datos.fecha;
 const epoch = datos.fuente_ranking === 'epoch';
+const mezcla = etiquetasMezcladas(filas);
 ---
 <div class="tabla">
   <p class="pegatina">Datos del {fechaCorta(fechaDatos)}</p>
@@ -23,7 +24,7 @@ const epoch = datos.fuente_ranking === 'epoch';
           {filas.map((f) => (
             <li><a href={`/ia/${f.slug}/`}>
               <span class="puesto num" title={`Puesto ${f.posicion} en el ranking`}>{f.posicion}.º</span>
-              <span class="res-app"><span class="nombre">{iaPorSlug(f.slug)?.nombre ?? f.nombre}</span><span class="modelo">{f.modelo}</span></span>
+              <span class="res-app"><span class="nombre">{iaPorSlug(f.slug)?.nombre ?? f.nombre}</span><span class="modelo">{f.modelo}{mezcla && f.categoria && ETIQUETA_RANKING[f.categoria] && <span class="res-cat"> · ranking «{ETIQUETA_RANKING[f.categoria]}»</span>}</span></span>
             </a></li>
           ))}
         </ol>

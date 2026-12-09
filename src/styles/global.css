@@ -408,3 +408,10 @@ td.num,th.num{text-align:right}
 .cuece-ojo{border-left:4px solid var(--terracota);padding-left:12px}
 .cuece-fuente{font-size:.9rem;color:var(--gris)}
 .cuece-grupo{margin:28px 0 0;color:var(--ambar-claro)}
+
+/* De qué ranking sale el puesto y recuadro «Fuera de la carta» (9 dic 2026) */
+.res-cat{color:var(--gris);font-size:.8rem}
+.fuera-lista{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 24px}
+.fuera-lista li{display:flex;align-items:baseline;gap:10px}
+.fuera-cat{display:block}
+.fuera-lista .puesto{color:var(--ambar);font-weight:700;min-width:2.4em}
