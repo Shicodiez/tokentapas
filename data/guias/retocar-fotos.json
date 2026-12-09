@@ -1,43 +1,43 @@
 {
   "tarea": "retocar-fotos",
   "titulo": "¿Qué IA uso para retocar fotos?",
-  "fecha": "2026-12-05",
-  "actualizado": "2026-12-05",
-  "firma": "fef6f8fa0059e52b",
+  "fecha": "2026-12-09",
+  "actualizado": "2026-12-09",
+  "firma": "6bac37cc070fb48e",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para retocar fotos, la que va mejor ahora es ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Grok con Grok Imagine Image 2.0, en el puesto 7 y Gemini con Gemini Nano Banana 2.1, en el puesto 10. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para retocar fotos, la que va mejor ahora es ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Gemini con Gemini Nano Banana 3, en el puesto 4 y Grok con Grok Imagine Image 2.0, en el puesto 8. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-Image-2.5 Sunburst",
       "posicion": 1,
-      "nota": 1519.01,
+      "nota": 1518.41,
+      "categoria": "image_edit:overall"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini Nano Banana 3",
+      "posicion": 4,
+      "nota": 1480.44,
       "categoria": "image_edit:overall"
     },
     {
       "slug": "grok",
       "nombre": "Grok",
       "modelo": "Grok Imagine Image 2.0",
-      "posicion": 7,
-      "nota": 1437.93,
-      "categoria": "image_edit:overall"
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini Nano Banana 2.1",
-      "posicion": 10,
-      "nota": 1416.83,
+      "posicion": 8,
+      "nota": 1438.1,
       "categoria": "image_edit:overall"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen-Image-2.1",
-      "posicion": 23,
-      "nota": 1363.04,
+      "posicion": 24,
+      "nota": 1363.47,
       "categoria": "image_edit:overall"
     }
   ],
@@ -59,16 +59,16 @@
   },
   "por_que": [
     "ChatGPT está en el puesto 1 con GPT-Image-2.5 Sunburst.",
-    "Grok está en el puesto 7 con Grok Imagine Image 2.0.",
-    "Gemini está en el puesto 10 con Gemini Nano Banana 2.1.",
-    "Los datos de LMArena son del 2026-12-04."
+    "Gemini está en el puesto 4 con Gemini Nano Banana 3.",
+    "Grok está en el puesto 8 con Grok Imagine Image 2.0.",
+    "Los datos de LMArena son del 2026-12-08."
   ],
   "fuentes": [
     {
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-04",
+      "fecha_datos": "2026-12-08",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
