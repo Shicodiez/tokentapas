@@ -118,7 +118,7 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
           </ul>
         ) : <p>Fuente principal: LMArena (licencia CC BY 4.0).</p>}
         <p class="fuente">Datos adaptados por TokenTapas (traducidos, agrupados por tareas y resumidos). <a href="/fuentes/">Fuentes y licencias</a></p>
-        {(r?.fecha || g?.actualizado) && <p class="fuente">Página actualizada el {fecha((r?.fecha || g?.actualizado)!)}.</p>}
+        {(r?.fecha || g?.actualizado) && <p class="fuente">Datos comprobados el {fecha((r?.fecha || g?.actualizado)!)}.</p>}
       </article>
     </div>
 

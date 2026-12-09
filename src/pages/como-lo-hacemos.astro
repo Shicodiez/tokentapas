@@ -1,0 +1,83 @@
+---
+// Quiénes somos y cómo hacemos TokenTapas (Claude, 9 dic 2026).
+// Responde a lo que Google pide a las webs que usan IA: quién hace el contenido, cómo se hace
+// (incluida la automatización y la IA) y por qué existe la web. Todo lo que pone aquí tiene que ser
+// verdad: si cambia cómo trabajan los agentes, hay que cambiar esta página.
+import Base from '../layouts/Base.astro';
+const pasos = [
+  { n: '1', titulo: 'Recogemos datos públicos', texto: 'Cada mañana, unos programas descargan los datos de las fuentes que citamos: rankings públicos (LMArena, Epoch AI, OpenRouter), fichas de modelos (models.dev), los canales RSS oficiales de cada compañía y sus lanzamientos en GitHub. Solo usamos los canales que esas fuentes ofrecen para ello y respetamos sus condiciones de uso.' },
+  { n: '2', titulo: 'Comprobamos que cuadran', texto: 'Otro programa revisa que cada dato coincide con su fuente y que su licencia nos deja usarlo. Si algo no se puede comprobar, la web pone «por confirmar» en vez de inventar.' },
+  { n: '3', titulo: 'Los puestos los calcula el código', texto: 'Qué IA va primera en cada tarea, sus puestos y sus fechas los saca un programa a partir de los datos, sin IA. Así nadie puede «colar» una IA por delante de otra.' },
+  { n: '4', titulo: 'La IA solo redacta', texto: 'Una IA escribe los textos explicativos: el resumen de cada guía, las novedades, los trucos y las fichas. Le pedimos lenguaje sencillo y le prohibimos inventar cifras.' },
+  { n: '5', titulo: 'Un revisor automático lo para si algo falla', texto: 'Antes de publicar, otro programa vuelve a mirar la fuente oficial (si el anuncio ya no está, no se publica), descarta las novedades repetidas y frena cualquier texto que hable de precios o que no se entienda. Una segunda IA da su opinión y puede tumbar el texto, pero nunca aprobarlo por su cuenta.' },
+  { n: '6', titulo: 'Lo vigilamos cada día', texto: 'Un último programa comprueba cada mañana que todo ha salido bien y avisa si algo se ha quedado a medias. Además, una vez al mes repasamos lo que no se puede comprobar solo, como la privacidad de cada IA.' },
+];
+---
+<Base
+  titulo="Quiénes somos y cómo hacemos TokenTapas"
+  descripcion="Quién hace TokenTapas, por qué existe y cómo se hace cada página: de dónde salen los datos, qué hace el código, qué escribe la IA y cómo se revisa antes de publicar."
+  migas={[{ nombre: 'Cómo lo hacemos', url: '/como-lo-hacemos/' }]}
+  datos={{ '@type': 'AboutPage', name: 'Quiénes somos y cómo hacemos TokenTapas', inLanguage: 'es', about: { '@type': 'Organization', name: 'TokenTapas', url: 'https://tokentapas.com/' } }}
+>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Sin trampa ni cartón</p>
+      <h1>Quiénes somos y cómo lo hacemos</h1>
+      <p class="intro">TokenTapas explica qué IA va mejor para cada cosa y cómo sacarle partido, en raciones pequeñas y en lenguaje sencillo. Aquí te contamos quién está detrás, por qué existe y cómo se hace cada página, también la parte que hace la IA.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio raciones fin-pagina">
+    <article class="racion ancha" id="quienes">
+      <span class="rotulo">Quiénes somos</span>
+      <h2>Un proyecto pequeño e independiente</h2>
+      <p>TokenTapas es un proyecto personal. Lo lleva una sola persona con la ayuda de programas automáticos y de inteligencia artificial. Sus datos están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>
+      <p>No trabajamos para ninguna de las empresas que salen en la web, nadie nos paga por hablar de una IA y no vendemos nada.</p>
+    </article>
+
+    <article class="racion ancha" id="por-que">
+      <span class="rotulo">Por qué existe</span>
+      <h2>Para que elijas bien sin perder la tarde</h2>
+      <p>Cada semana sale una IA nueva y cada una dice ser la mejor. Los rankings que de verdad comparan IAs existen, pero están en inglés, llenos de jerga y pensados para gente técnica. Nosotros los juntamos, los ordenamos por tareas del día a día («¿Qué IA uso para escribir un correo? ¿Y para retocar una foto?») y los contamos fácil, con el enlace a cada fuente para que lo compruebes.</p>
+      <p>No hacemos pruebas propias: preferimos explicar bien las que ya hacen otros, con mucha más gente y medios detrás, que inventarnos una nota.</p>
+    </article>
+
+    <article class="racion ancha" id="como">
+      <span class="rotulo">Cómo se hace</span>
+      <h2>De los datos a la página, paso a paso</h2>
+      <ol class="pasos-como">
+        {pasos.map((p) => (
+          <li>
+            <strong>{p.titulo}.</strong> {p.texto}
+          </li>
+        ))}
+      </ol>
+      <p>Por eso las páginas con textos de la IA llevan el aviso <em>«hecho con ayuda de IA»</em>. Las guías largas de <a href="/escuela/">la escuela</a> también se escriben con ayuda de IA, a partir de la ayuda oficial de cada compañía, y cada paso lleva el enlace a su fuente.</p>
+      <p>Usamos programas e IA porque el mundo de la IA cambia cada día: sin ellos no podríamos tener los rankings y las novedades al día. Lo que no dejamos en manos de la IA son los datos: las cifras, los puestos y las fechas.</p>
+    </article>
+
+    <article class="racion ancha" id="que-no">
+      <span class="rotulo">Lo que no hacemos</span>
+      <h2>Nuestras reglas</h2>
+      <ul>
+        <li>No inventamos datos. Si no está comprobado, pone «por confirmar».</li>
+        <li>No hablamos de precios ni de planes de pago: solo de para qué sirve cada IA.</li>
+        <li>No recorremos con programas las webs de las compañías de IA: solo usamos los canales que ofrecen para ello. La única excepción son los centros de ayuda de Google, porque sus condiciones lo permiten.</li>
+        <li>No cambiamos la fecha de una página para que parezca nueva: la fecha dice cuándo se comprobaron los datos.</li>
+        <li>No damos consejos médicos, legales ni económicos. En temas de salud o de papeles, te decimos qué IA explica mejor, pero la última palabra la tiene un profesional.</li>
+      </ul>
+    </article>
+
+    <article class="racion ancha" id="errores">
+      <span class="rotulo">¿Ves un error?</span>
+      <h2>Avísanos y lo corregimos</h2>
+      <p>Si un dato no coincide con su fuente o algo está mal explicado, escríbenos (el correo está en el <a href="/legal/aviso-legal/#titular">aviso legal</a>). Todas las fuentes, con sus licencias, están en <a href="/fuentes/">Fuentes y licencias</a>.</p>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .pasos-como { padding-left: 1.3em; display: grid; gap: .7em; }
+  .pasos-como li { line-height: 1.55; }
+</style>
