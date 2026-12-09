@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { tematicas } from '../lib/data';
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fechas = tematicas.flatMap((t) => t.herramientas.map((h) => h.comprobado)).filter((f): f is string => /^\d{4}-\d{2}-\d{2}$/.test(f ?? '')).sort();
+const masVieja = fechas[0];
+const fechaTexto = masVieja ? `${Number(masVieja.slice(8, 10))} de ${MESES[Number(masVieja.slice(5, 7)) - 1]} de ${masVieja.slice(0, 4)}` : null;
 ---
 <Base titulo="La IA que necesitas para cada cosa: imagen, vídeo, música y más" descripcion="IAs para crear imágenes, vídeo, música o voz, para programar o hacer presentaciones. Para qué sirve cada una.">
   <section class="cabeza-pagina facetas">
@@ -8,7 +12,7 @@ import { tematicas } from '../lib/data';
       <p class="antetitulo">Por temática</p>
       <h1>Una IA para cada cosa</h1>
       <p class="intro">Aparte de las diez de la carta, hay IAs que hacen una sola cosa y la hacen muy bien. Aquí las tienes por temas, con una frase de para qué sirve cada una.</p>
-      <p class="intro">Solo herramientas pensadas para ese tema. Comprobado en la web oficial de cada una el 4 de diciembre de 2026.</p>
+      <p class="intro">Solo herramientas pensadas para ese tema. Las revisamos a menudo{fechaTexto ? `: la que lleva más tiempo sin mirar se comprobó el ${fechaTexto}` : ''}.</p>
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
