@@ -33,7 +33,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          WIKIMEDIA_USER_AGENT: "TokenTapas-Analista/1.0 (https://tokentapas.pages.dev; analista@tokentapas.com)"
+          WIKIMEDIA_USER_AGENT: "TokenTapas-Analista/1.0 (https://tokentapas.com; tokentapas@gmail.com)"
         run: node agentes/analista/index.mjs
 
       - name: Apuntar el resultado en el resumen

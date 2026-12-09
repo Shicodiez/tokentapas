@@ -32,12 +32,12 @@ const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'analista.json')
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const WIKI_CONFIG = path.join(RAIZ, 'agentes', 'analista', 'tendencias', 'wikipedia.json');
 
-const SITIO = (process.env.ANALISTA_SITIO ?? 'https://tokentapas.pages.dev').replace(/\/+$/, '');
+const SITIO = (process.env.ANALISTA_SITIO ?? 'https://tokentapas.com').replace(/\/+$/, '');
 const HOST = (() => {
   try {
     return new URL(SITIO).hostname;
   } catch {
-    return 'tokentapas.pages.dev';
+    return 'tokentapas.com';
   }
 })();
 const SIN_RED = /^(1|true|si|sí)$/i.test(String(process.env.ANALISTA_SIN_RED ?? '').trim());
@@ -202,7 +202,9 @@ async function main() {
         const porSecreto = pedido
           ? sitios.find((s) => s?.site_tag === pedido || s?.site_token === pedido)
           : null;
-        const sitio = porSecreto ?? elegirSitio(sitios, HOST);
+        // Claude (9 dic): el sitio de Web Analytics se dio de alta con tokentapas.pages.dev; tras conectar
+        // el dominio se busca primero el dominio propio y, si no está, la dirección de Pages.
+        const sitio = porSecreto ?? elegirSitio(sitios, HOST) ?? elegirSitio(sitios, 'tokentapas.pages.dev');
         if (!sitio) {
           throw new Error(`No encuentro el sitio ${HOST} en Cloudflare Web Analytics.`);
         }

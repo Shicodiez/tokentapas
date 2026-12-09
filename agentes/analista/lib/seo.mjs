@@ -101,7 +101,7 @@ export function urlsDelSitemap(xml, basePublicada) {
   });
 }
 
-export async function revisarSeo({ base = 'https://tokentapas.pages.dev' } = {}) {
+export async function revisarSeo({ base = 'https://tokentapas.com' } = {}) {
   const host = new URL(base).hostname;
   const problemas = [];
   const paginas = [];

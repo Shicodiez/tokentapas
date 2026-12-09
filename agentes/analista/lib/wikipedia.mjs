@@ -12,7 +12,7 @@ export const URL_WIKIMEDIA = 'https://wikimedia.org/api/rest_v1/metrics/pageview
 export const CITA_WIKIMEDIA = 'Wikimedia pageviews (CC0)';
 
 const UA_DEFECTO =
-  'TokenTapas-Analista/1.0 (https://tokentapas.pages.dev; tokentapas@gmail.com)';
+  'TokenTapas-Analista/1.0 (https://tokentapas.com; tokentapas@gmail.com)';
 const ESPERA_MS = 120;
 const UMBRAL = 30;
 
@@ -169,8 +169,8 @@ export async function leerWikipedia({
   config,
   hoy,
   pedirImpl = pedir,
-  // Revisión de Claude (7 dic): el dominio tokentapas.com aún no es nuestro, así que no se
-  // usa ningún correo de ese dominio aunque venga en la variable del workflow.
+  // Revisión de Claude (7 dic, sigue en pie tras conectar el dominio el 9 dic): no hay buzones
+  // @tokentapas.com, así que no se usa ningún correo de ese dominio aunque venga en el workflow.
   ua = /@tokentapas\.com/i.test(process.env.WIKIMEDIA_USER_AGENT ?? '')
     ? UA_DEFECTO
     : process.env.WIKIMEDIA_USER_AGENT || UA_DEFECTO,

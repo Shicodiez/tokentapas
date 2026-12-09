@@ -8,7 +8,7 @@ const RUTA_LISTA = process.env.TOKENTAPAS_DOMINIOS
   : path.join(AQUI, 'dominios-permitidos.json');
 
 const UA =
-  'TokenTapas/2.0 (+https://tokentapas.pages.dev; tokentapas@gmail.com; robot de datos; respeta robots.txt)';
+  'TokenTapas/2.0 (+https://tokentapas.com; tokentapas@gmail.com; robot de datos; respeta robots.txt)';
 
 const CABECERAS = {
   'User-Agent': UA,

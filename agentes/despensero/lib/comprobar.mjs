@@ -112,7 +112,7 @@ export async function comprobarWeb({ url, pedirImpl = pedir, timeoutMs = 45000 }
 // ---------------------------------------------------------------------------
 
 export const UA_WIKIDATA =
-  'TokenTapas-Despensero/1.0 (https://tokentapas.pages.dev; tokentapas@gmail.com)';
+  'TokenTapas-Despensero/1.0 (https://tokentapas.com; tokentapas@gmail.com)';
 
 const API_WIKIDATA = 'https://www.wikidata.org/w/api.php';
 const MAX_REINTENTOS_WIKIDATA = 2;
