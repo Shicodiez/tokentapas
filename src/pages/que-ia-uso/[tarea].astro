@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, type Tarea, type Fuente } from '../../lib/data';
+import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, puntoSaber, type Tarea, type Fuente } from '../../lib/data';
 
 export function getStaticPaths() {
   return tareas.map((t) => ({ params: { tarea: t.slug }, props: { t } }));
@@ -24,7 +24,7 @@ const aviso = t.aviso || g?.aviso || r?.aviso || null;
 const fuentes: Fuente[] = [...(r?.fuentes ?? []), ...(g?.fuentes ?? [])]
   .filter((f, i, a) => f?.nombre && a.findIndex((x) => x.nombre === f.nombre) === i);
 const saber = Object.entries(g?.que_sabe_hacer ?? {})
-  .map(([slug, puntos]) => ({ ia: iaPorSlug(slug), puntos: (puntos ?? []).filter(Boolean) }))
+  .map(([slug, puntos]) => ({ ia: iaPorSlug(slug), puntos: (puntos ?? []).map(puntoSaber).filter((x): x is string => !!x) }))
   .filter((x) => x.ia && x.puntos.length);
 const fuera = fueraDeCarta(t, r?.ranking ?? []);
 const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
@@ -98,6 +98,7 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
                 <div><h3><a href={`/ia/${ia!.slug}/`}>{ia!.nombre}</a></h3><ul>{puntos.map((p) => <li>{p}</li>)}</ul></div>
               ))}
             </div>
+            <p class="fuente">«Memoria» es cuánto texto puede tener en cuenta a la vez; se mide en tokens (trocitos de palabra).</p>
             <p class="fuente">Según <a href="https://models.dev" rel="noopener nofollow" target="_blank">models.dev</a> (licencia MIT, © 2025 models.dev).</p>
           </article>
         )}

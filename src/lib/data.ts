@@ -127,6 +127,20 @@ export function resultadoDe(slug: string): Resultado | null {
   const ranking = rankingDe(r);
   return r && ranking.length ? { ...r, ranking, fuentes: r.fuentes ?? [] } : null;
 }
+// «Lo que trae su modelo»: el Redactor escribe «Memoria de unas N mil palabras» con el límite de models.dev, que va en tokens.
+// Salía «1000 mil palabras» y, en generadores de vídeo o imagen, «1 mil» (ahí es el largo máximo de la petición, no memoria).
+// Arreglo de Claude, 9 dic 2026: por debajo de 8 mil no se muestra; si no, se dice en tokens y con millones bien escritos.
+export function puntoSaber(p: string): string | null {
+  const m = /^Memoria de unas (\d+) mil palabras$/.exec(p.trim());
+  if (!m) return p;
+  const miles = Number(m[1]);
+  if (miles < 8) return null;
+  if (miles >= 1000) {
+    const millones = Math.round(miles / 10) / 100;
+    return `Memoria de ${String(millones).replace('.', ',')} ${millones === 1 ? 'millón' : 'millones'} de tokens`;
+  }
+  return `Memoria de ${miles} mil tokens`;
+}
 // Palabras de pago: si un texto escrito por los agentes aún las trae (guía antigua), no se publica.
 export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i.test(t);
 // Web genérica para todo el planeta (Sergio, 4 dic 2026): ningún país, región, continente, ciudad ni gentilicio fuera de las páginas legales.
