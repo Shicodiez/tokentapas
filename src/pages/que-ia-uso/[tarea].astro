@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import { consejos } from '../../data/consejos';
 import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, puntoSaber, type Tarea, type Fuente } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -27,7 +28,10 @@ const saber = Object.entries(g?.que_sabe_hacer ?? {})
   .map(([slug, puntos]) => ({ ia: iaPorSlug(slug), puntos: (puntos ?? []).map(puntoSaber).filter((x): x is string => !!x) }))
   .filter((x) => x.ia && x.puntos.length);
 const fuera = fueraDeCarta(t, r?.ranking ?? []);
-const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
+// Otras tareas: las 6 siguientes a esta (cada página enseña unas distintas, no siempre las mismas).
+const idx = tareas.findIndex((x) => x.slug === t.slug);
+const otras = Array.from({ length: Math.min(6, tareas.length - 1) }, (_, i) => tareas[(idx + 1 + i) % tareas.length]);
+const consejo = consejos[t.slug];
 ---
 <Base titulo={pregunta} descripcion={`${t.descripcion} Qué IA va mejor para esto según rankings públicos, explicado fácil.`} migas={[{ nombre: '¿Qué IA uso?', url: '/que-ia-uso/' }, { nombre: pregunta, url: `/que-ia-uso/${t.slug}/` }]}>
   <section class="cabeza-pagina facetas">
@@ -52,6 +56,23 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
         </div></div>
       )}
     </div>
+
+    {consejo && (
+      <div class="raciones">
+        <article class="racion ancha consejo-casa">
+          <span class="rotulo">El consejo de la casa</span>
+          <h2>Cómo sacarle partido</h2>
+          <p class="consejo-entrada">{consejo.entrada}</p>
+          <div class="pidelo">
+            <p class="pidelo-titulo">Pídeselo así</p>
+            <blockquote>{consejo.pideloAsi}</blockquote>
+          </div>
+          <h3>Tres trucos</h3>
+          <ul>{consejo.trucos.map((x) => <li>{x}</li>)}</ul>
+          <p class="consejo-ojo"><strong>Ojo:</strong> {consejo.cuidado}</p>
+        </article>
+      </div>
+    )}
 
     {fuera.length > 0 && (
       <div class="raciones">
@@ -82,13 +103,6 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
             <AvisoIA texto="Texto escrito con ayuda de IA. Los puestos, las notas y las fechas los pone el código a partir de los datos públicos." />
           </article>
         )}
-        {g.por_que && g.por_que.length > 0 && (
-          <article class="racion">
-            <span class="rotulo">Por qué</span>
-            <h2>De dónde sale</h2>
-            <ul>{g.por_que.map((p) => <li>{p}</li>)}</ul>
-          </article>
-        )}
         {saber.length > 0 && (
           <article class="racion ancha">
             <span class="rotulo">Qué sabe hacer cada una</span>
@@ -107,9 +121,9 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
 
     <div class="raciones raciones-sigue">
       <article class="racion ancha">
-        <span class="rotulo">Cómo lo hacemos</span>
-        <h2>De dónde salen los datos</h2>
-        <p>No hacemos pruebas propias: juntamos rankings públicos que hacen otros y los explicamos fácil. De cada compañía sale su mejor modelo de ahora, con el puesto que tiene en el ranking de esta tarea.</p>
+        <span class="rotulo">De dónde sale la tabla</span>
+        <h2>Los datos, con su fuente</h2>
+        <p>La tabla no es una prueba nuestra: sale de rankings públicos donde mucha gente compara respuestas a ciegas. De cada compañía ponemos su mejor modelo de ahora. <a href="/como-lo-hacemos/">Así lo hacemos</a>.</p>
         {fuentes.length > 0 ? (
           <ul>
             {fuentes.map((f) => (
@@ -117,7 +131,7 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
             ))}
           </ul>
         ) : <p>Fuente principal: LMArena (licencia CC BY 4.0).</p>}
-        <p class="fuente">Datos adaptados por TokenTapas (traducidos, agrupados por tareas y resumidos). <a href="/fuentes/">Fuentes y licencias</a></p>
+        <p class="fuente">Datos adaptados por TokenTapas (traducidos, agrupados por tareas y resumidos). <a href="/fuentes/">Fuentes y licencias</a>.</p>
         {(r?.fecha || g?.actualizado) && <p class="fuente">Datos comprobados el {fecha((r?.fecha || g?.actualizado)!)}.</p>}
       </article>
     </div>
@@ -129,3 +143,11 @@ const otras = tareas.filter((x) => x.slug !== t.slug).slice(0, 6);
     <p><a class="enlace-fuerte" href="/que-ia-uso/">Ver las 18 tareas</a></p>
   </section>
 </Base>
+
+<style>
+  .consejo-entrada { font-size: 1.08em; }
+  .pidelo { margin: 1em 0; }
+  .pidelo-titulo { font-weight: 700; margin-bottom: .3em; }
+  .pidelo blockquote { margin: 0; padding: .8em 1em; border-left: 4px solid var(--ambar, #e0a040); background: rgba(255,255,255,.05); border-radius: 6px; font-style: italic; }
+  .consejo-ojo { margin-top: .8em; }
+</style>
