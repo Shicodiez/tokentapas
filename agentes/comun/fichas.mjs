@@ -4,6 +4,7 @@
 // útil, el punto desaparece.
 
 import { motivosDePago } from './sin-pago.mjs';
+import { sinLugaresTexto } from './paises.mjs';
 
 const VERBO_UTIL =
   /\b(?:puedes|puede|podras|podrás|se\s+puede|permite|desactivar|desactiva|controlar|controla|borrar|borra|eliminar|elimina|elegir|elige|ajustar|ajusta|configurar|configura|evitar|evita|impedir|impide|guardar|guarda|usar|usa|sirve|crear|crea|decidir|decide)\b/i;
@@ -100,25 +101,50 @@ export function puntosSinPago(puntos) {
   return salida;
 }
 
+function puntosSinLugares(puntos) {
+  const salida = [];
+  for (const punto of Array.isArray(puntos) ? puntos : []) {
+    if (typeof punto === 'string') {
+      const limpio = sinLugaresTexto(punto);
+      if (limpio) salida.push(limpio);
+      continue;
+    }
+    if (punto && typeof punto === 'object' && typeof punto.texto === 'string') {
+      const limpio = sinLugaresTexto(punto.texto);
+      if (limpio) salida.push({ ...punto, texto: limpio });
+      continue;
+    }
+    salida.push(punto);
+  }
+  return salida;
+}
+
 export function sanearFicha(ficha) {
   if (!ficha || typeof ficha !== 'object') return ficha;
   const copia = { ...ficha };
 
+  if (typeof copia.descripcion === 'string') {
+    copia.descripcion = sinLugaresTexto(copia.descripcion) ?? '';
+  }
+  if (typeof copia.resumen === 'string') {
+    copia.resumen = sinLugaresTexto(copia.resumen) ?? null;
+  }
+
   if (copia.privacidad && typeof copia.privacidad === 'object') {
     copia.privacidad = { ...copia.privacidad };
     if (typeof copia.privacidad.resumen === 'string') {
-      const limpio = limpiarTextoPago(copia.privacidad.resumen);
+      const limpio = sinLugaresTexto(limpiarTextoPago(copia.privacidad.resumen));
       copia.privacidad.resumen = limpio || null;
     }
     if (Array.isArray(copia.privacidad.puntos)) {
-      copia.privacidad.puntos = puntosSinPago(copia.privacidad.puntos);
+      copia.privacidad.puntos = puntosSinLugares(puntosSinPago(copia.privacidad.puntos));
     }
   }
 
   if (copia.especialidades && typeof copia.especialidades === 'object') {
     copia.especialidades = { ...copia.especialidades };
     if (Array.isArray(copia.especialidades.puntos)) {
-      copia.especialidades.puntos = puntosSinPago(copia.especialidades.puntos);
+      copia.especialidades.puntos = puntosSinLugares(puntosSinPago(copia.especialidades.puntos));
     }
   }
 

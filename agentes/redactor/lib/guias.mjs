@@ -8,6 +8,76 @@ import {
 } from '../../comun/util.mjs';
 import { appsDeRanking, esFormatoNuevo } from '../../comun/guias.mjs';
 
+// Cambiar este número cuando cambie el texto de las guías: así se rehacen
+// todas una vez aunque los números del ranking sigan igual.
+const VERSION_TEXTO_GUIA = 2;
+
+// Categorías de LMArena (las de agentes/tareas.json) con su nombre sencillo.
+// Sin palabras en inglés: la web es para cualquiera que hable castellano.
+const NOMBRES_RANKING = {
+  'text:overall': 'charlar de todo',
+  'text:spanish': 'escribir en español',
+  'text:english': 'escribir en inglés',
+  'text:french': 'escribir en francés',
+  'text:german': 'escribir en alemán',
+  'text:chinese': 'escribir en chino',
+  'text:japanese': 'escribir en japonés',
+  'text:non_english': 'otros idiomas',
+  'text:instruction_following': 'seguir instrucciones',
+  'text:creative_writing': 'escribir historias',
+  'text:math': 'matemáticas',
+  'text:expert': 'preguntas de expertos',
+  'text:coding': 'programar',
+  'text:industry_software_and_it_services': 'programar para empresas',
+  'text:industry_writing_and_literature_and_language': 'escribir textos',
+  'text:industry_life_and_physical_and_social_science': 'ciencia y sociedad',
+  'text:industry_business_and_management_and_financial_operations': 'negocios y números',
+  'text:industry_legal_and_government': 'papeles y leyes',
+  'text:industry_medicine_and_healthcare': 'salud',
+  'text:industry_entertainment_and_sports_and_media': 'ocio y deportes',
+  'webdev:overall': 'crear webs y apps',
+  'document:overall': 'leer documentos',
+  'vision:overall': 'entender imágenes',
+  'search:overall': 'buscar en internet',
+  'search_factuality:overall': 'comprobar datos',
+  text_to_image: 'crear imágenes',
+  'text_to_image:overall': 'crear imágenes',
+  image_edit: 'retocar fotos',
+  'image_edit:overall': 'retocar fotos',
+  text_to_video: 'crear vídeo',
+  'text_to_video:overall': 'crear vídeo',
+  image_to_video: 'crear vídeo desde una foto',
+  'image_to_video:overall': 'crear vídeo desde una foto',
+  video_edit: 'retocar vídeo',
+  'video_edit:overall': 'retocar vídeo',
+};
+
+export function nombreRanking(categoria) {
+  if (!categoria) return null;
+  return NOMBRES_RANKING[categoria] ?? NOMBRES_RANKING[String(categoria).split(':')[0]] ?? null;
+}
+
+function categoriasDistintas(ranking) {
+  return new Set(ranking.map((a) => a?.categoria ?? null)).size > 1;
+}
+
+function puestoConRanking(app, variasCategorias, avisos, tarea) {
+  const base = `en el puesto ${app?.posicion}`;
+  if (!variasCategorias) return base;
+  const nombre = nombreRanking(app?.categoria);
+  if (nombre) return `${base} de ${nombre}`;
+  if (app?.categoria && !avisos.some((a) => a.categoria === app.categoria)) {
+    avisos.push({
+      nivel: 'info',
+      tipo: 'ranking',
+      tarea: tarea?.slug ?? null,
+      categoria: String(app.categoria),
+      texto: `La guía ${tarea?.slug ?? ''} usa la categoría de ranking «${app.categoria}», que no tiene nombre sencillo en el diccionario; se deja sin nombre de ranking.`.replace(/\s+/g, ' ').trim(),
+    });
+  }
+  return base;
+}
+
 function listaApps(resultado) {
   return appsDeRanking(resultado).map((a) => ({
     slug: a.slug,
@@ -23,7 +93,21 @@ function modelosDe(ia) {
   return Array.isArray(ia?.modelos?.mejor) ? ia.modelos.mejor : [];
 }
 
-function frasesCapacidades(modelo) {
+// models.dev da la memoria en tokens, no en palabras. Misma regla que
+// `puntoSaber` de la web: por debajo de 8.000 no se muestra; de 8.000 a
+// 999.999 se dice en miles; desde un millón, en millones con dos decimales.
+export function memoriaEnTokens(tokens) {
+  const n = Number(tokens);
+  if (!Number.isFinite(n) || n < 8000) return null;
+  if (n >= 1000000) {
+    const millones = Math.round(n / 10000) / 100;
+    const numero = String(millones).replace('.', ',');
+    return `Memoria de ${numero} ${millones === 1 ? 'millón' : 'millones'} de tokens`;
+  }
+  return `Memoria de ${Math.round(n / 1000)} mil tokens`;
+}
+
+export function frasesCapacidades(modelo) {
   if (!modelo) return [];
   const frases = [];
   if (modelo.lee_imagenes) frases.push('Entiende imágenes');
@@ -32,10 +116,8 @@ function frasesCapacidades(modelo) {
   if (modelo.lee_video) frases.push('Entiende vídeo');
   if (modelo.razona) frases.push('Razona paso a paso');
   if (modelo.herramientas) frases.push('Usa herramientas');
-  if (Number.isFinite(Number(modelo.memoria_contexto))) {
-    const miles = Math.round(Number(modelo.memoria_contexto) / 1000);
-    if (miles >= 1) frases.push(`Memoria de unas ${miles} mil palabras`);
-  }
+  const memoria = memoriaEnTokens(modelo.memoria_contexto);
+  if (memoria) frases.push(memoria);
   return frases.slice(0, 5);
 }
 
@@ -63,18 +145,21 @@ function capacidadesDeApps({ resultado, ias, modelsdev }) {
   return salida;
 }
 
-function resumenDe({ tarea, ranking, fuenteRanking }) {
+function resumenDe({ tarea, ranking, fuenteRanking, avisos }) {
   const conNumeros = ranking.some((a) => Number.isFinite(Number(a.posicion)));
   if (!conNumeros) {
     return 'Hoy no han llegado los datos de LMArena; salen en cuanto vuelvan.';
   }
 
   const esEpoch = fuenteRanking === 'epoch';
+  const variasCategorias = categoriasDistintas(ranking);
   const top = ranking[0];
   const frases = [
-    `Para ${tarea.titulo.toLowerCase()}, la que va mejor ahora es ${top.nombre} con ${top.modelo}, en el puesto ${top.posicion}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
+    `Para ${tarea.titulo.toLowerCase()}, la que va mejor ahora es ${top.nombre} con ${top.modelo}, ${puestoConRanking(top, variasCategorias, avisos, tarea)}${esEpoch ? ' según los exámenes de Epoch AI' : ''}.`,
   ];
-  const siguientes = ranking.slice(1, 3).map((a) => `${a.nombre} con ${a.modelo}, en el puesto ${a.posicion}`);
+  const siguientes = ranking
+    .slice(1, 3)
+    .map((a) => `${a.nombre} con ${a.modelo}, ${puestoConRanking(a, variasCategorias, avisos, tarea)}`);
   if (siguientes.length > 0) frases.push(`Le siguen ${siguientes.join(' y ')}.`);
   frases.push(
     esEpoch
@@ -84,7 +169,7 @@ function resumenDe({ tarea, ranking, fuenteRanking }) {
   return frases.join(' ');
 }
 
-function porQue({ ranking, fechaDatos, fuenteRanking }) {
+function porQue({ ranking, fechaDatos, fuenteRanking, tarea, avisos }) {
   const conNumeros = ranking.some((a) => Number.isFinite(Number(a.posicion)));
   if (!conNumeros) {
     return [
@@ -93,9 +178,10 @@ function porQue({ ranking, fechaDatos, fuenteRanking }) {
     ];
   }
 
+  const variasCategorias = categoriasDistintas(ranking);
   const frases = ranking
     .slice(0, 3)
-    .map((a) => `${a.nombre} está en el puesto ${a.posicion} con ${a.modelo}.`);
+    .map((a) => `${a.nombre} está ${puestoConRanking(a, variasCategorias, avisos, tarea)} con ${a.modelo}.`);
   const nombreFuente = fuenteRanking === 'epoch' ? 'Epoch AI' : 'LMArena';
   frases.push(`Los datos de ${nombreFuente} son del ${fechaDatos ?? 'último día disponible'}.`);
   return frases.slice(0, 5);
@@ -121,6 +207,7 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
   const dirBorradores = path.join(raiz, 'agentes', 'borradores', 'guias');
   const generadas = [];
   const omitidas = [];
+  const avisos = [];
 
   for (const tarea of tareas) {
     const resultado = await leerJson(path.join(raiz, 'data', 'resultados', `${tarea.slug}.json`), null);
@@ -131,6 +218,7 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
 
     const ranking = listaApps(resultado);
     const firma = hash(JSON.stringify({
+      v: VERSION_TEXTO_GUIA,
       f: resultado.fuentes?.map((f) => [f.nombre, f.fecha_datos]) ?? [],
       r: ranking.map((a) => [a.slug, a.modelo, a.posicion, a.nota]),
     }));
@@ -163,6 +251,7 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
     const fechaDatos =
       resultado.fuentes?.find((f) => f.nombre === nombreFuente)?.fecha_datos ?? resultado.fecha_datos ?? null;
 
+    const avisosGuia = [];
     const guia = {
       tarea: tarea.slug,
       titulo: nombreGuia(tarea.titulo),
@@ -171,17 +260,18 @@ export async function generarGuias({ raiz, hoy, log = console.log } = {}) {
       firma,
       fuente_ranking: fuenteRanking,
       aviso: tarea.aviso ?? resultado.aviso ?? null,
-      resumen: resumenDe({ tarea, ranking, fuenteRanking }),
+      resumen: resumenDe({ tarea, ranking, fuenteRanking, avisos: avisosGuia }),
       ranking,
       que_sabe_hacer: capacidadesDeApps({ resultado, ias, modelsdev }),
-      por_que: porQue({ ranking, fechaDatos, fuenteRanking }),
+      por_que: porQue({ ranking, fechaDatos, fuenteRanking, tarea, avisos: avisosGuia }),
       fuentes: Array.isArray(resultado.fuentes) ? resultado.fuentes : [],
     };
 
+    avisos.push(...avisosGuia);
     await escribirJson(path.join(dirBorradores, `${tarea.slug}.json`), guia);
     generadas.push(tarea.slug);
     log(`  Guía preparada: ${tarea.slug}`);
   }
 
-  return { generadas, omitidas };
+  return { generadas, omitidas, avisos };
 }

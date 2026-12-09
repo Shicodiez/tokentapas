@@ -16,7 +16,7 @@ import {
 import { pareceListaDeEspera } from '../../despensero/lib/comprobar.mjs';
 import { altaAprobadaPorSergio, cargarAprobacion } from '../../despensero/lib/aprobadas.mjs';
 import { escribirJson, hash, leerJson } from './comun.mjs';
-import { estable, normalizarTexto } from '../../comun/util.mjs';
+import { diasEntre, estable, normalizarTexto } from '../../comun/util.mjs';
 
 export const MAX_ALTAS_DIA = 3;
 
@@ -130,6 +130,7 @@ export async function revisarTematicasArchivo({
   }
 
   const cambiosDetalle = new Set(detalleCambios.map((c) => c?.dominio).filter(Boolean));
+  const cambiosDetalleInfo = new Map(detalleCambios.map((c) => [c?.dominio, c]));
   const temas = propuesta.map((t) => ({ slug: t.slug, nombre: t.nombre }));
   const aprobacion = await cargarAprobacion(raiz);
 
@@ -185,6 +186,25 @@ export async function revisarTematicasArchivo({
   for (const cambio of cambios.cambios) {
     const h = cambio.despues;
     const fraseCambia = cambio.antes?.frase !== h.frase;
+
+    // Wikidata lo edita cualquiera: un nombre nuevo solo se acepta si el
+    // Despensero lo vio igual dos días seguidos. El detalle trae las fechas.
+    if (String(cambio.antes?.nombre ?? '') !== String(h?.nombre ?? '')) {
+      const info = cambiosDetalleInfo.get(cambio.dominio);
+      const cn = info?.cambio_nombre;
+      const fechas = Array.isArray(cn?.fechas) ? cn.fechas : [];
+      const ordenadas = [...new Set(fechas)].sort();
+      const dosDiasSeguidos = ordenadas.length >= 2 && diasEntre(ordenadas[0], ordenadas[1]) === 1;
+      if (
+        !cn ||
+        cn.de !== cambio.antes?.nombre ||
+        cn.a !== h?.nombre ||
+        !dosDiasSeguidos
+      ) {
+        motivos.push(`${cambio.dominio}: el cambio de nombre de Wikidata no se ha repetido dos días seguidos`);
+      }
+    }
+
     const r = validarHerramienta(
       { ...h, tema: cambio.tema },
       { temas, exigirCita: true, esNueva: false, leniente: !fraseCambia },

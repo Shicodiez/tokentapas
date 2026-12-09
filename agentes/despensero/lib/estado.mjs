@@ -1,7 +1,7 @@
 // Estado del Despensero: quÃ© se ha comprobado, quÃ© ha fallado y cuÃ¡ntas altas
 // se han hecho hoy. El estado vive en agentes/despensero/estado/estado.json.
 
-import { fechaHoraMadrid } from '../../comun/util.mjs';
+import { diasEntre, fechaHoraMadrid, normalizarTexto } from '../../comun/util.mjs';
 
 export const UMBRAL_BAJA = 2;
 
@@ -36,6 +36,10 @@ export function normalizarEstado(crudo) {
       motivo_revision_manual: valor.motivo_revision_manual ?? null,
       racha_cerrada: Number.isFinite(Number(valor.racha_cerrada)) ? Number(valor.racha_cerrada) : 0,
       cerrada_fechas: Array.isArray(valor.cerrada_fechas) ? [...new Set(valor.cerrada_fechas)].slice(-5) : [],
+      nombre_pendiente:
+        valor.nombre_pendiente && typeof valor.nombre_pendiente === 'object' && valor.nombre_pendiente.nombre
+          ? { nombre: String(valor.nombre_pendiente.nombre), fecha: valor.nombre_pendiente.fecha ?? null }
+          : null,
       ultimo_estado_cierre:
         valor.ultimo_estado_cierre === 'cerrada' || valor.ultimo_estado_cierre === 'abierta'
           ? valor.ultimo_estado_cierre
@@ -70,12 +74,54 @@ function entrada(estado, dominio, datos = {}) {
       motivo_revision_manual: null,
       racha_cerrada: 0,
       cerrada_fechas: [],
+      nombre_pendiente: null,
       ultimo_estado_cierre: null,
       retirada: false,
       metodo: 'wikidata',
     };
   }
   return estado.herramientas[dominio];
+}
+
+// Un nombre nuevo de Wikidata no se aplica el primer día: se guarda como
+// «pendiente» y solo se acepta si al día siguiente Wikidata sigue dando el
+// mismo. Si cambia o vuelve al anterior, el pendiente se descarta.
+export function resolverNombre(estado, { dominio, nombreActual, nombreWikidata, fecha } = {}) {
+  const e = entrada(estado, dominio, { nombre: nombreActual });
+  const actual = String(nombreActual ?? e.nombre ?? '').replace(/\s+/g, ' ').trim();
+  const nuevo = String(nombreWikidata ?? '').replace(/\s+/g, ' ').trim();
+
+  if (!nuevo || !actual || normalizarTexto(nuevo) === normalizarTexto(actual)) {
+    e.nombre_pendiente = null;
+    return { nombre: actual, cambio: false, confirmado: false, pendiente: null };
+  }
+
+  const pendiente = e.nombre_pendiente;
+  if (
+    pendiente &&
+    pendiente.nombre &&
+    normalizarTexto(pendiente.nombre) === normalizarTexto(nuevo) &&
+    pendiente.fecha &&
+    diasEntre(pendiente.fecha, fecha) === 1
+  ) {
+    e.nombre_pendiente = null;
+    return {
+      nombre: nuevo,
+      cambio: true,
+      confirmado: true,
+      fechas: [pendiente.fecha, fecha],
+      pendiente: null,
+    };
+  }
+
+  e.nombre_pendiente = { nombre: nuevo, fecha };
+  estado.actualizado = fechaHoraMadrid();
+  return {
+    nombre: actual,
+    cambio: false,
+    confirmado: false,
+    pendiente: { nombre: nuevo, fecha },
+  };
 }
 
 export function registrarOk(estado, { dominio, nombre, url, tema, fuente, fecha }) {

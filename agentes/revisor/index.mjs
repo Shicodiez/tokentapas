@@ -19,6 +19,7 @@ import { avisosDeTematicas, revisarTematicasArchivo } from './lib/tematicas.mjs'
 import { avisosDeTrucosGente, revisarTrucosGenteArchivo } from './lib/trucos-gente.mjs';
 import { avisosDeMontajes, revisarMontajesArchivo } from './lib/montajes.mjs';
 import { avisosDeComplementos, revisarComplementosArchivo } from './lib/complementos.mjs';
+import { cargarRecientes, motivoRepetida } from '../redactor/lib/repetidas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -200,6 +201,12 @@ async function main() {
     ficheros = ficheros.filter((f) => f.includes(solo));
   }
 
+  // Novedades publicadas y borradores de los últimos días, para rechazar una
+  // novedad repetida del mismo producto o modelo.
+  const recientes = await cargarRecientes({
+    dirs: [path.join(RAIZ, 'data', 'novedades'), DIR_BORRADORES],
+  });
+
   const registro = registroBase(hoy, solo);
   const pendientes = [];
 
@@ -234,28 +241,48 @@ async function main() {
     const fuente = Array.isArray(parsed?.datos?.fuentes) ? parsed.datos.fuentes[0] ?? null : null;
 
     console.log(`[revisor] ${base}`);
+    const motivoDuplicada = motivoRepetida({
+      titulo,
+      texto: parsed?.datos?.resumen ?? '',
+      hoy,
+      recientes,
+      exceptoArchivo: `${base}.md`,
+    });
     let resultado;
-    try {
-      resultado = await revisarBorrador({
-        crudo,
-        citasJson,
-        companionCrudo: crudoJson,
-        hoy,
-        abrir,
-        fuentesExplorador,
-        fuentesRedactor,
-        iasValidas,
-      });
-    } catch (error) {
+    if (motivoDuplicada) {
+      console.log(`  ${motivoDuplicada}`);
       resultado = {
         estado: 'rechazado',
-        motivos: [`error inesperado al revisar: ${error.message}`],
+        motivos: [motivoDuplicada],
         comprobacion: {},
         segunda_opinion: null,
         instrucciones: null,
         datos: parsed?.datos ?? {},
         citas: [],
       };
+    } else {
+      try {
+        resultado = await revisarBorrador({
+          crudo,
+          citasJson,
+          companionCrudo: crudoJson,
+          hoy,
+          abrir,
+          fuentesExplorador,
+          fuentesRedactor,
+          iasValidas,
+        });
+      } catch (error) {
+        resultado = {
+          estado: 'rechazado',
+          motivos: [`error inesperado al revisar: ${error.message}`],
+          comprobacion: {},
+          segunda_opinion: null,
+          instrucciones: null,
+          datos: parsed?.datos ?? {},
+          citas: [],
+        };
+      }
     }
 
     const revision = {

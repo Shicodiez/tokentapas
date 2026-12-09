@@ -20,6 +20,7 @@ import {
 import { abrir as abrirPagina, recolectarGithub, recolectarRss } from './lib/noticias.mjs';
 import { generarGuias } from './lib/guias.mjs';
 import { candidatoUtil, ordenarCandidatos } from './lib/ranking.mjs';
+import { cargarRecientes, priorizarCandidatos, recientesDeUsadas } from './lib/repetidas.mjs';
 import { ejecutarTrucos } from './lib/trucos.mjs';
 import { ejecutarTrucosGente } from './lib/trucos-gente.mjs';
 import { ejecutarMontajes } from './lib/montajes.mjs';
@@ -385,6 +386,7 @@ async function main() {
     const avisosComplementos = aplicarParte(registro, 'complementos', complementos, 'complementos');
     try {
       registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
+      registro.avisos.push(...(registro.guias.avisos ?? []));
     } catch (error) {
       registro.guias = { generadas: [], omitidas: [], motivo: `error: ${error.message}` };
     }
@@ -477,7 +479,25 @@ async function main() {
     vistos.add(c.claveDedupe);
     return true;
   });
-  const ordenados = ordenarCandidatos(candidatos);
+  const recientes = [
+    ...recientesDeUsadas(usadas),
+    ...(await cargarRecientes({ dirs: [path.join(RAIZ, 'data', 'novedades')] })),
+  ];
+  const priorizados = priorizarCandidatos({
+    candidatos: ordenarCandidatos(candidatos),
+    recientes,
+    hoy,
+  });
+  const ordenados = priorizados.ordenados;
+  for (const d of priorizados.descartados) {
+    registro.descartados.push({
+      ia: d.candidato.slug,
+      titulo: d.candidato.titulo,
+      origen: d.candidato.origen,
+      tipo: d.candidato.tipo,
+      motivo: d.motivo,
+    });
+  }
 
   registro.fuentes_revisadas = fuentesRevisadas;
   registro.cambios_detectados = candidatosRobot.map((c) => ({
@@ -567,6 +587,7 @@ async function main() {
   const avisosComplementos = aplicarParte(registro, 'complementos', complementos, 'complementos');
   try {
     registro.guias = await generarGuias({ raiz: RAIZ, hoy, log: console.log });
+    registro.avisos.push(...(registro.guias.avisos ?? []));
   } catch (error) {
     registro.guias = { generadas: [], omitidas: [], motivo: `error: ${error.message}` };
   }

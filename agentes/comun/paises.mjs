@@ -76,6 +76,93 @@ const NOMBRES = [
   'Mexico City', 'Buenos Aires', 'Santiago', 'Bogota', 'Lima', 'Sao Paulo', 'Rio de Janeiro',
   'Toronto', 'Vancouver', 'Chicago', 'Boston', 'Seattle', 'Austin', 'Miami', 'Washington', 'Seoul',
   'Mumbai', 'Bangalore', 'Sydney', 'Melbourne',
+  // Gentilicios (masculino, femenino y plural). Se comparan como palabras
+  // completas, así que «china» no salta dentro de «máquina».
+  'afgano', 'afgana', 'afganos', 'afganas',
+  'albanés', 'albanesa', 'albaneses', 'albanesas',
+  'alemán', 'alemana', 'alemanes', 'alemanas',
+  'americano', 'americana', 'americanos', 'americanas',
+  'árabe', 'árabes',
+  'argentino', 'argentina', 'argentinos', 'argentinas',
+  'australiano', 'australiana', 'australianos', 'australianas',
+  'austriaco', 'austriaca', 'austriacos', 'austriacas',
+  'belga', 'belgas',
+  'bengalí', 'bengalíes',
+  'boliviano', 'boliviana', 'bolivianos', 'bolivianas',
+  'brasileño', 'brasileña', 'brasileños', 'brasileñas',
+  'británico', 'británica', 'británicos', 'británicas',
+  'canadiense', 'canadienses',
+  'checo', 'checa', 'checos', 'checas',
+  'chileno', 'chilena', 'chilenos', 'chilenas',
+  'chino', 'china', 'chinos', 'chinas',
+  'colombiano', 'colombiana', 'colombianos', 'colombianas',
+  'coreano', 'coreana', 'coreanos', 'coreanas',
+  'cubano', 'cubana', 'cubanos', 'cubanas',
+  'danés', 'danesa', 'daneses', 'danesas',
+  'egipcio', 'egipcia', 'egipcios', 'egipcias',
+  'emiratí', 'emiratíes',
+  'escocés', 'escocesa', 'escoceses', 'escocesas',
+  'eslovaco', 'eslovaca', 'eslovacos', 'eslovacas',
+  'esloveno', 'eslovena', 'eslovenos', 'eslovenas',
+  'español', 'española', 'españoles', 'españolas',
+  'estadounidense', 'estadounidenses',
+  'estonio', 'estonia', 'estonios', 'estonias',
+  'europeo', 'europea', 'europeos', 'europeas',
+  'filipino', 'filipina', 'filipinos', 'filipinas',
+  'finlandés', 'finlandesa', 'finlandeses', 'finlandesas',
+  'francés', 'francesa', 'franceses', 'francesas',
+  'gallego', 'gallega', 'gallegos', 'gallegas',
+  'griego', 'griega', 'griegos', 'griegas',
+  'guatemalteco', 'guatemalteca', 'guatemaltecos', 'guatemaltecas',
+  'holandés', 'holandesa', 'holandeses', 'holandesas',
+  'húngaro', 'húngara', 'húngaros', 'húngaras',
+  'indio', 'india', 'indios', 'indias',
+  'indonesio', 'indonesia', 'indonesios', 'indonesias',
+  'inglés', 'inglesa', 'ingleses', 'inglesas',
+  'iraní', 'iraníes',
+  'iraquí', 'iraquíes',
+  'irlandés', 'irlandesa', 'irlandeses', 'irlandesas',
+  'israelí', 'israelíes',
+  'italiano', 'italiana', 'italianos', 'italianas',
+  'japonés', 'japonesa', 'japoneses', 'japonesas',
+  'keniano', 'keniana', 'kenianos', 'kenianas',
+  'libanés', 'libanesa', 'libaneses', 'libanesas',
+  'malasio', 'malasia', 'malasios', 'malasias',
+  'marroquí', 'marroquíes',
+  'mexicano', 'mexicana', 'mexicanos', 'mexicanas',
+  'neerlandés', 'neerlandesa', 'neerlandeses', 'neerlandesas',
+  'neozelandés', 'neozelandesa', 'neozelandeses', 'neozelandesas',
+  'nigeriano', 'nigeriana', 'nigerianos', 'nigerianas',
+  'norteamericano', 'norteamericana', 'norteamericanos', 'norteamericanas',
+  'noruego', 'noruega', 'noruegos', 'noruegas',
+  'paquistaní', 'paquistaníes',
+  'paraguayo', 'paraguaya', 'paraguayos', 'paraguayas',
+  'peruano', 'peruana', 'peruanos', 'peruanas',
+  'polaco', 'polaca', 'polacos', 'polacas',
+  'portugués', 'portuguesa', 'portugueses', 'portuguesas',
+  'qatarí', 'qataríes',
+  'rumano', 'rumana', 'rumanos', 'rumanas',
+  'ruso', 'rusa', 'rusos', 'rusas',
+  'saudí', 'saudíes',
+  'singapurense', 'singapurenses',
+  'sirio', 'siria', 'sirios', 'sirias',
+  'sudafricano', 'sudafricana', 'sudafricanos', 'sudafricanas',
+  'sueco', 'sueca', 'suecos', 'suecas',
+  'suizo', 'suiza', 'suizos', 'suizas',
+  'tailandés', 'tailandesa', 'tailandeses', 'tailandesas',
+  'turco', 'turca', 'turcos', 'turcas',
+  'ucraniano', 'ucraniana', 'ucranianos', 'ucranianas',
+  'uruguayo', 'uruguaya', 'uruguayos', 'uruguayas',
+  'venezolano', 'venezolana', 'venezolanos', 'venezolanas',
+  'vietnamita', 'vietnamitas',
+  // Uniones, regiones y formas abreviadas
+  'UE', 'EEUU', 'Unión Europea', 'Eurozona', 'Espacio Schengen',
+  'Latinoamérica', 'Sudamérica', 'Norteamérica', 'Centroamérica',
+  'América Latina', 'Eurasia', 'Oriente Próximo', 'Asia Oriental',
+  'Asia Occidental', 'Asia Meridional', 'Asia Central', 'Sudeste Asiático',
+  'Europa Occidental', 'Europa Oriental', 'Europa del Este', 'Europa del Norte',
+  'Europa del Sur', 'Escandinavia', 'Báltico', 'Balcanes', 'Magreb',
+  'Mediterráneo', 'Caribe', 'Pacífico', 'Atlántico',
 ];
 
 function normalizar(value) {
@@ -87,20 +174,53 @@ function normalizar(value) {
     .trim();
 }
 
+// Los nombres de idioma no son lugares cuando van como idioma: «en chino»,
+// «en español», «en francés», «chino mandarín», «traducido al español» o
+// «en japonés» (lo usan la escuela y los rankings).
+const IDIOMAS = [
+  'chino', 'espanol', 'frances', 'aleman', 'ingles', 'japones', 'coreano',
+  'italiano', 'portugues', 'ruso', 'arabe', 'hindi', 'mandarin', 'catalan',
+  'gallego', 'euskera', 'neerlandes', 'sueco', 'noruego', 'danes', 'finlandes',
+  'polaco', 'checo', 'griego', 'rumano', 'hungaro', 'ucraniano', 'persa',
+  'tailandes', 'vietnamita', 'indonesio', 'malayo', 'bengali', 'urdu', 'hebreo',
+  'turco', 'eslovaco', 'esloveno', 'estonio', 'letón', 'lituano', 'búlgaro',
+  'croata', 'serbio', 'ucraniano', 'georgiano', 'armenio', 'azerí',
+];
+const IDIOMAS_PATRON = IDIOMAS.map(normalizar).join('|');
+// También las listas de idiomas: «en chino e inglés», «al alemán y al chino», «en inglés, francés o alemán».
+const RE_IDIOMA = new RegExp(
+  `\\b(?:en|al|del|de|idioma)\\s+(?:el\\s+)?(?:${IDIOMAS_PATRON})` +
+    `(?:\\s*(?:,|\\by\\b|\\be\\b|\\bo\\b|\\bu\\b)\\s*(?:(?:en|al|del|de)\\s+)?(?:el\\s+)?(?:${IDIOMAS_PATRON}))*\\b`,
+  'g',
+);
+const RE_MANDARIN = /\b(?:chino\s+)?mandarin\b/g;
+
+function limpiarIdiomas(limpio) {
+  return limpio
+    .replace(/\bee\.?\s?uu\.?/g, ' eeuu ')
+    .replace(RE_IDIOMA, ' ')
+    .replace(RE_MANDARIN, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Primero los nombres más largos: «Unión Europea» antes que «Europa».
+const NOMBRES_NORMALIZADOS = [...new Set(NOMBRES.map(normalizar))]
+  .sort((a, b) => b.length - a.length);
+
 const PATRON = new RegExp(
-  `(^|[^a-z0-9])(${NOMBRES.map((n) => normalizar(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')).join('|')})([^a-z0-9]|$)`,
+  `(^|[^a-z0-9])(${NOMBRES_NORMALIZADOS.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')).join('|')})([^a-z0-9]|$)`,
   'i',
 );
 
-const NOMBRES_NORMALIZADOS = new Set(NOMBRES.map(normalizar));
+const NOMBRES_CON_ESPACIO = NOMBRES_NORMALIZADOS.filter((n) => n.includes(' '));
 
 export function paisMencionado(texto) {
-  const limpio = normalizar(texto);
+  const limpio = limpiarIdiomas(normalizar(texto));
   if (!limpio) return null;
   const m = PATRON.exec(limpio);
   if (m) return m[2];
-  for (const nombre of NOMBRES_NORMALIZADOS) {
-    if (!nombre.includes(' ')) continue;
+  for (const nombre of NOMBRES_CON_ESPACIO) {
     if (limpio.includes(nombre)) return nombre;
   }
   return null;
@@ -108,4 +228,32 @@ export function paisMencionado(texto) {
 
 export function sinPais(texto) {
   return paisMencionado(texto) === null;
+}
+
+// Quita la frase (o el trozo entre comas) que nombra un lugar y devuelve null
+// si no queda nada útil. Es la misma regla que aplica la web con `sinLugares`.
+export function sinLugaresTexto(texto) {
+  if (texto === null || texto === undefined) return null;
+  const original = String(texto);
+  if (!original.trim()) return null;
+
+  const frases = original.replace(/EE\.\s?UU\.?/g, 'EEUU').split(/(?<=[.!?])\s+/).filter(Boolean);
+  const quedan = frases
+    .map((frase) => {
+      if (paisMencionado(frase) === null) return frase.trim();
+      const fin = (frase.match(/[.!?]+\s*$/) ?? ['.'])[0].trim() || '.';
+      const trozos = frase
+        .replace(/[.!?]+\s*$/, '')
+        .split(/\s*[,;]\s*/)
+        .filter((c) => c && paisMencionado(c) === null);
+      const resto = trozos.join(', ').replace(/^(pero|y|aunque|mientras)\s+/i, '').trim();
+      if (!resto) return '';
+      const primera = resto.split(/\s+/)[0];
+      const inicio = frase.trim().startsWith(primera) ? resto : resto.charAt(0).toUpperCase() + resto.slice(1);
+      return resto.split(/\s+/).length >= 4 ? `${inicio}${fin}` : '';
+    })
+    .filter(Boolean);
+
+  const resultado = quedan.join(' ').replace(/\s+/g, ' ').trim();
+  return resultado || null;
 }

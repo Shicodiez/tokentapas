@@ -32,6 +32,7 @@ import {
   registrarCerrada,
   registrarOk,
   resetearCierre,
+  resolverNombre,
 } from './lib/estado.mjs';
 import { proponerHerramienta } from './lib/propuesta.mjs';
 import {
@@ -558,9 +559,23 @@ async function main() {
       continue;
     }
 
+    // Un cambio de nombre de Wikidata no se aplica hasta que se repita al día
+    // siguiente. Las altas nuevas no pasan por aquí: no hay nombre anterior.
+    const decisionNombre = item.tipo === 'alta'
+      ? { nombre: wiki.nombre ?? item.nombre, cambio: false, confirmado: false, fechas: [] }
+      : resolverNombre(estado, {
+          dominio: item.dominio,
+          nombreActual: item.existente?.nombre ?? item.nombre,
+          nombreWikidata: wiki.nombre,
+          fecha: hoy,
+        });
+    const wikiParaFicha = decisionNombre.nombre === wiki.nombre
+      ? wiki
+      : { ...wiki, nombre: decisionNombre.nombre };
+
     registrarOk(estado, {
       dominio: item.dominio,
-      nombre: item.nombre,
+      nombre: decisionNombre.confirmado ? decisionNombre.nombre : item.nombre,
       url: item.url,
       tema: item.tema,
       fuente: wiki.fuente,
@@ -601,7 +616,7 @@ async function main() {
 
     const resultado = await proponerHerramienta({
       candidato,
-      wikidata: wiki,
+      wikidata: wikiParaFicha,
       temas: actual.map((t) => ({ slug: t.slug, nombre: t.nombre })),
       hoy,
       existente: item.existente ?? null,
@@ -669,7 +684,9 @@ async function main() {
       // se usa y no debe quedar una cita vieja.
       if (resultado.herramienta.wikidata) delete nueva.cita;
       propuesta = ponerHerramienta(propuesta, resultado.tema ?? item.tema, nueva);
-      const cambioNombre = resultado.cambio_nombre ?? null;
+      const cambioNombre = resultado.cambio_nombre
+        ? { ...resultado.cambio_nombre, fechas: decisionNombre.fechas ?? [] }
+        : null;
       if (item.existente && (item.existente.frase !== nueva.frase || cambioNombre)) {
         registro.cambios.push({
           dominio: item.dominio,

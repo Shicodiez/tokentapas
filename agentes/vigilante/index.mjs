@@ -16,6 +16,7 @@ import {
 } from './lib/comun.mjs';
 import { motivosDePago } from '../comun/sin-pago.mjs';
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
+import { avisosDePasosPublicador } from './lib/publicador.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -293,6 +294,10 @@ async function main() {
       : `Se han publicado ${publicadosHoy.length} novedades hoy.`;
     avisos.push(aviso('info', texto, 'publicador', 'novedad'));
   }
+
+  // Cada paso del Publicador tiene que correr todos los días. Si falta uno,
+  // GitHub se ha saltado los siguientes y hay que mirarlo.
+  avisos.push(...(await avisosDePasosPublicador({ raiz: RAIZ, hoy })));
 
   const redactor = registros.get('redactor');
   const trucosHoy = redactor?.fecha_dia === hoy && Array.isArray(redactor?.trucos?.publicados) ? redactor.trucos.publicados : [];
