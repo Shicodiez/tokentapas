@@ -4,6 +4,9 @@
 // (incluida la automatización y la IA) y por qué existe la web. Todo lo que pone aquí tiene que ser
 // verdad: si cambia cómo trabajan los agentes, hay que cambiar esta página.
 import Base from '../layouts/Base.astro';
+import { titular } from '../lib/titular';
+// Sergio, 9 dic 2026: firma con su nombre completo (sale de la variable TITULAR_NOMBRE de Cloudflare, nunca del código).
+const responsable = titular.nombre;
 const pasos = [
   { n: '1', titulo: 'Recogemos datos públicos', texto: 'Cada mañana, unos programas descargan los datos de las fuentes que citamos: rankings públicos (LMArena, Epoch AI, OpenRouter), fichas de modelos (models.dev), los canales RSS oficiales de cada compañía y sus lanzamientos en GitHub. Solo usamos los canales que esas fuentes ofrecen para ello y respetamos sus condiciones de uso.' },
   { n: '2', titulo: 'Comprobamos que cuadran', texto: 'Otro programa revisa que cada dato coincide con su fuente y que su licencia nos deja usarlo. Si algo no se puede comprobar, la web pone «por confirmar» en vez de inventar.' },
@@ -17,7 +20,7 @@ const pasos = [
   titulo="Quiénes somos y cómo hacemos TokenTapas"
   descripcion="Quién hace TokenTapas, por qué existe y cómo se hace cada página: de dónde salen los datos, qué hace el código, qué escribe la IA y cómo se revisa antes de publicar."
   migas={[{ nombre: 'Cómo lo hacemos', url: '/como-lo-hacemos/' }]}
-  datos={{ '@type': 'AboutPage', name: 'Quiénes somos y cómo hacemos TokenTapas', inLanguage: 'es', about: { '@type': 'Organization', name: 'TokenTapas', url: 'https://tokentapas.com/' } }}
+  datos={{ '@type': 'AboutPage', name: 'Quiénes somos y cómo hacemos TokenTapas', inLanguage: 'es', about: { '@type': 'Organization', name: 'TokenTapas', url: 'https://tokentapas.com/', ...(responsable ? { founder: { '@type': 'Person', name: responsable } } : {}) } }}
 >
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
@@ -32,7 +35,9 @@ const pasos = [
     <article class="racion ancha" id="quienes">
       <span class="rotulo">Quiénes somos</span>
       <h2>Un proyecto pequeño e independiente</h2>
-      <p>TokenTapas es un proyecto personal. Lo lleva una sola persona con la ayuda de programas automáticos y de inteligencia artificial. Sus datos están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>
+      {responsable
+        ? <p>TokenTapas es un proyecto personal de <strong>{responsable}</strong>, que lo lleva con la ayuda de programas automáticos y de inteligencia artificial y responde de lo que se publica. Sus datos de contacto están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>
+        : <p>TokenTapas es un proyecto personal. Lo lleva una sola persona con la ayuda de programas automáticos y de inteligencia artificial. Sus datos están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>}
       <p>No trabajamos para ninguna de las empresas que salen en la web, nadie nos paga por hablar de una IA y no vendemos nada.</p>
     </article>
 
