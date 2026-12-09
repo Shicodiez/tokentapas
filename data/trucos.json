@@ -1,5 +1,36 @@
 [
   {
+    "fecha": "2026-12-09",
+    "titulo": "Crea tu propio asistente con Qwen-Agent y dale herramientas",
+    "texto": "Qwen-Agent es un marco para montar aplicaciones con modelos Qwen. Con él puedes crear un agente que lea archivos, use herramientas y hasta tenga una interfaz web para chatear con él.",
+    "categoria": "Agentes",
+    "dificultad": "Avanzado",
+    "ia": "qwen",
+    "enlace": "https://github.com/QwenLM/Qwen-Agent",
+    "fuentes": [
+      "https://github.com/QwenLM/Qwen-Agent"
+    ],
+    "pasos": [
+      "Instala el paquete con las opciones que quieras usar, por ejemplo con el intérprete de código y la interfaz gráfica, desde la terminal con pip.",
+      "Prepara el servicio del modelo: o bien configuras la variable de entorno con tu clave de DashScope, o despliegas tu propio servicio compatible con la API de OpenAI.",
+      "En un archivo de Python, importa la clase Assistant y define la configuración del modelo que vas a usar.",
+      "Crea el agente indicando las instrucciones de sistema, la lista de herramientas que puede usar y los archivos que quieres que lea.",
+      "Arranca un bucle de chat que guarde el historial y vaya mostrando las respuestas del agente según llegan.",
+      "Si quieres una interfaz web, importa WebUI y lanza el agente con ella para chatear desde el navegador."
+    ],
+    "necesitas": [
+      "Necesitas saber Python y manejar la terminal para instalar y ejecutar el código.",
+      "Para el intérprete de código, Docker debe estar instalado y en marcha en tu equipo.",
+      "La interfaz gráfica requiere Python 3.10 o superior.",
+      "El intérprete de código no está aislado del todo: úsalo con cuidado."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/QwenLM/Qwen-Agent",
+      "fecha": null
+    }
+  },
+  {
     "fecha": "2026-12-08",
     "titulo": "Habla con Gemini en voz alta y sin escribir con Gemini Live",
     "texto": "Gemini Live te deja mantener una conversación hablada con Gemini, como si fuera una llamada. Puedes interrumpirle, cambiar de tema y pedirle ideas o ensayar algo en voz alta.",

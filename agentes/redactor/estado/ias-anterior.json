@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha": "2026-12-08",
+  "fecha": "2026-12-09",
   "ias": {
     "chatgpt": {
       "datos": {
@@ -12,12 +12,13 @@
         "descripcion": "El asistente de IA más conocido. Sirve para casi todo: escribir, resumir, buscar, crear imágenes y programar.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://chatgpt.com/pricing",
-          "resumen": "El contenido se usa para entrenar los modelos, pero se puede desactivar.",
+          "actualizado": "2026-12-09",
+          "fuente": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "resumen": "ChatGPT usa tus conversaciones para entrenar sus modelos, salvo que lo desactives.",
           "puntos": [
-            "El contenido se usa para entrenar los modelos",
-            "Hay opción para desactivar ese uso"
+            "Por defecto, lo que hablas con ChatGPT sirve para entrenar y mejorar sus modelos",
+            "Puedes desactivarlo en sus controles de datos o en su portal de privacidad («do not train on my content»)",
+            "Al desactivarlo, tus conversaciones nuevas ya no se usan para entrenar"
           ]
         },
         "especialidades": {
@@ -37,7 +38,7 @@
               "id_modelsdev": null,
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -82,7 +83,7 @@
               "id_modelsdev": "anthropic/claude-opus-5-5",
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -127,7 +128,7 @@
               "id_modelsdev": "google/gemini-4-carbon",
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -182,15 +183,15 @@
         "descripcion": "La IA de xAI, la empresa de inteligencia artificial que ahora es de SpaceX. Se puede usar en su propia web y app, y también dentro de X (antes Twitter).",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://x.ai/legal/europe-privacy-policy-addendum",
-          "resumen": "xAI puede usar tus conversaciones y otros datos para entrenar sus modelos, pero en Europa puedes oponerte desde los ajustes. Los datos se procesan principalmente en Estados Unidos y hay reglas específicas para Europa.",
+          "actualizado": "2026-12-09",
+          "fuente": "https://x.ai/legal/faq",
+          "resumen": "Grok puede usar tus conversaciones para entrenar sus modelos, pero lo puedes desactivar en los ajustes.",
           "puntos": [
-            "Se usan datos públicos, tu contenido y tus comentarios para entrenar y mejorar los modelos",
-            "Puedes oponerte al uso de tu información para entrenar modelos en los ajustes",
-            "Los datos se procesan en Estados Unidos, con garantías como cláusulas contractuales tipo",
-            "Puedes pedir acceso, corrección, borrado o portabilidad de tus datos",
-            "Puedes reclamar ante una autoridad de protección de datos"
+            "Puede usar lo que escribes, lo que subes y sus respuestas para entrenar sus modelos",
+            "En la app: Ajustes > Controles de datos > «Improve the model»; en grok.com: Ajustes > Datos > «Improve the model»",
+            "Con el «chat privado» (el icono del fantasma) no se usa para entrenar y se borra en 30 días",
+            "Si lo usas sin iniciar sesión, en algunos sitios no puedes desactivarlo",
+            "Si usas Grok dentro de X, se desactiva desde la ayuda de X"
           ]
         },
         "especialidades": {
@@ -210,7 +211,7 @@
               "id_modelsdev": null,
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -256,7 +257,7 @@
               "id_modelsdev": null,
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -304,7 +305,7 @@
               "id_modelsdev": "mistral/mistral-large-2512",
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -366,7 +367,6 @@
             "Puede usar contenido y comentarios anonimizados para entrenar sus modelos de IA.",
             "Recoge lo que escribes y subes: textos, archivos, imágenes, audio y vídeo.",
             "Recoge datos del dispositivo, registros de uso y cookies.",
-            "El responsable del servicio es una empresa registrada en Singapur (NTH POWER GLOBAL TECH SINGAPORE PTE. LTD.).",
             "Puedes escribir a privacy@qwen.com para preguntas sobre tus datos."
           ]
         },
@@ -387,7 +387,7 @@
               "id_modelsdev": "alibaba/qwen3.8-max",
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }
@@ -434,7 +434,7 @@
               "id_modelsdev": "moonshotai/kimi-k3",
               "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
               "licencia": "CC BY 4.0",
-              "fecha": "2026-12-04"
+              "fecha": "2026-12-08"
             }
           ]
         }

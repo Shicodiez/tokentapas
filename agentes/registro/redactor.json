@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-08T19:05:15.433Z",
-  "fecha_dia": "2026-12-08",
+  "fecha": "2026-12-09T05:12:14.901Z",
+  "fecha_dia": "2026-12-09",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -181,61 +181,138 @@
   "candidatos": 7,
   "borradores": [
     {
-      "archivo": "2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes.md",
-      "archivo_citas": "2026-12-08-gemini-estrena-nano-banana-3-para-crear-y-editar-imagenes.json",
-      "titulo": "Gemini estrena Nano Banana 3 para crear y editar imágenes",
-      "ia": "gemini",
-      "nombre": "Gemini",
-      "tipo": "modelo-nuevo",
-      "fuentes": [
-        "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true
-    },
-    {
-      "archivo": "2026-12-08-nano-banana-3-llega-a-google-flow-con-un-editor-de-imagenes.md",
-      "archivo_citas": "2026-12-08-nano-banana-3-llega-a-google-flow-con-un-editor-de-imagenes.json",
-      "titulo": "Nano Banana 3 llega a Google Flow con un editor de imágenes",
+      "archivo": "2026-12-09-nano-banana-3-edicion-de-imagenes-mas-precisa-y-con-fondos.md",
+      "archivo_citas": "2026-12-09-nano-banana-3-edicion-de-imagenes-mas-precisa-y-con-fondos.json",
+      "titulo": "Nano Banana 3: edición de imágenes más precisa y con fondos transparentes",
       "ia": "gemini",
       "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
       ],
       "citas": 4,
       "cifras_en_citas": true
     },
     {
-      "archivo": "2026-12-08-google-lleva-nano-banana-3-a-las-busquedas-para-crear-y.md",
-      "archivo_citas": "2026-12-08-google-lleva-nano-banana-3-a-las-busquedas-para-crear-y.json",
-      "titulo": "Google lleva Nano Banana 3 a las búsquedas para crear y editar imágenes",
+      "archivo": "2026-12-09-nano-banana-3-llega-a-google-pics-con-edicion-por-capas.md",
+      "archivo_citas": "2026-12-09-nano-banana-3-llega-a-google-pics-con-edicion-por-capas.json",
+      "titulo": "Nano Banana 3 llega a Google Pics con edición por capas",
       "ia": "gemini",
       "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+        "https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/"
       ],
-      "citas": 3,
+      "citas": 2,
       "cifras_en_citas": true
     }
   ],
-  "descartados": [],
+  "descartados": [
+    {
+      "ia": "gemini",
+      "titulo": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
+      "origen": "rss",
+      "tipo": "modelo-nuevo",
+      "motivo": "ya se había usado antes"
+    },
+    {
+      "ia": "gemini",
+      "titulo": "Bringing Nano Banana 3 to Google Flow",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
+    },
+    {
+      "ia": "gemini",
+      "titulo": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
+    },
+    {
+      "ia": "copilot",
+      "titulo": "AI safety can’t wait—We need bold action now to protect the public",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "La fuente es un artículo de opinión sobre seguridad y regulación de la IA, sin una función nueva concreta de Copilot que contar sin hablar de planes o precios."
+    },
+    {
+      "ia": "gemini",
+      "titulo": "Pomelli can now turn your photos and video clips into short promo videos.",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
+    }
+  ],
   "trucos": {
-    "publicados": [],
+    "publicados": [
+      {
+        "fecha": "2026-12-09",
+        "titulo": "Crea tu propio asistente con Qwen-Agent y dale herramientas",
+        "texto": "Qwen-Agent es un marco para montar aplicaciones con modelos Qwen. Con él puedes crear un agente que lea archivos, use herramientas y hasta tenga una interfaz web para chatear con él.",
+        "categoria": "Agentes",
+        "dificultad": "Avanzado",
+        "ia": "qwen",
+        "nombre": "Qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "cita": "Qwen-Agent is a framework for developing LLM applications based on the instruction following, tool usage, planning, and memory capabilities of Qwen.",
+        "archivo": "data/trucos.json"
+      }
+    ],
     "descartados": [],
     "ideas": {
-      "hacker_news": 0,
-      "paginas": 0,
-      "repos": 0,
-      "ejemplos_hn": []
+      "hacker_news": 10,
+      "paginas": 11,
+      "repos": 9,
+      "ejemplos_hn": [
+        {
+          "ia": "chatgpt",
+          "titulo": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+          "puntos": 284
+        },
+        {
+          "ia": "chatgpt",
+          "titulo": "Dutch company sues OpenAI for 155M euros and wants its data out of ChatGPT",
+          "puntos": 48
+        },
+        {
+          "ia": "claude",
+          "titulo": "Claude refuses to share information on Dario Amodei's wife",
+          "puntos": 165
+        },
+        {
+          "ia": "claude",
+          "titulo": "Claude Coke: Would Al agents buy cocaine from the dark web?",
+          "puntos": 134
+        },
+        {
+          "ia": "claude",
+          "titulo": "Anthropic bans cryptography research using Claude",
+          "puntos": 30
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini 4 Live and Gemini 4 Live Translate",
+          "puntos": 134
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Mid-conversation system instructions in the Gemini API",
+          "puntos": 99
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Google Antigravity hits 5M weekly users and resets Gemini quotas",
+          "puntos": 40
+        }
+      ]
     },
     "build": {
-      "ok": null,
+      "ok": true,
       "error": null
     },
     "avisos": [
-      "Ya hay un truco publicado hoy; no se añade otro."
+      "Truco publicado: «Crea tu propio asistente con Qwen-Agent y dale herramientas»."
     ],
     "estado": "ok"
   },
@@ -267,94 +344,40 @@
     "estado": "ok"
   },
   "guias": {
-    "generadas": [],
-    "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "mates-y-deberes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ciencia-e-historia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "programar",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-imagenes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "retocar-fotos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-videos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
-        "motivo": "no han cambiado los resultados"
-      }
-    ]
+    "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
+    ],
+    "omitidas": []
   },
   "avisos": [
     "Ya hay una propuesta de truco de la gente esperando al Revisor o al Publicador.",
     "Ya hay una propuesta de montaje esperando al Revisor o al Publicador.",
     "Ya hay una propuesta de complemento esperando al Revisor o al Publicador.",
-    "Ya hay un truco publicado hoy; no se añade otro."
+    "Truco publicado: «Crea tu propio asistente con Qwen-Agent y dale herramientas»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-08"
+    "fecha": "2026-12-09"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 14,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Crea tu propio asistente con Qwen-Agent y dale herramientas».",
+  "duracion_seg": 19,
   "estado": "ok"
 }
