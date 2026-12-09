@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-08T07:42",
+  "actualizado": "2026-12-09T07:40",
   "herramientas": {
     "ideogram.ai": {
       "nombre": "Ideogram",
@@ -25,77 +25,65 @@
       "nombre": "Leonardo.Ai",
       "url": "https://leonardo.ai",
       "tema": "imagen",
-      "fuente": "https://leonardo.ai",
-      "ultima_comprobacion": "2026-12-05",
-      "ultimo_error": "la fuente respondió 403",
+      "fuente": "https://www.wikidata.org/wiki/Q124157014",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
-      "fallos": [
-        {
-          "fecha": "2026-12-05",
-          "motivo": "la fuente respondió 403",
-          "definitivo": false
-        }
-      ],
+      "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
       "revision_manual": false,
       "motivo_revision_manual": null,
       "racha_cerrada": 0,
       "cerrada_fechas": [],
-      "ultimo_estado_cierre": null,
+      "ultimo_estado_cierre": "abierta",
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "midjourney.com": {
       "nombre": "Midjourney",
       "url": "https://www.midjourney.com",
       "tema": "imagen",
-      "fuente": "https://www.midjourney.com",
-      "ultima_comprobacion": "2026-12-05",
-      "ultimo_error": "robots.txt respondió 403: no se permite leer",
+      "fuente": "https://www.wikidata.org/wiki/Q113070628",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
-      "fallos": [
-        {
-          "fecha": "2026-12-05",
-          "motivo": "robots.txt respondió 403: no se permite leer",
-          "definitivo": false
-        }
-      ],
+      "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
       "revision_manual": false,
       "motivo_revision_manual": null,
       "racha_cerrada": 0,
       "cerrada_fechas": [],
-      "ultimo_estado_cierre": null,
+      "ultimo_estado_cierre": "abierta",
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "runway.com": {
       "nombre": "Runway",
       "url": "https://runway.com",
       "tema": "video",
       "fuente": "https://runway.com",
-      "ultima_comprobacion": "2026-12-07",
+      "ultima_comprobacion": "2026-12-09",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
-      "revision_manual": false,
-      "motivo_revision_manual": null,
+      "revision_manual": true,
+      "motivo_revision_manual": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio",
       "racha_cerrada": 0,
       "cerrada_fechas": [],
       "ultimo_estado_cierre": null,
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "lumalabs.ai": {
       "nombre": "Luma Dream Machine",
       "url": "https://lumalabs.ai",
       "tema": "video",
-      "fuente": "https://lumalabs.ai",
-      "ultima_comprobacion": "2026-12-07",
+      "fuente": "https://www.wikidata.org/wiki/Q133140937",
+      "ultima_comprobacion": "2026-12-09",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
@@ -105,28 +93,28 @@
       "motivo_revision_manual": null,
       "racha_cerrada": 0,
       "cerrada_fechas": [],
-      "ultimo_estado_cierre": null,
+      "ultimo_estado_cierre": "abierta",
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "pika.art": {
       "nombre": "Pika",
       "url": "https://pika.art",
       "tema": "video",
       "fuente": "https://pika.art",
-      "ultima_comprobacion": "2026-12-07",
+      "ultima_comprobacion": "2026-12-09",
       "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
-      "revision_manual": false,
-      "motivo_revision_manual": null,
+      "revision_manual": true,
+      "motivo_revision_manual": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio",
       "racha_cerrada": 0,
       "cerrada_fechas": [],
       "ultimo_estado_cierre": null,
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "suno.com": {
       "nombre": "Suno",
@@ -151,26 +139,20 @@
       "nombre": "Udio",
       "url": "https://www.udio.com",
       "tema": "musica",
-      "fuente": "https://www.udio.com",
-      "ultima_comprobacion": "2026-12-05",
-      "ultimo_error": "la página no trae texto suficiente para comprobar qué hace",
+      "fuente": "https://www.wikidata.org/wiki/Q125475915",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
-      "fallos": [
-        {
-          "fecha": "2026-12-05",
-          "motivo": "la página no trae texto suficiente para comprobar qué hace",
-          "definitivo": false
-        }
-      ],
+      "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
       "revision_manual": false,
       "motivo_revision_manual": null,
       "racha_cerrada": 0,
       "cerrada_fechas": [],
-      "ultimo_estado_cierre": null,
+      "ultimo_estado_cierre": "abierta",
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "elevenlabs.io": {
       "nombre": "ElevenLabs",
@@ -195,59 +177,47 @@
       "nombre": "GitHub Copilot",
       "url": "https://github.com/features/copilot",
       "tema": "programacion",
-      "fuente": "https://github.com/features/copilot",
-      "ultima_comprobacion": "2026-12-05",
-      "ultimo_error": "robots.txt prohíbe /features/copilot",
+      "fuente": "https://www.wikidata.org/wiki/Q107435063",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
-      "fallos": [
-        {
-          "fecha": "2026-12-05",
-          "motivo": "robots.txt prohíbe /features/copilot",
-          "definitivo": false
-        }
-      ],
+      "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
       "revision_manual": false,
       "motivo_revision_manual": null,
       "racha_cerrada": 0,
       "cerrada_fechas": [],
-      "ultimo_estado_cierre": null,
+      "ultimo_estado_cierre": "abierta",
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "lovable.dev": {
       "nombre": "Lovable",
       "url": "https://lovable.dev",
       "tema": "programacion",
-      "fuente": "https://lovable.dev",
-      "ultima_comprobacion": "2026-12-06",
-      "ultimo_error": "la fuente respondió 403",
+      "fuente": "https://www.wikidata.org/wiki/Q135998012",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
-      "fallos": [
-        {
-          "fecha": "2026-12-06",
-          "motivo": "la fuente respondió 403",
-          "definitivo": false
-        }
-      ],
+      "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
       "revision_manual": false,
       "motivo_revision_manual": null,
       "racha_cerrada": 0,
       "cerrada_fechas": [],
-      "ultimo_estado_cierre": null,
+      "ultimo_estado_cierre": "abierta",
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "gamma.app": {
       "nombre": "Gamma",
       "url": "https://gamma.app",
       "tema": "presentaciones",
       "fuente": "https://gamma.app",
-      "ultima_comprobacion": "2026-12-06",
-      "ultimo_error": "la fuente respondió 403",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
       "fallos": [
         {
@@ -258,13 +228,13 @@
       ],
       "intentos_alta": 0,
       "propuesta": false,
-      "revision_manual": false,
-      "motivo_revision_manual": null,
+      "revision_manual": true,
+      "motivo_revision_manual": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio",
       "racha_cerrada": 0,
       "cerrada_fechas": [],
       "ultimo_estado_cierre": null,
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "napkin.ai": {
       "nombre": "Napkin AI",
@@ -289,26 +259,20 @@
       "nombre": "Perplexity",
       "url": "https://www.perplexity.ai",
       "tema": "busqueda",
-      "fuente": "https://www.perplexity.ai",
-      "ultima_comprobacion": "2026-12-06",
-      "ultimo_error": "la página no trae texto suficiente para comprobar qué hace",
+      "fuente": "https://www.wikidata.org/wiki/Q123403392",
+      "ultima_comprobacion": "2026-12-09",
+      "ultimo_error": null,
       "fallos_seguidos": 0,
-      "fallos": [
-        {
-          "fecha": "2026-12-06",
-          "motivo": "la página no trae texto suficiente para comprobar qué hace",
-          "definitivo": false
-        }
-      ],
+      "fallos": [],
       "intentos_alta": 0,
       "propuesta": false,
-      "revision_manual": false,
-      "motivo_revision_manual": null,
+      "revision_manual": true,
+      "motivo_revision_manual": "sin confirmar en Wikidata: Perplexity es un buscador general impulsado por IA, no una herramienta dedicada a una sola temática concreta; encaja en la categoría de chats/buscadores generales que la regla excluye.",
       "racha_cerrada": 0,
       "cerrada_fechas": [],
       "ultimo_estado_cierre": null,
       "retirada": false,
-      "metodo": null
+      "metodo": "wikidata"
     },
     "notebooklm.google.com": {
       "nombre": "NotebookLM",
@@ -430,7 +394,26 @@
       "metodo": null
     }
   },
-  "altas": [],
+  "altas": [
+    {
+      "dominio": "localbakery.co",
+      "nombre": "Local Bakery",
+      "tema": "video",
+      "fecha": "2026-12-09"
+    },
+    {
+      "dominio": "turaen.com",
+      "nombre": "Turaen",
+      "tema": "programacion",
+      "fecha": "2026-12-09"
+    },
+    {
+      "dominio": "opsh.dev",
+      "nombre": "Opsh",
+      "tema": "programacion",
+      "fecha": "2026-12-09"
+    }
+  ],
   "avisos": [
     {
       "nivel": "ojo",
@@ -551,6 +534,26 @@
       "nivel": "ojo",
       "texto": "Despensero: remove.bg: la redirección no está permitida: el dominio no está en la lista blanca (los robots no abren webs de compañías) (canva.com).",
       "fecha": "2026-12-07T18:30"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Runway no está en Wikidata: la revisa Claude a mano.",
+      "fecha": "2026-12-09T07:40"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Pika no está en Wikidata: la revisa Claude a mano.",
+      "fecha": "2026-12-09T07:40"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Gamma no está en Wikidata: la revisa Claude a mano.",
+      "fecha": "2026-12-09T07:40"
+    },
+    {
+      "nivel": "ojo",
+      "texto": "Perplexity no se puede confirmar con Wikidata: la revisa Claude a mano.",
+      "fecha": "2026-12-09T07:40"
     }
   ]
 }
