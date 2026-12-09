@@ -244,9 +244,11 @@ export function etiquetasMezcladas(filas: FilaResultado[]): boolean {
   return new Set(filas.map((f) => f.categoria).filter(Boolean)).size > 1;
 }
 
-// ── «Fuera de la carta» (Sergio, 9 dic 2026): en las tareas de imagen y vídeo, las herramientas
-// especializadas que puntúan alto en LMArena aunque no sean de las 10 de la carta. Se calcula solo
-// al compilar, con data/lmarena.json (lo descargan los agentes cada mañana): se actualiza a diario.
+// ── «Fuera de la carta» (Sergio, 9 dic 2026). Sale en TODAS las guías que tengan alternativas más
+// específicas o mejores que las 10 de la carta: (a) en las tareas de imagen y vídeo (rankings propios
+// de herramientas especializadas), las que van por delante de alguna de la carta; (b) en las demás,
+// las que están en «Por temática» y van por delante de alguna, o cualquiera que iguale o supere a la
+// MEJOR de la carta. Se calcula al compilar con data/lmarena.json (los agentes lo bajan cada mañana).
 import lmarenaData from '../../data/lmarena.json';
 import equivalenciasData from '../../agentes/equivalencias.json';
 export const TAREAS_FUERA_CARTA = ['crear-imagenes', 'retocar-fotos', 'crear-videos'];
@@ -259,9 +261,9 @@ function nombreModelo(m: string): string {
   if (!/\s/.test(s)) s = s.replace(/-/g, ' ');
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
-export interface FueraCarta { modelo: string; organizacion: string; posicion: number; categoria: string; etiqueta: string | null; tematica: string | null }
+export interface FueraCarta { modelo: string; organizacion: string; posicion: number; categoria: string; etiqueta: string | null; tematica: string | null; motivo: 'especializada' | 'mejor' }
+export const esTareaEspecializada = (t: Tarea) => TAREAS_FUERA_CARTA.includes(t.slug);
 export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): FueraCarta[] {
-  if (!TAREAS_FUERA_CARTA.includes(t.slug)) return [];
   const cats = (lmarenaData as any)?.categorias ?? {};
   const mejores = new Map<string, any>();
   for (const clave of t.lmarena ?? []) {
@@ -273,18 +275,21 @@ export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): Fu
       if (!ya || pos < ya.posicion) mejores.set(o, { ...fila, posicion: pos, categoria: clave });
     }
   }
-  // Solo las que van por delante de alguna de la carta (si no, no aportan nada a la comparación).
-  const tope = Math.max(0, ...filasCarta.map((f) => Number(f.posicion) || 0));
+  const posCarta = filasCarta.map((f) => Number(f.posicion)).filter((n) => Number.isFinite(n) && n > 0);
+  const peor = posCarta.length ? Math.max(...posCarta) : 0;
+  const mejor = posCarta.length ? Math.min(...posCarta) : 0;
   const herramientas = tematicas.flatMap((s: any) => (s.herramientas ?? []).map((h: any) => ({ n: normOrg(h.nombre), slug: s.slug })));
+  const especializada = esTareaEspecializada(t);
   return [...mejores.values()]
-    .filter((f) => tope === 0 || f.posicion < tope)
-    .sort((a, b) => a.posicion - b.posicion || Number(b.puntuacion ?? 0) - Number(a.puntuacion ?? 0))
-    .slice(0, max)
     .map((f) => {
       const modelo = nombreModelo(f.modelo);
       const clave = normOrg(f.organizacion);
       const h = herramientas.find((x) => x.n && (normOrg(modelo).startsWith(x.n) || x.n.startsWith(clave)));
-      return { modelo, organizacion: f.organizacion, posicion: f.posicion, categoria: f.categoria,
+      return { modelo, organizacion: f.organizacion, posicion: f.posicion, categoria: f.categoria, puntuacion: f.puntuacion,
         etiqueta: (t.lmarena ?? []).length > 1 ? ETIQUETA_RANKING[f.categoria] ?? null : null, tematica: h?.slug ?? null };
-    });
+    })
+    .filter((f) => peor === 0 || ((especializada || f.tematica) ? f.posicion < peor : f.posicion <= mejor))
+    .sort((a, b) => a.posicion - b.posicion || Number(b.puntuacion ?? 0) - Number(a.puntuacion ?? 0))
+    .slice(0, max)
+    .map(({ puntuacion, ...f }) => ({ ...f, motivo: (especializada || f.tematica ? 'especializada' : 'mejor') as FueraCarta['motivo'] }));
 }
