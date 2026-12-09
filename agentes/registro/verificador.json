@@ -1,8 +1,8 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-08T19:04:28.142Z",
-  "fecha_dia": "2026-12-08",
+  "fecha": "2026-12-09T05:11:24.833Z",
+  "fecha_dia": "2026-12-09",
   "modo": "programado (tras el Explorador)",
   "estado": "ok",
   "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
@@ -11,7 +11,7 @@
       "estado": "ok",
       "publicado": true,
       "categorias": 30,
-      "fecha_datos": "2026-12-04"
+      "fecha_datos": "2026-12-08"
     },
     "epoch": {
       "estado": "ok",
@@ -23,12 +23,12 @@
       "estado": "ok",
       "publicado": true,
       "modelos": 50,
-      "fecha": "2026-12-07"
+      "fecha": "2026-12-08"
     },
     "modelsdev": {
       "estado": "ok",
       "publicado": true,
-      "modelos": 22
+      "modelos": 24
     }
   },
   "apps": [
@@ -123,9 +123,9 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-08T20:04",
+      "fecha": "2026-12-09T06:11",
       "nivel": "info",
-      "texto": "LMArena cambió 1 de 4738 filas mientras se comprobaba; se publica la descarga nueva.",
+      "texto": "LMArena cambió 1 de 4741 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
       "tipo": "fuente",
       "confirmado": false,
@@ -133,7 +133,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-08T20:04",
+      "fecha": "2026-12-09T06:11",
       "nivel": "info",
       "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "chatgpt",
@@ -143,7 +143,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-08T20:04",
+      "fecha": "2026-12-09T06:11",
       "nivel": "info",
       "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
@@ -153,7 +153,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-08T20:04",
+      "fecha": "2026-12-09T06:11",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -163,5 +163,5 @@
       "cita": null
     }
   ],
-  "duracion_seg": 4
+  "duracion_seg": 5
 }
