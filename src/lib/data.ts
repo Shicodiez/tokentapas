@@ -11,7 +11,8 @@ export interface IA {
 export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_modelsdev?: string | null; fuente?: string | null; nota?: string | null; fecha?: string | null }
 export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; alta?: string; comprobado?: string }
 export interface Tematica { slug: string; nombre: string; emoji: string; herramientas: Herramienta[] }
-export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any }
+// indexar (9 dic 2026, filtro de calidad para Google): lo pone el agente. false = se ve en la web pero lleva noindex y no va al sitemap. Si falta, cuenta como true.
+export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any; indexar: boolean }
 
 const iaFiles = import.meta.glob<IA>('../../data/ias/*.json', { eager: true, import: 'default' });
 export const ias: IA[] = Object.values(iaFiles).sort((a, b) => a.orden - b.orden);
@@ -23,7 +24,7 @@ export const tapaDelDia: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 
 // Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
 // Cada truco tiene su página interna /trucos/<slug>/ con el «cómo se hace» (pasos y lo que necesitas).
-export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[] }
+export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[]; indexar?: boolean }
 export const slugDe = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 const textos = (x: unknown) => (Array.isArray(x) ? x.filter((p) => typeof p === 'string' && p.trim()).map((p) => p.trim()) : []);
@@ -58,6 +59,7 @@ export const novedades: Novedad[] = Object.entries(mdFiles)
     slug: path.split('/').pop()!.replace(/\.md$/, ''),
     titulo: m.frontmatter.titulo, fecha: m.frontmatter.fecha, resumen: m.frontmatter.resumen,
     ia: m.frontmatter.ia, tipo: tipoDe(m.frontmatter.tipo, path), fuentes: m.frontmatter.fuentes ?? [], Content: m.Content,
+    indexar: m.frontmatter.indexar !== false,
     texto: typeof m.rawContent === 'function' ? m.rawContent() : '',
   }))
   .filter((n) => n.tipo !== null && !novedadConPago(n.titulo, n.resumen, n.texto))

@@ -2,7 +2,7 @@ import { ias, novedades, tareas, trucos } from '../lib/data';
 import { leccionesListas } from '../lib/escuela';
 export async function GET({ site }: { site: URL }) {
   const rutas = ['/', '/que-ia-uso/', ...tareas.map((t) => `/que-ia-uso/${t.slug}/`), '/escuela/', ...leccionesListas.map((l) => `/escuela/${l.slug}/`), '/ias/', '/novedades/', '/tematicas/', '/lo-que-se-cuece/', '/fuentes/', '/como-lo-hacemos/',
-    ...ias.map((i) => `/ia/${i.slug}/`), ...novedades.map((n) => `/novedades/${n.slug}/`), '/trucos/', ...trucos.map((t) => `/trucos/${t.slug}/`)];
+    ...ias.map((i) => `/ia/${i.slug}/`), ...novedades.filter((n) => n.indexar !== false).map((n) => `/novedades/${n.slug}/`), '/trucos/', ...trucos.filter((t) => t.indexar !== false).map((t) => `/trucos/${t.slug}/`)];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `  <url><loc>${new URL(r, site).href}</loc></url>`).join('\n')}\n</urlset>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml' } });
 }
