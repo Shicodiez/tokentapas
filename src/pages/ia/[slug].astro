@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
-import { ias, novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, type IA } from '../../lib/data';
+import { ias, novedadesEnLista as novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
 }

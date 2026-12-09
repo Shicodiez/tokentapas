@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PizarraResultados from '../components/PizarraResultados.astro';
 import AvisoIA from '../components/AvisoIA.astro';
-import { novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, iaPorSlug, portada } from '../lib/data';
-const ultimas = novedades.slice(0, 5);
+import { novedadesEnLista as novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, iaPorSlug, portada } from '../lib/data';
+// La tapa del día ya sale al lado: no se repite en «Se comenta en la barra».
+const ultimas = novedades.filter((n) => !tapaDelDia || n.titulo !== tapaDelDia.titulo).slice(0, 5);
 // Trucos de la casa: el más reciente grande y 4 más al lado. Solo si hay trucos en data/trucos.json.
 const [trucoDia, ...otrosTrucos] = trucos.slice(0, 5);
 const nombreIA = (s?: string | null) => (s ? iaPorSlug(s)?.nombre : undefined);

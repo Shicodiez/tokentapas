@@ -12,7 +12,7 @@ export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_mod
 export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; alta?: string; comprobado?: string }
 export interface Tematica { slug: string; nombre: string; emoji: string; herramientas: Herramienta[] }
 // indexar (9 dic 2026, filtro de calidad para Google): lo pone el agente. false = se ve en la web pero lleva noindex y no va al sitemap. Si falta, cuenta como true.
-export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any; indexar: boolean }
+export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any; indexar: boolean; juntadaCon?: string | null }
 
 const iaFiles = import.meta.glob<IA>('../../data/ias/*.json', { eager: true, import: 'default' });
 export const ias: IA[] = Object.values(iaFiles).sort((a, b) => a.orden - b.orden);
@@ -20,7 +20,7 @@ export const iaPorSlug = (s: string) => ias.find((i) => i.slug === s);
 
 export interface Tapa { fecha: string; titulo: string; texto: string; enlace?: string | null; fuentes: string[] }
 const tapaFiles = import.meta.glob<Tapa>('../../data/tapa-del-dia.json', { eager: true, import: 'default' });
-export const tapaDelDia: Tapa | null = Object.values(tapaFiles)[0] ?? null;
+const tapaBruta: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 
 // Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
 // Cada truco tiene su página interna /trucos/<slug>/ con el «cómo se hace» (pasos y lo que necesitas).
@@ -60,11 +60,27 @@ export const novedades: Novedad[] = Object.entries(mdFiles)
     titulo: m.frontmatter.titulo, fecha: m.frontmatter.fecha, resumen: m.frontmatter.resumen,
     ia: m.frontmatter.ia, tipo: tipoDe(m.frontmatter.tipo, path), fuentes: m.frontmatter.fuentes ?? [], Content: m.Content,
     indexar: m.frontmatter.indexar !== false,
+    // «repetida: se ha juntado con <slug>»: su noticia ya sale como «Actualización» en la principal.
+    juntadaCon: (String(m.frontmatter.motivo_no_indexar ?? '').match(/se ha juntado con ([a-z0-9-]+)/) ?? [])[1] ?? null,
     texto: typeof m.rawContent === 'function' ? m.rawContent() : '',
   }))
   .filter((n) => n.tipo !== null && !novedadConPago(n.titulo, n.resumen, n.texto))
   .map(({ texto, ...n }) => n as Novedad)
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+
+// Para las listas (portada, /novedades/, fichas): sin las juntadas, que ya salen dentro de la principal.
+// Sus páginas siguen existiendo (con noindex) para no romper enlaces.
+// Tapa del día: si apunta a una novedad juntada, se sirve la principal.
+const normalTapa = (t: unknown) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+export const tapaDelDia: Tapa | null = (() => {
+  if (!tapaBruta) return null;
+  const juntada = novedades.find((n) => n.juntadaCon && normalTapa(n.titulo) === normalTapa((tapaBruta as any).titulo));
+  const principal = juntada ? novedades.find((n) => n.slug === juntada.juntadaCon) : undefined;
+  if (!principal) return tapaBruta;
+  return { ...tapaBruta, titulo: principal.titulo, texto: principal.resumen, enlace: principal.fuentes[0] ?? (tapaBruta as any).enlace, fuentes: principal.fuentes.slice(0, 4) } as Tapa;
+})();
+
+export const novedadesEnLista: Novedad[] = novedades.filter((n) => !n.juntadaCon);
 
 export const fecha = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
