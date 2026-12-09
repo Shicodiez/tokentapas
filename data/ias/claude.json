@@ -7,13 +7,18 @@
   "descripcion": "Asistente de IA muy bueno escribiendo, con documentos largos y programando. Se puede ampliar con Skills y conectores.",
   "verificado": true,
   "privacidad": {
-    "actualizado": "2026-12-01",
-    "fuente": "https://www.anthropic.com/legal/privacy",
-    "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, salvo que lo desactives. Aparece la opción de desactivar el entrenamiento (\"Opt-out\").",
+    "actualizado": "2026-12-09",
+    "fuente": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+    "resumen": "Claude puede usar tus conversaciones para entrenar sus modelos si tienes encendido el ajuste «Model Improvement». Puedes encenderlo o apagarlo cuando quieras en sus ajustes de privacidad.",
     "puntos": [
-      "Usa datos públicos de internet, acuerdos con empresas y datos de usuarios para entrenar modelos",
-      "Puede usar tus entradas y salidas (conversaciones) salvo que desactives esa opción",
-      "Usa cookies y tecnologías similares para gestionar el servicio"
+      "El ajuste se llama «Model Improvement» y está en Settings → Privacy",
+      "Con el ajuste encendido, tus conversaciones nuevas pueden guardarse hasta 5 años, sin tu nombre, para entrenar",
+      "Con el ajuste apagado, no usa tus conversaciones para entrenar (lo que ya se usó en modelos terminados se queda ahí)",
+      "Si borras una conversación, sale del historial al momento, se elimina de sus servidores en 30 días y no se usa para entrenar",
+      "Los chats de incógnito no se usan para entrenar, aunque tengas el ajuste encendido",
+      "Si valoras una respuesta con el pulgar, guarda esa conversación como opinión durante 5 años y puede usarla para entrenar",
+      "Las conversaciones marcadas por saltarse sus normas pueden guardarse hasta 2 años y usarse para mejorar la seguridad, aunque hayas apagado el ajuste",
+      "Su política dice que no vende tus datos personales"
     ]
   },
   "especialidades": {
