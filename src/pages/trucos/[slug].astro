@@ -51,6 +51,13 @@ const otros = trucos.filter((x) => x.slug !== t.slug).slice(0, 4);
           <ul>{t.necesitas.map((n: string) => <li>{n}</li>)}</ul>
         </section>
       )}
+      {t.ojo_con.length > 0 && (
+        <section class="racion ancha" aria-labelledby="t-ojo">
+          <span class="rotulo">Que no te pille</span>
+          <h2 id="t-ojo">Ojo con esto</h2>
+          <ul>{t.ojo_con.map((o: string) => <li>{o}</li>)}</ul>
+        </section>
+      )}
       <section class="racion ancha" aria-labelledby="t-fuentes">
         <span class="rotulo">De dónde sale</span>
         <h2 id="t-fuentes">Fuente oficial</h2>

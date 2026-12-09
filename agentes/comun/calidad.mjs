@@ -10,6 +10,7 @@
 import { contarPalabras, diasEntre, normalizarTexto } from './util.mjs';
 import { quitarMarkdown } from '../redactor/lib/comun.mjs';
 import { productoDeTexto } from '../redactor/lib/repetidas.mjs';
+import { separarActualizaciones } from './actualizaciones-texto.mjs';
 import { motivoEstilo, muletillasEn } from './estilo.mjs';
 
 export const VENTANA_CALIDAD_DIAS = 14;
@@ -67,7 +68,8 @@ export function contarFrases(texto) {
 }
 
 export function seccionesDeNovedad(cuerpo) {
-  const lineas = String(cuerpo ?? '').split(/\r?\n/);
+  const { cuerpo: sinActualizaciones } = separarActualizaciones(cuerpo);
+  const lineas = String(sinActualizaciones ?? '').split(/\r?\n/);
   const secciones = {};
   let actual = null;
   let buffer = [];
@@ -82,7 +84,9 @@ export function seccionesDeNovedad(cuerpo) {
       const nombre = normalizarTexto(m[1]);
       if (nombre === 'que cambia para ti') actual = 'que_cambia';
       else if (nombre === 'como probarlo') actual = 'como_probarlo';
+      else if (nombre === 'lo que no se sabe todavia') actual = 'lo_que_no_se_sabe';
       else if (nombre === 'para quien es') actual = 'para_quien';
+      else if (nombre === 'como encaja con lo que ya habia') actual = 'como_encaja';
       else actual = `desconocida:${m[1]}`;
     } else if (actual) {
       buffer.push(linea);
@@ -120,6 +124,43 @@ export function parecidoCon(texto, otro, largo = 5) {
   return repetidos / a.length;
 }
 
+// Control de repetición interna (9 dic 2026): un reportaje no puede alargarse
+// diciendo lo mismo con otras palabras. Compara los párrafos de la propia pieza
+// por grupos de 5 palabras y avisa si dos se parecen demasiado.
+export function parrafosDePieza(texto) {
+  return String(texto ?? '')
+    .split(/\n{2,}/)
+    .map((p) => quitarMarkdown(p).replace(/\s+/g, ' ').trim())
+    .filter((p) => contarPalabras(p) >= 15);
+}
+
+export function repeticionInterna(texto, { largo = 5, umbral = 0.5 } = {}) {
+  const parrafos = parrafosDePieza(texto);
+  for (let i = 0; i < parrafos.length; i += 1) {
+    for (let j = i + 1; j < parrafos.length; j += 1) {
+      const ratio = parecidoCon(parrafos[i], parrafos[j], largo);
+      if (ratio >= umbral) return { primero: i + 1, segundo: j + 1, ratio: Number(ratio.toFixed(2)) };
+    }
+  }
+  return null;
+}
+
+// Enlaces internos (solo rutas que empiezan por «/»): los usa la sección
+// «Cómo encaja con lo que ya había». Nunca se aceptan enlaces externos.
+export function enlacesInternosEn(texto) {
+  const salida = new Set();
+  const valor = String(texto ?? '');
+  for (const m of valor.matchAll(/\]\((\/[^)\s]+)\)/g)) {
+    const ruta = m[1].split(/[?#]/)[0];
+    if (ruta.startsWith('/')) salida.add(ruta);
+  }
+  for (const m of valor.matchAll(/(?:^|[\s(«"'])(\/[a-z0-9][^\s)»"'.,;]*)/gi)) {
+    const ruta = m[1].split(/[?#]/)[0];
+    if (ruta.startsWith('/') && ruta.length > 1) salida.add(ruta);
+  }
+  return [...salida];
+}
+
 function copiaDeFuente(texto, fuente, minPalabras = 8) {
   const palabras = normalizarTexto(texto).split(' ').filter(Boolean);
   if (palabras.length < minPalabras) return false;
@@ -149,7 +190,7 @@ function camposPropios(tipo, pieza) {
 function palabrasVisibles(tipo, pieza) {
   if (tipo === 'novedad') return contarPalabras(textoVisibleNovedad(pieza));
   const partes = [pieza?.titulo ?? pieza?.nombre, pieza?.texto, pieza?.resumen];
-  if (tipo === 'truco') partes.push(pieza?.para_que_te_sirve, pieza?.pasos, pieza?.necesitas);
+  if (tipo === 'truco') partes.push(pieza?.para_que_te_sirve, pieza?.pasos, pieza?.necesitas, pieza?.ojo_con);
   if (tipo === 'truco-gente') partes.push(pieza?.para_que, pieza?.como_usarlo, pieza?.prompt);
   if (tipo === 'montaje') partes.push(pieza?.que_es, pieza?.por_que_mola, pieza?.idea_para_ti);
   if (tipo === 'complemento') partes.push(pieza?.que_hace, pieza?.para_quien, pieza?.ojo, pieza?.repo);

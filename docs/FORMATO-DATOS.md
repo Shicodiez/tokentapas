@@ -57,6 +57,7 @@ fecha: "2026-12-02"
 resumen: "Una o dos frases que se ven en la portada."
 ia: "gemini"            # opcional: slug de una de las 10 IAs
 tipo: "funcion-nueva"   # obligatorio: uno de los 4 tipos de abajo
+formato: "reportaje"    # las nuevas piezas en formato reportaje lo llevan
 fuentes: ["https://…"]  # obligatorio: al menos una fuente oficial
 ---
 Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias palabras: nunca copiar la noticia).
@@ -68,6 +69,10 @@ Texto de la novedad (3-6 párrafos cortos, explicado fácil, con tus propias pal
 - Fuentes del Redactor: cambios que detectan los robots, blogs y páginas de novedades oficiales de las 10 compañías y su GitHub oficial. Nada de prensa ni repos de terceros. **Máximo 3 novedades al día.**
 - Mientras no existan el Revisor y el Publicador, el Redactor **no escribe en `data/novedades/`**: deja cada novedad, con este mismo formato, en `agentes/borradores/novedades/`.
 - El texto, el título y el resumen pasan por el filtro «sin pago».
+- **Formato reportaje (9 dic 2026).** Las novedades nuevas llevan `formato: "reportaje"` y se escriben como un artículo: una entradilla, 2–4 párrafos de «qué es y qué trae» (aprovechando todo el texto de la fuente, hasta 16.000 caracteres) y estas secciones con títulos exactos: `## Qué cambia para ti`, `## Cómo probarlo`, `## Lo que no se sabe todavía` (opcional), `## Para quién es` y `## Cómo encaja con lo que ya había` (opcional). Objetivo orientativo: 450–800 palabras cuando la fuente dé para ello; si es corta, la pieza sale corta y el filtro de calidad la deja con `indexar: false`. Prohibido alargar con relleno o repitiendo lo mismo.
+- **«Cómo encaja» sale solo de nuestros datos.** El código prepara un bloque `CONTEXTO DE TOKENTAPAS` con novedades anteriores de la misma IA, la guía «¿Qué IA uso?» de la tarea y trucos de la casa relacionados. El texto solo puede usar esos datos y sus enlaces internos (`/novedades/…/`, `/que-ia-uso/…/`, `/trucos/…/`). El Revisor rechaza cifras o enlaces de esa sección que no estén en el contexto.
+- **Ayuda oficial de Google.** Si la novedad es de Gemini u otro producto de Google, el Redactor puede leer como segunda fuente una página de `support.google.com` (el centro de ayuda ya permitido, respetando robots.txt y sin añadir dominios). Para las demás compañías, no.
+- **Rehacer novedades antiguas.** `node agentes/herramientas/rehacer-novedades.mjs [--max=3] [--solo=slug]` reescribe como reportaje las novedades publicadas que no lo son, sin cambiar su fecha ni su slug, releyendo la fuente oficial y pasando por el Revisor y el filtro de calidad. Como mucho 3 intentos al día. Si la fuente ya no está o no da para más, la pieza se deja como está.
 
 ## 3. `data/tematicas.json` — IAs por temática
 Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despensero) y el Publicador escribe el archivo si la web compila:
@@ -412,15 +417,44 @@ El filtro está en `agentes/comun/calidad.mjs` (`evaluarCalidad`). Solo da `inde
 4. Llega a la extensión mínima: novedad ≥ 220 palabras; truco ≥ 180 con los pasos.
 5. La segunda opinión de DeepSeek no ha dicho `aporta: false`.
 
-Las **novedades** llevan en el cuerpo estas tres secciones con títulos exactos:
+Las **novedades** llevan en el cuerpo estas tres secciones obligatorias con títulos exactos:
 `## Qué cambia para ti`, `## Cómo probarlo` y `## Para quién es`.
+Además, el formato reportaje permite dos secciones opcionales: `## Lo que no se sabe todavía` (solo si de verdad falta algo que un lector se preguntaría) y `## Cómo encaja con lo que ya había` (solo con datos del contexto de TokenTapas; sus únicos enlaces son internos).
 En «Cómo probarlo», si la fuente oficial no explica los pasos, se escribe: «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» No se inventan menús.
+El Revisor rechaza una pieza si dos párrafos dicen lo mismo (repetición interna): el motivo es «repite lo mismo para alargar».
 
 Reglas de agrupación:
 - Si un producto ya tiene novedad en los últimos 14 días, no se crea otra: se añade al final `**Actualización del D de mes de AAAA:** qué hay de nuevo` (por ejemplo, «8 de diciembre de 2026») y se suma la fuente al frontmatter.
 - Como mucho **2 novedades indexables al día**. Las demás se publican con `indexar: false`.
 - El Publicador escribe `indexar` y `motivo_no_indexar` en cada pieza.
 - Las piezas con `indexar: false` de los últimos 14 días se listan en `control/calidad-pendiente.json`. Si Sergio pulsa «Vale», se escribe `control/decisiones/calidad-<slug>.json` con `{"decision":"si"}` y el Publicador vuelve a poner `indexar: true`. Es opcional: sin decisión no pasa nada.
+
+## 19. `data/trucos.json` — Trucos de la casa
+Un array con los trucos publicados, del más nuevo al más viejo. Cada truco tiene su página `/trucos/<slug>/`. Fuente: una página de ayuda oficial de la propia IA (o un README oficial de su GitHub cuando la ficha lo permite), siempre respetando robots.txt.
+```json
+[
+  {
+    "fecha": "2026-12-08",
+    "titulo": "Pide a Gemini un gráfico con los datos de tu hoja de cálculo",
+    "texto": "Adjunta una hoja de cálculo y pide un gráfico con tus datos. Luego puedes cambiar el tipo o las etiquetas y actualizarlo.",
+    "para_que_te_sirve": "Te sirve para enseñar tus números sin montar el gráfico a mano. Por ejemplo, cuando presentas las ventas del mes.",
+    "categoria": "Otro",
+    "dificultad": "Fácil",
+    "ia": "gemini",
+    "enlace": "https://support.google.com/gemini/answer/14903178?hl=en",
+    "fuentes": ["https://support.google.com/gemini/answer/14903178?hl=en"],
+    "pasos": ["Abre Gemini y ten la sesión iniciada.", "Adjunta la hoja de cálculo desde la caja de texto.", "Pide el gráfico y ajusta lo que quieras."],
+    "necesitas": ["Tener la sesión iniciada en Gemini."],
+    "ojo_con": ["Hasta 10 archivos por mensaje y de 100 MB cada uno."],
+    "respaldo": { "tipo": "web", "url": "https://support.google.com/gemini/answer/14903178?hl=en", "fecha": null }
+  }
+]
+```
+- `titulo`: 10-100 caracteres. `texto`: 25-320 caracteres y como mucho dos frases. `para_que_te_sirve`: un caso real en 2 o 3 frases. `pasos`: 3-7 pasos concretos. `necesitas`: 0-4 requisitos o avisos.
+- `categoria`: `Skills`, `GPTs`, `Gems`, `GitHub`, `Agentes`, `Proyectos`, `Conectores` u `Otro`. `dificultad`: `Fácil`, `Medio` o `Avanzado`. `ia`: slug de una de las 10 IAs.
+- `ojo_con` (opcional; encargo 9 dic 2026): de 1 a 3 errores típicos o límites **que diga la ayuda oficial**, en castellano sencillo y frases de 10-200 caracteres. Si la ayuda no los dice, se deja como lista vacía (`[]`) o no se pone. El Redactor exige una cita literal de la página para cada aviso; si no puede citarlo, no lo pone.
+- El título, el texto, el «para qué sirve», los pasos y los avisos pasan por el filtro «sin pago», el de países y el de copias.
+- Flujo: Redactor → `data/trucos.json` (con `indexar` y `motivo_no_indexar` del filtro de calidad). Las piezas con `indexar: false` se ven pero llevan `noindex`.
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).

@@ -293,8 +293,9 @@ td.num,th.num{text-align:right}
 .novedad-cuerpo{padding-top:36px}
 .novedad-cuerpo .imagen-novedad{box-shadow:0 0 40px rgba(255,138,42,.2),0 20px 40px rgba(0,0,0,.5)}
 .novedad-cuerpo h2{font-size:1.5rem}
-.novedad-cuerpo h2:is([id="qué-cambia-para-ti"],[id="cómo-probarlo"],[id="para-quién-es"]){font-family:var(--mano);font-weight:700;font-size:1.6rem;color:var(--ambar);margin:34px 0 6px;padding-top:18px;border-top:1px dashed rgba(255,180,94,.35)}
+.novedad-cuerpo h2:is([id="qué-cambia-para-ti"],[id="cómo-probarlo"],[id="lo-que-no-se-sabe-todavía"],[id="para-quién-es"],[id="cómo-encaja-con-lo-que-ya-había"]){font-family:var(--mano);font-weight:700;font-size:1.6rem;color:var(--ambar);margin:34px 0 6px;padding-top:18px;border-top:1px dashed rgba(255,180,94,.35)}
 .novedad-cuerpo h2[id="para-quién-es"]{color:var(--oliva-claro)}
+.novedad-cuerpo h2[id="lo-que-no-se-sabe-todavía"]{color:var(--ambar-claro)}
 .novedad-cuerpo p:has(> strong:first-child){background:var(--mesa);border-left:4px solid var(--cobre);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
 .novedad-cuerpo p:has(> strong:first-child) strong{color:var(--ambar-claro)}
 

@@ -208,6 +208,78 @@ export function erroresPasosYNecesitas(truco) {
   ];
 }
 
+const STOP_OJO = new Set(
+  [
+    'para', 'como', 'con', 'por', 'los', 'las', 'una', 'uno', 'unos', 'unas', 'del', 'que',
+    'puedes', 'puede', 'debes', 'tienes', 'tiene', 'solo', 'mas', 'muy', 'sin', 'sus', 'este',
+    'esta', 'esto', 'estos', 'estas', 'todo', 'toda', 'todos', 'todas', 'cuando', 'donde',
+    'desde', 'sobre', 'entre', 'cuenta', 'version', 'app', 'movil', 'ordenador', 'navegador',
+  ],
+);
+
+function palabrasOjo(texto) {
+  return [
+    ...new Set(
+      normalizarTexto(texto)
+        .split(' ')
+        .filter((p) => p.length >= 5 && !STOP_OJO.has(p)),
+    ),
+  ];
+}
+
+function respaldoDirecto(texto, paginaTexto) {
+  const pagina = new Set(palabrasOjo(paginaTexto));
+  const propias = palabrasOjo(texto);
+  if (propias.length === 0) return true;
+  const comunes = propias.filter((p) => pagina.has(p)).length;
+  return comunes >= Math.min(2, propias.length);
+}
+
+export function erroresOjoCon(valor, paginaTexto, { soloFormato = false } = {}) {
+  const errores = [];
+  if (valor === undefined || valor === null || valor === '') return { errores, ojo: [] };
+  const lista = Array.isArray(valor) ? valor : [valor];
+  if (lista.length > 3) errores.push('ojo_con no puede tener más de 3 avisos');
+  const ojo = [];
+
+  lista.forEach((item, i) => {
+    const pos = `ojo_con[${i}]`;
+    const esObjeto = item && typeof item === 'object' && !Array.isArray(item);
+    const texto = limpiarCampo(esObjeto ? item.texto : item);
+    const cita = esObjeto ? String(item.cita ?? '').replace(/\s+/g, ' ').trim() : '';
+    if (!texto) {
+      errores.push(`${pos} está vacío`);
+      return;
+    }
+    if (texto.length < 10) errores.push(`${pos} es demasiado corto`);
+    if (texto.length > 200) errores.push(`${pos} tiene más de 200 caracteres`);
+    if (/\n/.test(String(esObjeto ? item.texto : item))) errores.push(`${pos} no puede tener saltos de línea`);
+    if (RE_HTML_MARKDOWN.test(texto)) errores.push(`${pos} no puede llevar HTML ni markdown`);
+    if (RE_NUMERADO.test(texto)) errores.push(`${pos} no puede ir numerado ni con viñetas`);
+    if (RE_URL.test(texto)) errores.push(`${pos} no puede llevar enlaces`);
+    const pagos = motivosDePago(texto);
+    if (pagos.length > 0) errores.push(`${pos} habla de dinero o planes («${pagos[0].texto}»)`);
+    const pais = paisMencionado(texto);
+    if (pais) errores.push(`${pos} nombra un país o una región («${pais}»)`);
+
+    if (!soloFormato && cita) {
+      const palabrasCita = contarPalabras(cita);
+      if (palabrasCita < MIN_CITA_PALABRAS) errores.push(`la cita de ${pos} es demasiado corta`);
+      if (palabrasCita > MAX_CITA_PALABRAS) errores.push(`la cita de ${pos} tiene más de ${MAX_CITA_PALABRAS} palabras`);
+      if (/\.{3}|…/.test(cita)) errores.push(`la cita de ${pos} lleva puntos suspensivos`);
+      if (!citaEnTexto(cita, paginaTexto)) errores.push(`la cita de ${pos} no aparece literalmente en la página oficial`);
+      const faltan = [...numeros(texto)].filter((n) => !numeros(cita).has(n) && !numeros(paginaTexto ?? '').has(n));
+      if (faltan.length > 0) errores.push(`${pos} usa cifras que no están en la ayuda oficial: ${faltan.join(', ')}`);
+    } else if (!soloFormato && !respaldoDirecto(texto, paginaTexto)) {
+      errores.push(`${pos} no sale de la ayuda oficial; hay que poder citarlo`);
+    }
+
+    ojo.push(texto);
+  });
+
+  return { errores, ojo };
+}
+
 function dominiosEn(texto) {
   const vistos = new Set();
   for (const m of String(texto ?? '').matchAll(RE_DOMINIO)) {
@@ -350,6 +422,7 @@ export function validarTruco(truco, { hoy, ias, fuentes, nuevo = false } = {}) {
   }
 
   errores.push(...erroresPasosYNecesitas(truco));
+  errores.push(...erroresOjoCon(truco.ojo_con, null, { soloFormato: true }).errores);
 
   return errores;
 }
@@ -440,6 +513,8 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
   if (!dificultad) errores.push(`la dificultad "${salida.dificultad ?? ''}" no es válida`);
 
   errores.push(...erroresPasosYNecesitas({ pasos, necesitas }));
+  const ojoValidado = erroresOjoCon(salida.ojo_con, paginaTexto);
+  errores.push(...ojoValidado.errores);
   const listasDeTexto =
     Array.isArray(pasos) &&
     pasos.every((p) => typeof p === 'string') &&
@@ -480,6 +555,7 @@ export function validarPropuesta({ salida, candidato, paginaTexto, hoy, ias, fue
     fuentes: [candidato.url],
     pasos,
     necesitas,
+    ojo_con: ojoValidado.ojo,
     respaldo: {
       tipo: candidato.origen ?? 'web',
       url: candidato.feed ?? candidato.api ?? candidato.url,
@@ -529,6 +605,11 @@ PASOS Y LO QUE NECESITAS
 PARA QUÉ TE SIRVE
 - Escribe «para_que_te_sirve» con un ejemplo de la vida real, en 2 o 3 frases. Cuenta una situación concreta en la que este truco te ahorra tiempo o te saca de un apuro, sin inventar nada que no diga la página.
 
+OJO CON
+- «ojo_con» es opcional: de 1 a 3 errores típicos o límites que diga la página oficial. Si la página no los dice, devuelve la lista vacía.
+- Cada aviso va como un objeto con «texto» (en castellano sencillo, 10-200 caracteres) y «cita» (un trozo literal de la página oficial, de 4 a 25 palabras, que respalde ese aviso).
+- No inventes límites, errores ni cifras. Si no puedes citar el aviso con palabras exactas de la página, no lo pongas.
+
 ${BLOQUE_ESTILO}
 
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
@@ -540,7 +621,8 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "dificultad": "Fácil|Medio|Avanzado",
   "cita": "fragmento literal de la página",
   "pasos": ["Paso 1 (15-260 caracteres)", "Paso 2", "Paso 3"],
-  "necesitas": ["Requisito o aviso corto (10-200 caracteres)"]
+  "necesitas": ["Requisito o aviso corto (10-200 caracteres)"],
+  "ojo_con": [{"texto": "Error típico o límite en castellano", "cita": "trozo literal de la página"}]
 }
 
 Si la página no da para un truco honesto y bien explicado, responde:

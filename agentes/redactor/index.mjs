@@ -26,6 +26,8 @@ import { ejecutarTrucosGente } from './lib/trucos-gente.mjs';
 import { ejecutarMontajes } from './lib/montajes.mjs';
 import { ejecutarComplementos } from './lib/complementos.mjs';
 import { escribirBorrador, redactarNovedad } from './lib/redactar.mjs';
+import { construirContextoTokenTapas } from './lib/contexto.mjs';
+import { ampliarConAyudaGoogle } from './lib/ayuda-google.mjs';
 import { agregarActualizacion, buscarNovedadDelProducto, reevaluarNovedad } from './lib/actualizaciones.mjs';
 import {
   anadirUsada,
@@ -547,9 +549,42 @@ async function main() {
     intentos += 1;
     console.log(`  → ${candidato.origen} ${candidato.nombre} [${candidato.tipo}] ${candidato.titulo}`);
 
+    // Novedades de Google: si su centro de ayuda ya permitido explica la
+    // función, se lee como segunda fuente (siempre respetando robots.txt).
+    let candidatoRedaccion = candidato;
+    let ayudaGoogle = null;
+    try {
+      const google = await ampliarConAyudaGoogle({
+        candidato,
+        cfg: configDe(fuentes, candidato.slug),
+        abrir: abrirPagina,
+      });
+      candidatoRedaccion = google.candidato;
+      ayudaGoogle = google.ayuda ?? null;
+      if (ayudaGoogle) {
+        console.log(
+          `  ayuda oficial de Google: ${ayudaGoogle.url} «${ayudaGoogle.titulo}» (${ayudaGoogle.motivo}; ${ayudaGoogle.palabras} palabras)`,
+        );
+      }
+    } catch {
+      candidatoRedaccion = candidato;
+      ayudaGoogle = null;
+    }
+
+    let contextoTokenTapas = null;
+    try {
+      contextoTokenTapas = await construirContextoTokenTapas({
+        raiz: RAIZ,
+        candidato: candidatoRedaccion,
+        hoy,
+      });
+    } catch {
+      contextoTokenTapas = null;
+    }
+
     let resultado;
     try {
-      resultado = await redactarNovedad({ candidato, hoy });
+      resultado = await redactarNovedad({ candidato: candidatoRedaccion, hoy, contextoTokenTapas });
     } catch (error) {
       resultado = { ok: false, transitorio: true, motivo: `Error inesperado: ${error.message}` };
     }
@@ -599,14 +634,15 @@ async function main() {
     }
 
     const escrito = await escribirBorrador({
-      candidato,
+      candidato: candidatoRedaccion,
       resultado,
       hoy,
       dir: DIR_BORRADORES,
+      contextoTokenTapas,
     });
 
     borradoresHoy += 1;
-    anadirUsada(usadas, { candidato, resultado, escrito, hoy });
+    anadirUsada(usadas, { candidato: candidatoRedaccion, resultado, escrito, hoy });
     await guardarUsadas(FICHERO_USADAS, usadas);
 
     registro.borradores.push({
@@ -616,9 +652,10 @@ async function main() {
       ia: candidato.slug,
       nombre: candidato.nombre,
       tipo: resultado.tipo,
-      fuentes: candidato.urls,
+      fuentes: candidatoRedaccion.urls,
       citas: resultado.citas.length,
       cifras_en_citas: resultado.comprobacion.cifras_en_citas === true,
+      ayuda_google: ayudaGoogle,
     });
     console.log(`  borrador: ${escrito.archivo}`);
   }

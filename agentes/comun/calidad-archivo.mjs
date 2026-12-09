@@ -135,7 +135,8 @@ export async function leerLista(raiz, archivo, tipo) {
     item,
     titulo: String(item?.titulo ?? item?.nombre ?? ''),
     fecha: item?.fecha ? String(item.fecha) : null,
-    texto: [item?.texto, item?.descripcion, item?.que_es, item?.por_que_mola, item?.idea_para_ti, item?.que_hace, item?.para_quien, item?.ojo]
+    texto: [item?.texto, item?.descripcion, item?.que_es, item?.por_que_mola, item?.idea_para_ti, item?.que_hace, item?.para_quien, item?.ojo, item?.para_que_te_sirve, item?.ojo_con]
+      .flat()
       .filter((t) => typeof t === 'string')
       .join('\n'),
     enlace: item?.enlace ?? item?.repo ?? item?.hilo_hn ?? item?.url_original ?? null,

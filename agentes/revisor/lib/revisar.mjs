@@ -14,6 +14,9 @@ import {
 } from './comun.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
 import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
+import { repeticionInterna } from '../../comun/calidad.mjs';
+import { limpiarEncaje, validarComoEncaja } from '../../comun/encaje.mjs';
+import { separarActualizaciones } from '../../comun/actualizaciones-texto.mjs';
 
 export const TIPOS = ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'];
 
@@ -82,9 +85,12 @@ function contarFrases(texto) {
   return Math.max(1, trozos.length);
 }
 
-// Separa la entrada de la novedad de las tres secciones propias.
+// Separa la entrada de la novedad de las tres secciones propias. Los bloques
+// «**Actualización del …:**» se guardan aparte: son contenido viejo que se
+// conserva al final y no forma parte de las secciones.
 function partirNovedad(cuerpo) {
-  const lineas = String(cuerpo ?? '').split(/\r?\n/);
+  const { cuerpo: sinActualizaciones, actualizaciones } = separarActualizaciones(cuerpo);
+  const lineas = String(sinActualizaciones ?? '').split(/\r?\n/);
   const prosa = [];
   const secciones = {};
   const desconocidas = [];
@@ -101,7 +107,9 @@ function partirNovedad(cuerpo) {
       const nombre = normalizarTexto(m[1]);
       if (nombre === 'que cambia para ti') actual = 'que_cambia';
       else if (nombre === 'como probarlo') actual = 'como_probarlo';
+      else if (nombre === 'lo que no se sabe todavia') actual = 'lo_que_no_se_sabe';
       else if (nombre === 'para quien es') actual = 'para_quien';
+      else if (nombre === 'como encaja con lo que ya habia') actual = 'como_encaja';
       else {
         actual = 'desconocida';
         desconocidas.push(m[1]);
@@ -113,7 +121,7 @@ function partirNovedad(cuerpo) {
     }
   }
   cerrar();
-  return { prosa: prosa.join('\n').trim(), secciones, desconocidas };
+  return { prosa: prosa.join('\n').trim(), secciones, desconocidas, actualizaciones };
 }
 
 function hostsDeIa(fuentesExplorador, fuentesRedactor, ia) {
@@ -241,7 +249,7 @@ export function buscarInstrucciones(texto) {
   return null;
 }
 
-export function validarFormato({ datos, cuerpo, hoy }) {
+export function validarFormato({ datos, cuerpo, hoy, contextoTokenTapas = null }) {
   const errores = [];
   const titulo = typeof datos.titulo === 'string' ? datos.titulo.trim() : '';
   const resumen = typeof datos.resumen === 'string' ? datos.resumen.trim() : '';
@@ -267,7 +275,7 @@ export function validarFormato({ datos, cuerpo, hoy }) {
     if (!esURL(url)) errores.push(`la fuente "${url}" no es una dirección web válida`);
   }
 
-  const { prosa, secciones, desconocidas } = partirNovedad(cuerpo);
+  const { prosa, secciones, desconocidas, actualizaciones } = partirNovedad(cuerpo);
   for (const nombre of desconocidas) errores.push(`la sección «${nombre}» no está permitida`);
   if (/^#\s+|^###+\s+/m.test(cuerpo)) errores.push('el texto no puede llevar títulos de markdown');
   for (const [clave, nombre] of [
@@ -281,8 +289,29 @@ export function validarFormato({ datos, cuerpo, hoy }) {
       continue;
     }
     if (textoSeccion.length < 60) errores.push(`la sección «${nombre}» es demasiado corta`);
+    if (textoSeccion.length > 1400) errores.push(`la sección «${nombre}» es demasiado larga`);
     if (contarFrases(textoSeccion) < 2) errores.push(`la sección «${nombre}» necesita al menos dos frases`);
     if (/(?:https?:\/\/|www\.)/i.test(textoSeccion)) errores.push(`la sección «${nombre}» no puede llevar enlaces`);
+  }
+
+  const loQueNoSeSabe = String(secciones.lo_que_no_se_sabe ?? '').replace(/\s+/g, ' ').trim();
+  if (loQueNoSeSabe) {
+    if (loQueNoSeSabe.length < 60) errores.push('la sección «Lo que no se sabe todavía» es demasiado corta');
+    if (loQueNoSeSabe.length > 1400) errores.push('la sección «Lo que no se sabe todavía» es demasiado larga');
+    if (contarFrases(loQueNoSeSabe) < 2) {
+      errores.push('la sección «Lo que no se sabe todavía» necesita al menos dos frases');
+    }
+    if (/(?:https?:\/\/|www\.)/i.test(loQueNoSeSabe)) {
+      errores.push('la sección «Lo que no se sabe todavía» no puede llevar enlaces');
+    }
+  }
+
+  const comoEncaja = limpiarEncaje(secciones.como_encaja ?? '');
+  if (comoEncaja) {
+    if (comoEncaja.length < 60) errores.push('la sección «Cómo encaja» es demasiado corta');
+    if (comoEncaja.length > 1800) errores.push('la sección «Cómo encaja» es demasiado larga');
+    if (contarFrases(comoEncaja) < 2) errores.push('la sección «Cómo encaja» necesita al menos dos frases');
+    errores.push(...validarComoEncaja(comoEncaja, contextoTokenTapas));
   }
 
   const parrafos = parrafosDe(prosa);
@@ -290,28 +319,68 @@ export function validarFormato({ datos, cuerpo, hoy }) {
   if (parrafos.length > 6) errores.push(`hay ${parrafos.length} párrafos; hacen falta entre 3 y 6`);
   for (const [i, parrafo] of parrafos.entries()) {
     if (parrafo.length < 40) errores.push(`el párrafo ${i + 1} es demasiado corto`);
-    if (parrafo.length > 900) errores.push(`el párrafo ${i + 1} es demasiado largo`);
+    if (parrafo.length > 1400) errores.push(`el párrafo ${i + 1} es demasiado largo`);
     if (/^\s*[-*+]\s/m.test(parrafo)) errores.push(`el párrafo ${i + 1} parece una lista`);
   }
 
-  const texto = [
+  const textoBase = [
     prosa,
     '## Qué cambia para ti',
     secciones.que_cambia ?? '',
     '## Cómo probarlo',
     secciones.como_probarlo ?? '',
+    ...(loQueNoSeSabe ? ['## Lo que no se sabe todavía', loQueNoSeSabe] : []),
     '## Para quién es',
     secciones.para_quien ?? '',
-  ].join('\n\n').trim();
+    ...(comoEncaja ? ['## Cómo encaja con lo que ya había', comoEncaja] : []),
+  ]
+    .join('\n\n')
+    .trim();
+  const texto = [textoBase, ...actualizaciones].join('\n\n').trim();
   const completo = `${titulo}\n${resumen}\n${texto}`;
+  const textoParaCopias = [
+    prosa,
+    secciones.que_cambia ?? '',
+    secciones.como_probarlo ?? '',
+    loQueNoSeSabe,
+    secciones.para_quien ?? '',
+  ].join('\n');
+  const textoParaRepeticion = [
+    prosa,
+    secciones.que_cambia ?? '',
+    secciones.como_probarlo ?? '',
+    loQueNoSeSabe,
+    secciones.para_quien ?? '',
+    comoEncaja,
+  ].join('\n');
+  const completoParaCifras = [
+    titulo,
+    resumen,
+    prosa,
+    secciones.que_cambia ?? '',
+    secciones.como_probarlo ?? '',
+    loQueNoSeSabe,
+    secciones.para_quien ?? '',
+  ].join('\n');
+  const textoParaNegaciones = [
+    prosa,
+    secciones.que_cambia ?? '',
+    secciones.como_probarlo ?? '',
+    secciones.para_quien ?? '',
+  ].join('\n');
   if (texto.length < 350) errores.push('el texto es demasiado corto para una novedad');
-  if (texto.length > 8000) errores.push('el texto es demasiado largo');
+  if (texto.length > 9000) errores.push('el texto es demasiado largo');
   if (/\bEspaña\b/i.test(completo)) errores.push('no se puede usar la palabra "España"');
   if (/(?:https?:\/\/|www\.)/i.test(completo)) errores.push('el texto no puede llevar enlaces');
   if (/!\[|<img\b/i.test(completo)) errores.push('el texto no puede llevar imágenes');
   if (/<\/?[a-z][\s\S]*?>/i.test(completo)) errores.push('el texto no puede llevar HTML');
   const motivoDeEstilo = motivoEstilo(completo);
   if (motivoDeEstilo) errores.push(motivoDeEstilo);
+
+  const repeticion = repeticionInterna(textoParaRepeticion);
+  if (repeticion) {
+    errores.push(`repite lo mismo para alargar (párrafos ${repeticion.primero} y ${repeticion.segundo})`);
+  }
 
   return {
     errores,
@@ -322,10 +391,18 @@ export function validarFormato({ datos, cuerpo, hoy }) {
     ia,
     fuentes,
     parrafos,
-    secciones,
+    secciones: {
+      ...secciones,
+      lo_que_no_se_sabe: loQueNoSeSabe,
+      como_encaja: comoEncaja,
+    },
+    actualizaciones,
     texto,
     textoPlano: prosa,
+    textoParaCopias,
     completo,
+    completoParaCifras,
+    textoParaNegaciones,
   };
 }
 
@@ -498,7 +575,7 @@ export async function revisarFuentesYTexto({
   }
 
   const textoCitas = citas.map((c) => c.cita).join('\n');
-  const numerosTexto = numeros(formato.completo);
+  const numerosTexto = numeros(formato.completoParaCifras ?? formato.completo);
   const numerosCitas = numeros(textoCitas);
   const faltan = [...numerosTexto].filter((n) => !numerosCitas.has(n));
   if (faltan.length > 0) {
@@ -512,12 +589,14 @@ export async function revisarFuentesYTexto({
   }
 
   const negaciones = /\b(la única|el único|no hay otros|no hay otras|no se ha anunciado|ningún otro|ninguna otra|nada más)\b/i;
-  if (negaciones.test(formato.texto) && !negaciones.test(textoCitas)) {
+  const textoNegaciones = formato.textoParaNegaciones ?? formato.texto;
+  if (negaciones.test(textoNegaciones) && !negaciones.test(textoCitas)) {
     errores.push('no puedes afirmar que no hay otros cambios si la fuente no lo dice');
   }
 
+  const textoParaCopias = formato.textoParaCopias ?? formato.texto;
   for (const texto of textos.values()) {
-    if (hayCopias(formato.texto, texto, 8)) {
+    if (hayCopias(textoParaCopias, texto, 8)) {
       errores.push('el texto copia un trozo de la fuente; hay que escribirlo con otras palabras');
       break;
     }
@@ -535,7 +614,7 @@ export async function revisarFuentesYTexto({
     }
   }
   for (const cita of citas) {
-    if (contarPalabras(cita.cita) >= 6 && normalizarTexto(formato.texto).includes(normalizarTexto(cita.cita))) {
+    if (contarPalabras(cita.cita) >= 6 && normalizarTexto(textoParaCopias).includes(normalizarTexto(cita.cita))) {
       errores.push('hay una cita literal metida dentro del texto de la novedad');
       break;
     }
@@ -621,7 +700,12 @@ export async function revisarBorrador({
   iasValidas = null,
 }) {
   const { datos, cuerpo, errores: erroresParseo } = parsearBorrador(crudo);
-  const formato = validarFormato({ datos, cuerpo, hoy });
+  const formato = validarFormato({
+    datos,
+    cuerpo,
+    hoy,
+    contextoTokenTapas: citasJson?.contexto_tokentapas ?? null,
+  });
   const errores = [...erroresParseo, ...formato.errores];
   if (Array.isArray(iasValidas) && formato.ia && !iasValidas.includes(formato.ia)) {
     errores.push(`la IA "${formato.ia}" no es una de las fichas de la web`);
