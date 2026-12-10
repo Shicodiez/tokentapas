@@ -47,7 +47,7 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
       <div class="portada-texto">
         <p class="antetitulo">Bar de IAs · abierto cada día</p>
         <h1>La IA,<br />en <span class="brillo mano">raciones</span><br />pequeñas.</h1>
-        <p class="entradilla">Cada mañana miramos qué IA va mejor para cada cosa y para qué sirve cada una. Con datos públicos, corto, claro y sin humo.</p>
+        <p class="entradilla">Cada mañana repasamos los rankings públicos y te contamos qué IA va mejor para lo que quieres hacer. Sin humo: si un dato no está comprobado, te lo decimos.</p>
         <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a> <a class="boton secundario" href="/ias/">Ver la carta entera</a></p>
       </div>
       <div class="portada-pizarra">
@@ -109,6 +109,7 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
 
   <section class="envoltorio bloque-portada" aria-labelledby="t-tem">
     <h2 id="t-tem">¿Te apetece algo concreto?</h2>
+    <p class="sub-seccion">Herramientas hechas para una sola cosa. Elige qué te apetece y te sacamos lo que hay en la barra.</p>
     <ul class="placas">
       {tematicas.map((t, i) => <li><a class={`placa p${i % 4}`} href={`/tematicas/#${t.slug}`}>{t.nombre}</a></li>)}
     </ul>
