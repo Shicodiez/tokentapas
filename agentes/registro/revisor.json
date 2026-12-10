@@ -1,83 +1,71 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-10T05:13:45.318Z",
+  "fecha": "2026-12-10T12:10:26.080Z",
   "fecha_dia": "2026-12-10",
   "modo": "programado (tras el Redactor)",
-  "revisados": [
-    {
-      "archivo": "2026-12-10-gemini-agente-una-caja-para-preguntar-trabajar-y-programar.md",
-      "titulo": "Gemini agente: una caja para preguntar, trabajar y programar",
-      "ia": "gemini",
-      "fuente": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-      "estado": "rechazado",
-      "motivos": [
-        "segunda opinión: Es un producto para cuentas de empresa y el texto no explica cómo acceder ni qué cambia de verdad: solo reformula el titular oficial. Un principiante se queda sin saber si puede usarlo."
-      ],
-      "instrucciones": null,
-      "segunda_opinion": "rechaza"
-    }
-  ],
+  "revisados": [],
   "aprobados": 0,
-  "rechazados": 1,
-  "guias_revisadas": 18,
-  "guias_aprobadas": 18,
+  "rechazados": 0,
+  "guias_revisadas": 0,
+  "guias_aprobadas": 0,
   "guias_rechazadas": 0,
   "tematicas": {
-    "estado": "rechazado",
+    "estado": "parcial",
     "saltado": false,
     "motivos": [
-      "busqueda[2]: la frase tiene que ser una sola frase",
-      "la puesta al día de napkin.ai no viene explicada en el detalle",
-      "leonardo.ai: el cambio de nombre de Wikidata no se ha repetido dos días seguidos",
-      "runway.com: falta la cita literal de qué hace la herramienta",
-      "lumalabs.ai: el cambio de nombre de Wikidata no se ha repetido dos días seguidos",
-      "pika.art: falta la cita literal de qué hace la herramienta",
-      "gamma.app: falta la cita literal de qué hace la herramienta",
-      "notebooklm.google.com: el cambio de nombre de Wikidata no se ha repetido dos días seguidos",
-      "notebooklm.google.com: falta la cita literal de qué hace la herramienta",
-      "elicit.com: falta la cita literal de qué hace la herramienta"
+      "ideogram.ai: el cambio quita una cita literal que ya estaba",
+      "ideogram.ai: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "leonardo.ai: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "midjourney.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "lumalabs.ai: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "suno.com: el cambio quita una cita literal que ya estaba",
+      "suno.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "udio.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "github.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "lovable.dev: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "deepl.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
+      "remove.bg: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
     ],
     "comprobacion": {
       "citas_comprobadas": 0,
-      "fichas_wikidata": 6,
+      "fichas_wikidata": 0,
       "aprobadas_sergio": 3,
       "altas": 3,
       "bajas": 0,
-      "cambios": 11,
-      "actualizaciones": 1,
-      "max_altas_dia": 3
-    }
+      "cambios": 10,
+      "actualizaciones": 0,
+      "max_altas_dia": 3,
+      "aprobadas": 3,
+      "rechazadas": 10
+    },
+    "aprobadas": {
+      "altas": [
+        "localbakery.co",
+        "turaen.com",
+        "opsh.dev"
+      ],
+      "bajas": [],
+      "cambios": [],
+      "actualizaciones": []
+    },
+    "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "licencia": true,
-      "original_en_csv": true,
-      "sin_descarte": true,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
-    }
+    "comprobacion": null
   },
   "montajes": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "hilo": true,
-      "mismo_titulo": true,
-      "repo": null,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
-    }
+    "comprobacion": null
   },
   "complementos": {
     "estado": "rechazado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [
       "segunda opinión: La ficha inventa telemetría y una variable AGENT_FLOW_TELEMETRY que no aparecen en el README."
     ],
@@ -92,11 +80,11 @@
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 1,
-    "rechazos": 1,
+    "disponibles": 0,
+    "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: rechazado.",
+  "resumen": "No había borradores nuevos que revisar. Por temática: parcial.",
   "estado": "ok",
-  "duracion_seg": 8
+  "duracion_seg": 1
 }

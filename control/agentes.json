@@ -676,20 +676,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-10T06:13",
-    "proxima": "2026-12-10T07:00",
-    "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: rechazado.",
+    "ultima": "2026-12-10T13:10",
+    "proxima": "2026-12-11T07:00",
+    "resumen": "No había borradores nuevos que revisar. Por temática: parcial.",
     "avisos": [
-      {
-        "fecha": "2026-12-01T09:22",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «ChatGPT muestra cuatro planes: Gratis, Go, Plus y Pro».",
-        "slug": "chatgpt",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://chatgpt.com/pricing",
-        "cita": null
-      },
       {
         "fecha": "2026-12-01T09:22",
         "nivel": "info",
@@ -971,13 +961,23 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-10T06:13",
+        "fecha": "2026-12-10T13:10",
         "nivel": "ojo",
         "texto": "Revisor: rechazado el complemento: segunda opinión: La ficha inventa telemetría y una variable AGENT_FLOW_TELEMETRY que no aparecen en el README.",
         "slug": null,
         "tipo": "complementos",
         "confirmado": true,
         "fuente": "https://github.com/patoles/agent-flow",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-10T13:10",
+        "nivel": "info",
+        "texto": "Revisor: aprobada en parte la propuesta de «Por temática» (3 herramientas aprobadas y 10 rechazadas). Lo rechazado se queda como estaba.",
+        "slug": null,
+        "tipo": "tematicas",
+        "confirmado": true,
+        "fuente": null,
         "cita": null
       }
     ]
