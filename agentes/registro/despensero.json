@@ -1,13 +1,13 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-09T06:40:42.024Z",
-  "fecha_dia": "2026-12-09",
+  "fecha": "2026-12-10T06:40:41.860Z",
+  "fecha_dia": "2026-12-10",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 8,
+    "candidatos": 6,
     "propuestas": 0,
-    "descartes": 16,
+    "descartes": 18,
     "fuentes": [
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
@@ -38,16 +38,6 @@
       "motivo": null
     },
     {
-      "nombre": "Runway",
-      "titulo": "Runway",
-      "url": "https://runway.com",
-      "pagina_url": "https://runway.com",
-      "tema": "video",
-      "tipo": "rellenar",
-      "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
-    },
-    {
       "nombre": "Luma Dream Machine",
       "titulo": "Luma Dream Machine",
       "url": "https://lumalabs.ai",
@@ -56,16 +46,6 @@
       "tipo": "rellenar",
       "ok": true,
       "motivo": null
-    },
-    {
-      "nombre": "Pika",
-      "titulo": "Pika",
-      "url": "https://pika.art",
-      "pagina_url": "https://pika.art",
-      "tema": "video",
-      "tipo": "rellenar",
-      "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
       "nombre": "Udio",
@@ -98,24 +78,44 @@
       "motivo": null
     },
     {
-      "nombre": "Gamma",
-      "titulo": "Gamma",
-      "url": "https://gamma.app",
-      "pagina_url": "https://gamma.app",
-      "tema": "presentaciones",
+      "nombre": "DeepL",
+      "titulo": "DeepL",
+      "url": "https://www.deepl.com",
+      "pagina_url": "https://www.deepl.com",
+      "tema": "otras",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
+      "ok": true,
+      "motivo": null
     },
     {
-      "nombre": "Perplexity",
-      "titulo": "Perplexity",
-      "url": "https://www.perplexity.ai",
-      "pagina_url": "https://www.perplexity.ai",
-      "tema": "busqueda",
+      "nombre": "remove.bg",
+      "titulo": "remove.bg",
+      "url": "https://www.remove.bg",
+      "pagina_url": "https://www.remove.bg",
+      "tema": "otras",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Perplexity es un buscador general impulsado por IA, no una herramienta dedicada a una sola temática concreta; encaja en la categoría de chats/buscadores generales que la regla excluye."
+      "ok": true,
+      "motivo": null
+    },
+    {
+      "nombre": "Ideogram",
+      "titulo": "Ideogram",
+      "url": "https://ideogram.ai",
+      "pagina_url": "https://ideogram.ai",
+      "tema": "imagen",
+      "tipo": "rellenar",
+      "ok": true,
+      "motivo": null
+    },
+    {
+      "nombre": "Suno",
+      "titulo": "Suno",
+      "url": "https://suno.com",
+      "pagina_url": "https://suno.com",
+      "tema": "musica",
+      "tipo": "rellenar",
+      "ok": true,
+      "motivo": null
     }
   ],
   "altas": [
@@ -126,7 +126,7 @@
       "fuente": "https://localbakery.co/",
       "cita": "A desktop studio that generates, edits, recasts, scores and publishes AI video",
       "comprobado": "2026-12-08",
-      "alta": "2026-12-09",
+      "alta": "2026-12-10",
       "dominio": "localbakery.co",
       "tema": "video",
       "cambio_nombre": null,
@@ -139,7 +139,7 @@
       "fuente": "https://turaen.com/",
       "cita": "It edits real files, runs real terminal commands, and keeps working overnight on your own hardware",
       "comprobado": "2026-12-08",
-      "alta": "2026-12-09",
+      "alta": "2026-12-10",
       "dominio": "turaen.com",
       "tema": "programacion",
       "cambio_nombre": null,
@@ -152,7 +152,7 @@
       "fuente": "https://opsh.dev/",
       "cita": "A terminal AI assistant for Linux servers",
       "comprobado": "2026-12-08",
-      "alta": "2026-12-09",
+      "alta": "2026-12-10",
       "dominio": "opsh.dev",
       "tema": "programacion",
       "cambio_nombre": null,
@@ -163,11 +163,11 @@
   "cambios": [
     {
       "dominio": "leonardo.ai",
-      "nombre": "Leonardo AI",
+      "nombre": "Leonardo.Ai",
       "nombre_antes": "Leonardo.Ai",
       "cambio_nombre": null,
       "antes": "Imágenes y diseños con muchos estilos para elegir.",
-      "despues": "Genera imágenes a partir de texto y permite elegir entre muchos estilos visuales.",
+      "despues": "Genera imágenes a partir de texto con distintos estilos visuales para elegir.",
       "fuente": "https://www.wikidata.org/wiki/Q124157014",
       "wikidata": "Q124157014"
     },
@@ -177,22 +177,19 @@
       "nombre_antes": "Midjourney",
       "cambio_nombre": null,
       "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "despues": "Genera imágenes artísticas a partir de texto, con resultados muy cuidados y creativos.",
+      "despues": "Genera imágenes artísticas a partir de texto, con resultados muy cuidados y detallados.",
       "fuente": "https://www.wikidata.org/wiki/Q113070628",
       "wikidata": "Q113070628"
     },
     {
-      "dominio": "lumalabs.ai",
-      "nombre": "Luma",
-      "nombre_antes": "Luma Dream Machine",
-      "cambio_nombre": {
-        "de": "Luma Dream Machine",
-        "a": "Luma"
-      },
-      "antes": "Convierte una frase o una foto en un vídeo corto.",
-      "despues": "Convierte una frase o una foto en un vídeo corto.",
-      "fuente": "https://www.wikidata.org/wiki/Q133140937",
-      "wikidata": "Q133140937"
+      "dominio": "udio.com",
+      "nombre": "Udio",
+      "nombre_antes": "Udio",
+      "cambio_nombre": null,
+      "antes": "Otra para hacer canciones completas con IA.",
+      "despues": "Sirve para crear canciones completas con inteligencia artificial.",
+      "fuente": "https://www.wikidata.org/wiki/Q125475915",
+      "wikidata": "Q125475915"
     },
     {
       "dominio": "github.com",
@@ -205,15 +202,39 @@
       "wikidata": "Q107435063"
     },
     {
-      "dominio": "udio.com",
-      "nombre": "Udio",
-      "nombre_antes": "Udio",
+      "dominio": "ideogram.ai",
+      "nombre": "Ideogram",
+      "nombre_antes": "Ideogram",
       "cambio_nombre": null,
-      "antes": "Otra para hacer canciones completas con IA.",
-      "despues": "Otra para hacer canciones completas con IA.",
+      "antes": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
+      "despues": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
       "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q125475915",
-      "wikidata": "Q125475915",
+      "fuente": "https://www.wikidata.org/wiki/Q125447675",
+      "wikidata": "Q125447675",
+      "ficha_wikidata": true
+    },
+    {
+      "dominio": "lumalabs.ai",
+      "nombre": "Luma Dream Machine",
+      "nombre_antes": "Luma Dream Machine",
+      "cambio_nombre": null,
+      "antes": "Convierte una frase o una foto en un vídeo corto.",
+      "despues": "Convierte una frase o una foto en un vídeo corto.",
+      "cita": null,
+      "fuente": "https://www.wikidata.org/wiki/Q133140937",
+      "wikidata": "Q133140937",
+      "ficha_wikidata": true
+    },
+    {
+      "dominio": "suno.com",
+      "nombre": "Suno",
+      "nombre_antes": "Suno",
+      "cambio_nombre": null,
+      "antes": "Crea canciones completas con letra y voz a partir de una descripción.",
+      "despues": "Crea canciones completas con letra y voz a partir de una descripción.",
+      "cita": null,
+      "fuente": "https://www.wikidata.org/wiki/Q124313865",
+      "wikidata": "Q124313865",
       "ficha_wikidata": true
     },
     {
@@ -227,10 +248,49 @@
       "fuente": "https://www.wikidata.org/wiki/Q135998012",
       "wikidata": "Q135998012",
       "ficha_wikidata": true
+    },
+    {
+      "dominio": "deepl.com",
+      "nombre": "DeepL",
+      "nombre_antes": "DeepL",
+      "cambio_nombre": null,
+      "antes": "Traductor muy fino para textos y documentos.",
+      "despues": "Traductor muy fino para textos y documentos.",
+      "cita": null,
+      "fuente": "https://www.wikidata.org/wiki/Q43968444",
+      "wikidata": "Q43968444",
+      "ficha_wikidata": true
+    },
+    {
+      "dominio": "remove.bg",
+      "nombre": "remove.bg",
+      "nombre_antes": "remove.bg",
+      "cambio_nombre": null,
+      "antes": "Quita el fondo de una foto en segundos.",
+      "despues": "Quita el fondo de una foto en segundos.",
+      "cita": null,
+      "fuente": "https://www.wikidata.org/wiki/Q116256302",
+      "wikidata": "Q116256302",
+      "ficha_wikidata": true
     }
   ],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "NearAuth",
+      "url": "https://nearauth.ai/continuous-authentication",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "The Sticker Kitchen",
+      "url": "https://thestickerkitchen.com",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "A modeling kernel for",
+      "url": "https://commonplace-technologies.github.io/kernel/testbed/",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "GitVolt 2.0, rewritten using",
       "url": "https://gitvolt.com/",
@@ -244,11 +304,6 @@
     {
       "nombre": "Custom X64-86 Operating System",
       "url": "https://github.com/adriantips/boltossource",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Type anything, knit a",
-      "url": "https://artspark.ai/knit",
       "motivo": "el título no habla de IA"
     },
     {
@@ -310,27 +365,18 @@
       "nombre": "OpenAI and Target team",
       "url": "https://openai.com/index/target-partnership",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
-    },
-    {
-      "nombre": "Perplexity",
-      "url": "https://www.perplexity.ai",
-      "motivo": "Perplexity es un buscador general impulsado por IA, no una herramienta dedicada a una sola temática concreta; encaja en la categoría de chats/buscadores generales que la regla excluye."
     }
   ],
   "avisos": [
     "GoModel: aprobada por Sergio; entra otro día (máximo de altas).",
-    "Fleetlayer: aprobada por Sergio; entra otro día (máximo de altas).",
-    "Runway no está en Wikidata: la revisa Claude a mano.",
-    "Pika no está en Wikidata: la revisa Claude a mano.",
-    "Gamma no está en Wikidata: la revisa Claude a mano.",
-    "Perplexity no se puede confirmar con Wikidata: la revisa Claude a mano."
+    "Fleetlayer: aprobada por Sergio; entra otro día (máximo de altas)."
   ],
   "propuesta": {
     "escrita": true,
     "archivo": "agentes/borradores/tematicas.json",
     "motivo": null
   },
-  "resumen": "Ha dejado 7 herramientas revisadas en Wikidata, 3 altas, 6 cambios. 6 avisos.",
+  "resumen": "Ha dejado 10 herramientas revisadas en Wikidata, 3 altas, 10 cambios. 2 avisos.",
   "estado": "ok",
-  "duracion_seg": 17
+  "duracion_seg": 13
 }

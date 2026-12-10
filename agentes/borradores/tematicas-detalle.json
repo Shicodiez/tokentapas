@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "fecha": "2026-12-09",
-  "actualizado": "2026-12-09T07:40",
+  "fecha": "2026-12-10",
+  "actualizado": "2026-12-10T07:40",
   "altas": [
     {
       "dominio": "localbakery.co",
@@ -12,8 +12,8 @@
       "cita": "A desktop studio that generates, edits, recasts, scores and publishes AI video",
       "cambio_nombre": null,
       "aprobada_por": "sergio",
-      "alta": "2026-12-09",
-      "fecha": "2026-12-09"
+      "alta": "2026-12-10",
+      "fecha": "2026-12-10"
     },
     {
       "dominio": "turaen.com",
@@ -24,8 +24,8 @@
       "cita": "It edits real files, runs real terminal commands, and keeps working overnight on your own hardware",
       "cambio_nombre": null,
       "aprobada_por": "sergio",
-      "alta": "2026-12-09",
-      "fecha": "2026-12-09"
+      "alta": "2026-12-10",
+      "fecha": "2026-12-10"
     },
     {
       "dominio": "opsh.dev",
@@ -36,18 +36,30 @@
       "cita": "A terminal AI assistant for Linux servers",
       "cambio_nombre": null,
       "aprobada_por": "sergio",
-      "alta": "2026-12-09",
-      "fecha": "2026-12-09"
+      "alta": "2026-12-10",
+      "fecha": "2026-12-10"
     }
   ],
   "bajas": [],
   "cambios": [
     {
+      "dominio": "ideogram.ai",
+      "tema_anterior": "imagen",
+      "tema": "imagen",
+      "antes": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
+      "despues": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
+      "fuente": "https://www.wikidata.org/wiki/Q125447675",
+      "wikidata": "Q125447675",
+      "cita": null,
+      "nombre_antes": "Ideogram",
+      "cambio_nombre": null
+    },
+    {
       "dominio": "leonardo.ai",
       "tema_anterior": "imagen",
       "tema": "imagen",
       "antes": "Imágenes y diseños con muchos estilos para elegir.",
-      "despues": "Genera imágenes a partir de texto y permite elegir entre muchos estilos visuales.",
+      "despues": "Genera imágenes a partir de texto con distintos estilos visuales para elegir.",
       "fuente": "https://www.wikidata.org/wiki/Q124157014",
       "wikidata": "Q124157014",
       "cita": null,
@@ -59,7 +71,7 @@
       "tema_anterior": "imagen",
       "tema": "imagen",
       "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "despues": "Genera imágenes artísticas a partir de texto, con resultados muy cuidados y creativos.",
+      "despues": "Genera imágenes artísticas a partir de texto, con resultados muy cuidados y detallados.",
       "fuente": "https://www.wikidata.org/wiki/Q113070628",
       "wikidata": "Q113070628",
       "cita": null,
@@ -76,17 +88,26 @@
       "wikidata": "Q133140937",
       "cita": null,
       "nombre_antes": "Luma Dream Machine",
-      "cambio_nombre": {
-        "de": "Luma Dream Machine",
-        "a": "Luma"
-      }
+      "cambio_nombre": null
+    },
+    {
+      "dominio": "suno.com",
+      "tema_anterior": "musica",
+      "tema": "musica",
+      "antes": "Crea canciones completas con letra y voz a partir de una descripción.",
+      "despues": "Crea canciones completas con letra y voz a partir de una descripción.",
+      "fuente": "https://www.wikidata.org/wiki/Q124313865",
+      "wikidata": "Q124313865",
+      "cita": null,
+      "nombre_antes": "Suno",
+      "cambio_nombre": null
     },
     {
       "dominio": "udio.com",
       "tema_anterior": "musica",
       "tema": "musica",
       "antes": "Otra para hacer canciones completas con IA.",
-      "despues": "Otra para hacer canciones completas con IA.",
+      "despues": "Sirve para crear canciones completas con inteligencia artificial.",
       "fuente": "https://www.wikidata.org/wiki/Q125475915",
       "wikidata": "Q125475915",
       "cita": null,
@@ -116,16 +137,36 @@
       "cita": null,
       "nombre_antes": "Lovable",
       "cambio_nombre": null
+    },
+    {
+      "dominio": "deepl.com",
+      "tema_anterior": "otras",
+      "tema": "otras",
+      "antes": "Traductor muy fino para textos y documentos.",
+      "despues": "Traductor muy fino para textos y documentos.",
+      "fuente": "https://www.wikidata.org/wiki/Q43968444",
+      "wikidata": "Q43968444",
+      "cita": null,
+      "nombre_antes": "DeepL",
+      "cambio_nombre": null
+    },
+    {
+      "dominio": "remove.bg",
+      "tema_anterior": "otras",
+      "tema": "otras",
+      "antes": "Quita el fondo de una foto en segundos.",
+      "despues": "Quita el fondo de una foto en segundos.",
+      "fuente": "https://www.wikidata.org/wiki/Q116256302",
+      "wikidata": "Q116256302",
+      "cita": null,
+      "nombre_antes": "remove.bg",
+      "cambio_nombre": null
     }
   ],
   "actualizaciones": [],
   "comprobaciones": 10,
   "avisos": [
     "GoModel: aprobada por Sergio; entra otro día (máximo de altas).",
-    "Fleetlayer: aprobada por Sergio; entra otro día (máximo de altas).",
-    "Runway no está en Wikidata: la revisa Claude a mano.",
-    "Pika no está en Wikidata: la revisa Claude a mano.",
-    "Gamma no está en Wikidata: la revisa Claude a mano.",
-    "Perplexity no se puede confirmar con Wikidata: la revisa Claude a mano."
+    "Fleetlayer: aprobada por Sergio; entra otro día (máximo de altas)."
   ]
 }
