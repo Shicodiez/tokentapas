@@ -383,6 +383,8 @@ async function main() {
         saltado: tematicasRev.saltado === true,
         motivos: tematicasRev.motivos ?? [],
         comprobacion: tematicasRev.comprobacion ?? null,
+        aprobadas: tematicasRev.aprobadas ?? null,
+        dias_altas_rechazadas: tematicasRev.dias_altas_rechazadas ?? 0,
       }
     : null;
   avisosExtra.push(...avisosDeTematicas(tematicasRev, fechaHoraMadrid()));

@@ -17,6 +17,7 @@ import {
   leerTexto,
   mezclarAvisos,
 } from './lib/comun.mjs';
+import { aplicarAprobadas, aprobadasDe, comprobarAplicacion } from './lib/tematicas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -79,10 +80,34 @@ async function main() {
     duracion_seg: 0,
   };
 
+  const abortar = async (resumen, motivo) => {
+    registro.omitido = motivo;
+    registro.estado = 'fallo';
+    registro.resumen = resumen;
+    registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
+    await escribirJson(FICHERO_REGISTRO, registro);
+    await actualizarControl(resumen, 'fallo', [{
+      fecha: fechaHoraMadrid(),
+      nivel: 'ojo',
+      texto: resumen,
+      slug: null,
+      tipo: 'datos',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    }]);
+    console.log(`[publicador:tematicas] ${resumen}`);
+    return 1;
+  };
+
   const revision = await leerJson(RUTA_REVISION, null);
-  if (!revision || revision.estado !== 'aprobado') {
-    registro.omitido = 'no hay propuesta aprobada de Por temática';
-    registro.resumen = 'No había ninguna propuesta aprobada de Por temática.';
+  const aprobadas = aprobadasDe(revision);
+  const hayAprobadas = aprobadas === null
+    ? revision?.estado === 'aprobado'
+    : Object.values(aprobadas).some((lista) => lista.size > 0);
+  if (!revision || !hayAprobadas) {
+    registro.omitido = 'no hay herramientas aprobadas de Por temática';
+    registro.resumen = 'No había ninguna herramienta aprobada de Por temática.';
     registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
     await escribirJson(FICHERO_REGISTRO, registro);
     console.log(`[publicador:tematicas] ${registro.resumen}`);
@@ -91,6 +116,12 @@ async function main() {
 
   const propuesta = await leerJson(RUTA_PROPUESTA, null);
   const detalle = (await leerJson(RUTA_DETALLE, null)) ?? {};
+  const cuantas = (tipo) => {
+    if (aprobadas === null) {
+      return revision.estado === 'aprobado' ? (detalle?.[tipo]?.length ?? 0) : 0;
+    }
+    return aprobadas[tipo]?.size ?? 0;
+  };
   if (!Array.isArray(propuesta)) {
     registro.omitido = 'ya no está el borrador de Por temática';
     registro.resumen = 'La propuesta aprobada de Por temática ya no está.';
@@ -111,7 +142,34 @@ async function main() {
   }
 
   const anterior = await leerTexto(RUTA_DESTINO);
-  const nuevo = `${JSON.stringify(propuesta, null, 2)}\n`;
+  let actual = [];
+  if (anterior !== null) {
+    try {
+      actual = JSON.parse(anterior.replace(/^\uFEFF/, ''));
+    } catch {
+      return abortar(
+        'data/tematicas.json no es JSON válido: no se ha publicado nada.',
+        'no se puede leer data/tematicas.json',
+      );
+    }
+    if (!Array.isArray(actual)) {
+      return abortar(
+        'data/tematicas.json no es una lista: no se ha publicado nada.',
+        'data/tematicas.json no es una lista',
+      );
+    }
+  }
+
+  const aplicada = aplicarAprobadas({ actual, propuesta, revision });
+  const erroresAplicacion = comprobarAplicacion({ actual, propuesta, revision, resultado: aplicada });
+  if (erroresAplicacion.length > 0) {
+    return abortar(
+      `No se ha publicado «Por temática»: ${erroresAplicacion.slice(0, 3).join('; ')}`,
+      'el resultado no aplica todo lo aprobado',
+    );
+  }
+
+  const nuevo = `${JSON.stringify(aplicada, null, 2)}\n`;
   if (anterior === nuevo) {
     registro.omitido = 'ya estaba publicada igual';
     registro.resumen = 'Por temática ya estaba publicada igual.';
@@ -152,13 +210,14 @@ async function main() {
   await borrar(RUTA_DETALLE);
 
   registro.publicado = true;
-  registro.resumen = 'Ha publicado «Por temática».';
+  const resumen = `${cuantas('altas')} altas, ${cuantas('cambios')} cambios, ${cuantas('bajas')} bajas y ${cuantas('actualizaciones')} fechas al día`;
+  registro.resumen = `Ha publicado «Por temática» (${resumen}).`;
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
   await escribirJson(FICHERO_REGISTRO, registro);
   await actualizarControl(registro.resumen, 'ok', [{
     fecha: fechaHoraMadrid(),
     nivel: 'info',
-    texto: `Publicador: publicada «Por temática» (${detalle.altas?.length ?? 0} altas, ${detalle.cambios?.length ?? 0} cambios, ${detalle.bajas?.length ?? 0} bajas).`,
+    texto: `Publicador: publicada «Por temática» (${resumen}).`,
     slug: null,
     tipo: 'tematicas',
     confirmado: true,

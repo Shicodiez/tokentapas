@@ -179,9 +179,16 @@ export function validarHerramienta(herramienta, {
   const cita = typeof herramienta.cita === 'string' ? herramienta.cita.replace(/\s+/g, ' ').trim() : '';
   const alta = typeof herramienta.alta === 'string' ? herramienta.alta.trim() : null;
   const comprobado = typeof herramienta.comprobado === 'string' ? herramienta.comprobado.trim() : null;
+  const revisadoAMano = typeof herramienta.revisado_a_mano === 'string'
+    ? herramienta.revisado_a_mano.trim()
+    : null;
   const wikidata = typeof herramienta.wikidata === 'string' ? herramienta.wikidata.trim() : '';
-  const esFichaWikidata = /^Q\d+$/.test(wikidata);
-  const fuenteWikidata = esFichaWikidata ? `https://www.wikidata.org/wiki/${wikidata}` : null;
+  const tieneWikidata = /^Q\d+$/.test(wikidata);
+  const fuenteWikidata = tieneWikidata ? `https://www.wikidata.org/wiki/${wikidata}` : null;
+  const fuenteEsWikidata = /^https?:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(fuente);
+  // Una ficha de Wikidata puede llevar la fuente de Wikidata o conservar la
+  // fuente oficial de siempre: el identificador se añade sin tocar lo publicado.
+  const esFichaWikidata = tieneWikidata && fuente === fuenteWikidata;
 
   if (nombre.length < 2) errores.push('falta el nombre');
   if (nombre.length > 60) errores.push('el nombre tiene más de 60 caracteres');
@@ -196,32 +203,35 @@ export function validarHerramienta(herramienta, {
     errores.push(...validarFrase(frase));
   }
 
-  if (wikidata && !esFichaWikidata) {
+  if (wikidata && !tieneWikidata) {
     errores.push('el identificador de Wikidata no es válido (tiene que ser Q…)');
   }
+  if (tieneWikidata && !fuente) {
+    errores.push('falta la fuente de Wikidata');
+  }
+  if (fuenteEsWikidata && tieneWikidata && fuente !== fuenteWikidata) {
+    errores.push('la fuente de Wikidata no coincide con su identificador');
+  }
+  if (fuenteEsWikidata && !tieneWikidata) {
+    errores.push('falta el identificador de Wikidata');
+  }
   if (esFichaWikidata) {
-    if (!fuente) errores.push('falta la fuente de Wikidata');
-    else if (fuente !== fuenteWikidata) {
-      errores.push('la fuente de una ficha de Wikidata tiene que ser su página de Wikidata');
-    }
     if (exigirCita && !comprobado) errores.push('falta la fecha de comprobación');
-  } else {
-    if (/^https?:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(fuente)) {
-      errores.push('falta el identificador de Wikidata');
+  } else if (exigirCita) {
+    if (!/^https?:\/\//i.test(fuente)) errores.push('falta la web oficial de la herramienta');
+    if (fuente && url && !mismoSitio(fuente, url)) {
+      errores.push('la web oficial de la cita no es del mismo sitio que la herramienta');
     }
-    if (exigirCita) {
-      if (!/^https?:\/\//i.test(fuente)) errores.push('falta la web oficial de la herramienta');
-      if (fuente && url && !mismoSitio(fuente, url)) {
-        errores.push('la web oficial de la cita no es del mismo sitio que la herramienta');
-      }
-      if (!cita) errores.push('falta la cita literal de qué hace la herramienta');
-      if (!comprobado) errores.push('falta la fecha de comprobación');
-    }
+    if (!cita) errores.push('falta la cita literal de qué hace la herramienta');
+    if (!comprobado) errores.push('falta la fecha de comprobación');
   }
   if (cita) errores.push(...validarCitaWeb(cita, { texto: null }));
   if (fuente && !/^https?:\/\//i.test(fuente)) errores.push('la fuente no es una dirección válida');
   if (alta !== null && !/^\d{4}-\d{2}-\d{2}$/.test(alta)) errores.push('la fecha de alta no es válida');
   if (comprobado !== null && !/^\d{4}-\d{2}-\d{2}$/.test(comprobado)) errores.push('la fecha de comprobación no es válida');
+  if (revisadoAMano !== null && !/^\d{4}-\d{2}-\d{2}$/.test(revisadoAMano)) {
+    errores.push('la fecha de revisión a mano no es válida');
+  }
 
   const tema = temas.find((t) => normalizarTexto(t.slug) === normalizarTexto(herramienta.tema ?? ''));
   if (esNueva && !tema) errores.push('el tema no es uno de los 8 de la web');
@@ -235,6 +245,7 @@ export function validarHerramienta(herramienta, {
     wikidata: wikidata || undefined,
     alta: alta || undefined,
     comprobado: comprobado || undefined,
+    revisado_a_mano: revisadoAMano || undefined,
   };
   return { errores: [...new Set(errores)], herramienta: salida };
 }
@@ -310,16 +321,25 @@ export function validarListaTematicas(lista, { actual = null } = {}) {
 export function ponerHerramienta(tematicas, temaSlug, herramienta) {
   const d = dominio(herramienta.url);
   const salida = tematicas.map((t) => ({ ...t, herramientas: [...(t.herramientas ?? [])] }));
-  for (const tema of salida) {
-    const i = tema.herramientas.findIndex((h) => dominio(h.url) === d);
-    if (i !== -1) {
-      tema.herramientas[i] = { ...herramienta };
-      return salida;
-    }
+  const destino = salida.find((t) => t.slug === temaSlug);
+  if (!destino) return tematicas;
+
+  const actual = salida.find((t) => (t.herramientas ?? []).some((h) => dominio(h.url) === d));
+  if (!actual) {
+    destino.herramientas.push({ ...herramienta });
+    return salida;
   }
-  const tema = salida.find((t) => t.slug === temaSlug);
-  if (!tema) return tematicas;
-  tema.herramientas.push({ ...herramienta });
+  if (actual.slug === destino.slug) {
+    const i = actual.herramientas.findIndex((h) => dominio(h.url) === d);
+    actual.herramientas[i] = { ...herramienta };
+    return salida;
+  }
+
+  // Cambio de temática: se quita de donde estaba y se pone en la nueva.
+  for (const tema of salida) {
+    tema.herramientas = tema.herramientas.filter((h) => dominio(h.url) !== d);
+  }
+  destino.herramientas.push({ ...herramienta });
   return salida;
 }
 
@@ -340,6 +360,52 @@ export function camposComparables(h) {
     cita: h?.cita ?? null,
     wikidata: h?.wikidata ?? null,
   });
+}
+
+export function frasePublicadaValida(frase) {
+  return validarFrase(frase).length === 0;
+}
+
+export function fuentePublicadaValida(herramienta) {
+  const fuente = String(herramienta?.fuente ?? '').trim();
+  if (!/^https?:\/\//i.test(fuente)) return false;
+  if (/^https?:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(fuente)) {
+    return /^Q\d+$/.test(String(herramienta?.wikidata ?? ''));
+  }
+  return !herramienta?.url || mismoSitio(fuente, herramienta.url);
+}
+
+// Une lo que propone el Despensero con lo que ya está publicado sin quitar
+// datos buenos. Una herramienta revisada a mano solo puede cambiar su fecha de
+// comprobación; en las demás, una frase o una fuente que ya era válida se
+// conserva, y una cita que ya estaba nunca se borra. Pasar a Wikidata solo
+// añade `wikidata`.
+export function fusionarHerramientaPublicada(existente, propuesta, { hoy = null } = {}) {
+  const antes = existente && typeof existente === 'object' ? { ...existente } : {};
+  const despues = propuesta && typeof propuesta === 'object' ? { ...propuesta } : {};
+  const salida = { ...antes };
+
+  if (!antes.revisado_a_mano) {
+    if (despues.nombre) salida.nombre = despues.nombre;
+    if (despues.url) salida.url = despues.url;
+    if (despues.alta) salida.alta = antes.alta ?? despues.alta;
+    if (despues.wikidata) salida.wikidata = despues.wikidata;
+
+    // La frase publicada solo se sustituye si la anterior no era válida.
+    if (!frasePublicadaValida(antes.frase) && despues.frase) salida.frase = despues.frase;
+    // La fuente publicada solo se sustituye si la anterior no era válida o si
+    // cambia el identificador de una ficha de Wikidata que ya estaba.
+    const cambiaQid = Boolean(antes.wikidata && despues.wikidata && antes.wikidata !== despues.wikidata);
+    if ((!fuentePublicadaValida(antes) || cambiaQid) && despues.fuente) salida.fuente = despues.fuente;
+    // La cita que ya estaba se conserva siempre.
+    if (antes.cita) salida.cita = antes.cita;
+    else if (despues.cita) salida.cita = despues.cita;
+    else delete salida.cita;
+  }
+
+  if (hoy) salida.comprobado = hoy;
+  else if (despues.comprobado) salida.comprobado = despues.comprobado;
+  return salida;
 }
 
 export function cambiosEntre(actual, propuesta) {

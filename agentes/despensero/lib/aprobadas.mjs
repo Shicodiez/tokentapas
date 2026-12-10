@@ -47,6 +47,8 @@ export function herramientaDeEntrada(entrada, hoy) {
     frase: entrada.frase,
     fuente: entrada.fuente,
     cita: entrada.cita,
+    ...(entrada.wikidata ? { wikidata: entrada.wikidata } : {}),
+    ...(entrada.revisado_a_mano ? { revisado_a_mano: entrada.revisado_a_mano } : {}),
     comprobado: entrada.comprobado,
     alta: hoy,
   };

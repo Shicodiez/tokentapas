@@ -36,8 +36,10 @@ import {
 } from './lib/estado.mjs';
 import { proponerHerramienta } from './lib/propuesta.mjs';
 import {
+  camposComparables,
   cambiosEntre,
   dominio,
+  fusionarHerramientaPublicada,
   herramientasPorDominio,
   ponerHerramienta,
   quitarHerramienta,
@@ -258,7 +260,10 @@ function construirCola({ actual, fuentes, estado, candidatos, hoy, diasRevision,
       const pendienteCierre =
         estado.herramientas[d]?.ultimo_estado_cierre === 'cerrada' &&
         Number(estado.herramientas[d]?.racha_cerrada ?? 0) < 2;
-      if (!h.wikidata || !h.comprobado || !h.fuente || pendienteCierre) {
+      // Una herramienta revisada a mano no necesita Wikidata: no se reabre
+      // todos los días por eso. Se mira al ciclo normal o si le falta algo.
+      const faltaWikidata = !h.wikidata && !h.revisado_a_mano;
+      if (faltaWikidata || !h.comprobado || !h.fuente || pendienteCierre) {
         empujar({ ...base, tipo: h.wikidata ? 'revisar' : 'rellenar' }, { cooldown: true });
         continue;
       }
@@ -523,6 +528,30 @@ async function main() {
       continue;
     }
 
+    // Lo revisado a mano manda: como mucho se pone al día `comprobado`. No se
+    // llama a DeepSeek ni se toca nombre, frase, cita, fuente, url, tema ni se
+    // retira por lo que diga Wikidata.
+    if (item.tipo !== 'alta' && item.existente?.revisado_a_mano) {
+      registrarOk(estado, {
+        dominio: item.dominio,
+        nombre: item.existente.nombre ?? item.nombre,
+        url: item.url,
+        tema: item.tema,
+        fuente: wiki.fuente,
+        fecha: hoy,
+      });
+      comprobadas += 1;
+      const nueva = fusionarHerramientaPublicada(item.existente, {}, { hoy });
+      propuesta = ponerHerramienta(propuesta, item.tema, nueva);
+      registro.comprobaciones.push({
+        ...candidato,
+        tipo: item.tipo,
+        ok: true,
+        motivo: 'revisada a mano: solo se pone al día la fecha de comprobación',
+      });
+      continue;
+    }
+
     // Hay ficha en Wikidata: la comprobación cuenta. Nunca se retira por no
     // encontrarla, por un 429 ni porque la API no responda.
     if (wiki.cerrada) {
@@ -674,20 +703,17 @@ async function main() {
         cambio_nombre: resultado.cambio_nombre ?? null,
       });
     } else {
-      const nueva = {
-        ...item.existente,
-        ...resultado.herramienta,
-        alta: item.existente?.alta ?? resultado.herramienta.alta,
-        comprobado: hoy,
-      };
-      // La cita literal era de la web oficial; con la ficha de Wikidata ya no
-      // se usa y no debe quedar una cita vieja.
-      if (resultado.herramienta.wikidata) delete nueva.cita;
+      // Nunca se quitan datos buenos: la frase y la fuente publicadas se
+      // conservan si ya eran válidas, y una cita que ya estaba no se borra.
+      const nueva = fusionarHerramientaPublicada(item.existente, resultado.herramienta, { hoy });
       propuesta = ponerHerramienta(propuesta, resultado.tema ?? item.tema, nueva);
       const cambioNombre = resultado.cambio_nombre
         ? { ...resultado.cambio_nombre, fechas: decisionNombre.fechas ?? [] }
         : null;
-      if (item.existente && (item.existente.frase !== nueva.frase || cambioNombre)) {
+      const cambioDeFondo =
+        item.existente &&
+        (camposComparables(item.existente) !== camposComparables(nueva) || cambioNombre);
+      if (cambioDeFondo) {
         registro.cambios.push({
           dominio: item.dominio,
           nombre: nueva.nombre,

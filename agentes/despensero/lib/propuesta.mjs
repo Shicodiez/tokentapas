@@ -6,7 +6,12 @@
 import { preguntarDeepSeek } from '../../explorador/lib/deepseek.mjs';
 import { contarPalabras, normalizarTexto } from '../../comun/util.mjs';
 import { descripcionCopiaFrase } from './comprobar.mjs';
-import { esChatGeneral, validarCitaWeb, validarFrase } from './tematicas.mjs';
+import {
+  esChatGeneral,
+  fusionarHerramientaPublicada,
+  validarCitaWeb,
+  validarFrase,
+} from './tematicas.mjs';
 
 export const SISTEMA_DESPENSERO = `Eres el Despensero de TokenTapas. Rellenas la sección «Por temática» con herramientas de IA que hacen UNA cosa y la hacen muy bien.
 
@@ -198,6 +203,17 @@ export async function proponerHerramienta({
   preguntarImpl = preguntarDeepSeek,
   maxIntentos = 2,
 } = {}) {
+  // Lo revisado a mano manda: no se pide nada a la IA ni se cambia nada salvo
+  // la fecha de comprobación.
+  if (existente?.revisado_a_mano) {
+    return {
+      ok: true,
+      herramienta: fusionarHerramientaPublicada(existente, {}, { hoy }),
+      tema: existente.tema ?? null,
+      solo_comprobado: true,
+    };
+  }
+
   if (wikidata && !wikidata.descripcion) {
     return {
       ok: false,

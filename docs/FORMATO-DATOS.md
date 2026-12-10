@@ -98,14 +98,16 @@ Lista de las 8 temáticas. Los agentes solo rellenan `herramientas` (el Despense
 ```
 - **No hay etiqueta de precio.** Se eliminaron `precio` y `fuente_precio`.
 - `frase`: una sola frase en castellano sencillo, de 20 palabras como mucho, con palabras propias. Sin cifras, sin dinero, sin planes y sin nombrar países, regiones ni ciudades.
-- `fuente`: la web oficial de la propia herramienta (mismo sitio que `url`). Es donde se comprueba la cita.
-- `cita`: 4-25 palabras **literales** de `fuente` que digan qué hace la herramienta. Sin puntos suspensivos y sin hablar de dinero ni de planes. Si no hay cita, la herramienta no entra.
+- `fuente`: la web oficial de la propia herramienta (mismo sitio que `url`) o su página de Wikidata si lleva `wikidata`. Es donde se comprueba la cita.
+- `cita`: 4-25 palabras **literales** de `fuente` que digan qué hace la herramienta. Sin puntos suspensivos y sin hablar de dinero ni de planes. Si la fuente es Wikidata, la cita no es obligatoria; si es la web oficial, sin cita la herramienta no entra.
 - `alta`: fecha `AAAA-MM-DD` del día en que entró. `comprobado`: última comprobación. Los dos los pone el código, nunca la IA.
+- `wikidata` (opcional): identificador `Q…` de la ficha de Wikidata. Se añade sin tocar `frase`, `fuente` ni `cita` si ya eran válidas. Si `fuente` es la página de Wikidata, no hace falta `cita`; si `fuente` es la web oficial, se mantiene la cita.
+- `revisado_a_mano` (opcional; 10 dic 2026): fecha `AAAA-MM-DD` de la última revisión manual de Claude. Si está, el Despensero **no propone** cambiar `nombre`, `frase`, `cita`, `fuente` ni `url`: como mucho pone al día `comprobado`. El Revisor rechaza un cambio que borre una `cita` que ya estaba o que sustituya una fuente oficial válida por Wikidata (pasar a Wikidata solo añade `wikidata`). Está puesto en Runway, Pika, Gamma, Napkin AI, Elicit y Gemini Notebook con fecha `2026-12-09`.
 - **Regla de exclusividad (Sergio, 4 dic 2026):** solo entran herramientas pensadas exclusivamente para esa temática. No entran chats generales, las 10 IAs de la carta ni suites que hacen de todo. Si hay duda, no entra: se deja como propuesta en `control/`.
 - **Máximo 3 altas al día.** No se repite una herramienta por su dominio oficial.
 - Las herramientas con más de 30 días sin `comprobado` se revisan por turnos. Una baja solo se acepta tras **dos comprobaciones seguidas** en las que la web ya no existe (dos fechas distintas), y el Revisor lo comprueba.
 - **Nunca** se añaden temáticas nuevas ni se cambia `slug`, `nombre` o `emoji` sin permiso de Sergio.
-- El flujo es: Despensero → `agentes/borradores/tematicas.json` (+ `tematicas-detalle.json`) → Revisor → `agentes/revisor/estado/tematicas.json` → Publicador → `data/tematicas.json`.
+- El flujo es: Despensero → `agentes/borradores/tematicas.json` (+ `tematicas-detalle.json`) → Revisor → `agentes/revisor/estado/tematicas.json` → Publicador → `data/tematicas.json`. Desde el 10 dic 2026 el Revisor da un veredicto por herramienta (alta, baja, cambio o puesta al día); el Publicador parte de `data/tematicas.json` tal como está y aplica solo lo aprobado. Lo rechazado se queda como estaba en la web.
 
 ## 4. `data/tapa-del-dia.json` — La tapa del día (portada)
 Una sola cosa al día, **novedosa e interesante**: una IA nueva que sorprende, un uso curioso, una función recién salida que merece la pena probar… No vale repetir una ya servida (guardar las anteriores en `data/tapas-servidas.json` para no repetir), ni algo de relleno, ni nada de precios o planes.

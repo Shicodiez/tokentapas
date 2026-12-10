@@ -30,6 +30,7 @@ const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_VIGILANTE = path.join(RAIZ, 'control', 'vigilante.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_TRUCOS = path.join(RAIZ, 'data', 'trucos.json');
+const FICHERO_REVISOR_TEMATICAS = path.join(RAIZ, 'agentes', 'revisor', 'estado', 'tematicas.json');
 const DIR_ESTADO = path.join(AQUI, 'estado');
 const FICHERO_REGISTRO = path.join(DIR_REGISTRO, 'vigilante.json');
 
@@ -329,6 +330,44 @@ async function main() {
       'despensero',
       'tematicas',
     ));
+  }
+
+  const revisorTematicas = await leerJson(FICHERO_REVISOR_TEMATICAS, null);
+  if (revisorTematicas?.veredictos) {
+    const diasRevisor = diasEntre(revisorTematicas.fecha_dia, hoy);
+    const todos = [
+      ...(Array.isArray(revisorTematicas.veredictos.altas) ? revisorTematicas.veredictos.altas : []),
+      ...(Array.isArray(revisorTematicas.veredictos.bajas) ? revisorTematicas.veredictos.bajas : []),
+      ...(Array.isArray(revisorTematicas.veredictos.cambios) ? revisorTematicas.veredictos.cambios : []),
+      ...(Array.isArray(revisorTematicas.veredictos.actualizaciones) ? revisorTematicas.veredictos.actualizaciones : []),
+    ];
+    if (diasRevisor !== null && diasRevisor <= 1) {
+      const aprobadas = todos.filter((v) => v?.estado === 'aprobado').length;
+      const rechazadas = todos.filter((v) => v?.estado === 'rechazado').length;
+      avisos.push(aviso(
+        'info',
+        `Por temática: ${aprobadas} ${aprobadas === 1 ? 'herramienta aprobada' : 'herramientas aprobadas'} y ${rechazadas} ${rechazadas === 1 ? 'rechazada' : 'rechazadas'}.`,
+        'revisor',
+        'tematicas',
+      ));
+    }
+    const fechasRechazo = new Set(
+      Array.isArray(revisorTematicas.altas_rechazadas_fechas) ? revisorTematicas.altas_rechazadas_fechas : [],
+    );
+    const ayer = new Date(`${hoy}T00:00:00Z`);
+    ayer.setUTCDate(ayer.getUTCDate() - 1);
+    const ayerTexto = ayer.toISOString().slice(0, 10);
+    const dosDiasSeguidos =
+      (fechasRechazo.has(hoy) && fechasRechazo.has(ayerTexto)) ||
+      Number(revisorTematicas.dias_altas_rechazadas ?? 0) >= 2;
+    if (dosDiasSeguidos) {
+      avisos.push(aviso(
+        'ojo',
+        'Por temática: hay altas rechazadas dos días seguidos.',
+        'revisor',
+        'tematicas',
+      ));
+    }
   }
 
   const ultimaNovedadFecha = await ultimaNovedad();

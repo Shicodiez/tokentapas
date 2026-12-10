@@ -9,7 +9,7 @@ export interface IA {
   modelos?: { mejor?: ModeloPlan[] } | null;
 }
 export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_modelsdev?: string | null; fuente?: string | null; nota?: string | null; fecha?: string | null }
-export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; alta?: string; comprobado?: string }
+export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; wikidata?: string; alta?: string; comprobado?: string; revisado_a_mano?: string }
 export interface Tematica { slug: string; nombre: string; emoji: string; herramientas: Herramienta[] }
 // indexar (9 dic 2026, filtro de calidad para Google): lo pone el agente. false = se ve en la web pero lleva noindex y no va al sitemap. Si falta, cuenta como true.
 export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any; indexar: boolean; juntadaCon?: string | null }
