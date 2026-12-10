@@ -2,18 +2,21 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "complementos/propuesta.json",
-  "hash": "5516687be367a959dbcf6347f6dbb853a8c20605d523a4447a462ee76f625849",
-  "revisado": "2026-12-07T15:08:14.439Z",
-  "fecha_dia": "2026-12-07",
-  "estado": "aprobado",
-  "motivos": [],
+  "hash": "80f0d16a2af9aa9a9a8b6c0407d5a3a4f6928ae99e3095136711ddf619768a47",
+  "revisado": "2026-12-10T05:13:53.501Z",
+  "fecha_dia": "2026-12-10",
+  "estado": "rechazado",
+  "motivos": [
+    "segunda opinión: La ficha inventa telemetría y una variable AGENT_FLOW_TELEMETRY que no aparecen en el README."
+  ],
   "comprobacion": {
     "repo": true,
     "licencia": true,
     "sin_clave": true,
     "sin_repetir": true,
-    "segunda_opinion": "acepta"
+    "segunda_opinion": "rechaza",
+    "aporta": false
   },
-  "titulo": "OmniCopilot",
-  "fuente": "https://github.com/cheaper-inference/OmniCopilot"
+  "titulo": "Agent Flow",
+  "fuente": "https://github.com/patoles/agent-flow"
 }

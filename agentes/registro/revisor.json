@@ -1,79 +1,102 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-09T05:12:41.980Z",
-  "fecha_dia": "2026-12-09",
+  "fecha": "2026-12-10T05:13:45.318Z",
+  "fecha_dia": "2026-12-10",
   "modo": "programado (tras el Redactor)",
   "revisados": [
     {
-      "archivo": "2026-12-09-nano-banana-3-edicion-de-imagenes-mas-precisa-y-con-fondos.md",
-      "titulo": "Nano Banana 3: edición de imágenes más precisa y con fondos transparentes",
+      "archivo": "2026-12-10-gemini-agente-una-caja-para-preguntar-trabajar-y-programar.md",
+      "titulo": "Gemini agente: una caja para preguntar, trabajar y programar",
       "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-      "estado": "aprobado",
-      "motivos": [],
+      "fuente": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "estado": "rechazado",
+      "motivos": [
+        "segunda opinión: Es un producto para cuentas de empresa y el texto no explica cómo acceder ni qué cambia de verdad: solo reformula el titular oficial. Un principiante se queda sin saber si puede usarlo."
+      ],
       "instrucciones": null,
-      "segunda_opinion": "acepta"
-    },
-    {
-      "archivo": "2026-12-09-nano-banana-3-llega-a-google-pics-con-edicion-por-capas.md",
-      "titulo": "Nano Banana 3 llega a Google Pics con edición por capas",
-      "ia": "gemini",
-      "fuente": "https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/",
-      "estado": "aprobado",
-      "motivos": [],
-      "instrucciones": null,
-      "segunda_opinion": "acepta"
+      "segunda_opinion": "rechaza"
     }
   ],
-  "aprobados": 2,
-  "rechazados": 0,
+  "aprobados": 0,
+  "rechazados": 1,
   "guias_revisadas": 18,
   "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "tematicas": {
-    "estado": "aprobado",
-    "saltado": true,
-    "motivos": [],
-    "comprobacion": null
+    "estado": "rechazado",
+    "saltado": false,
+    "motivos": [
+      "busqueda[2]: la frase tiene que ser una sola frase",
+      "la puesta al día de napkin.ai no viene explicada en el detalle",
+      "leonardo.ai: el cambio de nombre de Wikidata no se ha repetido dos días seguidos",
+      "runway.com: falta la cita literal de qué hace la herramienta",
+      "lumalabs.ai: el cambio de nombre de Wikidata no se ha repetido dos días seguidos",
+      "pika.art: falta la cita literal de qué hace la herramienta",
+      "gamma.app: falta la cita literal de qué hace la herramienta",
+      "notebooklm.google.com: el cambio de nombre de Wikidata no se ha repetido dos días seguidos",
+      "notebooklm.google.com: falta la cita literal de qué hace la herramienta",
+      "elicit.com: falta la cita literal de qué hace la herramienta"
+    ],
+    "comprobacion": {
+      "citas_comprobadas": 0,
+      "fichas_wikidata": 6,
+      "aprobadas_sergio": 3,
+      "altas": 3,
+      "bajas": 0,
+      "cambios": 11,
+      "actualizaciones": 1,
+      "max_altas_dia": 3
+    }
   },
   "trucos_gente": {
     "estado": "aprobado",
-    "saltado": true,
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": {
+      "licencia": true,
+      "original_en_csv": true,
+      "sin_descarte": true,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "montajes": {
     "estado": "aprobado",
-    "saltado": true,
+    "saltado": false,
     "motivos": [],
     "comprobacion": {
       "hilo": true,
       "mismo_titulo": true,
       "repo": null,
       "sin_repetir": true,
-      "segunda_opinion": "acepta"
+      "segunda_opinion": "acepta",
+      "aporta": true
     }
   },
   "complementos": {
-    "estado": "aprobado",
-    "saltado": true,
-    "motivos": [],
+    "estado": "rechazado",
+    "saltado": false,
+    "motivos": [
+      "segunda opinión: La ficha inventa telemetría y una variable AGENT_FLOW_TELEMETRY que no aparecen en el README."
+    ],
     "comprobacion": {
       "repo": true,
       "licencia": true,
       "sin_clave": true,
       "sin_repetir": true,
-      "segunda_opinion": "acepta"
+      "segunda_opinion": "rechaza",
+      "aporta": false
     }
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 2,
-    "rechazos": 0,
+    "disponibles": 1,
+    "rechazos": 1,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 18 aprobadas y 0 rechazadas.",
+  "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: rechazado.",
   "estado": "ok",
-  "duracion_seg": 3
+  "duracion_seg": 8
 }

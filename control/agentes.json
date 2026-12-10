@@ -676,9 +676,9 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-09T06:12",
-    "proxima": "2026-12-09T07:00",
-    "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 18 aprobadas y 0 rechazadas.",
+    "ultima": "2026-12-10T06:13",
+    "proxima": "2026-12-10T07:00",
+    "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: rechazado.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:22",
@@ -928,6 +928,56 @@
         "tipo": "revision",
         "confirmado": true,
         "fuente": "https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-10T06:13",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado «Gemini agente: una caja para preguntar, trabajar y programar»: segunda opinión: Es un producto para cuentas de empresa y el texto no explica cómo acceder ni qué cambia de verdad: solo reformula el titular oficial. Un principiante se queda sin saber si puede usarlo.",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-10T06:13",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazada la propuesta de «Por temática»: busqueda[2]: la frase tiene que ser una sola frase; la puesta al día de napkin.ai no viene explicada en el detalle",
+        "slug": null,
+        "tipo": "tematicas",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-10T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Qué aprender para currar en remoto siendo de Económicas».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-10T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Un mercado de apuestas donde predices dónde cae una pelota».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50667726",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-10T06:13",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el complemento: segunda opinión: La ficha inventa telemetría y una variable AGENT_FLOW_TELEMETRY que no aparecen en el README.",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/patoles/agent-flow",
         "cita": null
       }
     ]
