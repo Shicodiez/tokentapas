@@ -15,6 +15,7 @@ if (!noindex && migas.length) ld.push({
   itemListElement: [{ nombre: 'Inicio', url: '/' }, ...migas].map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.url, Astro.site).href })),
 });
 if (!noindex && datos) for (const d of Array.isArray(datos) ? datos : [datos]) ld.push({ '@context': 'https://schema.org', ...d });
+const esArticulo = (Array.isArray(datos) ? datos : datos ? [datos] : []).some((d) => d['@type'] === 'Article');
 const ldTexto = ld.map((x) => JSON.stringify(x).replace(/</g, '\\u003c'));
 const ruta = Astro.url.pathname;
 const menu = [
@@ -38,7 +39,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <meta name="description" content={descripcion} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={esArticulo ? 'article' : 'website'} />
   <meta property="og:site_name" content="TokenTapas" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content={titulo} />

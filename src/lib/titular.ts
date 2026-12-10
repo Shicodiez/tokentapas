@@ -12,3 +12,9 @@ export const titular = {
 export const titularCompleto = Object.values(titular).every(Boolean);
 export const anunciosActivos = false; // Pasará a true cuando AdSense y el banner de cookies certificado estén listos
 export const ACTUALIZADO_LEGAL = '7 de diciembre de 2026';
+
+// Autor de los artículos para Google (Sergio, 9 dic 2026: la web se firma con su nombre completo).
+// Si la variable no está (pruebas en local), queda TokenTapas como autor.
+export const autorArticulo = (site: URL | undefined) => titular.nombre
+  ? { '@type': 'Person', name: titular.nombre, url: new URL('/como-lo-hacemos/', site).href }
+  : { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', site).href };
