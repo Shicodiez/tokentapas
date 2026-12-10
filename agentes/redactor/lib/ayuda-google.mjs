@@ -24,6 +24,8 @@ const PALABRAS_VACIAS = new Set(
     'articles', 'products', 'platforms', 'read', 'more', 'source', 'sources', 'official',
     'generate', 'generates', 'generating', 'generated', 'share', 'shares', 'sharing', 'settings',
     'setting', 'account', 'accounts', 'model',
+    'gemini', 'google', 'apps', 'help', 'android', 'phone', 'phones', 'tablet', 'tablets', 'iphone', 'ipad',
+    'computer', 'desktop', 'mobile', 'workspace', 'notebooklm',
     'models', 'today', 'update', 'updates', 'nuevo', 'nueva', 'llega', 'estrena', 'ahora',
   ],
 );
@@ -72,8 +74,10 @@ function evaluarPagina(candidato, pagina, minimoComunes = 4) {
   // solape de términos poco comunes en el texto. Cuatro palabras genéricas no
   // bastan.
   const porTitulo = tituloComunes >= 1 && comunes >= 3;
+  // 10 dic 2026: sin un término del título de la novedad en el título de la
+  // página, no vale (se colaba la página de «notebooks» en la del agente).
   const porTexto =
-    propias.length >= 5 && comunes >= Math.max(minimoComunes, Math.ceil(propias.length * 0.25));
+    tituloComunes >= 1 && propias.length >= 5 && comunes >= Math.max(minimoComunes, Math.ceil(propias.length * 0.25));
   return {
     valida: porTitulo || porTexto,
     comunes,

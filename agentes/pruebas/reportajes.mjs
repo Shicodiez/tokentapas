@@ -7,6 +7,7 @@ import { validarSalida } from '../redactor/lib/redactar.mjs';
 import { validarFormato } from '../revisor/lib/revisar.mjs';
 import { evaluarCalidad, seccionesDeNovedad } from '../comun/calidad.mjs';
 import { ampliarConAyudaGoogle } from '../redactor/lib/ayuda-google.mjs';
+import { limpiarEncaje, validarComoEncaja } from '../comun/encaje.mjs';
 import { tareasRelacionadas } from '../redactor/lib/contexto.mjs';
 import { validarPropuesta } from '../redactor/lib/trucos.mjs';
 import { procesarRehaceres, rehacerNovedadArchivo } from '../herramientas/rehacer-novedades.mjs';
@@ -205,17 +206,15 @@ await prueba('Dos párrafos que dicen lo mismo: el Revisor lo rechaza por repeti
   );
 });
 
-await prueba('«Cómo encaja» con una cifra que no está en el contexto: rechazado', async () => {
+await prueba('«Cómo encaja» con una cifra que no está en el contexto: se quita la sección', async () => {
   const salida = salidaReportaje({
     como_encaja:
       'En la guía de crear imágenes, Gemini aparece en el puesto 9 de 4 aplicaciones. Puedes leerla entera en [crear imágenes](/que-ia-uso/crear-imagenes/).',
   });
   const validado = validarSalida({ salida, candidato: CANDIDATO, hoy: HOY, contextoTokenTapas: CONTEXTO });
-  assert.equal(validado.ok, false);
-  assert.ok(
-    (validado.errores ?? []).some((e) => /contexto de TokenTapas/i.test(e)),
-    (validado.errores ?? []).join('; '),
-  );
+  assert.equal(validado.ok, true, (validado.errores ?? []).join('; '));
+  assert.ok(!validado.texto.includes('## Cómo encaja'));
+  assert.ok(validarComoEncaja(salida.como_encaja, CONTEXTO).some((e) => /contexto de TokenTapas/i.test(e)));
 });
 
 await prueba('«Lo que no se sabe todavía» vacío: la sección no aparece', async () => {
@@ -537,18 +536,48 @@ await prueba('Pieza sin entradilla: rechazada', async () => {
   assert.ok((validado.errores ?? []).some((e) => /entradilla/i.test(e)), (validado.errores ?? []).join('; '));
 });
 
-await prueba('«Cómo encaja» con una valoración: rechazado', async () => {
+await prueba('«Cómo encaja» con una valoración: se quita la sección', async () => {
+  const texto = 'Gemini es la mejor opción para esto. También es la más recomendable para todos.';
   const validado = validarSalida({
-    salida: salidaReportaje({ como_encaja: 'Gemini es la mejor opción para esto. También es la más recomendable para todos.' }),
+    salida: salidaReportaje({ como_encaja: texto }),
     candidato: CANDIDATO,
     hoy: HOY,
     contextoTokenTapas: CONTEXTO,
   });
-  assert.equal(validado.ok, false);
-  assert.ok(
-    (validado.errores ?? []).some((e) => /valoraciones|no se apoya/i.test(e)),
-    (validado.errores ?? []).join('; '),
-  );
+  assert.equal(validado.ok, true, (validado.errores ?? []).join('; '));
+  assert.ok(!validado.texto.includes('## Cómo encaja'));
+  assert.ok(validarComoEncaja(texto, CONTEXTO).some((e) => /valoraciones|no se apoya/i.test(e)));
+});
+
+await prueba('«Cómo encaja»: «Título» (/ruta/) se convierte en enlace y las rutas sueltas no pasan', async () => {
+  const limpio = limpiarEncaje('Gemini sale en «Crear imágenes» (/que-ia-uso/crear-imagenes/) en el puesto 2. La guía completa está en [Crear imágenes](/que-ia-uso/crear-imagenes/).');
+  assert.match(limpio, /\[Crear imágenes\]\(\/que-ia-uso\/crear-imagenes\/\)/);
+  assert.equal(validarComoEncaja(limpio, CONTEXTO).length, 0, validarComoEncaja(limpio, CONTEXTO).join('; '));
+  const suelta = 'Gemini sale en la guía de Crear imágenes /que-ia-uso/crear-imagenes/ en el puesto 2. Es el dato de la guía de Crear imágenes.';
+  assert.ok(validarComoEncaja(suelta, CONTEXTO).some((e) => /rutas sueltas/.test(e)));
+});
+
+await prueba('«Cómo encaja»: más de 3 frases no pasa', async () => {
+  const largo = 'Gemini sale en el puesto 7 de la guía de crear imágenes. Es el dato de la guía de crear imágenes. Lo puedes ver en [crear imágenes](/que-ia-uso/crear-imagenes/). Otra vez el puesto 7 de la guía de crear imágenes.';
+  assert.ok(validarComoEncaja(largo, CONTEXTO).some((e) => /más de 3 frases/.test(e)));
+});
+
+await prueba('Ayuda de Google: «Gemini Apps» en el título de la página no basta', async () => {
+  const { ayuda } = await ampliarConAyudaGoogle({
+    candidato: {
+      ...CANDIDATO,
+      titulo: 'Bringing the Gemini agent to businesses everywhere',
+      textoFuente: 'The Gemini agent can answer questions, do knowledge work, and generate code from a single box. Projects and notebooks for businesses.',
+      urls: [URL_FUENTE],
+    },
+    cfg: { trucos: { paginas: ['https://support.google.com/gemini/answer/16972047'] } },
+    abrir: async () => ({
+      ok: true,
+      titulo: 'Organize your projects with notebooks in Gemini Apps - Android phone & tablet - Gemini Apps Help',
+      texto: 'Organize your projects with notebooks in Gemini Apps. Notebooks keep your projects, files and chats for businesses and knowledge work together. '.repeat(4),
+    }),
+  });
+  assert.equal(ayuda, null);
 });
 
 await prueba('La tarea no se elige por un trozo de palabra', async () => {

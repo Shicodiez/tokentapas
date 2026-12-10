@@ -17,6 +17,8 @@ function sinBarraFinal(ruta) {
 // Conserva los enlaces internos en formato markdown; quita el resto de marcas.
 export function limpiarEncaje(valor) {
   return String(valor ?? '')
+    // «Título» (/ruta/) → [Título](/ruta/): el modelo a veces escribe así los enlaces.
+    .replace(/[«"“]([^»"”\n]{3,160})[»"”]\s*\((\/[a-z0-9][^\s)]*)\)/gi, '[$1]($2)')
     .replace(/`{1,3}([^`]+)`{1,3}/g, '$1')
     .replace(/[*_~]{1,3}/g, '')
     .replace(/^\s{0,3}#{1,6}\s+/gm, '')
@@ -62,6 +64,16 @@ export function validarComoEncaja(texto, contexto) {
 
   if (/(?:https?:\/\/|www\.)/i.test(valor)) {
     errores.push('la sección «Cómo encaja» solo puede llevar enlaces internos de TokenTapas');
+  }
+
+  // Los enlaces van como enlace de verdad [texto](/ruta/); nada de rutas sueltas.
+  const sinEnlaces = valor.replace(/\[[^\]]+\]\(\/[^)\s]+\)/g, ' ');
+  if (enlacesInternosEn(sinEnlaces).length > 0) {
+    errores.push('la sección «Cómo encaja» tiene rutas sueltas; los enlaces van como [texto](/ruta/)');
+  }
+  if (valor.length > 700) errores.push('la sección «Cómo encaja» es demasiado larga (máximo 700 caracteres)');
+  if (valor.split(/(?<=[.!?])\s+/).filter((f) => f.trim()).length > 3) {
+    errores.push('la sección «Cómo encaja» tiene más de 3 frases');
   }
 
   const permitidos = new Set((Array.isArray(contexto.enlaces) ? contexto.enlaces : []).map(sinBarraFinal));

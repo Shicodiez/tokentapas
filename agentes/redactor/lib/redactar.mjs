@@ -50,7 +50,7 @@ SECCIONES PROPIAS
 - «Cómo probarlo»: pasos sencillos para encontrarlo en la app, SOLO si la fuente oficial o la ayuda oficial lo explica. Si no lo explica, escribe exactamente: «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» No inventes menús, botones ni rutas. Al menos dos frases.
 - «Lo que no se sabe todavía» (opcional): lo que la compañía no ha contado y un lector se preguntaría, dicho con honradez («no han dicho cuándo llega a todo el mundo»). Solo cosas que de verdad falten; no inventes dudas. Si no hay nada que decir, devuelve este campo vacío.
 - «Para quién es»: principiante, con experiencia o para todos, con una frase de por qué. Al menos dos frases.
-- «Cómo encaja con lo que ya había» (opcional): solo si el CONTEXTO DE TOKENTAPAS trae datos. Cuenta cómo encaja esta novedad con las novedades anteriores de esa IA, con la guía «¿Qué IA uso?» de la tarea y con los trucos de la casa. Cada frase tiene que apoyarse en un dato concreto del contexto (el título de una novedad, una guía, un puesto o un truco) o en uno de sus enlaces internos; no valen frases sueltas ni valoraciones («la mejor», «la más recomendable», «supera a»). Usa SOLO los datos y los enlaces internos que aparecen en ese contexto; no inventes enlaces, puestos ni cifras. Si el contexto está vacío o no trae nada relacionado, devuelve este campo vacío.
+- «Cómo encaja con lo que ya había» (opcional): solo si el CONTEXTO DE TOKENTAPAS trae datos. Cuenta cómo encaja esta novedad con las novedades anteriores de esa IA, con la guía «¿Qué IA uso?» de la tarea y con los trucos de la casa. Cada frase tiene que apoyarse en un dato concreto del contexto (el título de una novedad, una guía, un puesto o un truco) o en uno de sus enlaces internos; no valen frases sueltas ni valoraciones («la mejor», «la más recomendable», «supera a»). Usa SOLO los datos y los enlaces internos que aparecen en ese contexto; no inventes enlaces, puestos ni cifras. Máximo 3 frases. Cada enlace va en formato markdown [texto](/ruta/), nunca como ruta suelta entre paréntesis. Habla solo de lo que trata de la MISMA función o tarea; no menciones novedades de otros temas solo por ser de la misma IA. Si el contexto está vacío o no trae nada relacionado, devuelve este campo vacío.
 - Los enlaces internos solo pueden ir en «Cómo encaja con lo que ya había», copiados exactamente del CONTEXTO DE TOKENTAPAS. En el resto del texto no hay enlaces, listas ni imágenes.
 
 CITAS
@@ -271,12 +271,14 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
     }
   }
 
-  const comoEncaja = limpiarEncaje(salida?.como_encaja);
+  // «Cómo encaja» es opcional: si no pasa las comprobaciones, se quita la
+  // sección y la novedad sigue adelante (10 dic 2026).
+  let comoEncaja = limpiarEncaje(salida?.como_encaja);
   if (comoEncaja) {
-    if (comoEncaja.length < 60) errores.push('la sección «Cómo encaja» es demasiado corta');
-    if (comoEncaja.length > 1800) errores.push('la sección «Cómo encaja» es demasiado larga');
-    if (contarFrases(comoEncaja) < 2) errores.push('la sección «Cómo encaja» necesita al menos dos frases');
-    errores.push(...validarComoEncaja(comoEncaja, contextoTokenTapas));
+    const fallosEncaje = [...validarComoEncaja(comoEncaja, contextoTokenTapas)];
+    if (comoEncaja.length < 60) fallosEncaje.push('demasiado corta');
+    if (contarFrases(comoEncaja) < 2) fallosEncaje.push('necesita al menos dos frases');
+    if (fallosEncaje.length > 0) comoEncaja = '';
   }
 
   const texto = [

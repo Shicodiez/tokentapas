@@ -81,6 +81,7 @@ async function leerNovedadesPublicadas(raiz) {
       titulo: datos.titulo ? String(datos.titulo) : fichero.replace(/\.md$/, ''),
       fecha: datos.fecha ? String(datos.fecha) : null,
       ia: datos.ia ? String(datos.ia) : null,
+      resumen: datos.resumen ? String(datos.resumen) : '',
     });
   }
   return salida;
@@ -129,18 +130,25 @@ export async function construirContextoTokenTapas({ raiz, candidato, hoy = null,
   const slug = candidato?.slug ? String(candidato.slug) : null;
   if (!raiz) return vacio;
 
+  const tareasCrudo = await leerJson(path.join(raiz, 'data', 'tareas.json'), null);
+  const tareas = Array.isArray(tareasCrudo) ? tareasCrudo : tareasCrudo?.tareas ?? [];
+  const relacionadas = tareasRelacionadas({ candidato, tareas });
+  // Solo cuenta lo que trata de la MISMA tarea (10 dic 2026: el modelo citaba
+  // novedades de Nano Banana en una sobre un agente solo por ser de Gemini).
+  const tareasCandidato = new Set(relacionadas.map((t) => t.slug));
+  const mismaTarea = (texto) =>
+    tareasCandidato.size > 0 &&
+    tareasRelacionadas({ candidato: { titulo: texto }, tareas, max: 3 }).some((t) => tareasCandidato.has(t.slug));
+
   const novedades = await leerNovedadesPublicadas(raiz);
   const previas = novedades
     .filter((n) => n.archivo !== excluirArchivo)
+    .filter((n) => mismaTarea(`${n.titulo} ${n.resumen ?? ''}`))
     .filter((n) => (slug && n.ia === slug) || (!slug && n.ia === null))
     .filter((n) => (hoy ? (diasEntre(n.fecha, hoy) ?? 0) >= 0 : true))
     .sort((a, b) => String(b.fecha ?? '').localeCompare(String(a.fecha ?? '')))
     .slice(0, 3)
     .map((n) => ({ ...n, enlace: `/novedades/${n.slug}/` }));
-
-  const tareasCrudo = await leerJson(path.join(raiz, 'data', 'tareas.json'), null);
-  const tareas = Array.isArray(tareasCrudo) ? tareasCrudo : tareasCrudo?.tareas ?? [];
-  const relacionadas = tareasRelacionadas({ candidato, tareas });
 
   const guias = [];
   for (const tarea of relacionadas) {
@@ -164,6 +172,7 @@ export async function construirContextoTokenTapas({ raiz, candidato, hoy = null,
   const trucos = (Array.isArray(trucosCrudo) ? trucosCrudo : [])
     .filter((t) => t?.titulo)
     .filter((t) => (slug ? t.ia === slug : false))
+    .filter((t) => mismaTarea(`${t.titulo} ${t.texto ?? ''}`))
     .slice(0, 2)
     .map((t) => ({
       titulo: String(t.titulo),

@@ -30,7 +30,7 @@ const RE_PROMESA =
   /\b(?:gana dinero|ganar dinero|hazte rico|hacerte rico|dinero f[aá]cil|ingresos pasivos|hazte millonario|hacerte millonario|sin esfuerzo|beneficios garantizados|rentabilidad garantizada)\b/i;
 
 const DESCARTES_COMUNES = [
-  /\b(?:criptomonedas?|crypto|bitcoin|ethereum|blockchain|nft|defi|web3|trading|trader|inversi[oó]n|inversiones|bolsa|acciones|apuestas?|apostar|casino|p[oó]ker|ruleta|loter[ií]a)\b/i,
+  /\b(?:criptomonedas?|crypto|bitcoin|ethereum|blockchain|nft|defi|web3|trading|trader|inversi[oó]n|inversiones|bolsa|acciones|apuestas?|apostar|apuestas deportivas|casino|p[oó]ker|ruleta|loter[ií]a|gambling|gamble|betting|bets?|wagers?|sportsbook|prediction markets?|mercados? de predicci[oó]n|slot machines?|tragaperras)\b/i,
   /\b(?:fuck|shit|bitch|asshole|bastard|puta|mierda|joder|gilipollas)\b/i,
   /\b(?:how i|why i|what i learned|lessons learned|my experience|rant|opinion|thoughts on|blog post)\b/i,
   /\b(?:porno|sexual|er[oó]tico|adulto|desnudo|onlyfans|nsfw)\b/i,
@@ -166,6 +166,8 @@ function comprobacionesDeTexto(texto) {
   const pagos = motivosDePago(valor);
   if (pagos.length > 0) errores.push(`habla de dinero o planes («${pagos[0].texto}»)`);
   if (RE_PROMESA.test(valor)) errores.push('promete dinero o beneficios garantizados');
+  // 10 dic 2026: se coló «Un mercado de apuestas…»; el texto final también se mira.
+  if (DESCARTES_COMUNES[0].test(valor)) errores.push('habla de apuestas, inversión o cripto');
   if (/(?:https?:\/\/|www\.)/i.test(valor)) errores.push('lleva un enlace');
   return errores;
 }
