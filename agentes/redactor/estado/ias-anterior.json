@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha": "2026-12-09",
+  "fecha": "2026-12-10",
   "ias": {
     "chatgpt": {
       "datos": {
@@ -13,12 +13,15 @@
         "verificado": true,
         "privacidad": {
           "actualizado": "2026-12-09",
-          "fuente": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
-          "resumen": "ChatGPT usa tus conversaciones para entrenar sus modelos, salvo que lo desactives.",
+          "fuente": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+          "resumen": "ChatGPT puede usar tus conversaciones para entrenar sus modelos, salvo que apagues el ajuste «Improve the model for everyone». El cambio vale para toda tu cuenta, no solo para un aparato.",
           "puntos": [
-            "Por defecto, lo que hablas con ChatGPT sirve para entrenar y mejorar sus modelos",
-            "Puedes desactivarlo en sus controles de datos o en su portal de privacidad («do not train on my content»)",
-            "Al desactivarlo, tus conversaciones nuevas ya no se usan para entrenar"
+            "Por defecto, lo que hablas con ChatGPT puede servir para entrenar y mejorar sus modelos",
+            "Para apagarlo: Settings → Data Controls → desactiva «Improve the model for everyone» (en el ordenador, desde el icono de tu perfil; en el móvil, desde el menú)",
+            "Al apagarlo, tus conversaciones nuevas ya no se usan para entrenar",
+            "Los chats temporales no se usan para entrenar y se borran de sus sistemas en 30 días",
+            "También puedes pedir que no entrene con tu contenido desde su portal de privacidad («do not train on my content»)",
+            "Puedes descargar tus datos: Settings → Data Controls → «Export Data» (te llega un archivo por correo)"
           ]
         },
         "especialidades": {
@@ -57,13 +60,18 @@
         "descripcion": "Asistente de IA muy bueno escribiendo, con documentos largos y programando. Se puede ampliar con Skills y conectores.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://www.anthropic.com/legal/privacy",
-          "resumen": "Anthropic puede usar tus conversaciones para entrenar sus modelos, salvo que lo desactives. Aparece la opción de desactivar el entrenamiento (\"Opt-out\").",
+          "actualizado": "2026-12-09",
+          "fuente": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+          "resumen": "Claude puede usar tus conversaciones para entrenar sus modelos si tienes encendido el ajuste «Model Improvement». Puedes encenderlo o apagarlo cuando quieras en sus ajustes de privacidad.",
           "puntos": [
-            "Usa datos públicos de internet, acuerdos con empresas y datos de usuarios para entrenar modelos",
-            "Puede usar tus entradas y salidas (conversaciones) salvo que desactives esa opción",
-            "Usa cookies y tecnologías similares para gestionar el servicio"
+            "El ajuste se llama «Model Improvement» y está en Settings → Privacy",
+            "Con el ajuste encendido, tus conversaciones nuevas pueden guardarse hasta 5 años, sin tu nombre, para entrenar",
+            "Con el ajuste apagado, no usa tus conversaciones para entrenar (lo que ya se usó en modelos terminados se queda ahí)",
+            "Si borras una conversación, sale del historial al momento, se elimina de sus servidores en 30 días y no se usa para entrenar",
+            "Los chats de incógnito no se usan para entrenar, aunque tengas el ajuste encendido",
+            "Si valoras una respuesta con el pulgar, guarda esa conversación como opinión durante 5 años y puede usarla para entrenar",
+            "Las conversaciones marcadas por saltarse sus normas pueden guardarse hasta 2 años y usarse para mejorar la seguridad, aunque hayas apagado el ajuste",
+            "Su política dice que no vende tus datos personales"
           ]
         },
         "especialidades": {
@@ -102,13 +110,17 @@
         "descripcion": "La IA de Google, integrada con Gmail, Drive y el resto de servicios de Google.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
+          "actualizado": "2026-12-09",
           "fuente": "https://support.google.com/gemini/answer/13594961?hl=es",
-          "resumen": "Google explica en un aviso de privacidad cómo trata tus datos cuando usas Gemini con la sesión iniciada.",
+          "resumen": "Gemini puede usar tus chats para entrenar los modelos de Google y una parte la leen personas, según cómo tengas su historial. Puedes cambiarlo en sus ajustes o usar chats temporales.",
           "puntos": [
-            "En Europa y Suiza el servicio lo presta Google Ireland Limited",
-            "Hay preguntas frecuentes sobre cómo controlar si Google usa tus conversaciones para entrenar modelos de IA",
-            "Puedes pedir la eliminación de contenido y exportar tu información"
+            "Con el historial y su opción de entrenamiento encendidos, Google usa tus chats para entrenar sus modelos",
+            "Una parte de los chats la revisan personas; antes se separan de tu cuenta",
+            "Los chats revisados por personas se guardan hasta 3 años, aunque los borres o apagues el historial",
+            "El historial se borra solo a los 18 meses; puedes cambiarlo a 3 meses, 36 meses o dejarlo sin borrar",
+            "Con el historial apagado, los chats se guardan unos 2 meses para responderte y por seguridad",
+            "Los chats temporales no se usan para entrenar y se guardan unos 2 meses",
+            "Puedes borrar tus chats cuando quieras y descargar tus datos con Google Takeout"
           ]
         },
         "especialidades": {
@@ -147,13 +159,16 @@
         "descripcion": "La IA de Microsoft, integrada en Windows, Edge y Microsoft 365 (Word, Excel…).",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://privacy.microsoft.com/es-es/privacystatement",
-          "resumen": "Microsoft puede usar tus datos para entrenar sus modelos de inteligencia artificial. La declaración de privacidad explica cómo controlar tus datos.",
+          "actualizado": "2026-12-09",
+          "fuente": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history",
+          "resumen": "Con la app nueva de Copilot (desde el 18 de agosto de 2026) y tu cuenta personal de Microsoft, lo que le escribes, sus respuestas y tus archivos no se usan para entrenar sus modelos base.",
           "puntos": [
-            "Microsoft puede usar tus datos para desarrollar y entrenar modelos de IA.",
-            "Puedes controlar tus datos personales y ejercer tus derechos de protección de datos.",
-            "Microsoft cumple con los marcos de privacidad de datos UE-EE.UU. y Suiza-EE.UU."
+            "Tus mensajes, sus respuestas y tus archivos no se usan para entrenar sus modelos base",
+            "Si le das tu opinión (es opcional), Microsoft la usa para mejorar Copilot, pero no para entrenar esos modelos",
+            "Memoria: Settings → Personalization → apaga «Saved memories»; lo guardado se borra aparte en Manage → «Delete all memories»",
+            "Puedes borrar chats sueltos desde la lista de chats (… → Delete) y exportar o borrar todo tu historial desde el panel de privacidad de Microsoft",
+            "Anuncios: Settings → Personalization → apaga «Allow ads personalization»; si no, pueden usar tu historial y tus memorias",
+            "Si aún usas la app antigua de Copilot, sus normas son otras: mira su ayuda"
           ]
         },
         "especialidades": {
@@ -230,15 +245,17 @@
         "descripcion": "IA muy potente, con modelos abiertos que también se pueden usar en tu ordenador.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-          "resumen": "DeepSeek dice que usa tus datos, incluidos tus mensajes, para entrenar y mejorar sus modelos de IA. La política no indica en este texto que puedas desactivarlo ni menciona el RGPD europeo.",
+          "actualizado": "2026-12-09",
+          "fuente": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+          "resumen": "DeepSeek puede usar lo que le escribes y sus respuestas para mejorar y entrenar sus modelos, después de quitarles lo que te identifica. Puedes desactivarlo con el ajuste «Improve the model for everyone».",
           "puntos": [
-            "Usa tus mensajes y el historial de chat para entrenar y mejorar sus modelos.",
-            "Recoge datos como la dirección IP, el dispositivo y la ubicación aproximada.",
-            "Dice que no hace perfiles ni decisiones automáticas con efectos legales sobre ti.",
-            "No se menciona en este texto una opción para desactivar el entrenamiento con tus datos.",
-            "No se menciona el cumplimiento del RGPD europeo."
+            "Por defecto, tus mensajes y sus respuestas pueden servir para entrenar sus modelos, tras quitarles lo que te identifica",
+            "Para evitarlo, apaga «Improve the model for everyone» en sus ajustes",
+            "Recoge lo que escribes, tus audios, archivos y fotos, además de datos del aparato y una ubicación aproximada por tu IP",
+            "Puedes borrar tu historial de chats desde los ajustes; si borras la cuenta, no se puede recuperar nada",
+            "Guarda tus datos mientras tengas la cuenta, en servidores que pueden estar fuera de tu país",
+            "Su política dice que no vende tus datos personales ni los usa para anuncios personalizados",
+            "Para pedir tus derechos sobre tus datos: privacy@deepseek.com"
           ]
         },
         "especialidades": {
@@ -277,20 +294,22 @@
         "descripcion": "IA de la empresa Mistral AI. Su asistente se llama Vibe.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://legal.mistral.ai/terms/privacy-policy",
-          "resumen": "Mistral es una empresa francesa y trata tus datos personales para dar el servicio. La política dice que los modelos se entrenan con datos públicos de internet de terceros. También menciona que puedes desactivar el uso de parte de tu IP y controlar la función de memoria o base de conocimiento.",
+          "actualizado": "2026-12-09",
+          "fuente": "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
+          "resumen": "Con una cuenta personal, Mistral Vibe usa por defecto lo que le escribes (también documentos y mensajes de voz) para entrenar sus modelos. Puedes desactivarlo cuando quieras en sus ajustes.",
           "puntos": [
-            "Mistral AI es una empresa francesa con sede en París.",
-            "Los modelos se entrenan con datos públicos de internet de terceros, que pueden contener datos personales.",
-            "Puedes desactivar el uso de parte de tu dirección IP desde tus preferencias.",
-            "Puedes apagar la función de memoria o base de conocimiento y borrar o editar lo que guarda.",
-            "La política no dice claramente si se entrenan los modelos con tus conversaciones ni si se puede desactivar ese entrenamiento."
+            "Por defecto, tus conversaciones, documentos y mensajes de voz pueden servir para entrenar sus modelos",
+            "Para desactivarlo en el móvil: Settings → Data & Account Controls → desmarca «Enable data sharing»",
+            "En el ordenador: admin.mistral.ai → Vibe → Privacy → apaga «Allow your interactions to be used to train our models»",
+            "Si valoras una respuesta con el pulgar, esa conversación se guarda como opinión y también puede usarse para entrenar",
+            "Tus conversaciones se guardan mientras no las borres o cierres la cuenta; puedes borrarlas una a una y exportar tus datos",
+            "La memoria guarda detalles tuyos para otras charlas (a veces sin pedírselo): puedes apagarla y borrar lo guardado",
+            "Su política dice que en el último año no ha vendido tus datos personales"
           ]
         },
         "especialidades": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://mistral.ai/products/le-chat",
+          "actualizado": "2026-12-09",
+          "fuente": "https://mistral.ai/products/vibe/",
           "puntos": [
             "Escribir, probar y desplegar código",
             "Investigar en web y documentos internos",
@@ -324,13 +343,17 @@
         "descripcion": "La IA de Meta, la que aparece dentro de WhatsApp, Instagram y Facebook.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
-          "fuente": "https://www.facebook.com/privacy/policy/",
-          "resumen": "Meta usa la información que recoge para personalizar y mejorar sus productos, incluida Meta AI. La política no detalla en este texto si se puede desactivar el entrenamiento con conversaciones.",
+          "actualizado": "2026-12-09",
+          "fuente": "https://www.meta.com/help/artificial-intelligence/2457110494637611/",
+          "resumen": "Meta usa lo que hablas con Meta AI para mejorar su inteligencia artificial. También usa datos de tu perfil (edad, sexo, intereses) para personalizar las respuestas.",
           "puntos": [
-            "Meta dice que no vende tu información a nadie.",
-            "La información se usa para personalizar funciones como Meta AI.",
-            "La política indica que puedes gestionar tu información en los ajustes de los productos de Meta."
+            "Meta usa tus conversaciones con sus IAs para mejorar la IA de Meta",
+            "Si Meta AI no sabe responder, puede pasar tus mensajes y datos generales a empresas colaboradoras para darte mejores resultados",
+            "Usa tu ubicación y datos de tu perfil e intereses para personalizar lo que te contesta",
+            "Para borrarlo todo en la app: Menú → Settings → Data & privacy → Manage your information → «Delete all chats and media»",
+            "Borrar los chats no borra lo que publicaste en público ni las publicaciones de otros en las que sales",
+            "Si hablas por voz, la grabación se queda un tiempo en el historial y el texto escrito se queda guardado",
+            "Puedes descargar una copia de tu información desde el Centro de cuentas de Meta"
           ]
         },
         "especialidades": {
@@ -360,14 +383,17 @@
         "descripcion": "La IA de Alibaba, con modelos abiertos muy usados para programar y para instalar en tu ordenador.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
+          "actualizado": "2026-12-09",
           "fuente": "https://qwen.ai/privacypolicy",
-          "resumen": "Qwen puede usar tus conversaciones y comentarios, pero solo después de quitar los datos que te identifican, para entrenar y mejorar sus modelos.",
+          "resumen": "Qwen puede usar lo que le escribes y tus valoraciones para entrenar sus modelos, pero solo después de quitar los datos que te identifican. Su política no explica ningún botón para desactivarlo.",
           "puntos": [
-            "Puede usar contenido y comentarios anonimizados para entrenar sus modelos de IA.",
-            "Recoge lo que escribes y subes: textos, archivos, imágenes, audio y vídeo.",
-            "Recoge datos del dispositivo, registros de uso y cookies.",
-            "Puedes escribir a privacy@qwen.com para preguntas sobre tus datos."
+            "Puede usar tus conversaciones y tus opiniones, sin datos que te identifiquen, para entrenar sus modelos",
+            "Si valoras una respuesta con me gusta o no me gusta, guarda esa conversación como opinión",
+            "Recoge lo que escribes y subes: textos, archivos, imágenes, audio y vídeo",
+            "La función de memoria guarda detalles de tus charlas para recordarlos después",
+            "Puedes borrar tu cuenta tú mismo desde los ajustes de Qwen",
+            "Puedes pedir ver, corregir o borrar tus datos, o oponerte a cómo los usa: privacy@qwen.com",
+            "Su política no explica un ajuste para dejar de entrenar con tus datos"
           ]
         },
         "especialidades": {
@@ -406,15 +432,16 @@
         "descripcion": "IA de Moonshot AI, conocida por manejar textos muy largos y por sus agentes.",
         "verificado": true,
         "privacidad": {
-          "actualizado": "2026-12-01",
+          "actualizado": "2026-12-09",
           "fuente": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
-          "resumen": "Kimi dice que puede usar lo que escribes y generas para entrenar y mejorar sus modelos de IA. También dice que cumple el RGPD europeo.",
+          "resumen": "Kimi usa lo que le escribes y lo que genera para entrenar y mejorar sus modelos. Su política no explica ningún botón para desactivarlo; puedes escribirles para oponerte.",
           "puntos": [
-            "Usa tus mensajes, archivos, imágenes y audios para entrenar y mejorar sus modelos de IA",
-            "La base legal puede ser el interés legítimo o tu consentimiento, según el país",
-            "Cumple el Reglamento General de Protección de Datos (RGPD) de la Unión Europea y el Reino Unido",
-            "Puede recoger datos de ubicación aproximada a partir de tu dirección IP",
-            "Usa cookies; algunas necesitan tu consentimiento"
+            "Usa tus mensajes, archivos, imágenes y audios para entrenar y mejorar sus modelos",
+            "Su política no explica un ajuste para dejar de entrenar con tus datos",
+            "Puedes pedir ver, corregir o borrar tus datos, u oponerte a cómo los usa, escribiendo a governance@moonshot.ai",
+            "Para borrar la cuenta: Settings → «Account & Security» (en la web) o «Account Security» (en la app) → «Delete Account»; no tiene vuelta atrás",
+            "Antes de borrar la cuenta, te recomienda guardar lo que quieras conservar",
+            "Recoge tu IP, datos del aparato y cookies; algunas cookies necesitan tu permiso"
           ]
         },
         "especialidades": {

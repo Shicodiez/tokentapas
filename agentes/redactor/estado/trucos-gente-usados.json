@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-09T05:13:14.298Z",
+  "actualizado": "2026-12-10T05:13:19.997Z",
   "usados": [
     {
       "act": "Weekend DIY Project Planner (YAML)",
@@ -73,6 +73,13 @@
       "estado": "publicado",
       "revisado": "2026-12-07",
       "publicado": "2026-12-09"
+    },
+    {
+      "act": "Career advisor for economic graduate",
+      "prompt": "Suggest skills to build in coursera for an economic graduate student to get a remote job quickly in today's market",
+      "titulo": "Qué aprender para currar en remoto siendo de Económicas",
+      "fecha": "2026-12-10",
+      "estado": "propuesto"
     }
   ],
   "rechazados": [
@@ -123,6 +130,13 @@
       "prompt": "I want you to act as a controls engineer writing a Function Block Diagram (FBD) block for ${Platform and version}. It scales one analog input and detects bad signals.\n\nSignal: ${Instrument:tank level transmitter}, ${Signal type:4-20 mA}, engineering range ${Low range:0} to ${High range:5000} ${Units:mm}. Raw card range: ${Raw range: give the raw counts for 4 and 20 mA from your card manual, or write UNKNOWN}.\n\nRequirements:\n1. Scale raw to engineering units with linear math or the platform's own scaling instruction.\n2. Quality states: Good, Wire break (under about 3.6 mA equivalent), Over-range (over about 21 mA equivalent). Bad must stay TRUE for ${Debounce time:500 ms} before it latches, so one noisy sample does not trip it.\n3. When Bad, hold the last good value and set a Value_Hold flag. Do not pass a scaled value from a broken wire.\n4. Alarm_Bad latches and clears only on a Reset with the signal Good again.\nIf the raw range is UNKNOWN, do not assume one. Show where it goes and list it as a question.\n\nGive: the FBD network by network as text (block, inputs, outputs, connections), the same logic as Structured Text so I can check it, your assumptions, and a fault-injection test table:\nRaw value written | Duration | Expected engineering value | Quality | Alarm_Bad | Value_Hold",
       "motivo": "Es un encargo técnico de ingeniería de control con lógica de escalado, detección de rotura de hilo y alarmas; no se entiende ni se usa fuera de ese contexto profesional.",
       "fecha": "2026-12-06",
+      "estado": "rechazado"
+    },
+    {
+      "act": "Test-Driven Bug Hunting With Reproduction Agents",
+      "prompt": "Bug report: ${bug}. Follow this strict protocol: PHASE 1 (Reproduce): Write mock-based failing tests that reproduce the exact reported scenario—do not edit any production code yet. Show me the failing test output. PHASE 2 (Hypothesize): List every plausible root cause ranked by likelihood, with evidence from the codebase via Grep/Read. PHASE 3 (Parallel Fix): Spawn one sub-agent per top-3 hypothesis via the Task tool; each agent fixes its hypothesis on a separate git worktree/branch and reports whether the failing test now passes plus whether the full suite stays green. PHASE 4 (Synthesize): Recommend which fix to merge and why, then commit. Refuse to skip phases.",
+      "motivo": "no ha pasado la comprobación: falta la frase de cómo se usa; habla de dinero o planes («$»)",
+      "fecha": "2026-12-10",
       "estado": "rechazado"
     }
   ]

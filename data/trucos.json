@@ -1,5 +1,39 @@
 [
   {
+    "fecha": "2026-12-10",
+    "titulo": "Copia código listo para usar con la API de Claude",
+    "texto": "Los Claude Cookbooks son una colección de código y guías para programar con Claude. Puedes copiar los fragmentos y pegarlos en tus propios proyectos.",
+    "para_que_te_sirve": "Estás montando una función que resuma textos largos y no sabes por dónde empezar. Abres la receta de resumen, copias el fragmento y lo adaptas a tu proyecto en un rato, en vez de pelear con la API desde cero.",
+    "categoria": "GitHub",
+    "dificultad": "Avanzado",
+    "ia": "claude",
+    "enlace": "https://github.com/anthropics/claude-cookbooks",
+    "fuentes": [
+      "https://github.com/anthropics/claude-cookbooks"
+    ],
+    "pasos": [
+      "Entra en el repositorio de Claude Cookbooks en GitHub y echa un vistazo a la tabla de recetas para ver qué temas hay.",
+      "Elige la receta que encaje con lo que quieres hacer, por ejemplo la de resumen (Summarization) o la de clasificación (Classification).",
+      "Abre el enlace de esa receta y revisa el código de ejemplo que incluye.",
+      "Copia el fragmento que te sirva y pégalo en tu proyecto, adaptándolo a tu lenguaje si no usas Python.",
+      "Si vas perdido con la API, empieza por el curso de fundamentos de la API de Claude que enlazan en los requisitos."
+    ],
+    "necesitas": [
+      "Necesitas una clave de la API de Claude para aprovechar los ejemplos.",
+      "Los ejemplos están sobre todo en Python, aunque las ideas valen para cualquier lenguaje que hable con la API.",
+      "Si nunca has usado la API, la página recomienda empezar por su curso de fundamentos."
+    ],
+    "ojo_con": [
+      "Los ejemplos vienen en Python; si usas otro lenguaje, tendrás que adaptar el código."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-09",
     "titulo": "Crea tu propio asistente con Qwen-Agent y dale herramientas",
     "texto": "Qwen-Agent es un marco para montar aplicaciones con modelos Qwen. Con él puedes crear un agente que lea archivos, use herramientas y hasta tenga una interfaz web para chatear con él.",
