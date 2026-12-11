@@ -1,9 +1,9 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-11T08:41:32.662Z",
+  "fecha": "2026-12-11T22:22:30.521Z",
   "fecha_dia": "2026-12-11",
-  "modo": "manual",
+  "modo": "programado",
   "descubrimiento": {
     "candidatos": 6,
     "propuestas": 0,
@@ -118,34 +118,7 @@
       "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     }
   ],
-  "altas": [
-    {
-      "nombre": "GoModel",
-      "url": "https://gomodel.enterpilot.io/",
-      "frase": "Una puerta para usar muchos modelos de IA en tu app y cambiar entre ellos sin tocar código.",
-      "fuente": "https://gomodel.enterpilot.io/",
-      "cita": "an open-source AI gateway written in Go",
-      "comprobado": "2026-12-08",
-      "alta": "2026-12-11",
-      "dominio": "gomodel.enterpilot.io",
-      "tema": "programacion",
-      "cambio_nombre": null,
-      "aprobada_por": "sergio"
-    },
-    {
-      "nombre": "Fleetlayer",
-      "url": "https://fleetlayer.ai/",
-      "frase": "Reúne tus asistentes de programación de varios ordenadores en un solo sitio y te deja seguirlos desde el móvil.",
-      "fuente": "https://fleetlayer.ai/",
-      "cita": "Manage your agents across every machine.",
-      "comprobado": "2026-12-08",
-      "alta": "2026-12-11",
-      "dominio": "fleetlayer.ai",
-      "tema": "programacion",
-      "cambio_nombre": null,
-      "aprobada_por": "sergio"
-    }
-  ],
+  "altas": [],
   "bajas": [],
   "cambios": [],
   "actualizaciones": [],
@@ -254,11 +227,11 @@
     "Suno: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día."
   ],
   "propuesta": {
-    "escrita": true,
-    "archivo": "agentes/borradores/tematicas.json",
-    "motivo": null
+    "escrita": false,
+    "archivo": null,
+    "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 2 altas. 10 avisos.",
+  "resumen": "No ha podido comprobar nada hoy: 10 avisos.",
   "estado": "ok",
-  "duracion_seg": 103
+  "duracion_seg": 102
 }
