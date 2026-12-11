@@ -2,159 +2,46 @@
   "agente": "revisor",
   "version": 2,
   "archivo": "tematicas.json",
-  "hash": "4c1d7d5ee4664f0b9112fa8ade280c3691ffad692b9f93fd3dc10fde1cf392d1",
-  "revisado": "2026-12-10T12:10:26.119Z",
-  "fecha_dia": "2026-12-10",
-  "estado": "parcial",
-  "motivos": [
-    "ideogram.ai: el cambio quita una cita literal que ya estaba",
-    "ideogram.ai: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "leonardo.ai: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "midjourney.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "lumalabs.ai: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "suno.com: el cambio quita una cita literal que ya estaba",
-    "suno.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "udio.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "github.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "lovable.dev: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "deepl.com: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata",
-    "remove.bg: el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-  ],
+  "hash": "e061473025454bddc94d72dbbcafbe5900828f37dbba3fb8ea738b95ffd4f431",
+  "revisado": "2026-12-11T08:43:55.595Z",
+  "fecha_dia": "2026-12-11",
+  "estado": "aprobado",
+  "motivos": [],
   "comprobacion": {
     "citas_comprobadas": 0,
     "fichas_wikidata": 0,
-    "aprobadas_sergio": 3,
-    "altas": 3,
+    "aprobadas_sergio": 2,
+    "altas": 2,
     "bajas": 0,
-    "cambios": 10,
+    "cambios": 0,
     "actualizaciones": 0,
     "max_altas_dia": 3,
-    "aprobadas": 3,
-    "rechazadas": 10
+    "aprobadas": 2,
+    "rechazadas": 0
   },
   "veredictos": {
     "altas": [
       {
-        "dominio": "localbakery.co",
-        "tema": "video",
-        "estado": "aprobado",
-        "motivos": []
-      },
-      {
-        "dominio": "turaen.com",
+        "dominio": "gomodel.enterpilot.io",
         "tema": "programacion",
         "estado": "aprobado",
         "motivos": []
       },
       {
-        "dominio": "opsh.dev",
+        "dominio": "fleetlayer.ai",
         "tema": "programacion",
         "estado": "aprobado",
         "motivos": []
       }
     ],
     "bajas": [],
-    "cambios": [
-      {
-        "dominio": "ideogram.ai",
-        "tema_anterior": "imagen",
-        "tema": "imagen",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio quita una cita literal que ya estaba",
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "leonardo.ai",
-        "tema_anterior": "imagen",
-        "tema": "imagen",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "midjourney.com",
-        "tema_anterior": "imagen",
-        "tema": "imagen",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "lumalabs.ai",
-        "tema_anterior": "video",
-        "tema": "video",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "suno.com",
-        "tema_anterior": "musica",
-        "tema": "musica",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio quita una cita literal que ya estaba",
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "udio.com",
-        "tema_anterior": "musica",
-        "tema": "musica",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "github.com",
-        "tema_anterior": "programacion",
-        "tema": "programacion",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "lovable.dev",
-        "tema_anterior": "programacion",
-        "tema": "programacion",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "deepl.com",
-        "tema_anterior": "otras",
-        "tema": "otras",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      },
-      {
-        "dominio": "remove.bg",
-        "tema_anterior": "otras",
-        "tema": "otras",
-        "estado": "rechazado",
-        "motivos": [
-          "el cambio sustituye la fuente oficial por Wikidata; solo hay que añadir wikidata"
-        ]
-      }
-    ],
+    "cambios": [],
     "actualizaciones": []
   },
   "aprobadas": {
     "altas": [
-      "localbakery.co",
-      "turaen.com",
-      "opsh.dev"
+      "gomodel.enterpilot.io",
+      "fleetlayer.ai"
     ],
     "bajas": [],
     "cambios": [],

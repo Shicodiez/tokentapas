@@ -1,100 +1,67 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-11T05:13:45.283Z",
+  "fecha": "2026-12-11T08:43:55.549Z",
   "fecha_dia": "2026-12-11",
   "modo": "programado (tras el Redactor)",
-  "revisados": [
-    {
-      "archivo": "2026-12-11-gemini-aprende-a-transcribir-audio-real-voces-de-agente-y.md",
-      "titulo": "Gemini aprende a transcribir audio real: voces de agente y grabaciones largas",
-      "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-      "estado": "aprobado",
-      "motivos": [],
-      "instrucciones": null,
-      "segunda_opinion": "acepta"
-    },
-    {
-      "archivo": "2026-12-11-gemini-conecta-mas-aplicaciones-para-que-le-pases-tus-tareas.md",
-      "titulo": "Gemini conecta más aplicaciones para que le pases tus tareas",
-      "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
-      "estado": "aprobado",
-      "motivos": [],
-      "instrucciones": null,
-      "segunda_opinion": "acepta"
-    },
-    {
-      "archivo": "2026-12-11-mazda-y-openai-prueban-agentes-de-ia-para-disenar-coches.md",
-      "titulo": "Mazda y OpenAI prueban agentes de IA para diseñar coches",
-      "ia": "chatgpt",
-      "fuente": "https://openai.com/index/mazda-openai-automotive-design-astra",
-      "estado": "aprobado",
-      "motivos": [],
-      "instrucciones": null,
-      "segunda_opinion": "acepta"
-    }
-  ],
-  "aprobados": 3,
+  "revisados": [],
+  "aprobados": 0,
   "rechazados": 0,
-  "guias_revisadas": 18,
-  "guias_aprobadas": 18,
+  "guias_revisadas": 0,
+  "guias_aprobadas": 0,
   "guias_rechazadas": 0,
   "tematicas": {
-    "estado": "sin-propuesta",
-    "saltado": true,
+    "estado": "aprobado",
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null,
-    "aprobadas": null,
+    "comprobacion": {
+      "citas_comprobadas": 0,
+      "fichas_wikidata": 0,
+      "aprobadas_sergio": 2,
+      "altas": 2,
+      "bajas": 0,
+      "cambios": 0,
+      "actualizaciones": 0,
+      "max_altas_dia": 3,
+      "aprobadas": 2,
+      "rechazadas": 0
+    },
+    "aprobadas": {
+      "altas": [
+        "gomodel.enterpilot.io",
+        "fleetlayer.ai"
+      ],
+      "bajas": [],
+      "cambios": [],
+      "actualizaciones": []
+    },
     "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "licencia": true,
-      "original_en_csv": true,
-      "sin_descarte": true,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
-    }
+    "comprobacion": null
   },
   "montajes": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "hilo": true,
-      "mismo_titulo": true,
-      "repo": null,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
-    }
+    "comprobacion": null
   },
   "complementos": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "repo": true,
-      "licencia": true,
-      "sin_clave": true,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
-    }
+    "comprobacion": null
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 3,
+    "disponibles": 0,
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 3 borradores: 3 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 3 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+  "resumen": "No había borradores nuevos que revisar. Por temática: aprobado.",
   "estado": "ok",
-  "duracion_seg": 11
+  "duracion_seg": 0
 }
