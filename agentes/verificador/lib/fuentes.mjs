@@ -112,8 +112,8 @@ function valorNumerico(valor) {
   return Number.isFinite(n) ? n : null;
 }
 
-export async function verificarEpoch({ propuesta, muestra = false }) {
-  const nueva = await descargarEpoch({ log: () => {} });
+export async function verificarEpoch({ propuesta, muestra = false, descargar = descargarEpoch }) {
+  const nueva = await descargar({ log: () => {} });
   if (!nueva.ok) {
     return { ok: false, licencia_cambiada: nueva.licencia_cambiada === true, motivo: nueva.motivo, datos: null };
   }

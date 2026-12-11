@@ -329,7 +329,9 @@ await prueba('LMArena vacía en mates: se ordena con los exámenes de Epoch AI',
 });
 
 await prueba('licencia cambiada: la fuente no se publica', async () => {
-  const r = await verificarEpoch({ propuesta: { licencia: 'MIT', benchmarks: {} } });
+  // Sin internet: una descarga falsa que sigue en CC BY 4.0 (la propuesta dice MIT).
+  const descargar = async () => ({ ok: true, licencia: 'CC BY 4.0', benchmarks: {} });
+  const r = await verificarEpoch({ propuesta: { licencia: 'MIT', benchmarks: {} }, descargar });
   assert.equal(r.ok, false);
   assert.equal(r.licencia_cambiada, true);
   assert.equal(r.datos, null);
