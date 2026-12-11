@@ -2,7 +2,8 @@
 
 Estas reglas valen para todo lo que redacta un agente: novedades, trucos de la casa, guías,
 trucos de la gente, montajes y complementos. El código las mete en el `SISTEMA` de cada prompt
-y el Revisor rechaza un texto con dos o más muletillas de la lista.
+y el Revisor rechaza un texto con una sola muletilla de la lista. El Redactor reintenta una vez
+antes de descartar la pieza.
 
 ## Tono
 
@@ -11,7 +12,8 @@ y el Revisor rechaza un texto con dos o más muletillas de la lista.
 - Frases cortas y con verbos de acción. Varía cómo empiezan las frases y los párrafos: nada de
   plantillas iguales en todas las piezas.
 - Un ejemplo concreto vale más que una explicación general.
-- Si algo no se sabe, se dice: «la compañía no lo ha contado».
+- Si algo no se sabe y la fuente es completa, se dice: «la compañía no lo ha contado».
+  Con un extracto RSS sin ayuda oficial no se afirma que la compañía no lo haya contado: se enlaza al anuncio oficial.
 - Las reglas de siempre siguen: sin nada de pago, sin lugares y sin cifras inventadas.
 
 ## Prohibidas (muletillas de IA)

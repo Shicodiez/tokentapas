@@ -719,7 +719,7 @@ await prueba('Vigilante: avisa tras 3 días sin publicar en una sección', async
   const vigilante = await leerJson(path.join(raiz, 'control', 'vigilante.json'), null);
   assert.ok(vigilante);
   const aviso = (vigilante.avisos ?? []).find(
-    (a) => a.tipo === 'sin-publicar' && /3 días/.test(a.texto),
+    (a) => a.tipo === 'sin-publicar' && /3 días/.test(a.texto) && /Trucos de la gente/.test(a.texto),
   );
   assert.ok(aviso, JSON.stringify(vigilante.avisos));
   assert.equal(aviso.nivel, 'urgente');

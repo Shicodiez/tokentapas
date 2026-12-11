@@ -322,6 +322,20 @@ async function main() {
       ));
     }
   }
+  const filaDespensero = filas.get('despensero');
+  const falloDespensero =
+    filaDespensero?.estado === 'fallo' ||
+    (despensero?.fecha_dia === hoy && despensero?.estado === 'fallo');
+  if (falloDespensero) {
+    const motivo =
+      despensero?.propuesta?.motivo ||
+      (Array.isArray(despensero?.avisos) ? despensero.avisos.at(-1) : null) ||
+      despensero?.resumen ||
+      filaDespensero?.resumen ||
+      'sin detalle';
+    avisos.push(aviso('ojo', `Despensero: la pasada ha fallado (${motivo}).`, 'despensero', 'fallo'));
+  }
+
   const candidatas = await leerJson(path.join(RAIZ, 'control', 'despensero-candidatas.json'), null);
   if (Array.isArray(candidatas?.candidatas) && candidatas.candidatas.length > 0) {
     avisos.push(aviso(

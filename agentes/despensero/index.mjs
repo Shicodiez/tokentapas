@@ -39,10 +39,12 @@ import {
   camposComparables,
   cambiosEntre,
   dominio,
+  erroresTematicasConNombre,
   fusionarHerramientaPublicada,
   herramientasPorDominio,
   ponerHerramienta,
   quitarHerramienta,
+  validarHerramienta,
   validarListaTematicas,
 } from './lib/tematicas.mjs';
 
@@ -52,7 +54,7 @@ const RAIZ = process.env.TOKENTAPAS_RAIZ
   : path.resolve(AQUI, '..', '..');
 const FICHERO_TEMATICAS = path.join(RAIZ, 'data', 'tematicas.json');
 const FICHERO_FUENTES = path.join(AQUI, 'fuentes.json');
-const FICHERO_ESTADO = path.join(AQUI, 'estado', 'estado.json');
+const FICHERO_ESTADO = path.join(RAIZ, 'agentes', 'despensero', 'estado', 'estado.json');
 const FICHERO_PROPUESTA = path.join(RAIZ, 'agentes', 'borradores', 'tematicas.json');
 const FICHERO_DETALLE = path.join(RAIZ, 'agentes', 'borradores', 'tematicas-detalle.json');
 const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'despensero.json');
@@ -129,6 +131,13 @@ function resumenDe({ comprobadas, altas, bajas, cambios, actualizaciones, propue
   const sinCambiosDeFondo = altas === 0 && bajas === 0 && cambios === 0;
   const inicio = comprobadas > 0 && sinCambiosDeFondo ? 'Ha comprobado' : 'Ha dejado';
   return `${inicio} ${partes.join(', ')}.${aviso}`;
+}
+
+function erroresDeHerramienta(herramienta, tema, temas) {
+  return validarHerramienta(
+    { ...herramienta, tema },
+    { temas, exigirCita: false, esNueva: true },
+  ).errores;
 }
 
 async function actualizarControl(resumen, estado, avisosNuevos = []) {
@@ -433,6 +442,8 @@ async function main() {
   let altasHoy = altasPrevias;
   let comprobadas = 0;
   const bajas = [];
+  // Las altas no se apuntan en estado.json hasta que la propuesta se escribe.
+  const altasPendientes = [];
 
   // Primero, las herramientas que Claude revisó a mano y Sergio aprobó con
   // «Vale» en La cocina. Van tal cual las dejó Claude y cuentan para el
@@ -448,6 +459,11 @@ async function main() {
       continue;
     }
     const herramienta = herramientaDeEntrada(e, hoy);
+    const erroresHerramienta = erroresDeHerramienta(herramienta, e.tema, actual);
+    if (erroresHerramienta.length > 0) {
+      registro.avisos.push(`${e.nombre}: ${erroresHerramienta.join('; ')}; no entra hasta que se corrija.`);
+      continue;
+    }
     const antes = propuesta;
     propuesta = ponerHerramienta(propuesta, e.tema, herramienta);
     if (propuesta === antes) {
@@ -455,7 +471,7 @@ async function main() {
       continue;
     }
     altasHoy += 1;
-    registrarAlta(estado, { dominio: e.dominio, nombre: e.nombre, tema: e.tema, fecha: hoy });
+    altasPendientes.push({ dominio: e.dominio, nombre: e.nombre, tema: e.tema, fecha: hoy });
     registro.altas.push({ ...herramienta, dominio: e.dominio, tema: e.tema, cambio_nombre: null, aprobada_por: 'sergio' });
   }
 
@@ -693,8 +709,19 @@ async function main() {
         continue;
       }
       if (herramientasPorDominio(propuesta).has(item.dominio)) continue;
+      const erroresHerramienta = erroresDeHerramienta(resultado.herramienta, resultado.tema, actual);
+      if (erroresHerramienta.length > 0) {
+        const nombre = resultado.herramienta?.nombre ?? item.nombre;
+        registro.avisos.push(`${nombre}: ${erroresHerramienta.join('; ')}; no entra hasta que se corrija.`);
+        continue;
+      }
       altasHoy += 1;
-      registrarAlta(estado, { dominio: item.dominio, nombre: resultado.herramienta.nombre, tema: resultado.tema, fecha: hoy });
+      altasPendientes.push({
+        dominio: item.dominio,
+        nombre: resultado.herramienta.nombre,
+        tema: resultado.tema,
+        fecha: hoy,
+      });
       propuesta = ponerHerramienta(propuesta, resultado.tema, resultado.herramienta);
       registro.altas.push({
         ...resultado.herramienta,
@@ -753,7 +780,7 @@ async function main() {
     nombre: a.despues.nombre,
     comprobado: a.despues.comprobado,
   }));
-  const errores = validarListaTematicas(propuesta, { actual });
+  const errores = erroresTematicasConNombre(validarListaTematicas(propuesta, { actual }), propuesta);
   if (errores.length > 0) {
     registro.propuesta = { escrita: false, archivo: null, motivo: errores.slice(0, 6).join('; ') };
     registro.avisos.push(`La propuesta no es válida: ${errores.slice(0, 4).join('; ')}`);
@@ -763,6 +790,7 @@ async function main() {
     0
   ) {
     await escribirJson(FICHERO_PROPUESTA, propuesta);
+    for (const alta of altasPendientes) registrarAlta(estado, alta);
     await escribirJson(FICHERO_DETALLE, {
       version: 1,
       fecha: hoy,

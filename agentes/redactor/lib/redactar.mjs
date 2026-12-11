@@ -16,6 +16,16 @@ import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 import { repeticionInterna } from '../../comun/calidad.mjs';
 import { limpiarEncaje, validarComoEncaja } from '../../comun/encaje.mjs';
 
+const COMO_PROBARLO_RSS =
+  'Los pasos para probarlo están en el anuncio oficial, enlazado abajo. Si no lo ves aún, mira su ayuda.';
+const RE_AFIRMA_NO_CONTADO =
+  /\bno (?:lo )?han? (?:explicado|contado|detallado|dicho)\b|\bla fuente no detalla\b/i;
+
+function esSoloRss(candidato) {
+  const fuentesAyuda = Array.isArray(candidato?.fuentesAyuda) ? candidato.fuentesAyuda : [];
+  return candidato?.origen === 'rss' && fuentesAyuda.length === 0;
+}
+
 export const SISTEMA_REDACTOR = `Eres el Redactor de TokenTapas, una web que cuenta en castellano sencillo novedades útiles de las IAs. Escribes para gente que no sabe de tecnología.
 
 REGLA PRINCIPAL: EN LA WEB NO SALE NADA DE PAGO
@@ -29,7 +39,7 @@ TU TRABAJO
 - Usa tus propias palabras. No copies frases de la fuente.
 - Céntrate en el cambio. No expliques para qué sirve la IA ni qué funciones tiene, salvo que aparezcan en las citas.
 - Evita la jerga técnica. Si necesitas una sigla o un término técnico (GPU, VPC, API, latencia, parámetros), explícalo en pocas palabras o usa una expresión sencilla. No uses siglas sin explicarlas.
-- No afirmes que no ha pasado algo ("no hay otros cambios", "no se ha anunciado nada más") si no aparece en la fuente. La única excepción es la sección «Lo que no se sabe todavía», que puede decir con honradez lo que la compañía no ha contado.
+- No afirmes que no ha pasado algo ("no hay otros cambios", "no se ha anunciado nada más") si no aparece en la fuente. La única excepción es la sección «Lo que no se sabe todavía», que puede decir con honradez lo que la compañía no ha contado; con un extracto RSS (sin ayuda oficial) esa sección va vacía.
 - No uses la palabra "España".
 - No inventes nada: ni cifras, ni fechas, ni funciones, ni condiciones. Si un dato no está en los DATOS, en el TEXTO DE LA FUENTE o en el CONTEXTO DE TOKENTAPAS, no lo escribas.
 - No calcules nada. No escribas porcentajes ni totales que no aparezcan literalmente en las citas o en el CONTEXTO DE TOKENTAPAS.
@@ -47,8 +57,8 @@ LARGO
 
 SECCIONES PROPIAS
 - «Qué cambia para ti»: qué puedes hacer ahora que antes no podías, con un ejemplo de la vida real. Al menos dos frases.
-- «Cómo probarlo»: pasos sencillos para encontrarlo en la app, SOLO si la fuente oficial o la ayuda oficial lo explica. Si no lo explica, escribe exactamente: «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» No inventes menús, botones ni rutas. Al menos dos frases.
-- «Lo que no se sabe todavía» (opcional): lo que la compañía no ha contado y un lector se preguntaría, dicho con honradez («no han dicho cuándo llega a todo el mundo»). Solo cosas que de verdad falten; no inventes dudas. Si no hay nada que decir, devuelve este campo vacío.
+- «Cómo probarlo»: pasos sencillos para encontrarlo en la app, SOLO si la fuente oficial o la ayuda oficial lo explica. Si no lo explica, no inventes menús, botones ni rutas: escribe «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» Si el usuario te avisa de que el texto es solo un extracto RSS, sigue su instrucción y usa la frase que te dé. Al menos dos frases.
+- «Lo que no se sabe todavía» (opcional): lo que la compañía no ha contado y un lector se preguntaría, dicho con honradez («no han dicho cuándo llega a todo el mundo»). Solo cosas que de verdad falten; no inventes dudas. Si no hay nada que decir, devuelve este campo vacío. Si el usuario te avisa de que solo tienes un extracto RSS, devuélvelo vacío: no sabemos si el anuncio completo lo cuenta.
 - «Para quién es»: principiante, con experiencia o para todos, con una frase de por qué. Al menos dos frases.
 - «Cómo encaja con lo que ya había» (opcional): solo si el CONTEXTO DE TOKENTAPAS trae datos. Cuenta cómo encaja esta novedad con las novedades anteriores de esa IA, con la guía «¿Qué IA uso?» de la tarea y con los trucos de la casa. Cada frase tiene que apoyarse en un dato concreto del contexto (el título de una novedad, una guía, un puesto o un truco) o en uno de sus enlaces internos; no valen frases sueltas ni valoraciones («la mejor», «la más recomendable», «supera a»). Usa SOLO los datos y los enlaces internos que aparecen en ese contexto; no inventes enlaces, puestos ni cifras. Máximo 3 frases. Cada enlace va en formato markdown [texto](/ruta/), nunca como ruta suelta entre paréntesis. Habla solo de lo que trata de la MISMA función o tarea; no menciones novedades de otros temas solo por ser de la misma IA. Si el contexto está vacío o no trae nada relacionado, devuelve este campo vacío.
 - Los enlaces internos solo pueden ir en «Cómo encaja con lo que ya había», copiados exactamente del CONTEXTO DE TOKENTAPAS. En el resto del texto no hay enlaces, listas ni imágenes.
@@ -95,6 +105,14 @@ export function construirUsuario(candidato, hoy, feedback = [], contextoTokenTap
     `Tipo sugerido: ${candidato.tipo}`,
     'Recuerda: en la web no sale nada de pago. Si la fuente habla de precios o planes, cuenta solo la función útil, sin decir el plan ni lo que cuesta.',
     `Origen: ${candidato.origen === 'robot' ? 'cambio detectado por los robots en la ficha' : candidato.origen === 'github' ? 'lanzamiento oficial en GitHub' : candidato.origen === 'rss' ? 'RSS/Atom oficial de la compañía' : 'fuente oficial'}`,
+    ...(esSoloRss(candidato)
+      ? [
+          'Este texto es un extracto del RSS; el anuncio completo puede traer más detalles.',
+          `En «Cómo probarlo», si el extracto no explica los pasos, no digas que la compañía no lo ha explicado. Escribe exactamente: «${COMO_PROBARLO_RSS}»`,
+          'Devuelve «lo_que_no_se_sabe» vacío.',
+          'No escribas «no ha explicado», «no ha contado», «no ha detallado», «no ha dicho» (ni en plural) ni «la fuente no detalla» en ninguna parte del texto.',
+        ]
+      : []),
     `Título de la fuente: ${candidato.titulo ?? ''}`,
     '',
     'FUENTES OFICIALES (usa solo estas en el campo "fuente"):',
@@ -259,7 +277,10 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
     if (/(?:https?:\/\/|www\.)/i.test(seccion.texto)) errores.push(`la sección «${seccion.nombre}» no puede llevar enlaces`);
   }
 
-  const loQueNoSeSabe = quitarMarkdown(String(salida?.lo_que_no_se_sabe ?? '')).replace(/\s+/g, ' ').trim();
+  const esRss = esSoloRss(candidato);
+  const loQueNoSeSabe = esRss
+    ? ''
+    : quitarMarkdown(String(salida?.lo_que_no_se_sabe ?? '')).replace(/\s+/g, ' ').trim();
   if (loQueNoSeSabe) {
     if (loQueNoSeSabe.length < 60) errores.push('la sección «Lo que no se sabe todavía» es demasiado corta');
     if (loQueNoSeSabe.length > 1400) errores.push('la sección «Lo que no se sabe todavía» es demasiado larga');
@@ -297,6 +318,11 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
     .join('\n\n');
 
   const completo = `${tituloBruto}\n${resumenBruto}\n${texto}`;
+  if (esRss && RE_AFIRMA_NO_CONTADO.test(completo)) {
+    errores.push(
+      'con un extracto RSS no se puede afirmar que la compañía no ha explicado, contado o detallado algo; el anuncio completo puede decirlo',
+    );
+  }
   const motivoDeEstilo = motivoEstilo(completo);
   if (motivoDeEstilo) errores.push(motivoDeEstilo);
 

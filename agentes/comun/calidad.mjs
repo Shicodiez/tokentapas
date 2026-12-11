@@ -281,7 +281,7 @@ export function evaluarCalidad(tipo, pieza, contexto = {}) {
     motivos.push('segunda opinión: un lector no aprende nada que no esté ya en el anuncio oficial');
   }
 
-  if (contexto.texto && muletillasEn(contexto.texto).length >= 2) {
+  if (contexto.texto && muletillasEn(contexto.texto).length >= 1) {
     motivos.push('estilo: usa muletillas de IA');
   }
 

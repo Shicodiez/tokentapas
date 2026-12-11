@@ -109,9 +109,8 @@ function salidaReportaje(extra = {}) {
     que_cambia:
       'Ahora puedes dar un estilo preparado a una imagen y luego cambiar solo el fondo. Por ejemplo, preparas la portada de un trabajo y ajustas el fondo sin rehacer el texto.',
     como_probarlo:
-      'La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.',
-    lo_que_no_se_sabe:
-      'Todavía no han dicho si llegará a todos los aparatos a la vez. Tampoco han aclarado si el nombre cambiará con el tiempo.',
+      'Los pasos para probarlo están en el anuncio oficial, enlazado abajo. Si no lo ves aún, mira su ayuda.',
+    lo_que_no_se_sabe: '',
     para_quien:
       'Es para todos: sirve si empiezas y si ya diseñas a menudo. Lo agradecerás cuando quieras un resultado rápido con un estilo concreto.',
     como_encaja:
@@ -142,7 +141,7 @@ await prueba('Fuente larga: reportaje con entradilla, secciones y «Cómo encaja
   assert.equal(validado.ok, true, (validado.errores ?? []).join('; '));
   assert.match(validado.texto, /## Qué cambia para ti/);
   assert.match(validado.texto, /## Cómo probarlo/);
-  assert.match(validado.texto, /## Lo que no se sabe todavía/);
+  assert.ok(!validado.texto.includes('## Lo que no se sabe todavía'));
   assert.match(validado.texto, /## Para quién es/);
   assert.match(validado.texto, /## Cómo encaja con lo que ya había/);
   assert.ok(validado.como_encaja.includes('/que-ia-uso/crear-imagenes/'));

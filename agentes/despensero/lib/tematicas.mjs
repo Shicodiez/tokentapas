@@ -261,6 +261,24 @@ export function herramientasPorDominio(tematicas) {
   return mapa;
 }
 
+// Los errores de validarListaTematicas llegan como «programacion[4]: …». Para
+// los avisos del Despensero se cambia ese prefijo por el nombre de la
+// herramienta, que es lo que entiende quien lo lee.
+export function erroresTematicasConNombre(errores, lista) {
+  const porSlug = new Map(
+    (Array.isArray(lista) ? lista : []).map((tema) => [String(tema?.slug ?? ''), tema]),
+  );
+  return (Array.isArray(errores) ? errores : []).map((error) => {
+    const texto = String(error);
+    const m = texto.match(/^([a-z0-9-]+)\[(\d+)\]:\s*(.*)$/);
+    if (!m) return texto;
+    const [, slug, indice, motivo] = m;
+    const herramienta = porSlug.get(slug)?.herramientas?.[Number(indice)];
+    const nombre = String(herramienta?.nombre ?? '').replace(/\s+/g, ' ').trim();
+    return nombre ? `${nombre} (${slug}[${indice}]): ${motivo}` : texto;
+  });
+}
+
 export function validarListaTematicas(lista, { actual = null } = {}) {
   const errores = [];
   if (!Array.isArray(lista)) return ['el archivo de temáticas no es una lista'];
@@ -308,7 +326,10 @@ export function validarListaTematicas(lista, { actual = null } = {}) {
       const d = dominio(h?.url);
       if (!d) continue;
       if (vistos.has(d)) {
-        errores.push(`la herramienta ${d} está repetida en «${vistos.get(d)}» y «${tema.slug}»`);
+        const nombre = String(h?.nombre ?? '').replace(/\s+/g, ' ').trim();
+        errores.push(
+          `la herramienta «${nombre || d}» (${d}) está repetida en «${vistos.get(d)}» y «${tema.slug}»`,
+        );
       } else {
         vistos.set(d, tema.slug);
       }

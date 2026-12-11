@@ -29,12 +29,13 @@ export function muletillasEn(texto) {
   return salida;
 }
 
-// El Revisor rechaza un texto con dos o más muletillas (dos apariciones).
+// Una sola muletilla basta para rechazar el texto. El Redactor reintenta una
+// vez con el aviso y, si sigue apareciendo, el Revisor lo tumba (11 dic 2026).
 export function motivoEstilo(texto) {
   const encontradas = muletillasEn(texto);
-  if (encontradas.length < 2) return null;
+  if (encontradas.length < 1) return null;
   const nombres = [...new Set(encontradas.map((m) => m.texto))].slice(0, 4);
-  return `estilo: usa muletillas de IA (${nombres.map((n) => `«${n}»`).join(', ')})`;
+  return `estilo: reescribe las frases con muletillas de IA (${nombres.map((n) => `«${n}»`).join(', ')})`;
 }
 
 export const BLOQUE_ESTILO = `ESTILO (obligatorio)
