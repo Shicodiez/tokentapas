@@ -48,6 +48,13 @@ jobs:
         if: steps.freno.outputs.parado == 'false'
         run: npm ci
 
+      - name: Instalar ffmpeg
+        if: steps.freno.outputs.parado == 'false'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
       - name: Montar el vídeo
         if: steps.freno.outputs.parado == 'false'
         env:
