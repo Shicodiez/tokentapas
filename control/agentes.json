@@ -686,70 +686,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-10T13:10",
+    "ultima": "2026-12-11T06:13",
     "proxima": "2026-12-11T07:00",
-    "resumen": "No había borradores nuevos que revisar. Por temática: parcial.",
+    "resumen": "Ha revisado 3 borradores: 3 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 3 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-01T09:22",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Gemini reorganiza sus planes: nuevos nombres y precios».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://gemini.google/subscriptions/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-01T09:22",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado «Mistral Vibe añade un plan gratuito»: segunda opinión: La noticia no explica qué es Mistral Vibe ni para qué sirve, y las citas no respaldan la existencia de un plan gratuito: hablan de precios por tokens, no de un plan de 0 USD. Una persona normal no entiende de qué se habla.",
-        "slug": "mistral",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://mistral.ai/pricing",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-03T13:26",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «ChatGPT lleva sus \"dots\" a los planes de pago de todo el mundo».",
-        "slug": "chatgpt",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-03T13:26",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Google presenta Gemini 4 Live y Gemini 4 Live Translate».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-03T13:26",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Mistral Cloud incorpora el modelo GLM-5.4 desde el primer día».",
-        "slug": "mistral",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://mistral.ai/news/glm-5-4/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-04T13:20",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado «Gemini permite cambiar las instrucciones a mitad de conversación»: segunda opinión: La noticia está dirigida a programadores y habla de conceptos técnicos (API, caché del prompt, instrucciones del sistema) que una persona normal no entendería; además no aporta utilidad práctica al público general.",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-        "cita": null
-      },
       {
         "fecha": "2026-12-05T14:17",
         "nivel": "info",
@@ -988,6 +928,66 @@
         "tipo": "tematicas",
         "confirmado": true,
         "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Gemini aprende a transcribir audio real: voces de agente y grabaciones largas».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Gemini conecta más aplicaciones para que le pases tus tareas».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Mazda y OpenAI prueban agentes de IA para diseñar coches».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/mazda-openai-automotive-design-astra",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Detector de plagio seco».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Simulador web de cadenas de fuerza en discos de plástico».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50765469",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «Kibitz».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/kibitzsh/kibitz",
         "cita": null
       }
     ]
