@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-10T06:40:41.860Z",
-  "fecha_dia": "2026-12-10",
+  "fecha": "2026-12-11T06:40:43.801Z",
+  "fecha_dia": "2026-12-11",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 6,
@@ -120,40 +120,27 @@
   ],
   "altas": [
     {
-      "nombre": "Local Bakery",
-      "url": "https://localbakery.co/",
-      "frase": "Programa para el ordenador que crea, edita y pone música a vídeos hechos con IA.",
-      "fuente": "https://localbakery.co/",
-      "cita": "A desktop studio that generates, edits, recasts, scores and publishes AI video",
+      "nombre": "GoModel",
+      "url": "https://gomodel.enterpilot.io/",
+      "frase": "Para quien hace apps con IA: una sola puerta para hablar con muchos modelos distintos y cambiar de uno a otro sin tocar el código.",
+      "fuente": "https://gomodel.enterpilot.io/",
+      "cita": "an open-source AI gateway written in Go",
       "comprobado": "2026-12-08",
-      "alta": "2026-12-10",
-      "dominio": "localbakery.co",
-      "tema": "video",
-      "cambio_nombre": null,
-      "aprobada_por": "sergio"
-    },
-    {
-      "nombre": "Turaen",
-      "url": "https://turaen.com/",
-      "frase": "Ayudante de programación para Windows que edita archivos y ejecuta órdenes con IA en tu propio ordenador.",
-      "fuente": "https://turaen.com/",
-      "cita": "It edits real files, runs real terminal commands, and keeps working overnight on your own hardware",
-      "comprobado": "2026-12-08",
-      "alta": "2026-12-10",
-      "dominio": "turaen.com",
+      "alta": "2026-12-11",
+      "dominio": "gomodel.enterpilot.io",
       "tema": "programacion",
       "cambio_nombre": null,
       "aprobada_por": "sergio"
     },
     {
-      "nombre": "Opsh",
-      "url": "https://opsh.dev/",
-      "frase": "Le dices qué quieres hacer en un servidor Linux y la IA lo hace, enseñándote antes el plan.",
-      "fuente": "https://opsh.dev/",
-      "cita": "A terminal AI assistant for Linux servers",
+      "nombre": "Fleetlayer",
+      "url": "https://fleetlayer.ai/",
+      "frase": "Junta en un mismo sitio los asistentes de programación (Claude Code, Codex…) que tienes en varios ordenadores, para que se hablen entre ellos y puedas seguirlos desde el móvil.",
+      "fuente": "https://fleetlayer.ai/",
+      "cita": "Manage your agents across every machine.",
       "comprobado": "2026-12-08",
-      "alta": "2026-12-10",
-      "dominio": "opsh.dev",
+      "alta": "2026-12-11",
+      "dominio": "fleetlayer.ai",
       "tema": "programacion",
       "cambio_nombre": null,
       "aprobada_por": "sergio"
@@ -167,8 +154,8 @@
       "nombre_antes": "Leonardo.Ai",
       "cambio_nombre": null,
       "antes": "Imágenes y diseños con muchos estilos para elegir.",
-      "despues": "Genera imágenes a partir de texto con distintos estilos visuales para elegir.",
-      "fuente": "https://www.wikidata.org/wiki/Q124157014",
+      "despues": "Imágenes y diseños con muchos estilos para elegir.",
+      "fuente": "https://leonardo.ai",
       "wikidata": "Q124157014"
     },
     {
@@ -177,9 +164,26 @@
       "nombre_antes": "Midjourney",
       "cambio_nombre": null,
       "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "despues": "Genera imágenes artísticas a partir de texto, con resultados muy cuidados y detallados.",
-      "fuente": "https://www.wikidata.org/wiki/Q113070628",
+      "despues": "De las más conocidas para imágenes artísticas y muy cuidadas.",
+      "fuente": "https://www.midjourney.com",
       "wikidata": "Q113070628"
+    },
+    {
+      "dominio": "lumalabs.ai",
+      "nombre": "Luma",
+      "nombre_antes": "Luma Dream Machine",
+      "cambio_nombre": {
+        "de": "Luma Dream Machine",
+        "a": "Luma",
+        "fechas": [
+          "2026-12-10",
+          "2026-12-11"
+        ]
+      },
+      "antes": "Convierte una frase o una foto en un vídeo corto.",
+      "despues": "Convierte una frase o una foto en un vídeo corto.",
+      "fuente": "https://lumalabs.ai",
+      "wikidata": "Q133140937"
     },
     {
       "dominio": "udio.com",
@@ -187,8 +191,8 @@
       "nombre_antes": "Udio",
       "cambio_nombre": null,
       "antes": "Otra para hacer canciones completas con IA.",
-      "despues": "Sirve para crear canciones completas con inteligencia artificial.",
-      "fuente": "https://www.wikidata.org/wiki/Q125475915",
+      "despues": "Otra para hacer canciones completas con IA.",
+      "fuente": "https://www.udio.com",
       "wikidata": "Q125475915"
     },
     {
@@ -198,44 +202,8 @@
       "cambio_nombre": null,
       "antes": "Te ayuda a escribir código dentro de tu editor. No es lo mismo que el Copilot de la carta, aunque se llamen igual.",
       "despues": "Te ayuda a escribir código dentro de tu editor.",
-      "fuente": "https://www.wikidata.org/wiki/Q107435063",
+      "fuente": "https://github.com/features/copilot",
       "wikidata": "Q107435063"
-    },
-    {
-      "dominio": "ideogram.ai",
-      "nombre": "Ideogram",
-      "nombre_antes": "Ideogram",
-      "cambio_nombre": null,
-      "antes": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
-      "despues": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
-      "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q125447675",
-      "wikidata": "Q125447675",
-      "ficha_wikidata": true
-    },
-    {
-      "dominio": "lumalabs.ai",
-      "nombre": "Luma Dream Machine",
-      "nombre_antes": "Luma Dream Machine",
-      "cambio_nombre": null,
-      "antes": "Convierte una frase o una foto en un vídeo corto.",
-      "despues": "Convierte una frase o una foto en un vídeo corto.",
-      "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q133140937",
-      "wikidata": "Q133140937",
-      "ficha_wikidata": true
-    },
-    {
-      "dominio": "suno.com",
-      "nombre": "Suno",
-      "nombre_antes": "Suno",
-      "cambio_nombre": null,
-      "antes": "Crea canciones completas con letra y voz a partir de una descripción.",
-      "despues": "Crea canciones completas con letra y voz a partir de una descripción.",
-      "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q124313865",
-      "wikidata": "Q124313865",
-      "ficha_wikidata": true
     },
     {
       "dominio": "lovable.dev",
@@ -244,22 +212,25 @@
       "cambio_nombre": null,
       "antes": "Le explicas la web o app que quieres y te la monta, sin saber programar.",
       "despues": "Le explicas la web o app que quieres y te la monta, sin saber programar.",
-      "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q135998012",
-      "wikidata": "Q135998012",
-      "ficha_wikidata": true
+      "fuente": "https://lovable.dev",
+      "wikidata": "Q135998012"
     },
     {
       "dominio": "deepl.com",
-      "nombre": "DeepL",
+      "nombre": "DeepL Traductor",
       "nombre_antes": "DeepL",
-      "cambio_nombre": null,
+      "cambio_nombre": {
+        "de": "DeepL",
+        "a": "DeepL Traductor",
+        "fechas": [
+          "2026-12-10",
+          "2026-12-11"
+        ]
+      },
       "antes": "Traductor muy fino para textos y documentos.",
       "despues": "Traductor muy fino para textos y documentos.",
-      "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q43968444",
-      "wikidata": "Q43968444",
-      "ficha_wikidata": true
+      "fuente": "https://www.deepl.com",
+      "wikidata": "Q43968444"
     },
     {
       "dominio": "remove.bg",
@@ -268,10 +239,37 @@
       "cambio_nombre": null,
       "antes": "Quita el fondo de una foto en segundos.",
       "despues": "Quita el fondo de una foto en segundos.",
-      "cita": null,
-      "fuente": "https://www.wikidata.org/wiki/Q116256302",
-      "wikidata": "Q116256302",
-      "ficha_wikidata": true
+      "fuente": "https://www.remove.bg",
+      "wikidata": "Q116256302"
+    },
+    {
+      "dominio": "ideogram.ai",
+      "nombre": "Ideogram",
+      "nombre_antes": "Ideogram",
+      "cambio_nombre": null,
+      "antes": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
+      "despues": "Crea imágenes a partir de una frase y se le da muy bien meter texto dentro: carteles, logos, memes.",
+      "cita": "Create images from a text description.",
+      "fuente": "https://ideogram.ai",
+      "wikidata": "Q125447675"
+    },
+    {
+      "dominio": "suno.com",
+      "nombre": "Suno AI",
+      "nombre_antes": "Suno",
+      "cambio_nombre": {
+        "de": "Suno",
+        "a": "Suno AI",
+        "fechas": [
+          "2026-12-10",
+          "2026-12-11"
+        ]
+      },
+      "antes": "Crea canciones completas con letra y voz a partir de una descripción.",
+      "despues": "Crea canciones completas con letra y voz a partir de una descripción.",
+      "cita": "Make any song you can imagine",
+      "fuente": "https://suno.com",
+      "wikidata": "Q124313865"
     }
   ],
   "actualizaciones": [],
@@ -368,15 +366,14 @@
     }
   ],
   "avisos": [
-    "GoModel: aprobada por Sergio; entra otro día (máximo de altas).",
-    "Fleetlayer: aprobada por Sergio; entra otro día (máximo de altas)."
+    "La propuesta no es válida: programacion[4]: la frase tiene más de 20 palabras; programacion[5]: la frase tiene más de 160 caracteres; programacion[5]: la frase tiene más de 20 palabras"
   ],
   "propuesta": {
-    "escrita": true,
-    "archivo": "agentes/borradores/tematicas.json",
-    "motivo": null
+    "escrita": false,
+    "archivo": null,
+    "motivo": "programacion[4]: la frase tiene más de 20 palabras; programacion[5]: la frase tiene más de 160 caracteres; programacion[5]: la frase tiene más de 20 palabras"
   },
-  "resumen": "Ha dejado 10 herramientas revisadas en Wikidata, 3 altas, 10 cambios. 2 avisos.",
-  "estado": "ok",
+  "resumen": "Ha dejado 10 herramientas revisadas en Wikidata, 2 altas, 10 cambios. 1 aviso.",
+  "estado": "fallo",
   "duracion_seg": 13
 }
