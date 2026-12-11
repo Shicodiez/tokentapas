@@ -375,40 +375,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-10T06:13",
-    "proxima": "2026-12-10T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Truco publicado: «Copia código listo para usar con la API de Claude».",
+    "ultima": "2026-12-11T06:13",
+    "proxima": "2026-12-11T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta».",
     "avisos": [
-      {
-        "fecha": "2026-12-06T14:20",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores y desarrolladores. No describe ninguna función práctica que una persona normal pueda usar con la IA..",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://qwenlm.github.io/blog/gspo/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-06T14:20",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es el repositorio archivado de una herramienta de terminal para desarrollo de software, con instrucciones de instalación, migración y configuración técnica (MCP, ACP, Zsh). No ofrece un truco práctico para gente normal que no pro….",
-        "slug": "kimi",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/MoonshotAI/kimi-cli",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-06T14:20",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, dirigido a programadores y con requisitos técnicos como claves de API y Python. No ofrece un truco práctico para gente normal que use ChatGPT tal como se usa hoy..",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
       {
         "fecha": "2026-12-06T14:20",
         "nivel": "info",
@@ -642,16 +612,6 @@
       {
         "fecha": "2026-12-10T06:12",
         "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería ejecutar cuadernos con una clave de API y Python, pero el texto no da….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-10T06:12",
-        "nivel": "info",
         "texto": "Candidato de truco descartado: La página es una actualización de la tarjeta de seguridad del modelo: describe el entrenamiento y las mitigaciones, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. Sin pasos ni un truco c….",
         "slug": "chatgpt",
         "tipo": "truco",
@@ -678,6 +638,46 @@
         "confirmado": true,
         "fuente": "https://github.com/anthropics/claude-cookbooks",
         "cita": "offering copy-able code snippets that you can easily integrate into your own projects"
+      },
+      {
+        "fecha": "2026-12-11T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería ejecutar cuadernos con una clave de API y Python, pero el texto no da….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una actualización de la tarjeta de sistema del modelo: habla de entrenamiento y de seguridad, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. No hay truco práctico que contar..",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un informe técnico sobre modelos de pesos abiertos entrenados para clasificar contenido según una política. No explica ningún truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos, botones ni opciones….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-11T06:12",
+        "nivel": "info",
+        "texto": "Truco publicado: «Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta» (Gemini, Otro, Fácil).",
+        "slug": "gemini",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://support.google.com/gemini/answer/14286560?hl=en",
+        "cita": "When you open an image in the editor, you can refine it in several ways"
       }
     ]
   },

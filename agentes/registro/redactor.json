@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-10T05:12:21.887Z",
-  "fecha_dia": "2026-12-10",
+  "fecha": "2026-12-11T05:12:23.037Z",
+  "fecha_dia": "2026-12-11",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,7 +11,7 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 1,
+      "items": 2,
       "motivo": null
     },
     {
@@ -83,8 +83,8 @@
       "tipo": "rss",
       "url": "https://blogs.microsoft.com/feed/",
       "ok": true,
-      "items": 1,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "copilot",
@@ -178,107 +178,70 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 3,
+  "candidatos": 8,
   "borradores": [
     {
-      "archivo": "2026-12-10-gemini-agente-una-caja-para-preguntar-trabajar-y-programar.md",
-      "archivo_citas": "2026-12-10-gemini-agente-una-caja-para-preguntar-trabajar-y-programar.json",
-      "titulo": "Gemini agente: una caja para preguntar, trabajar y programar",
+      "archivo": "2026-12-11-gemini-conecta-mas-aplicaciones-para-que-le-pases-tus-tareas.md",
+      "archivo_citas": "2026-12-11-gemini-conecta-mas-aplicaciones-para-que-le-pases-tus-tareas.json",
+      "titulo": "Gemini conecta más aplicaciones para que le pases tus tareas",
       "ia": "gemini",
       "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-        "https://support.google.com/gemini/answer/16972047?hl=en"
+        "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/"
       ],
       "citas": 2,
       "cifras_en_citas": true,
-      "ayuda_google": {
-        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
-        "titulo": "Organize your projects with notebooks in Gemini Apps - Android phone & tablet - Gemini Apps Help",
-        "palabras_en_comun": 5,
-        "terminos_en_titulo": 0,
-        "motivo": "5 términos específicos en el texto",
-        "palabras": 1857
-      }
+      "ayuda_google": null
+    },
+    {
+      "archivo": "2026-12-11-mazda-y-openai-prueban-agentes-de-ia-para-disenar-coches.md",
+      "archivo_citas": "2026-12-11-mazda-y-openai-prueban-agentes-de-ia-para-disenar-coches.json",
+      "titulo": "Mazda y OpenAI prueban agentes de IA para diseñar coches",
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://openai.com/index/mazda-openai-automotive-design-astra"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true,
+      "ayuda_google": null
+    },
+    {
+      "archivo": "2026-12-11-gemini-aprende-a-transcribir-audio-real-voces-de-agente-y.md",
+      "archivo_citas": "2026-12-11-gemini-aprende-a-transcribir-audio-real-voces-de-agente-y.json",
+      "titulo": "Gemini aprende a transcribir audio real: voces de agente y grabaciones largas",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      ],
+      "citas": 3,
+      "cifras_en_citas": true,
+      "ayuda_google": null
     }
   ],
   "actualizaciones": [],
-  "descartados": [
-    {
-      "ia": "gemini",
-      "titulo": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
-      "origen": "rss",
-      "tipo": "modelo-nuevo",
-      "motivo": "repetida: ya hay otra novedad de «nano banana 3» en los últimos 7 días o en esta misma pasada"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Try your Google AI Ultra plan in eligible coding agents",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "repetida: ya hay otra novedad de «gemini 4» en los últimos 7 días o en esta misma pasada"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Bringing Nano Banana 3 to Google Flow",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "repetida: ya hay otra novedad de «nano banana 3» en los últimos 7 días o en esta misma pasada"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Nano Banana 3 brings precise creative control to your images",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "repetida: ya hay otra novedad de «nano banana 3» en los últimos 7 días o en esta misma pasada"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Nano Banana 3 comes to Google Pics, bringing layer-based editing and sharper visuals.",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "repetida: ya hay otra novedad de «nano banana 3» en los últimos 7 días o en esta misma pasada"
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "How Mazda and OpenAI are rethinking automotive design with Astra",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "La fuente es solo un titular y una línea de resumen sobre una colaboración de Mazda con OpenAI para explorar agentes de IA en diseño de automóviles. No hay texto suficiente para contar una función nueva con detalle, ejemplos ni citas literales de 12 a 240 caracteres que respalden datos concretos."
-    },
-    {
-      "ia": "copilot",
-      "titulo": "AI safety can’t wait—We need bold action now to protect the public",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "la noticia no encaja en ninguna de las categorías claras"
-    }
-  ],
+  "descartados": [],
   "trucos": {
     "publicados": [
       {
-        "fecha": "2026-12-10",
-        "titulo": "Copia código listo para usar con la API de Claude",
-        "texto": "Los Claude Cookbooks son una colección de código y guías para programar con Claude. Puedes copiar los fragmentos y pegarlos en tus propios proyectos.",
-        "categoria": "GitHub",
-        "dificultad": "Avanzado",
-        "ia": "claude",
-        "nombre": "Claude",
-        "url": "https://github.com/anthropics/claude-cookbooks",
-        "cita": "offering copy-able code snippets that you can easily integrate into your own projects",
+        "fecha": "2026-12-11",
+        "titulo": "Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta",
+        "texto": "Gemini te deja abrir una imagen en su editor y retocarla sin salir de la app: describes el cambio, aplicas otro estilo, borras una parte o cambias el formato. Te sirve para dejar una imagen a tu gusto en un par de minutos.",
+        "categoria": "Otro",
+        "dificultad": "Fácil",
+        "ia": "gemini",
+        "nombre": "Gemini",
+        "url": "https://support.google.com/gemini/answer/14286560?hl=en",
+        "cita": "When you open an image in the editor, you can refine it in several ways",
         "archivo": "data/trucos.json",
         "indexar": true
       }
     ],
     "descartados": [
-      {
-        "ia": "kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "titulo": "README oficial de MoonshotAI/kimi-cli",
-        "motivo": "La página anuncia que el proyecto está archivado y ya no se mantiene: las instalaciones existentes dejarán de funcionar y no habrá más versiones ni correcciones. Cualquier truco basado en esta herramienta sería un truco que ya no se puede…",
-        "inyeccion": false
-      },
       {
         "ia": "chatgpt",
         "url": "https://github.com/openai/openai-cookbook",
@@ -290,15 +253,40 @@
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una actualización de la tarjeta de seguridad del modelo: describe el entrenamiento y las mitigaciones, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. Sin pasos ni un truco c…",
+        "motivo": "La página es una actualización de la tarjeta de sistema del modelo: habla de entrenamiento y de seguridad, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. No hay truco práctico que contar.",
         "inyeccion": false
       },
       {
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política. No describe un truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos para ello.",
+        "motivo": "La página es un informe técnico sobre modelos de pesos abiertos entrenados para clasificar contenido según una política. No explica ningún truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos, botones ni opciones…",
         "inyeccion": false
+      },
+      {
+        "ia": "claude",
+        "url": "https://github.com/anthropics/claude-cookbooks",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/13695044?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/14903178?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
+        "motivo": "ya se había usado antes"
       }
     ],
     "ideas": {
@@ -309,22 +297,17 @@
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT flattering a 17-year-old for fantasizing about carrying out a shooting",
-          "puntos": 88
-        },
-        {
-          "ia": "chatgpt",
-          "titulo": "Dutch company sues OpenAI for 155M euros and wants its data out of ChatGPT",
-          "puntos": 48
+          "puntos": 97
         },
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT exchanged nearly 29,000 messages with shooter before deadly attack",
-          "puntos": 32
+          "puntos": 33
         },
         {
           "ia": "claude",
           "titulo": "Anthropic tries to block Claude from being used to crack security systems",
-          "puntos": 219
+          "puntos": 235
         },
         {
           "ia": "claude",
@@ -335,6 +318,11 @@
           "ia": "claude",
           "titulo": "Claude Coke: Would Al agents buy cocaine from the dark web?",
           "puntos": 134
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini Transcribe 1",
+          "puntos": 459
         },
         {
           "ia": "gemini",
@@ -353,70 +341,64 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Kimi): La página anuncia que el proyecto está archivado y ya no se mantiene: las instalaciones existentes dejarán de funcionar y no habrá más versiones ni correcciones. Cualquier truco basado en esta herramienta sería un truco que ya no se puede….",
       "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería ejecutar cuadernos con una clave de API y Python, pero el texto no da….",
-      "Truco descartado (ChatGPT): La página es una actualización de la tarjeta de seguridad del modelo: describe el entrenamiento y las mitigaciones, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. Sin pasos ni un truco c….",
-      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política. No describe un truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos para ello..",
-      "Truco publicado: «Copia código listo para usar con la API de Claude»."
+      "Truco descartado (ChatGPT): La página es una actualización de la tarjeta de sistema del modelo: habla de entrenamiento y de seguridad, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. No hay truco práctico que contar..",
+      "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos entrenados para clasificar contenido según una política. No explica ningún truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos, botones ni opciones….",
+      "Truco publicado: «Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta»."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Career advisor for economic graduate",
-      "fecha": "2026-12-10"
+      "act": "Plagiarism Checker",
+      "fecha": "2026-12-11"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Qué aprender para currar en remoto siendo de Económicas",
-      "para_que": "Te sugiere habilidades que puedes aprender en Coursera para encontrar un trabajo en remoto rápido si estudias Económicas.",
-      "act": "Career advisor for economic graduate"
+      "titulo": "Detector de plagio seco",
+      "para_que": "Sirve para que el modelo te conteste solo con «undetected» o lo que toque, sin explicaciones, cuando le pasas frases para comprobar plagio.",
+      "act": "Plagiarism Checker"
     },
-    "descartados": [
-      {
-        "act": "Test-Driven Bug Hunting With Reproduction Agents",
-        "motivo": "no ha pasado la comprobación: falta la frase de cómo se usa; habla de dinero o planes («$»)"
-      }
-    ],
+    "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Qué aprender para currar en remoto siendo de Económicas»."
+      "Propuesta de truco de la gente: «Detector de plagio seco»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50667726",
-      "titulo": "Show HN: bouncemarket – a live prediction market game for a bouncing ball"
+      "hilo_hn": "50765469",
+      "titulo": "Show HN: Plastic disk force chain simulator"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Un mercado de apuestas donde predices dónde cae una pelota",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50667726"
+      "titulo": "Simulador web de cadenas de fuerza en discos de plástico",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50765469"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Un mercado de apuestas donde predices dónde cae una pelota»."
+      "Propuesta de montaje: «Simulador web de cadenas de fuerza en discos de plástico»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/patoles/agent-flow",
-      "nombre": "agent-flow"
+      "repo": "https://github.com/kibitzsh/kibitz",
+      "nombre": "kibitz"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "Agent Flow",
-      "repo": "https://github.com/patoles/agent-flow"
+      "nombre": "Kibitz",
+      "repo": "https://github.com/kibitzsh/kibitz"
     },
     "descartados": [
       {
-        "repo": "https://github.com/gendigitalinc/sage",
-        "motivo": "Es una capa de seguridad para agentes de IA que intercepta comandos, archivos y peticiones web; encaja en la categoría de vigilancia y no es apta para el público general."
+        "repo": "https://github.com/agent-sh/agnix",
+        "motivo": "Es una herramienta de validación para configuraciones de asistentes de IA, un nicho demasiado técnico y no apto para el público general de TokenTapas."
       }
     ],
     "avisos": [
-      "Propuesta de complemento: «Agent Flow»."
+      "Propuesta de complemento: «Kibitz»."
     ],
     "estado": "ok"
   },
@@ -445,21 +427,20 @@
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Qué aprender para currar en remoto siendo de Económicas».",
-    "Propuesta de montaje: «Un mercado de apuestas donde predices dónde cae una pelota».",
-    "Propuesta de complemento: «Agent Flow».",
-    "Truco descartado (Kimi): La página anuncia que el proyecto está archivado y ya no se mantiene: las instalaciones existentes dejarán de funcionar y no habrá más versiones ni correcciones. Cualquier truco basado en esta herramienta sería un truco que ya no se puede….",
+    "Propuesta de truco de la gente: «Detector de plagio seco».",
+    "Propuesta de montaje: «Simulador web de cadenas de fuerza en discos de plástico».",
+    "Propuesta de complemento: «Kibitz».",
     "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería ejecutar cuadernos con una clave de API y Python, pero el texto no da….",
-    "Truco descartado (ChatGPT): La página es una actualización de la tarjeta de seguridad del modelo: describe el entrenamiento y las mitigaciones, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. Sin pasos ni un truco c….",
-    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos para etiquetar contenido según una política. No describe un truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos para ello..",
-    "Truco publicado: «Copia código listo para usar con la API de Claude»."
+    "Truco descartado (ChatGPT): La página es una actualización de la tarjeta de sistema del modelo: habla de entrenamiento y de seguridad, pero no explica ninguna función ni da pasos que un usuario pueda seguir para sacar partido a la IA. No hay truco práctico que contar..",
+    "Truco descartado (ChatGPT): La página es un informe técnico sobre modelos de pesos abiertos entrenados para clasificar contenido según una política. No explica ningún truco práctico que un usuario pueda hacer desde la app de ChatGPT, ni da pasos, botones ni opciones….",
+    "Truco publicado: «Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-10"
+    "fecha": "2026-12-11"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Truco publicado: «Copia código listo para usar con la API de Claude».",
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta».",
   "duracion_seg": 72,
   "estado": "ok"
 }
