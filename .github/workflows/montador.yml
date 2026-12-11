@@ -1,0 +1,111 @@
+name: Montador
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha del truco (AAAA-MM-DD, vacío = hoy en Madrid)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: montador
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existe el archivo agentes/PARADA, así que el Montador no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependencias
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci
+
+      - name: Montar el vídeo
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          MONTADOR_FECHA: ${{ inputs.fecha }}
+        run: |
+          if [ -n "$MONTADOR_FECHA" ]; then
+            node agentes/montador/index.mjs --fecha "$MONTADOR_FECHA"
+          else
+            node agentes/montador/index.mjs
+          fi
+
+      - name: Leer el registro
+        id: datos
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/montador.json ]; then
+            node -e "
+              const fs = require('fs');
+              const r = JSON.parse(fs.readFileSync('agentes/registro/montador.json', 'utf8'));
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'estado=' + r.estado + '\n');
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'fecha=' + (r.fecha_dia || '') + '\n');
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'ruta=' + (r.ruta || '') + '\n');
+            "
+          fi
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/montador.json ]; then
+            node -e "
+              const fs = require('fs');
+              const r = JSON.parse(fs.readFileSync('agentes/registro/montador.json', 'utf8'));
+              const lineas = ['### Montador', '', r.resumen || ''];
+              if (r.ruta) lineas.push('', 'Vídeo: ' + r.ruta);
+              if (r.duracion_s) lineas.push('Duración: ' + r.duracion_s + ' s');
+              if (r.tamano_bytes) lineas.push('Tamaño: ' + Math.round(r.tamano_bytes / 1024) + ' KB');
+              for (const a of r.avisos || []) lineas.push('- ' + a.tipo + ': ' + a.texto);
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Subir el vídeo como artefacto
+        if: always() && steps.datos.outputs.ruta != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-truco-${{ steps.datos.outputs.fecha }}
+          path: ${{ steps.datos.outputs.ruta }}
+          retention-days: 7
+
+      - name: Guardar el registro
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git config user.name "Montador TokenTapas"
+          git config user.email "montador@tokentapas.com"
+          if [ -f agentes/registro/montador.json ]; then git add agentes/registro/montador.json; fi
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Montador: registro del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi
