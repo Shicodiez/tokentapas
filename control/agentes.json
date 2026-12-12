@@ -706,50 +706,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-11T09:43",
+    "ultima": "2026-12-12T06:14",
     "proxima": "2026-12-12T07:00",
-    "resumen": "No había borradores nuevos que revisar. Por temática: aprobado.",
+    "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 0 rechazos de 0 consultas. Guías: 3 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-05T14:17",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado «OpenAI e Intuit crean NightFalcon para vigilar tareas complejas»: segunda opinión: El título dice 'vigilar tareas complejas' pero la herramienta es de ciberseguridad para flujos de trabajo empresariales; una persona normal no entiende qué es ni le resulta útil, y el enfoque es para empresas.",
-        "slug": "chatgpt",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://openai.com/business/customer-stories/intuit",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-05T14:17",
-        "nivel": "info",
-        "texto": "Revisor: aprobada la propuesta de «Por temática» (0 altas, 2 cambios, 0 bajas, 0 fechas al día).",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-05T16:58",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado el truco de la gente: licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer); ese prompt ya se ha publicado o ya se ha usado",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-07T11:12",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado el truco de la gente: ese prompt ya se ha publicado o ya se ha usado",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
       {
         "fecha": "2026-12-07T16:08",
         "nivel": "info",
@@ -1008,6 +968,46 @@
         "tipo": "tematicas",
         "confirmado": true,
         "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-12T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Tu novelista de cabecera».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-12T06:14",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado «Search Live responde con imágenes a tus preguntas habladas»: la cita \"Se puede hablar sin escribir y recibir respuesta hablada\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en; la cita \"Ejemplos de uso: ideas para un regalo o planificar un evento\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-12T06:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Fleetlayer: coordina muchos agentes de IA repartidos por varias máquinas».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50675831",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-12T06:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «Void».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/voideditor/void",
         "cita": null
       }
     ]

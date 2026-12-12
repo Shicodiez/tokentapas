@@ -1,59 +1,75 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-11T08:43:55.549Z",
-  "fecha_dia": "2026-12-11",
+  "fecha": "2026-12-12T05:13:55.462Z",
+  "fecha_dia": "2026-12-12",
   "modo": "programado (tras el Redactor)",
-  "revisados": [],
+  "revisados": [
+    {
+      "archivo": "2026-12-12-search-live-responde-con-imagenes-a-tus-preguntas-habladas.md",
+      "titulo": "Search Live responde con imágenes a tus preguntas habladas",
+      "ia": "gemini",
+      "fuente": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "estado": "rechazado",
+      "motivos": [
+        "la cita \"Se puede hablar sin escribir y recibir respuesta hablada\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en",
+        "la cita \"Ejemplos de uso: ideas para un regalo o planificar un evento\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en"
+      ],
+      "instrucciones": null,
+      "segunda_opinion": "no disponible"
+    }
+  ],
   "aprobados": 0,
-  "rechazados": 0,
-  "guias_revisadas": 0,
-  "guias_aprobadas": 0,
+  "rechazados": 1,
+  "guias_revisadas": 3,
+  "guias_aprobadas": 3,
   "guias_rechazadas": 0,
   "tematicas": {
+    "estado": "sin-propuesta",
+    "saltado": true,
+    "motivos": [],
+    "comprobacion": null,
+    "aprobadas": null,
+    "dias_altas_rechazadas": 0
+  },
+  "trucos_gente": {
     "estado": "aprobado",
     "saltado": false,
     "motivos": [],
     "comprobacion": {
-      "citas_comprobadas": 0,
-      "fichas_wikidata": 0,
-      "aprobadas_sergio": 2,
-      "altas": 2,
-      "bajas": 0,
-      "cambios": 0,
-      "actualizaciones": 0,
-      "max_altas_dia": 3,
-      "aprobadas": 2,
-      "rechazadas": 0
-    },
-    "aprobadas": {
-      "altas": [
-        "gomodel.enterpilot.io",
-        "fleetlayer.ai"
-      ],
-      "bajas": [],
-      "cambios": [],
-      "actualizaciones": []
-    },
-    "dias_altas_rechazadas": 0
-  },
-  "trucos_gente": {
-    "estado": "sin-propuesta",
-    "saltado": true,
-    "motivos": [],
-    "comprobacion": null
+      "licencia": true,
+      "original_en_csv": true,
+      "sin_descarte": true,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "montajes": {
-    "estado": "sin-propuesta",
-    "saltado": true,
+    "estado": "aprobado",
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": {
+      "hilo": true,
+      "mismo_titulo": true,
+      "repo": null,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "complementos": {
-    "estado": "sin-propuesta",
-    "saltado": true,
+    "estado": "aprobado",
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": {
+      "repo": true,
+      "licencia": true,
+      "sin_clave": true,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "instrucciones": 0,
   "segunda_opinion": {
@@ -61,7 +77,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar. Por temática: aprobado.",
+  "resumen": "Ha revisado 1 borrador: 0 aprobados, 1 rechazados. Segunda opinión: 0 rechazos de 0 consultas. Guías: 3 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 7
 }
