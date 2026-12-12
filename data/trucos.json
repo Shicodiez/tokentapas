@@ -1,5 +1,40 @@
 [
   {
+    "fecha": "2026-12-12",
+    "titulo": "Transcribe audios con marcas de tiempo y quién habla",
+    "texto": "El cookbook de Gemini incluye una guía para transcribir archivos de audio y streams en directo, con marcas de tiempo por palabra, identificación de hablantes y vocabulario propio. Te sirve para pasar una grabación a texto sin hacerlo a mano.",
+    "para_que_te_sirve": "Tienes la grabación de una reunión de una hora y necesitas el texto para repartir tareas. Con esta guía sacas la transcripción con marcas de tiempo y sabes qué dijo cada persona, sin escuchar el audio entero otra vez.",
+    "categoria": "Otro",
+    "dificultad": "Avanzado",
+    "ia": "gemini",
+    "enlace": "https://github.com/google-gemini/cookbook",
+    "fuentes": [
+      "https://github.com/google-gemini/cookbook"
+    ],
+    "pasos": [
+      "Abre el repositorio del cookbook de Gemini en GitHub y busca la sección de novedades, donde aparece la guía de transcripción.",
+      "Entra en la guía de Gemini Transcribe; verás un cuaderno con el código y las explicaciones para ejecutarlo.",
+      "Pulsa el botón de abrir en Colab que acompaña al cuaderno para tenerlo listo para ejecutar.",
+      "Ejecuta las celdas en orden: primero las de preparación y después las que llaman al modelo de transcripción.",
+      "Sustituye el audio de ejemplo por tu archivo o por tu stream en directo y vuelve a ejecutar la celda de transcripción.",
+      "Revisa el resultado: tendrás el texto con marcas de tiempo por palabra, los hablantes separados y el vocabulario propio que hayas indicado."
+    ],
+    "necesitas": [
+      "Hace falta saber manejar cuadernos de código y la API de Gemini; no es un truco para hacer desde la app del móvil.",
+      "Necesitas una clave de API de Gemini para ejecutar las llamadas.",
+      "La guía está en inglés y el cookbook no está igual en todas partes."
+    ],
+    "ojo_con": [
+      "El cookbook avisa de que la documentación completa de la API está en otro sitio; la guía no lo cubre todo."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/google-gemini/cookbook",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-11",
     "titulo": "Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta",
     "texto": "Gemini te deja abrir una imagen en su editor y retocarla sin salir de la app: describes el cambio, aplicas otro estilo, borras una parte o cambias el formato. Te sirve para dejar una imagen a tu gusto en un par de minutos.",
