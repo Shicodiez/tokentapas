@@ -55,9 +55,9 @@
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-11T22:53",
+    "ultima": "2026-12-12T06:11",
     "proxima": "2026-12-12T06:25",
-    "resumen": "LMArena publicada, Epoch no publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:09",
@@ -331,6 +331,16 @@
       },
       {
         "fecha": "2026-12-11T22:53",
+        "nivel": "ojo",
+        "texto": "Epoch AI no se publica: las cifras de Epoch no coinciden (10 de 433 filas) (otis_mock_aime_2024_2025: ya no aparece «glm-5.1»; otis_mock_aime_2024_2025: ya no aparece «kimi-k3_high»; otis_mock_aime_2024_2025: ya no aparece «qwen3.6-plus»; frontiermath_tiers_1_3_v2: ya no aparece «gpt-5-2025-08-07_low»; frontiermath_tiers_1_3_v2: ya no aparece «glm-5.1»)",
+        "slug": null,
+        "tipo": "fuente",
+        "confirmado": false,
+        "fuente": "https://epoch.ai/data",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-12T06:11",
         "nivel": "info",
         "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "chatgpt",
@@ -340,7 +350,7 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-11T22:53",
+        "fecha": "2026-12-12T06:11",
         "nivel": "info",
         "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "deepseek",
@@ -350,7 +360,7 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-11T22:53",
+        "fecha": "2026-12-12T06:11",
         "nivel": "info",
         "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "grok",
@@ -360,23 +370,13 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-11T22:53",
+        "fecha": "2026-12-12T06:11",
         "nivel": "info",
         "texto": "LMArena cambió 1 de 4742 filas mientras se comprobaba; se publica la descarga nueva.",
         "slug": null,
         "tipo": "fuente",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-11T22:53",
-        "nivel": "ojo",
-        "texto": "Epoch AI no se publica: las cifras de Epoch no coinciden (10 de 433 filas) (otis_mock_aime_2024_2025: ya no aparece «glm-5.1»; otis_mock_aime_2024_2025: ya no aparece «kimi-k3_high»; otis_mock_aime_2024_2025: ya no aparece «qwen3.6-plus»; frontiermath_tiers_1_3_v2: ya no aparece «gpt-5-2025-08-07_low»; frontiermath_tiers_1_3_v2: ya no aparece «glm-5.1»)",
-        "slug": null,
-        "tipo": "fuente",
-        "confirmado": false,
-        "fuente": "https://epoch.ai/data",
         "cita": null
       }
     ]
