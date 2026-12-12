@@ -5,8 +5,8 @@
   "url_zip": "https://epoch.ai/data/benchmark_data.zip",
   "licencia": "CC BY 4.0",
   "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
-  "fecha_datos": "2026-12-01",
-  "descargado": "2026-12-11T05:10:52.826Z",
+  "fecha_datos": "2026-12-08",
+  "descargado": "2026-12-12T05:10:51.132Z",
   "benchmarks": {
     "math_level_5": {
       "nombre": "MATH Level 5",
@@ -507,6 +507,12 @@
       "columna": "Best score (across scorers)",
       "resultados": [
         {
+          "modelo": "hy4-fp8-modal_high",
+          "organizacion": "Tencent",
+          "puntuacion": 1,
+          "fecha": "2026-11-04"
+        },
+        {
           "modelo": "gpt-6.2-sol_max",
           "organizacion": "OpenAI",
           "puntuacion": 1,
@@ -625,6 +631,12 @@
           "organizacion": "OpenAI",
           "puntuacion": 1,
           "fecha": "2026-04-23"
+        },
+        {
+          "modelo": "muse-ember-1.1_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.9972,
+          "fecha": "2026-12-08"
         },
         {
           "modelo": "claude-fable-5-2_max",
@@ -831,6 +843,12 @@
           "fecha": "2026-07-16"
         },
         {
+          "modelo": "Qwen4-35B-A3B_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.9667,
+          "fecha": "2026-12-04"
+        },
+        {
           "modelo": "deepseek-v4-pro_max",
           "organizacion": "DeepSeek",
           "puntuacion": 0.9667,
@@ -967,24 +985,6 @@
           "organizacion": "OpenAI",
           "puntuacion": 0.9389,
           "fecha": "2025-12-11"
-        },
-        {
-          "modelo": "glm-5.1",
-          "organizacion": "Z.ai (Zhipu AI)",
-          "puntuacion": 0.9333,
-          "fecha": "2026-04-07"
-        },
-        {
-          "modelo": "kimi-k3_high",
-          "organizacion": "Moonshot",
-          "puntuacion": 0.9333,
-          "fecha": "2026-07-16"
-        },
-        {
-          "modelo": "qwen3.6-plus",
-          "organizacion": "Alibaba",
-          "puntuacion": 0.9333,
-          "fecha": "2026-03-31"
         }
       ]
     },
@@ -1133,6 +1133,12 @@
           "organizacion": "OpenAI",
           "puntuacion": 0.8211,
           "fecha": "2026-07-09"
+        },
+        {
+          "modelo": "muse-ember-1.1_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.8,
+          "fecha": "2026-12-08"
         },
         {
           "modelo": "claude-opus-4-8_max",
@@ -1399,6 +1405,12 @@
           "fecha": "2025-12-17"
         },
         {
+          "modelo": "Qwen4-35B-A3B_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.4947,
+          "fecha": "2026-12-04"
+        },
+        {
           "modelo": "gpt-5-mini-2025-08-07_high",
           "organizacion": "OpenAI",
           "puntuacion": 0.4667,
@@ -1463,18 +1475,6 @@
           "organizacion": "Alibaba",
           "puntuacion": 0.3825,
           "fecha": "2026-03-31"
-        },
-        {
-          "modelo": "gpt-5-2025-08-07_low",
-          "organizacion": "OpenAI",
-          "puntuacion": 0.3719,
-          "fecha": "2025-08-07"
-        },
-        {
-          "modelo": "glm-5.1",
-          "organizacion": "Z.ai (Zhipu AI)",
-          "puntuacion": 0.3684,
-          "fecha": "2026-04-07"
         }
       ]
     },
@@ -1655,10 +1655,22 @@
           "fecha": "2026-07-09"
         },
         {
+          "modelo": "muse-ember-1.1_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.6585,
+          "fecha": "2026-12-08"
+        },
+        {
           "modelo": "kimi-k3.1-pro-together_max",
           "organizacion": "Moonshot",
           "puntuacion": 0.6585,
           "fecha": "2026-10-23"
+        },
+        {
+          "modelo": "hy4-fp8-modal_high",
+          "organizacion": "Tencent",
+          "puntuacion": 0.6341,
+          "fecha": "2026-11-04"
         },
         {
           "modelo": "gpt-5.6-luna_max",
@@ -1925,6 +1937,12 @@
           "fecha": "2025-12-17"
         },
         {
+          "modelo": "Qwen4-35B-A3B_xhigh",
+          "organizacion": "Alibaba",
+          "puntuacion": 0.1463,
+          "fecha": "2026-12-04"
+        },
+        {
           "modelo": "grok-4.3_high",
           "organizacion": "xAI",
           "puntuacion": 0.1463,
@@ -1947,24 +1965,6 @@
           "organizacion": "OpenAI",
           "puntuacion": 0.122,
           "fecha": "2026-03-17"
-        },
-        {
-          "modelo": "inkling-2-mini_xhigh",
-          "organizacion": "Thinking Machines",
-          "puntuacion": 0.0976,
-          "fecha": "2026-11-20"
-        },
-        {
-          "modelo": "gpt-5.4-mini-2026-03-17_xhigh",
-          "organizacion": "OpenAI",
-          "puntuacion": 0.0976,
-          "fecha": "2026-03-17"
-        },
-        {
-          "modelo": "Inkling_xhigh",
-          "organizacion": "Thinking Machines",
-          "puntuacion": 0.0488,
-          "fecha": "2026-07-15"
         }
       ]
     },
@@ -2217,6 +2217,12 @@
           "fecha": "2025-11-18"
         },
         {
+          "modelo": "muse-ember-1.1_max",
+          "organizacion": "Meta AI",
+          "puntuacion": 0.923,
+          "fecha": "2026-12-08"
+        },
+        {
           "modelo": "qwen3.8-max-0902_xhigh",
           "organizacion": "Alibaba",
           "puntuacion": 0.923,
@@ -2257,6 +2263,12 @@
           "organizacion": "OpenAI",
           "puntuacion": 0.914,
           "fecha": "2025-12-11"
+        },
+        {
+          "modelo": "hy4-fp8-modal_high",
+          "organizacion": "Tencent",
+          "puntuacion": 0.9129,
+          "fecha": "2026-11-04"
         },
         {
           "modelo": "deepseek-v4-flash-0731_max",
@@ -2443,18 +2455,6 @@
           "organizacion": "xAI",
           "puntuacion": 0.8883,
           "fecha": "2026-04-17"
-        },
-        {
-          "modelo": "claude-opus-4-6_64K",
-          "organizacion": "Anthropic",
-          "puntuacion": 0.8876,
-          "fecha": "2026-02-05"
-        },
-        {
-          "modelo": "Muse-Spark-Open-816B-A42B_xhigh",
-          "organizacion": "Meta AI",
-          "puntuacion": 0.8857,
-          "fecha": "2026-10-15"
         }
       ]
     },
