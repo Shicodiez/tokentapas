@@ -2,49 +2,112 @@
   "agente": "revisor",
   "version": 2,
   "archivo": "tematicas.json",
-  "hash": "e061473025454bddc94d72dbbcafbe5900828f37dbba3fb8ea738b95ffd4f431",
-  "revisado": "2026-12-11T08:43:55.595Z",
-  "fecha_dia": "2026-12-11",
-  "estado": "aprobado",
-  "motivos": [],
+  "hash": "e04708ee386bb87d42bf049d644c90521e79067bc4c1987a9591daef98a89981",
+  "revisado": "2026-12-13T05:12:54.280Z",
+  "fecha_dia": "2026-12-13",
+  "estado": "parcial",
+  "motivos": [
+    "remove.bg: falta la cita literal de qué hace la herramienta",
+    "lumalabs.ai: falta la cita literal de qué hace la herramienta",
+    "udio.com: falta la cita literal de qué hace la herramienta",
+    "github.com: falta la cita literal de qué hace la herramienta",
+    "lovable.dev: falta la cita literal de qué hace la herramienta",
+    "deepl.com: falta la cita literal de qué hace la herramienta"
+  ],
   "comprobacion": {
     "citas_comprobadas": 0,
-    "fichas_wikidata": 0,
-    "aprobadas_sergio": 2,
-    "altas": 2,
+    "fichas_wikidata": 2,
+    "aprobadas_sergio": 0,
+    "altas": 0,
     "bajas": 0,
-    "cambios": 0,
+    "cambios": 8,
     "actualizaciones": 0,
     "max_altas_dia": 3,
     "aprobadas": 2,
-    "rechazadas": 0
+    "rechazadas": 6
   },
   "veredictos": {
-    "altas": [
+    "altas": [],
+    "bajas": [],
+    "cambios": [
       {
-        "dominio": "gomodel.enterpilot.io",
-        "tema": "programacion",
+        "dominio": "ideogram.ai",
+        "tema_anterior": "imagen",
+        "tema": "imagen",
         "estado": "aprobado",
         "motivos": []
       },
       {
-        "dominio": "fleetlayer.ai",
-        "tema": "programacion",
+        "dominio": "remove.bg",
+        "tema_anterior": "otras",
+        "tema": "imagen",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
+      },
+      {
+        "dominio": "lumalabs.ai",
+        "tema_anterior": "video",
+        "tema": "video",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
+      },
+      {
+        "dominio": "suno.com",
+        "tema_anterior": "musica",
+        "tema": "musica",
         "estado": "aprobado",
         "motivos": []
+      },
+      {
+        "dominio": "udio.com",
+        "tema_anterior": "musica",
+        "tema": "musica",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
+      },
+      {
+        "dominio": "github.com",
+        "tema_anterior": "programacion",
+        "tema": "programacion",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
+      },
+      {
+        "dominio": "lovable.dev",
+        "tema_anterior": "programacion",
+        "tema": "programacion",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
+      },
+      {
+        "dominio": "deepl.com",
+        "tema_anterior": "otras",
+        "tema": "otras",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
       }
     ],
-    "bajas": [],
-    "cambios": [],
     "actualizaciones": []
   },
   "aprobadas": {
-    "altas": [
-      "gomodel.enterpilot.io",
-      "fleetlayer.ai"
-    ],
+    "altas": [],
     "bajas": [],
-    "cambios": [],
+    "cambios": [
+      "ideogram.ai",
+      "suno.com"
+    ],
     "actualizaciones": []
   },
   "altas_rechazadas_fechas": [],
