@@ -1,99 +1,99 @@
 {
-  "fecha": "2026-12-12",
+  "fecha": "2026-12-13",
   "fecha_datos": "2026-12-10",
   "fuente_ranking": "lmarena",
-  "tarea": "entender-fotos-y-capturas",
-  "titulo": "Entender fotos y capturas",
-  "descripcion": "Hacer deberes desde una foto, leer un gráfico o entender una captura de pantalla.",
+  "tarea": "buscar-en-internet",
+  "titulo": "Buscar información actual en internet",
+  "descripcion": "Encontrar datos recientes y comprobar si lo que dice la IA es verdad.",
   "ranking": [
     {
-      "slug": "claude",
-      "nombre": "Claude",
-      "modelo": "Claude Fable 5 (High)",
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.6 Sol (xHigh)",
       "posicion": 1,
-      "nota": 1325.7
-    },
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 3.8 Flash (High)",
-      "posicion": 6,
-      "nota": 1315.65
+      "nota": 1248.44
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 12,
-      "nota": 1307.47
+      "posicion": 2,
+      "nota": 1260.92
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Opus 4.6 (Search)",
+      "posicion": 4,
+      "nota": 1251.64
     }
   ],
   "mas_usadas": {
     "fuente": "OpenRouter",
     "url": "https://openrouter.ai/rankings",
     "licencia": "CC BY 4.0",
-    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-12T22:43:54.412Z. Licensed under CC BY 4.0.",
-    "fecha": "2026-12-11",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-13T05:11:28.500Z. Licensed under CC BY 4.0.",
+    "fecha": "2026-12-12",
     "modelos": [
       {
         "posicion": 1,
         "modelo": "deepseek/deepseek-v4.1-flash-20261017",
         "proveedor": "deepseek",
-        "tokens": 14339092231867
+        "tokens": 13185433516003
       },
       {
         "posicion": 2,
         "modelo": "meta/muse-ember-1.1-20261208:free",
         "proveedor": "meta",
-        "tokens": 3244092051487
+        "tokens": 3531291812743
       },
       {
         "posicion": 3,
-        "modelo": "z-ai/glm-5.3-flash-20260826",
-        "proveedor": "z-ai",
-        "tokens": 2220557903086
+        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
+        "proveedor": "moonshotai",
+        "tokens": 1552440739167
       },
       {
         "posicion": 4,
         "modelo": "deepseek/deepseek-v4.1-flash-20260910",
         "proveedor": "deepseek",
-        "tokens": 1955243665623
+        "tokens": 1494400441244
       },
       {
         "posicion": 5,
-        "modelo": "anthropic/claude-opus-5.5-20260921",
-        "proveedor": "anthropic",
-        "tokens": 1695100673556
+        "modelo": "z-ai/glm-5.3-flash-20260826",
+        "proveedor": "z-ai",
+        "tokens": 1420357519407
       },
       {
         "posicion": 6,
-        "modelo": "openai/gpt-6-luna-20260922",
-        "proveedor": "openai",
-        "tokens": 1193451176042
+        "modelo": "anthropic/claude-opus-5.5-20260921",
+        "proveedor": "anthropic",
+        "tokens": 1350216660109
       },
       {
         "posicion": 7,
-        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
-        "proveedor": "moonshotai",
-        "tokens": 1081390158110
+        "modelo": "openai/gpt-6-luna-20260922",
+        "proveedor": "openai",
+        "tokens": 943516770071
       },
       {
         "posicion": 8,
         "modelo": "tencent/hy4-flash-20261116",
         "proveedor": "tencent",
-        "tokens": 1045561586458
+        "tokens": 761628353967
       },
       {
         "posicion": 9,
-        "modelo": "amazon/ergo-1.0-20261201",
-        "proveedor": "amazon",
-        "tokens": 647991748932
+        "modelo": "minimax/minimax-m3.1-flash-20261019",
+        "proveedor": "minimax",
+        "tokens": 518089186331
       },
       {
         "posicion": 10,
-        "modelo": "minimax/minimax-m3.1-flash-20261019",
-        "proveedor": "minimax",
-        "tokens": 624751608688
+        "modelo": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+        "proveedor": "nvidia",
+        "tokens": 458278510943
       }
     ]
   },
@@ -106,5 +106,5 @@
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ],
-  "actualizado": "2026-12-12T22:43:54.970Z"
+  "actualizado": "2026-12-13T05:11:29.036Z"
 }
