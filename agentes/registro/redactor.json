@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-12T05:12:12.157Z",
-  "fecha_dia": "2026-12-12",
+  "fecha": "2026-12-13T05:12:27.870Z",
+  "fecha_dia": "2026-12-13",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,8 +11,8 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 1,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "chatgpt",
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -56,8 +56,8 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 3,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "gemini",
@@ -65,8 +65,8 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 3,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "gemini",
@@ -178,98 +178,13 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 7,
-  "borradores": [
-    {
-      "archivo": "2026-12-12-search-live-responde-con-imagenes-a-tus-preguntas-habladas.md",
-      "archivo_citas": "2026-12-12-search-live-responde-con-imagenes-a-tus-preguntas-habladas.json",
-      "titulo": "Search Live responde con imágenes a tus preguntas habladas",
-      "ia": "gemini",
-      "nombre": "Gemini",
-      "tipo": "funcion-nueva",
-      "fuentes": [
-        "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
-        "https://support.google.com/gemini/answer/15274899?hl=en"
-      ],
-      "citas": 7,
-      "cifras_en_citas": true,
-      "ayuda_google": {
-        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
-        "titulo": "Talk naturally with Gemini Live - Android phone & tablet - Gemini Apps Help",
-        "palabras_en_comun": 6,
-        "terminos_en_titulo": 1,
-        "motivo": "1 término(s) específico(s) en el título y 6 en el texto",
-        "palabras": 2554
-      }
-    }
-  ],
+  "candidatos": 0,
+  "borradores": [],
   "actualizaciones": [],
-  "descartados": [
-    {
-      "ia": "gemini",
-      "titulo": "Hand off more to-dos with new connected apps in Gemini.",
-      "origen": "rss",
-      "tipo": "modelo-nuevo",
-      "motivo": "ya se había usado antes"
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "Additional privacy information for Australian users",
-      "origen": "rss",
-      "tipo": "privacidad",
-      "motivo": "no ha pasado la comprobación: estas cifras del texto no están en las citas: 10; has metido una cita literal dentro del texto de la novedad"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Accurate, robust transcription for real-world audio",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "ya se había usado antes"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Fitbit Air adds 12 new workouts, swim heart rate tracking, and more",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "La fuente es un anuncio de Fitbit Air, un dispositivo de fitness, no una novedad de la IA Gemini. El texto disponible es solo un titular y una entradilla sin detalles sobre funciones de IA, y el contexto de TokenTapas no aporta nada relacionado con esta noticia."
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Get more done in Chrome with 3 updates to skills",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "no ha pasado la comprobación: la cita \"Fecha del anuncio\" no mide entre 12 y 300 caracteres"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Intelligent eyewear is here: 10 ways to get the most out of your frames",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "no ha pasado la comprobación: con un extracto RSS no se puede afirmar que la compañía no ha explicado, contado o detallado algo; el anuncio completo puede decirlo"
-    }
-  ],
+  "descartados": [],
   "trucos": {
-    "publicados": [
-      {
-        "fecha": "2026-12-12",
-        "titulo": "Transcribe audios con marcas de tiempo y quién habla",
-        "texto": "El cookbook de Gemini incluye una guía para transcribir archivos de audio y streams en directo, con marcas de tiempo por palabra, identificación de hablantes y vocabulario propio. Te sirve para pasar una grabación a texto sin hacerlo a mano.",
-        "categoria": "Otro",
-        "dificultad": "Avanzado",
-        "ia": "gemini",
-        "nombre": "Gemini",
-        "url": "https://github.com/google-gemini/cookbook",
-        "cita": "Transcribe audio files and live audio streams with word-level timestamps, speaker diarization, custom vocabulary, and smart transcription",
-        "archivo": "data/trucos.json",
-        "indexar": true
-      }
-    ],
+    "publicados": [],
     "descartados": [
-      {
-        "ia": "claude",
-        "url": "https://github.com/anthropics/claude-cookbooks",
-        "motivo": "ya se había usado antes"
-      },
       {
         "ia": "gemini",
         "url": "https://support.google.com/gemini/answer/16972047?hl=en",
@@ -294,10 +209,95 @@
         "ia": "gemini",
         "url": "https://support.google.com/gemini/answer/14286560?hl=en",
         "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://github.com/google-gemini/cookbook",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "copilot",
+        "url": "https://github.com/microsoft/vscode-copilot-chat",
+        "titulo": "README oficial de microsoft/vscode-copilot-chat",
+        "motivo": "La página es un README archivado que remite a otro repositorio y mezcla avisos de suscripción, planes y términos de vista previa. No da pasos concretos y verificables para un truco, y las partes útiles dependen de enlaces externos que no f…",
+        "inyeccion": false
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "La página es un comunicado de política sobre seguridad de la IA: propone leyes, regulaciones y colaboración internacional, pero no explica ningún truco práctico que un usuario pueda hacer con Copilot. No hay pasos, botones ni funciones de…",
+        "inyeccion": false
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "La página es un discurso de keynote con anuncios y visión general, sin pasos concretos que un usuario pueda seguir para hacer un truco. Casi todo lo mencionado (Copilot Workspaces, Agent 365, Perception, Microsoft IQ, modelos en Foundry) s…",
+        "inyeccion": false
+      },
+      {
+        "ia": "grok",
+        "url": "https://github.com/xai-org/xai-cookbook",
+        "titulo": "README oficial de xai-org/xai-cookbook",
+        "motivo": "La página es un repositorio de ejemplos de código que exige clonar el repo, instalar dependencias con npm o uv y tener una clave de API. No hay un truco que se pueda hacer desde la app de Grok, y los pasos disponibles son de programador, n…",
+        "inyeccion": false
+      },
+      {
+        "ia": "deepseek",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "titulo": "README oficial de deepseek-ai/DeepSeek-V3",
+        "motivo": "La página es la ficha técnica del modelo en GitHub: da pesos, benchmarks y guías de despliegue con frameworks y terminal, pero no explica un truco concreto y completo que un usuario pueda seguir desde la app. Lo único accesible sin código…",
+        "inyeccion": false
+      },
+      {
+        "ia": "mistral",
+        "url": "https://github.com/mistralai/cookbook",
+        "titulo": "README oficial de mistralai/cookbook",
+        "motivo": "La página es un índice de cuadernos y ejemplos del repositorio, pensado para quien programa y ejecuta notebooks. No describe un truco concreto que se pueda hacer desde la app con pasos claros para un usuario normal, y casi todo lo listado…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/gspo/",
+        "titulo": "Anuncio del RSS oficial de Qwen",
+        "motivo": "La página es un anuncio técnico de un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, botón ni flujo que un usuario pueda usar con la IA, así que no hay un truco práctico que se pueda explicar…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "kimi",
+        "url": "https://github.com/MoonshotAI/kimi-cli",
+        "titulo": "README oficial de MoonshotAI/kimi-cli",
+        "motivo": "La página anuncia que el proyecto está archivado y ya no se mantiene, y que las instalaciones existentes dejarán de funcionar. El único contenido práctico es la migración a otra herramienta, así que no hay un truco honesto que se pueda hac…",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://github.com/openai/openai-cookbook",
+        "titulo": "README oficial de openai/openai-cookbook",
+        "motivo": "La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería configurar una clave de API y ejecutar notebooks en Python, lo que ex…",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es una actualización de la tarjeta de seguridad del modelo: describe de dónde salen los datos de entrenamiento y remite a documentos anteriores, pero no explica ninguna función, botón ni procedimiento que un usuario pueda seguir…",
+        "inyeccion": false
       }
     ],
     "ideas": {
-      "hacker_news": 10,
+      "hacker_news": 9,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
@@ -309,12 +309,12 @@
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT exchanged nearly 29,000 messages with shooter before deadly attack",
-          "puntos": 33
+          "puntos": 34
         },
         {
           "ia": "claude",
           "titulo": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-          "puntos": 336
+          "puntos": 506
         },
         {
           "ia": "claude",
@@ -323,13 +323,13 @@
         },
         {
           "ia": "claude",
-          "titulo": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "puntos": 134
+          "titulo": "Our policy now prohibits using Claude to research ways to break cryptography",
+          "puntos": 56
         },
         {
           "ia": "gemini",
           "titulo": "Gemini Transcribe 1",
-          "puntos": 582
+          "puntos": 587
         },
         {
           "ia": "gemini",
@@ -344,69 +344,60 @@
       ]
     },
     "build": {
-      "ok": true,
+      "ok": null,
       "error": null
     },
     "avisos": [
-      "Truco publicado: «Transcribe audios con marcas de tiempo y quién habla»."
+      "Truco descartado (Copilot): La página es un README archivado que remite a otro repositorio y mezcla avisos de suscripción, planes y términos de vista previa. No da pasos concretos y verificables para un truco, y las partes útiles dependen de enlaces externos que no f….",
+      "Truco descartado (Copilot): La página es un comunicado de política sobre seguridad de la IA: propone leyes, regulaciones y colaboración internacional, pero no explica ningún truco práctico que un usuario pueda hacer con Copilot. No hay pasos, botones ni funciones de….",
+      "Truco descartado (Copilot): La página es un discurso de keynote con anuncios y visión general, sin pasos concretos que un usuario pueda seguir para hacer un truco. Casi todo lo mencionado (Copilot Workspaces, Agent 365, Perception, Microsoft IQ, modelos en Foundry) s….",
+      "Truco descartado (Grok): La página es un repositorio de ejemplos de código que exige clonar el repo, instalar dependencias con npm o uv y tener una clave de API. No hay un truco que se pueda hacer desde la app de Grok, y los pasos disponibles son de programador, n….",
+      "Truco descartado (DeepSeek): La página es la ficha técnica del modelo en GitHub: da pesos, benchmarks y guías de despliegue con frameworks y terminal, pero no explica un truco concreto y completo que un usuario pueda seguir desde la app. Lo único accesible sin código….",
+      "Truco descartado (Mistral Vibe): La página es un índice de cuadernos y ejemplos del repositorio, pensado para quien programa y ejecuta notebooks. No describe un truco concreto que se pueda hacer desde la app con pasos claros para un usuario normal, y casi todo lo listado….",
+      "Truco descartado (Qwen): La página es un anuncio técnico de un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, botón ni flujo que un usuario pueda usar con la IA, así que no hay un truco práctico que se pueda explicar….",
+      "Truco descartado (Kimi): La página anuncia que el proyecto está archivado y ya no se mantiene, y que las instalaciones existentes dejarán de funcionar. El único contenido práctico es la migración a otra herramienta, así que no hay un truco honesto que se pueda hac….",
+      "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería configurar una clave de API y ejecutar notebooks en Python, lo que ex….",
+      "Truco descartado (ChatGPT): La página es una actualización de la tarjeta de seguridad del modelo: describe de dónde salen los datos de entrenamiento y remite a documentos anteriores, pero no explica ninguna función, botón ni procedimiento que un usuario pueda seguir….",
+      "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
-    "seleccionado": {
-      "act": "Novelist",
-      "fecha": "2026-12-12"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Tu novelista de cabecera",
-      "para_que": "Sirve para que la IA escriba historias con trama, personajes y giros que enganchen.",
-      "act": "Novelist"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Tu novelista de cabecera»."
+      "No se publica nada: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)."
     ],
-    "estado": "ok"
+    "estado": "fallo"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50675831",
-      "titulo": "Show HN: Fleetlayer – Framework for running many AI agents on multiple machines"
+      "hilo_hn": "50749041",
+      "titulo": "Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Fleetlayer: coordina muchos agentes de IA repartidos por varias máquinas",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50675831"
+      "titulo": "ArkType 3.0: validador de tipos para TypeScript que se compila antes de usarse",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50749041"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Fleetlayer: coordina muchos agentes de IA repartidos por varias máquinas»."
+      "Propuesta de montaje: «ArkType 3.0: validador de tipos para TypeScript que se compila antes de usarse»."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": {
-      "repo": "https://github.com/voideditor/void",
-      "nombre": "void"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "Void",
-      "repo": "https://github.com/voideditor/void"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «Void»."
+      "No hay ningún complemento que encaje y no se haya usado."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [
-      "mates-y-deberes",
-      "ciencia-e-historia",
-      "programar"
-    ],
+    "generadas": [],
     "omitidas": [
       {
         "tarea": "dudas-del-dia-a-dia",
@@ -418,6 +409,18 @@
       },
       {
         "tarea": "escritura-creativa",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "mates-y-deberes",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ciencia-e-historia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "programar",
         "motivo": "no han cambiado los resultados"
       },
       {
@@ -472,17 +475,27 @@
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Tu novelista de cabecera».",
-    "Propuesta de montaje: «Fleetlayer: coordina muchos agentes de IA repartidos por varias máquinas».",
-    "Propuesta de complemento: «Void».",
-    "Truco publicado: «Transcribe audios con marcas de tiempo y quién habla»."
+    "No se publica nada: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer).",
+    "Propuesta de montaje: «ArkType 3.0: validador de tipos para TypeScript que se compila antes de usarse».",
+    "No hay ningún complemento que encaje y no se haya usado.",
+    "Truco descartado (Copilot): La página es un README archivado que remite a otro repositorio y mezcla avisos de suscripción, planes y términos de vista previa. No da pasos concretos y verificables para un truco, y las partes útiles dependen de enlaces externos que no f….",
+    "Truco descartado (Copilot): La página es un comunicado de política sobre seguridad de la IA: propone leyes, regulaciones y colaboración internacional, pero no explica ningún truco práctico que un usuario pueda hacer con Copilot. No hay pasos, botones ni funciones de….",
+    "Truco descartado (Copilot): La página es un discurso de keynote con anuncios y visión general, sin pasos concretos que un usuario pueda seguir para hacer un truco. Casi todo lo mencionado (Copilot Workspaces, Agent 365, Perception, Microsoft IQ, modelos en Foundry) s….",
+    "Truco descartado (Grok): La página es un repositorio de ejemplos de código que exige clonar el repo, instalar dependencias con npm o uv y tener una clave de API. No hay un truco que se pueda hacer desde la app de Grok, y los pasos disponibles son de programador, n….",
+    "Truco descartado (DeepSeek): La página es la ficha técnica del modelo en GitHub: da pesos, benchmarks y guías de despliegue con frameworks y terminal, pero no explica un truco concreto y completo que un usuario pueda seguir desde la app. Lo único accesible sin código….",
+    "Truco descartado (Mistral Vibe): La página es un índice de cuadernos y ejemplos del repositorio, pensado para quien programa y ejecuta notebooks. No describe un truco concreto que se pueda hacer desde la app con pasos claros para un usuario normal, y casi todo lo listado….",
+    "Truco descartado (Qwen): La página es un anuncio técnico de un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, botón ni flujo que un usuario pueda usar con la IA, así que no hay un truco práctico que se pueda explicar….",
+    "Truco descartado (Kimi): La página anuncia que el proyecto está archivado y ya no se mantiene, y que las instalaciones existentes dejarán de funcionar. El único contenido práctico es la migración a otra herramienta, así que no hay un truco honesto que se pueda hac….",
+    "Truco descartado (ChatGPT): La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería configurar una clave de API y ejecutar notebooks en Python, lo que ex….",
+    "Truco descartado (ChatGPT): La página es una actualización de la tarjeta de seguridad del modelo: describe de dónde salen los datos de entrenamiento y remite a documentos anteriores, pero no explica ninguna función, botón ni procedimiento que un usuario pueda seguir….",
+    "Ningún truco confirmado hoy."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-12"
+    "fecha": "2026-12-13"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Truco publicado: «Transcribe audios con marcas de tiempo y quién habla».",
-  "duracion_seg": 94,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
+  "duracion_seg": 19,
   "estado": "ok"
 }
