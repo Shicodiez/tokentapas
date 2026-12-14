@@ -405,110 +405,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-13T06:12",
-    "proxima": "2026-12-13T06:40",
+    "ultima": "2026-12-14T06:13",
+    "proxima": "2026-12-14T06:40",
     "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
     "avisos": [
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un artículo técnico sobre un algoritmo de entrenamiento de modelos de lenguaje, dirigido a investigadores. No describe ninguna función ni truco que una persona normal pueda usar con la IA..",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://qwenlm.github.io/blog/gspo/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es el repositorio archivado de una herramienta de terminal para programadores, con instrucciones de instalación por comandos y migración a otra herramienta. No ofrece un truco práctico para una persona normal que use la IA en su….",
-        "slug": "kimi",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/MoonshotAI/kimi-cli",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, pensado para programadores. No ofrece un truco práctico que una persona normal pueda hacer con ChatGPT tal como se usa hoy, y los pasos dependen de claves de API y en….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es una ficha técnica de seguridad del modelo, sin ninguna función o truco práctico que una persona normal pueda usar paso a paso..",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un informe técnico sobre modelos de pesos abiertos para desarrolladores, sin pasos que una persona normal pueda seguir en ChatGPT..",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://openai.com/index/gpt-oss-safeguard-technical-report",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un repositorio de código y guías para desarrolladores que requiere una clave de API y conocimientos de programación; no ofrece un truco práctico que una persona normal pueda hacer sin programar..",
-        "slug": "claude",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/anthropics/claude-cookbooks",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T06:12",
-        "nivel": "info",
-        "texto": "Truco publicado: «Habla con Gemini en voz alta y sin escribir con Gemini Live» (Gemini, Otro, Fácil).",
-        "slug": "gemini",
-        "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://support.google.com/gemini/answer/15274899?hl=en",
-        "cita": "With Gemini Live, you can have a natural, free-flowing conversation with Gemini."
-      },
-      {
-        "fecha": "2026-12-08T20:05",
-        "nivel": "info",
-        "texto": "Ya hay un truco publicado hoy; no se añade otro.",
-        "slug": null,
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Truco publicado: «Crea tu propio asistente con Qwen-Agent y dale herramientas» (Qwen, Agentes, Avanzado).",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://github.com/QwenLM/Qwen-Agent",
-        "cita": "Qwen-Agent is a framework for developing LLM applications based on the instruction following, tool usage, planning, and memory capabilities of Qwen."
-      },
-      {
-        "fecha": "2026-12-10T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página anuncia que el proyecto está archivado y ya no se mantiene: las instalaciones existentes dejarán de funcionar y no habrá más versiones ni correcciones. Cualquier truco basado en esta herramienta sería un truco que ya no se puede….",
-        "slug": "kimi",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/MoonshotAI/kimi-cli",
-        "cita": null
-      },
       {
         "fecha": "2026-12-10T06:12",
         "nivel": "info",
@@ -691,6 +591,16 @@
       },
       {
         "fecha": "2026-12-13T06:12",
+        "nivel": "ojo",
+        "texto": "Trucos de la gente: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer). No se publica nada.",
+        "slug": null,
+        "tipo": "licencia",
+        "confirmado": false,
+        "fuente": "https://api.github.com/repos/f/awesome-chatgpt-prompts/readme",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
         "nivel": "info",
         "texto": "Ningún truco confirmado hoy.",
         "slug": null,
@@ -700,13 +610,103 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "ojo",
-        "texto": "Trucos de la gente: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer). No se publica nada.",
-        "slug": null,
-        "tipo": "licencia",
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es el README de un repositorio archivado y remite a otro sitio para el desarrollo activo. Aunque menciona funciones como el chat en línea o los agentes, no da pasos concretos para hacer un truco desde la app, y los requisitos que….",
+        "slug": "copilot",
+        "tipo": "truco",
         "confirmado": false,
-        "fuente": "https://api.github.com/repos/f/awesome-chatgpt-prompts/readme",
+        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía de uso de Copilot. No describe ninguna función, botón ni procedimiento que un usuario pueda seguir para sacar partido a la herramienta, así que no hay t….",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un discurso de keynote con anuncios de plataforma para empresas (Copilot Workspaces, Microsoft IQ, Agent 365, Perception, modelos en Foundry). No da pasos concretos que una persona pueda seguir desde la app para hacer un truco….",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: no ha pasado la comprobación: en pasos[5] no puede haber enlaces con http; el paso 5 copia un trozo de la página; hay que escribirlo con otras palabras.",
+        "slug": "grok",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/xai-org/xai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es la ficha técnica del modelo DeepSeek-V3 en GitHub: describe arquitectura, benchmarks y despliegue local con código, terminal y GPUs. No hay un truco práctico y concreto para un usuario normal de la IA que se pueda explicar con….",
+        "slug": "deepseek",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un índice de cuadernos y ejemplos del repositorio, no una guía de uso de la IA. Los trucos que se deducen (ejecutar cuadernos, montar un servidor MCP, usar la API) exigen código y credenciales, y la página no da pasos suficien….",
+        "slug": "mistral",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/mistralai/cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, botón ni flujo que un usuario pueda usar en la app de Qwen, así que no hay un truco práctico que se….",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página anuncia que el proyecto está archivado y ya no se mantiene, y que las instalaciones existentes dejarán de funcionar. El único contenido accionable es una migración a otra herramienta, así que no hay un truco práctico que se pueda….",
+        "slug": "kimi",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/MoonshotAI/kimi-cli",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que se pueda usar desde la app. El único truco posible sería ejecutar cuadernos con una clave de API y Python, y la página no da pasos sufic….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-14T06:12",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una actualización de la tarjeta de sistema del modelo: describe de dónde salen los datos de entrenamiento y remite a documentos anteriores, pero no explica ninguna función, botón ni flujo que el lector pueda usar para sacar pa….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "cita": null
       }
     ]
