@@ -59,6 +59,7 @@ await prueba('filtro sin pago: detecta dinero y planes, sin falsos positivos', a
     'En alta calidad se paga.',
     '20 €/mes',
     'Free tier available.',
+    'Mira ofertas de trabajo. Busca candidatos para una oferta.',
   ]) {
     assert.equal(hablaDePago(texto), true, `debería marcar «${texto}»`);
   }

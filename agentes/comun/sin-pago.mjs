@@ -35,7 +35,11 @@ const IA_CON_PLAN = new RegExp(
 );
 
 const OFERTA = /\b(?:oferta|ofertas|descuento|descuentos|rebaja|rebajas|promoci[oó]n|promociones|promo)\b/i;
-const OFERTA_EMPLEO = /\bofertas?\s+de\s+(?:empleo|trabajo)\b/i;
+// «Oferta de empleo/trabajo» no es dinero. Se quita ESA frase antes de buscar
+// «oferta», en vez de perdonar todo el texto: si no, un «ofertas de trabajo»
+// en el prompt dejaba pasar un «una oferta» suelto en otra frase (fallo del
+// 14 dic 2026: el Revisor aprobó y el Vigilante, que mira campo a campo, lo marcó).
+const OFERTA_EMPLEO = /\bofertas?\s+de\s+(?:empleo|trabajo)\b/gi;
 const INGLES_OFERTA = /\b(?:on\s+sale|for\s+sale|sale\s+price|special\s+offer|limited\s+offer|deal\s+on|deals?\s+on)\b/i;
 
 function coincidencia(texto, re) {
@@ -72,8 +76,8 @@ export function motivosDePago(texto) {
   const plan = coincidencia(original, PLAN_CON_NOMBRE) ?? coincidencia(original, IA_CON_PLAN);
   if (plan) anadir('plan', plan);
 
-  const oferta = coincidencia(original, OFERTA);
-  if (oferta && !OFERTA_EMPLEO.test(original)) anadir('oferta', oferta);
+  const oferta = coincidencia(original.replace(OFERTA_EMPLEO, ' '), OFERTA);
+  if (oferta) anadir('oferta', oferta);
 
   const ofertaInglesa = coincidencia(original, INGLES_OFERTA);
   if (ofertaInglesa) anadir('oferta', ofertaInglesa);
