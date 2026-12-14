@@ -1,11 +1,11 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-14T20:44:45.680Z",
+  "fecha": "2026-12-14T22:19:40.943Z",
   "fecha_dia": "2026-12-14",
   "modo": "programado (tras el Explorador)",
   "estado": "ok",
-  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+  "resumen": "LMArena publicada, Epoch no publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
       "estado": "ok",
@@ -14,10 +14,9 @@
       "fecha_datos": "2026-12-13"
     },
     "epoch": {
-      "estado": "ok",
-      "publicado": true,
-      "benchmarks": 6,
-      "fecha_datos": "2026-12-08"
+      "estado": "fallo",
+      "publicado": false,
+      "motivo": "las cifras de Epoch no coinciden (2 de 433 filas)"
     },
     "openrouter": {
       "estado": "ok",
@@ -123,7 +122,7 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-14T21:44",
+      "fecha": "2026-12-14T23:19",
       "nivel": "info",
       "texto": "LMArena cambió 1 de 4744 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
@@ -133,7 +132,17 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-14T21:44",
+      "fecha": "2026-12-14T23:19",
+      "nivel": "ojo",
+      "texto": "Epoch AI no se publica: las cifras de Epoch no coinciden (2 de 433 filas) (otis_mock_aime_2024_2025: ya no aparece «gpt-5.2-2025-12-11_medium»; gpqa_diamond: ya no aparece «grok-4.3_high»)",
+      "slug": null,
+      "tipo": "fuente",
+      "confirmado": false,
+      "fuente": "https://epoch.ai/data",
+      "cita": null
+    },
+    {
+      "fecha": "2026-12-14T23:19",
       "nivel": "info",
       "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "chatgpt",
@@ -143,7 +152,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-14T21:44",
+      "fecha": "2026-12-14T23:19",
       "nivel": "info",
       "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "deepseek",
@@ -153,7 +162,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-14T21:44",
+      "fecha": "2026-12-14T23:19",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -163,5 +172,5 @@
       "cita": null
     }
   ],
-  "duracion_seg": 16
+  "duracion_seg": 11
 }
