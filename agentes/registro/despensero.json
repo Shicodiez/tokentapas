@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-13T06:40:43.887Z",
-  "fecha_dia": "2026-12-13",
+  "fecha": "2026-12-14T06:40:41.698Z",
+  "fecha_dia": "2026-12-14",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 5,
@@ -24,8 +24,8 @@
       "pagina_url": "https://leonardo.ai",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Midjourney",
@@ -34,8 +34,8 @@
       "pagina_url": "https://www.midjourney.com",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Luma Dream Machine",
@@ -44,8 +44,8 @@
       "pagina_url": "https://lumalabs.ai",
       "tema": "video",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Udio",
@@ -54,8 +54,8 @@
       "pagina_url": "https://www.udio.com",
       "tema": "musica",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "GitHub Copilot",
@@ -64,8 +64,8 @@
       "pagina_url": "https://github.com/features/copilot",
       "tema": "programacion",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Lovable",
@@ -74,8 +74,8 @@
       "pagina_url": "https://lovable.dev",
       "tema": "programacion",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "DeepL",
@@ -84,8 +84,8 @@
       "pagina_url": "https://www.deepl.com",
       "tema": "otras",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "remove.bg",
@@ -94,8 +94,8 @@
       "pagina_url": "https://www.remove.bg",
       "tema": "otras",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "ElevenLabs",
@@ -104,8 +104,8 @@
       "pagina_url": "https://elevenlabs.io",
       "tema": "voz",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Otter.ai",
@@ -114,13 +114,116 @@
       "pagina_url": "https://otter.ai",
       "tema": "otras",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     }
   ],
   "altas": [],
   "bajas": [],
-  "cambios": [],
+  "cambios": [
+    {
+      "dominio": "leonardo.ai",
+      "nombre": "Leonardo.Ai",
+      "nombre_antes": "Leonardo.Ai",
+      "cambio_nombre": null,
+      "antes": "Imágenes y diseños con muchos estilos para elegir.",
+      "despues": "Imágenes y diseños con muchos estilos para elegir.",
+      "fuente": "https://leonardo.ai",
+      "wikidata": "Q124157014"
+    },
+    {
+      "dominio": "midjourney.com",
+      "nombre": "Midjourney",
+      "nombre_antes": "Midjourney",
+      "cambio_nombre": null,
+      "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
+      "despues": "De las más conocidas para imágenes artísticas y muy cuidadas.",
+      "fuente": "https://www.midjourney.com",
+      "wikidata": "Q113070628"
+    },
+    {
+      "dominio": "lumalabs.ai",
+      "nombre": "Luma Dream Machine",
+      "nombre_antes": "Luma Dream Machine",
+      "cambio_nombre": null,
+      "antes": "Convierte una frase o una foto en un vídeo corto.",
+      "despues": "Convierte una frase o una foto en un vídeo corto.",
+      "fuente": "https://lumalabs.ai",
+      "wikidata": "Q133140937"
+    },
+    {
+      "dominio": "udio.com",
+      "nombre": "Udio",
+      "nombre_antes": "Udio",
+      "cambio_nombre": null,
+      "antes": "Otra para hacer canciones completas con IA.",
+      "despues": "Otra para hacer canciones completas con IA.",
+      "fuente": "https://www.udio.com",
+      "wikidata": "Q125475915"
+    },
+    {
+      "dominio": "github.com",
+      "nombre": "GitHub Copilot",
+      "nombre_antes": "GitHub Copilot",
+      "cambio_nombre": null,
+      "antes": "Te ayuda a escribir código dentro de tu editor. No es lo mismo que el Copilot de la carta, aunque se llamen igual.",
+      "despues": "Te ayuda a escribir código dentro de tu editor.",
+      "fuente": "https://github.com/features/copilot",
+      "wikidata": "Q107435063"
+    },
+    {
+      "dominio": "lovable.dev",
+      "nombre": "Lovable",
+      "nombre_antes": "Lovable",
+      "cambio_nombre": null,
+      "antes": "Le explicas la web o app que quieres y te la monta, sin saber programar.",
+      "despues": "Le explicas la web o app que quieres y te la monta, sin saber programar.",
+      "fuente": "https://lovable.dev",
+      "wikidata": "Q135998012"
+    },
+    {
+      "dominio": "deepl.com",
+      "nombre": "DeepL",
+      "nombre_antes": "DeepL",
+      "cambio_nombre": null,
+      "antes": "Traductor muy fino para textos y documentos.",
+      "despues": "Traductor muy fino para textos y documentos.",
+      "fuente": "https://www.deepl.com",
+      "wikidata": "Q43968444"
+    },
+    {
+      "dominio": "remove.bg",
+      "nombre": "remove.bg",
+      "nombre_antes": "remove.bg",
+      "cambio_nombre": null,
+      "antes": "Quita el fondo de una foto en segundos.",
+      "despues": "Quita el fondo de una foto en segundos.",
+      "fuente": "https://www.remove.bg",
+      "wikidata": "Q116256302"
+    },
+    {
+      "dominio": "elevenlabs.io",
+      "nombre": "ElevenLabs",
+      "nombre_antes": "ElevenLabs",
+      "cambio_nombre": null,
+      "antes": "Convierte texto en voz muy natural, pasa audio a texto y crea efectos de sonido.",
+      "despues": "Convierte texto en voz muy natural, pasa audio a texto y crea efectos de sonido.",
+      "cita": "Generate ultra-realistic speech, videos, music, and sound effects.",
+      "fuente": "https://elevenlabs.io",
+      "wikidata": "Q116798355"
+    },
+    {
+      "dominio": "otter.ai",
+      "nombre": "Otter.ai",
+      "nombre_antes": "Otter.ai",
+      "cambio_nombre": null,
+      "antes": "Escucha tus reuniones, lo pasa a texto y te hace el resumen.",
+      "despues": "Escucha tus reuniones, lo pasa a texto y te hace el resumen.",
+      "cita": "Otter transcribes every meeting, turning it into searchable knowledge that powers your workflow.",
+      "fuente": "https://otter.ai",
+      "wikidata": "Q65172862"
+    }
+  ],
   "actualizaciones": [],
   "descartes": [
     {
@@ -139,6 +242,11 @@
       "motivo": "el título no habla de IA"
     },
     {
+      "nombre": "A logic puzzle game",
+      "url": "https://lasergrid.app/?from=rd-hn2",
+      "motivo": "el título no habla de IA"
+    },
+    {
       "nombre": "NearAuth",
       "url": "https://nearauth.ai/continuous-authentication",
       "motivo": "el título no habla de IA"
@@ -151,11 +259,6 @@
     {
       "nombre": "A modeling kernel for",
       "url": "https://commonplace-technologies.github.io/kernel/testbed/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "GitVolt 2.0, rewritten using",
-      "url": "https://gitvolt.com/",
       "motivo": "el título no habla de IA"
     },
     {
@@ -219,24 +322,13 @@
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
     }
   ],
-  "avisos": [
-    "Leonardo.Ai: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Midjourney: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Luma Dream Machine: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Udio: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "GitHub Copilot: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Lovable: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "DeepL: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "remove.bg: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "ElevenLabs: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Otter.ai: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día."
-  ],
+  "avisos": [],
   "propuesta": {
-    "escrita": false,
-    "archivo": null,
-    "motivo": "no ha cambiado nada"
+    "escrita": true,
+    "archivo": "agentes/borradores/tematicas.json",
+    "motivo": null
   },
-  "resumen": "No ha podido comprobar nada hoy: 10 avisos.",
+  "resumen": "Ha dejado 10 herramientas revisadas en Wikidata, 10 cambios.",
   "estado": "ok",
-  "duracion_seg": 102
+  "duracion_seg": 12
 }
