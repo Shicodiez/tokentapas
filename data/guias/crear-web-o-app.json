@@ -2,68 +2,68 @@
   "tarea": "crear-web-o-app",
   "titulo": "¿Qué IA uso para crear una web o app sin saber programar?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-11",
-  "generado": "2026-12-11",
-  "firma": "3d327634e97b9aa8",
+  "actualizado": "2026-12-14",
+  "generado": "2026-12-14",
+  "firma": "1f1bcaea6af04688",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "En crear una web o app sin saber programar, Claude con Claude Opus 5.5 (Max) se lleva el primer puesto: en el puesto 1. Le siguen ChatGPT con GPT-6.2 Astra (Max), en el puesto 3 y Gemini con Gemini 4 Neon (xHigh), en el puesto 6. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En crear una web o app sin saber programar, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5.5 (Max), en el puesto 2 y Gemini con Gemini 4 Carbon (High), en el puesto 7. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1951.28,
+      "categoria": "webdev:overall"
+    },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (Max)",
-      "posicion": 1,
-      "nota": 1817.36,
-      "categoria": "webdev:overall"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-6.2 Astra (Max)",
-      "posicion": 3,
-      "nota": 1772.24,
+      "posicion": 2,
+      "nota": 1817.67,
       "categoria": "webdev:overall"
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 4 Neon (xHigh)",
-      "posicion": 6,
-      "nota": 1761.01,
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 7,
+      "nota": 1759.15,
       "categoria": "webdev:overall"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen4-Max (xHigh)",
-      "posicion": 11,
-      "nota": 1740.95,
+      "posicion": 12,
+      "nota": 1740.84,
       "categoria": "webdev:overall"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 20,
-      "nota": 1681.37,
+      "posicion": 22,
+      "nota": 1682.33,
       "categoria": "webdev:overall"
     }
   ],
   "que_sabe_hacer": {
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
     "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Razona paso a paso",
       "Usa herramientas",
       "Memoria de 1 millón de tokens"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1,05 millones de tokens"
     ],
     "gemini": [
       "Entiende imágenes",
@@ -92,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-10",
+      "fecha_datos": "2026-12-13",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
