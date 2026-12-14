@@ -1,54 +1,35 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-13T05:12:54.252Z",
-  "fecha_dia": "2026-12-13",
+  "fecha": "2026-12-14T05:13:28.255Z",
+  "fecha_dia": "2026-12-14",
   "modo": "programado (tras el Redactor)",
   "revisados": [],
   "aprobados": 0,
   "rechazados": 0,
-  "guias_revisadas": 0,
-  "guias_aprobadas": 0,
+  "guias_revisadas": 18,
+  "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "tematicas": {
-    "estado": "parcial",
-    "saltado": false,
-    "motivos": [
-      "remove.bg: falta la cita literal de qué hace la herramienta",
-      "lumalabs.ai: falta la cita literal de qué hace la herramienta",
-      "udio.com: falta la cita literal de qué hace la herramienta",
-      "github.com: falta la cita literal de qué hace la herramienta",
-      "lovable.dev: falta la cita literal de qué hace la herramienta",
-      "deepl.com: falta la cita literal de qué hace la herramienta"
-    ],
-    "comprobacion": {
-      "citas_comprobadas": 0,
-      "fichas_wikidata": 2,
-      "aprobadas_sergio": 0,
-      "altas": 0,
-      "bajas": 0,
-      "cambios": 8,
-      "actualizaciones": 0,
-      "max_altas_dia": 3,
-      "aprobadas": 2,
-      "rechazadas": 6
-    },
-    "aprobadas": {
-      "altas": [],
-      "bajas": [],
-      "cambios": [
-        "ideogram.ai",
-        "suno.com"
-      ],
-      "actualizaciones": []
-    },
-    "dias_altas_rechazadas": 0
-  },
-  "trucos_gente": {
     "estado": "sin-propuesta",
     "saltado": true,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": null,
+    "aprobadas": null,
+    "dias_altas_rechazadas": 0
+  },
+  "trucos_gente": {
+    "estado": "aprobado",
+    "saltado": false,
+    "motivos": [],
+    "comprobacion": {
+      "licencia": true,
+      "original_en_csv": true,
+      "sin_descarte": true,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "montajes": {
     "estado": "aprobado",
@@ -64,10 +45,17 @@
     }
   },
   "complementos": {
-    "estado": "sin-propuesta",
-    "saltado": true,
+    "estado": "aprobado",
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": {
+      "repo": true,
+      "licencia": true,
+      "sin_clave": true,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "instrucciones": 0,
   "segunda_opinion": {
@@ -75,7 +63,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar. Por temática: parcial. Lo que monta la gente: aprobado.",
+  "resumen": "No había borradores nuevos. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 6
 }
