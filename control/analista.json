@@ -1,95 +1,107 @@
 {
-  "fecha": "2026-12-07",
+  "fecha": "2026-12-14",
   "estado": "ok",
   "aviso": null,
   "periodo": {
-    "desde": "2026-11-30",
-    "hasta": "2026-12-06",
-    "anterior_desde": "2026-11-23",
-    "anterior_hasta": "2026-11-29"
+    "desde": "2026-12-07",
+    "hasta": "2026-12-13",
+    "anterior_desde": "2026-11-30",
+    "anterior_hasta": "2026-12-06"
   },
   "visitas": {
-    "total": 58,
-    "anterior": 0,
-    "diferencia": 58,
-    "porcentaje": null,
+    "total": 189,
+    "anterior": 50,
+    "diferencia": 139,
+    "porcentaje": 278,
     "por_dia": [
       {
-        "fecha": "2026-11-30",
+        "fecha": "2026-12-07",
         "visitas": 13
       },
       {
-        "fecha": "2026-12-01",
-        "visitas": 12
+        "fecha": "2026-12-08",
+        "visitas": 18
       },
       {
-        "fecha": "2026-12-02",
-        "visitas": 2
+        "fecha": "2026-12-09",
+        "visitas": 81
       },
       {
-        "fecha": "2026-12-03",
-        "visitas": 5
+        "fecha": "2026-12-10",
+        "visitas": 30
       },
       {
-        "fecha": "2026-12-04",
-        "visitas": 24
+        "fecha": "2026-12-11",
+        "visitas": 23
       },
       {
-        "fecha": "2026-12-05",
-        "visitas": 2
+        "fecha": "2026-12-12",
+        "visitas": 20
+      },
+      {
+        "fecha": "2026-12-13",
+        "visitas": 4
       }
     ]
   },
   "paginas": [
     {
       "ruta": "/",
-      "visitas": 27
-    },
-    {
-      "ruta": "/tematicas/",
-      "visitas": 9
-    },
-    {
-      "ruta": "/ias/",
-      "visitas": 4
-    },
-    {
-      "ruta": "/novedades/",
-      "visitas": 2
+      "visitas": 104
     },
     {
       "ruta": "/que-ia-uso/",
-      "visitas": 2
+      "visitas": 10
     },
     {
-      "ruta": "/que-ia-uso/temas-de-salud/",
-      "visitas": 2
+      "ruta": "/lo-que-se-cuece/",
+      "visitas": 8
+    },
+    {
+      "ruta": "/tematicas/",
+      "visitas": 8
+    },
+    {
+      "ruta": "/trucos/pide-a-gemini-que-te-haga-un-grafico-a-partir-de-tu-hoja-de-calculo/",
+      "visitas": 5
+    },
+    {
+      "ruta": "/escuela/conectores/",
+      "visitas": 4
+    },
+    {
+      "ruta": "/ia/chatgpt/",
+      "visitas": 4
+    },
+    {
+      "ruta": "/novedades/2026-12-07-pomelli-convierte-tus-fotos-y-videos-en-videos-promocionales/",
+      "visitas": 4
+    },
+    {
+      "ruta": "/trucos/habla-con-gemini-en-voz-alta-y-sin-escribir-con-gemini-live/",
+      "visitas": 4
     },
     {
       "ruta": "/escuela/",
-      "visitas": 1
-    },
-    {
-      "ruta": "/escuela/agentes-y-tareas/",
-      "visitas": 1
-    },
-    {
-      "ruta": "/escuela/el-prompt-perfecto/",
-      "visitas": 1
-    },
-    {
-      "ruta": "/escuela/quien-tiene-que/",
-      "visitas": 1
+      "visitas": 3
     }
   ],
   "referentes": [
     {
       "origen": "directo",
-      "visitas": 36
+      "visitas": 114
     },
     {
       "origen": "tokentapas.pages.dev",
-      "visitas": 22
+      "visitas": 42
+    },
+    {
+      "origen": "tokentapas.com",
+      "visitas": 32
+    },
+    {
+      "origen": "google.com",
+      "visitas": 1
     }
   ],
   "seo": {
@@ -156,48 +168,74 @@
   },
   "propuestas": [
     {
-      "tipo": "mejora",
-      "titulo": "Reforzar la portada con accesos claros a temas y escuela",
-      "porque": "Casi la mitad de las visitas se quedan en la portada y muy pocas pasan a temas o escuela. Mejoraría la portada con accesos visibles a las secciones para que la gente siga navegando en lugar de irse.",
+      "tipo": "guia-nueva",
+      "titulo": "Guía de Grok: qué es y para qué te sirve",
+      "porque": "Grok es el tema que más sube y todavía no tiene nada en la web. La gente lo está buscando y ahora mismo no encuentra respuesta aquí. Haría una guía de introducción que explique qué es, en qué se diferencia de las IAs que ya conoces y para qué tareas del día a día te puede venir bien.",
       "datos_usados": [
-        "Portada: 27 visitas de 58 totales",
-        "/tematicas/: 9 visitas",
-        "/escuela/: 1 visita",
-        "/ias/: 4 visitas"
+        "Grok sube un 53% en Wikipedia (de 517 a 791 visitas)",
+        "Tema Grok con 7 días de tendencia",
+        "Grok no tiene guía ni clase en la web"
+      ]
+    },
+    {
+      "tipo": "guia-nueva",
+      "titulo": "Qué se sabe de gpt 6.3 astra",
+      "porque": "Es un tema que aparece en tendencias desde hace pocos días y no hay nada en la web. Conviene una guía que aclare qué es y qué se puede esperar, para captar a quien lo busca y evitar que se vaya a otro sitio.",
+      "datos_usados": [
+        "Tema gpt 6.3 astra en tendencias con 2 días",
+        "Tráfico de 500+ según Google Trends",
+        "gpt 6.3 astra no tiene guía ni clase en la web"
       ]
     },
     {
       "tipo": "mejora",
-      "titulo": "Ampliar la página de temas de salud",
-      "porque": "La página de temas de salud ya recibe visitas, pero es una sola página dentro de 'qué IA uso'. Merece más contenido propio para responder mejor a quien llega buscando ese tema.",
+      "titulo": "Reforzar la portada como puerta de entrada",
+      "porque": "Casi todas las visitas caen en la portada y el resto de páginas recibe muy poco. Mejoraría la portada para que desde ahí se llegue de forma clara a las guías y trucos que ya existen, y así repartir mejor las visitas.",
       "datos_usados": [
-        "/que-ia-uso/temas-de-salud/: 2 visitas",
-        "/que-ia-uso/: 2 visitas"
+        "La portada tiene 104 visitas de 189 totales",
+        "/que-ia-uso/ tiene 10 visitas",
+        "/tematicas/ tiene 8 visitas",
+        "/lo-que-se-cuece/ tiene 8 visitas"
+      ]
+    },
+    {
+      "tipo": "mejora",
+      "titulo": "Ampliar el truco de Gemini con hojas de cálculo",
+      "porque": "El truco de pedir a Gemini un gráfico a partir de una hoja de cálculo es uno de los contenidos que más se visitan. Lo ampliaría con más ejemplos y pasos para que quien llegue se quede y vuelva.",
+      "datos_usados": [
+        "El truco de Gemini con hoja de cálculo tiene 5 visitas",
+        "El truco de Gemini Live tiene 4 visitas"
       ]
     },
     {
       "tipo": "seo",
-      "titulo": "Revisar el reparto de visitas entre páginas internas",
-      "porque": "El SEO está bien (sin problemas, sin enlaces rotos y sitemap con 40 URLs), pero las visitas se concentran en la portada y las páginas internas reciben muy pocas. Revisaría títulos y descripciones de las páginas internas para que aparezcan mejor y repartan ese tráfico.",
+      "titulo": "Aprovechar el poco tráfico que llega desde buscadores",
+      "porque": "Casi todo el tráfico es directo y desde buscadores llega muy poco, aunque el SEO técnico está bien. Revisaría los títulos y descripciones de las páginas que ya existen para que aparezcan mejor cuando alguien busca estos temas.",
       "datos_usados": [
+        "Solo 1 visita desde google.com",
         "SEO sin problemas y 0 enlaces rotos",
-        "Sitemap con 40 URLs y 0 rotas",
-        "Portada: 27 visitas frente a /novedades/: 2, /que-ia-uso/: 2 y /escuela/: 1"
+        "40 URLs en el sitemap y 0 rotas"
       ]
     }
   ],
   "tendencias": [
     {
-      "tema": "Mistral",
+      "tema": "Grok",
       "dias": 7,
       "paises": null,
       "fuente": "Wikimedia",
       "wikipedia": {
-        "porcentaje": 36.3,
-        "actual": 248,
-        "anterior": 182,
+        "porcentaje": 53,
+        "actual": 791,
+        "anterior": 517,
         "proyectos": 1
       }
+    },
+    {
+      "tema": "gpt 6.3 astra",
+      "dias": 2,
+      "paises": 2,
+      "fuente": "Google Trends"
     }
   ],
   "wikipedia": {
@@ -205,25 +243,44 @@
     "motivo": null,
     "subidas": [
       {
-        "tema": "Mistral",
-        "actual": 248,
-        "anterior": 182,
+        "tema": "Grok",
+        "actual": 791,
+        "anterior": 517,
         "proyectos": [
           {
             "proyecto": "es.wikipedia",
-            "titulo": "Mistral AI",
-            "actual": 248,
-            "anterior": 182
+            "titulo": "Grok (chatbot)",
+            "actual": 791,
+            "anterior": 517
           }
         ],
-        "diferencia": 66,
-        "porcentaje": 36.3,
+        "diferencia": 274,
+        "porcentaje": 53,
         "nuevo": false,
         "sube": true,
         "baja": false
       }
     ],
-    "bajadas": []
+    "bajadas": [
+      {
+        "tema": "Kimi",
+        "actual": 61,
+        "anterior": 101,
+        "proyectos": [
+          {
+            "proyecto": "es.wikipedia",
+            "titulo": "Kimi (chatbot)",
+            "actual": 61,
+            "anterior": 101
+          }
+        ],
+        "diferencia": -40,
+        "porcentaje": -39.6,
+        "nuevo": false,
+        "sube": false,
+        "baja": true
+      }
+    ]
   },
   "fuentes": [
     {
