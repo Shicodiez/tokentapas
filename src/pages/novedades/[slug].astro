@@ -32,7 +32,7 @@ const { Content } = n;
         <section class="racion fuentes-novedad" aria-labelledby="t-fuentes">
           <span class="rotulo">De dónde sale</span>
           <h2 id="t-fuentes">Fuentes</h2>
-          <ul>{n.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></li>)}</ul>
+          <ul>{n.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow"><span translate="no">{new URL(f).hostname}</span></a></li>)}</ul>
         </section>
       )}
     </div>

@@ -48,9 +48,10 @@ const fuentes = [
     {fuentes.map((f) => (
       <article class="racion" id={f.nombre.toLowerCase().replace(/[^a-z]/g, '')}>
         <span class="rotulo">Licencia {f.licencia}</span>
-        <h2><a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a></h2>
+        <h2><a href={f.url} rel="noopener nofollow" target="_blank" translate="no">{f.nombre}</a></h2>
         <p>{f.para}</p>
-        <p class="fuente cita-fuente">{f.cita}</p>
+        {/* Las de LMArena y OpenRouter van tal cual las pide la licencia, en todos los idiomas */}
+        <p class="fuente cita-fuente" translate={['LMArena', 'OpenRouter'].includes(f.nombre) ? 'no' : undefined}>{f.cita}</p>
         {f.licUrl && <p class="fuente"><a href={f.licUrl} rel="noopener nofollow license" target="_blank">Ver la licencia {f.licencia}</a></p>}
       </article>
     ))}

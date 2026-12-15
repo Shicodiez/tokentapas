@@ -36,13 +36,13 @@ const partes = [
     <h2 id="t-trucos">Trucos de la gente</h2>
     <p>Prompts que la gente ha compartido en <a href="https://github.com/f/awesome-chatgpt-prompts" rel="noopener nofollow" target="_blank">prompts.chat</a>, traducidos. Son de dominio público: cópialos, cámbialos y úsalos en tu IA.</p>
     {trucos.length ? (
-      <ul class="cuece-lista">{trucos.map((t, i) => (
-        <li class="cuece-item">
+      <ul class="cuece-lista" data-idioma="imprescindible">{trucos.map((t, i) => (
+        <li class="cuece-item" data-idioma="completa">
           <h3>{t.titulo}</h3>
           <p class="cuece-fecha">{fecha(t.fecha)}{t.nivel && <> · <span class={`nivel nivel-${t.nivel}`}>{NIVEL_TEXTO[t.nivel]}</span></>}</p>
           <p>{t.para_que}</p>
           <div class="plantilla"><pre id={`truco-${i}`}>{t.prompt}</pre>
-            <button type="button" class="boton copiar" data-copiar={`truco-${i}`}>Copiar el prompt</button></div>
+            <button type="button" class="boton copiar" data-ok="¡Copiado!" data-error="Selecciónalo y cópialo a mano" data-copiar={`truco-${i}`}>Copiar el prompt</button></div>
           <p><strong>Cómo usarlo:</strong> {t.como_usarlo}</p>
           <p class="cuece-fuente">Original: «{t.nombre_original ?? 'prompts.chat'}»{t.autor ? `, de ${t.autor}` : ''}. <a href={t.url_original} rel="noopener nofollow" target="_blank">Ver en prompts.chat</a>. Licencia: {t.licencia}.</p>
         </li>
@@ -55,7 +55,7 @@ const partes = [
     <p>Proyectos con IA que sus autores enseñan en Hacker News, contados con nuestras palabras. Y una idea para que tú hagas algo parecido con tu IA de siempre.</p>
     {proyectos.length ? (
       <ul class="cuece-lista">{proyectos.map((m) => (
-        <li class="cuece-item">
+        <li class="cuece-item" data-idioma="completa">
           <h3>{m.titulo}</h3>
           <p class="cuece-fecha">{fecha(m.fecha)}{m.nivel && <> · <span class={`nivel nivel-${m.nivel}`}>{NIVEL_TEXTO[m.nivel]}</span></>}</p>
           <p>{m.que_es}</p>
@@ -74,7 +74,7 @@ const partes = [
       <>
         <h3 class="cuece-grupo">{g.nombre}</h3>
         <ul class="cuece-lista">{g.lista.map((c) => (
-          <li class="cuece-item">
+          <li class="cuece-item" data-idioma="completa">
             <h4><a href={c.repo} rel="noopener nofollow" target="_blank">{c.nombre}</a></h4>
             {c.nivel && <p class="cuece-fecha"><span class={`nivel nivel-${c.nivel}`}>{NIVEL_TEXTO[c.nivel]}</span></p>}
             <p>{c.que_hace}</p>
@@ -100,8 +100,8 @@ const partes = [
       b.addEventListener('click', async () => {
         const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
         const original = b.textContent;
-        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiado!'; }
-        catch { b.textContent = 'Selecciónalo y cópialo a mano'; }
+        try { await navigator.clipboard.writeText(texto); b.textContent = b.dataset.ok ?? '¡Copiado!'; }
+        catch { b.textContent = b.dataset.error ?? 'Selecciónalo y cópialo a mano'; }
         setTimeout(() => { b.textContent = original; }, 2500);
       });
     });

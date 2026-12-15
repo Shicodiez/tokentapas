@@ -9,7 +9,7 @@ const correo = titular.email;
     <p>Lo resumimos así: <strong>TokenTapas no te pide datos personales</strong>. No hay registro, ni formularios, ni boletín. Aquí te contamos lo poco que se trata y tus derechos, como pide el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
 
     <h2>Responsable</h2>
-    <p>{titular.nombre ?? 'Titular pendiente de completar'}{correo && <>. Correo: <a href={`mailto:${correo}`}>{correo}</a></>}. El resto de datos del titular están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>
+    <p><span translate="no">{titular.nombre ?? 'Titular pendiente de completar'}</span>{correo && <>. Correo: <a href={`mailto:${correo}`} translate="no">{correo}</a></>}. El resto de datos del titular están en el <a href="/legal/aviso-legal/#titular">aviso legal</a>.</p>
 
     <h2>Qué datos se tratan y para qué</h2>
     <h3>1. Al visitar la web</h3>
@@ -60,7 +60,7 @@ const correo = titular.email;
     <p>Solo el necesario para cada fin: los datos técnicos los gestiona Cloudflare durante poco tiempo y por seguridad; los correos, hasta resolver tu consulta.</p>
 
     <h2>Tus derechos</h2>
-    <p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo, llevártelos (portabilidad) y retirar tu consentimiento, escribiendo {correo ? <a href={`mailto:${correo}`}>{correo}</a> : 'al correo de contacto'}. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+    <p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo, llevártelos (portabilidad) y retirar tu consentimiento, escribiendo {correo ? <a href={`mailto:${correo}`} translate="no">{correo}</a> : 'al correo de contacto'}. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
     <h2>Otras cosas que debes saber</h2>
     <ul>

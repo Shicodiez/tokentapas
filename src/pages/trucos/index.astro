@@ -13,10 +13,10 @@ import { trucos, iaPorSlug, fecha } from '../../lib/data';
   <div class="led" aria-hidden="true"></div>
   <div class="envoltorio lectura fin-pagina" style="padding-top:40px">
     {trucos.length ? (
-      <ul class="cuece-lista">{trucos.map((t) => {
+      <ul class="cuece-lista" data-idioma="imprescindible">{trucos.map((t) => {
         const ia = t.ia ? iaPorSlug(t.ia) : undefined;
         return (
-          <li><a href={`/trucos/${t.slug}/`}><strong>{t.titulo}</strong></a>
+          <li data-idioma="completa"><a href={`/trucos/${t.slug}/`}><strong>{t.titulo}</strong></a>
             <p>{t.texto}</p>
             <p class="mano">{fecha(t.fecha)} · {t.categoria} · {t.dificultad}{ia && ` · ${ia.nombre}`}</p></li>
         );

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { paginasTraducidas } from './idiomas.mjs';
 import { pizarraOg } from '../src/lib/pizarra-og.mjs';
 
 const SECCIONES = {
@@ -51,7 +52,10 @@ export default function ogPaginas() {
           if (!meta || !/\/og\.png$/.test(meta[1]) || meta[1].endsWith(`/${rel}/og.png`)) continue;
           const tit = html.match(/<meta property="og:title" content="([^"]*)"/);
           if (!tit) continue;
-          const [etiqueta, dibujo] = SECCIONES[rel.split('/')[0]] ?? ['TokenTapas', 'otra'];
+          const { origen = rel, idioma } = paginasTraducidas.get(rel) ?? {};
+          const seccion = origen.split('/')[0];
+          let [etiqueta, dibujo] = SECCIONES[seccion] ?? ['TokenTapas', 'otra'];
+          if (idioma) etiqueta = ['TokenTapas', idioma.og_secciones[seccion]].filter(Boolean).join(' · ');
           const png = await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, dibujoSvg: dibujos[dibujo] });
           fs.writeFileSync(path.join(path.dirname(archivo), 'og.png'), png);
           const nueva = new URL(`/${rel}/og.png`, meta[1]).href;

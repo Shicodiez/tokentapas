@@ -31,15 +31,15 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
         <div class="ficha-texto">
           <p class="migas"><a href="/ias/">← Volver a la carta</a></p>
           <p class="antetitulo">Ficha de la casa</p>
-          <h1>{ia.nombre}</h1>
+          <h1 translate="no">{ia.nombre}</h1>
           <ul class="chapas">
-            <li>De {ia.empresa}</li>
-            {ia.antes_se_llamaba && <li class="ambar">Antes se llamaba {ia.antes_se_llamaba}</li>}
+            <li>De <span translate="no">{ia.empresa}</span></li>
+            {ia.antes_se_llamaba && <li class="ambar">Antes se llamaba <span translate="no">{ia.antes_se_llamaba}</span></li>}
             {revisado ? <li class="ok">Revisado el {fechaCorta(revisado)}</li> : <li class="revision">Datos en revisión</li>}
           </ul>
-          {descripcion && <p>{descripcion}</p>}
+          {descripcion && <p data-idioma="completa">{descripcion}</p>}
           <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA a partir de fuentes públicas." />
-          <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank">Abrir {ia.nombre}</a></p>
+          <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a></p>
         </div>
         <div class="ficha-detras"><PizarraDetras ia={ia} /></div>
       </div>
@@ -48,11 +48,11 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 
     <div class="envoltorio raciones">
       {ia.especialidades && especialidades.length > 0 && (
-        <section class="racion ancha" aria-labelledby="t-destaca">
+        <section class="racion ancha" data-idioma="completa" aria-labelledby="t-destaca">
           <span class="rotulo">La especialidad</span>
           <h2 id="t-destaca">Para qué destaca, según su web</h2>
           <ul>{especialidades.map((x) => <li>{x}</li>)}</ul>
-          <p class="fuente">Es lo que dice {ia.empresa} de su propia IA{ia.especialidades.actualizado && <>, mirado el {fecha(ia.especialidades.actualizado)}</>}{ia.especialidades.fuente && <> en <a href={ia.especialidades.fuente} rel="noopener nofollow">su web</a></>}.</p>
+          <p class="fuente">Es lo que dice <span translate="no">{ia.empresa}</span> de su propia IA{ia.especialidades.actualizado && <>, mirado el {fecha(ia.especialidades.actualizado)}</>}{ia.especialidades.fuente && <> en <a href={ia.especialidades.fuente} rel="noopener nofollow">su web</a></>}.</p>
         </section>
       )}
 
@@ -73,7 +73,7 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
       </section>
 
 {privResumen && (
-      <section class="racion ancha" aria-labelledby="t-privacidad">
+      <section class="racion ancha" data-idioma="completa" aria-labelledby="t-privacidad">
         <span class="rotulo">Ojo al dato</span>
         <h2 id="t-privacidad">Qué hace con lo que le escribes</h2>
         <p>{privResumen}</p>{privPuntos.length > 0 && <ul>{privPuntos.map((p) => <li>{p}</li>)}</ul>}
@@ -91,11 +91,11 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
       )}
 
       {suyas.length > 0 && (
-        <section class="racion ancha" aria-labelledby="t-nov-ia">
+        <section class="racion ancha" data-idioma="con-hijos" aria-labelledby="t-nov-ia">
           <span class="rotulo">Se comenta en la barra</span>
-          <h2 id="t-nov-ia">Novedades de {ia.nombre}</h2>
+          <h2 id="t-nov-ia">Novedades de <span translate="no">{ia.nombre}</span></h2>
           <ul class="comandas">{suyas.map((n, i) => (
-            <li><a href={`/novedades/${n.slug}/`}>
+            <li data-idioma="completa"><a href={`/novedades/${n.slug}/`}>
               <span class={`comanda-fecha mano c${i % 3}`}><time datetime={n.fecha}>{fechaCorta(n.fecha)}</time></span>
               <strong>{n.titulo}</strong>
             </a></li>

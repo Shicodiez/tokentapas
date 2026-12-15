@@ -13,15 +13,15 @@ import { lecciones } from '../../lib/escuela';
   </section>
   <div class="led" aria-hidden="true"></div>
   <section class="envoltorio bloque-portada fin-pagina">
-    <ol class="tareas-lista escuela-lista">
+    <ol class="tareas-lista escuela-lista" data-idioma="imprescindible">
       {lecciones.map((l, i) => l.lista ? (
-        <li><a class={`placa p${i % 4} tarea-placa`} href={`/escuela/${l.slug}/`}>
+        <li data-idioma="completa"><a class={`placa p${i % 4} tarea-placa`} href={`/escuela/${l.slug}/`}>
           <span class="leccion-num mano">Clase {i + 1}</span>
           <span class="tarea-nombre">{l.titulo}</span>
           <span class="tarea-desc">{l.descripcion}</span>
         </a></li>
       ) : (
-        <li><div class="placa p3 tarea-placa leccion-pronto">
+        <li data-idioma="completa"><div class="placa p3 tarea-placa leccion-pronto">
           <span class="leccion-num mano">Clase {i + 1}</span>
           <span class="tarea-nombre">{l.titulo}</span>
           <span class="tarea-desc">{l.descripcion}</span>

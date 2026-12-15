@@ -26,7 +26,7 @@ const fechaTexto = masVieja ? `${Number(masVieja.slice(8, 10))} de ${MESES[Numbe
       <h2 id={`t-${t.slug}`}>{t.nombre}</h2>
       {t.herramientas.length ? (
         <ul class="lista-enlaces">{t.herramientas.map((h) => (
-          <li><a href={h.url} rel="noopener nofollow" target="_blank"><strong>{h.nombre}</strong></a><br />{h.frase}</li>
+          <li data-idioma="completa"><a href={h.url} rel="noopener nofollow" target="_blank"><strong translate="no">{h.nombre}</strong></a><br />{h.frase}</li>
         ))}</ul>
       ) : <p class="vacio">Estamos preparando esta lista.</p>}
     </section>

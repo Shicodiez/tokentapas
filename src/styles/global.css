@@ -42,12 +42,18 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--crema);font-weight:700;text-decoration:none}
 .menu a:hover{color:var(--ambar-claro);background:var(--mesa)}
 .menu a[aria-current="page"]{background:var(--ambar);color:var(--barra)}
+.cab .idiomas{order:1}.cab nav:not(.idiomas){order:2;width:100%}
+.cab .envoltorio{padding-top:8px;padding-bottom:8px}
+.idiomas ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.idiomas a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:var(--gris);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-decoration:none}
+.idiomas a:hover{color:var(--ambar-claro)}
+.idiomas a[aria-current]{color:var(--crema);text-decoration:underline;text-decoration-color:var(--ambar);text-decoration-thickness:2px;text-underline-offset:6px}
 /* Móvil: el menú va en UNA fila que se desliza con el dedo (antes ocupaba ~4 líneas) */
 @media (max-width:760px){
   .cab .envoltorio{gap:4px;min-height:0;padding-top:10px;padding-bottom:6px}
   .logo{font-size:1.45rem}.logo img{width:34px;height:34px}
-  .cab nav{width:calc(100% + 40px);margin:0 -20px;position:relative}
-  .cab nav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(to right,transparent,var(--barra))}
+  .cab nav:not(.idiomas){width:calc(100% + 40px);margin:0 -20px;position:relative}
+  .cab nav:not(.idiomas)::after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(to right,transparent,var(--barra))}
   .menu{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 28px 0 20px;scrollbar-width:none;padding:0 28px 2px 20px;-webkit-overflow-scrolling:touch}
   .menu::-webkit-scrollbar{display:none}
   .menu li{flex:0 0 auto;scroll-snap-align:start}

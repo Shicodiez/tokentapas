@@ -192,7 +192,7 @@ const siguientes = lecciones.slice(8, 9);
       <p>Cambia lo que va entre corchetes. Sirve también para pedir un vídeo: añade «que dure [X] segundos y que la cámara [se acerque / gire / se quede quieta]».</p>
       <div class="plantilla">
         <pre id="texto-plantilla">{plantilla}</pre>
-        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar la plantilla</button>
+        <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="texto-plantilla">Copiar la plantilla</button>
       </div>
     </article>
 
@@ -261,8 +261,8 @@ const siguientes = lecciones.slice(8, 9);
       b.addEventListener('click', async () => {
         const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
         const original = b.textContent;
-        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiada!'; }
-        catch { b.textContent = 'Selecciónala y cópiala a mano'; }
+        try { await navigator.clipboard.writeText(texto); b.textContent = b.dataset.ok ?? '¡Copiada!'; }
+        catch { b.textContent = b.dataset.error ?? 'Selecciónala y cópiala a mano'; }
         setTimeout(() => { b.textContent = original; }, 2500);
       });
     });

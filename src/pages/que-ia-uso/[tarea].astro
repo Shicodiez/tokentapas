@@ -78,7 +78,7 @@ const consejo = consejos[t.slug];
     {g && guiaAlDia && (g.resumen || g.por_que?.length) && (
       <div class="raciones">
         {g.resumen && (
-          <article class="racion">
+          <article class="racion" data-idioma="completa">
             <span class="rotulo">En pocas palabras</span>
             <h2>Lo que te recomendamos</h2>
             <p>{g.resumen}</p>
@@ -86,12 +86,12 @@ const consejo = consejos[t.slug];
           </article>
         )}
         {saber.length > 0 && (
-          <article class="racion ancha">
+          <article class="racion ancha" data-idioma="completa">
             <span class="rotulo">Qué sabe hacer cada una</span>
             <h2>Lo que trae su modelo</h2>
             <div class="saber-rejilla">
               {saber.map(({ ia, puntos }) => (
-                <div><h3><a href={`/ia/${ia!.slug}/`}>{ia!.nombre}</a></h3><ul>{puntos.map((p) => <li>{p}</li>)}</ul></div>
+                <div><h3 translate="no"><a href={`/ia/${ia!.slug}/`}>{ia!.nombre}</a></h3><ul>{puntos.map((p) => <li>{p}</li>)}</ul></div>
               ))}
             </div>
             <p class="fuente">«Memoria» es cuánto texto puede tener en cuenta a la vez; se mide en tokens (trocitos de palabra).</p>
@@ -109,7 +109,7 @@ const consejo = consejos[t.slug];
         {fuentes.length > 0 ? (
           <ul>
             {fuentes.map((f) => (
-              <li><a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a>{f.licencia && <>, licencia {f.licencia}</>}{f.fecha_datos && <>. Datos del {fecha(f.fecha_datos)}</>}.</li>
+              <li><a href={f.url} rel="noopener nofollow" target="_blank" translate="no">{f.nombre}</a>{f.licencia && <>, licencia {f.licencia}</>}{f.fecha_datos && <>. Datos del {fecha(f.fecha_datos)}</>}.</li>
             ))}
           </ul>
         ) : <p>Fuente principal: LMArena (licencia CC BY 4.0).</p>}

@@ -59,14 +59,16 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   </ul>
   <header class="cab">
     <div class="envoltorio">
-      <a class="logo" href="/"><img src="/logo.svg" alt="" width="40" height="40" />TokenTapas</a>
+      <a class="logo" href="/" translate="no"><img src="/logo.svg" alt="" width="40" height="40" />TokenTapas</a>
       <nav aria-label="Principal">
         <ul class="menu">
           {menu.map((m) => (
-            <li><a href={m.href} aria-current={(m.href === '/' ? ruta === '/' : ruta.startsWith(m.href)) ? 'page' : undefined}>{m.txt}</a></li>
+            <li data-idioma="completa"><a href={m.href} aria-current={(m.href === '/' ? ruta === '/' : ruta.startsWith(m.href)) ? 'page' : undefined}>{m.txt}</a></li>
           ))}
         </ul>
       </nav>
+      {/* Lo rellena integraciones/idiomas.mjs con los idiomas en los que existe esta página */}
+      <div data-idiomas></div>
     </div>
   </header>
   <script is:inline>

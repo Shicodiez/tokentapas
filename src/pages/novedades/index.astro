@@ -15,8 +15,8 @@ import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data
   <section class="envoltorio lectura bloque-portada">
     <AvisoIA texto="Las novedades se escriben con ayuda de IA y se comprueban con las fuentes oficiales." />
     {novedades.length ? (
-      <ul class="comandas con-imagen">{novedades.map((n) => (
-        <li><a href={`/novedades/${n.slug}/`}>
+      <ul class="comandas con-imagen" data-idioma="imprescindible">{novedades.map((n) => (
+        <li data-idioma="completa"><a href={`/novedades/${n.slug}/`}>
           <img class="miniatura" src={`/novedades/${n.slug}/imagen.png`} alt="" width="240" height="126" loading="lazy" />
           <span><span class="mano fecha-comanda"><time datetime={n.fecha}>{fecha(n.fecha)}</time></span><br /><strong>{n.titulo}</strong><br /><span class="comanda-resumen">{n.resumen}</span></span>
         </a></li>

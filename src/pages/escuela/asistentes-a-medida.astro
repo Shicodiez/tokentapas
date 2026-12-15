@@ -163,7 +163,7 @@ const siguientes = lecciones.slice(4, 8);
       <p>Sirve para una skill, un agente o lo que use tu IA. Cambia lo que va entre corchetes y pégalo donde se crean las instrucciones.</p>
       <div class="plantilla">
         <pre id="texto-plantilla">{plantilla}</pre>
-        <button type="button" class="boton copiar" data-copiar="texto-plantilla">Copiar la plantilla</button>
+        <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="texto-plantilla">Copiar la plantilla</button>
       </div>
     </article>
 
@@ -229,8 +229,8 @@ const siguientes = lecciones.slice(4, 8);
       b.addEventListener('click', async () => {
         const texto = document.getElementById(b.dataset.copiar!)?.textContent ?? '';
         const original = b.textContent;
-        try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiada!'; }
-        catch { b.textContent = 'Selecciónala y cópiala a mano'; }
+        try { await navigator.clipboard.writeText(texto); b.textContent = b.dataset.ok ?? '¡Copiada!'; }
+        catch { b.textContent = b.dataset.error ?? 'Selecciónala y cópiala a mano'; }
         setTimeout(() => { b.textContent = original; }, 2500);
       });
     });

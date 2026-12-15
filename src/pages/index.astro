@@ -10,16 +10,16 @@ const [trucoDia, ...otrosTrucos] = trucos.slice(0, 5);
 const nombreIA = (s?: string | null) => (s ? iaPorSlug(s)?.nombre : undefined);
 // Las más usadas (OpenRouter, CC BY 4.0). Su cita es obligatoria y va tal cual, en inglés.
 const usadas = portada?.mas_usadas?.modelos?.length && portada.mas_usadas.cita ? portada.mas_usadas : null;
-const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
+const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop()!.replace(/:free$/, '');
 ---
 <Base titulo="TokenTapas: ¿qué IA uso para…?" descripcion="Qué IA va mejor para cada cosa (escribir, estudiar, programar, crear imágenes…) y para qué sirve cada una. Rankings públicos explicados fácil y con la fuente de cada dato.">
 
   {trucoDia && (
-    <section class="trucos" aria-labelledby="t-trucos">
+    <section class="trucos" data-idioma="con-hijos" aria-labelledby="t-trucos">
       <div class="envoltorio">
         <h2 id="t-trucos">Trucos de la casa <span class="brillo mano">recién salidos</span></h2>
         <div class="trucos-fila">
-          <a class="truco-dia" href={`/trucos/${trucoDia.slug}/`}>
+          <a class="truco-dia" data-idioma="completa" href={`/trucos/${trucoDia.slug}/`}>
             <span class="truco-etiqueta">Truco del día · {trucoDia.categoria}</span>
             <span class="truco-titulo">{trucoDia.titulo}</span>
             <span class="truco-texto">{trucoDia.texto}</span>
@@ -28,7 +28,7 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
           {otrosTrucos.length > 0 && (
             <ul class="trucos-mini">
               {otrosTrucos.map((t, i) => (
-                <li><a href={`/trucos/${t.slug}/`}>
+                <li data-idioma="completa"><a href={`/trucos/${t.slug}/`}>
                   <span class={`chapa c${i % 4}`}>{t.categoria}</span>
                   <strong>{t.titulo}</strong>
                   <span class="mano">{t.dificultad}</span>
@@ -68,17 +68,17 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
       <p class="sub-seccion">Los modelos de IA con más uso en OpenRouter, una plataforma por la que pasan muchas apps y programas.</p>
       <ol class="usadas">
         {usadas.modelos.slice(0, 5).map((m: any) => (
-          <li><span class="mano num">{m.posicion}.º</span> <strong>{nombreModelo(m)}</strong>{m.proveedor && <span class="usadas-prov"> · {m.proveedor}</span>}</li>
+          <li><span class="mano num">{m.posicion}.º</span> <strong translate="no">{nombreModelo(m)}</strong>{m.proveedor && <span class="usadas-prov" translate="no"> · {m.proveedor}</span>}</li>
         ))}
       </ol>
-      <p class="fuente">{usadas.cita} <a href="/fuentes/#openrouter">Fuentes y licencias</a></p>
+      <p class="fuente"><span translate="no">{usadas.cita}</span> <a href="/fuentes/#openrouter">Fuentes y licencias</a></p>
     </section>
   )}
 
-  <section class="pared">
+  <section class="pared" data-idioma="con-hijos">
    <div class="envoltorio pared-fila">
   {tapaDelDia && (
-    <div class="pared-tapa" aria-labelledby="t-tapa">
+    <div class="pared-tapa" data-idioma="completa" aria-labelledby="t-tapa">
       <div class="tapa-sombra"><div class="tapa">
         <p class="tapa-rotulo">La tapa del día</p>
         <h2 id="t-tapa">{tapaDelDia.titulo}</h2>
@@ -90,12 +90,12 @@ const nombreModelo = (m: any) => String(m.modelo ?? '').split('/').pop();
     </div>
   )}
 
-  <div class="pared-nov" aria-labelledby="t-nov">
+  <div class="pared-nov" data-idioma="con-hijos" aria-labelledby="t-nov">
     <h2 id="t-nov">Se comenta en la barra</h2>
     {ultimas.length ? (
       <ul class="comandas">
         {ultimas.map((n, i) => (
-          <li><a href={`/novedades/${n.slug}/`}>
+          <li data-idioma="completa"><a href={`/novedades/${n.slug}/`}>
             <span class={`comanda-fecha mano c${i % 3}`}>Comanda<br /><time datetime={n.fecha}>{fechaCorta(n.fecha)}</time></span>
             <span><strong>{n.titulo}</strong><br /><span class="comanda-resumen">{n.resumen}</span></span>
           </a></li>

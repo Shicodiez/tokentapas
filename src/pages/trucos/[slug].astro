@@ -63,13 +63,13 @@ const otros = trucos.filter((x) => x.slug !== t.slug).slice(0, 4);
         <span class="rotulo">De dónde sale</span>
         <h2 id="t-fuentes">Fuente oficial</h2>
         <p>Los pasos salen de la guía oficial{ia ? ` de ${ia.nombre}` : ''}. Las apps cambian a menudo: si un botón no se llama igual, mira la guía.</p>
-        <ul>{t.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow">{new URL(f).hostname}</a></li>)}</ul>
+        <ul>{t.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow"><span translate="no">{new URL(f).hostname}</span></a></li>)}</ul>
       </section>
       {otros.length > 0 && (
-        <section class="racion ancha" aria-labelledby="t-otros">
+        <section class="racion ancha" data-idioma="con-hijos" aria-labelledby="t-otros">
           <span class="rotulo">Para picar más</span>
           <h2 id="t-otros">Otros trucos de la casa</h2>
-          <ul>{otros.map((o) => <li><a href={`/trucos/${o.slug}/`}>{o.titulo}</a></li>)}</ul>
+          <ul>{otros.map((o) => <li data-idioma="completa"><a href={`/trucos/${o.slug}/`}>{o.titulo}</a></li>)}</ul>
         </section>
       )}
     </div>

@@ -39,10 +39,10 @@ const p = (v: string | null) => v ?? 'pendiente de completar';
     <h2 id="titular">Datos del titular</h2>
     <p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI):</p>
     <ul>
-      <li>Titular: {p(titular.nombre)}</li>
-      <li>NIF: {p(titular.nif)}</li>
-      <li>Correo de contacto: {titular.email ? <a href={`mailto:${titular.email}`}>{titular.email}</a> : p(null)}</li>
-      <li>Localidad: {p(titular.domicilio)}</li>
+      <li>Titular: <span translate="no">{p(titular.nombre)}</span></li>
+      <li>NIF: <span translate="no">{p(titular.nif)}</span></li>
+      <li>Correo de contacto: {titular.email ? <a href={`mailto:${titular.email}`} translate="no">{titular.email}</a> : <span translate="no">{p(null)}</span>}</li>
+      <li>Localidad: <span translate="no">{p(titular.domicilio)}</span></li>
       <li>Web: {Astro.site?.host ?? 'tokentapas.com'}</li>
     </ul>
 

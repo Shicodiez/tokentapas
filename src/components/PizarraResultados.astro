@@ -32,11 +32,11 @@ const mezcla = etiquetasMezcladas(filas);
             const f = l.f; const ia = iaPorSlug(f.slug); const web = ia?.web;
             const dentro = <>
               <span class="puesto num" title={`Puesto ${f.posicion} en el ranking`}>{f.posicion}.º</span>
-              <span class="res-app"><span class="nombre">{ia?.nombre ?? f.nombre}</span><span class="modelo">{f.modelo}{mezcla && f.categoria && ETIQUETA_RANKING[f.categoria] && <span class="res-cat"> · ranking «{ETIQUETA_RANKING[f.categoria]}»</span>}</span></span>
+              <span class="res-app"><span class="nombre" translate="no">{ia?.nombre ?? f.nombre}</span><span class="modelo"><span translate="no">{f.modelo}</span>{mezcla && f.categoria && ETIQUETA_RANKING[f.categoria] && <span class="res-cat"> · ranking «{ETIQUETA_RANKING[f.categoria]}»</span>}</span></span>
             </>;
             return (
               <li class="res-fila">
-                {web ? <a href={web} rel="noopener nofollow" target="_blank" title={`Abrir ${ia?.nombre ?? f.nombre}`}>{dentro}</a> : <a href={`/ia/${f.slug}/`}>{dentro}</a>}
+                {web ? <a href={web} rel="noopener nofollow" target="_blank">{dentro}</a> : <a href={`/ia/${f.slug}/`}>{dentro}</a>}
                 {web && <a class="res-ficha" href={`/ia/${f.slug}/`}>ficha</a>}
               </li>
             );
@@ -44,11 +44,11 @@ const mezcla = etiquetasMezcladas(filas);
             const x = l.x;
             const dentro = <>
               <span class="puesto num" title={`Puesto ${x.posicion} en el ranking`}>{x.posicion}.º</span>
-              <span class="res-app"><span class="nombre">{x.modelo}</span><span class="modelo"><span class="res-fuera">Fuera de la carta</span>{x.etiqueta && <span class="res-cat"> · ranking «{x.etiqueta}»</span>}</span></span>
+              <span class="res-app"><span class="nombre" translate="no">{x.modelo}</span><span class="modelo"><span class="res-fuera">Fuera de la carta</span>{x.etiqueta && <span class="res-cat"> · ranking «{x.etiqueta}»</span>}</span></span>
             </>;
             return (
               <li class="res-fila fuera">
-                {x.url ? <a href={x.url} rel="noopener nofollow" target="_blank" title={`Abrir ${x.modelo}`}>{dentro}</a> : <span class="res-sin">{dentro}</span>}
+                {x.url ? <a href={x.url} rel="noopener nofollow" target="_blank">{dentro}</a> : <span class="res-sin">{dentro}</span>}
                 {x.tematica && <a class="res-ficha" href={`/tematicas/#${x.tematica}`}>temática</a>}
               </li>
             );
@@ -59,7 +59,7 @@ const mezcla = etiquetasMezcladas(filas);
     {enlace && <p class="res-mas"><a class="boton" href={`/que-ia-uso/${datos.tarea}/`}>Ver la guía completa</a></p>}
     <p class="nota">
       {epoch ? 'El número es el puesto de su mejor modelo en los exámenes públicos de ' : 'El número es el puesto de su mejor modelo en el ranking público de '}
-      {datos.fuentes.length ? datos.fuentes.map((f, i) => <>{i > 0 && ', '}<a href={f.url} rel="noopener nofollow" target="_blank">{f.nombre}</a>{f.licencia && ` (${f.licencia})`}</>) : (epoch ? 'Epoch AI' : 'LMArena')}.
+      {datos.fuentes.length ? datos.fuentes.map((f, i) => <>{i > 0 && ', '}<a href={f.url} rel="noopener nofollow" target="_blank" translate="no">{f.nombre}</a>{f.licencia && ` (${f.licencia})`}</>) : (epoch ? 'Epoch AI' : 'LMArena')}.
       Datos adaptados por TokenTapas. {!epoch && AVISO_LMARENA} Cada nombre abre la web oficial de esa IA.
       {fuera.length > 0 && <> Las marcadas «Fuera de la carta» no son de nuestras 10: {fuera.some((x) => x.motivo === 'especializada') ? 'son herramientas más específicas que adelantan a alguna de ellas' : 'están al nivel de la mejor o por delante'} en el mismo ranking; si no llevan enlace es que aún no hemos comprobado su web oficial. Más herramientas pensadas solo para cada cosa en <a href="/tematicas/">Por temática</a>.</>}
       <a href="/fuentes/">Fuentes y licencias</a>
