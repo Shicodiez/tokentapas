@@ -1,23 +1,19 @@
 {
-  "fecha": "2026-12-14",
+  "fecha": "2026-12-15",
   "estado": "ok",
   "aviso": null,
   "periodo": {
-    "desde": "2026-12-07",
-    "hasta": "2026-12-13",
-    "anterior_desde": "2026-11-30",
-    "anterior_hasta": "2026-12-06"
+    "desde": "2026-12-08",
+    "hasta": "2026-12-14",
+    "anterior_desde": "2026-12-01",
+    "anterior_hasta": "2026-12-07"
   },
   "visitas": {
-    "total": 189,
-    "anterior": 50,
-    "diferencia": 139,
-    "porcentaje": 278,
+    "total": 184,
+    "anterior": 70,
+    "diferencia": 114,
+    "porcentaje": 162.9,
     "por_dia": [
-      {
-        "fecha": "2026-12-07",
-        "visitas": 13
-      },
       {
         "fecha": "2026-12-08",
         "visitas": 18
@@ -41,13 +37,17 @@
       {
         "fecha": "2026-12-13",
         "visitas": 4
+      },
+      {
+        "fecha": "2026-12-14",
+        "visitas": 8
       }
     ]
   },
   "paginas": [
     {
       "ruta": "/",
-      "visitas": 104
+      "visitas": 103
     },
     {
       "ruta": "/que-ia-uso/",
@@ -55,7 +55,7 @@
     },
     {
       "ruta": "/lo-que-se-cuece/",
-      "visitas": 8
+      "visitas": 9
     },
     {
       "ruta": "/tematicas/",
@@ -66,38 +66,38 @@
       "visitas": 5
     },
     {
-      "ruta": "/escuela/conectores/",
-      "visitas": 4
-    },
-    {
-      "ruta": "/ia/chatgpt/",
-      "visitas": 4
-    },
-    {
-      "ruta": "/novedades/2026-12-07-pomelli-convierte-tus-fotos-y-videos-en-videos-promocionales/",
-      "visitas": 4
-    },
-    {
       "ruta": "/trucos/habla-con-gemini-en-voz-alta-y-sin-escribir-con-gemini-live/",
       "visitas": 4
     },
     {
       "ruta": "/escuela/",
       "visitas": 3
+    },
+    {
+      "ruta": "/escuela/conectores/",
+      "visitas": 3
+    },
+    {
+      "ruta": "/ia/chatgpt/",
+      "visitas": 3
+    },
+    {
+      "ruta": "/novedades/2026-12-07-pomelli-convierte-tus-fotos-y-videos-en-videos-promocionales/",
+      "visitas": 3
     }
   ],
   "referentes": [
     {
       "origen": "directo",
-      "visitas": 114
-    },
-    {
-      "origen": "tokentapas.pages.dev",
-      "visitas": 42
+      "visitas": 115
     },
     {
       "origen": "tokentapas.com",
-      "visitas": 32
+      "visitas": 35
+    },
+    {
+      "origen": "tokentapas.pages.dev",
+      "visitas": 33
     },
     {
       "origen": "google.com",
@@ -169,52 +169,31 @@
   "propuestas": [
     {
       "tipo": "guia-nueva",
-      "titulo": "Guía de Grok: qué es y para qué te sirve",
-      "porque": "Grok es el tema que más sube y todavía no tiene nada en la web. La gente lo está buscando y ahora mismo no encuentra respuesta aquí. Haría una guía de introducción que explique qué es, en qué se diferencia de las IAs que ya conoces y para qué tareas del día a día te puede venir bien.",
+      "titulo": "Aprendizaje automático explicado sin tecnicismos",
+      "porque": "Es el segundo tema que más sube y no hay contenido. Una guía en lenguaje llano ayudaría a quien busca entender el concepto y a enlazarla con las guías de IA que ya existen.",
       "datos_usados": [
-        "Grok sube un 53% en Wikipedia (de 517 a 791 visitas)",
-        "Tema Grok con 7 días de tendencia",
-        "Grok no tiene guía ni clase en la web"
-      ]
-    },
-    {
-      "tipo": "guia-nueva",
-      "titulo": "Qué se sabe de gpt 6.3 astra",
-      "porque": "Es un tema que aparece en tendencias desde hace pocos días y no hay nada en la web. Conviene una guía que aclare qué es y qué se puede esperar, para captar a quien lo busca y evitar que se vaya a otro sitio.",
-      "datos_usados": [
-        "Tema gpt 6.3 astra en tendencias con 2 días",
-        "Tráfico de 500+ según Google Trends",
-        "gpt 6.3 astra no tiene guía ni clase en la web"
+        "Tendencia aprendizaje automático: sube un 38,1% (de 294 a 406) en 7 días",
+        "Aprendizaje automático no tiene guía ni clase en la web"
       ]
     },
     {
       "tipo": "mejora",
-      "titulo": "Reforzar la portada como puerta de entrada",
-      "porque": "Casi todas las visitas caen en la portada y el resto de páginas recibe muy poco. Mejoraría la portada para que desde ahí se llegue de forma clara a las guías y trucos que ya existen, y así repartir mejor las visitas.",
+      "titulo": "Reforzar la portada para que reparta mejor las visitas",
+      "porque": "Casi todas las visitas caen en la portada y las páginas internas reciben muy pocas. Mejoraría la portada con accesos claros a las secciones y a las guías y trucos, para que la gente siga navegando en vez de irse.",
       "datos_usados": [
-        "La portada tiene 104 visitas de 189 totales",
-        "/que-ia-uso/ tiene 10 visitas",
-        "/tematicas/ tiene 8 visitas",
-        "/lo-que-se-cuece/ tiene 8 visitas"
-      ]
-    },
-    {
-      "tipo": "mejora",
-      "titulo": "Ampliar el truco de Gemini con hojas de cálculo",
-      "porque": "El truco de pedir a Gemini un gráfico a partir de una hoja de cálculo es uno de los contenidos que más se visitan. Lo ampliaría con más ejemplos y pasos para que quien llegue se quede y vuelva.",
-      "datos_usados": [
-        "El truco de Gemini con hoja de cálculo tiene 5 visitas",
-        "El truco de Gemini Live tiene 4 visitas"
+        "184 visitas en total, frente a 70 la semana anterior (+162,9%)",
+        "La portada recibe 103 visitas",
+        "/que-ia-uso/ recibe 10 visitas, /lo-que-se-cuece/ 9 y /tematicas/ 8"
       ]
     },
     {
       "tipo": "seo",
-      "titulo": "Aprovechar el poco tráfico que llega desde buscadores",
-      "porque": "Casi todo el tráfico es directo y desde buscadores llega muy poco, aunque el SEO técnico está bien. Revisaría los títulos y descripciones de las páginas que ya existen para que aparezcan mejor cuando alguien busca estos temas.",
+      "titulo": "Revisar por qué casi nadie llega desde buscadores",
+      "porque": "El SEO técnico está bien, pero las visitas desde buscadores son mínimas. Revisaría los títulos y descripciones de las páginas con más visitas para que aparezcan mejor en las búsquedas y atraigan tráfico nuevo.",
       "datos_usados": [
+        "SEO sin problemas: 0 páginas con problemas, 0 enlaces rotos, sitemap con 40 URLs",
         "Solo 1 visita desde google.com",
-        "SEO sin problemas y 0 enlaces rotos",
-        "40 URLs en el sitemap y 0 rotas"
+        "115 visitas directas y 35 desde tokentapas.com"
       ]
     }
   ],
@@ -225,9 +204,21 @@
       "paises": null,
       "fuente": "Wikimedia",
       "wikipedia": {
-        "porcentaje": 53,
-        "actual": 791,
-        "anterior": 517,
+        "porcentaje": 48,
+        "actual": 805,
+        "anterior": 544,
+        "proyectos": 1
+      }
+    },
+    {
+      "tema": "aprendizaje automático",
+      "dias": 7,
+      "paises": null,
+      "fuente": "Wikimedia",
+      "wikipedia": {
+        "porcentaje": 38.1,
+        "actual": 406,
+        "anterior": 294,
         "proyectos": 1
       }
     },
@@ -244,18 +235,36 @@
     "subidas": [
       {
         "tema": "Grok",
-        "actual": 791,
-        "anterior": 517,
+        "actual": 805,
+        "anterior": 544,
         "proyectos": [
           {
             "proyecto": "es.wikipedia",
             "titulo": "Grok (chatbot)",
-            "actual": 791,
-            "anterior": 517
+            "actual": 805,
+            "anterior": 544
           }
         ],
-        "diferencia": 274,
-        "porcentaje": 53,
+        "diferencia": 261,
+        "porcentaje": 48,
+        "nuevo": false,
+        "sube": true,
+        "baja": false
+      },
+      {
+        "tema": "aprendizaje automático",
+        "actual": 406,
+        "anterior": 294,
+        "proyectos": [
+          {
+            "proyecto": "es.wikipedia",
+            "titulo": "Aprendizaje automático",
+            "actual": 406,
+            "anterior": 294
+          }
+        ],
+        "diferencia": 112,
+        "porcentaje": 38.1,
         "nuevo": false,
         "sube": true,
         "baja": false
@@ -264,18 +273,18 @@
     "bajadas": [
       {
         "tema": "Kimi",
-        "actual": 61,
-        "anterior": 101,
+        "actual": 65,
+        "anterior": 96,
         "proyectos": [
           {
             "proyecto": "es.wikipedia",
             "titulo": "Kimi (chatbot)",
-            "actual": 61,
-            "anterior": 101
+            "actual": 65,
+            "anterior": 96
           }
         ],
-        "diferencia": -40,
-        "porcentaje": -39.6,
+        "diferencia": -31,
+        "porcentaje": -32.3,
         "nuevo": false,
         "sube": false,
         "baja": true
