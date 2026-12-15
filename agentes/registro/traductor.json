@@ -1,36 +1,128 @@
 {
-  "fecha": "2026-12-15T22:12",
+  "fecha": "2026-12-15T22:20",
   "fecha_dia": "2026-12-15",
   "estado": "ojo",
-  "resumen": "2805 textos traducidos en 2 idiomas; quedan 1.",
-  "segundos": 77,
+  "resumen": "10460 textos traducidos en 7 idiomas; quedan 12.",
+  "segundos": 294,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 1403,
-      "hechas": 1402,
-      "corregidas": 4,
-      "rechazadas": [
-        {
-          "es": "Pillowfort es un espacio experimental de Google Labs para construir, retocar y sacar juegos jugables en dos y tres dimen",
-          "fallo": "los números no coinciden con el original"
-        }
-      ],
-      "quedan": 1
+      "faltaban": 3,
+      "hechas": 3,
+      "corregidas": 0,
+      "rechazadas": [],
+      "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 1403,
-      "hechas": 1403,
-      "corregidas": 11,
+      "faltaban": 9,
+      "hechas": 9,
+      "corregidas": 0,
       "rechazadas": [],
       "quedan": 0
+    },
+    "fr": {
+      "nombre": "Français",
+      "faltaban": 2092,
+      "hechas": 2092,
+      "corregidas": 26,
+      "rechazadas": [],
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "faltaban": 2092,
+      "hechas": 2092,
+      "corregidas": 16,
+      "rechazadas": [],
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "faltaban": 2092,
+      "hechas": 2085,
+      "corregidas": 40,
+      "rechazadas": [
+        {
+          "es": "<1>Déjala trabajar.</1> Puedes cerrar la pestaña en muchas de ellas; te avisan al acabar.",
+          "fallo": "falta la traducción"
+        },
+        {
+          "es": "Tarea: [lo que quieres, por ejemplo «comparar {n1} aspiradoras en estas webs»].\n\nDónde puedes entrar: [solo estas webs o",
+          "fallo": "falta la traducción"
+        },
+        {
+          "es": "<1>Ve más de lo que crees.</1> Si maneja el ordenador, hace capturas de pantalla: cierra antes lo que no quieras que vea",
+          "fallo": "falta la traducción"
+        },
+        {
+          "es": "<1>Quita las apps y webs que dejaste «siempre permitidas»</1> en los ajustes de la propia IA. Lo tienes en cada una, <2>",
+          "fallo": "falta la traducción"
+        },
+        {
+          "es": "Los chats de un mismo proyecto no se pasan información entre ellos: lo que quieras que sepa siempre, súbelo al conocimie",
+          "fallo": "falta la traducción"
+        },
+        {
+          "es": "Buscar en la web información actual",
+          "fallo": "falta la traducción"
+        },
+        {
+          "es": "Crear documentos, hojas y diapositivas editables",
+          "fallo": "falta la traducción"
+        }
+      ],
+      "quedan": 7
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "faltaban": 2092,
+      "hechas": 2092,
+      "corregidas": 10,
+      "rechazadas": [],
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "faltaban": 2092,
+      "hechas": 2087,
+      "corregidas": 32,
+      "rechazadas": [
+        {
+          "es": "gemini.google.com → «Personalizar» en la barra lateral → «Skills» → «Crear»: con ayuda de Gemini, a mano o subiendo un S",
+          "fallo": "el botón o texto «Crear» se ha quedado en español: ponlo en el idioma de destino"
+        },
+        {
+          "es": "gemini.google.com → «Personalizar» (o «Más») en la barra lateral → «Conectores» → «Añadir» junto a la app. O simplemente",
+          "fallo": "el botón o texto «Más» se ha quedado en español: ponlo en el idioma de destino"
+        },
+        {
+          "es": "Claude solo ve lo que tu cuenta ya puede ver. Los conectores propios no los revisa Anthropic: conecta solo servidores de",
+          "fallo": "quedan palabras en español: los, puedes"
+        },
+        {
+          "es": "En «Conectores», «Más opciones» junto a la app → «Desconectar».",
+          "fallo": "el botón o texto «Más opciones» se ha quedado en español: ponlo en el idioma de destino"
+        },
+        {
+          "es": "Si quieres darle normas fijas: menú → «Todos los cuadernos» → abre el cuaderno (en la web, «Más» junto a él) → «Ajustes ",
+          "fallo": "quedan palabras en español: los, Más, del"
+        }
+      ],
+      "quedan": 5
     }
   },
   "uso": {
-    "llamadas": 440,
-    "entrada": 589240,
-    "salida": 187286
+    "llamadas": 1655,
+    "entrada": 2238555,
+    "salida": 735441
   },
-  "avisos": []
+  "avisos": [
+    "English: 2 textos guardados no pasan el control y se rehacen.",
+    "Português: 9 textos guardados no pasan el control y se rehacen.",
+    "Deutsch: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 3147 (line 1 column 3148)",
+    "Bahasa Indonesia: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1130 (line 1 column 1131)",
+    "Bahasa Indonesia: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1068 (line 1 column 1069)",
+    "Türkçe: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2425 (line 1 column 2426)"
+  ]
 }
