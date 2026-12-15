@@ -18,8 +18,20 @@ const IGUALES = { pt: /^(cada|está|donde|sin|esta|una|el)$/i, it: /^(una|del|si
 
 const marcasFuera = (t) => t.replace(/<\/?\d+\/?>|\{[ndoc]\d+\}/g, ' ');
 // Números escritos tal cual (no los que van como marca): GPT-5.5, 3x…
-const cifras = (t) => (marcasFuera(t).match(/\d+(?:[.,]\d+)*/g) ?? []).map((x) => x.replace(/,/g, '.')).sort().join(' ');
+const cifras = (t) => (marcasFuera(t).replace(/[23]D\b/g, ' ').match(/\d+(?:[.,]\d+)*/g) ?? []).map((x) => x.replace(/,/g, '.')).sort().join(' ');
 const enlaces = (t) => (marcasFuera(t).match(/[\w.+-]+@[\w-]+\.\w+|\b[\w-]+\.(?:com|org|ai|dev|io|net)\b/g) ?? []).sort().join(' ');
+
+// Botones y menús que se han quedado en español: «Añadir archivos» tiene que salir en el idioma del lector (o en inglés).
+const BOTON = /[áéíóúñ¿¡]|(?<!\p{L})(subir|cuadernos?|todos|todas|guardar|ajustes|detener|archivos?|nuevo|nueva|crear|ver|abrir|cerrar|borrar|datos|fuentes|aplicaciones|tareas|hoy)(?!\p{L})/iu;
+const COMUNES = { pt: /^(ver|abrir|todos|todas)$/i, gl: /./, ca: /^(nova|obrir)$/i, it: /^(nuova)$/i };
+function botonSinTraducir(es, tr, codigo) {
+  for (const [, b] of es.matchAll(/«([^»]{2,60})»/g)) {
+    const m = b.match(BOTON);
+    if (!m || COMUNES[codigo]?.test(m[0])) continue;
+    if (new RegExp(`[“"«„‹「『‘']\\s?${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(tr)) return b;
+  }
+  return null;
+}
 
 // null si está bien; si no, qué falla (se le cuenta a la IA para que lo arregle).
 export function revisarTraduccion(es, tr, idioma) {
@@ -35,6 +47,8 @@ export function revisarTraduccion(es, tr, idioma) {
   const iguales = IGUALES[idioma.codigo];
   const restos = (marcasFuera(tr).match(ESPANOL) ?? []).filter((p) => !iguales?.test(p));
   if (new Set(restos.map((x) => x.toLowerCase())).size >= 2) return `quedan palabras en español: ${[...new Set(restos)].slice(0, 4).join(', ')}`;
+  const boton = botonSinTraducir(es, tr, idioma.codigo);
+  if (boton) return `el botón o texto «${boton}» se ha quedado en español: ponlo en el idioma de destino`;
   if (idioma.codigo !== 'es' && es === tr && restos.length) return 'está sin traducir';
   return null;
 }

@@ -46,7 +46,7 @@ La web es TokenTapas: explica para qué sirve cada inteligencia artificial, con 
 Reglas que no se pueden saltar:
 - Marcas: <1>…</1>, <1/>, {n1}, {o1}, {d1}, {c1}. Tienen que salir todas, escritas igual, una sola vez cada una y envolviendo lo equivalente. Puedes cambiarlas de orden. No pongas ningún otro < ni >. {n1} es un número, {o1} un puesto, {d1} y {c1} una fecha ya escrita en el idioma de destino.
 - No añadas, quites ni inventes ningún dato. Conserva los números y los saltos de línea.
-- No traduzcas nombres de empresas, productos, modelos, licencias, webs, correos, órdenes ni código. Los nombres de botones y menús que vengan en inglés se dejan en inglés; los que vengan en español entre «» se traducen como aparecerían en la app.
+- No traduzcas nombres de empresas, productos, modelos, licencias, webs, correos, órdenes ni código. Los nombres de botones y menús que vengan en inglés se dejan en inglés; los que vengan en español entre «» se traducen siempre como aparecerían en la app en el idioma de destino («Añadir archivos», «Cuadernos»…): ninguno puede quedarse en español.
 - Lo que va entre corchetes [así] es un hueco para rellenar: traduce lo de dentro y deja los corchetes.
 - Usa las comillas propias del idioma, nunca «» si allí no se usan.
 - No nombres países ni digas nada de precios si el original no lo hace.
@@ -143,6 +143,14 @@ async function main() {
   let idiomas = cargarIdiomas(RAIZ).filter((i) => !SOLO.length || SOLO.includes(i.codigo));
   for (const i of idiomas.filter((x) => !x.secciones)) {
     try { await ponerDirecciones(i); } catch (e) { avisos.push(`${i.nombre}: no se han podido poner las direcciones (${String(e.message).slice(0, 120)})`); }
+  }
+  // Si se endurece un control, lo ya guardado que no lo pase se vuelve a traducir.
+  for (const i of idiomas) {
+    const archivo = path.join(RAIZ, 'data/i18n', `${i.codigo}.json`);
+    const memoria = (await leerJson(archivo, {})) ?? {};
+    const buenas = Object.entries(memoria).filter(([es, tr]) => !revisarTraduccion(es, tr, i));
+    const malas = Object.keys(memoria).length - buenas.length;
+    if (malas) { avisos.push(`${i.nombre}: ${malas} textos guardados no pasan el control y se rehacen.`); await escribirJson(archivo, Object.fromEntries(buenas)); }
   }
   const antes = compilar();
   if (!antes.ok) { estado = 'fallo'; avisos.push(antes.cola); await registro('La web no compila: no se traduce nada.'); return 1; }
