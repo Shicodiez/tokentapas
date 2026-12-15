@@ -1,5 +1,40 @@
 [
   {
+    "fecha": "2026-12-15",
+    "titulo": "Convierte un artículo o un PDF en un pódcast de dos presentadores",
+    "texto": "El ejemplo Podcast from a Link del cookbook de Grok coge un artículo o un PDF y lo transforma en un episodio de pódcast con dos voces. Lo ves escribirse y grabarse en directo en una pequeña app web.",
+    "para_que_te_sirve": "Tienes un artículo largo pendiente y prefieres escucharlo mientras haces otras cosas. Con este ejemplo lo pasas a un pódcast de dos presentadores y lo oyes como si fuera un programa de radio.",
+    "categoria": "Otro",
+    "dificultad": "Avanzado",
+    "ia": "grok",
+    "enlace": "https://github.com/xai-org/xai-cookbook",
+    "fuentes": [
+      "https://github.com/xai-org/xai-cookbook"
+    ],
+    "pasos": [
+      "Clona el repositorio del cookbook en tu ordenador y entra en la carpeta del ejemplo Podcast from a Link, dentro de typescript.",
+      "Copia el archivo .env.example a .env en la raíz del repositorio y añade tu clave de API de la consola de xAI.",
+      "Instala las dependencias del proyecto con npm install.",
+      "Arranca la app con npm start y pásale como argumento la dirección del artículo que quieres convertir.",
+      "Espera a que la app escriba y grabe el episodio: verás el guion y las dos voces en directo."
+    ],
+    "necesitas": [
+      "Necesitas Node.js 22.13 o una versión más nueva.",
+      "Hace falta una clave de API de la consola de xAI.",
+      "El ejemplo es para aprender: la propia página avisa de que las apps no están listas para producción tal cual."
+    ],
+    "ojo_con": [
+      "No metas la clave de API directamente en el código, aunque estés probando: es fácil que se te escape en un commit.",
+      "Si una clave se filtra, revócala en la consola y crea una nueva."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/xai-org/xai-cookbook",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-12",
     "titulo": "Transcribe audios con marcas de tiempo y quién habla",
     "texto": "El cookbook de Gemini incluye una guía para transcribir archivos de audio y streams en directo, con marcas de tiempo por palabra, identificación de hablantes y vocabulario propio. Te sirve para pasar una grabación a texto sin hacerlo a mano.",
