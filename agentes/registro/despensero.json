@@ -1,13 +1,13 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-14T06:40:41.698Z",
-  "fecha_dia": "2026-12-14",
+  "fecha": "2026-12-15T06:40:41.284Z",
+  "fecha_dia": "2026-12-15",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 5,
+    "candidatos": 3,
     "propuestas": 0,
-    "descartes": 19,
+    "descartes": 21,
     "fuentes": [
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
@@ -98,24 +98,24 @@
       "motivo": null
     },
     {
-      "nombre": "ElevenLabs",
-      "titulo": "ElevenLabs",
-      "url": "https://elevenlabs.io",
-      "pagina_url": "https://elevenlabs.io",
-      "tema": "voz",
+      "nombre": "Local Bakery",
+      "titulo": "Local Bakery",
+      "url": "https://localbakery.co/",
+      "pagina_url": "https://localbakery.co/",
+      "tema": "video",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
-      "nombre": "Otter.ai",
-      "titulo": "Otter.ai",
-      "url": "https://otter.ai",
-      "pagina_url": "https://otter.ai",
-      "tema": "otras",
+      "nombre": "Turaen",
+      "titulo": "Turaen",
+      "url": "https://turaen.com/",
+      "pagina_url": "https://turaen.com/",
+      "tema": "programacion",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     }
   ],
   "altas": [],
@@ -143,9 +143,16 @@
     },
     {
       "dominio": "lumalabs.ai",
-      "nombre": "Luma Dream Machine",
+      "nombre": "Luma",
       "nombre_antes": "Luma Dream Machine",
-      "cambio_nombre": null,
+      "cambio_nombre": {
+        "de": "Luma Dream Machine",
+        "a": "Luma",
+        "fechas": [
+          "2026-12-14",
+          "2026-12-15"
+        ]
+      },
       "antes": "Convierte una frase o una foto en un vídeo corto.",
       "despues": "Convierte una frase o una foto en un vídeo corto.",
       "fuente": "https://lumalabs.ai",
@@ -167,7 +174,7 @@
       "nombre_antes": "GitHub Copilot",
       "cambio_nombre": null,
       "antes": "Te ayuda a escribir código dentro de tu editor. No es lo mismo que el Copilot de la carta, aunque se llamen igual.",
-      "despues": "Te ayuda a escribir código dentro de tu editor.",
+      "despues": "Te sugiere código mientras escribes en tu editor para programar más rápido.",
       "fuente": "https://github.com/features/copilot",
       "wikidata": "Q107435063"
     },
@@ -183,9 +190,16 @@
     },
     {
       "dominio": "deepl.com",
-      "nombre": "DeepL",
+      "nombre": "DeepL Traductor",
       "nombre_antes": "DeepL",
-      "cambio_nombre": null,
+      "cambio_nombre": {
+        "de": "DeepL",
+        "a": "DeepL Traductor",
+        "fechas": [
+          "2026-12-14",
+          "2026-12-15"
+        ]
+      },
       "antes": "Traductor muy fino para textos y documentos.",
       "despues": "Traductor muy fino para textos y documentos.",
       "fuente": "https://www.deepl.com",
@@ -200,32 +214,20 @@
       "despues": "Quita el fondo de una foto en segundos.",
       "fuente": "https://www.remove.bg",
       "wikidata": "Q116256302"
-    },
-    {
-      "dominio": "elevenlabs.io",
-      "nombre": "ElevenLabs",
-      "nombre_antes": "ElevenLabs",
-      "cambio_nombre": null,
-      "antes": "Convierte texto en voz muy natural, pasa audio a texto y crea efectos de sonido.",
-      "despues": "Convierte texto en voz muy natural, pasa audio a texto y crea efectos de sonido.",
-      "cita": "Generate ultra-realistic speech, videos, music, and sound effects.",
-      "fuente": "https://elevenlabs.io",
-      "wikidata": "Q116798355"
-    },
-    {
-      "dominio": "otter.ai",
-      "nombre": "Otter.ai",
-      "nombre_antes": "Otter.ai",
-      "cambio_nombre": null,
-      "antes": "Escucha tus reuniones, lo pasa a texto y te hace el resumen.",
-      "despues": "Escucha tus reuniones, lo pasa a texto y te hace el resumen.",
-      "cita": "Otter transcribes every meeting, turning it into searchable knowledge that powers your workflow.",
-      "fuente": "https://otter.ai",
-      "wikidata": "Q65172862"
     }
   ],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "Grad",
+      "url": "https://github.com/gradiated/grad",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Pomar",
+      "url": "https://bbodi.github.io/pomarlang/",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "Fixing IKEA's locked air",
       "url": "https://github.com/tuct/alpstuga-esphome",
@@ -315,20 +317,18 @@
       "nombre": "ChatGPT Go, now available",
       "url": "https://openai.com/index/introducing-chatgpt-go",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
-    },
-    {
-      "nombre": "OpenAI and Target team",
-      "url": "https://openai.com/index/target-partnership",
-      "motivo": "es una noticia del blog de una compañía, no una herramienta"
     }
   ],
-  "avisos": [],
+  "avisos": [
+    "Local Bakery no está en Wikidata: la revisa Claude a mano.",
+    "Turaen no está en Wikidata: la revisa Claude a mano."
+  ],
   "propuesta": {
     "escrita": true,
     "archivo": "agentes/borradores/tematicas.json",
     "motivo": null
   },
-  "resumen": "Ha dejado 10 herramientas revisadas en Wikidata, 10 cambios.",
+  "resumen": "Ha dejado 8 herramientas revisadas en Wikidata, 8 cambios. 2 avisos.",
   "estado": "ok",
-  "duracion_seg": 12
+  "duracion_seg": 11
 }
