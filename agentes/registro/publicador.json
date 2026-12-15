@@ -1,11 +1,11 @@
 {
   "agente": "publicador",
   "version": 1,
-  "fecha": "2026-12-14T05:13:44.490Z",
-  "fecha_dia": "2026-12-14",
+  "fecha": "2026-12-15T05:14:18.727Z",
+  "fecha_dia": "2026-12-15",
   "modo": "programado (tras el Revisor)",
-  "aprobados": 15,
-  "pendientes": 0,
+  "aprobados": 17,
+  "pendientes": 2,
   "omitidos": [
     {
       "archivo": "2026-12-01-chatgpt-muestra-cuatro-planes-gratis-go-plus-y-pro.md",
@@ -68,17 +68,50 @@
       "motivo": "ya existe una novedad con ese nombre"
     }
   ],
-  "publicados": [],
+  "publicados": [
+    {
+      "archivo": "2026-12-15-chatgpt-ya-puede-ver-y-manejar-tu-mac-en-tiempo-real.md",
+      "titulo": "ChatGPT ya puede ver y manejar tu Mac en tiempo real",
+      "ia": "chatgpt",
+      "tipo": "funcion-nueva",
+      "fecha": "2026-12-15",
+      "fecha_publicacion": "2026-12-15",
+      "fuente": "https://openai.com/index/meet-skydive",
+      "indexar": true,
+      "motivo_no_indexar": null,
+      "cita": {
+        "dato": "Skydive permite que ChatGPT vea y opere un Mac en tiempo real",
+        "fuente": "https://openai.com/index/meet-skydive",
+        "cita": "Skydive lets ChatGPT see and operate your Mac in real time."
+      }
+    },
+    {
+      "archivo": "2026-12-15-gemini-live-se-convierte-en-un-agente-personal-que-actua.md",
+      "titulo": "Gemini Live se convierte en un agente personal que actúa por ti",
+      "ia": "gemini",
+      "tipo": "funcion-nueva",
+      "fecha": "2026-12-15",
+      "fecha_publicacion": "2026-12-15",
+      "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "indexar": true,
+      "motivo_no_indexar": null,
+      "cita": {
+        "dato": "Gemini Live se transforma en agente personal proactivo",
+        "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+        "cita": "Gemini Live is transforming from a helpful voice assistant to a proactive personal agent."
+      }
+    }
+  ],
   "tapa": {
-    "actualizada": false,
-    "titulo": null,
+    "actualizada": true,
+    "titulo": "ChatGPT ya puede ver y manejar tu Mac en tiempo real",
     "motivo": null
   },
   "build": {
-    "ok": null,
+    "ok": true,
     "error": null
   },
-  "resumen": "Todos los borradores aprobados ya están publicados.",
+  "resumen": "Ha publicado 2 novedades y ha puesto la tapa del día.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 12
 }
