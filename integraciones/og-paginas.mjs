@@ -40,6 +40,7 @@ export default function ogPaginas() {
     name: 'og-paginas',
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
+        if (process.env.SIN_IMAGENES === '1') return; // pasadas de comprobación del traductor
         const raiz = fileURLToPath(dir);
         const dibujos = Object.fromEntries(['otra', 'modelo-nuevo', 'funcion-nueva', 'privacidad'].map((t) =>
           [t, fs.readFileSync(path.join(process.cwd(), 'src/lib/tipos', `${t}.svg`), 'utf8')]));
@@ -52,10 +53,11 @@ export default function ogPaginas() {
           if (!meta || !/\/og\.png$/.test(meta[1]) || meta[1].endsWith(`/${rel}/og.png`)) continue;
           const tit = html.match(/<meta property="og:title" content="([^"]*)"/);
           if (!tit) continue;
-          const { origen = rel, idioma } = paginasTraducidas.get(rel) ?? {};
+          const { origen = rel, idioma, tr } = paginasTraducidas.get(rel) ?? {};
+          if (idioma && !idioma.latino) continue; // la letra de tiza no tiene ese alfabeto: imagen general
           const seccion = origen.split('/')[0];
           let [etiqueta, dibujo] = SECCIONES[seccion] ?? ['TokenTapas', 'otra'];
-          if (idioma) etiqueta = ['TokenTapas', idioma.og_secciones[seccion]].filter(Boolean).join(' · ');
+          if (idioma) etiqueta = ['TokenTapas', tr(etiqueta.replace('TokenTapas · ', ''))].filter(Boolean).join(' · ');
           const png = await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, dibujoSvg: dibujos[dibujo] });
           fs.writeFileSync(path.join(path.dirname(archivo), 'og.png'), png);
           const nueva = new URL(`/${rel}/og.png`, meta[1]).href;

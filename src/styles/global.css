@@ -46,6 +46,12 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .cab .envoltorio{padding-top:8px;padding-bottom:8px}
 .idiomas ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
 .idiomas a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:var(--gris);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-decoration:none}
+.idiomas details{position:relative}
+.idiomas summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;color:var(--crema);font-weight:700;font-size:.85rem;letter-spacing:.04em;cursor:pointer;list-style:none}
+.idiomas summary::-webkit-details-marker{display:none}
+.idiomas summary::after{content:"";width:7px;height:7px;border:solid var(--ambar);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.idiomas details ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;display:grid;grid-template-columns:repeat(2,max-content);padding:8px;border:1px solid var(--linea);border-radius:14px;background:var(--mesa);box-shadow:0 14px 30px rgba(0,0,0,.5);max-height:70vh;overflow:auto}
+.idiomas details a{justify-content:flex-start;padding:0 14px;letter-spacing:0;font-size:.95rem}
 .idiomas a:hover{color:var(--ambar-claro)}
 .idiomas a[aria-current]{color:var(--crema);text-decoration:underline;text-decoration-color:var(--ambar);text-decoration-thickness:2px;text-underline-offset:6px}
 /* Móvil: el menú va en UNA fila que se desliza con el dedo (antes ocupaba ~4 líneas) */

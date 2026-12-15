@@ -1,8 +1,9 @@
 // La web en varios idiomas (Sergio, 15 dic 2026: «el máximo número de idiomas posible»).
 // Las páginas se escriben UNA vez, en español. Al terminar el build, esto coge cada página de dist/, cambia sus frases por las de
 // la memoria de cada idioma y la guarda en su dirección (/en/…, /pt/…), con su canonical, hreflang, sitemap y selector de idioma.
-//   - src/idiomas/<código>.json   textos fijos de la web (los escribe Claude; mandan)
-//   - data/i18n/<código>.json     textos de cada día (los escribe el agente traductor)
+//   - src/idiomas/lista.json      qué idiomas hay (para abrir uno, añadir su línea: el agente traductor hace el resto)
+//   - src/idiomas/<código>.json   textos revisados a mano por Claude (mandan)
+//   - data/i18n/<código>.json     todo lo demás (lo escribe el agente traductor: agentes/traductor)
 //   - src/idiomas/patrones.mjs    frases que el código escribe siempre igual
 // Regla: nunca sale una página a medias. Si a un recuadro le falta algo, se quita el recuadro (data-idioma en las plantillas);
 // si le falta a la página, esa página no existe en ese idioma y los enlaces llevan a la española.
@@ -11,14 +12,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { segmentos, segmentoSuelto, traduccionValida, soloMarcas, montar, escaparAttr } from './idiomas/segmentos.mjs';
-import { IDIOMAS, ORIGEN } from './idiomas/config.mjs';
-import { porPatron } from '../src/idiomas/patrones.mjs';
+import { cargarIdiomas, cargarMemoria, ORIGEN, SUELTOS } from './idiomas/config.mjs';
+import { esPatron, porPatron, textosDePatrones } from '../src/idiomas/patrones.mjs';
 
 // Para og-paginas: de qué página española sale cada traducida. «en/ai/claude» → { origen: 'ia/claude', idioma }
 export const paginasTraducidas = new Map();
 
-const leer = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return {}; throw new Error(`${f}: ${e.message}`); } };
-const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+const LETRAS = { ı: 'i', ß: 'ss', ø: 'o', ł: 'l', đ: 'd', æ: 'ae', œ: 'oe' };
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[ıßøłđæœ]/g, (c) => LETRAS[c]).replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 function* htmls(dir, raiz = dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
@@ -29,12 +30,13 @@ function* htmls(dir, raiz = dir) {
 const dentro = (x, b) => x.ini >= b.ini && x.fin <= b.fin;
 
 function traductor(idioma, raizProyecto) {
-  const memoria = { ...leer(path.join(raizProyecto, 'data/i18n', `${idioma.codigo}.json`)), ...leer(path.join(raizProyecto, 'src/idiomas', `${idioma.codigo}.json`)) };
+  const memoria = cargarMemoria(idioma.codigo, raizProyecto);
   const minusculas = new Map(Object.keys(memoria).map((k) => [k.toLowerCase(), k]));
   const tarea = (t) => { const k = minusculas.get(t); const v = k && memoria[k]; return v ? v.charAt(0).toLowerCase() + v.slice(1) : null; };
   return (es) => {
     if (soloMarcas(es)) return es;
-    const v = Object.hasOwn(memoria, es) ? memoria[es] : porPatron(es, idioma.codigo, tarea);
+    const propio = (x) => (Object.hasOwn(memoria, x) && traduccionValida(x, memoria[x]) ? memoria[x] : null);
+    const v = propio(es) ?? porPatron(es, idioma.codigo, tarea, propio);
     return traduccionValida(es, v) ? v : null;
   };
 }
@@ -60,14 +62,16 @@ export default function idiomas() {
         // 2. Qué páginas existen en cada idioma y con qué dirección
         const versiones = new Map(paginas.map((p) => [p.ruta, { [ORIGEN.codigo]: p.ruta }]));
         const listos = [];
+        const IDIOMAS = cargarIdiomas(proyecto);
         for (const idioma of IDIOMAS) {
           const tr = traductor(idioma, proyecto);
-          const faltan = new Map();
+          const faltan = new Map([...SUELTOS, ...textosDePatrones(idioma.codigo)].filter((t) => tr(t) === null).map((t) => [t, ['(texto suelto)']]));
           const rutas = new Map(), usadas = new Set();
           for (const p of paginas) {
             const completas = p.segs.bloques.filter((b) => b.tipo === 'completa');
             p.malos = p.segs.filter((s) => tr(s.es) === null);
-            for (const s of p.malos) faltan.set(s.es, [...(faltan.get(s.es) ?? []), p.ruta].slice(0, 5));
+            for (const s of p.malos) if (!esPatron(s.es)) faltan.set(s.es, [...new Set([...(faltan.get(s.es) ?? []), p.ruta])].slice(0, 5));
+            if (!idioma.secciones) continue; // idioma recién añadido: el traductor aún no ha puesto sus direcciones
             if (p.malos.some((s) => !completas.some((b) => dentro(s, b)))) continue;
             let r;
             if (p.ruta === '/') r = `/${idioma.codigo}/`;
@@ -75,7 +79,7 @@ export default function idiomas() {
             else {
               const [sec, ...resto] = p.ruta.split('/').filter(Boolean);
               const clave = [sec, ...resto].join('/');
-              if (!idioma.secciones[sec]) throw new Error(`Idiomas: falta la sección «${sec}» en ${idioma.codigo} (integraciones/idiomas/config.mjs)`);
+              if (!idioma.secciones[sec]) throw new Error(`Idiomas: falta la sección «${sec}» en ${idioma.codigo} (src/idiomas/rutas/${idioma.codigo}.json)`);
               let ultimo = resto.length ? idioma.paginas[clave] : '';
               if (resto.length && !ultimo) {
                 if (sec === 'ia') ultimo = resto[0];
@@ -84,7 +88,9 @@ export default function idiomas() {
                   const ini = h1.index + h1[0].indexOf('>') + 1;
                   const s = p.segs.find((x) => x.clase === 'texto' && x.ini >= ini && x.fin <= h1.index + h1[0].length);
                   const fecha = resto[0].match(/^\d{4}-\d{2}-\d{2}-/)?.[0] ?? '';
-                  ultimo = fecha + slug(montar(s, tr(s.es), idioma.formato).replace(/<[^>]+>/g, ''));
+                  const propia = slug(montar(s, tr(s.es), idioma.formato).replace(/<[^>]+>/g, ''));
+                  // Alfabetos que no son el nuestro: la dirección inglesa y, si no hay, la española
+                  ultimo = idioma.latino && propia ? fecha + propia : (versiones.get(p.ruta).en?.split('/').at(-2) ?? resto[0]);
                 }
               }
               r = `/${idioma.codigo}/${idioma.secciones[sec]}/${ultimo ? `${ultimo}/` : ''}`;
@@ -92,6 +98,7 @@ export default function idiomas() {
             }
             usadas.add(r); rutas.set(p.ruta, r);
           }
+          if (!rutas.has('/')) rutas.clear(); // sin portada entera, el idioma todavía no se abre
           // Recuadros que se quitan y páginas que se quedan sin lo imprescindible (repetir hasta que no cambie nada)
           const quitar = new Map();
           for (let cambia = true; cambia;) {
@@ -120,10 +127,14 @@ export default function idiomas() {
 
         // 3. Piezas comunes a todas: selector y hreflang
         const todos = [{ codigo: ORIGEN.codigo, html: ORIGEN.codigo, nombre: ORIGEN.nombre }, ...IDIOMAS].filter((i) => i.codigo === ORIGEN.codigo || versiones.get('/')[i.codigo]);
-        const selector = (ruta, actual, etiqueta) => `<nav class="idiomas" aria-label="${etiqueta}"><ul>${todos.map((i) => {
+        const opciones = (ruta, actual) => `<ul>${todos.map((i) => {
           const r = (ruta !== '/404/' && versiones.get(ruta)?.[i.codigo]) || versiones.get('/')[i.codigo];
-          return `<li><a href="${r}" lang="${i.html}" hreflang="${i.html}" title="${i.nombre}"${i.codigo === actual ? ' aria-current="true"' : ''}>${i.codigo.toUpperCase()}</a></li>`;
-        }).join('')}</ul></nav>`;
+          return `<li><a href="${r}" lang="${i.html}" hreflang="${i.html}" title="${i.nombre}"${i.codigo === actual ? ' aria-current="true"' : ''}>${todos.length > 4 ? i.nombre : i.codigo.toUpperCase()}</a></li>`;
+        }).join('')}</ul>`;
+        // Con más de 4 idiomas, la lista va en un desplegable (funciona sin JavaScript)
+        const selector = (ruta, actual, etiqueta) => (todos.length > 4
+          ? `<nav class="idiomas" aria-label="${etiqueta}"><details><summary title="${etiqueta}">${actual.toUpperCase()}</summary>${opciones(ruta, actual)}</details></nav>`
+          : `<nav class="idiomas" aria-label="${etiqueta}">${opciones(ruta, actual)}</nav>`);
         const alternas = (ruta) => {
           const v = versiones.get(ruta);
           return Object.keys(v).length < 2 ? [] : [...Object.entries(v), ['x-default', v.en ?? v.es]].map(([c, r]) => [c, sitio + r]);
@@ -140,7 +151,9 @@ export default function idiomas() {
           const enIdioma = (u) => {
             const [, camino, cola] = u.match(/^([^?#]*)(.*)$/);
             const m = camino.match(/^(.*\/)(og\.png|imagen\.png)?$/);
-            return m && rutas.has(m[1]) ? rutas.get(m[1]) + (m[2] ? 'og.png' : '') + cola : null;
+            if (!m || !rutas.has(m[1])) return null;
+            if (m[2] && !idioma.latino) return '/og.png'; // la letra de tiza no tiene ese alfabeto
+            return rutas.get(m[1]) + (m[2] ? 'og.png' : '') + cola;
           };
           for (const p of paginas) {
             const ruta = rutas.get(p.ruta);
@@ -173,19 +186,19 @@ export default function idiomas() {
                 return a === 'href' && versiones.has(u.replace(/[?#].*$/, '')) ? `${todo} hreflang="${ORIGEN.codigo}"` : todo;
               })
               .replace(/(creativecommons\.org\/[^"]*\/deed\.)es"/g, `$1${idioma.html.toLowerCase()}"`)
-              .replace(/<html lang="[^"]*"/, `<html lang="${idioma.html}"`)
+              .replace(/<html lang="[^"]*"/, `<html lang="${idioma.html}"${idioma.dir === 'rtl' ? ' dir="rtl"' : ''}`)
               .replace(/(<link rel="canonical" href=")[^"]*/, `$1${sitio}${ruta}`)
               .replace(/(<meta property="og:url" content=")[^"]*/, `$1${sitio}${ruta}`)
               .replace(/(<meta property="og:locale" content=")[^"]*/, `$1${idioma.og}`)
               .replace(/(<meta property="og:image" content=")[^"]*/, `$1${sitio}/og.png`); // og-paginas dibuja después la suya
-            html = vestir(html, p, idioma.codigo, idioma.etiqueta);
+            html = vestir(html, p, idioma.codigo, escaparAttr(tr('Idiomas') ?? 'Idiomas'));
             const archivo = p.ruta === '/404/' ? `${idioma.codigo}/404.html` : `${ruta.slice(1)}index.html`;
             fs.mkdirSync(path.join(raiz, path.dirname(archivo)), { recursive: true });
             fs.writeFileSync(path.join(raiz, archivo), html);
-            if (p.ruta !== '/404/') paginasTraducidas.set(ruta.replace(/^\/|\/$/g, ''), { origen: p.ruta.replace(/^\/|\/$/g, ''), idioma });
+            if (p.ruta !== '/404/') paginasTraducidas.set(ruta.replace(/^\/|\/$/g, ''), { origen: p.ruta.replace(/^\/|\/$/g, ''), idioma, tr });
           }
         }
-        for (const p of paginas) fs.writeFileSync(path.join(raiz, p.archivo), vestir(p.html, p, ORIGEN.codigo, ORIGEN.etiqueta));
+        for (const p of paginas) fs.writeFileSync(path.join(raiz, p.archivo), vestir(p.html, p, ORIGEN.codigo, 'Idiomas'));
 
         // 5. Sitemap: cada página con todas sus versiones
         const mapa = path.join(raiz, 'sitemap.xml');

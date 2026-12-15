@@ -336,6 +336,21 @@ async function main() {
     avisos.push(aviso('ojo', `Despensero: la pasada ha fallado (${motivo}).`, 'despensero', 'fallo'));
   }
 
+  // Traductor (15 dic 2026): lo publicado tiene que salir en todos los idiomas.
+  const traductor = await leerJson(path.join(DIR_REGISTRO, 'traductor.json'), null);
+  if (!parada && traductor?.fecha_dia) {
+    if (traductor.fecha_dia !== hoy) {
+      avisos.push(aviso('ojo', `El Traductor no ha corrido hoy. Última pasada: ${traductor.fecha_dia}.`, 'traductor', 'sin-correr'));
+    } else if (traductor.estado === 'fallo') {
+      avisos.push(aviso('urgente', `El Traductor ha fallado: ${traductor.resumen}`, 'traductor', 'fallo'));
+    } else {
+      const atrasados = Object.values(traductor.idiomas ?? {}).filter((i) => Number(i?.quedan) > 0);
+      if (atrasados.length > 0) {
+        avisos.push(aviso('ojo', `Quedan textos sin traducir: ${atrasados.map((i) => `${i.nombre} ${i.quedan}`).join(', ')}.`, 'traductor', 'idiomas'));
+      }
+    }
+  }
+
   const candidatas = await leerJson(path.join(RAIZ, 'control', 'despensero-candidatas.json'), null);
   if (Array.isArray(candidatas?.candidatas) && candidatas.candidatas.length > 0) {
     avisos.push(aviso(

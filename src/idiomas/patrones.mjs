@@ -24,6 +24,13 @@ const IDIOMAS = {
     siguen: (l) => ` Depois vêm ${l}.`, votos: ' Os números vêm dos votos públicos do LMArena. Não são um teste nosso.', epoch: ' Os números vêm dos testes públicos da Epoch AI. Não são um teste nosso.',
   },
 };
+// Para los demás idiomas la frase se arma con estas piezas, que traduce el agente (sin declinar nada: valen para cualquier idioma).
+const PIEZAS = {
+  uno: '<1/>: la IA que mejor va ahora es <2/>.', siguen: 'Después van <1/>.', app: '<1/> con <2/>', puesto: 'puesto {n1}', puestoEn: 'puesto {n1} en «<1/>»',
+  votos: 'Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.', epoch: 'Los números vienen de los exámenes públicos de Epoch AI. No son una prueba nuestra.',
+};
+export const textosDePatrones = (codigo) => (IDIOMAS[codigo] ? [] : [...Object.values(PIEZAS), ...Object.keys(RANKINGS)]);
+
 const P = '(en el puesto \\{n\\d+\\}(?: de [^,.]+?)?)( según los exámenes de Epoch AI)?';
 const INICIOS = [
   new RegExp(`^Para (.+?), hoy manda (.+?) con (.+?), ${P}\\.(.*)$`),
@@ -32,12 +39,43 @@ const INICIOS = [
   new RegExp(`^Para (.+?), lo que mejor funciona ahora es (.+?) con (.+?), ${P}\\.(.*)$`),
 ];
 
-/** @param {(titulo: string) => string|null} tarea traduce el título de una tarea, escrito todo en minúsculas */
-export function porPatron(es, codigo, tarea) {
-  const L = IDIOMAS[codigo];
-  if (!L) return null;
+export const esPatron = (es) => INICIOS.some((r) => r.test(es));
+function generico(m, tarea, propio) {
+  const t = tarea(m[1]);
+  const pieza = Object.fromEntries(Object.entries(PIEZAS).map(([k, v]) => [k, propio(v)]));
+  if (!t || Object.values(pieza).some((v) => !v)) return null;
+  const pon = (txt, ...xs) => txt.replace(/<(\d)\/>/g, (_, i) => xs[i - 1]);
+  let falla = false;
+  const puesto = (p) => {
+    const x = p.match(/^en el puesto \{(n\d+)\}(?: de (.+))?$/);
+    const r = x?.[2] ? propio(x[2]) : '';
+    if (!x || r === null) { falla = true; return ''; }
+    return pon(r ? pieza.puestoEn : pieza.puesto, r).replace('{n1}', `{${x[1]}}`);
+  };
+  const app = (a, b, p) => `${pon(pieza.app, a, b)} (${puesto(p)})`;
+  let s = pon(pieza.uno, t.charAt(0).toUpperCase() + t.slice(1), app(m[2], m[3], m[4]));
+  let resto = m[6];
+  const sig = resto.match(/^ Le siguen (.+?)\. (?=Los números)/);
+  if (sig) {
+    const apps = siguientes(sig[1]);
+    if (!apps.length) return null;
+    s += ` ${pon(pieza.siguen, apps.map((a) => app(a[1], a[2], a[3])).join(', '))}`;
+    resto = ' ' + resto.slice(sig[0].length);
+  }
+  const cola = Object.entries({ votos: pieza.votos, epoch: pieza.epoch }).find(([k]) => resto.trim() === PIEZAS[k]);
+  return cola && !falla ? `${s} ${cola[1]}` : null;
+}
+const siguientes = (t) => [...t.matchAll(/(?:^| y )(.+?) con (.+?), (en el puesto \{n\d+\}(?: de [^,]+?)?)(?= y \S+(?: \S+)? con |$)/g)];
+
+/**
+ * @param {(titulo: string) => string|null} tarea traduce el título de una tarea, escrito todo en minúsculas
+ * @param {(es: string) => string|null} propio traducción de una frase suelta en la memoria del idioma
+ */
+export function porPatron(es, codigo, tarea, propio) {
   const m = INICIOS.map((r) => es.match(r)).find(Boolean);
   if (!m) return null;
+  const L = IDIOMAS[codigo];
+  if (!L) return generico(m, tarea, propio);
   let falla = false;
   const puesto = (t) => {
     const x = t.match(/^en el puesto (\{n\d+\})(?: de (.+))?$/);
@@ -50,7 +88,7 @@ export function porPatron(es, codigo, tarea) {
   let resto = m[6];
   const sig = resto.match(/^ Le siguen (.+?)\. (?=Los números)/);
   if (sig) {
-    const apps = [...sig[1].matchAll(/(?:^| y )(.+?) con (.+?), (en el puesto \{n\d+\}(?: de [^,]+?)?)(?= y \S+(?: \S+)? con |$)/g)].map((a) => `${a[1]} ${L.con} ${a[2]}, ${puesto(a[3])}`);
+    const apps = siguientes(sig[1]).map((a) => `${a[1]} ${L.con} ${a[2]}, ${puesto(a[3])}`);
     if (!apps.length) return null;
     s += L.siguen(apps.join(`${codigo === 'en' ? ',' : ''} ${L.y} `));
     resto = ' ' + resto.slice(sig[0].length);

@@ -11,6 +11,9 @@ let fuentes = null;
 const cargarFuentes = () => (fuentes ??= [
   { name: 'Kalam', data: fuente('kalam-latin-700-normal.woff'), weight: 700, style: 'normal' },
   { name: 'Kalam', data: fuente('kalam-latin-400-normal.woff'), weight: 400, style: 'normal' },
+  // Letras de otros idiomas (ş, ğ, ł, ő…)
+  { name: 'Kalam ext', data: fuente('kalam-latin-ext-700-normal.woff'), weight: 700, style: 'normal' },
+  { name: 'Kalam ext', data: fuente('kalam-latin-ext-400-normal.woff'), weight: 400, style: 'normal' },
 ]);
 
 const TIZA = '#F1EFE6', ALBERO = '#E8B23A', PIZARRA = '#23302A';
@@ -24,7 +27,7 @@ export async function pizarraOg(o) {
     el('div', {
       width: 1148, height: 578, boxSizing: 'border-box', display: 'flex', borderRadius: 10, padding: '44px 40px 40px 56px', overflow: 'hidden',
       background: `radial-gradient(ellipse at 20% 15%, #34433B 0%, ${PIZARRA} 55%, #1C2722 100%)`,
-      fontFamily: 'Kalam', color: TIZA,
+      fontFamily: 'Kalam, Kalam ext', color: TIZA,
     }, [
       el('div', { display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, paddingRight: 24 }, [
         el('div', { display: 'flex', fontSize: 28, color: '#C9C6B8', fontWeight: 400 }, o.etiqueta),

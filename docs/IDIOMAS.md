@@ -1,18 +1,20 @@
-# Idiomas (fase 1: inglés y portugués, 15 dic 2026)
+# Idiomas
 
 Las páginas se escriben una sola vez, en español. Al acabar `npm run build`, `integraciones/idiomas.mjs` genera las demás versiones (`/en/`, `/pt/`…).
 
 ## De dónde salen las traducciones
 | Archivo | Qué lleva | Quién lo escribe |
 |---|---|---|
-| `src/idiomas/<código>.json` | Textos fijos. Si una frase está en los dos, manda este | Claude |
-| `data/i18n/<código>.json` | Textos de cada día y los que faltan (trucos, novedades, escuela, Lo que se cuece) | El agente traductor |
-| `src/idiomas/patrones.mjs` | El resumen de cada guía, que siempre tiene la misma forma | Claude |
+| `src/idiomas/lista.json` | Los idiomas que hay | Claude o Kilo |
+| `src/idiomas/rutas/<código>.json` | Direcciones de las secciones y páginas fijas. No se cambian una vez publicadas | El Traductor (la primera vez) |
+| `src/idiomas/<código>.json` | Textos revisados a mano. Si una frase está en los dos, manda este | Claude |
+| `data/i18n/<código>.json` | Todo lo demás | El Traductor |
+| `src/idiomas/patrones.mjs` | El resumen de cada guía, que siempre tiene la misma forma: se arma por código | Claude |
 
-Los dos JSON son un objeto `{ "frase en español": "frase traducida" }`.
+Las memorias son un objeto `{ "frase en español": "frase traducida" }`.
 
-## Lista de trabajo del traductor
-Cada build deja `pendientes-idiomas/<código>.json` (no se sube): `[{ "es": "…", "paginas": ["/trucos/…/"] }]`. El traductor compila, lee esa lista, traduce, añade a `data/i18n/<código>.json` y vuelve a compilar: la lista tiene que bajar.
+## El agente Traductor (`agentes/traductor/`, workflow `traductor.yml`)
+Corre dentro de la Cadena (después del Publicador y antes del Vigilante), con cada cambio de la web que se sube a `main` y a mano. Compila, lee `pendientes-idiomas/<código>.json` (no se sube), traduce por tandas, una segunda pasada corrige, el código comprueba (`lib/control.mjs`: marcas, números, webs, saltos de línea, longitud y restos de español), guarda y vuelve a compilar. Lo que falla tres veces se queda sin publicar y el Vigilante avisa. Motor: DeepSeek, con la clave de los demás agentes.
 
 ## Marcas que hay que respetar
 - `<1>…</1>` y `<1/>`: enlaces, negritas o nombres que no se tocan.
@@ -41,4 +43,6 @@ La traducción tiene que llevar exactamente las mismas marcas (en el orden que p
 | por confirmar | to be confirmed | a confirmar |
 
 ## Añadir un idioma
-Un bloque en `integraciones/idiomas/config.mjs`, su `src/idiomas/<código>.json` y su parte en `src/idiomas/patrones.mjs`. Ojo con la letra de las imágenes para compartir (Kalam solo tiene alfabeto latino).
+Una línea en `src/idiomas/lista.json` y subirla. El Traductor pone las direcciones y los textos, y el idioma sale solo en la web cuando su portada está entera.
+- `codigo`: el de la dirección (`fr`). `html`: el de la página (`pt-BR`). `og`: `fr_FR`. `nombre`: en su idioma. `en_espanol`: para la IA. `notas`: tono y manías del idioma.
+- `"latino": false` si no usa nuestro alfabeto (direcciones en inglés e imagen de compartir general). `"dir": "rtl"` si se escribe de derecha a izquierda.

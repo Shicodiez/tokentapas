@@ -1,0 +1,95 @@
+name: Traductor
+
+# Pone en todos los idiomas (src/idiomas/lista.json) lo que se publica en la web española.
+# Trabaja dentro de la Cadena de cada mañana (después del Publicador) y, además, cada vez que
+# alguien sube a main un cambio de la web o de sus datos. Para abrir un idioma nuevo basta con
+# subir su línea en src/idiomas/lista.json.
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Códigos de idioma separados por comas (vacío = todos)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "data/**"
+      - "!data/i18n/**"
+      - "integraciones/**"
+      - "agentes/traductor/**"
+      - "agentes/tareas.json"
+      - ".github/workflows/traductor.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traductor
+  cancel-in-progress: false
+
+jobs:
+  traducir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado: el Traductor no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar la web
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci --no-audit --no-fund
+
+      - name: Traducir lo que falta
+        id: traducir
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          TRADUCTOR_SOLO: ${{ inputs.solo }}
+          TRADUCTOR_MINUTOS: "45"
+        run: |
+          set +e
+          node agentes/traductor/index.mjs
+          codigo=$?
+          # 2 = con las traducciones nuevas la web no compila: se tiran
+          if [ "$codigo" = "2" ]; then git checkout -- data/i18n src/idiomas 2>/dev/null; git clean -fdq data/i18n src/idiomas; fi
+          exit $codigo
+
+      - name: Guardar las traducciones
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          node -e "const r=require('./agentes/registro/traductor.json');require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Traductor\n\n'+r.resumen+'\n')" || true
+          git config user.name "Traductor TokenTapas"
+          git config user.email "traductor@tokentapas.com"
+          for ruta in data/i18n src/idiomas/rutas agentes/registro/traductor.json control/agentes.json; do
+            if [ -e "$ruta" ]; then git add -A -- "$ruta"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Traductor: idiomas al día ($(date -u +%F))"
+            for i in 1 2 3; do git push && exit 0; git pull --rebase || exit 1; done
+            exit 1
+          fi
