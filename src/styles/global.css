@@ -441,3 +441,7 @@ td.num,th.num{text-align:right}
 .carta a.res-ficha:hover{color:var(--tiza);border-color:var(--ambar)}
 .res-fila.fuera .nombre{color:var(--oliva-claro);white-space:normal;overflow-wrap:anywhere}
 .res-fuera{display:inline-block;font-family:var(--mano);font-weight:700;font-size:.85rem;color:var(--oliva-claro);letter-spacing:0}
+
+/* Otros idiomas: palabras muy largas (alemán, turco…) que no caben en una línea */
+h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
+.pizarra .nota a:last-child{margin-inline-start:.25em}

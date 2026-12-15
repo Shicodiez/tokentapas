@@ -71,6 +71,9 @@ async function traducirIdioma(idioma, informe) {
     try {
       salida = await ia(`Eres un traductor profesional del español.\n${r}\nRecibes un JSON {"pagina","glosario","textos","fallos"}. «glosario» es cómo se han traducido ya otras cosas de la web: úsalo. «fallos», si viene, dice qué estaba mal la vez anterior. Los textos van seguidos en la página: dales coherencia.\nDevuelve SOLO un objeto JSON con las mismas claves de «textos» y su traducción.`,
         { pagina: lista[0].paginas?.[0] ?? '', glosario, textos, ...(intento > 1 ? { fallos: Object.fromEntries(lista.map((x, n) => [n + 1, x.fallo ?? 'faltaba'])) } : {}) });
+      // A veces la IA envuelve la respuesta o, con un solo texto, le cambia la clave
+      if (salida?.textos && typeof salida.textos === 'object') salida = salida.textos;
+      if (lista.length === 1 && typeof salida?.[1] !== 'string') salida = { 1: Object.values(salida ?? {}).find((v) => typeof v === 'string') };
       // Segunda lectura: solo devuelve lo que cambiaría
       const pareja = Object.fromEntries(lista.map((x, n) => [n + 1, { es: x.es, traduccion: salida[n + 1] ?? null }]).filter(([, v]) => typeof v.traduccion === 'string'));
       const arreglos = await ia(`Eres corrector nativo y revisas traducciones del español.\n${r}\nRecibes {"1": {"es","traduccion"}, …}. Busca errores de sentido, datos cambiados, palabras en español que se hayan colado, marcas mal puestas y frases que suenen a traducción literal. Devuelve SOLO un objeto JSON con las claves que haya que cambiar y su traducción corregida entera. Si todo está bien, devuelve {}.`, pareja);
