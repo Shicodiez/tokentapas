@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-15T22:25",
+  "fecha": "2026-12-15T22:30",
   "fecha_dia": "2026-12-15",
-  "estado": "ojo",
-  "resumen": "13 textos traducidos en 7 idiomas; quedan 4.",
-  "segundos": 26,
+  "estado": "ok",
+  "resumen": "1 textos traducidos en 7 idiomas; quedan 0.",
+  "segundos": 16,
   "idiomas": {
     "en": {
       "nombre": "English",
@@ -18,66 +18,36 @@
     "fr": {
       "nombre": "Français",
       "faltaban": 1,
-      "hechas": 0,
-      "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Esta web está en varios idiomas. Si hay alguna diferencia entre ellos en esta página, vale la versión en español.",
-          "fallo": "falta la traducción"
-        }
-      ],
-      "quedan": 1
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "faltaban": 1,
       "hechas": 1,
       "corregidas": 0,
       "rechazadas": [],
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "faltaban": 0,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 8,
-      "hechas": 8,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 6,
-      "hechas": 3,
-      "corregidas": 1,
-      "rechazadas": [
-        {
-          "es": "gemini.google.com → «Personalizar» (o «Más») en la barra lateral → «Conectores» → «Añadir» junto a la app. O simplemente",
-          "fallo": "el botón o texto «Más» se ha quedado en español: ponlo en el idioma de destino"
-        },
-        {
-          "es": "gemini.google.com → «Personalizar» en la barra lateral → «Skills» → «Crear»: con ayuda de Gemini, a mano o subiendo un S",
-          "fallo": "el botón o texto «Crear» se ha quedado en español: ponlo en el idioma de destino"
-        },
-        {
-          "es": "Si quieres darle normas fijas: menú → «Todos los cuadernos» → abre el cuaderno (en la web, «Más» junto a él) → «Ajustes ",
-          "fallo": "quedan palabras en español: los, Más, del"
-        }
-      ],
-      "quedan": 3
+      "faltaban": 0,
+      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 30,
-    "entrada": 24473,
-    "salida": 3544
+    "llamadas": 2,
+    "entrada": 1405,
+    "salida": 37
   },
   "avisos": []
 }
