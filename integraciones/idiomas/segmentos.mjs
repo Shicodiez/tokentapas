@@ -124,5 +124,9 @@ export function montar(seg, tr, fmt) {
   };
   return tr
     .replace(/<(\/?)(\d+)(\/?)>/g, (_, cierra, i, sola) => (sola ? seg.tags[i][0] : seg.tags[i][cierra ? 1 : 0]))
-    .replace(/\{([ndoc]\d+)\}/g, (m, k) => (k in seg.valores ? valor(k) : m));
+    .replace(/\{([ndoc]\d+)\}(\.?)/g, (m, k, punto) => {
+      if (!(k in seg.valores)) return m;
+      const v = valor(k);
+      return punto && v.endsWith('.') ? v : v + punto; // «3.» + «.» no son dos puntos seguidos
+    });
 }
