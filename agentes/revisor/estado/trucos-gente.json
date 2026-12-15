@@ -2,19 +2,21 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "trucos-gente/propuesta.json",
-  "hash": "b6565d311fb7a1a361d92c2781bb74db29cc542acab1b9755cd02354ef059039",
-  "revisado": "2026-12-14T05:13:30.754Z",
-  "fecha_dia": "2026-12-14",
-  "estado": "aprobado",
-  "motivos": [],
+  "hash": "e3dc381cf75269e8cc71ca311e03092c43bc0ded66ac6c9a64457cb8d2a5be5c",
+  "revisado": "2026-12-15T05:14:00.361Z",
+  "fecha_dia": "2026-12-15",
+  "estado": "rechazado",
+  "motivos": [
+    "segunda opinión: La traducción sustituye 'Istanbul' por '[ciudad]', eliminando un dato concreto del original y añadiendo una instrucción de personalización no presente."
+  ],
   "comprobacion": {
     "licencia": true,
     "original_en_csv": true,
     "sin_descarte": true,
     "sin_repetir": true,
-    "segunda_opinion": "acepta",
+    "segunda_opinion": "rechaza",
     "aporta": true
   },
-  "titulo": "Tu reclutador personal para buscar candidatos",
+  "titulo": "Planificador logístico de eventos",
   "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv"
 }

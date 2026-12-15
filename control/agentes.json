@@ -726,70 +726,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-14T06:13",
-    "proxima": "2026-12-14T07:00",
-    "resumen": "No había borradores nuevos. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+    "ultima": "2026-12-15T06:14",
+    "proxima": "2026-12-15T07:00",
+    "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 3 aprobadas y 0 rechazadas. Por temática: parcial. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-08T20:05",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Google lleva Nano Banana 3 a las búsquedas para crear y editar imágenes».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-08T20:05",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Nano Banana 3 llega a Google Flow con un editor de imágenes».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Revisor: aprobada la propuesta de «Por temática» (0 altas, 0 cambios, 0 bajas, 0 fechas al día).",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «Venndetta: puzles diarios de diagramas de Venn con datos reales».",
-        "slug": null,
-        "tipo": "montajes",
-        "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50682432",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el complemento «OmniCopilot».",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/cheaper-inference/OmniCopilot",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «undefined».",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
       {
         "fecha": "2026-12-09T06:12",
         "nivel": "info",
@@ -1028,6 +968,66 @@
         "tipo": "complementos",
         "confirmado": true,
         "fuente": "https://github.com/RAIT-09/obsidian-agent-client",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-15T06:13",
+        "nivel": "info",
+        "texto": "Revisor: aprobada en parte la propuesta de «Por temática» (2 herramientas aprobadas y 8 rechazadas). Lo rechazado se queda como estaba.",
+        "slug": null,
+        "tipo": "tematicas",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-15T06:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «ChatGPT ya puede ver y manejar tu Mac en tiempo real».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/meet-skydive",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-15T06:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Gemini Live se convierte en un agente personal que actúa por ti».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-15T06:14",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el truco de la gente: segunda opinión: La traducción sustituye 'Istanbul' por '[ciudad]', eliminando un dato concreto del original y añadiendo una instrucción de personalización no presente.",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-15T06:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Meta: varios repos de Git como si fueran uno solo, en Rust».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50746858",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-15T06:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «bz».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/yeshimei/bz",
         "cita": null
       }
     ]

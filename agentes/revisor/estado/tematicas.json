@@ -2,11 +2,13 @@
   "agente": "revisor",
   "version": 2,
   "archivo": "tematicas.json",
-  "hash": "e04708ee386bb87d42bf049d644c90521e79067bc4c1987a9591daef98a89981",
-  "revisado": "2026-12-13T05:12:54.280Z",
-  "fecha_dia": "2026-12-13",
+  "hash": "ac798fdb4d852851563b904449ea7682114529765aa16c93b21cb621a7efc85b",
+  "revisado": "2026-12-15T05:13:57.834Z",
+  "fecha_dia": "2026-12-15",
   "estado": "parcial",
   "motivos": [
+    "leonardo.ai: falta la cita literal de qué hace la herramienta",
+    "midjourney.com: falta la cita literal de qué hace la herramienta",
     "remove.bg: falta la cita literal de qué hace la herramienta",
     "lumalabs.ai: falta la cita literal de qué hace la herramienta",
     "udio.com: falta la cita literal de qué hace la herramienta",
@@ -20,22 +22,33 @@
     "aprobadas_sergio": 0,
     "altas": 0,
     "bajas": 0,
-    "cambios": 8,
+    "cambios": 10,
     "actualizaciones": 0,
     "max_altas_dia": 3,
     "aprobadas": 2,
-    "rechazadas": 6
+    "rechazadas": 8
   },
   "veredictos": {
     "altas": [],
     "bajas": [],
     "cambios": [
       {
-        "dominio": "ideogram.ai",
+        "dominio": "leonardo.ai",
         "tema_anterior": "imagen",
         "tema": "imagen",
-        "estado": "aprobado",
-        "motivos": []
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
+      },
+      {
+        "dominio": "midjourney.com",
+        "tema_anterior": "imagen",
+        "tema": "imagen",
+        "estado": "rechazado",
+        "motivos": [
+          "falta la cita literal de qué hace la herramienta"
+        ]
       },
       {
         "dominio": "remove.bg",
@@ -56,13 +69,6 @@
         ]
       },
       {
-        "dominio": "suno.com",
-        "tema_anterior": "musica",
-        "tema": "musica",
-        "estado": "aprobado",
-        "motivos": []
-      },
-      {
         "dominio": "udio.com",
         "tema_anterior": "musica",
         "tema": "musica",
@@ -70,6 +76,20 @@
         "motivos": [
           "falta la cita literal de qué hace la herramienta"
         ]
+      },
+      {
+        "dominio": "elevenlabs.io",
+        "tema_anterior": "voz",
+        "tema": "voz",
+        "estado": "aprobado",
+        "motivos": []
+      },
+      {
+        "dominio": "otter.ai",
+        "tema_anterior": "otras",
+        "tema": "voz",
+        "estado": "aprobado",
+        "motivos": []
       },
       {
         "dominio": "github.com",
@@ -105,8 +125,8 @@
     "altas": [],
     "bajas": [],
     "cambios": [
-      "ideogram.ai",
-      "suno.com"
+      "elevenlabs.io",
+      "otter.ai"
     ],
     "actualizaciones": []
   },
