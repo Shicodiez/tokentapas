@@ -1,649 +1,137 @@
 {
-  "fecha": "2026-12-16T14:11",
+  "fecha": "2026-12-16T14:20",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "396 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 46,
+  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 9,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2109,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Sigue por aquí",
-          "ahora": "Keep going from here",
-          "propuesta": "Keep reading",
-          "motivo": "«Sigue por aquí» es una llamada a seguir leyendo; «Keep going from here» suena literal y raro como rótulo"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "The {n1} most used AIs and what each one can do",
-          "propuesta": "The {n1} most-used AIs and what each one can do",
-          "motivo": "Concordancia: «10 most used AIs» suena a traducción; lo natural es «most-used»"
-        },
-        {
-          "es": "<1/> sube del puesto {n1} al {n2}",
-          "ahora": "<1/> goes up from number {n1} to {n2}",
-          "propuesta": "<1/> moves up from No. {n1} to No. {n2}",
-          "motivo": "«goes up from number 20 to 18» no se dice así en inglés"
-        },
-        {
-          "es": "<1/> baja del puesto {n1} al {n2}",
-          "ahora": "<1/> goes down from number {n1} to {n2}",
-          "propuesta": "<1/> moves down from No. {n1} to No. {n2}",
-          "motivo": "«goes down from number 18 to 20» no se dice así en inglés"
-        },
-        {
-          "es": "<1/> sube del puesto {n1} al {n2} con otro modelo: <2/>",
-          "ahora": "<1/> goes up from number {n1} to {n2} with a different model: <2/>",
-          "propuesta": "<1/> moves up from No. {n1} to No. {n2} with a different model: <2/>",
-          "motivo": "«goes up from number 9 to 7» no se dice así en inglés"
-        },
-        {
-          "es": "<1/> baja del puesto {n1} al {n2} con otro modelo: <2/>",
-          "ahora": "<1/> goes down from number {n1} to {n2} with a different model: <2/>",
-          "propuesta": "<1/> moves down from No. {n1} to No. {n2} with a different model: <2/>",
-          "motivo": "«goes down from number 37 to 71» no se dice así en inglés"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2109,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "TokenTapas no hace pruebas propias. Junta datos públicos que publican otros (rankings como LMArena, pruebas de Epoch AI, el uso de modelos en OpenRouter y las capacidades de cada modelo en models.dev), los ordena por tareas y los explica en lenguaje sencillo. Cada dato indica su fuente y su fecha. Para <1>Lo que se cuece</1> usamos además prompts de dominio público de prompts.chat, proyectos que s",
-          "ahora": "O TokenTapas não faz testes próprios. Reúne dados públicos que outros publicam (rankings como o LMArena, testes da Epoch AI, o uso de modelos no OpenRouter e as capacidades de cada modelo no models.dev), organiza-os por tarefa e os explica em linguagem simples. Cada dado indica sua fonte e sua data. Para <1>O que está no fogo</1> usamos também prompts de domínio público do prompts.chat, projetos que seus autores mostram no Hacker News e programas com licença livre publicados no GitHub, sempre com link para o original. Em <2>Fontes e licenças</2> está a licença de cada uma. Os dados de terceiros estão adaptados (traduzidos, agrupados e resumidos) e nenhuma dessas fontes revisa nem endossa o TokenTapas.",
-          "propuesta": "O TokenTapas não faz testes próprios. Reúne dados públicos que outros publicam (rankings como o LMArena, testes da Epoch AI, o uso de modelos no OpenRouter e as capacidades de cada modelo no models.dev), organiza-os por tarefa e os explica em linguagem simples. Cada dado indica sua fonte e sua data. Para <1>O que está rolando</1> usamos também prompts de domínio público do prompts.chat, projetos que seus autores mostram no Hacker News e programas com licença livre publicados no GitHub, sempre com link para o original. Em <2>Fontes e licenças</2> está a licença de cada uma. Os dados de terceiros estão adaptados (traduzidos, agrupados e resumidos) e nenhuma dessas fontes revisa nem endossa o TokenTapas.",
-          "motivo": "«O que está no fogo» no es la expresión; «Lo que se cuece» es «O que está rolando»"
-        },
-        {
-          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
-          "ahora": "O que está no fogo: truques e projetos de IA feitos por gente",
-          "propuesta": "O que está rolando: truques e projetos de IA feitos por gente",
-          "motivo": "«O que está no fogo» no es la expresión; «Lo que se cuece» es «O que está rolando»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "Agents IA et tâches programmées : à quoi ça sert et comment faire",
-          "propuesta": "Agents IA et tâches programmées : ce que c’est et comment les utiliser",
-          "motivo": "«à quoi ça sert» cambia el sentido: el original dice qué son y cómo usarlos"
-        },
-        {
-          "es": "Sigue por aquí",
-          "ahora": "Continue par ici",
-          "propuesta": "Suis par ici",
-          "motivo": "«Continue par ici» no es natural; el original invita a seguir"
-        },
-        {
-          "es": "<1/> sube del puesto {n1} al {n2}",
-          "ahora": "<1/> monte de la place {n1} à la place {n2}",
-          "propuesta": "<1/> monte de la position {n1} à la {n2}",
-          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
-        },
-        {
-          "es": "<1/> baja del puesto {n1} al {n2}",
-          "ahora": "<1/> descend de la place {n1} à la place {n2}",
-          "propuesta": "<1/> descend de la position {n1} à la {n2}",
-          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
-        },
-        {
-          "es": "<1/> sube del puesto {n1} al {n2} con otro modelo: <2/>",
-          "ahora": "<1/> monte de la place {n1} à la place {n2} avec un autre modèle : <2/>",
-          "propuesta": "<1/> monte de la position {n1} à la {n2} avec un autre modèle : <2/>",
-          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
-        },
-        {
-          "es": "<1/> baja del puesto {n1} al {n2} con otro modelo: <2/>",
-          "ahora": "<1/> descend de la place {n1} à la place {n2} avec un autre modèle : <2/>",
-          "propuesta": "<1/> descend de la position {n1} à la {n2} avec un autre modèle : <2/>",
-          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
-        },
-        {
-          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
-          "ahora": "Retoucher une photo avec Gemini : effacer, recadrer, styles",
-          "propuesta": "Comment faire : retoucher une photo avec Gemini : effacer, recadrer et styles",
-          "motivo": "Falta «Cómo» y el verbo en infinitivo tras «Comment faire :»"
-        },
-        {
-          "es": "Cuadernos de Gemini: cómo organizar tus proyectos",
-          "ahora": "Carnets Gemini : comment organiser tes projets",
-          "propuesta": "Cuadernos de Gemini : comment organiser tes projets",
-          "motivo": "«Carnets» no es el nombre de la función; se dice «Cuadernos»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
-          "ahora": "Fotos mit Gemini bearbeiten: löschen, zuschneiden, Stile",
-          "propuesta": "Fotos mit Gemini bearbeiten: löschen, zuschneiden und Stile",
-          "motivo": "«löschen» es borrar; el original dice «editar» (bearbeiten)"
-        },
-        {
-          "es": "Cómo transcribir audios con la API de Gemini, paso a paso",
-          "ahora": "Audio mit der Gemini-API transkribieren, Schritt für Schritt",
-          "propuesta": "Audios mit der Gemini-API transkribieren, Schritt für Schritt",
-          "motivo": "«Audio» en singular; el original dice «audios» (plural)"
-        },
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "KI-Agenten und geplante Aufgaben: Was das ist und wie es geht",
-          "propuesta": "KI-Agenten und geplante Aufgaben: Was sie sind und wie du sie nutzt",
-          "motivo": "«Was das ist» no concuerda con el plural «KI-Agenten»"
-        },
-        {
-          "es": "Cómo crear imágenes con IA, hablar con ella y pasarle fotos",
-          "ahora": "Mit KI Bilder erstellen, sprechen und Fotos teilen",
-          "propuesta": "Mit KI Bilder erstellen, mit ihr sprechen und ihr Fotos geben",
-          "motivo": "«Fotos teilen» no es lo que dice el original (pasarle fotos)"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "Die {n1} meistgenutzten KIs und was jede kann",
-          "propuesta": "Die {n1} meistgenutzten KI-Anwendungen und was jede kann",
-          "motivo": "«KIs» es raro en alemán; mejor «KI-Anwendungen»"
-        },
-        {
-          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
-          "ahora": "Was gerade läuft: KI-Tricks und Projekte aus der Community",
-          "propuesta": "Was gerade im Topf ist: KI-Tricks und Projekte, die Leute machen",
-          "motivo": "«Was gerade läuft» y «aus der Community» no reflejan el original"
-        },
-        {
-          "es": "Gemini Transcribe {n1}: así pasa Gemini el audio a texto",
-          "ahora": "Gemini Transcribe {n1}: So macht Gemini aus Audio Text",
-          "propuesta": "Gemini Transcribe {n1}: So wandelt Gemini Audio in Text um",
-          "motivo": "«aus Audio Text» suena a traducción literal"
-        },
-        {
-          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
-          "ahora": "Die KIs auf unserer Karte stehen seit dem {c1} in derselben Reihenfolge.",
-          "propuesta": "Die KIs auf unserer Liste stehen seit dem {c1} in derselben Reihenfolge.",
-          "motivo": "«Karte» no es «carta» en el sentido de lista; mejor «Liste»"
-        },
-        {
-          "es": "Solo contamos los cambios de orden entre las IAs de nuestra carta.",
-          "ahora": "Wir zählen nur, wenn sich die Reihenfolge der KIs auf unserer Karte ändert.",
-          "propuesta": "Wir zählen nur, wenn sich die Reihenfolge der KIs auf unserer Liste ändert.",
-          "motivo": "«Karte» no es «carta» en el sentido de lista; mejor «Liste»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "Agenti IA e attività programmate: cosa sono e come usarli",
-          "propuesta": "Agenti IA e attività programmate: cosa sono e come usarle",
-          "motivo": "«usarli» no concuerda con «attività» (fem. pl.)"
-        },
-        {
-          "es": "Sigue por aquí",
-          "ahora": "Continua da qui",
-          "propuesta": "Continua da questa parte",
-          "motivo": "«Continua da qui» no es natural; el original invita a seguir por ahí"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
-          "ahora": "Cara mengedit foto dengan Gemini: hapus, potong, dan gaya",
-          "propuesta": "Cara mengedit foto dengan Gemini: menghapus, memotong, dan memberi gaya",
-          "motivo": "«gaya» no concuerda con «hapus, potong»; falta verbo"
-        },
-        {
-          "es": "Gemini Live: cómo hablar con Gemini en voz alta",
-          "ahora": "Gemini Live: cara mengobrol dengan Gemini lewat suara",
-          "propuesta": "Gemini Live: cara berbicara dengan Gemini lewat suara",
-          "motivo": "«mengobrol» no es «hablar en voz alta»"
-        },
-        {
-          "es": "Cómo transcribir audios con la API de Gemini, paso a paso",
-          "ahora": "Cara mentranskripsi audio dengan API Gemini, selangkah demi selangkah",
-          "propuesta": "Cara mentranskripsi audio dengan API Gemini, langkah demi langkah",
-          "motivo": "«selangkah demi selangkah» es literal; se dice «langkah demi langkah»"
-        },
-        {
-          "es": "Sigue por aquí",
-          "ahora": "Lanjut ke sini",
-          "propuesta": "Ikuti terus di sini",
-          "motivo": "«Lanjut ke sini» suena literal; mejor «Ikuti terus di sini»"
-        },
-        {
-          "es": "Cómo hacer un buen prompt para la IA (con plantilla)",
-          "ahora": "Cara menulis prompt AI yang bagus (dengan templat)",
-          "propuesta": "Cara menulis prompt AI yang bagus (dengan template)",
-          "motivo": "«templat» es malayo; en indonesio es «templat»→«templat» no, es «templat»… usar «templat» no; «template»"
-        },
-        {
-          "es": "Cómo crear imágenes con IA, hablar con ella y pasarle fotos",
-          "ahora": "Cara membuat gambar dengan AI, mengobrol, dan mengirim foto",
-          "propuesta": "Cara membuat gambar dengan AI, berbicara dengannya, dan mengirim foto",
-          "motivo": "«mengobrol» pierde «hablar con ella» (con la IA)"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "{n1} AI yang paling sering dipakai dan kemampuannya",
-          "propuesta": "{n1} AI yang paling sering dipakai dan apa yang bisa dilakukan masing-masing",
-          "motivo": "Falta «qué puede hacer cada una»; «kemampuannya» no lo recoge"
-        },
-        {
-          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
-          "ahora": "Yang lagi hangat: trik dan proyek AI buatan banyak orang",
-          "propuesta": "Yang lagi hangat: trik dan proyek AI yang dibuat orang-orang",
-          "motivo": "«buatan banyak orang» cambia el sentido de «que hace la gente»"
-        },
-        {
-          "es": "¿Quieres que te avise tu lector de noticias? Añade <1>nuestro RSS</1>: novedades y trucos, sin dar tu correo.",
-          "ahora": "Mau dapat kabar lewat pembaca beritamu? Tambahkan <1>RSS kami</1>: kabar baru dan trik, tanpa memberikan emailmu.",
-          "propuesta": "Mau diberi tahu oleh pembaca beritamu? Tambahkan <1>RSS kami</1>: kabar baru dan trik, tanpa memberikan emailmu.",
-          "motivo": "«Mau dapat kabar» demasiado coloquial; «pembaca beritamu» ambigu"
-        },
-        {
-          "es": "Datos del {d1}",
-          "ahora": "Data per {d1}",
-          "propuesta": "Data tanggal {d1}",
-          "motivo": "«Data per {d1}» no es natural; mejor «Data tanggal {d1}»"
-        },
-        {
-          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
-          "ahora": "Urutan AI di menu kami tetap sama sejak {c1}.",
-          "propuesta": "Urutan AI di daftar kami tetap sama sejak {c1}.",
-          "motivo": "«menu» no traduce «carta» (la carta del bar); usar «daftar»"
-        },
-        {
-          "es": "Solo contamos los cambios de orden entre las IAs de nuestra carta.",
-          "ahora": "Kami hanya menghitung perubahan urutan di antara AI di menu kami.",
-          "propuesta": "Kami hanya menghitung perubahan urutan di antara AI di daftar kami.",
-          "motivo": "«menu» no traduce «carta»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Cómo crear un agente de IA con Qwen-Agent, paso a paso",
-          "ahora": "Qwen-Agent ile yapay zekâ ajanı nasıl yapılır? Adım adım",
-          "propuesta": "Qwen-Agent ile yapay zekâ ajanı nasıl yapılır: adım adım",
-          "motivo": "«Cómo crear…» es «nasıl yapılır», no «nasıl yapılır?»; el original no es pregunta"
-        },
-        {
-          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
-          "ahora": "Gemini ile fotoğraf düzenleme: silme, kırpma ve stiller",
-          "propuesta": "Gemini ile fotoğraf nasıl düzenlenir: silme, kırpma ve stiller",
-          "motivo": "«Cómo editar una foto» es «nasıl düzenlenir», no sustantivo «düzenleme»"
-        },
-        {
-          "es": "Cómo guardar una respuesta de ChatGPT en un proyecto",
-          "ahora": "ChatGPT yanıtı bir projeye nasıl kaydedilir?",
-          "propuesta": "ChatGPT yanıtı bir projeye nasıl kaydedilir",
-          "motivo": "«Cómo guardar» es «nasıl kaydedilir», no «nasıl kaydedilir?»"
-        },
-        {
-          "es": "Gemini Live: cómo hablar con Gemini en voz alta",
-          "ahora": "Gemini Live: Gemini ile sesli nasıl konuşulur?",
-          "propuesta": "Gemini Live: Gemini ile sesli nasıl konuşulur",
-          "motivo": "«Cómo hablar» es «nasıl konuşulur», no «nasıl konuşulur?»"
-        },
-        {
-          "es": "Cuadernos de Gemini: cómo organizar tus proyectos",
-          "ahora": "Gemini defterleri: projelerini nasıl düzenlersin?",
-          "propuesta": "Gemini defterleri: projelerini nasıl düzenlersin",
-          "motivo": "«Cómo organizar tus proyectos» es «projelerini nasıl düzenlersin», no pregunta"
-        },
-        {
-          "es": "Cómo hacer un gráfico con Gemini desde una hoja de cálculo",
-          "ahora": "Gemini ile hesap tablosundan grafik nasıl yapılır?",
-          "propuesta": "Gemini ile hesap tablosundan grafik nasıl yapılır",
-          "motivo": "«Cómo hacer» es «nasıl yapılır», no «nasıl yapılır?»"
-        },
-        {
-          "es": "Cómo usar @ en Gemini para elegir una app conectada",
-          "ahora": "Gemini’de @ ile bağlı bir uygulama nasıl seçilir?",
-          "propuesta": "Gemini’de @ ile bağlı bir uygulama nasıl seçilir",
-          "motivo": "«Cómo usar» es «nasıl kullanılır», no «nasıl seçilir?»"
-        },
-        {
-          "es": "Qwen-MT: cómo traducir entre {n1} idiomas con IA",
-          "ahora": "Qwen-MT: yapay zekâ ile {n1} dil arasında çeviri",
-          "propuesta": "Qwen-MT: yapay zekâ ile {n1} dil arasında nasıl çevrilir",
-          "motivo": "«Cómo traducir» es «nasıl çevrilir»; falta el verbo"
-        },
-        {
-          "es": "Cómo transcribir audios con la API de Gemini, paso a paso",
-          "ahora": "Gemini API ile ses kaydı nasıl yazıya dökülür? Adım adım",
-          "propuesta": "Gemini API ile ses kaydı nasıl yazıya dökülür: adım adım",
-          "motivo": "«Cómo transcribir» es «nasıl yazıya dökülür», no «nasıl yazıya dökülür?»"
-        },
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "Yapay zekâ ajanları ve zamanlanmış görevler nasıl kullanılır?",
-          "propuesta": "Yapay zekâ ajanları ve zamanlanmış görevler: nedir, nasıl kullanılır?",
-          "motivo": "Falta la parte «qué son»"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "En çok kullanılan {n1} yapay zekâ ve neler yapabildikleri",
-          "propuesta": "En çok kullanılan {n1} yapay zekâ ve her birinin neler yapabildiği",
-          "motivo": "Concordancia con el número"
-        },
-        {
-          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
-          "ahora": "Mutfakta neler kaynıyor: yapay zekâ ipuçları ve projeleri",
-          "propuesta": "Mutfakta neler kaynıyor: insanların yaptığı yapay zekâ ipuçları ve projeleri",
-          "motivo": "Falta «que hace la gente»"
-        },
-        {
-          "es": "Página hecha con ayuda de IA. <1>Cómo lo hacemos</1>",
-          "ahora": "Bu sayfa yapay zekâ yardımıyla hazırlandı. <1>Nasıl çalışıyoruz</1>",
-          "propuesta": "Bu sayfa yapay zekâ yardımıyla hazırlandı. <1>Bunu nasıl yapıyoruz</1>",
-          "motivo": "«Cómo lo hacemos» no es «Nasıl çalışıyoruz»"
-        },
-        {
-          "es": "<1/> sube del puesto {n1} al {n2}",
-          "ahora": "<1/> yükseldi: önce {n1}. sıradaydı, şimdi {n2}. sırada",
-          "propuesta": "<1/> yükseldi: {n1}. sıradan {n2}. sıraya çıktı",
-          "motivo": "Orden de los puestos invertido"
-        },
-        {
-          "es": "<1/> baja del puesto {n1} al {n2}",
-          "ahora": "<1/> düştü: önce {n1}. sıradaydı, şimdi {n2}. sırada",
-          "propuesta": "<1/> düştü: {n1}. sıradan {n2}. sıraya indi",
-          "motivo": "Orden de los puestos invertido"
-        },
-        {
-          "es": "<1/> sube del puesto {n1} al {n2} con otro modelo: <2/>",
-          "ahora": "<1/> başka bir modelle yükseldi (<2/>): önce {n1}. sıradaydı, şimdi {n2}. sırada",
-          "propuesta": "<1/> başka bir modelle yükseldi (<2/>): {n1}. sıradan {n2}. sıraya çıktı",
-          "motivo": "Orden de los puestos invertido"
-        },
-        {
-          "es": "<1/> baja del puesto {n1} al {n2} con otro modelo: <2/>",
-          "ahora": "<1/> başka bir modelle düştü (<2/>): önce {n1}. sıradaydı, şimdi {n2}. sırada",
-          "propuesta": "<1/> başka bir modelle düştü (<2/>): {n1}. sıradan {n2}. sıraya indi",
-          "motivo": "Orden de los puestos invertido"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
-          "ahora": "Een foto bewerken met Gemini: wissen, bijsnijden en stijlen",
-          "propuesta": "Een foto bewerken met Gemini: verwijderen, bijsnijden en stijlen",
-          "motivo": "«wissen» es borrar con goma; el original dice «borrar» (eliminar)"
-        },
-        {
-          "es": "Cómo guardar una respuesta de ChatGPT en un proyecto",
-          "ahora": "Een antwoord van ChatGPT bewaren in een project: zo doe je dat",
-          "propuesta": "Een antwoord van ChatGPT bewaren in een project",
-          "motivo": "añade «zo doe je dat», que no está en el original"
-        },
-        {
-          "es": "Cuadernos de Gemini: cómo organizar tus proyectos",
-          "ahora": "Notitieboeken van Gemini: zo orden je je projecten",
-          "propuesta": "Notebooks van Gemini: zo orden je je projecten",
-          "motivo": "«Notitieboeken» no es el nombre de la función; se dice «Notebooks»"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "De {n1} meest gebruikte AI’s en wat ze kunnen",
-          "propuesta": "De {n1} meest gebruikte AI's en wat elke kan",
-          "motivo": "«AI’s» con apóstrofo no es normativo; además falta «en wat ze kunnen» referido a cada una"
-        },
-        {
-          "es": "Página hecha con ayuda de IA. <1>Cómo lo hacemos</1>",
-          "ahora": "Pagina gemaakt met hulp van AI. <1>Zo werken wij</1>",
-          "propuesta": "Pagina gemaakt met hulp van AI. <1>Zo doen we dat</1>",
-          "motivo": "«Zo werken wij» cambia el original y mezcla el trato"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Qwen-MT: cómo traducir entre {n1} idiomas con IA",
-          "ahora": "Qwen-MT: jak tłumaczyć z AI, gdy do wyboru jest {n1} języków",
-          "propuesta": "Qwen-MT: jak tłumaczyć między {n1} językami z AI",
-          "motivo": "«z AI, gdy do wyboru jest {n1} języków» añade y no concuerda; el original dice «entre {n1} idiomas»"
-        },
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "Agenci AI i zaplanowane zadania: co to jest i jak ich używać",
-          "propuesta": "Agenci AI i zaplanowane zadania: co to są i jak ich używać",
-          "motivo": "«co to jest» en singular no concuerda con «Agenci AI i zaplanowane zadania»"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "{n1} najczęściej używanych AI i co potrafi każda z nich",
-          "propuesta": "Te {n1} AI, których używa się najczęściej, i co potrafi każda z nich",
-          "motivo": "«najczęściej używanych AI» no concuerda con «10»; falta «te»"
-        },
-        {
-          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
-          "ahora": "Co się pichci: triki i projekty AI tworzone przez ludzi",
-          "propuesta": "Co się pichci: triki i projekty AI, które robią ludzie",
-          "motivo": "«projekty AI tworzone przez ludzi» cambia el sentido de «que hace la gente»"
-        },
-        {
-          "es": "¿Quieres que te avise tu lector de noticias? Añade <1>nuestro RSS</1>: novedades y trucos, sin dar tu correo.",
-          "ahora": "Chcesz dostawać powiadomienia w czytniku wiadomości? Dodaj <1>nasz kanał RSS</1>: nowości i triki, bez podawania e-maila.",
-          "propuesta": "Chcesz, żeby twój czytnik wiadomości cię powiadamiał? Dodaj <1>nasz kanał RSS</1>: nowości i triki, bez podawania e-maila.",
-          "motivo": "«Chcesz dostawać powiadomienia w czytniku» no refleja «que te avise tu lector»"
-        },
-        {
-          "es": "Según los votos públicos de <1/>",
-          "ahora": "Według publicznych głosów w <1/>",
-          "propuesta": "Według publicznych głosów z <1/>",
-          "motivo": "«głosów w <1/>» suena raro; mejor «według publicznych głosów z <1/>»"
-        },
-        {
-          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
-          "ahora": "Kolejność AI z naszej karty nie zmieniła się od {c1}.",
-          "propuesta": "AI z naszej karty są w tej samej kolejności od {c1}.",
-          "motivo": "«Kolejność AI z naszej karty» no refleja «siguen en el mismo orden»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "Agenți AI și sarcini programate: ce sunt și cum îi folosești",
-          "propuesta": "Agenți AI și sarcini programate: ce sunt și cum le folosești",
-          "motivo": "«îi» no concuerda con «sarcini»; además «Agenți AI» es plural masculin, pero el verbo se refiere a las tareas"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "Cele {n1} AI-uri cele mai folosite și ce poate face fiecare",
-          "propuesta": "Cele {n1} AI cele mai folosite și ce poate face fiecare",
-          "motivo": "«AI-uri» no se usa; se dice «AI» en plural"
-        },
-        {
-          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
-          "ahora": "AI-urile din meniul nostru sunt în aceeași ordine din {c1}.",
-          "propuesta": "AI din meniul nostru sunt în aceeași ordine din {c1}.",
-          "motivo": "«AI-urile» no se usa; se dice «AI» en plural"
-        },
-        {
-          "es": "Solo contamos los cambios de orden entre las IAs de nuestra carta.",
-          "ahora": "Numărăm doar schimbările de ordine dintre AI-urile din meniul nostru.",
-          "propuesta": "Numărăm doar schimbările de ordine dintre AI din meniul nostru.",
-          "motivo": "«AI-urile» no se usa; se dice «AI» en plural"
-        },
-        {
-          "es": "API de Claude: ejemplos de código listos para copiar",
-          "ahora": "API-ul Claude: exemple de cod gata de copiat",
-          "propuesta": "API Claude: exemple de cod gata de copiat",
-          "motivo": "«API-ul» no; se dice «API»"
-        },
-        {
-          "es": "Cómo crear un agente de IA con Qwen-Agent, paso a paso",
-          "ahora": "Cum creezi un agent AI cu Qwen-Agent, pas cu pas",
-          "propuesta": "Cum creezi un agent de AI cu Qwen-Agent, pas cu pas",
-          "motivo": "«agent AI» suena raro; mejor «agent de AI»"
-        },
-        {
-          "es": "La IA, en raciones pequeñas.",
-          "ahora": "AI-ul, în porții mici.",
-          "propuesta": "AI, în porții mici.",
-          "motivo": "«AI-ul» no; se dice «AI»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2146,
-      "por_revisar": 36,
-      "sellados": 36,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
-          "ahora": "Redigera ett foto med Gemini: sudda, beskära och byta stil",
-          "propuesta": "Redigera ett foto med Gemini: sudda, beskära och stilar",
-          "motivo": "«estilos» en plural, no «byta stil»"
-        },
-        {
-          "es": "Gemini Live: cómo hablar con Gemini en voz alta",
-          "ahora": "Gemini Live: så pratar du högt med Gemini",
-          "propuesta": "Gemini Live: så pratar du med Gemini med rösten",
-          "motivo": "«en voz alta» es «med rösten», no «högt»"
-        },
-        {
-          "es": "Qwen-MT: cómo traducir entre {n1} idiomas con IA",
-          "ahora": "Qwen-MT: översätt mellan {n1} språk med AI",
-          "propuesta": "Qwen-MT: så översätter du mellan {n1} språk med AI",
-          "motivo": "falta «Så» y concordancia con 92"
-        },
-        {
-          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
-          "ahora": "AI-agenter och schemalagda uppgifter: så använder du dem",
-          "propuesta": "AI-agenter och schemalagda uppgifter: vad de är och så använder du dem",
-          "motivo": "falta «qué son y»"
-        },
-        {
-          "es": "Cómo crear imágenes con IA, hablar con ella y pasarle fotos",
-          "ahora": "Skapa bilder med AI, prata med den och skicka foton",
-          "propuesta": "Så skapar du bilder med AI, pratar med den och skickar foton",
-          "motivo": "falta «Cómo»"
-        },
-        {
-          "es": "Qué puede hacer cada IA: tabla de funciones",
-          "ahora": "Det här kan varje AI: tabell över funktioner",
-          "propuesta": "Vad varje AI kan: tabell över funktioner",
-          "motivo": "falta «Qué puede hacer cada»"
-        },
-        {
-          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
-          "ahora": "De {n1} mest använda AI:erna och vad de kan",
-          "propuesta": "De {n1} mest använda AI:erna och vad var och en kan",
-          "motivo": "falta «vad var och en kan»"
-        },
-        {
-          "es": "Cómo usar DeepSeek en su web oficial, paso a paso",
-          "ahora": "Så använder du DeepSeek på den officiella webbplatsen",
-          "propuesta": "Så använder du DeepSeek på den officiella webbplatsen, steg för steg",
-          "motivo": "falta «paso a paso»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 25,
-    "entrada": 40179,
-    "salida": 5306
+    "llamadas": 0,
+    "entrada": 0,
+    "salida": 0
   },
-  "gasto_dolares": 0.009,
-  "avisos": [
-    "Italiano: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1082 (line 1 column 1083)"
-  ]
+  "gasto_dolares": 0,
+  "avisos": []
 }
