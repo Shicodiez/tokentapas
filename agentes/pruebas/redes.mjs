@@ -8,6 +8,7 @@ import { CANAL, comprobar as comprobarYT } from '../redes/lib/youtube.mjs';
 import { comprobar as comprobarIG } from '../redes/lib/instagram.mjs';
 import { contarLetras as contarTH, comprobar as comprobarTH } from '../redes/lib/threads.mjs';
 import { comprobar as comprobarPI } from '../redes/lib/pinterest.mjs';
+import { comprobar as comprobarTT } from '../redes/lib/tiktok.mjs';
 import { renovar } from '../redes/renovar.mjs';
 import { ejecutar } from '../redes/index.mjs';
 
@@ -22,7 +23,7 @@ async function prueba(nombre, fn) {
 const VIDEO = {
   id: 'b', aprobado: true, archivo: 'https://raw.githubusercontent.com/Shicodiez/tokentapas/videos/b.mp4',
   ancho: 1080, alto: 1920, alt: 'Un camarero', idioma: 'es', 
-  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' }, instagram: 'Texto IG #IA', threads: { texto: 'Texto TH', tema: 'IA' }, pinterest: { titulo: 'El Pin', descripcion: 'Más tapas', enlace: 'https://tokentapas.com/trucos/' } },
+  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' }, instagram: 'Texto IG #IA', threads: { texto: 'Texto TH', tema: 'IA' }, pinterest: { titulo: 'El Pin', descripcion: 'Más tapas', enlace: 'https://tokentapas.com/trucos/' }, tiktok: 'Texto TT #IA' },
 };
 
 async function montar(orden, { videos = [VIDEO], parada = false, activas = ['bluesky'] } = {}) {
@@ -300,7 +301,7 @@ await prueba('Límites de texto, y los del vídeo B preparado', async () => {
   assert.equal(contarTH('ñ🍢'), 5);
   assert.equal(comprobarTH({ textos: { threads: { texto: 'a'.repeat(501), tema: 'a.b' } }, alt: 'x' }).length, 2);
   for (const v of JSON.parse(await readFile(new URL('../redes/videos.json', import.meta.url), 'utf8'))) {
-    assert.deepEqual([...comprobar(v), ...comprobarYT(v), ...comprobarIG(v), ...comprobarTH(v), ...comprobarPI(v)], []);
+    assert.deepEqual([...comprobar(v), ...comprobarYT(v), ...comprobarIG(v), ...comprobarTH(v), ...comprobarPI(v), ...comprobarTT(v)], []);
   }
 });
 const claves = { ...META, REDES_LLAVERO: 'llavero' };
@@ -412,5 +413,83 @@ await prueba('Renovar Pinterest: si falla, es otra cuenta o faltan permisos, avi
     assert.equal(p.visto.orden.length, n);
     assert.ok(!/clave-|refresco|codigo-|secreto-/.test(await clavesDe(raiz)));
   }
+});
+// --- TikTok, a través de Buffer ---
+function bufferFalso({ nombre = 'tokentapas', canal = {}, posts = [], medio = 'ready', final = 'sent', rechazo = null } = {}) {
+  const visto = { subidas: [], creados: [] };
+  let vueltas = 0;
+  const json = (d, status = 200) => new Response(JSON.stringify(d), { status });
+  const pedir = async (u, o = {}) => {
+    const url = new URL(u);
+    if (url.host === 'raw.githubusercontent.com') return new Response(Buffer.from('video'));
+    if (o.headers.Authorization !== 'Bearer clave-tt') return json({ errors: [{ message: `no vale ${o.headers.Authorization}` }] }, 401);
+    if (url.host === 'uploads.buffer.com') {
+      visto.subidas.push(o.headers);
+      return json({ id: 'm1', type: 'video', status: 'processing' }, 201);
+    }
+    assert.equal(url.href, 'https://api.buffer.com/');
+    const { query, variables: { i } = {} } = JSON.parse(o.body);
+    if (/account \{/.test(query)) return json({ data: { account: { organizations: [{ id: 'o1' }] } } });
+    if (/channels\(/.test(query)) return json({ data: { channels: [{ id: 'x', service: 'youtube', name: 'tokentapas' }, { id: 'c1', service: 'tiktok', name: nombre, ...canal }] } });
+    if (/posts\(/.test(query)) { assert.deepEqual(i.filter.channelIds, ['c1']); return json({ data: { posts: { edges: posts.map((node) => ({ node })) } } }); }
+    if (/assets\(/.test(query)) return json({ data: { assets: { edges: [{ node: { id: 'm1', status: ++vueltas < 2 ? 'processing' : medio } }] } } });
+    if (/createPost\(/.test(query)) {
+      if (rechazo) return json({ data: { createPost: { message: rechazo } } });
+      visto.creados.push(i);
+      return json({ data: { createPost: { post: { id: 'p1', status: 'sending', externalLink: null } } } });
+    }
+    if (/post\(/.test(query)) return json({ data: { post: { id: 'p1', status: final, externalLink: final === 'sent' ? 'https://www.tiktok.com/@tokentapas/video/9' : null, error: final === 'error' ? { message: 'no vale clave-tt' } : null } } });
+    return json({}, 404);
+  };
+  return { pedir, visto };
+}
+const lanzarTT = (raiz, b, clave = 'clave-tt') => ejecutar({ raiz, claves: { BUFFER_API_KEY: clave }, pedir: b.pedir, opciones: { espera: 0, intentos: 3 } });
+const SOLO_TT = { activas: ['tiktok'] };
+
+await prueba('TikTok: probar no sube ni publica; ensayar sube a Buffer y no publica', async () => {
+  const b = bufferFalso();
+  const r = await lanzarTT(await montar({ accion: 'probar', red: 'tiktok' }), b);
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.equal(b.visto.subidas.length + b.visto.creados.length, 0);
+  const e = await lanzarTT(await montar({ accion: 'ensayar', video: 'b' }, SOLO_TT), b);
+  assert.equal(e.estado, 'ok', e.resumen);
+  assert.equal(b.visto.subidas[0]['Upload-Length'], '5');
+  assert.equal(b.visto.subidas[0]['Upload-Metadata'], `filename ${Buffer.from('b.mp4').toString('base64')},organizationId ${Buffer.from('o1').toString('base64')}`);
+  assert.equal(b.visto.creados.length, 0);
+});
+await prueba('TikTok: publica al momento, con la marca de IA, apunta el enlace y no repite', async () => {
+  const b = bufferFalso(); const raiz = await montar(PUBLICAR, SOLO_TT);
+  const r = await lanzarTT(raiz, b);
+  assert.equal(r.estado, 'ok', r.resumen);
+  const [p] = b.visto.creados;
+  assert.equal(p.mode, 'shareNow'); assert.equal(p.schedulingType, 'automatic'); assert.equal(p.text, 'Texto TT #IA');
+  assert.deepEqual(p.assets, [{ video: { id: 'm1' } }]); assert.deepEqual(p.metadata, { tiktok: { isAiGenerated: true } });
+  assert.equal((await registroDe(raiz)).publicados[0].enlace, 'https://www.tiktok.com/@tokentapas/video/9');
+  const q = bufferFalso({ posts: [{ id: 'p0', text: 'Texto TT  #IA', status: 'sent', externalLink: 'https://t/1' }] });
+  assert.match((await lanzarTT(await montar(PUBLICAR, SOLO_TT), q)).resumen, /ya estaba/);
+  assert.equal(q.visto.creados.length + q.visto.subidas.length, 0);
+});
+await prueba('TikTok: otra cuenta, desconectada, vídeo rechazado o fallo al salir: no lo da por publicado ni enseña la clave', async () => {
+  for (const c of [{ nombre: 'otra' }, { canal: { isDisconnected: true } }, { canal: { isQueuePaused: true } }, { medio: 'failed' }, { rechazo: 'límite' }, { final: 'error' }]) {
+    const b = bufferFalso(c); const raiz = await montar(PUBLICAR, SOLO_TT);
+    assert.equal((await lanzarTT(raiz, b)).estado, 'error', JSON.stringify(c));
+    const reg = await registroDe(raiz);
+    assert.equal(reg.publicados.length, 0); assert.ok(!JSON.stringify(reg).includes('clave-tt'));
+  }
+  const raiz = await montar({ accion: 'probar', red: 'tiktok' });
+  assert.equal((await lanzarTT(raiz, bufferFalso(), 'clave-mala')).estado, 'error');
+  assert.ok(!JSON.stringify(await registroDe(raiz)).includes('clave-mala'));
+});
+await prueba('TikTok: si Buffer no confirma a tiempo, se avisa; y los límites de texto', async () => {
+  assert.match((await lanzarTT(await montar(PUBLICAR, SOLO_TT), bufferFalso({ final: 'sending' }))).resumen, /OJO/);
+  assert.equal(comprobarTT({ textos: { tiktok: `${'a'.repeat(2201)} #a #b #c #d #e #f` } }).length, 2);
+});
+await prueba('Renovar no borra la fecha de la clave de TikTok, que se cambia a mano', async () => {
+  const m = metaFalso(); const raiz = await montar({});
+  await mkdir(path.join(raiz, 'agentes/registro'), { recursive: true });
+  const ficha = { estado: 'ok', a_mano: true, caduca: '2027-12-16' };
+  await writeFile(path.join(raiz, 'agentes/registro/redes-claves.json'), JSON.stringify({ claves: { tiktok: ficha } }));
+  await renovar({ raiz, claves, ...m });
+  assert.deepEqual(JSON.parse(await clavesDe(raiz)).claves.tiktok, ficha);
 });
 if (fallos) process.exit(1);

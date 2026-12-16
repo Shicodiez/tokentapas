@@ -414,9 +414,16 @@ async function main() {
     avisos.push(aviso('ojo', `Despensero: la pasada ha fallado (${motivo}).`, 'despensero', 'fallo'));
   }
 
-  // Claves de Threads (60 días) y Pinterest (30 días): se renuevan cada lunes.
+  // Claves de Threads (60 días) y Pinterest (30 días): se renuevan cada lunes. La de TikTok (Buffer) dura un año y la cambia Sergio a mano.
   const clavesRedes = await leerJson(path.join(DIR_REGISTRO, 'redes-claves.json'), null);
   for (const [red, c] of Object.entries(clavesRedes?.claves ?? {})) {
+    if (c?.a_mano) {
+      const quedan = diasEntre(hoy, c.caduca);
+      if (quedan === null || quedan <= 14) {
+        avisos.push(aviso(quedan === null || quedan <= 3 ? 'urgente' : 'ojo', `La clave de ${red} caduca el ${c.caduca ?? '(sin fecha)'} y hay que cambiarla a mano: sin ella no se publica. Pídele a Claude los pasos (secreto ${c.secreto}).`, 'redes', 'clave'));
+      }
+      continue;
+    }
     const dias = diasEntre(c?.renovada ?? c?.desde, hoy);
     if (c?.estado === 'error' || dias === null || dias > 20) {
       avisos.push(aviso('urgente', `La clave de ${red} no se está renovando (${c?.motivo ?? `lleva ${dias} días`}). Caduca: ${c?.caduca ?? 'sin saber'}.`, 'redes', 'clave'));

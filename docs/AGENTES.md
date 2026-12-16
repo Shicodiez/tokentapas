@@ -63,11 +63,11 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.
 
 ## Redes (16 dic 2026, de Claude)
-- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram, Threads y Pinterest (`tokentapas`). **Pinterest no está en `activas.json`:** con el acceso «Trial» lo publicado solo lo ve la propia cuenta; se activa cuando den «Standard».
+- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram, Threads, Pinterest y TikTok (`tokentapas`; TikTok a través de Buffer). **Pinterest no está en `activas.json`:** con el acceso «Trial» lo publicado solo lo ve la propia cuenta; se activa cuando den «Standard».
 - Qué hacer lo dice `agentes/redes/orden.json`; al subir ese archivo a `main` arranca el workflow `redes.yml`:
   - `{ "accion": "ninguna" }`: nada.
   - `{ "accion": "probar", "red": "youtube" }`: entra y comprueba el permiso. No publica. Sin `red`, prueba todas las activas.
-  - `{ "accion": "ensayar", "video": "<id>" }`: lo comprueba todo y deja que Instagram, Threads y Pinterest preparen el vídeo. No publica.
+  - `{ "accion": "ensayar", "video": "<id>" }`: lo comprueba todo y deja que Instagram, Threads, Pinterest y TikTok (Buffer) preparen el vídeo. No publica.
   - `{ "accion": "publicar", "video": "<id>" }`: publica ese vídeo de `videos.json`, solo si tiene `"aprobado": true`.
 - Antes de publicar en ninguna comprueba que todas están listas. Si una falla a mitad, se repite la misma orden y solo se completa la que falta.
 - No repite: mira su registro (`agentes/registro/redes.json`) y lo último publicado en cada cuenta.
@@ -78,6 +78,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
   - Instagram: `INSTAGRAM_TOKEN`, con los permisos `instagram_basic` e `instagram_content_publish`. Sale de «API setup with Unified login» (app «TokenTapas Redes», porfolio TokenTapas) y no caduca. Deja de valer si la cuenta cambia de porfolio o se quita la app.
   - Threads: `THREADS_TOKEN` (permisos `threads_basic` y `threads_content_publish`) y `THREADS_APP_SECRET`, por si la clave sale de las que duran 1 hora. El perfil tiene que ser público: si no, el permiso caduca a los 90 días.
   - Pinterest (app «TokenTapas Redes», 1656675): `PINTEREST_APP_SECRET` y, para entrar la primera vez, `PINTEREST_CODE` (el código que sale al autorizar la app; dirección de vuelta `https://tokentapas.com/`). Con eso, `redes-claves.yml` saca y guarda solo `PINTEREST_TOKEN` (publicar, 30 días) y `PINTEREST_REFRESH_TOKEN` (renovar, 60 días). Publica en el tablero «Trucos de IA».
+  - TikTok: `BUFFER_API_KEY`, la clave de Buffer (plan sin coste, cuenta tokentapas@gmail.com). TikTok no aprueba apps hechas solo para publicar en la cuenta propia, y sin aprobar todo queda privado; por eso va por Buffer. **Caduca el 16 dic 2027 y se cambia a mano:** clave nueva en `https://publish.buffer.com/settings/api`, guardarla en ese secreto y poner la fecha nueva en `agentes/registro/redes-claves.json` (`claves.tiktok`). El Vigilante avisa 14 días antes. Si Buffer pierde el permiso de TikTok, se vuelve a conectar en Buffer, sin tocar la clave.
   - `REDES_LLAVERO`: permiso de GitHub que solo lee y escribe los secretos de este repositorio. Sirve para guardar las claves renovadas.
 - **Renovación:** la clave de Threads dura 60 días y la de Pinterest, 30. `redes-claves.yml` las renueva cada lunes (`agentes/redes/renovar.mjs`) y apunta solo las fechas en `agentes/registro/redes-claves.json`. Si falla o pasan 20 días sin renovar, el Vigilante avisa como urgente. Sigue funcionando con el freno echado, para no perder la clave.
 - El publicador respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.

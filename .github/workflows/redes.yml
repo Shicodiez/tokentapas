@@ -39,6 +39,7 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: node agentes/redes/index.mjs | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
 

@@ -209,6 +209,19 @@ try {
     assert.equal(segundo.avisos.some((a) => /comprobados con más de 60 días/.test(a.texto)), false, JSON.stringify(segundo.avisos));
     assert.ok(fs.existsSync(path.join(raiz, 'agentes/vigilante/estado/avisos.json')));
   });
+
+  await prueba('Vigilante: la clave de TikTok (a mano) avisa 14 días antes de caducar, y urge en los 3 últimos', async () => {
+    for (const [quedan, nivel] of [[200, null], [15, null], [14, 'ojo'], [3, 'urgente'], [-1, 'urgente']]) {
+      const raiz = prepararRaiz(`clave${quedan}`);
+      temporales.push(raiz);
+      escribirJson(path.join(raiz, 'agentes/registro/redes-claves.json'), {
+        claves: { tiktok: { estado: 'ok', a_mano: true, secreto: 'BUFFER_API_KEY', puesta: '2025-12-16', caduca: restarDias(HOY, -quedan) } },
+      });
+      const a = correrVigilante(raiz).avisos.find((x) => /clave de tiktok/.test(x.texto));
+      assert.equal(a?.nivel ?? null, nivel, `${quedan} días: ${a?.texto}`);
+      if (a) assert.match(a.texto, /BUFFER_API_KEY/);
+    }
+  });
 } finally {
   for (const raiz of temporales) {
     try {
