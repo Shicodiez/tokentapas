@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-16T12:18",
+  "fecha": "2026-12-16T12:19",
   "fecha_dia": "2026-12-16",
-  "estado": "ok",
-  "resumen": "195 textos revisados y dados por buenos, 11 correcciones; quedan 0 sin sello.",
-  "segundos": 38,
+  "estado": "ojo",
+  "resumen": "129 textos revisados y dados por buenos, 2 correcciones; quedan 1 sin sello.",
+  "segundos": 29,
   "idiomas": {
     "en": {
       "nombre": "English",
@@ -85,34 +85,21 @@
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2128,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Om altijd bij te blijven gebruikt TokenTapas automatische programma’s, sommige met kunstmatige intelligentie. Elke dag halen ze de openbare gegevens op van de genoemde bronnen, via de kanalen die die bronnen daarvoor bie",
-          "ahora": "Om altijd bij te blijven gebruikt TokenTapas automatische programma’s, sommige met kunstmatige intelligentie. Elke dag halen ze de openbare gegevens op van de genoemde bronnen, via de kanalen die die bronnen daarvoor bie",
-          "motivo": "«el profiel» es het profiel; concordancia «samenvattingen van elk profiel»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 2128,
-      "por_revisar": 7,
-      "sellados": 7,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Poproś o „bez spoilerów”, jeśli oglądanie jeszcze trwa.",
-          "ahora": "Poproś o „bez spoilerów”, jeśli jeszcze nie obejrzano do końca.",
-          "motivo": "«si no la has terminado» se refiere a la serie; «si oglądanie jeszcze trwa» cambia el sentido"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
@@ -120,80 +107,48 @@
     "ro": {
       "nombre": "Română",
       "en_uso": 2128,
-      "por_revisar": 96,
-      "sellados": 96,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Dacă îi ceri AI-ului același lucru iar și iar, învață-l o singură dată. Asta e un asistent pe măsură: GPTs, Gems, skills, agenți… Fiecare casă îi pune un nume, iar în {n1} aproape toate ajung la același: <1>skills</1>.",
-          "ahora": "Dacă îi ceri AI-ului același lucru iar și iar, arată-i-l o singură dată. Asta e un asistent pe măsură: GPTs, Gems, skills, agenți… Fiecare casă îi pune un nume, iar în {n1} aproape toate ajung la același: <1>skills</1>.",
-          "motivo": "«AI-ului» no se usa; y «învață-l» cambia el sentido (es enseñárselo a la IA)"
-        },
-        {
-          "antes": "<1>Nu-l face mai deștept.</1> Îți economisește explicații, dar poate greși la fel. Verifică ce e important.",
-          "ahora": "<1>Nu o face mai deșteaptă.</1> Îți economisește explicații, dar poate greși la fel. Verifică ce e important.",
-          "motivo": "«Nu-l» remite a AI (femenino) y «deștept» en masculino"
-        },
-        {
-          "antes": "gemini.google.com → „Personalizare” în bara laterală → „Skills” → „Creează”: cu ajutorul lui Gemini, manual sau încărcând un SKILL.md. Ca s-o folosești, scrie „/” și numele ei în chat; Gemini o folosește și singură când ",
-          "ahora": "gemini.google.com → „Personalizare” în bara laterală → „Skills” → „Creează”: cu ajutorul lui Gemini, manual sau încărcând un SKILL.md. Ca s-o folosești, scrie „/” și numele ei în chat; Gemini o folosește și singură când ",
-          "motivo": "«când vine la rând» no es «cuando viene a cuento»"
-        },
-        {
-          "antes": "Sunt vești despre „agenți personalizați” cu nume și instrucțiuni proprii, dar n-am găsit în ajutorul lor oficial cum funcționează. Skills din documentația lor oficială sunt pentru Grok Build, un instrument pentru program",
-          "ahora": "Sunt vești despre „agenți personalizați” cu nume și instrucțiuni proprii, dar n-am găsit în ajutorul lor oficial cum funcționează. Skills-urile din documentația lor oficială sunt pentru Grok Build, un instrument pentru p",
-          "motivo": "falta «le» y concordancia «Skills din»"
-        },
-        {
-          "antes": "Cu AI Studio se puteau crea personaje AI. Meta a anunțat pe {d1} că nu mai se pot crea personaje noi și nici edita cele existente. Cele care există deja funcționează în continuare.",
-          "ahora": "Cu AI Studio se puteau crea personaje de AI. Meta a anunțat pe {d1} că nu mai se pot crea personaje noi și nici edita cele existente. Cele care există deja funcționează în continuare.",
-          "motivo": "«personaje AI» y concordancia «Cele care»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 8,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 1998,
-      "por_revisar": 64,
-      "sellados": 64,
-      "corregidos": 4,
+      "en_uso": 2128,
+      "por_revisar": 130,
+      "sellados": 129,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Copyright (c) {n1} models.dev. MIT-licens: det är tillåtet att använda, kopiera och ändra dessa data så länge denna notice behålls; de tillhandahålls ”i befintligt skick”, utan garantier.",
-          "ahora": "Copyright (c) {n1} models.dev. MIT-licens: det är tillåtet att använda, kopiera och ändra dessa data så länge denna upplysning behålls; de tillhandahålls ”i befintligt skick”, utan garantier.",
-          "motivo": "«notice» en inglés"
+          "antes": "I Grok Bot: Ajustes → Computer → stäng av ”Execution on this computer”.",
+          "ahora": "I Grok Bot: Inställningar → Computer → stäng av ”Execution on this computer”.",
+          "motivo": "«Ajustes» está en español"
         },
         {
-          "antes": "Du kan använda ”Undo” och ”Redo” medan du redigerar.",
-          "ahora": "Du kan använda ”Ångra” (Undo) och ”Gör om” (Redo) medan du redigerar.",
-          "motivo": "faltan los nombres en sueco de los botones"
-        },
-        {
-          "antes": "Datan från dessa källor är <1>anpassad</1>: vi översätter den, grupperar den efter uppgifter (”Vilken AI ska jag använda för…?”), behåller det bästa modellen från varje företag och sammanfattar den med enkla ord. Ingen a",
-          "ahora": "Datan från dessa källor är <1>anpassad</1>: vi översätter den, grupperar den efter uppgifter (”Vilken AI ska jag använda för…?”), behåller den bästa modellen från varje företag och sammanfattar den med enkla ord. Ingen a",
-          "motivo": "«det bästa modellen» incorrecto; debe ser «den bästa modellen»"
-        },
-        {
-          "antes": "Så gör du: redigera ett foto med Geminis redigerare: sudda, byt stil eller beskär",
-          "ahora": "Så gör du: redigera ett foto i Gemini-redigeraren: sudda, byt stil eller beskär",
-          "motivo": "«Geminis redigerare» suena raro; mejor «Gemini-redigeraren»"
+          "antes": "Ja, med ”automatisk surfning” i Chrome. Men än så länge når det inte överallt: bara på vissa platser, för personer över {n1}, med datorn på engelska och inte på alla konton. I Mac-appen sorterar ”Gemini Spark” mapparna s",
+          "ahora": "Ja, med ”automatisk surfning” i Chrome. Men än så länge når det inte överallt: bara på vissa platser, för personer över {n1} år, med datorn inställd på engelska och inte på alla konton. I Mac-appen sorterar ”Gemini Spark",
+          "motivo": "«för personer över {n1}» falta «år»; «än så länge når det inte överallt» aceptable, pero «med datorn på engelska» → «med datorn inställd på engelska»"
         }
       ],
       "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 4,
-      "quedan": 0
+      "sin_sello": [
+        {
+          "es": "No para el chat. Lo que hay es «DeepSeek Harness», en vista previa, para Mac (con chip de Apple) y Windows de {n1} bits:",
+          "tr": "Inte för chatten. Det som finns är ”DeepSeek Harness”, i förhandsversion, för Mac (med Apple-chip) och Windows {n1} bita"
+        }
+      ],
+      "rechazadas": 8,
+      "quedan": 1
     }
   },
   "uso": {
-    "llamadas": 30,
-    "entrada": 42919,
-    "salida": 3528
+    "llamadas": 16,
+    "entrada": 25799,
+    "salida": 2045
   },
-  "gasto_dolares": 0.009,
+  "gasto_dolares": 0.005,
   "avisos": []
 }
