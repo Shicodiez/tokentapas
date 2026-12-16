@@ -1,113 +1,67 @@
 {
-  "fecha": "2026-12-16T12:12",
+  "fecha": "2026-12-16T12:17",
   "fecha_dia": "2026-12-16",
   "estado": "ojo",
-  "resumen": "4205 textos traducidos en 11 idiomas; quedan 8.",
-  "segundos": 188,
+  "resumen": "3 textos traducidos en 11 idiomas; quedan 2.",
+  "segundos": 33,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 1,
-      "hechas": 1,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
+      "faltaban": 0,
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "faltaban": 0,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "faltaban": 0,
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
       "faltaban": 1,
       "hechas": 1,
       "corregidas": 0,
       "rechazadas": [],
       "quedan": 0
     },
-    "nl": {
-      "nombre": "Nederlands",
-      "faltaban": 3,
-      "hechas": 2,
-      "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Ahora mismo TokenTapas no tiene enlaces de afiliado ni publicidad. Si algún día los tiene, los enlaces de afiliado se ma",
-          "fallo": "quedan palabras en español: los"
-        }
-      ],
-      "quedan": 1
-    },
-    "pl": {
-      "nombre": "Polski",
-      "faltaban": 15,
-      "hechas": 14,
-      "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
-          "fallo": "quedan palabras en español: del"
-        }
-      ],
-      "quedan": 1
-    },
-    "ro": {
-      "nombre": "Română",
-      "faltaban": 2094,
-      "hechas": 2092,
-      "corregidas": 15,
-      "rechazadas": [
-        {
-          "es": "gemini.google.com → «Personalizar» en la barra lateral → «Skills» → «Crear»: con ayuda de Gemini, a mano o subiendo un S",
-          "fallo": "el botón o texto «Personalizar» se ha quedado en español: ponlo en el idioma de destino"
-        },
-        {
-          "es": "Esta novedad se suma a la línea de Gemini de conectar más aplicaciones para que le pases tus tareas, anunciada el {n1} d",
-          "fallo": "las marcas <1>, {n1}… no coinciden con el original, o hay un < o > de más"
-        }
-      ],
-      "quedan": 2
-    },
     "sv": {
       "nombre": "Svenska",
-      "faltaban": 2094,
-      "hechas": 2090,
+      "faltaban": 4,
+      "hechas": 2,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -115,28 +69,18 @@
           "fallo": "quedan palabras en español: con"
         },
         {
-          "es": "Epoch AI (epoch.ai/data), CC BY {n1}. Parte de sus datos vienen de otros proyectos y mantienen su propia licencia.",
-          "fallo": "quedan palabras en español: del, sin"
-        },
-        {
           "es": "Para estar siempre al día, TokenTapas usa programas automáticos, algunos con inteligencia artificial. Cada día descargan",
-          "fallo": "quedan palabras en español: del, sin"
-        },
-        {
-          "es": "Gemini te deja abrir una imagen en su editor y retocarla sin salir de la app: describes el cambio, aplicas otro estilo, ",
-          "fallo": "quedan palabras en español: sin, del"
+          "fallo": "quedan palabras en español: del"
         }
       ],
-      "quedan": 4
+      "quedan": 2
     }
   },
   "uso": {
-    "llamadas": 380,
-    "entrada": 825388,
-    "salida": 293121
+    "llamadas": 10,
+    "entrada": 13546,
+    "salida": 2612
   },
-  "gasto_dolares": 0.3,
-  "avisos": [
-    "Română: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2586 (line 1 column 2587)"
-  ]
+  "gasto_dolares": 0.004,
+  "avisos": []
 }
