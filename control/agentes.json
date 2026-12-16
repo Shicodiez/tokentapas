@@ -746,40 +746,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-16T06:18",
-    "proxima": "2026-12-16T07:00",
-    "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+    "ultima": "2026-12-16T19:14",
+    "proxima": "2026-12-17T07:00",
+    "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Por temática: rechazado. Trucos de la gente: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-10T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «Un mercado de apuestas donde predices dónde cae una pelota».",
-        "slug": null,
-        "tipo": "montajes",
-        "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50667726",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-10T13:10",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado el complemento: segunda opinión: La ficha inventa telemetría y una variable AGENT_FLOW_TELEMETRY que no aparecen en el README.",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/patoles/agent-flow",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-10T13:10",
-        "nivel": "info",
-        "texto": "Revisor: aprobada en parte la propuesta de «Por temática» (3 herramientas aprobadas y 10 rechazadas). Lo rechazado se queda como estaba.",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
       {
         "fecha": "2026-12-11T06:13",
         "nivel": "info",
@@ -1048,6 +1018,36 @@
         "tipo": "complementos",
         "confirmado": true,
         "fuente": "https://github.com/lidge-jun/opencodex",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T19:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «El uso de IA en empresas se duplica y crece la brecha entre compañías».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/enterprise-ai-in-2027",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T19:14",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazada la propuesta de «Por temática»: remove.bg: falta la cita literal de qué hace la herramienta; lumalabs.ai: falta la cita literal de qué hace la herramienta",
+        "slug": null,
+        "tipo": "tematicas",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T19:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Generador de dominios cortos».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
         "cita": null
       }
     ]
