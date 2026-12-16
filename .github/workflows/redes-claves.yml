@@ -1,6 +1,6 @@
 name: Redes, claves
 
-# La clave de Threads caduca a los 60 días: se renueva sola cada lunes. (La de Instagram no caduca.)
+# La clave de Threads caduca a los 60 días y la de Pinterest a los 30: se renuevan solas cada lunes. (La de Instagram no caduca.)
 on:
   workflow_dispatch:
   schedule:
@@ -38,6 +38,9 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_CODE: ${{ secrets.PINTEREST_CODE }}
           REDES_LLAVERO: ${{ secrets.REDES_LLAVERO }}
         run: node agentes/redes/renovar.mjs | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash

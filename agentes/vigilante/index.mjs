@@ -414,7 +414,7 @@ async function main() {
     avisos.push(aviso('ojo', `Despensero: la pasada ha fallado (${motivo}).`, 'despensero', 'fallo'));
   }
 
-  // Clave de Threads (16 dic 2026): dura 60 días y se renueva cada lunes.
+  // Claves de Threads (60 días) y Pinterest (30 días): se renuevan cada lunes.
   const clavesRedes = await leerJson(path.join(DIR_REGISTRO, 'redes-claves.json'), null);
   for (const [red, c] of Object.entries(clavesRedes?.claves ?? {})) {
     const dias = diasEntre(c?.renovada ?? c?.desde, hoy);

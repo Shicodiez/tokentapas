@@ -7,6 +7,7 @@ import { facetas, contarLetras, comprobar } from '../redes/lib/bluesky.mjs';
 import { CANAL, comprobar as comprobarYT } from '../redes/lib/youtube.mjs';
 import { comprobar as comprobarIG } from '../redes/lib/instagram.mjs';
 import { contarLetras as contarTH, comprobar as comprobarTH } from '../redes/lib/threads.mjs';
+import { comprobar as comprobarPI } from '../redes/lib/pinterest.mjs';
 import { renovar } from '../redes/renovar.mjs';
 import { ejecutar } from '../redes/index.mjs';
 
@@ -21,7 +22,7 @@ async function prueba(nombre, fn) {
 const VIDEO = {
   id: 'b', aprobado: true, archivo: 'https://raw.githubusercontent.com/Shicodiez/tokentapas/videos/b.mp4',
   ancho: 1080, alto: 1920, alt: 'Un camarero', idioma: 'es', 
-  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' }, instagram: 'Texto IG #IA', threads: { texto: 'Texto TH', tema: 'IA' } },
+  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' }, instagram: 'Texto IG #IA', threads: { texto: 'Texto TH', tema: 'IA' }, pinterest: { titulo: 'El Pin', descripcion: 'Más tapas', enlace: 'https://tokentapas.com/trucos/' } },
 };
 
 async function montar(orden, { videos = [VIDEO], parada = false, activas = ['bluesky'] } = {}) {
@@ -299,7 +300,7 @@ await prueba('Límites de texto, y los del vídeo B preparado', async () => {
   assert.equal(contarTH('ñ🍢'), 5);
   assert.equal(comprobarTH({ textos: { threads: { texto: 'a'.repeat(501), tema: 'a.b' } }, alt: 'x' }).length, 2);
   for (const v of JSON.parse(await readFile(new URL('../redes/videos.json', import.meta.url), 'utf8'))) {
-    assert.deepEqual([...comprobar(v), ...comprobarYT(v), ...comprobarIG(v), ...comprobarTH(v)], []);
+    assert.deepEqual([...comprobar(v), ...comprobarYT(v), ...comprobarIG(v), ...comprobarTH(v), ...comprobarPI(v)], []);
   }
 });
 const claves = { ...META, REDES_LLAVERO: 'llavero' };
@@ -328,5 +329,88 @@ await prueba('Renovar: sin permiso para guardar no pide ninguna clave nueva', as
   assert.equal((await renovar({ raiz: await montar({}), claves: META, ...m })).estado, 'error');
   assert.equal(m.visto.url.length, 0);
   assert.equal((await renovar({ raiz: await montar({}), claves: {}, ...m })).estado, 'ok');
+});
+
+// --- Pinterest ---
+function pinterestFalso({ usuario = 'tokentapas', tablero = 'Trucos de IA', estado = 'succeeded', pines = [], vale = true, codigoVale = true, scope } = {}) {
+  const visto = { pines: [], subidas: [], llamadas: [], guardadas: {}, orden: [] };
+  let vueltas = 0;
+  const json = (d, status = 200) => new Response(JSON.stringify(d), { status });
+  const pedir = async (u, o = {}) => {
+    const url = new URL(u); const c = url.pathname.replace('/v5/', '');
+    visto.llamadas.push(`${o.method ?? 'GET'} ${c}`);
+    if (url.host === 'raw.githubusercontent.com') return new Response(Buffer.from('video'));
+    if (url.host === 'subida.ejemplo') { assert.ok(!o.headers); visto.subidas.push([...o.body.keys()]); return new Response(null, { status: 204 }); }
+    if (c === 'oauth/token') {
+      assert.equal(Buffer.from(o.headers.Authorization.slice(6), 'base64').toString(), '1656675:secreto-pi');
+      const b = Object.fromEntries(new URLSearchParams(o.body));
+      if (b.grant_type === 'refresh_token' ? !vale : !codigoVale) return json({ code: 283, message: `no vale ${b.refresh_token ?? b.code} secreto-pi` }, 400);
+      return json({ access_token: 'clave-pi', refresh_token: 'nueva-refresco', expires_in: 2592000, scope: scope ?? 'user_accounts:read boards:read boards:write pins:read pins:write' });
+    }
+    assert.equal(o.headers.Authorization, 'Bearer clave-pi');
+    if (c === 'user_account') return json({ username: usuario });
+    if (c === 'boards') return url.searchParams.get('bookmark') ? json({ items: [{ id: '7', name: tablero, privacy: 'PUBLIC' }], bookmark: null }) : json({ items: [{ id: '6', name: 'Otro' }], bookmark: 'b2' });
+    if (c === 'boards/7/pins') return json({ items: pines, bookmark: null });
+    if (c === 'media') return json({ media_id: '55', upload_url: 'https://subida.ejemplo/', upload_parameters: { key: 'k', policy: 'p' } }, 201);
+    if (c === 'media/55') return json({ status: ++vueltas < 2 ? 'processing' : estado });
+    if (c === 'pins') { visto.pines.push(JSON.parse(o.body)); return json({ id: '88' }, 201); }
+    return json({ message: 'nada' }, 404);
+  };
+  return { pedir, visto, llavero: { sirve: () => true, guardar: (_, n, v) => { visto.guardadas[n] = v; visto.orden.push(n); return true; } } };
+}
+const lanzarPI = (raiz, p) => ejecutar({ raiz, claves: { PINTEREST_TOKEN: 'clave-pi' }, pedir: p.pedir, opciones: { espera: 0, intentos: 5 } });
+const SOLO_PI = { activas: ['pinterest'] };
+
+await prueba('Pinterest: probar y ensayar no crean ningún Pin', async () => {
+  const p = pinterestFalso();
+  const r = await lanzarPI(await montar({ accion: 'probar', red: 'pinterest' }), p);
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.ok(!p.visto.llamadas.some((l) => l.startsWith('POST')));
+  const e = await lanzarPI(await montar({ accion: 'ensayar', video: 'b' }, SOLO_PI), p);
+  assert.equal(e.estado, 'ok', e.resumen);
+  assert.deepEqual(p.visto.subidas, [['key', 'policy', 'file']]);
+  assert.equal(p.visto.pines.length, 0);
+});
+await prueba('Pinterest: publica en el tablero, con enlace, portada y marca de IA, y no repite', async () => {
+  const p = pinterestFalso(); const raiz = await montar(PUBLICAR, SOLO_PI);
+  const r = await lanzarPI(raiz, p);
+  assert.equal(r.estado, 'ok', r.resumen);
+  const [pin] = p.visto.pines;
+  assert.equal(pin.board_id, '7'); assert.equal(pin.link, 'https://tokentapas.com/trucos/'); assert.equal(pin.alt_text, VIDEO.alt);
+  assert.deepEqual(pin.media_source, { source_type: 'video_id', media_id: '55', cover_image_key_frame_time: 1 });
+  assert.deepEqual(pin.ai_disclosures, { values: ['AI_MODIFIED'] });
+  assert.equal((await registroDe(raiz)).publicados[0].enlace, 'https://www.pinterest.com/pin/88/');
+  const q = pinterestFalso({ pines: [{ id: '3', title: 'El Pin' }] });
+  assert.match((await lanzarPI(await montar(PUBLICAR, SOLO_PI), q)).resumen, /ya estaba/);
+  assert.equal(q.visto.pines.length + q.visto.subidas.length, 0);
+});
+await prueba('Pinterest: otra cuenta, sin tablero o vídeo fallido, no publica y no enseña la clave', async () => {
+  for (const c of [{ usuario: 'otra' }, { tablero: 'X' }, { estado: 'failed' }]) {
+    const p = pinterestFalso(c); const raiz = await montar(PUBLICAR, SOLO_PI);
+    assert.equal((await lanzarPI(raiz, p)).estado, 'error');
+    assert.equal(p.visto.pines.length, 0);
+    assert.ok(!JSON.stringify(await registroDe(raiz)).includes('clave-'));
+  }
+});
+const clavesPI = { REDES_LLAVERO: 'llavero', PINTEREST_APP_SECRET: 'secreto-pi' };
+await prueba('Renovar Pinterest: con el código la primera vez y con la clave de renovar después', async () => {
+  for (const extra of [{ PINTEREST_CODE: 'codigo-pi' }, { PINTEREST_REFRESH_TOKEN: 'vieja-refresco', PINTEREST_CODE: 'codigo-pi' }]) {
+    const p = pinterestFalso(); const raiz = await montar({});
+    const r = await renovar({ raiz, claves: { ...clavesPI, ...extra }, ...p });
+    assert.equal(r.estado, 'ok', r.resumen);
+    assert.deepEqual(p.visto.guardadas, { PINTEREST_REFRESH_TOKEN: 'nueva-refresco', PINTEREST_TOKEN: 'clave-pi' });
+    assert.equal(p.visto.orden[0], 'PINTEREST_REFRESH_TOKEN');
+    assert.ok(!/clave-|refresco|codigo-|secreto-/.test(await clavesDe(raiz)));
+  }
+});
+await prueba('Renovar Pinterest: si falla, es otra cuenta o faltan permisos, avisa sin enseñar claves', async () => {
+  const casos = [[{ vale: false, codigoVale: false }, 0], [{ usuario: 'otra' }, 0], [{ scope: 'pins:read' }, 2]];
+  for (const [c, n] of casos) {
+    const p = pinterestFalso(c); const raiz = await montar({});
+    const r = await renovar({ raiz, claves: { ...clavesPI, PINTEREST_CODE: 'codigo-pi' }, ...p });
+    assert.equal(r.estado, 'error');
+    assert.equal(p.visto.orden.length, n);
+    assert.ok(!/clave-|refresco|codigo-|secreto-/.test(await clavesDe(raiz)));
+  }
 });
 if (fallos) process.exit(1);

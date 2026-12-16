@@ -12,10 +12,11 @@ import { fileURLToPath } from 'node:url';
 import { existe, leerJson, escribirJson, fechaHoraMadrid } from '../comun/util.mjs';
 import * as bluesky from './lib/bluesky.mjs';
 import * as instagram from './lib/instagram.mjs';
+import * as pinterest from './lib/pinterest.mjs';
 import * as threads from './lib/threads.mjs';
 import * as youtube from './lib/youtube.mjs';
 
-const REDES = { bluesky, youtube, instagram, threads };
+const REDES = { bluesky, youtube, instagram, threads, pinterest };
 const ORIGEN_VIDEOS = 'https://raw.githubusercontent.com/Shicodiez/tokentapas/';
 
 async function bajarVideo(url, pedir) {
@@ -59,8 +60,8 @@ async function publicarVideo(v, activas, registro, contexto, opciones, ensayo) {
     if (fallos.length) throw new Error(fallos.join('; '));
     const sesion = await REDES[n].entrar(contexto);
     await REDES[n].probar(sesion);
-    // Instagram y Threads bajan y preparan el vídeo antes: si lo rechazan, no sale en ninguna.
-    return REDES[n].preparar ? REDES[n].preparar(sesion, v, opciones) : sesion;
+    // Instagram, Threads y Pinterest preparan el vídeo antes: si lo rechazan, no sale en ninguna.
+    return REDES[n].preparar ? REDES[n].preparar(sesion, { ...v, video }, opciones) : sesion;
   });
   if (previa.mal.length) throw new Error(`No se publica en ninguna red. ${previa.mal.join(' | ')}`);
 
