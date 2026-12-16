@@ -28,7 +28,7 @@ const COMUNES = { pt: /^(ver|abrir|todos|todas|conectores|bibliotecas|complement
 const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria escritorio cuidado clics conectores bibliotecas complementos siempre gente ojo hablemos privado seguir instrucciones cuece fondo modo'.split(' '));
 const SE_PARECEN = {
   en: 'el los las del con y clics', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio conectores bibliotecas complementos cuidado fondo modo gente privado', fr: 'las con tus entre y clics', de: 'los', it: 'una con del memoria fondo modo gente', id: 'las memoria', tr: 'el',
-  nl: 'el personas', ro: 'cu el una memoria con modo', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el personas', tl: 'y las los del',
+  nl: 'el personas', ro: 'cu el una memoria con modo', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el personas del sin', tl: 'y las los del',
 };
 function espanolColado(es, tr, codigo) {
   const limpio = (t) => marcasFuera(t).replace(/Agencia Española de Protección de Datos/g, ' ').replace(/[“"„«‹「『‘][^”"“»›」』’]{0,160}[”"“»›」』’]/g, ' ').replace(/[\w.+-]*[\w-]+\.[a-z]{2,}(?:\/\S*)?/gi, ' ');
