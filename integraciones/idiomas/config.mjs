@@ -12,7 +12,7 @@ export const SUELTOS = ['Idiomas', '¿Qué IA uso?', 'La carta', 'La escuela', '
 const ordinalEn = (n) => { const d = n % 100; return n + (d > 10 && d < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'); };
 const ORDINAL = {
   en: ordinalEn, es: (n) => `${n}.º`, pt: (n) => `${n}.º`, it: (n) => `${n}º`, fr: (n) => (n === 1 ? '1er' : `${n}e`), nl: (n) => `${n}e`,
-  de: (n) => `${n}.`, tr: (n) => `${n}.`, pl: (n) => `${n}.`, cs: (n) => `${n}.`, sv: (n) => `${n}:a`, ja: (n) => `${n}位`, ko: (n) => `${n}위`, zh: (n) => `第${n}`,
+  de: (n) => `${n}.`, tr: (n) => `${n}.`, pl: (n) => `${n}.`, cs: (n) => `${n}.`, sv: (n) => `${n}:${[1, 2].includes(n % 10) && ![11, 12].includes(n % 100) ? 'a' : 'e'}`, ro: (n) => `${n}`, ja: (n) => `${n}位`, ko: (n) => `${n}위`, zh: (n) => `第${n}`,
 };
 
 function formato(html) {

@@ -12,6 +12,7 @@ import {
 } from './comun.mjs';
 import { esTipoValido } from './ranking.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { paisMencionado } from '../../comun/paises.mjs';
 import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 import { repeticionInterna } from '../../comun/calidad.mjs';
 import { limpiarEncaje, validarComoEncaja } from '../../comun/encaje.mjs';
@@ -333,7 +334,8 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
 
   if (texto.length < 350) errores.push('el texto es demasiado corto para una novedad');
   if (texto.length > 9000) errores.push('el texto es demasiado largo');
-  if (/\bEspaña\b/i.test(completo)) errores.push('no se puede usar la palabra "España"');
+  const lugar = paisMencionado(completo);
+  if (lugar) errores.push(`nombra un lugar («${lugar}»); la web es para todo el planeta: no se nombra ningún país, región ni ciudad. Si algo solo está en algunos sitios, di «no llega a todas partes»`);
   if (/(?:https?:\/\/|www\.)/i.test(completo)) errores.push('el texto no puede llevar enlaces');
   if (/!\[|<img\b/i.test(completo)) errores.push('el texto no puede llevar imágenes');
   if (/^#\s+|^###+\s+/m.test(completo)) errores.push('el texto no puede llevar títulos de markdown');

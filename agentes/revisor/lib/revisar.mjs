@@ -13,6 +13,7 @@ import {
   normalizarTexto,
 } from './comun.mjs';
 import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { paisMencionado } from '../../comun/paises.mjs';
 import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 import { repeticionInterna } from '../../comun/calidad.mjs';
 import { limpiarEncaje, validarComoEncaja } from '../../comun/encaje.mjs';
@@ -581,6 +582,8 @@ export async function revisarFuentesYTexto({
   if (faltan.length > 0) {
     errores.push(`estas cifras del texto no están en las citas: ${faltan.slice(0, 8).join(', ')}`);
   }
+  const lugar = paisMencionado(formato.completo);
+  if (lugar) errores.push(`nombra un lugar («${lugar}»); en la web no se nombra ningún país, región ni ciudad`);
   const pagos = motivosDePago(formato.completo);
   if (pagos.length > 0) {
     errores.push(

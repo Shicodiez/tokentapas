@@ -13,6 +13,7 @@ import { preguntarDeepSeek } from '../explorador/lib/deepseek.mjs';
 import { escribirJson, existe, fechaHoraMadrid, hoyMadrid, leerJson } from '../vigilante/lib/comun.mjs';
 import { cargarIdiomas, cargarMemoria } from '../../integraciones/idiomas/config.mjs';
 import { tandas, revisarTraduccion, slugValido } from './lib/control.mjs';
+import { GRANDE, RESERVA, gastoDe, horaPunta, saldo } from './lib/gasto.mjs';
 
 const RAIZ = process.env.TOKENTAPAS_RAIZ ? path.resolve(process.env.TOKENTAPAS_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MINUTOS = Number(process.env.TRADUCTOR_MINUTOS || 45);
@@ -21,6 +22,9 @@ const fin = Date.now() + MINUTOS * 60000;
 const preguntar = process.env.TRADUCTOR_FALSO ? (await import(path.resolve(process.env.TRADUCTOR_FALSO))).default : preguntarDeepSeek;
 const uso = { llamadas: 0, entrada: 0, salida: 0 };
 const avisos = [];
+// Freno: tope por pasada y, al abrir un idioma, nunca por debajo de la reserva. Lo del día a día (céntimos) sí se traduce siempre.
+let tope = Number(process.env.TRADUCTOR_TOPE_DOLARES || 0.8);
+let disponible = null;
 
 async function ia(sistema, datos, maxTokens = 8000) {
   const r = await preguntar({ sistema, usuario: JSON.stringify(datos), maxTokens });
@@ -61,16 +65,21 @@ async function traducirIdioma(idioma, informe) {
   const todas = cargarMemoria(idioma.codigo, RAIZ);
   const faltan = await pendientes(idioma.codigo);
   informe.faltaban = faltan.length; informe.hechas = 0; informe.corregidas = 0; informe.rechazadas = [];
+  if (faltan.length > GRANDE) {
+    const motivo = horaPunta ? 'hora cara' : disponible !== null && disponible <= RESERVA ? 'saldo en la reserva' : null;
+    if (motivo) { informe.cortado = motivo; avisos.push(`${idioma.nombre}: se deja para otra pasada (${motivo}).`); return; }
+  }
   const r = reglas(idioma);
 
   const una = async (lista, intento = 1) => {
     if (Date.now() > fin) { informe.sin_tiempo = true; return; }
+    if (gastoDe(uso) > tope) { informe.cortado = 'tope de gasto'; return; }
     const glosario = Object.fromEntries(CLAVES.filter((k) => todas[k] && !lista.some((x) => x.es === k)).map((k) => [k, todas[k]]));
     const textos = Object.fromEntries(lista.map((x, n) => [n + 1, x.es]));
     let salida;
     try {
-      salida = await ia(`Eres un traductor profesional del español.\n${r}\nRecibes un JSON {"pagina","glosario","textos","fallos"}. «glosario» es cómo se han traducido ya otras cosas de la web: úsalo. «fallos», si viene, dice qué estaba mal la vez anterior. Los textos van seguidos en la página: dales coherencia.\nDevuelve SOLO un objeto JSON con las mismas claves de «textos» y su traducción.`,
-        { pagina: lista[0].paginas?.[0] ?? '', glosario, textos, ...(intento > 1 ? { fallos: Object.fromEntries(lista.map((x, n) => [n + 1, x.fallo ?? 'faltaba'])) } : {}) });
+      salida = await ia(`Eres un traductor profesional del español.\n${r}\nRecibes un JSON {"pagina","glosario","textos","numeros","fallos"}. «numeros», si viene, dice cuánto vale hoy cada {n1} de ese texto: haz que las palabras concuerden con él, pero escribe siempre la marca, no el número. «glosario» es cómo se han traducido ya otras cosas de la web: úsalo. «fallos», si viene, dice qué estaba mal la vez anterior. Los textos van seguidos en la página: dales coherencia.\nDevuelve SOLO un objeto JSON con las mismas claves de «textos» y su traducción.`,
+        { pagina: lista[0].paginas?.[0] ?? '', glosario, textos, ...(lista.some((x) => x.numeros) ? { numeros: Object.fromEntries(lista.map((x, n) => [n + 1, x.numeros]).filter(([, v]) => v)) } : {}), ...(intento > 1 ? { fallos: Object.fromEntries(lista.map((x, n) => [n + 1, x.fallo ?? 'faltaba'])) } : {}) });
       // A veces la IA envuelve la respuesta o, con un solo texto, le cambia la clave
       if (salida?.textos && typeof salida.textos === 'object') salida = salida.textos;
       if (lista.length === 1 && typeof salida?.[1] !== 'string') salida = { 1: Object.values(salida ?? {}).find((v) => typeof v === 'string') };
@@ -101,9 +110,10 @@ async function traducirIdioma(idioma, informe) {
 
   // Primero las palabras de la casa (menú, secciones): el resto las usa de glosario
   const primero = faltan.filter((x) => CLAVES.includes(x.es) || x.paginas?.[0] === '(texto suelto)');
-  await enParalelo(tandas(primero), 1, (t) => una(t));
-  await enParalelo(tandas(faltan.filter((x) => !primero.includes(x))), 5, (t) => una(t));
-  if (informe.hechas) await guardar();
+  try {
+    await enParalelo(tandas(primero), 1, (t) => una(t));
+    await enParalelo(tandas(faltan.filter((x) => !primero.includes(x))), 5, (t) => una(t));
+  } finally { if (informe.hechas) await guardar(); } // lo pagado no se pierde si algo se corta
 }
 
 async function ponerDirecciones(idioma) {
@@ -137,7 +147,7 @@ async function main() {
   const informes = {};
   let estado = 'ok';
   const registro = async (resumen) => {
-    await escribirJson(path.join(RAIZ, 'agentes/registro/traductor.json'), { fecha: fechaHoraMadrid(), fecha_dia: hoyMadrid(), estado, resumen, segundos: Math.round((Date.now() - arranque) / 1000), idiomas: informes, uso, avisos: avisos.slice(0, 20) });
+    await escribirJson(path.join(RAIZ, 'agentes/registro/traductor.json'), { fecha: fechaHoraMadrid(), fecha_dia: hoyMadrid(), estado, resumen, segundos: Math.round((Date.now() - arranque) / 1000), idiomas: informes, uso, gasto_dolares: Number(gastoDe(uso).toFixed(3)), avisos: avisos.slice(0, 20) });
     await apuntarEnPanel(estado, resumen);
     console.log(`[traductor] ${estado}: ${resumen}`);
     for (const a of avisos.slice(0, 20)) console.log(`  - ${a}`);
@@ -159,6 +169,9 @@ async function main() {
   if (!antes.ok) { estado = 'fallo'; avisos.push(antes.cola); await registro('La web no compila: no se traduce nada.'); return 1; }
 
   idiomas = cargarIdiomas(RAIZ).filter((i) => !SOLO.length || SOLO.includes(i.codigo));
+  disponible = await saldo();
+  if (disponible !== null && idiomas.length && disponible > RESERVA) tope = Math.min(tope, disponible - RESERVA);
+  else if (disponible !== null) tope = Math.min(tope, 0.1);
   try {
     await enParalelo(idiomas, 3, async (i) => {
       informes[i.codigo] = { nombre: i.nombre };

@@ -14,7 +14,7 @@ export function tandas(lista, max = 30, letras = 4500) {
 
 const ESPANOL = /(?<!\p{L})(el|los|las|una|unas|unos|del|qué|cómo|más|también|puedes|tienes|cada|pero|está|están|esto|esta|hay|sus|tus|muy|desde|hasta|cuando|donde|aquí|según|sin)(?!\p{L})/giu;
 // Palabras de esa lista que existen igual en otros idiomas
-const IGUALES = { pt: /^(cada|está|esta)$/i, it: /^(una|del|sin|sus|el|cada|tus)$/i, fr: /^(sus|tus|sin|est|el|las)$/i, ca: /^(el|una|del|cada|sense|sus|sin|unes)$/i, gl: /./, tr: /^(el|en|tus|sin)$/i, ro: /^(una|sus|cada|el)$/i, id: /^(el|las)$/i, tl: /^(los|las|el|pero)$/i };
+const IGUALES = { pt: /^(cada|está|esta)$/i, it: /^(una|del|sin|sus|el|cada|tus)$/i, fr: /^(sus|tus|sin|est|el|las)$/i, ca: /^(el|una|del|cada|sense|sus|sin|unes)$/i, gl: /./, tr: /^(el|en|tus|sin)$/i, ro: /^(una|sus|cada|el|cu)$/i, id: /^(el|las)$/i, tl: /^(los|las|el|pero)$/i };
 
 const marcasFuera = (t) => t.replace(/<\/?\d+\/?>|\{[ndoc]\d+\}/g, ' ');
 // Números escritos tal cual (no los que van como marca): GPT-5.5, 3x…
@@ -28,7 +28,7 @@ const COMUNES = { pt: /^(ver|abrir|todos|todas)$/i, gl: /./, ca: /^(nova|obrir)$
 const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria'.split(' '));
 const SE_PARECEN = {
   en: 'el los las del con y', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio', fr: 'las con tus entre y', de: 'los', it: 'una con del cuando memoria', id: 'las memoria', tr: 'el',
-  nl: 'el', ro: 'cu el una', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el', tl: 'y las los del',
+  nl: 'el personas', ro: 'cu el una memoria con', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y con', sv: 'el personas', tl: 'y las los del',
 };
 function espanolColado(es, tr, codigo) {
   const limpio = (t) => marcasFuera(t).replace(/Agencia Española de Protección de Datos/g, ' ').replace(/[“"„«‹「『‘][^”"“»›」』’]{0,160}[”"“»›」』’]/g, ' ').replace(/[\w.+-]*[\w-]+\.[a-z]{2,}(?:\/\S*)?/gi, ' ');

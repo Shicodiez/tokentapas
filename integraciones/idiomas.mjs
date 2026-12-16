@@ -73,6 +73,13 @@ export default function idiomas() {
         }
 
         // 2. Qué páginas existen en cada idioma y con qué dirección
+        // Cuánto vale hoy cada {n1}, para que la IA acierte el plural (en polaco no es igual «3 meses» que «5 meses»)
+        const numeros = new Map();
+        for (const p of paginas) for (const s of p.segs) {
+          const n = Object.entries(s.valores).filter(([k]) => k[0] === 'n');
+          if (n.length && !numeros.has(s.es)) numeros.set(s.es, Object.fromEntries(n));
+        }
+        const conNumeros = (x) => (numeros.has(x.es) ? { ...x, numeros: numeros.get(x.es) } : x);
         const versiones = new Map(paginas.map((p) => [p.ruta, { [ORIGEN.codigo]: p.ruta }]));
         const listos = [];
         const IDIOMAS = cargarIdiomas(proyecto);
@@ -151,8 +158,8 @@ export default function idiomas() {
           listos.push({ idioma, tr, rutas, quitar, enUso });
           const dirPend = path.join(proyecto, 'pendientes-idiomas');
           fs.mkdirSync(dirPend, { recursive: true });
-          fs.writeFileSync(path.join(dirPend, `${idioma.codigo}.json`), JSON.stringify([...faltan].map(([es, en]) => ({ es, paginas: en })), null, 1));
-          fs.writeFileSync(path.join(dirPend, `${idioma.codigo}-en-uso.json`), JSON.stringify([...listos.at(-1).enUso.values()], null, 1));
+          fs.writeFileSync(path.join(dirPend, `${idioma.codigo}.json`), JSON.stringify([...faltan].map(([es, en]) => conNumeros({ es, paginas: en })), null, 1));
+          fs.writeFileSync(path.join(dirPend, `${idioma.codigo}-en-uso.json`), JSON.stringify([...listos.at(-1).enUso.values()].map(conNumeros), null, 1));
           const ocultas = paginas.filter((p) => rutas.has(p.ruta) && !p.noindex && p.oculta[idioma.codigo]).length;
           logger.info(`${idioma.nombre}: ${rutas.size} de ${paginas.length} páginas; faltan ${faltan.size} textos por traducir; ${ocultas} páginas no se enseñan a Google`);
         }
