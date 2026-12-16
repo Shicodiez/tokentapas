@@ -54,11 +54,18 @@ function botonSinTraducir(es, tr, codigo) {
   return null;
 }
 
+// Nombres que no se pueden cambiar por otros (el 16 dic 2026 el Revisor cambió «Gemini» por «DeepSeek» en algunas correcciones).
+const NOMBRES = ['ChatGPT', 'Claude', 'Gemini', 'Copilot', 'Grok', 'DeepSeek', 'Mistral', 'Vibe', 'Meta AI', 'Qwen', 'Kimi', 'OpenAI', 'Google', 'Microsoft', 'xAI', 'SpaceX', 'Anthropic', 'Alibaba', 'Moonshot', 'LMArena', 'Epoch AI', 'OpenRouter', 'GitHub', 'Hacker News', 'Wikidata', 'TokenTapas', 'Cloudflare', 'Gmail', 'WhatsApp', 'Instagram', 'Facebook', 'Windows', 'Word', 'Excel', 'PowerPoint', 'Python', 'NotebookLM', 'Nano Banana', 'Codex', 'Cowork', 'Canvas', 'Android', 'iPhone', 'Slack', 'Notion'];
+const nombresDe = (t) => NOMBRES.filter((n) => new RegExp(`(?<![\\p{L}\\d])${n.replace(' ', '[ -]')}(?!\\p{Ll})`, 'u').test(t));
+
 // null si está bien; si no, qué falla (se le cuenta a la IA para que lo arregle).
 export function revisarTraduccion(es, tr, idioma) {
   if (!traduccionValida(es, tr)) return 'las marcas <1>, {n1}… no coinciden con el original, o hay un < o > de más';
   if (/\[object|undefined/.test(tr)) return 'texto roto';
   if (soloMarcas(es)) return null;
+  const ne = nombresDe(es), nt = nombresDe(tr);
+  const pierde = ne.filter((n) => !nt.includes(n)), gana = nt.filter((n) => !ne.includes(n));
+  if (pierde.length || gana.length) return `los nombres no coinciden con el original:${pierde.length ? ` falta ${pierde.join(', ')}` : ''}${gana.length ? ` sobra ${gana.join(', ')}` : ''}`;
   if (cifras(es) !== cifras(tr)) return 'los números no coinciden con el original';
   if (enlaces(es) !== enlaces(tr)) return 'una dirección web o un correo no coincide con el original';
   if ((es.match(/\n/g) ?? []).length !== (tr.match(/\n/g) ?? []).length) return 'los saltos de línea no coinciden con el original';
