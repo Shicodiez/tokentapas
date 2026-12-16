@@ -1,870 +1,183 @@
 {
-  "fecha": "2026-12-16T15:49",
+  "fecha": "2026-12-16T15:52",
   "fecha_dia": "2026-12-16",
   "estado": "ojo",
-  "resumen": "2878 textos revisados y dados por buenos, 177 correcciones; quedan 1 sin sello.",
-  "segundos": 145,
+  "resumen": "169 textos revisados y dados por buenos, 8 correcciones; quedan 1 sin sello.",
+  "segundos": 43,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 2367,
-      "por_revisar": 227,
-      "sellados": 227,
-      "corregidos": 4,
+      "en_uso": 2415,
+      "por_revisar": 50,
+      "sellados": 50,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Talking",
-          "ahora": "Talk",
-          "motivo": "«Talking» no es un rótulo natural; el original es infinitivo como el resto"
+          "antes": "What is Copilot and what's Microsoft's AI for",
+          "ahora": "What Copilot is and what Microsoft's AI is for",
+          "motivo": "Falta el verbo y el orden suena raro; «what's Microsoft's AI for» no es natural"
         },
         {
-          "antes": "It can give false or off-color information. Its own help says so and asks you to check what it answers.",
-          "ahora": "It can give false information or say things that are out of line. Its own help says so and asks you to check what it answers.",
-          "motivo": "«fuera de tono» no es «off-color»; se pierde el sentido"
-        },
-        {
-          "antes": "Minimum age: {n1}. Between {n2} and {n3}, you need permission from a responsible adult.",
-          "ahora": "Minimum age: {n1} years old. Between {n2} and {n3}, you need permission from a responsible adult.",
-          "motivo": "falta «years old» y concordancia con 13"
-        },
-        {
-          "antes": "If you can’t be bothered with several, start with one of these. We count how many tasks in the table each one beats the others on our menu in; if they tie, it counts for both.",
-          "ahora": "If you can’t be bothered with several, start with one of these. We count how many tasks in the table each one comes first in among the ones on our menu; if they tie, it counts for both.",
-          "motivo": "frase enrevesada y poco natural"
+          "antes": "The name game",
+          "ahora": "The name confusion",
+          "motivo": "«The name game» no traduce «El lío de los nombres»"
         }
       ],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Cuántos Copilot hay",
+          "ahora": "How many kinds of Copilot there are",
+          "propuesta": "How many Copilots there are",
+          "motivo": "Falta el verbo; suena a traducción literal"
+        }
+      ],
       "sin_sello": [],
-      "rechazadas": 5,
+      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2415,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 18,
-      "ejemplos": [
-        {
-          "antes": "Resuma esta página em cinco pontos e me diga se há alguma data que eu precise anotar.",
-          "ahora": "Resume esta página em cinco pontos e me diga se há alguma data que eu precise anotar.",
-          "motivo": "mezcla usted y tú (resuma/diga frente a me)"
-        },
-        {
-          "antes": "Escreva um e-mail para meu vizinho pedindo que ele abaixe a música à noite. Gentil, sem cobranças e com seis linhas no máximo.",
-          "ahora": "Escreve um e-mail para meu vizinho pedindo que ele abaixe a música à noite. Gentil, sem cobranças e com seis linhas no máximo.",
-          "motivo": "mezcla usted y tú (escreva frente a meu)"
-        },
-        {
-          "antes": "Tenho uma planilha com os gastos da casa deste mês. Explique passo a passo como tirar no Excel o total de cada categoria.",
-          "ahora": "Tenho uma planilha com os gastos da casa deste mês. Explica passo a passo como tirar no Excel o total de cada categoria.",
-          "motivo": "mezcla usted y tú (explique frente a tenho)"
-        },
-        {
-          "antes": "Entre nas configurações do Edge, seção “Aparência”, e procure “Copilot e barra lateral”. Dentro do Copilot, desligue o botão da barra de ferramentas.",
-          "ahora": "Entra nas configurações do Edge, seção “Aparência”, e procura “Copilot e barra lateral”. Dentro do Copilot, desliga o botão da barra de ferramentas.",
-          "motivo": "mezcla usted y tú (entre frente a desligue)"
-        },
-        {
-          "antes": "<1>GitHub Copilot.</1> Divide o nome, mas é outra ferramenta: ajuda a escrever código. Se você não programa, não é a sua.",
-          "ahora": "<1>GitHub Copilot.</1> Compartilha o nome, mas é outra ferramenta: ajuda a escrever código. Se você não programa, não é a sua.",
-          "motivo": "«Divide o nome» no es natural; se dice «compartilha o nome»"
-        },
-        {
-          "antes": "Os <1>guias</1> são feitos do mesmo jeito: a IA ajuda a redigir, as fontes vão no fim da página e as posições o código coloca toda manhã.",
-          "ahora": "As <1>guias</1> são feitas do mesmo jeito: a IA ajuda a redigir, as fontes vão no fim da página e os postos o código coloca toda manhã.",
-          "motivo": "«Os guias são feitos» no concuerda con «as guias»; «posições» por «puestos»"
-        },
-        {
-          "antes": "<1>Você estuda:</1> fique com a primeira de <2>matemática e trabalhos</2> e peça para ela te fazer perguntas sobre a matéria, não para fazer o trabalho por você.",
-          "ahora": "<1>Você estuda:</1> fique com a primeira de <2>matemática e tarefas de casa</2> e peça para ela te fazer perguntas sobre a matéria, não para fazer o trabalho por você.",
-          "motivo": "«trabalhos» cambia el sentido de «deberes» (tareas escolares)"
-        },
-        {
-          "antes": "Estou te mandando a foto de um gráfico. Diga em três frases o que ele conta, como se estivesse explicando para alguém que odeia números.",
-          "ahora": "Estou te mandando a foto de um gráfico. Me diga em três frases o que ele conta, como se estivesse explicando para alguém que odeia números.",
-          "motivo": "Mezcla «Estou te mandando» con imperativo formal «Diga»"
-        },
-        {
-          "antes": "Tem pouca ajuda oficial para quem está começando. Se algo não pudemos verificar, avisamos em <1>A escola</1>.",
-          "ahora": "Tem pouca ajuda oficial para quem está começando. Se algo não conseguimos verificar, avisamos em <1>A escola</1>.",
-          "motivo": "«não pudemos verificar» es incorrecto; debe ser «não conseguimos verificar»"
-        },
-        {
-          "antes": "O Qwen Studio é um app diferente?",
-          "ahora": "O Qwen Studio é uma app diferente?",
-          "motivo": "«app» es femenino en portugués: «uma app»"
-        },
-        {
-          "antes": "Os dois têm modelos abertos que você pode baixar. Para escolher, veja o que você quer fazer e compare as posições deles em <1>Qual IA usar para…?</1>.",
-          "ahora": "As duas têm modelos abertos que você pode baixar. Para escolher, veja o que você quer fazer e compare a posição delas em <1>Qual IA usar para…?</1>.",
-          "motivo": "«Os dois» no concuerda con «Qwen ou DeepSeek» (dos opciones, pero se usa «As duas» si se refiere a las IAs); además «posições» no es natural para puestos"
-        },
-        {
-          "antes": "Você abre uma conversa como com qualquer outro contato: dúvidas, receitas, ideias para um programa.",
-          "ahora": "Você abre uma conversa como com qualquer outro contato: dúvidas, receitas, ideias para um passeio.",
-          "motivo": "«programa» no es «plan» en este sentido"
-        },
-        {
-          "antes": "Muda o estilo de uma foto ou pede para ela adicionar ou mudar alguma coisa.",
-          "ahora": "Você muda o estilo de uma foto ou pede para ela adicionar ou mudar alguma coisa.",
-          "motivo": "mezcla de trato: «Muda» (tú) y «pede» (você)"
-        },
-        {
-          "antes": "No app dela, transforma uma imagem num clipe.",
-          "ahora": "No app dela, transforma uma imagem num vídeo curto.",
-          "motivo": "«clipe» no es la palabra habitual; se dice «vídeo»"
-        },
-        {
-          "antes": "Imagina um polvo de óculos escuros tomando um petisco numa varanda, estilo desenho a lápis.",
-          "ahora": "Imagina um polvo com óculos escuros tomando um petisco numa varanda, estilo desenho a lápis.",
-          "motivo": "«de óculos escuros» es literal; en Brasil se dice «com óculos escuros»."
-        },
-        {
-          "antes": "<1>Veja outras opções</1> para estudar, trabalhar com documentos ou programar. O Meta AI ainda não está nas nossas lousas porque falta confirmar qual modelo o app usa. Em <2>Qual IA usar para…?</2> você tem as que estão ",
-          "ahora": "<1>Veja outras opções</1> para estudar, trabalhar com documentos ou programar. O Meta AI ainda não está nas nossas listas porque falta confirmar qual modelo o app usa. Em <2>Qual IA usar para…?</2> você encontra as que e",
-          "motivo": "«o app usa» suena literal; en Brasil se dice «o aplicativo usa» o «o app usa» con artículo femenino «o app» está bien, pero «qual modelo o app usa» es aceptable"
-        },
-        {
-          "antes": "Pode errar, e a própria ajuda do WhatsApp avisa isso.",
-          "ahora": "Pode errar, e a própria ajuda do WhatsApp avisa.",
-          "motivo": "«avisa isso» suena literal; mejor «avisa»."
-        },
-        {
-          "antes": "A ajuda do WhatsApp diz que usar é opcional, mas não explica nenhum botão para tirar de vez. Se você não escrever nem mencionar, ele não lê suas conversas pessoais. Você pode apagar a conversa dele e ativar o “Chat restr",
-          "ahora": "A ajuda do WhatsApp diz que usar é opcional, mas não explica nenhum botão para tirar de vez. Se você não escrever nem mencionar, ela não lê suas conversas pessoais. Você pode apagar a conversa dela e ativar o “Chat restr",
-          "motivo": "«usar é opcional» y «tirar de vez» suenan literales; «ele não lê» cambia el sujeto (Meta AI es femenino en portugués: «ela»)."
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [
         {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "No Gmail, o Grok pede mais permissões se você ativar a opção de ele poder escrever, apagar ou enviar. Se você só quer que ele leia, não ative essas opções. A SpaceXSI diz que não treina com seus dados do Gmail, do Calendar nem do Drive. A documentação diz que isso vale para todos os usuários do Grok.",
-          "propuesta": "No Gmail, o Grok pede mais permissões se você ativar a opção de ele poder escrever, apagar ou enviar. Se você só quer que ele leia, não ative essas opções. A SpaceXSI diz que não treina com seus dados do Gmail, do Calendar nem do Drive. A documentação dela diz que isso vale para todos os usuários do Grok.",
-          "motivo": "«SpaceXSI» no es nombre de producto; el original dice «SpaceXSI» igual, pero «A documentação diz» omite «Su»"
+          "es": "Cómo va de nota",
+          "ahora": "Que nota ele tira",
+          "propuesta": "Como ele se sai na nota",
+          "motivo": "«Que nota ele tira» es literal y no natural; además falta el «cómo va»"
+        },
+        {
+          "es": "La prueba del algodón",
+          "ahora": "A prova dos nove",
+          "propuesta": "O teste do algodão",
+          "motivo": "«A prova dos nove» es una expresión brasileña válida, pero no equivale a «prueba del algodón» (test de fiabilidad); suena a otra cosa"
         }
       ],
       "sin_sello": [],
-      "rechazadas": 13,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2452,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 18,
-      "ejemplos": [
-        {
-          "antes": "<1>L’app Copilot.</1> Le chat de toujours, sur l’ordi, le mobile et le web. Depuis le {d1}, il y a une nouvelle version qui réunit dans la même app ton compte perso et celui du boulot. À côté de ton nom, il y a « Persona",
-          "ahora": "<1>L’app Copilot.</1> Le chat de toujours, sur l’ordinateur, le mobile et le web. Depuis le {d1}, il y a une nouvelle version qui réunit dans la même app ton compte personnel et celui du travail. À côté de ton nom, il y ",
-          "motivo": "«ordi» y «mobile» son coloquiales; «où tu es» no refleja «en cuál estás»"
-        },
-        {
-          "antes": "Grok est un assistant d’intelligence artificielle. Beaucoup de gens le connaissent parce qu’il est dans X (avant Twitter), mais il a aussi son propre site, grok.com, et des apps pour iPhone et Android. Il sert à poser de",
-          "ahora": "Grok est un assistant d’intelligence artificielle. Beaucoup de gens le connaissent parce qu’il est dans X (avant Twitter), mais il a aussi son propre site, grok.com, et des apps pour iPhone et Android. Il sert à poser de",
-          "motivo": "«parler à la voix» no es natural; se dice «parler par la voix» o «utiliser la voix»"
-        },
-        {
-          "antes": "J’ai une feuille avec les dépenses de la maison de ce mois. Explique-moi pas à pas comment sortir dans Excel le total de chaque catégorie.",
-          "ahora": "J’ai une feuille avec les dépenses de la maison de ce mois. Explique-moi pas à pas comment obtenir dans Excel le total de chaque catégorie.",
-          "motivo": "«sortir» es literal; en francés se dice «obtenir» o «calculer»"
-        },
-        {
-          "antes": "Quand le choisir et quand non",
-          "ahora": "Quand le choisir et quand ne pas le choisir",
-          "motivo": "«quand non» no es natural; falta verbo"
-        },
-        {
-          "antes": "<1>Regarde d’autres options</1> si tu cherches celle qui marque le plus de points sur un point précis. Copilot n’apparaît pas sur nos tableaux parce qu’il te laisse choisir entre plusieurs modèles d’IA, donc il n’y a pas",
-          "ahora": "<1>Regarde d’autres options</1> si tu cherches celle qui obtient le meilleur score sur un critère précis. Copilot n’apparaît pas sur nos tableaux parce qu’il te laisse choisir entre plusieurs modèles d’IA, donc il n’y a ",
-          "motivo": "«marque le plus de points» es literal; «sur un point précis» suena raro"
-        },
-        {
-          "antes": "Copilot, c’est pareil que ChatGPT ?",
-          "ahora": "Copilot, c’est la même chose que ChatGPT ?",
-          "motivo": "«pareil que» no es correcto; se dice «pareil à» o «la même chose que»"
-        },
-        {
-          "antes": "Qwen, c’est l’IA d’Alibaba. Ce qu’elle fait, pourquoi son chat s’appelle maintenant Qwen Studio, comment démarrer et ce qu’il advient de ce que tu lui écris.",
-          "ahora": "Qwen, c’est l’IA d’Alibaba. Ce qu’elle fait, pourquoi son chat s’appelle maintenant Qwen Studio, comment démarrer et ce qui arrive à ce que tu lui écris.",
-          "motivo": "«ce qu’il advient de» es literal y poco natural; el original es «qué pasa con lo que le escribes»"
-        },
-        {
-          "antes": "Grok sur X et Grok tout seul",
-          "ahora": "Grok sur X et Grok de son côté",
-          "motivo": "«tout seul» suena a traducción literal; «por su cuenta» es «de son côté»"
-        },
-        {
-          "antes": "Je te passe un PDF. Dis-moi à quelle page il parle de [ce que tu cherches] et résume-moi seulement cette partie.",
-          "ahora": "Je te passe un PDF. Dis-moi à quelle page il est question de [ce que tu cherches] et résume-moi seulement cette partie.",
-          "motivo": "«il parle de» no concuerda: el PDF es «il» pero el original dice «habla» del PDF; además «ce que tu cherches» cambia el tú genérico del original"
-        },
-        {
-          "antes": "Crée une image d’un vieux comptoir de bar en bois, avec une lumière chaude et de la pluie à la fenêtre. Sans personnes et sans texte.",
-          "ahora": "Crée une image d’un vieux comptoir de bar en bois, avec une lumière chaude et de la pluie à la fenêtre. Sans personne et sans texte.",
-          "motivo": "«Sans personnes» es literal; en francés se dice «Sans personne»"
-        },
-        {
-          "antes": "Documentation de Grok : ce que c’est et ce que ça fait",
-          "ahora": "Documentation de Grok : ce que c’est et ce qu’il fait",
-          "motivo": "«ce que ça fait» es coloquial y cambia «qué hace»; mejor «ce qu’il fait»"
-        },
-        {
-          "antes": "Meta AI, que beaucoup de gens cherchent sous le nom de « Meta IA », est l’assistant d’intelligence artificielle de Meta. Il apparaît dans WhatsApp, Instagram, Facebook et Messenger, et il a aussi ses propres appli et sit",
-          "ahora": "Meta AI, que beaucoup de gens cherchent sous le nom de « Meta IA », est l’assistant d’intelligence artificielle de Meta. Il apparaît dans WhatsApp, Instagram, Facebook et Messenger, et il a aussi sa propre application et",
-          "motivo": "«appli» y «site web» suenan raros; mejor «application» y «site web»"
-        },
-        {
-          "antes": "Si tu veux parler d’autre chose, ouvre un nouveau chat avec lui. Comme ça, il ne mélange pas les sujets et tu le retrouves mieux après.",
-          "ahora": "Si tu veux parler d’autre chose, ouvre un nouveau chat avec lui. Comme ça, il ne mélange pas les sujets et tu t’y retrouves mieux après.",
-          "motivo": "«tu le retrouves mieux» es literal; mejor «tu t’y retrouves mieux»"
-        },
-        {
-          "antes": "Les deux ont des modèles ouverts que tu peux télécharger. Pour choisir, regarde ce que tu veux faire et compare leurs postes dans <1>Quelle IA utiliser pour… ?</1>.",
-          "ahora": "Les deux ont des modèles ouverts que tu peux télécharger. Pour choisir, regarde ce que tu veux faire et compare leurs places dans <1>Quelle IA utiliser pour… ?</1>.",
-          "motivo": "«postes» es literal; el original dice «puestos» en el sentido de clasificación"
-        },
-        {
-          "antes": "Pense à ta semaine, pas à ce que tu pourrais faire un jour. Si quatre-vingt-dix pour cent, ce sont des mails, regarde la ligne des mails et oublie le reste.",
-          "ahora": "Pense à ta semaine, pas à ce que tu pourrais faire un jour. Si quatre-vingt-dix pour cent de ce que tu fais, ce sont des mails, regarde la ligne des mails et oublie le reste.",
-          "motivo": "«Si quatre-vingt-dix pour cent, ce sont des mails» suena raro; falta el verbo y la concordancia"
-        },
-        {
-          "antes": "Le test de l’eau",
-          "ahora": "Le test de l’eau de Javel",
-          "motivo": "«Le test de l’eau» no es la expresión francesa; es «le test de l’eau de Javel» o «la preuve par l’eau»"
-        },
-        {
-          "antes": "Comment en tester deux en cinq minutes",
-          "ahora": "Comment tester deux en cinq minutes",
-          "motivo": "«Comment en tester deux» no es francés natural; falta «Comment tester deux»"
-        },
-        {
-          "antes": "Le test de l’eau de Javel",
-          "ahora": "Le test du coton",
-          "motivo": "«La prueba del algodón» es «le test du coton», no «de l’eau de Javel»"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "Dans Gmail, Grok demande plus d’autorisations si tu actives le fait qu’il puisse écrire, supprimer ou envoyer. Si tu veux seulement qu’il lise, n’active pas ces options. SpaceXSI dit qu’il n’entraîne pas avec tes données de Gmail, Calendar ni Drive. Sa documentation dit qu’elles sont là pour tous les utilisateurs de Grok.",
-          "propuesta": "Dans Gmail, Grok demande plus d’autorisations si tu actives le fait qu’il puisse écrire, supprimer ou envoyer. Si tu veux seulement qu’il lise, n’active pas ces options. SpaceXSI dit qu’il n’entraîne pas avec tes données de Gmail, Calendar ni Drive. Sa documentation dit qu’elles sont disponibles pour tous les utilisateurs de Grok.",
-          "motivo": "«SpaceXSI» no es el nombre; el original dice «SpaceXSI» como nombre de producto, pero la traducción lo mantiene igual; el fallo real es «ni Drive» por «ni Drive"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 22,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2452,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 27,
-      "ejemplos": [
-        {
-          "antes": "KI-Anleitungen für den Einstieg: Was ist welche und welche nimmst du?",
-          "ahora": "KI-Anleitungen für den Einstieg: Was ist was und welche nimmst du?",
-          "motivo": "«Was ist welche» klingt holprig; el original pregunta qué es cada una y cuál usar."
-        },
-        {
-          "antes": "Grok ist die KI, die in X auftaucht, aber sie hat auch eigene Webseite und App. Was sie kann, wie du loslegst und welche Einstellung du vor der Nutzung checken solltest.",
-          "ahora": "Grok ist die KI, die in X auftaucht, aber sie hat auch eine eigene Webseite und App. Was sie kann, wie du loslegst und welche Einstellung du vor der Nutzung checken solltest.",
-          "motivo": "«eigene Webseite und App»: concordancia y artículo; mejor «eine eigene Webseite und App»."
-        },
-        {
-          "antes": "Eine Tabelle mit der KI, die am besten passt zum Schreiben, Lernen, Programmieren, Bilder machen und mehr, plus drei Fragen, damit du deine findest, ohne verrückt zu werden.",
-          "ahora": "Eine Tabelle mit der KI, die am besten passt zum Schreiben, Lernen, Programmieren, Bilder machen und mehr, und dazu drei Fragen, damit du deine findest, ohne verrückt zu werden.",
-          "motivo": "«plus» es inglés coloquial; en alemán mejor «und dazu»."
-        },
-        {
-          "antes": "Beantwortet Fragen und sucht im Internet. Wenn er Webseiten nutzt, sagt er, woher es kommt, damit du es nachprüfen kannst.",
-          "ahora": "Beantwortet Fragen und sucht im Internet. Wenn es Webseiten nutzt, sagt es, woher es kommt, damit du es nachprüfen kannst.",
-          "motivo": "«er» sin antecedente claro; el original no personaliza"
-        },
-        {
-          "antes": "E-Mails, Briefe, Zusammenfassungen oder Ideen für ein Geschenk. Du gibst ihm vier Infos und er macht dir den Entwurf.",
-          "ahora": "E-Mails, Briefe, Zusammenfassungen oder Ideen für ein Geschenk. Du gibst ihm vier Infos und es macht dir den Entwurf.",
-          "motivo": "«er» sin antecedente claro"
-        },
-        {
-          "antes": "In Edge kann er die Webseite lesen, die du offen hast, und dir das Wichtigste erzählen.",
-          "ahora": "In Edge kann es die Webseite lesen, die du offen hast, und dir das Wichtigste erzählen.",
-          "motivo": "«er» sin antecedente claro"
-        },
-        {
-          "antes": "Du beschreibst, was du sehen willst, und er malt es. Dafür musst du dich mit deinem Konto anmelden.",
-          "ahora": "Du beschreibst, was du sehen willst, und es malt es. Dafür musst du dich mit deinem Konto anmelden.",
-          "motivo": "«er» sin antecedente claro"
-        },
-        {
-          "antes": "Du lädst ein Dokument hoch und fragst danach, oder du bittest ihn, dir eins für Word, Excel oder PowerPoint vorzubereiten.",
-          "ahora": "Du lädst ein Dokument hoch und fragst danach, oder du bittest es, dir eins für Word, Excel oder PowerPoint vorzubereiten.",
-          "motivo": "«ihn» sin antecedente claro"
-        },
-        {
-          "antes": "<1>Copilot in Word, Excel, PowerPoint, Outlook und OneNote.</1> Er hilft dir, ohne das Dokument zu verlassen. Ob du es hast oder nicht, hängt von deinem Microsoft-{n1}-Konto ab.",
-          "ahora": "<1>Copilot in Word, Excel, PowerPoint, Outlook und OneNote.</1> Es hilft dir, ohne das Dokument zu verlassen. Ob du es hast oder nicht, hängt von deinem Microsoft-{n1}-Konto ab.",
-          "motivo": "«Er» sin antecedente claro"
-        },
-        {
-          "antes": "<1>GitHub Copilot.</1> Teilt den Namen, ist aber ein anderes Werkzeug: Er hilft beim Schreiben von Code. Wenn du nicht programmierst, ist er nichts für dich.",
-          "ahora": "<1>GitHub Copilot.</1> Teilt den Namen, ist aber ein anderes Werkzeug: Es hilft beim Schreiben von Code. Wenn du nicht programmierst, ist es nichts für dich.",
-          "motivo": "«Er» sin antecedente claro"
-        },
-        {
-          "antes": "Du kannst ohne Konto ausprobieren. Wenn du dich mit einem Microsoft-, Apple- oder Google-Konto anmeldest, speichert er deine Unterhaltungen und lässt dich länger reden und mehr Bilder erstellen.",
-          "ahora": "Du kannst ohne Konto ausprobieren. Wenn du dich mit einem Microsoft-, Apple- oder Google-Konto anmeldest, speichert es deine Unterhaltungen und lässt dich länger reden und mehr Bilder erstellen.",
-          "motivo": "«er» sin antecedente claro"
-        },
-        {
-          "antes": "Schreib in das Nachrichtenfeld. Wenn er dir die Wahl zwischen „Chat“ und „Cowork“ lässt, bleib bei „Chat“: „Cowork“ ist für lange Aufträge mit mehreren Schritten und gibt es nicht in allen Konten.",
-          "ahora": "Schreib in das Nachrichtenfeld. Wenn es dir die Wahl zwischen „Chat“ und „Cowork“ lässt, bleib bei „Chat“: „Cowork“ ist für lange Aufträge mit mehreren Schritten und gibt es nicht in allen Konten.",
-          "motivo": "«er» sin antecedente claro"
-        },
-        {
-          "antes": "Wenn du noch nie so etwas installiert hast, fang mit dem Chat an und lass dir das für einen Nachmittag mit Zeit.",
-          "ahora": "Wenn du noch nie so etwas installiert hast, fang mit dem Chat an und lass das für einen Nachmittag mit Zeit.",
-          "motivo": "«lass dir das» no tiene sentido; falta «para»"
-        },
-        {
-          "antes": "Alibaba, dem E-Commerce-Konzern. Entwickelt wird es von deren Cloud-Sparte, Alibaba Cloud.",
-          "ahora": "Von Alibaba, dem E-Commerce-Konzern. Entwickelt wird es von dessen Cloud-Sparte, Alibaba Cloud.",
-          "motivo": "Falta el verbo; «deren» se refiere a Alibaba"
-        },
-        {
-          "antes": "In deinem bestimmt: Seine Modelle arbeiten mit mehr als hundert. Wenn eine Antwort seltsam klingt, bitte sie, sie mit einfacheren Sätzen neu zu schreiben.",
-          "ahora": "In deinem bestimmt: Seine Modelle arbeiten mit mehr als hundert. Wenn eine Antwort seltsam klingt, bitte es, sie mit einfacheren Sätzen neu zu schreiben.",
-          "motivo": "«bitte sie, sie» repite y el sujeto es el modelo"
-        },
-        {
-          "antes": "WhatsApp-Hilfe: Chat restringido",
-          "ahora": "WhatsApp-Hilfe: Eingeschränkter Chat",
-          "motivo": "«restringido» es español"
-        },
-        {
-          "antes": "Seine offenen Qwen3-Modelle arbeiten mit {n1} Sprachen und Dialekten.",
-          "ahora": "Die offenen Qwen3-Modelle arbeiten mit {n1} Sprachen und Dialekten.",
-          "motivo": "«Seine» no concuerda con Qwen (neutro)"
-        },
-        {
-          "antes": "Geh auf <1>chat.qwen.ai</1> oder installier die App. Im Handy-Store prüf, ob der Entwickler Alibaba Cloud ist. So weißt du, dass es die offizielle ist.",
-          "ahora": "Geh auf <1>chat.qwen.ai</1> oder installier die App. Prüf im App-Store, ob der Entwickler Alibaba Cloud ist. So weißt du, dass es die offizielle ist.",
-          "motivo": "«Handy-Store» y «prüf» poco naturales"
-        },
-        {
-          "antes": "Für etwas von heute oder von dieser Woche bitt es, im Internet zu suchen und dir die Links dazuzugeben.",
-          "ahora": "Für etwas von heute oder von dieser Woche bitte es, im Internet zu suchen und dir die Links dazuzugeben.",
-          "motivo": "«bitt es» es incorrecto"
-        },
-        {
-          "antes": "Die Vorne",
-          "ahora": "Die Erste",
-          "motivo": "«Die Vorne» no existe en alemán"
-        },
-        {
-          "antes": "Die am häufigsten Vornen",
-          "ahora": "Die am häufigsten Ersten",
-          "motivo": "«Vornen» no existe; suena a calco"
-        },
-        {
-          "antes": "Vorn bei {n1} Aufgaben",
-          "ahora": "Erste bei {n1} Aufgaben",
-          "motivo": "«Vorn bei» suena a calco"
-        },
-        {
-          "antes": "Vorn bei {n1} Aufgabe",
-          "ahora": "Erste bei {n1} Aufgabe",
-          "motivo": "«Vorn bei» suena a calco"
-        },
-        {
-          "antes": "Die Daumenprobe",
-          "ahora": "Die Nagelprobe",
-          "motivo": "«Daumenprobe» no es la expresión alemana"
-        },
-        {
-          "antes": "Knapp Erster zu sein merkt man im Alltag kaum. Nimm von den drei oberen die, die dir am bequemsten ist.",
-          "ahora": "Knapp auf Platz eins zu sein merkt man im Alltag kaum. Nimm von den drei oberen die, die dir am bequemsten ist.",
-          "motivo": "«Knapp Erster» no concuerda con «die» (femenino); además «Erster» se refiere a un masculino"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "In Gmail verlangt Grok mehr Berechtigungen, wenn du aktivierst, dass es schreiben, löschen oder senden darf. Wenn du nur willst, dass es liest, aktiviere diese Optionen nicht. SpaceXSI sagt, dass es nicht mit deinen Daten aus Gmail, Calendar oder Drive trainiert. Laut ihrer Dokumentation gilt das für alle Grok-Nutzer.",
-          "propuesta": "In Gmail verlangt Grok mehr Berechtigungen, wenn du die Option aktivierst, dass es schreiben, löschen oder senden darf. Wenn du nur willst, dass es liest, aktiviere diese Optionen nicht. SpaceXSI sagt, dass es nicht mit deinen Daten aus Gmail, Calendar oder Drive trainiert. Laut ihrer Dokumentation gilt das für alle Grok-Nutzer.",
-          "motivo": "«SpaceXSI» no es el nombre; el original dice «SpaceXSI»... revisar: el original también lo trae, pero en alemán se lee raro; además «Calendar» y «Drive» son nom"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 14,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 2451,
-      "por_revisar": 274,
-      "sellados": 274,
-      "corregidos": 13,
-      "ejemplos": [
-        {
-          "antes": "Le app cambiano spesso: se un pulsante non si chiama così, guarda la guida ufficiale.",
-          "ahora": "Le app cambiano spesso: se un pulsante non si chiama allo stesso modo, guarda la guida ufficiale.",
-          "motivo": "«se un pulsante non si chiama così» cambia el sentido; es «si no se llama igual»"
-        },
-        {
-          "antes": "Si collega a Gmail, Google Calendar o Google Drive per cercarci dentro dalla chat.",
-          "ahora": "Si collega a Gmail, Google Calendar o Google Drive per cercare al loro interno dalla chat.",
-          "motivo": "«cercarci dentro dalla chat» no es italiano"
-        },
-        {
-          "antes": "Come va di voto",
-          "ahora": "Che voto ha",
-          "motivo": "«Come va di voto» es literal y no se dice"
-        },
-        {
-          "antes": "Questi sono i suoi migliori posti in questo momento nelle classifiche pubbliche. Si aggiornano da soli ogni mattina.",
-          "ahora": "Questi sono i suoi migliori piazzamenti in questo momento nelle classifiche pubbliche. Si aggiornano da soli ogni mattina.",
-          "motivo": "«posti» por «puestos» en rankings"
-        },
-        {
-          "antes": "Si fa con programmi come Ollama o LM Studio. Ci sono modelli di tante dimensioni: i piccoli girano su un portatile normale e i grandi chiedono un computer molto potente. Non aspettarti che il piccolo risponda come quello",
-          "ahora": "Si fa con programmi come Ollama o LM Studio. Ci sono modelli di tante dimensioni: i piccoli girano su un portatile normale e i grandi chiedono un computer molto potente. Non aspettarti che il piccolo risponda come quello",
-          "motivo": "«quello della web» suena raro; mejor «quello del sito»"
-        },
-        {
-          "antes": "Traduci questo messaggio in [lingua] con tono vicino e poi spiegami le due frasi che ti è costato di più tradurre: [incolla il testo].",
-          "ahora": "Traduci questo messaggio in [lingua] con tono vicino e poi spiegami le due frasi che ti sono costate di più da tradurre: [incolla il testo].",
-          "motivo": "concordancia: «le due frasi che ti è costato» debe ser «ti sono costate»"
-        },
-        {
-          "antes": "Entrambe hanno modelli aperti che puoi scaricare. Per scegliere, guarda cosa vuoi fare e confronta i loro posti in <1>Quale IA uso per…?</1>.",
-          "ahora": "Entrambe hanno modelli aperti che puoi scaricare. Per scegliere, guarda cosa vuoi fare e confronta le loro posizioni in <1>Quale IA uso per…?</1>.",
-          "motivo": "«posti» no es «puestos» en rankings; se dice «posizioni»"
-        },
-        {
-          "antes": "Guida di WhatsApp: ritoccare le foto con Meta AI",
-          "ahora": "Aiuto di WhatsApp: ritoccare le foto con Meta AI",
-          "motivo": "«Guida» no es el original; es «Ayuda»"
-        },
-        {
-          "antes": "Guida di Meta: creare immagini e video",
-          "ahora": "Aiuto di Meta: creare immagini e video",
-          "motivo": "«Guida» no es el original; es «Ayuda»"
-        },
-        {
-          "antes": "<1>Hai un piccolo business:</1> una per <2>testi e numeri</2> e, se fai cartelli o foto di prodotto, la prima di <3>immagini</3>. Può essere la stessa.",
-          "ahora": "<1>Hai un piccolo negozio:</1> una per <2>testi e numeri</2> e, se fai cartelli o foto di prodotto, la prima di <3>immagini</3>. Può essere la stessa.",
-          "motivo": "«business» en inglés; el original dice negocio pequeño"
-        },
-        {
-          "antes": "Arrivare prima per un soffio non si nota nella vita di tutti i giorni. Tra le tre in cima, tieni quella che ti risulta più comoda.",
-          "ahora": "Arrivare prima per un soffio non si nota nella vita di tutti i giorni. Tra le tre in cima, scegli quella che ti risulta più comoda.",
-          "motivo": "«tieni quella» suena a traducción literal; en italiano se dice «tieniti quella» o «scegli quella»"
-        },
-        {
-          "antes": "<1>Guarda altre opzioni</1> per studiare, lavorare con i documenti o programmare. Meta AI non è ancora sulle nostre lavagne perché ci manca confermare quale modello usi l'app. In <2>Quale IA uso per…?</2> trovi quelle ch",
-          "ahora": "<1>Vedi altre opzioni</1> per studiare, lavorare con i documenti o programmare. Meta AI non è ancora sulle nostre lavagne perché ci manca confermare quale modello usi l'app. In <2>Quale IA uso per…?</2> trovi quelle che ",
-          "motivo": "«Guarda altre opzioni» cambia el sentido de «Mira otras opciones»; «vanno avanti» es literal"
-        },
-        {
-          "antes": "La guida di WhatsApp dice che usarla è facoltativo, ma non spiega nessun pulsante per toglierla del tutto. Se non gli scrivi né lo menzioni, non legge le tue chat personali. Puoi cancellare la sua conversazione e attivar",
-          "ahora": "La guida di WhatsApp dice che usarla è facoltativo, ma non spiega nessun pulsante per toglierla del tutto. Se non le scrivi né la menzioni, non legge le tue chat personali. Puoi cancellare la sua conversazione e attivare",
-          "motivo": "«facoltativo» no concuerda con «usarla»; «gli»/«lo» no concuerda con Meta AI (femenino)"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "In Gmail, Grok chiede più permessi se attivi che possa scrivere, cancellare o inviare. Se vuoi solo che legga, non attivare quelle opzioni. SpaceXSI dice che non addestra con i tuoi dati di Gmail, Calendar né Drive. La sua documentazione dice che sono per tutti gli utenti di Grok.",
-          "propuesta": "In Gmail, Grok chiede più permessi se attivi che possa scrivere, cancellare o inviare. Se vuoi solo che legga, non attivare quelle opzioni. SpaceXSI dice che non usa i tuoi dati di Gmail, Calendar né Drive per addestrare i suoi modelli. La sua documentazione dice che sono per tutti gli utenti di Grok.",
-          "motivo": "«SpaceXSI» no es un nombre; el original dice «SpaceXSI» como marca, pero en italiano se mantiene; el fallo real es «non addestra con» (calco de «no entrena con»"
-        }
-      ],
+      "en_uso": 2452,
+      "por_revisar": 5,
+      "sellados": 5,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 13,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2452,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 32,
-      "ejemplos": [
-        {
-          "antes": "PDF, spreadsheet, foto, audio, bahkan video: kamu unggah dengan tombol “+”.",
-          "ahora": "PDF, lembar kerja, foto, audio, bahkan video: kamu unggah dengan tombol “+”.",
-          "motivo": "«spreadsheet» en inglés; se dice «lembar kerja»"
-        },
-        {
-          "antes": "Sebelum apa-apa, cek pengaturan privasi. Di grok.com: Settings → Data → “Improve the Model”. Di aplikasi: Settings → Data Controls → “Improve the model”. Kalau kamu matikan, ia tidak melatih model dengan percakapanmu.",
-          "ahora": "Pertama-tama, cek pengaturan privasi. Di grok.com: Settings → Data → “Improve the Model”. Di aplikasi: Settings → Data Controls → “Improve the model”. Kalau kamu mematikannya, ia tidak melatih model dengan percakapanmu.",
-          "motivo": "«Sebelum apa-apa» no es natural; mejor «Antes de nada» → «Pertama-tama»"
-        },
-        {
-          "antes": "Buat gambar bar bar kayu tua, dengan cahaya hangat dan hujan di jendela. Tanpa orang dan tanpa teks.",
-          "ahora": "Buat gambar sebuah bar kayu tua, dengan cahaya hangat dan hujan di jendela. Tanpa orang dan tanpa teks.",
-          "motivo": "«bar bar» repite bar; «bar kayu tua» suena raro"
-        },
-        {
-          "antes": "Apa itu Copilot dan untuk apa?",
-          "ahora": "Apa itu Copilot dan untuk apa gunanya?",
-          "motivo": "«untuk apa» sin verbo suena incompleto"
-        },
-        {
-          "antes": "Apa itu Grok dan untuk apa?",
-          "ahora": "Apa itu Grok dan untuk apa gunanya?",
-          "motivo": "«untuk apa» sin verbo suena incompleto"
-        },
-        {
-          "antes": "Apa itu Qwen dan untuk apa?",
-          "ahora": "Apa itu Qwen dan untuk apa gunanya?",
-          "motivo": "«untuk apa» sin verbo suena incompleto"
-        },
-        {
-          "antes": "Cari AI yang paling cocok untuk sesuatu yang spesifik? Ada di <1>Pilih AI</1>",
-          "ahora": "Cari AI yang paling cocok untuk sesuatu yang spesifik? Ada di <1>AI mana yang cocok untuk…?</1>",
-          "motivo": "El enlace cambia de texto y pierde el «…»"
-        },
-        {
-          "antes": "Apa itu Copilot dan untuk apa AI dari Microsoft",
-          "ahora": "Apa itu Copilot dan untuk apa gunanya AI dari Microsoft",
-          "motivo": "«untuk apa» sin verbo suena incompleto"
-        },
-        {
-          "antes": "<1>✎</1> Ditulis dengan bantuan AI berdasarkan sumber yang ada di akhir. <2>Caranya:</2>",
-          "ahora": "<1>✎</1> Ditulis dengan bantuan AI berdasarkan sumber yang ada di akhir. <2>Cara kami melakukannya</2>",
-          "motivo": "«Caranya:» no traduce «Cómo lo hacemos»"
-        },
-        {
-          "antes": "Kapan pilih ini dan kapan jangan",
-          "ahora": "Kapan memilihnya dan kapan tidak",
-          "motivo": "«kapan jangan» no suena natural"
-        },
-        {
-          "antes": "Di Windows {n1}: Pengaturan → Aplikasi → Aplikasi terinstal, cari Copilot, tekan tiga titik dan pilih “Uninstall”.",
-          "ahora": "Di Windows {n1}: Pengaturan → Aplikasi → Aplikasi terinstal, cari Copilot, tekan tiga titik dan pilih “Hapus instalasi”.",
-          "motivo": "«Uninstall» en inglés"
-        },
-        {
-          "antes": "Buka pengaturan Edge, bagian “Appearance”, lalu cari “Copilot dan sidebar”. Di dalam Copilot, matikan tombol di toolbar.",
-          "ahora": "Buka pengaturan Edge, bagian “Tampilan”, lalu cari “Copilot dan bilah sisi”. Di dalam Copilot, matikan tombol di bilah alat.",
-          "motivo": "«Appearance» y «sidebar» en inglés"
-        },
-        {
-          "antes": "<1>Lihat pilihan lain</1> untuk belajar, bekerja dengan dokumen, atau ngoding. Meta AI belum masuk papan kami karena kami masih perlu memastikan model apa yang dipakai aplikasinya. Di <2>Pilih AI</2> ada yang lebih unggu",
-          "ahora": "<1>Lihat pilihan lain</1> untuk belajar, bekerja dengan dokumen, atau memprogram. Meta AI belum masuk papan kami karena kami masih perlu memastikan model apa yang dipakai aplikasinya. Di <2>AI mana yang cocok untuk…?</2>",
-          "motivo": "«ngoding» es forma de chat; además «Pilih AI» no traduce «¿Qué IA uso para…?»"
-        },
-        {
-          "antes": "Bantuan WhatsApp bilang memakainya opsional, tapi tidak menjelaskan tombol apa pun untuk menghapusnya sepenuhnya. Kalau kamu tidak menulisinya atau menyebutnya, ia tidak membaca chat pribadimu. Kamu bisa menghapus percak",
-          "ahora": "Bantuan WhatsApp bilang memakainya opsional, tapi tidak menjelaskan tombol apa pun untuk menghapusnya sepenuhnya. Kalau kamu tidak menulisinya atau menyebutnya, ia tidak membaca chat pribadimu. Kamu bisa menghapus percak",
-          "motivo": "«Chat restringido» queda en español"
-        },
-        {
-          "antes": "Bantuan WhatsApp: chat restringido",
-          "ahora": "Bantuan WhatsApp: chat terbatas",
-          "motivo": "«restringido» en español"
-        },
-        {
-          "antes": "Bantuan resminya untuk pemula sedikit. Kalau ada yang belum bisa kami pastikan, kami bilang di <1>Sekolah kami</1>.",
-          "ahora": "Bantuan resminya untuk pemula sedikit. Kalau ada yang belum bisa kami pastikan, kami menyebutkannya di <1>Sekolah kami</1>.",
-          "motivo": "«kami bilang» es de chat"
-        },
-        {
-          "antes": "Di milikmu, hampir pasti: model-modelnya bekerja dengan lebih dari seratus. Kalau sebuah jawaban terdengar aneh, minta ia menulis ulang dengan kalimat yang lebih sederhana.",
-          "ahora": "Dalam bahasa kamu, hampir pasti: model-modelnya bekerja dengan lebih dari seratus bahasa. Kalau sebuah jawaban terdengar aneh, minta dia menulis ulang dengan kalimat yang lebih sederhana.",
-          "motivo": "«Di milikmu» suena literal; «minta ia» es raro"
-        },
-        {
-          "antes": "Keduanya punya model terbuka yang bisa kamu unduh. Untuk memilih, lihat apa yang ingin kamu lakukan dan bandingkan posisi mereka di <1>Pilih AI</1>.",
-          "ahora": "Keduanya punya model terbuka yang bisa kamu unduh. Untuk memilih, lihat apa yang ingin kamu lakukan dan bandingkan posisi mereka di <1>AI mana yang cocok untuk…?</1>.",
-          "motivo": "«Pilih AI» no traduce el título «¿Qué IA uso para…?»"
-        },
-        {
-          "antes": "Yang juara",
-          "ahora": "Yang berada di urutan pertama",
-          "motivo": "«Juara» no equivale a «la que va primera»"
-        },
-        {
-          "antes": "Yang paling sering juara",
-          "ahora": "Yang paling sering berada di urutan pertama",
-          "motivo": "«juara» no equivale a «van primeras»"
-        },
-        {
-          "antes": "Juara di {n1} tugas",
-          "ahora": "Pertama di {n1} tugas",
-          "motivo": "«Juara» no equivale a «primera»"
-        },
-        {
-          "antes": "Juara di {n1} tugas",
-          "ahora": "Pertama di {n1} tugas",
-          "motivo": "«Juara» no equivale a «primera»"
-        },
-        {
-          "antes": "Kalau kamu hidup di Word dan Excel, Copilot ada di sebelahnya. Kalau semuanya ada di Gmail dan Drive, Gemini cocok dengan mereka. Kadang yang paling nyaman menang atas yang nilainya lebih bagus.",
-          "ahora": "Kalau kamu hidup di Word dan Excel, Copilot ada di sebelahnya. Kalau semuanya ada di Gmail dan Drive, Gemini bisa terhubung dengan keduanya. Kadang yang paling nyaman menang atas yang nilainya lebih tinggi.",
-          "motivo": "«cocok dengan mereka» es literal; «nilainya lebih bagus» poco natural"
-        },
-        {
-          "antes": "Cara mencoba dua AI dalam lima menit",
-          "ahora": "Cara mencoba dua dalam lima menit",
-          "motivo": "«AI» añadido; el original no lo dice"
-        },
-        {
-          "antes": "Bandingkan mana yang paling sedikit perlu kamu koreksi. Itulah pilihanmu, apa pun kata peringkat.",
-          "ahora": "Bandingkan mana yang paling sedikit perlu kamu koreksi. Itulah pilihanmu, apa pun yang dikatakan peringkat.",
-          "motivo": "«kata peringkat» no se entiende; falta «lo que diga»"
-        }
-      ],
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 36,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 2401,
-      "por_revisar": 224,
-      "sellados": 224,
-      "corregidos": 10,
+      "en_uso": 2452,
+      "por_revisar": 53,
+      "sellados": 53,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Benzer adlı başka bir şey göreceksin: <1>Grok Bot</1>. Bu ayrı bir uygulama; bulutta bir bilgisayarda tek başına çalışan yardımcılar var. Sohbet etmek ve soru sormak için gerekmez.",
-          "ahora": "Benzer isimde başka bir şey göreceksin: <1>Grok Bot</1>. Bu ayrı bir uygulama; bulutta bir bilgisayarda tek başına çalışan yardımcılar var. Sohbet etmek ve soru sormak için gerekmez.",
-          "motivo": "«Benzer adlı başka bir şey» no traduce «otro nombre parecido»"
+          "antes": "<1>Öğrencisin:</1> <2>matematik ve ödev</2> listesindeki ilkini seç ve senden ödevi yapmasını değil, dersi sana sormasını iste.",
+          "ahora": "<1>Öğrencisin:</1> <2>matematik ve ödev</2> arasından ilkini seç ve senden ödevi yapmasını değil, dersi sana sormasını iste.",
+          "motivo": "«listesindeki» añade un dato que no está en el original"
         },
         {
-          "antes": "Ses modu var, elleri serbest bırakıyor.",
-          "ahora": "Eller serbest ses modu var.",
-          "motivo": "«Elleri serbest bırakıyor» suena literal; no es natural"
-        },
-        {
-          "antes": "Acele etme, arka masada otur",
-          "ahora": "Sakin sakin, arka masada",
-          "motivo": "«Acele etme» añade una orden que no está; el original es «con calma»."
-        },
-        {
-          "antes": "Copilot, Microsoft'un yapay zekâ asistanı. Bir insana yazar gibi yazıyor ya da konuşuyorsun, o da sana yanıt veriyor, bir metin yazıyor, bir sayfayı özetliyor ya da görsel oluşturuyor. Web sitesinde, uygulamasında, Windo",
-          "ahora": "Copilot, Microsoft'un yapay zekâ asistanı. Ona bir insana yazar gibi yazıyor ya da konuşuyorsun, o da sana yanıt veriyor, bir metin yazıyor, bir sayfayı özetliyor ya da görsel oluşturuyor. Web sitesinde, uygulamasında, W",
-          "motivo": "«Bir insana yazar gibi yazıyor ya da konuşuyorsun» cambia el sujeto: el original dice que le escribes o hablas a él."
-        },
-        {
-          "antes": "Bu, onları telefonundan kaldırır. Meta’nın da kendi kopyasını silmesi için ayrıca istemen gerekir: adımlar <1>WhatsApp yardımında</1>.",
-          "ahora": "Bu, onları telefonundan kaldırır. Meta’nın da kendi kopyasını silmesi için ayrıca talep etmen gerekir: adımlar <1>WhatsApp yardımında</1>.",
-          "motivo": "«ayrıca istemen gerekir» suena a traducción literal; mejor «ayrıca talep etmen gerekir»"
-        },
-        {
-          "antes": "WhatsApp'ı güncelle ve sohbet listende ya da renkli dairesinde “Meta AI”yı ara. Görmüyorsan henüz hesabına gelmemiş demektir: her yerde ve her dilde yok.",
-          "ahora": "WhatsApp'ı güncelle ve sohbet listende ya da renkli çemberinde “Meta AI”yı ara. Görmüyorsan henüz hesabına gelmemiş demektir: her yerde ve her dilde yok.",
-          "motivo": "«renkli dairesinde» no se entiende; es el círculo de colores"
-        },
-        {
-          "antes": "Milyonluk soru",
-          "ahora": "Milyon dolarlık soru",
-          "motivo": "«Milyonluk soru» no es la expresión turca; se dice «Milyon dolarlık soru»"
-        },
-        {
-          "antes": "Dillerle başa çıkar",
-          "ahora": "Dillerle başa çıkma",
-          "motivo": "«Manejar idiomas» es «Dillerle başa çıkar», no «Dillerle başa çıkar» como rótulo"
-        },
-        {
-          "antes": "Kendi dilinde yaz. Başka bir dilde yanıt verirse “bana kendi dilimde yanıt ver” diye ekle, devam et.",
-          "ahora": "Ona kendi dilinde yaz. Başka bir dilde yanıt verirse “bana kendi dilimde yanıt ver” diye ekle, devam et.",
-          "motivo": "«Kendi dilinde yaz» ambiguo; el original es «Escríbele»"
-        },
-        {
-          "antes": "Dillerle başa çıkma",
-          "ahora": "Dilleri konuşmak",
-          "motivo": "«Manejar idiomas» es «hablar/dominar idiomas», no «başa çıkma»"
+          "antes": "İki yapay zekâyı beş dakikada nasıl denerim",
+          "ahora": "İki yapay zekâyı beş dakikada nasıl denersin",
+          "motivo": "El original es un rótulo, no una pregunta en primera persona"
         }
       ],
       "propuestas": [
         {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "Gmail’de, yazma, silme veya gönderme izni verirsen Grok daha fazla izin ister. Sadece okumasını istiyorsan bu seçenekleri açma. SpaceXSI, Gmail, Calendar ve Drive verilerinle eğitim yapmadığını söylüyor. Belgelerinde bunların tüm Grok kullanıcıları için olduğu yazıyor.",
-          "propuesta": "Gmail’de, yazabilsin, silebilsin veya gönderebilsin diye izin verirsen Grok daha fazla izin ister. Sadece okumasını istiyorsan bu seçenekleri açma. SpaceXSI, Gmail, Calendar ve Drive verilerinle eğitim yapmadığını söylüyor. Belgelerinde bunların tüm Grok kullanıcıları için olduğu yazıyor.",
-          "motivo": "«SpaceXSI» no es el nombre; y «Calendar»/«Drive» se dejan, pero el original dice «SpaceXSI»... además «si activas que pueda» se pierde: falta la condición de ac"
+          "es": "La prueba del algodón",
+          "ahora": "Asıl sınav",
+          "propuesta": "Turnusol testi",
+          "motivo": "«Asıl sınav» no recoge la expresión «prueba del algodón»"
         }
       ],
       "sin_sello": [],
-      "rechazadas": 24,
+      "rechazadas": 3,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2452,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 18,
-      "ejemplos": [
-        {
-          "antes": "Ik heb een blad met de huishoudkosten van deze maand. Leg me stap voor stap uit hoe ik in Excel het totaal per categorie eruit haal.",
-          "ahora": "Ik heb een blad met de huishoudkosten van deze maand. Leg me stap voor stap uit hoe ik in Excel het totaal per categorie bereken.",
-          "motivo": "«eruit haal» suena literal; mejor «berekent»"
-        },
-        {
-          "antes": "Ga naar de instellingen van Edge, het onderdeel “Weergave”, en zoek “Copilot en zijbalk”. Ga in Copilot naar de knop voor de werkbalk en zet die uit.",
-          "ahora": "Ga naar de instellingen van Edge, het onderdeel “Weergave”, en zoek “Copilot en zijbalk”. Zet in Copilot de knop voor de werkbalk uit.",
-          "motivo": "«Ga in Copilot naar de knop» cambia el sentido; es apagar el botón dentro de Copilot"
-        },
-        {
-          "antes": "<1>Gaat goed</1> voor snelle dingen zonder WhatsApp te verlaten: een vraag, een felicitatie, een plaatje voor de groep.",
-          "ahora": "<1>Komt goed van pas</1> voor snelle dingen zonder WhatsApp te verlaten: een vraag, een felicitatie, een plaatje voor de groep.",
-          "motivo": "«Gaat goed» es traducción literal; falta sujeto y suena raro"
-        },
-        {
-          "antes": "De hulp van WhatsApp zegt dat het gebruik optioneel is, maar legt geen knop uit om haar helemaal weg te halen. Als je haar niet schrijft en niet noemt, leest ze je persoonlijke chats niet. Je kunt haar gesprek verwijdere",
-          "ahora": "De hulp van WhatsApp zegt dat het gebruik optioneel is, maar legt geen knop uit om haar helemaal weg te halen. Als je haar niet schrijft en niet noemt, leest ze je persoonlijke chats niet. Je kunt haar gesprek verwijdere",
-          "motivo": "«Chat restringido» está en español"
-        },
-        {
-          "antes": "<1>In je chat met Meta AI:</1> Meta ontvangt wat je schrijft en gebruikt dat om je te antwoorden en hun AI te verbeteren.",
-          "ahora": "<1>In je chat met Meta AI:</1> Meta ontvangt wat je schrijft en gebruikt dat om je te antwoorden en zijn AI te verbeteren.",
-          "motivo": "«hun AI» debe ser «zijn AI» (concordancia con Meta)"
-        },
-        {
-          "antes": "Dat doe je met programma’s zoals Ollama of LM Studio. Er zijn modellen in veel maten: de kleine draaien op een gewone laptop en de grote vragen een computer met veel power. Verwacht niet dat de kleine antwoordt zoals die",
-          "ahora": "Dat doe je met programma’s zoals Ollama of LM Studio. Er zijn modellen in veel maten: de kleine draaien op een gewone laptop en de grote hebben een computer met veel rekenkracht nodig. Verwacht niet dat de kleine antwoor",
-          "motivo": "«power» en inglés; «vragen» suena literal"
-        },
-        {
-          "antes": "Zijn beleid zegt dat het kan gebruiken wat je schrijft om zijn modellen te trainen, nadat de gegevens die jou identificeren zijn verwijderd, en het legt geen knop uit om dat uit te zetten. Upload niets privés. Je hebt he",
-          "ahora": "Zijn beleid zegt dat het kan gebruiken wat je schrijft om zijn modellen te trainen, nadat de gegevens die jou identificeren zijn verwijderd, en het legt geen knop uit om dat uit te zetten. Zet er niets privés op. Je hebt",
-          "motivo": "«Upload niets privés» mezcla inglés y neerlandés"
-        },
-        {
-          "antes": "In de jouwe, vrijwel zeker: zijn modellen werken met meer dan honderd. Als een antwoord raar klinkt, vraag dan of het opnieuw geschreven kan worden met eenvoudigere zinnen.",
-          "ahora": "In de jouwe, vrijwel zeker: zijn modellen werken met meer dan honderd. Als een antwoord raar klinkt, vraag dan om het opnieuw te schrijven met eenvoudigere zinnen.",
-          "motivo": "«vraag dan of het opnieuw geschreven kan worden» suena omslachtig"
-        },
-        {
-          "antes": "Als je geen zin hebt om meerdere te hebben, begin dan met een van deze. We tellen in hoeveel taken van de tabel elk voorloopt op de andere van onze kaart; bij een gelijkspel tellen ze voor allebei.",
-          "ahora": "Als je geen zin hebt om meerdere te hebben, begin dan met een van deze. We tellen in hoeveel taken van de tabel elk voorloopt op de anderen van onze kaart; bij een gelijkspel tellen ze voor allebei.",
-          "motivo": "«de andere» debe ser plural: «de anderen»"
-        },
-        {
-          "antes": "Als je in Word en Excel leeft, staat Copilot daar naast. Als je alles in Gmail en Drive hebt, snapt Gemini ze. Soms wint de handigste van degene met het hoogste cijfer.",
-          "ahora": "Als je in Word en Excel leeft, staat Copilot daar naast. Als je alles in Gmail en Drive hebt, kan Gemini daarmee overweg. Soms wint de handigste van degene met het hoogste cijfer.",
-          "motivo": "«snapt Gemini ze» es raro; el original dice que Gemini se entiende con ellos"
-        },
-        {
-          "antes": "Als het werk- of privézaken zijn, kijk dan eerst wat ermee gebeurt. Je hebt het samengevat in het profiel van elke AI, in De kaart.",
-          "ahora": "Als het werk- of privézaken zijn, kijk dan eerst wat de AI ermee doet. Je hebt het samengevat in het profiel van elke AI, in De kaart.",
-          "motivo": "«wat ermee gebeurt» cambia el sentido: el original pregunta qué hace la IA con esos datos"
-        },
-        {
-          "antes": "<1>Lees je lange documenten:</1> hier scheelt het veel van de een naar de ander. Kijk bij <2>PDF’s en documenten lezen</2>.",
-          "ahora": "<1>Lees je lange documenten:</1> hier verschillen ze veel van elkaar. Kijk bij <2>PDF’s en documenten lezen</2>.",
-          "motivo": "«scheelt het veel van de een naar de ander» es una construcción forzada"
-        },
-        {
-          "antes": "Net eerste worden merk je niet in het dagelijks leven. Kies uit de bovenste drie degene die voor jou het prettigst werkt.",
-          "ahora": "Dat je net eerste staat, merk je niet in het dagelijks leven. Kies uit de bovenste drie degene die voor jou het prettigst werkt.",
-          "motivo": "«Net eerste worden» suena literal; «merk je niet» falta sujeto"
-        },
-        {
-          "antes": "Met twee heb je genoeg: eentje voor alledag en eentje voor wat die ander slechter doet. Kijk in de tabel waar de jouwe zwak is.",
-          "ahora": "Met twee heb je genoeg: eentje voor alledag en eentje voor wat die andere slechter doet. Kijk in de tabel waar de jouwe zwak is.",
-          "motivo": "«die ander» no concuerda; el original dice «esa» (la otra IA)"
-        },
-        {
-          "antes": "Je schrijft het met Q en W, zonder U ertussen. Als je het hebt gezocht als “qween”, “qwan” of “qwin”, ben je goed aangekomen.",
-          "ahora": "Je schrijft het met Q en W, zonder U ertussen. Als je het hebt gezocht als “qween”, “qwan” of “qwin”, ben je op de juiste plek.",
-          "motivo": "«goed aangekomen» suena literal"
-        },
-        {
-          "antes": "Beantwoordt vragen en zoekt ook op internet voor wat recent is.",
-          "ahora": "Het beantwoordt vragen en zoekt ook op internet voor wat recent is.",
-          "motivo": "falta el sujeto; frase telegráfica"
-        },
-        {
-          "antes": "Heeft een redeneermodus voor problemen met meerdere stappen, zoals wiskunde.",
-          "ahora": "Het heeft een redeneermodus voor problemen met meerdere stappen, zoals wiskunde.",
-          "motivo": "falta el sujeto; frase telegráfica"
-        },
-        {
-          "antes": "Je beschrijft de scène en het genereert hem.",
-          "ahora": "Je beschrijft de scène en het genereert die.",
-          "motivo": "«hem» concuerda mal con «de scène»"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "In Gmail vraagt Grok om extra rechten als je aanzet dat het mag schrijven, verwijderen of versturen. Wil je alleen dat het leest, zet die opties dan niet aan. SpaceXSI zegt dat het niet traint met je Gmail-, Calendar- of Drive-gegevens. Hun documentatie zegt dat het voor alle Grok-gebruikers beschikbaar is.",
-          "propuesta": "In Gmail vraagt Grok om extra rechten als je aanzet dat het mag schrijven, verwijderen of versturen. Wil je alleen dat het leest, zet die opties dan niet aan. SpaceXSI zegt dat het niet traint met je Gmail-, Calendar- of Drive-gegevens. Hun documentatie zegt dat ze voor alle Grok-gebruikers zijn.",
-          "motivo": "«SpaceXSI» no es el nombre; el original dice «SpaceXSI»... revisar: el original también lo dice, pero la traducción añade «disponible» y cambia el sentido de «e"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 15,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 2406,
-      "por_revisar": 229,
-      "sellados": 228,
-      "corregidos": 9,
+      "en_uso": 2452,
+      "por_revisar": 49,
+      "sellados": 48,
+      "corregidos": 4,
       "ejemplos": [
         {
-          "antes": "To są jej najlepsze miejsca w publicznych rankingach na teraz. Aktualizują się same każdego ranka.",
-          "ahora": "To są jego najlepsze miejsca w publicznych rankingach na dziś. Aktualizują się same każdego ranka.",
-          "motivo": "«jej» remite a Grok (masculino); además «na teraz» suena raro"
+          "antes": "Napisz do niego w swoim języku. Jeśli odpowie w innym, dodaj „odpowiadaj mi w moim języku” i jedź dalej.",
+          "ahora": "Napisz do niego w swoim języku. Jeśli odpowie w innym, dodaj „odpowiadaj mi w moim języku” i kontynuuj.",
+          "motivo": "«jedź dalej» es literal y suena raro"
         },
         {
-          "antes": "Minimalny wiek: {n1} lat. Między {n2} a {n3} rokiem życia potrzebna jest zgoda dorosłego opiekuna.",
-          "ahora": "Minimalny wiek: {n1} lat. Między {n2} a {n3} lat potrzebna jest zgoda dorosłego opiekuna.",
-          "motivo": "«Między {n2} a {n3} rokiem życia» no concuerda con 13 y 17"
+          "antes": "W twoim przypadku prawie na pewno: jej modele pracują z ponad setką. Jeśli odpowiedź brzmi dziwnie, poproś o przepisanie prostszymi zdaniami.",
+          "ahora": "W twoim języku, prawie na pewno: jej modele pracują z ponad setką. Jeśli odpowiedź brzmi dziwnie, poproś o przepisanie prostszymi zdaniami.",
+          "motivo": "«W twoim przypadku» no traduce «En el tuyo» (el idioma)"
         },
         {
-          "antes": "Copilot to AI od Microsoftu. Mówimy, co robi, gdzie jest (Windows, Edge, Word…), jak zacząć i jak go wyłączyć, jeśli nie chcesz.",
-          "ahora": "Copilot to AI od Microsoftu. Mówimy, co robi, gdzie jest (Windows, Edge, Word…), jak zacząć i jak go usunąć, jeśli nie chcesz.",
-          "motivo": "«wyłączyć» cambia el sentido de «quitarlo»"
+          "antes": "Oba mają otwarte modele, które możesz pobrać. Żeby wybrać, pomyśl, co chcesz zrobić, i porównaj ich miejsca w <1>Jaka AI?</1>.",
+          "ahora": "Oba mają otwarte modele, które możesz pobrać. Żeby wybrać, pomyśl, co chcesz zrobić, i porównaj ich miejsca w <1>Jaka AI do…?</1>.",
+          "motivo": "«Jaka AI?» no es el nombre de la sección «¿Qué IA uso para…?»"
         },
         {
-          "antes": "Mam arkusz z domowymi wydatkami za ten miesiąc. Wyjaśnij krok po kroku, jak w Excelu wyciągnąć sumę dla każdej kategorii.",
-          "ahora": "Mam arkusz z domowymi wydatkami za ten miesiąc. Wyjaśnij krok po kroku, jak w Excelu obliczyć sumę dla każdej kategorii.",
-          "motivo": "«wyciągnąć sumę» suena literal; mejor «obliczyć sumę»"
-        },
-        {
-          "antes": "<1>Rozejrzyj się za innymi opcjami</1>, jeśli szukasz tej, która najlepiej wypada w czymś konkretnym. Copilot nie pojawia się na naszych tablicach, bo pozwala wybierać między kilkoma modelami AI, więc nie ma jednego miej",
-          "ahora": "<1>Rozejrzyj się za innymi opcjami</1>, jeśli szukasz tej, która najlepiej wypada w czymś konkretnym. Copilot nie pojawia się na naszych tablicach, bo pozwala wybierać między kilkoma modelami AI, więc nie ma jednego miej",
-          "motivo": "«wysuwają się na czoło» no es natural; «w każdym zadaniu» cambia el sentido de «en cada tarea»"
-        },
-        {
-          "antes": "Do czatu nie. Do używania go w Wordzie albo Excelu zależy od twojego konta.",
-          "ahora": "Do czatu nie. Do używania go w Wordzie albo Excelu to zależy od twojego konta.",
-          "motivo": "falta verbo y concordancia; «zależy» no concuerda con «używania»"
-        },
-        {
-          "antes": "Tabela odświeża się sama każdego ranka na danych z rankingów. Dotknij zadania, żeby zobaczyć całą listę, przykład do skopiowania i triki.",
-          "ahora": "Tabela odświeża się sama każdego ranka na podstawie danych z rankingów. Dotknij zadania, żeby zobaczyć całą listę, przykład do skopiowania i triki.",
-          "motivo": "«na danych» es calco; en polaco «na podstawie danych»"
-        },
-        {
-          "antes": "Zaktualizuj WhatsApp i poszukaj „Meta AI” na liście czatów albo jej kolorowego kółka. Jeśli go nie widzisz, znaczy to, że jeszcze do ciebie nie dotarła: nie ma jej wszędzie ani we wszystkich językach.",
-          "ahora": "Zaktualizuj WhatsApp i poszukaj „Meta AI” na liście czatów albo jej kolorowego kółka. Jeśli jej nie widzisz, znaczy to, że jeszcze do ciebie nie dotarła: nie ma jej wszędzie ani we wszystkich językach.",
-          "motivo": "«jej kolorowego kółka»: «go» nie zgadza się z «Meta AI» (rodzaj żeński)"
-        },
-        {
-          "antes": "Dwóch ci wystarczy: jednej na co dzień i drugiej do tego, w czym ta pierwsza jest słabsza. Sprawdź w tabeli, gdzie twoja daje radę gorzej.",
-          "ahora": "Dwie ci wystarczą: jedna na co dzień i druga do tego, w czym ta pierwsza jest słabsza. Sprawdź w tabeli, gdzie twoja daje radę gorzej.",
-          "motivo": "«Dwóch ci wystarczy» no concuerda con «AI» femenino"
+          "antes": "Jeśli nigdy nie instalowało się niczego podobnego, zacznij od czatu, a to zostaw na spokojne popołudnie.",
+          "ahora": "Jeśli nigdy nie instalowało się nic podobnego, zacznij od czatu, a to zostaw na spokojne popołudnie.",
+          "motivo": "«nie instalowało się» suena raro; mejor forma impersonal natural"
         }
       ],
       "propuestas": [
         {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "W Gmailu Grok prosi o więcej uprawnień, jeśli włączysz możliwość pisania, usuwania lub wysyłania. Jeśli chcesz tylko, żeby czytał, nie włączaj tych opcji. SpaceXSI mówi, że nie trenuje na twoich danych z Gmail, Calendar ani Drive. W dokumentacji SpaceXSI jest napisane, że są one dostępne dla wszystkich użytkowników Grok.",
-          "propuesta": "W Gmailu Grok prosi o więcej uprawnień, jeśli włączysz możliwość pisania, usuwania lub wysyłania. Jeśli chcesz tylko, żeby czytał, nie włączaj tych opcji. SpaceXAI mówi, że nie trenuje na twoich danych z Gmail, Calendar ani Drive. W dokumentacji SpaceXAI jest napisane, że są dostępne dla wszystkich użytkowników Grok.",
-          "motivo": "«SpaceXSI» no es el nombre; «są one» ambiguo"
+          "es": "Se escribe con Q y W, sin U en medio. Si lo has buscado como «qween», «qwan» o «qwin», has llegado bien.",
+          "ahora": "Pisze się przez Q i W, bez U w środku. Jeśli w wyszukiwarce pojawiło się „qween”, „qwan” albo „qwin”, to dobre miejsce.",
+          "propuesta": "Pisze się przez Q i W, bez U w środku. Jeśli szukasz go jako „qween”, „qwan” albo „qwin”, trafiłeś we właściwe miejsce.",
+          "motivo": "«w wyszukiwarce pojawiło się» cambia el original; «to dobre miejsce» suena raro"
         }
       ],
       "sin_sello": [
@@ -873,197 +186,37 @@
           "tr": "Copilot to asystent sztucznej inteligencji od Microsoft. Piszesz do niego albo mówisz jak do osoby, a on odpowiada, napi"
         }
       ],
-      "rechazadas": 21,
+      "rechazadas": 3,
       "quedan": 1
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2452,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 14,
-      "ejemplos": [
-        {
-          "antes": "Grok servește la creat videoclipuri?",
-          "ahora": "Grok e bun pentru a crea videoclipuri?",
-          "motivo": "«Grok servește la creat videoclipuri?» suena a traducción literal; mejor «Grok e bun pentru a crea videoclipuri?»"
-        },
-        {
-          "antes": "Să-l folosești într-un grup",
-          "ahora": "Să o folosești într-un grup",
-          "motivo": "concordancia: «AI» es femenino"
-        },
-        {
-          "antes": "Îl face <1>SpaceXSI</1>, compania care s-a născut ca xAI și care azi aparține de SpaceX. Numele s-a schimbat de curând, așa că pe multe site-uri vei citi în continuare xAI. E aceeași casă.",
-          "ahora": "Îl face <1>SpaceXSI</1>, compania care s-a născut ca xAI și care azi aparține SpaceX. Numele s-a schimbat de curând, așa că pe multe site-uri vei citi în continuare xAI. E aceeași casă.",
-          "motivo": "«aparține de» es incorrecto en rumano"
-        },
-        {
-          "antes": "Acestea sunt cele mai bune locuri ale lui chiar acum în clasamentele publice. Se actualizează singure în fiecare dimineață.",
-          "ahora": "Acestea sunt cele mai bune poziții ale sale chiar acum în clasamentele publice. Se actualizează singure în fiecare dimineață.",
-          "motivo": "«locuri ale lui» suena literal; el original habla de puestos en rankings"
-        },
-        {
-          "antes": "Qwen este inteligența artificială de la Alibaba. Sunt două lucruri deodată: un chat pe care îl folosești pe web sau pe mobil, care acum se numește Qwen Studio, și o familie de modele pe care oricine le poate descărca ca ",
-          "ahora": "Qwen este inteligența artificială de la Alibaba. Este două lucruri deodată: un chat pe care îl folosești pe web sau pe mobil, care acum se numește Qwen Studio, și o familie de modele pe care oricine le poate descărca ca ",
-          "motivo": "«Folosește la» es incorrecto; además «Sunt două lucruri» no concuerda con «Qwen» (o AI)."
-        },
-        {
-          "antes": "Modelele sale deschise Qwen3 lucrează cu {n1} de limbi și dialecte.",
-          "ahora": "Modelele sale deschise Qwen3 lucrează cu {n1} limbi și dialecte.",
-          "motivo": "«{n1} de limbi» es incorrecto con 119; debe ser «{n1} limbi»."
-        },
-        {
-          "antes": "Imaginează-ți un caracatiță cu ochelari de soare luând aperitivul pe o terasă, în stil desen cu creionul.",
-          "ahora": "Imaginează-ți o caracatiță cu ochelari de soare luând aperitivul pe o terasă, în stil desen cu creionul.",
-          "motivo": "«un caracatiță»: caracatiță es femenino"
-        },
-        {
-          "antes": "Care e cel mai bun AI dintre toate?",
-          "ahora": "Care e cea mai bună AI dintre toate?",
-          "motivo": "«AI» es femenino: «cea mai bună AI»"
-        },
-        {
-          "antes": "Dintre cele {n1} AI-uri din meniul nostru, cu datele publice de la LMArena (licența CC BY {n2}) adaptate de TokenTapas. Date din {d1}. <1>Surse și licențe</1>.",
-          "ahora": "Dintre cele {n1} AI din meniul nostru, cu datele publice de la LMArena (licența CC BY {n2}) adaptate de TokenTapas. Date din {d1}. <1>Surse și licențe</1>.",
-          "motivo": "«AI-uri» no; plural es «AI»"
-        },
-        {
-          "antes": "Tradu acest mesaj în [limbă] cu ton apropiat și apoi explică-mi cele două fraze care ți-au fost cel mai greu de tradus: [lipește textul].",
-          "ahora": "Tradu acest mesaj în [limbă] cu un ton familiar și apoi explică-mi cele două fraze care ți-au fost cel mai greu de tradus: [lipește textul].",
-          "motivo": "«ton apropiat» suena literal; mejor «ton apropiat» → «ton cald» o «ton familiar»"
-        },
-        {
-          "antes": "Îți dau poza unui grafic. Spune-mi în trei fraze ce arată, ca și cum i-ai explica cuiva căruia nu-i plac cifrele.",
-          "ahora": "Îți dau poza unui grafic. Spune-mi în trei fraze ce arată, ca și cum i-ai explica cuiva care urăște cifrele.",
-          "motivo": "«ca și cum i-ai explica» es correcto, pero «căruia nu-i plac cifrele» cambia el original («odia los números»)"
-        },
-        {
-          "antes": "Politica sa spune că poate folosi ce scrii pentru a-și antrena modelele, după ce scoate datele care te identifică, și nu explică niciun buton pentru a opri asta. Nu încărca nimic privat. Ai rezumatul în <1>fișa</1> sa.",
-          "ahora": "Politica sa spune că poate folosi ce scrii pentru a-și antrena modelele, după ce scoate datele care te identifică, și nu explică niciun buton pentru a opri asta. Nu-i încărca nimic privat. Ai rezumatul în <1>fișa</1> ei.",
-          "motivo": "«Nu încărca nimic privat» pierde «le» (a la IA) y «în fișa sa» suena raro"
-        },
-        {
-          "antes": "Nu există o AI care să câștige la toate. Unele scriu mai bine, altele caută mai bine pe internet și altele sunt cele pe care trebuie să le folosești pentru o imagine. Aici ai cea care iese prima la fiecare sarcină după c",
-          "ahora": "Nu există o AI care să câștige la toate. Unele scriu mai bine, altele caută mai bine pe internet și altele sunt cele pe care trebuie să le folosești pentru o imagine. Aici ai cea care ocupă primul loc la fiecare sarcină ",
-          "motivo": "«cea care iese prima» y «sari de la o aplicație la alta» son literales; «clasamentele» está bien"
-        },
-        {
-          "antes": "Cea care merge cel mai bine la fiecare sarcină",
-          "ahora": "Cea care se descurcă cel mai bine la fiecare sarcină",
-          "motivo": "«merge cel mai bine» es literal; mejor «se descurcă cel mai bine»"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "În Gmail, Grok cere mai multe permisiuni dacă activezi ca el să poată scrie, șterge sau trimite. Dacă vrei doar să citească, nu activa acele opțiuni. SpaceXSI spune că nu antrenează cu datele tale din Gmail, Calendar sau Drive. Documentația lor spune că sunt pentru toți utilizatorii Grok.",
-          "propuesta": "În Gmail, Grok cere mai multe permisiuni dacă activezi să poată scrie, șterge sau trimite. Dacă vrei doar să citească, nu activa acele opțiuni. SpaceXSI spune că nu antrenează cu datele tale din Gmail, Calendar sau Drive. Documentația lor spune că sunt pentru toți utilizatorii Grok.",
-          "motivo": "«ca el să poată» suena literal; mejor «să poată»"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 21,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2452,
-      "por_revisar": 275,
-      "sellados": 275,
-      "corregidos": 14,
-      "ejemplos": [
-        {
-          "antes": "Skapa en bild av en gammal träbar i en bar, med varmt ljus och regn i fönstret. Inga personer och ingen text.",
-          "ahora": "Skapa en bild av en gammal bardisk i trä, med varmt ljus och regn i fönstret. Inga personer och ingen text.",
-          "motivo": "«träbar i en bar» es una traducción literal y redundante; «barra de bar» es «bardisk»."
-        },
-        {
-          "antes": "Vad Grok är och vad det används till, innanför och utanför X",
-          "ahora": "Vad Grok är och vad det används till, både i och utanför X",
-          "motivo": "«innanför» no se usa así para dentro de una app"
-        },
-        {
-          "antes": "Det gör <1>SpaceXSI</1>, företaget som föddes som xAI och som i dag tillhör SpaceX. Namnet har ändrats nyligen, så på många webbplatser kommer du fortfarande att läsa xAI. Det är samma hus.",
-          "ahora": "Det gör <1>SpaceXSI</1>, företaget som föddes som xAI och som i dag tillhör SpaceX. Namnet har ändrats nyligen, så på många webbplatser kommer du fortfarande att läsa xAI. Det är samma företag.",
-          "motivo": "«samma hus» es literal"
-        },
-        {
-          "antes": "Hur betyget ser ut",
-          "ahora": "Hur betyget ligger till",
-          "motivo": "frase poco natural"
-        },
-        {
-          "antes": "<1>Om du aktiverar ”Chat restringido”</1> i en konversation (tidigare ”Privacidad avanzada del chat”), går det inte att använda Meta AI-funktionerna där.",
-          "ahora": "<1>Om du aktiverar ”Begränsad chatt”</1> i en konversation (tidigare ”Avancerad chattintegritet”), går det inte att använda Meta AI-funktionerna där.",
-          "motivo": "nombres de funciones en español"
-        },
-        {
-          "antes": "Dina meddelanden med vänner och familj är fortfarande end-to-end-krypterade: varken WhatsApp eller Meta kan läsa dem. Det Meta däremot får är <1>det du delar med sin AI</1>.",
-          "ahora": "Dina meddelanden med vänner och familj är fortfarande end-to-end-krypterade: varken WhatsApp eller Meta kan läsa dem. Det Meta däremot får är <1>det du delar med dess AI</1>.",
-          "motivo": "«sin AI»: el posesivo debe concordar con Meta"
-        },
-        {
-          "antes": "GitHub: officiellt arkiv för Qwen3",
-          "ahora": "GitHub: officiellt repo för Qwen3",
-          "motivo": "«arkiv» no es «repositorio»"
-        },
-        {
-          "antes": "Vilken AI du ska använda till vad: tabell efter uppgifter",
-          "ahora": "Vilken AI du ska använda till vad: tabell per uppgift",
-          "motivo": "«tabell efter uppgifter» suena literal"
-        },
-        {
-          "antes": "Det finns ingen AI som vinner på allt. Vissa skriver bättre, andra söker bättre på internet och andra är de du ska använda för en bild. Här har du den som ligger först i varje uppgift enligt de offentliga rankningarna oc",
-          "ahora": "Det finns ingen AI som vinner på allt. Vissa skriver bättre, andra söker bättre på internet och andra är de du ska använda för en bild. Här har du den som ligger först i varje uppgift enligt de offentliga rankningarna oc",
-          "motivo": "«hålla dig till» cambia el sentido; el original dice «quedarte con»"
-        },
-        {
-          "antes": "Svarar på frågor och söker även på internet för det som är nytt.",
-          "ahora": "Svarar på frågor och söker även på internet efter sådant som är nytt.",
-          "motivo": "«för det som är nytt» suena literal; falta concordancia"
-        },
-        {
-          "antes": "För något från i dag eller den här veckan, be den söka på internet och ge dig länkarna.",
-          "ahora": "Om det gäller något från i dag eller den här veckan, be den söka på internet och ge dig länkarna.",
-          "motivo": "«För något från i dag» suena literal"
-        },
-        {
-          "antes": "Att ligga först med lite gör ingen skillnad i vardagen. Bland de tre översta, välj den som känns mest bekväm för dig.",
-          "ahora": "Att ligga först med en hårsmån märks inte i vardagen. Bland de tre översta, välj den som känns mest bekväm för dig.",
-          "motivo": "«por poco» mal traducido; «con la que» es «den»"
-        },
-        {
-          "antes": "Två räcker: en för vardagen och en för det den andra är sämre på. Titta i tabellen var din sviker.",
-          "ahora": "Två räcker: en för vardagen och en för det den är sämre på. Titta i tabellen var din sviker.",
-          "motivo": "«esa» es «den» (la otra), no «den andra»"
-        },
-        {
-          "antes": "Nej. Placeringarna kommer från offentliga rankningar, där tusentals personer röstar blint om vilket svar de gillar mest. Vi berättar om det i <1>så gör vi</1>.",
-          "ahora": "Nej. Placeringarna kommer från offentliga rankningar, där tusentals personer röstar blint om vilket svar de gillar mest. Vi berättar om det i <1>hur vi gör det</1>.",
-          "motivo": "«cómo lo hacemos» es «hur vi gör det»"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "En Gmail, Grok pide más permisos si activas que pueda escribir, borrar o enviar. Si solo quieres que lea, no actives esas opciones. SpaceXSI dice que no entrena con tus datos de Gmail, Calendar ni Drive. Su documentación dice que están para todos los usuarios de Grok.",
-          "ahora": "I Gmail ber Grok om fler behörigheter om du slår på att den får skriva, radera eller skicka. Om du bara vill att den läser ska du inte slå på de alternativen. SpaceXSI säger att de inte tränar på dina data från Gmail, Calendar eller Drive. Deras dokumentation säger att de finns för alla Grok-användare.",
-          "propuesta": "I Gmail ber Grok om fler behörigheter om du slår på att den får skriva, radera eller skicka. Om du bara vill att den läser ska du inte slå på de alternativen. SpaceXSI säger att den inte tränar på dina data från Gmail, Calendar eller Drive. Deras dokumentation säger att de finns för alla Grok-användare.",
-          "motivo": "«SpaceXSI» no existe; el original dice «SpaceXSI» como nombre propio, pero se traduce mal el sentido: «dice que no entrena» es «säger att den inte tränar»"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 19,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 318,
-    "entrada": 408448,
-    "salida": 38504
+    "llamadas": 29,
+    "entrada": 32094,
+    "salida": 2425
   },
-  "gasto_dolares": 0.084,
-  "avisos": [
-    "Bahasa Indonesia: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1204 (line 1 column 1205)"
-  ]
+  "gasto_dolares": 0.006,
+  "avisos": []
 }
