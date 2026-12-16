@@ -16,7 +16,7 @@
 - Escribe el JSON de `docs/FORMATO-DATOS.md` («Guías a fondo»): entre 650 y 950 palabras, `publicado` = hoy, `comprobado` = la fecha más antigua que traen las páginas del dossier (nunca hoy por defecto), `titulo_google` con las búsquedas reales, bloque `especial: "puestos"` si el tema lo pide (sin nombres de modelo ni puestos en el texto) y `fuentes` solo con enlaces oficiales que estén en el dossier. Devuelve aparte un `respaldo`: cada afirmación sobre una IA con una cita literal del dossier; se guarda en `agentes/registro/guionista-respaldo-<slug>.json`, nunca dentro de la guía.
 - Controles, en este orden; si algo falla hay un segundo intento con los motivos y, si vuelve a fallar, no se publica y se avisa:
   1. `agentes/comun/guia-fondo-validacion.mjs`: largo, pago, lugares, muletillas, enlaces internos; además cifras y rutas de menú (`Menú → Opción`) que salgan del dossier, citas literales del respaldo y nada de puestos ni nombres de modelos.
-  2. Parecido máximo de 0,4 con cualquier guía, clase, ficha o truco nuestro (`parecidoCon`) y ninguna secuencia de 8 palabras copiada del dossier.
+  2. Parecido máximo de 0,4 con cualquier guía, clase, ficha o truco nuestro (`parecidoCon`) y ninguna secuencia copiada: 8 palabras de la ayuda de Google o 14 de nuestras páginas.
   3. El filtro de piezas peligrosas del punto 1.
   4. Segunda opinión con el encargo contrario: puede tumbar la guía, nunca aprobarla sola.
   5. `npm run build` sin errores con la guía puesta y `dist/guias/<slug>/index.html`; si no, se retira la guía.

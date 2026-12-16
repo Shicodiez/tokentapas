@@ -536,10 +536,15 @@ export function validarGuiaGenerada({
     }
   }
 
-  const copia = secuenciaCopiada(dossier?.texto ?? '', visible, 8);
+  // De la ayuda de las compañías, ni 8 palabras seguidas. De nuestras propias
+  // páginas solo se evita el copia y pega (14): repetir «revisa lo que propone
+  // antes de aprobarlo» no es copiar a nadie, y el parecido ya se mide aparte.
+  const ayudaAjena = (dossier?.ayuda_google ?? []).map((x) => x?.texto ?? '').join('\n');
+  const copiaAjena = ayudaAjena ? secuenciaCopiada(ayudaAjena, visible, 8) : null;
+  const copia = copiaAjena ?? secuenciaCopiada(dossier?.texto ?? '', visible, 14);
   if (copia) {
     errores.push(
-      `copia una secuencia de 8 palabras del dossier («${copia}»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra.`,
+      `copia una secuencia de ${copiaAjena ? 8 : 14} palabras del dossier («${copia}»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra.`,
     );
   }
 

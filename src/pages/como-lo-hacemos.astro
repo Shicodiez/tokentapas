@@ -12,8 +12,8 @@ const pasos = [
   { n: '2', titulo: 'Comprobamos que cuadran', texto: 'Otro programa revisa que cada dato coincide con su fuente y que su licencia nos deja usarlo. Si algo no se puede comprobar, la web pone «por confirmar» en vez de inventar.' },
   { n: '3', titulo: 'Los puestos los calcula el código', texto: 'Qué IA va primera en cada tarea, sus puestos y sus fechas los saca un programa a partir de los datos, sin IA. Así nadie puede «colar» una IA por delante de otra.' },
   { n: '4', titulo: 'La IA solo redacta', texto: 'Una IA escribe los textos explicativos: el resumen de cada guía, las novedades, los trucos y las fichas. Le pedimos lenguaje sencillo y le prohibimos inventar cifras. En las novedades de Google también lee su centro de ayuda oficial, y el apartado «Cómo encaja con lo que ya había» solo puede usar lo que ya tenemos publicado (guías, puestos, trucos y novedades anteriores), nunca opiniones suyas.' },
-  { n: '5', titulo: 'Un revisor automático lo para si algo falla', texto: 'Antes de publicar, otro programa vuelve a mirar la fuente oficial (si el anuncio ya no está, no se publica), descarta las novedades repetidas y frena cualquier texto que hable de precios o que no se entienda. Una segunda IA da su opinión y puede tumbar el texto, pero nunca aprobarlo por su cuenta.' },
-  { n: '6', titulo: 'Lo vigilamos cada día', texto: 'Un último programa comprueba cada mañana que todo ha salido bien y avisa si algo se ha quedado a medias. Además, una vez al mes repasamos lo que no se puede comprobar solo, como la privacidad de cada IA.' },
+  { n: '5', titulo: 'Un revisor automático lo para si algo falla', texto: 'Antes de publicar, otro programa vuelve a mirar la fuente oficial (si el anuncio ya no está, no se publica), descarta las novedades repetidas y frena cualquier texto que hable de precios, que no se entienda o que aconseje algo peligroso, como darle tus contraseñas a una IA o ejecutar sin mirar lo que te diga. Una segunda IA da su opinión y puede tumbar el texto, pero nunca aprobarlo por su cuenta.' },
+  { n: '6', titulo: 'Lo vigilamos cada día', texto: 'Un último programa comprueba cada mañana que todo ha salido bien y avisa si algo se ha quedado a medias. También miramos qué busca la gente en Google para llegar hasta aquí, siempre en totales y sin saber quién es nadie, para decidir qué explicar después. Además, una vez al mes repasamos lo que no se puede comprobar solo, como la privacidad de cada IA.' },
 ];
 ---
 <Base
@@ -59,7 +59,7 @@ const pasos = [
         ))}
       </ol>
       <p>Por eso las páginas con textos de la IA llevan el aviso <em>«hecho con ayuda de IA»</em>. Las guías largas de <a href="/escuela/">la escuela</a> también se escriben con ayuda de IA, a partir de la ayuda oficial de cada compañía, y cada paso lleva el enlace a su fuente.</p>
-      <p data-idioma="completa">Las <a href="/guias/">guías</a> se hacen igual: la IA ayuda a redactar, las fuentes van al final de la página y los puestos los pone el código cada mañana.</p>
+      <p data-idioma="completa">Las <a href="/guias/">guías</a> se hacen igual: la IA ayuda a redactar, las fuentes van al final de la página y los puestos los pone el código cada mañana. Como mucho sale una nueva por semana: la escribe un programa con IA que solo puede usar lo que ya tenemos comprobado en la web y la ayuda oficial de Google. Cada dato tiene que llevar detrás la frase de donde sale; si falta, la guía no se publica.</p>
       <p>Usamos programas e IA porque el mundo de la IA cambia cada día: sin ellos no podríamos tener los rankings y las novedades al día. Lo que no dejamos en manos de la IA son los datos: las cifras, los puestos y las fechas.</p>
       <p>Las versiones en otros idiomas las traducimos con ayuda de IA a partir de la española. Un programa comprueba que no falte ningún dato ni enlace, y una segunda IA, que solo busca fallos, lee cada texto.</p>
     </article>
