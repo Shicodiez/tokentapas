@@ -100,6 +100,13 @@ Busca errores de verdad:
 - copias literales del DOSSIER o ejemplos poco útiles;
 - cualquier consejo peligroso (ejecutar sin revisar órdenes de una IA, dar contraseñas o claves, saltarse normas o filtros).
 
+Lo que NO es motivo para tumbarla:
+- el bloque con "especial": "puestos": es correcto que no lleve datos. Los puestos los pone el código de la web desde los rankings públicos y se actualizan solos cada mañana;
+- que deje fuera cosas del DOSSIER: una guía corta elige. Un matiz solo importa si la guía da ese dato y, sin el matiz, quien lo lee entiende algo falso;
+- que un aviso esté en otro bloque de la guía: léela entera antes de decidir;
+- el gusto: frases que tú escribirías de otra forma.
+En "problemas" pon solo fallos que justifiquen tumbarla, con la frase exacta de la guía. Si no hay ninguno, rechazar es false y "problemas" va vacío.
+
 Responde solo JSON, sin markdown:
 {"rechazar": true|false, "motivo": "explicación breve en castellano", "problemas": ["problema concreto", "..."]}`;
 
