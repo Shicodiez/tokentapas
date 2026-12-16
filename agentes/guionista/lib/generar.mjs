@@ -33,7 +33,8 @@ TU TRABAJO
 - Extensión: entre 650 y 950 palabras en total; apunta a 750-900 para no quedarte corto. Cuenta las palabras antes de responder. Ni una menos ni una más.
 - Presupuesto de palabras OBLIGATORIO (sin paja, todo con datos del DOSSIER): la "respuesta" tiene que tener 70-90 palabras (mínimo 70, no una frase corta). Incluye 2 o 3 bloques con "parrafos" (200-300 palabras entre todos), cada uno con su propio asunto y con párrafos de 25-50 palabras: nada de muros de texto. Además: 4 tarjetas con t y d de 15-25 palabras; 4 o 5 pasos de 20-30 palabras; 3 o 4 prompts de 15-25 palabras; 4 o 5 avisos de 15-25 palabras; 4 o 5 preguntas con respuestas de 20-35 palabras. Suma todo antes de enviar: si no llega a 750 palabras, amplía los párrafos y las respuestas con más detalle del DOSSIER.
 - Usa solo datos del DOSSIER. No inventes funciones, menús, límites, edades, fechas, cifras, precios ni ejemplos que no estén en el DOSSIER.
-- Si el DOSSIER no da para una guía honrada y útil, responde {"descartar": true, "motivo": "explicación breve"}.
+- En "respaldo" van solo datos que el DOSSIER dice. Que algo NO aparezca no se respalda con una cita: no lo metas ahí.
+- Si el DOSSIER no contesta a la pregunta principal de «buscan», o no da para una guía honrada y útil, responde {"descartar": true, "motivo": "explicación breve"}.
 - Nada de países, regiones, continentes ni ciudades.
 - Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
 - Nada de muletillas de IA ni frases hechas (prohibido empezar con «Además,», «En resumen», «Se trata de», etc.). Escribe con tus palabras; NO copies ninguna frase literal del DOSSIER, ni siquiera una secuencia de 8 palabras seguidas (aunque cambies solo una palabra), ni listas de nombres de servicios o herramientas: reescribe todo desde cero como si se lo contaras a un amigo. Si el DOSSIER enumera varios servicios, herramientas o funciones, NO los enumeres todos: di «varias herramientas» y como mucho nombra dos. Las únicas citas literales del DOSSIER van en el campo "respaldo", nunca en el texto de la guía.
@@ -122,7 +123,7 @@ export function guiaModelo(raiz, excluirSlug = null) {
   return null;
 }
 
-export function construirUsuarioGuionista({ tema, dossier, hoy, modelo = null, feedback = [] }) {
+export function construirUsuarioGuionista({ tema, dossier, hoy, modelo = null, anterior = null, feedback = [] }) {
   const fuentes = (dossier?.enlaces_oficiales ?? []).slice(0, 40);
   const llevaPuestos = temaLlevaPuestos(tema);
   const partes = [
@@ -151,6 +152,9 @@ export function construirUsuarioGuionista({ tema, dossier, hoy, modelo = null, f
     'Devuelve ahora el JSON de la guía.',
   ];
   if (feedback.length > 0) {
+    if (anterior) {
+      partes.push('', 'TU RESPUESTA ANTERIOR (corrígela: cambia solo lo que falla y deja igual el resto):', JSON.stringify(anterior));
+    }
     partes.push('', 'CORRIGE ESTOS PROBLEMAS DE LA RESPUESTA ANTERIOR:');
     for (const error of feedback.slice(0, 12)) partes.push(`- ${error}`);
   }

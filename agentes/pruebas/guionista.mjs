@@ -363,11 +363,21 @@ await prueba('Guionista: rechaza puestos y nombres de modelos en el texto', asyn
   assert.ok(v2.errores.some((e) => /modelo concreto/.test(e)), v2.errores.join('; '));
 });
 
-await prueba('Guionista: rechaza si copia 8 palabras del dossier', async () => {
+await prueba('Guionista: rechaza si copia 8 palabras de la ayuda ajena, no de una página nuestra', async () => {
   const raiz = prepararRaiz('copia');
   const salida = salidaGuia({ tema: { con_puestos: false }, dossier: dossierFalso() });
   salida.bloques[0].tarjetas[0].d = 'Mistral Vibe es el asistente de Mistral AI y antes se llamaba Le Chat.';
   const validado = validarGuiaGenerada({
+    salida,
+    tema: { slug: 'mistral-test', ia: 'mistral', con_puestos: false },
+    dossier: { ...dossierFalso(), ayuda_google: [{ url: 'https://support.google.com/x', texto: salida.bloques[0].tarjetas[0].d }] },
+    hoy: HOY,
+    raiz,
+    corpus: [],
+  });
+  assert.equal(validado.ok, false);
+  assert.ok(validado.errores.some((e) => /copia una secuencia/.test(e)), validado.errores.join('; '));
+  const propio = validarGuiaGenerada({
     salida,
     tema: { slug: 'mistral-test', ia: 'mistral', con_puestos: false },
     dossier: dossierFalso(),
@@ -375,8 +385,7 @@ await prueba('Guionista: rechaza si copia 8 palabras del dossier', async () => {
     raiz,
     corpus: [],
   });
-  assert.equal(validado.ok, false);
-  assert.ok(validado.errores.some((e) => /copia una secuencia/.test(e)), validado.errores.join('; '));
+  assert.ok(!(propio.errores ?? []).some((e) => /copia una secuencia/.test(e)), (propio.errores ?? []).join('; '));
 });
 
 await prueba('Guionista: rechaza una guía demasiado parecida a otra nuestra', async () => {

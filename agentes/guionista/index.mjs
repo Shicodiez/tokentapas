@@ -259,6 +259,7 @@ export async function procesarGuionista({
     let descartadoPorIA = null;
     let ultimosErrores = [];
     let falloApi = false;
+    let respuestaPrevia = null;
 
     for (let intento = 1; intento <= 2; intento += 1) {
       let salida;
@@ -270,6 +271,7 @@ export async function procesarGuionista({
             dossier,
             hoy,
             modelo: guiaModelo(raiz, tema.slug),
+            anterior: respuestaPrevia,
             feedback: ultimosErrores,
           }),
           maxTokens: 7000,
@@ -286,6 +288,7 @@ export async function procesarGuionista({
         descartadoPorIA = String(salida.motivo ?? 'la IA ha preferido no escribir la guía').slice(0, 300);
         break;
       }
+      respuestaPrevia = salida;
       const validado = validarGuiaGenerada({
         salida,
         tema: preparadoTema,
