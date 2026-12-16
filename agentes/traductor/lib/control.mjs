@@ -22,13 +22,13 @@ const cifras = (t) => (marcasFuera(t).replace(/[23]D\b/g, ' ').match(/\d+(?:[.,]
 const enlaces = (t) => (marcasFuera(t).match(/[\w.+-]+@[\w-]+\.\w+|\b[\w-]+\.(?:com|org|ai|dev|io|net)\b/g) ?? []).sort().join(' ');
 
 // Botones y menús que se han quedado en español: «Añadir archivos» tiene que salir en el idioma del lector (o en inglés).
-const BOTON = /[áéíóúñ¿¡]|(?<!\p{L})(subir|cuadernos?|todos|todas|guardar|ajustes|detener|archivos?|nuevo|nueva|crear|ver|abrir|cerrar|borrar|datos|fuentes|aplicaciones|tareas|hoy)(?!\p{L})/iu;
-const COMUNES = { pt: /^(ver|abrir|todos|todas)$/i, gl: /./, ca: /^(nova|obrir)$/i, it: /^(nuova)$/i };
+const BOTON = /[áéíóúñ¿¡]|(?<!\p{L})(subir|cuadernos?|todos|todas|guardar|ajustes|detener|archivos?|nuevo|nueva|crear|ver|abrir|cerrar|borrar|datos|fuentes|aplicaciones|tareas|hoy|conectores|bibliotecas|complementos|memorias|enviar|usar|gente|siempre|directorio|actualizar|editar|deshacer|rehacer|mover|desconectar|conectar|escribir|seguir|instrucciones|permitir|retocar|acertar|personalizar)(?!\p{L})/iu;
+const COMUNES = { pt: /^(ver|abrir|todos|todas|conectores|bibliotecas|complementos|enviar|usar|editar|desconectar|conectar|permitir|personalizar)$/i, gl: /./, ca: /^(nova|obrir)$/i, it: /^(nuova)$/i };
 // Palabras que delatan por sí solas que algo se ha quedado en español. Se miran fuera de comillas, webs y nombres propios.
-const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria'.split(' '));
+const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria escritorio cuidado clics conectores bibliotecas complementos siempre gente seguir instrucciones cuece fondo modo'.split(' '));
 const SE_PARECEN = {
-  en: 'el los las del con y', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio', fr: 'las con tus entre y', de: 'los', it: 'una con del cuando memoria', id: 'las memoria', tr: 'el',
-  nl: 'el personas', ro: 'cu el una memoria con', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y con', sv: 'el personas', tl: 'y las los del',
+  en: 'el los las del con y clics', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio conectores bibliotecas complementos cuidado fondo modo gente', fr: 'las con tus entre y clics', de: 'los', it: 'una con del memoria fondo modo gente', id: 'las memoria', tr: 'el',
+  nl: 'el personas', ro: 'cu el una memoria con modo', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el personas', tl: 'y las los del',
 };
 function espanolColado(es, tr, codigo) {
   const limpio = (t) => marcasFuera(t).replace(/Agencia Española de Protección de Datos/g, ' ').replace(/[“"„«‹「『‘][^”"“»›」』’]{0,160}[”"“»›」』’]/g, ' ').replace(/[\w.+-]*[\w-]+\.[a-z]{2,}(?:\/\S*)?/gi, ' ');
@@ -43,6 +43,7 @@ function espanolColado(es, tr, codigo) {
   return null;
 }
 
+const SIN_ANGULARES = new Set(['en', 'pt', 'de', 'id', 'tr', 'nl', 'pl', 'sv']);
 // Idiomas que comparten tildes con el español
 const TILDES = { pt: /./, gl: /./, ca: /./, hu: /./, cs: /./, sk: /./, is: /./, ga: /./, vi: /./ };
 function botonSinTraducir(es, tr, codigo) {
@@ -56,14 +57,19 @@ function botonSinTraducir(es, tr, codigo) {
 
 // Nombres que no se pueden cambiar por otros (el 16 dic 2026 el Revisor cambió «Gemini» por «DeepSeek» en algunas correcciones).
 const NOMBRES = ['ChatGPT', 'Claude', 'Gemini', 'Copilot', 'Grok', 'DeepSeek', 'Mistral', 'Vibe', 'Meta AI', 'Qwen', 'Kimi', 'OpenAI', 'Google', 'Microsoft', 'xAI', 'SpaceX', 'Anthropic', 'Alibaba', 'Moonshot', 'LMArena', 'Epoch AI', 'OpenRouter', 'GitHub', 'Hacker News', 'Wikidata', 'TokenTapas', 'Cloudflare', 'Gmail', 'WhatsApp', 'Instagram', 'Facebook', 'Windows', 'Word', 'Excel', 'PowerPoint', 'Python', 'NotebookLM', 'Nano Banana', 'Codex', 'Cowork', 'Canvas', 'Android', 'iPhone', 'Slack', 'Notion'];
-const nombresDe = (t) => NOMBRES.filter((n) => new RegExp(`(?<![\\p{L}\\d])${n.replace(' ', '[ -]')}(?!\\p{Ll})`, 'u').test(t));
+// En estos idiomas los nombres llevan terminación («w Gmailu», «Pythona»): se admite una corta.
+const DECLINAN = new Set(['pl', 'cs', 'sk', 'hr', 'hu', 'fi', 'ro', 'sv']);
+const nombresDe = (t, codigo) => NOMBRES.filter((n) => new RegExp(`(?<![\\p{L}\\d])${n.replace(' ', '[ -]')}${DECLINAN.has(codigo) ? '\\p{Ll}{0,4}' : ''}(?!\\p{Ll})`, 'u').test(t));
 
 // null si está bien; si no, qué falla (se le cuenta a la IA para que lo arregle).
 export function revisarTraduccion(es, tr, idioma) {
   if (!traduccionValida(es, tr)) return 'las marcas <1>, {n1}… no coinciden con el original, o hay un < o > de más';
   if (/\[object|undefined/.test(tr)) return 'texto roto';
+  if (/[¿¡]/.test(tr) && !['gl', 'ast'].includes(idioma.codigo)) return 'queda un signo ¿ o ¡, que solo se usa en español';
+  if (/[«»]/.test(tr) && SIN_ANGULARES.has(idioma.codigo)) return 'las comillas «» no se usan en este idioma: pon las suyas';
+  if (idioma.codigo === 'pl' && /\p{L}(?:łeś|łaś)(?!\p{L})/u.test(tr)) return 'el pasado en «-łeś/-łaś» obliga a decir si el lector es hombre o mujer: usa el presente o una forma impersonal';
   if (soloMarcas(es)) return null;
-  const ne = nombresDe(es), nt = nombresDe(tr);
+  const ne = nombresDe(es), nt = nombresDe(tr, idioma.codigo);
   const pierde = ne.filter((n) => !nt.includes(n)), gana = nt.filter((n) => !ne.includes(n));
   if (pierde.length || gana.length) return `los nombres no coinciden con el original:${pierde.length ? ` falta ${pierde.join(', ')}` : ''}${gana.length ? ` sobra ${gana.join(', ')}` : ''}`;
   if (cifras(es) !== cifras(tr)) return 'los números no coinciden con el original';
