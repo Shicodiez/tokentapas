@@ -14,7 +14,7 @@ export function tandas(lista, max = 30, letras = 4500) {
 
 const ESPANOL = /(?<!\p{L})(el|los|las|una|unas|unos|del|qué|cómo|más|también|puedes|tienes|cada|pero|está|están|esto|esta|hay|sus|tus|muy|desde|hasta|cuando|donde|aquí|según|sin)(?!\p{L})/giu;
 // Palabras de esa lista que existen igual en otros idiomas
-const IGUALES = { pt: /^(cada|está|esta)$/i, it: /^(una|del|sin|sus|el|cada|tus)$/i, fr: /^(sus|tus|sin|est|el|las)$/i, ca: /^(el|una|del|cada|sense|sus|sin|unes)$/i, gl: /./, tr: /^(el|en|tus|sin)$/i, ro: /^(una|sus|cada|el|cu)$/i, id: /^(el|las)$/i, tl: /^(los|las|el|pero)$/i };
+const IGUALES = { pt: /^(cada|está|esta)$/i, it: /^(una|del|sin|sus|el|cada|tus)$/i, fr: /^(sus|tus|sin|est|el|las)$/i, ca: /^(el|una|del|cada|sense|sus|sin|unes)$/i, gl: /./, tr: /^(el|en|tus|sin)$/i, nl: /^(los|las|el)$/i, sv: /^(sin|del|el)$/i, pl: /^(las)$/i, ro: /^(una|sus|cada|el|cu)$/i, id: /^(el|las)$/i, tl: /^(los|las|el|pero)$/i };
 
 const marcasFuera = (t) => t.replace(/<\/?\d+\/?>|\{[ndoc]\d+\}/g, ' ');
 // Números escritos tal cual (no los que van como marca): GPT-5.5, 3x…
@@ -25,9 +25,9 @@ const enlaces = (t) => (marcasFuera(t).match(/[\w.+-]+@[\w-]+\.\w+|\b[\w-]+\.(?:
 const BOTON = /[áéíóúñ¿¡]|(?<!\p{L})(subir|cuadernos?|todos|todas|guardar|ajustes|detener|archivos?|nuevo|nueva|crear|ver|abrir|cerrar|borrar|datos|fuentes|aplicaciones|tareas|hoy|conectores|bibliotecas|complementos|memorias|enviar|usar|gente|siempre|directorio|actualizar|editar|deshacer|rehacer|mover|desconectar|conectar|escribir|seguir|instrucciones|permitir|retocar|acertar|personalizar)(?!\p{L})/iu;
 const COMUNES = { pt: /^(ver|abrir|todos|todas|conectores|bibliotecas|complementos|enviar|usar|editar|desconectar|conectar|permitir|personalizar)$/i, gl: /./, ca: /^(nova|obrir)$/i, it: /^(nuova)$/i };
 // Palabras que delatan por sí solas que algo se ha quedado en español. Se miran fuera de comillas, webs y nombres propios.
-const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria escritorio cuidado clics conectores bibliotecas complementos siempre gente seguir instrucciones cuece fondo modo'.split(' '));
+const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria escritorio cuidado clics conectores bibliotecas complementos siempre gente ojo hablemos privado seguir instrucciones cuece fondo modo'.split(' '));
 const SE_PARECEN = {
-  en: 'el los las del con y clics', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio conectores bibliotecas complementos cuidado fondo modo gente', fr: 'las con tus entre y clics', de: 'los', it: 'una con del memoria fondo modo gente', id: 'las memoria', tr: 'el',
+  en: 'el los las del con y clics', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio conectores bibliotecas complementos cuidado fondo modo gente privado', fr: 'las con tus entre y clics', de: 'los', it: 'una con del memoria fondo modo gente', id: 'las memoria', tr: 'el',
   nl: 'el personas', ro: 'cu el una memoria con modo', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el personas', tl: 'y las los del',
 };
 function espanolColado(es, tr, codigo) {
@@ -50,7 +50,7 @@ function botonSinTraducir(es, tr, codigo) {
   for (const [, b] of es.matchAll(/«([^»]{2,60})»/g)) {
     const m = b.match(BOTON);
     if (!m || COMUNES[codigo]?.test(m[0])) continue;
-    if (new RegExp(`[“"«„‹「『‘']\\s?${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(tr)) return b;
+    if (new RegExp(`[“"«„‹「『‘']\\s?${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'u').test(tr)) return b;
   }
   return null;
 }
