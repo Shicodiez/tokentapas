@@ -1,267 +1,160 @@
 {
-  "fecha": "2026-12-16T17:20",
+  "fecha": "2026-12-16T19:06",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "264 textos revisados y dados por buenos, 14 correcciones; quedan 0 sin sello.",
-  "segundos": 59,
+  "resumen": "33 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
+  "segundos": 46,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2421,
-      "por_revisar": 24,
-      "sellados": 24,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "En Gemini Notebook cada cuaderno va por su cuenta: no puede mezclar información de varios cuadernos a la vez. Los cuadernos de Gemini piden una cuenta de Google personal (no de trabajo ni del colegio).",
-          "ahora": "In Gemini Notebook each notebook is on its own: it can’t mix info from several notebooks at once. Gemini Notebooks need a personal Google account (not a work or school one).",
-          "propuesta": "In Gemini Notebook each notebook is on its own: it can’t mix info from several notebooks at once. Gemini notebooks need a personal Google account (not a work or school one).",
-          "motivo": "«Gemini Notebooks» no es el nombre; el original dice «Los cuadernos de Gemini»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2421,
-      "por_revisar": 24,
-      "sellados": 24,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "O Claude cresce com duas coisas: as Skills, que são instruções guardadas para fazer algo sempre igual, e os conectores, que ligam ele ao seu e-mail, à sua agenda ou aos seus documentos. A gente conta como se colocam e qu",
-          "ahora": "O Claude cresce com duas coisas: as Skills, que são instruções guardadas para fazer algo sempre igual, e os conectores, que o ligam ao seu e-mail, à sua agenda ou aos seus documentos. A gente conta como ativá-los e que p",
-          "motivo": "«como se colocam» soa literal; «ligam ele» coloquial demais"
+          "antes": "<1>A gente confere todo dia.</1> Um último programa verifica toda manhã se tudo saiu bem e avisa se algo ficou pela metade. Também olhamos o que as pessoas buscam no Google para chegar até aqui, sempre em totais e sem sa",
+          "ahora": "<1>Vigiamos isso todo dia.</1> Um último programa verifica toda manhã se tudo saiu bem e avisa se algo ficou pela metade. Também olhamos o que as pessoas buscam no Google para chegar até aqui, sempre em totais e sem sabe",
+          "motivo": "«A gente confere» no corresponde a «Lo vigilamos»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
+      "rechazadas": 1,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
         {
-          "es": "Cuadernos (en la app de Gemini) y Gemini Notebook",
-          "ahora": "Cahiers (dans l’app de Gemini) et Gemini Notebook",
-          "propuesta": "Carnets (dans l’app de Gemini) et Gemini Notebook",
-          "motivo": "«Cuadernos» se traduce como «carnets» en el resto del texto, no «cahiers»"
-        },
-        {
-          "es": "Cuadernos: menú de gemini.google.com. Gemini Notebook: notebook.google.com → «Crear cuaderno».",
-          "ahora": "Cahiers : menu de gemini.google.com. Gemini Notebook : notebook.google.com → «Créer un cahier».",
-          "propuesta": "Carnets : menu de gemini.google.com. Gemini Notebook : notebook.google.com → «Créer un carnet»",
-          "motivo": "«Cuadernos» debe ser «Carnets», como en el resto"
-        },
-        {
-          "es": "En Gemini Notebook cada cuaderno va por su cuenta: no puede mezclar información de varios cuadernos a la vez. Los cuadernos de Gemini piden una cuenta de Google personal (no de trabajo ni del colegio).",
-          "ahora": "Dans Gemini Notebook, chaque cahier fonctionne de son côté : impossible de mélanger les informations de plusieurs cahiers à la fois. Les cahiers de Gemini demandent un compte Google personnel (pas un compte pro ni celui de l’école).",
-          "propuesta": "Dans Gemini Notebook, chaque carnet fonctionne de son côté : impossible de mélanger les informations de plusieurs carnets à la fois. Les carnets de Gemini demandent un compte Google personnel (pas un compte pro ni celui de l’école).",
-          "motivo": "«Cuadernos» debe ser «carnets»"
-        },
-        {
-          "es": "Fuente: <1>Ayuda de Gemini: cuadernos</1> · <2>Ayuda de Gemini Notebook: crear un cuaderno</2> · <3>Ayuda de Gemini Notebook: límites</3>. Comprobado el {d1}.",
-          "ahora": "Source : <1>Aide de Gemini : cahiers</1> · <2>Aide de Gemini Notebook : créer un cahier</2> · <3>Aide de Gemini Notebook : limites</3>. Vérifié le {d1}.",
-          "propuesta": "Source : <1>Aide de Gemini : carnets</1> · <2>Aide de Gemini Notebook : créer un carnet</2> · <3>Aide de Gemini Notebook : limites</3>. Vérifié le {d1}.",
-          "motivo": "«cuadernos» debe ser «carnets»"
+          "antes": "Les <1>guides</1> se font pareil : l’IA aide à rédiger, les sources vont en bas de la page et les postes, c’est le code qui les met chaque matin. Au maximum, il en sort un nouveau par semaine : il est écrit par un progra",
+          "ahora": "Les <1>guides</1> se font pareil : l’IA aide à rédiger, les sources vont en bas de la page et les positions, c’est le code qui les met chaque matin. Au maximum, il en sort un nouveau par semaine : il est écrit par un pro",
+          "motivo": "«les postes» no concuerda con «les guides»; «s’il manque» sin antecedente claro"
         }
       ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Wenn du den Bildschirm teilst, sieht es alles, was darauf erscheint: Schließ vorher, was privat ist. Auch fehlgeschlagene Upload-Versuche können fürs Limit zählen. Jedes Ding hat sein eigenes Limit: Es warnt dich, wenn d",
-          "ahora": "Wenn du den Bildschirm teilst, sieht es alles, was darauf erscheint: Schließ vorher, was privat ist. Auch fehlgeschlagene Upload-Versuche können fürs Limit zählen. Jedes Element hat sein eigenes Limit: Es warnt dich, wen",
-          "motivo": "«Jedes Ding» suena literal; mejor «Jedes Element»"
-        }
-      ],
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Kalau kamu berbagi layar, ia melihat semua yang muncul di situ: tutup dulu apa pun yang bersifat pribadi. Percobaan unggah yang gagal juga bisa dihitung ke batas. Tiap hal punya batasnya sendiri: ia memberi tahu saat bat",
-          "ahora": "Kalau kamu berbagi layar, ia melihat semua yang muncul di situ: tutup dulu apa pun yang bersifat pribadi. Percobaan unggah yang gagal juga bisa dihitung ke batas. Tiap hal punya batasnya sendiri: ia memberi tahu saat bat",
-          "motivo": "«kapan pulih» no refleja «cuándo vuelve»"
-        },
-        {
-          "antes": "Di buku catatan: sumber, instruksi, dan percakapanmu. Di Gemini Notebook (dulu NotebookLM): dokumen, PDF, tautan, dan teks tempelan, lalu AI menjawab hanya berdasarkan itu.",
-          "ahora": "Di buku catatan: sumber, instruksi, dan percakapanmu. Di Gemini Notebook (sebelumnya NotebookLM): dokumen, PDF, tautan, dan teks yang ditempel, lalu AI menjawab hanya berdasarkan itu.",
-          "motivo": "«teks tempelan» no es natural; «dulu» mejor «sebelumnya»"
-        },
-        {
-          "antes": "Claude tumbuh dengan dua hal: Skills, yaitu instruksi tersimpan untuk melakukan sesuatu dengan cara yang sama terus, dan konektor, yang menghubungkannya dengan email, kalender, atau dokumenmu. Kami ceritakan cara memasan",
-          "ahora": "Claude tumbuh dengan dua hal: Skills, yaitu instruksi tersimpan untuk melakukan sesuatu dengan cara yang selalu sama, dan konektor, yang menghubungkannya dengan email, kalender, atau dokumenmu. Kami ceritakan cara memasa",
-          "motivo": "«dengan cara yang sama terus» suena literal"
-        },
-        {
-          "antes": "AI dari Alibaba. Chat-nya bernama Qwen Studio (dulu Qwen Chat), dan model terbukanya banyak dipakai untuk pemrograman dan untuk dipasang di komputermu.",
-          "ahora": "AI dari Alibaba. Chatnya bernama Qwen Studio (dulu Qwen Chat), dan model terbukanya banyak dipakai untuk pemrograman dan untuk dipasang di komputermu.",
-          "motivo": "«Chat-nya» con guion no es natural"
-        },
-        {
-          "antes": "Dengan Gemini Notebook (notebook.google.com): buat buku catatan, tambahkan artikel sebagai sumber, lalu pilih “Audio Overview” di panel “Studio”. Akan muncul dua suara yang membahasnya. Perlu waktu sebentar untuk membuat",
-          "ahora": "Dengan Gemini Notebook (notebook.google.com): buat buku catatan, tambahkan artikel sebagai sumber, lalu pilih “Audio Overview” di panel “Studio”. Akan muncul dua suara yang membahasnya. Butuh waktu agak lama untuk membua",
-          "motivo": "«Perlu waktu sebentar» cambia «tarda un rato»"
-        }
-      ],
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Bij persoonlijke accounts gingen de Gems op {d1} op “alleen-lezen”, en Google zette de stopzetting op {d2}. Ze worden vanzelf omgezet in skills, maar grote bestanden of bestanden van bepaalde types gaan er niet door. Je ",
-          "ahora": "Bij persoonlijke accounts werden de Gems op {d1} op “alleen-lezen” gezet, en Google zette de stopzetting op {d2}. Ze worden vanzelf omgezet in skills, maar grote bestanden of bestanden van bepaalde types gaan er niet doo",
-          "motivo": "«gingen … op alleen-lezen» suena raro; mejor «werden … op alleen-lezen gezet»"
-        },
-        {
-          "antes": "Als je je scherm deelt, ziet het alles wat erop staat: sluit vooraf af wat privé is. Mislukte uploadpogingen kunnen ook meetellen voor de limiet. Elk onderdeel heeft zijn eigen limiet: je krijgt een melding als je er ben",
-          "ahora": "Als je je scherm deelt, ziet het alles wat erop staat: sluit vooraf af wat privé is. Mislukte uploadpogingen kunnen ook meetellen voor de limiet. Elk onderdeel heeft zijn eigen limiet: je krijgt een melding als je die be",
-          "motivo": "«als je er bent» y «het zegt» suenan a traducción literal"
-        }
-      ],
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 5,
+      "rechazadas": 1,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "W Gemini Notebook (notebook.google.com): utwórz zeszyt, dodaj artykuł jako źródło i wybierz „Audio Overview” w panelu „Studio”. Wychodzą dwa głosy, które go komentują. Generowanie trochę trwa. <1>Zobacz na jej oficjalnej",
-          "ahora": "W Gemini Notebook (notebook.google.com): utwórz zeszyt, dodaj artykuł jako źródło i wybierz „Audio Overview” w panelu „Studio”. Dwa głosy komentują go. Generowanie trochę trwa. <1>Zobacz na oficjalnej stronie</1>.",
-          "motivo": "«Wychodzą» suena raro; «Zobacz na jej» no concuerda con «strona»"
-        },
-        {
-          "antes": "W WhatsAppie załącz zdjęcie w czacie i dotknij „Restyle with AI” (przycisk może być przetłumaczony). Stamtąd wybierasz styl albo opisujesz zmianę. Nie jest dostępne wszędzie. <1>Zobacz na jej oficjalnej stronie</1>.",
-          "ahora": "W WhatsAppie załącz zdjęcie w czacie i dotknij „Restyle with AI” (przycisk może być przetłumaczony). Stamtąd wybierasz styl albo opisujesz zmianę. Nie jest dostępne wszędzie. <1>Zobacz na oficjalnej stronie</1>.",
-          "motivo": "«Zobacz na jej» no concuerda con «strona»"
-        },
-        {
-          "antes": "Grok przyjmuje pliki audio: wgraj go „+”, który jest obok pola wiadomości, i poproś o to, czego potrzebujesz. Sprawdzaj nazwy i liczby, bo tu każda AI myli się najczęściej. <1>Zobacz na jej oficjalnej stronie</1>.",
-          "ahora": "Grok przyjmuje pliki audio: wgraj go przez „+”, który jest obok pola wiadomości, i poproś o to, czego potrzebujesz. Sprawdzaj nazwy i liczby, bo tu każda AI myli się najczęściej. <1>Zobacz na oficjalnej stronie</1>.",
-          "motivo": "«wgraj go „+”» es agramatical; «Zobacz na jej» no concuerda"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "Fuente: <1>Ayuda de Gemini: cuadernos</1> · <2>Ayuda de Gemini Notebook: crear un cuaderno</2> · <3>Ayuda de Gemini Notebook: límites</3>. Comprobado el {d1}.",
-          "ahora": "Źródło: <1>Pomoc Gemini: zeszyty</1> · <2>Pomoc Gemini Notebook: tworzenie zeszytu</2> · <3>Pomoc Gemini Notebook: limity</3>. Sprawdzone {d1}.",
-          "propuesta": "Źródło: <1>Pomoc Gemini: zeszyty</1> · <2>Pomoc Gemini Notebook: tworzenie zeszytu</2> · <3>Pomoc Gemini Notebook: limity</3>. Sprawdzono {d1}.",
-          "motivo": "«Sprawdzone» es participio; mejor forma impersonal"
-        }
-      ],
-      "sin_sello": [],
-      "rechazadas": 3,
-      "quedan": 0
-    },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Claude crește cu două lucruri: Skills, care sunt instrucțiuni salvate pentru a face ceva mereu la fel, și conectorii, care îl leagă de e-mailul, calendarul sau documentele tale. Îți spunem cum se pun și ce permisiuni cer",
-          "ahora": "Claude crește cu două lucruri: Skills, care sunt instrucțiuni salvate pentru a face ceva mereu la fel, și conectorii, care îl leagă de e-mailul, calendarul sau documentele tale. Îți spunem cum se pun și ce permisiuni cer",
-          "motivo": "«Asistenți la comandă» traduce mal «Asistentes a medida»"
-        },
-        {
-          "antes": "AI-ul de la Alibaba. Chatul lui se numește Qwen Studio (înainte, Qwen Chat), iar modelele lui deschise se folosesc mult pentru programare și pentru instalat pe calculatorul tău.",
-          "ahora": "AI de la Alibaba. Chatul ei se numește Qwen Studio (înainte, Qwen Chat), iar modelele ei deschise se folosesc mult pentru programare și pentru instalat pe calculatorul tău.",
-          "motivo": "«AI-ul» no se usa; debe ser «AI» femenino"
-        }
-      ],
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "rechazadas": 2,
       "quedan": 0
     },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 2458,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2458,
-      "por_revisar": 24,
-      "sellados": 24,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
         {
-          "es": "Fuente: <1>Ayuda de Gemini: cuadernos</1> · <2>Ayuda de Gemini Notebook: crear un cuaderno</2> · <3>Ayuda de Gemini Notebook: límites</3>. Comprobado el {d1}.",
-          "ahora": "Källa: <1>Geminis hjälp: anteckningsböcker</1> · <2>Gemini Notebook:s hjälp: skapa en anteckningsbok</2> · <3>Gemini Notebook:s hjälp: gränser</3>. Kontrollerat {d1}.",
-          "propuesta": "Källa: <1>Geminis hjälp: anteckningsböcker</1> · <2>Gemini Notebook:s hjälp: skapa en anteckningsbok</2> · <3>Gemini Notebook:s hjälp: gränser</3>. Kontrollerat den {d1}.",
-          "motivo": "falta «den» antes de la fecha"
+          "antes": "<1>En automatisk granskare stoppar den om något är fel.</1> Innan publicering tittar ett annat program igenom den officiella källan en gång till (om annonsen inte längre finns publiceras den inte), rensar bort dubbletter",
+          "ahora": "<1>En automatisk granskare stoppar den om något är fel.</1> Innan publicering tittar ett annat program igenom den officiella källan en gång till (om annonsen inte längre finns publiceras den inte), rensar bort dubbletter",
+          "motivo": "«ge en AI sina lösenord»: el posesivo debe concordar con el sujeto (tus contraseñas)"
         }
       ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 29,
-    "entrada": 52923,
-    "salida": 5803
+    "llamadas": 24,
+    "entrada": 26487,
+    "salida": 2074
   },
-  "gasto_dolares": 0.011,
+  "gasto_dolares": 0.005,
   "avisos": []
 }
