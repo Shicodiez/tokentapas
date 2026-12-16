@@ -1,94 +1,48 @@
 {
-  "fecha": "2026-12-16T10:06",
+  "fecha": "2026-12-16T10:14",
   "fecha_dia": "2026-12-16",
-  "estado": "ojo",
-  "resumen": "111 textos traducidos en 7 idiomas; quedan 3.",
-  "segundos": 32,
+  "estado": "fallo",
+  "resumen": "0 textos traducidos en 4 idiomas; quedan 3.",
+  "segundos": 11,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 2,
-      "hechas": 1,
+      "faltaban": 1,
+      "hechas": 0,
       "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
-          "fallo": "la palabra «histórico» está escrita en español"
-        }
-      ],
+      "rechazadas": [],
       "quedan": 1
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 19,
-      "hechas": 19,
-      "corregidas": 0,
-      "rechazadas": [],
+      "faltaban": 0,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 4,
-      "hechas": 3,
+      "faltaban": 1,
+      "hechas": 0,
       "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
-          "fallo": "quedan palabras en español: del"
-        }
-      ],
+      "rechazadas": [],
       "quedan": 1
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 3,
-      "hechas": 2,
+      "faltaban": 1,
+      "hechas": 0,
       "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
-          "fallo": "quedan palabras en español: del"
-        }
-      ],
+      "rechazadas": [],
       "quedan": 1
-    },
-    "it": {
-      "nombre": "Italiano",
-      "faltaban": 25,
-      "hechas": 25,
-      "corregidas": 11,
-      "rechazadas": [],
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "faltaban": 16,
-      "hechas": 16,
-      "corregidas": 0,
-      "rechazadas": [],
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "faltaban": 45,
-      "hechas": 45,
-      "corregidas": 12,
-      "rechazadas": [],
-      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 30,
-    "entrada": 34757,
-    "salida": 7459
+    "llamadas": 0,
+    "entrada": 0,
+    "salida": 0
   },
   "avisos": [
-    "English: 1 textos guardados no pasan el control y se rehacen.",
-    "Português: 18 textos guardados no pasan el control y se rehacen.",
-    "Français: 3 textos guardados no pasan el control y se rehacen.",
-    "Deutsch: 2 textos guardados no pasan el control y se rehacen.",
-    "Italiano: 24 textos guardados no pasan el control y se rehacen.",
-    "Bahasa Indonesia: 15 textos guardados no pasan el control y se rehacen.",
-    "Türkçe: 44 textos guardados no pasan el control y se rehacen."
+    "Deutsch: DeepSeek respondió 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: a7d9ba09-b29c-4741-9453-e91589c809a2)\",\"type\":\"insufficient_balance_error\",\"param",
+    "La IA no contesta: DeepSeek respondió 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: a7d9ba09-b29c-4741-9453-e91589c809a2)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_erro",
+    "Français: DeepSeek respondió 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: ed946863-f02b-48a7-98bf-d751215fc429)\",\"type\":\"insufficient_balance_error\",\"param"
   ]
 }
