@@ -1,956 +1,1116 @@
 {
-  "fecha": "2026-12-16T11:15",
+  "fecha": "2026-12-16T11:20",
   "fecha_dia": "2026-12-16",
-  "estado": "ojo",
-  "resumen": "424 textos revisados y dados por buenos, 269 correcciones; quedan 20 sin sello.",
-  "segundos": 91,
+  "estado": "ok",
+  "resumen": "27 textos revisados y dados por buenos, 1 correcciones; quedan 0 sin sello.",
+  "segundos": 97,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2091,
-      "por_revisar": 35,
-      "sellados": 33,
-      "corregidos": 11,
-      "ejemplos": [
-        {
-          "antes": "Takeaway",
-          "ahora": "To go",
-          "motivo": "«Takeaway» es más bien comida para llevar; para un botón de navegación se usa «Take away» o «To go»."
-        },
-        {
-          "antes": "AI Studio (closed to new creations)",
-          "ahora": "AI Studio (closed for creating)",
-          "motivo": "«Closed to new creations» no se entiende; el original dice que está cerrado para crear."
-        },
-        {
-          "antes": "Email, calendar, documents… What AI gains, what it sees and how to take away its access.",
-          "ahora": "Email, calendar, documents… What the AI gets out of it, what it sees and how to take away its access.",
-          "motivo": "«What AI gains» no refleja «qué gana la IA» en el sentido de qué obtiene al tener acceso."
-        },
-        {
-          "antes": "This project is for [what: studying for the… exam, looking for a… job, the… renovation].\n\nThe documents I’ve uploaded are [what they are: my notes, my CV, the quotes…].\n\nWhen I ask you something:\n- Start with my document",
-          "ahora": "This project is for [what: studying for the… exam, looking for a… job, the… renovation].\n\nThe documents I’ve uploaded are [what they are: my notes, my CV, the quotes…].\n\nWhen I ask you something:\n- Start with my document",
-          "motivo": "«Explain it in plain Spanish» añade un dato que el original no dice (solo pide español sencillo)."
-        },
-        {
-          "antes": "AI Studio (closed for creating)",
-          "ahora": "AI Studio (closed to new projects)",
-          "motivo": "“closed for creating” suena literal; se entiende mal"
-        },
-        {
-          "antes": "Email, calendar, documents… What the AI gets out of it, what it sees and how to take away its access.",
-          "ahora": "Email, calendar, documents… What the AI gains, what it sees and how to take away its access.",
-          "motivo": "“gets out of it” cambia el sentido de “gana la IA”"
-        },
-        {
-          "antes": "This project is for [what: studying for the… exam, looking for a… job, the… renovation].\n\nThe documents I’ve uploaded are [what they are: my notes, my CV, the quotes…].\n\nWhen I ask you something:\n- Start with my document",
-          "ahora": "This project is for [what: studying for the… exam, looking for a… job, the… renovation].\n\nThe documents I’ve uploaded are [what they are: my notes, my CV, the quotes…].\n\nWhen I ask you something:\n- Base your answer first",
-          "motivo": "“Start with my documents” no dice “básate primero en”; “plain language” omite “español”"
-        },
-        {
-          "antes": "AI Studio (closed to new projects)",
-          "ahora": "AI Studio (closed for creating)",
-          "motivo": "«cerrado para crear» no es «closed to new projects»; añade un dato"
-        },
-        {
-          "antes": "Email, calendar, documents… What the AI gains, what it sees and how to take away its access.",
-          "ahora": "Email, calendar, documents… What the AI gets out of it, what it sees and how to take away its access.",
-          "motivo": "«Qué gana la IA» no es «what the AI gains»; suena literal"
-        },
-        {
-          "antes": "AI Studio (closed for creating)",
-          "ahora": "AI Studio (closed for creation)",
-          "motivo": "“closed for creating” suena literal; mejor “closed for creation” o “closed to new creations”"
-        },
-        {
-          "antes": "Email, calendar, documents… What the AI gets out of it, what it sees and how to take away its access.",
-          "ahora": "Email, calendar, documents… What you gain from AI, what it sees and how to take away its access.",
-          "motivo": "“Qué gana la IA” no es “what the AI gets out of it”; se refiere a lo que ganas tú"
-        }
-      ],
+      "por_revisar": 5,
+      "sellados": 5,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [
         {
-          "es": "Haz una foto y pregunta: qué planta es, qué dice este cartel, qué significa este gráfico o por qué te sale este error en pantalla.",
-          "ahora": "Take a photo and ask: what plant is this, what does this sign say, what does this chart mean or why are you getting this error on screen.",
-          "propuesta": "Take a photo and ask: what plant is this, what does this sign say, what does this chart mean, or why am I getting this error on screen.",
-          "motivo": "«why are you getting» cambia el sentido: el original es impersonal («por qué te sale»)."
-        },
-        {
-          "es": "<1>Importante:</1> No sustituye al médico y no sirve para diagnósticos. Ante un problema de salud, acude a un profesional.",
-          "ahora": "<1>Important:</1> It’s not a substitute for a doctor and it can’t diagnose. If you have a health problem, see a professional.",
-          "propuesta": "<1>Important:</1> It’s not a substitute for a doctor and it’s not meant for diagnosing. If you have a health problem, see a professional.",
-          "motivo": "«it can’t diagnose» no es natural; el original dice que no sirve para diagnósticos."
-        },
-        {
-          "es": "<1>Ojo:</1> No cambies ni dejes un tratamiento por lo que diga una IA. Ante cualquier síntoma o duda, acude a un profesional.",
-          "ahora": "<1>Watch out:</1> Don’t change or stop a treatment because of what an AI says. If you have any symptoms or doubts, see a professional.",
-          "propuesta": "<1>Watch out:</1> Don’t change or stop a treatment because of what an AI says. If you have any symptoms or questions, see a professional.",
-          "motivo": "«doubts» es calco del español; en inglés se dice «questions»."
-        },
-        {
-          "es": "Presupuestos, informes, correos de trabajo y cuentas del negocio. Qué IA va mejor para esto según rankings públicos, explicado fácil.",
-          "ahora": "Budgets, reports, work emails and the business’s numbers. See which AI does it best according to public rankings, explained simply.",
-          "propuesta": "Budgets, reports, work emails and your business accounts. See which AI does it best according to public rankings, explained simply.",
-          "motivo": "«the business’s numbers» suena raro; el original dice «cuentas del negocio»."
-        },
-        {
-          "es": "Informes, correos de trabajo, ordenar ideas o repasar las cuentas de tu negocio. Úsala como un ayudante rápido, no como el que decide.",
-          "ahora": "Reports, work emails, sorting out ideas or going over your business’s numbers. Use it as a quick assistant, not as the one who decides.",
-          "propuesta": "Reports, work emails, sorting out ideas or going over your business accounts. Use it as a quick assistant, not as the one who decides.",
-          "motivo": "«the business’s numbers» suena raro; el original dice «cuentas de tu negocio»."
-        },
-        {
-          "es": "Solo herramientas pensadas para ese tema. Las revisamos a menudo: la que lleva más tiempo sin mirar se comprobó el {d1}.",
-          "ahora": "Only tools designed for that topic. We review them often: the one that hasn’t been checked in the longest was last checked on {d1}.",
-          "propuesta": "Only tools designed for that topic. We review them often: the one that has gone the longest without a check was last checked on {d1}.",
-          "motivo": "«the one that hasn’t been checked in the longest» es torpe; el original dice «la que lleva más tiempo sin mirar»."
-        }
-      ],
-      "sin_sello": [
-        {
           "es": "AI Studio (cerrado para crear)",
-          "tr": "AI Studio (closed for creation)"
-        },
-        {
-          "es": "Correo, calendario, documentos… Qué gana la IA, qué ve y cómo quitarle el acceso.",
-          "tr": "Email, calendar, documents… What you gain from AI, what it sees and how to take away its access."
+          "ahora": "AI Studio (no longer open for creating)",
+          "propuesta": "AI Studio (closed for creating)",
+          "motivo": "«cerrado para crear» no es «no longer open for creating»; se pierde el sentido"
         }
       ],
-      "quedan": 2
+      "sin_sello": [],
+      "comparados": {
+        "total": 188,
+        "vuelve_la_anterior": 78,
+        "se_queda_la_nueva": 110,
+        "ninguna": 0,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "«Gemini Agent», en Herramientas → Agente: ordena el correo, busca vuelos y hoteles, rellena webs y trabaja con Gmail, Calendar, Docs… Pero no está disponible en",
+            "vuelve": "“Gemini Agent,” under Tools → Agent: it sorts your email, looks up flights and hotels, fills in websites, and works with Gmail, Calendar, Docs… But it’s not available everywhere: check its help to see",
+            "se_quita": "“Gemini Agent,” under Tools → Agent: it sorts your email, looks up flights and hotels, fills out web forms, and works with Gmail, Calendar, Docs… But it's not available everywhere: check its help to s"
+          },
+          {
+            "es": "Sí, dentro de Copilot Cowork: tareas que se repiten, resúmenes diarios… Las tareas de «Copilot Tasks» se están pasando solas a Cowork.",
+            "vuelve": "Yep, inside Copilot Cowork: recurring tasks, daily summaries… The tasks in “Copilot Tasks” are moving over to Cowork on their own.",
+            "se_quita": "Yes, inside Copilot Cowork: recurring tasks, daily summaries… The tasks in “Copilot Tasks” are being moved over to Cowork automatically."
+          },
+          {
+            "es": "Copilot Cowork (en vista previa para cuentas personales): crea documentos de Word, Excel y PowerPoint, gestiona el correo, el calendario y OneDrive, investiga y",
+            "vuelve": "Copilot Cowork (in preview for personal accounts): creates Word, Excel and PowerPoint documents, manages email, calendar and OneDrive, researches and clicks on websites.",
+            "se_quita": "Copilot Cowork (in preview for personal accounts): creates Word, Excel and PowerPoint documents, manages email, calendar and OneDrive, researches and clicks around on websites."
+          },
+          {
+            "es": "Sí: «Automatizaciones» (grok.com/automations), en la web y en las apps de iPhone y Android. Una vez, cada día, entre semana, cada semana, mes o año. Te manda el",
+            "vuelve": "Yes: “Automations” (grok.com/automations), on the web and in the iPhone and Android apps. Once, every day, on weekdays, every week, month or year. It sends you the result by email, notification, both ",
+            "se_quita": "Yes: “Automations” (grok.com/automations), on the web and in the iPhone and Android apps. You can set it to run once, daily, on weekdays, weekly, monthly or yearly. It sends you the result by email, n"
+          },
+          {
+            "es": "Su página no lo explica. Es una vista previa y DeepSeek avisa de que irá cambiando.",
+            "vuelve": "Their page doesn’t explain it. It’s a preview, and DeepSeek warns that it’ll keep changing.",
+            "se_quita": "Its page doesn’t explain it. It’s a preview, and DeepSeek warns that it’ll keep changing."
+          },
+          {
+            "es": "Qué son los conectores de las IAs, qué es MCP explicado fácil, qué datos ve la IA y cómo quitarle el acceso. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral y l",
+            "vuelve": "What AI connectors are, MCP explained simply, what data the AI sees and how to take away its access. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral and the rest, with links to their official help.",
+            "se_quita": "What AI connectors are, MCP explained simply, what data the AI sees and how to revoke its access. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral and the rest, with links to their official help."
+          },
+          {
+            "es": "Es un <1>permiso para que la IA entre en otra app tuya</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Cada casa le pone un nombre: conectores, apps conectad",
+            "vuelve": "It’s <1>permission for the AI to get into another one of your apps</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Each company gives it its own name: connectors, connected apps, plugins.",
+            "se_quita": "It’s <1>permission for the AI to access another one of your apps</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Each company calls it something different: connectors, connected apps, plugins."
+          },
+          {
+            "es": "<1>Con conector:</1> le dices «busca el correo del casero» y lo busca ella.",
+            "vuelve": "<1>With a connector:</1> you tell it “find the email from the landlord” and it goes and finds it.",
+            "se_quita": "<1>With a connector:</1> you tell it “find the email from the landlord” and it finds it for you."
+          },
+          {
+            "es": "¿Aún no sabes qué IA usar? Mira <1>¿Qué IA uso para…?</1>. Estas son las próximas clases de la escuela:",
+            "vuelve": "Still not sure which AI to use? Check out <1>Which AI do I use for…?</1>. These are the next classes at the school:",
+            "se_quita": "Still not sure which AI to use? Check out <1>Which AI should I use for…?</1>. These are the next classes at the school:"
+          },
+          {
+            "es": "<1>Webs con trampa.</1> Una página o un correo puede llevar instrucciones escondidas para la IA («manda esto a…»). Google y OpenAI lo avisan en su propia ayuda.",
+            "vuelve": "<1>Sites with tricks up their sleeve.</1> A page or an email can carry hidden instructions for the AI (“send this to…”). Google and OpenAI warn about it in their own help pages.",
+            "se_quita": "<1>Tricky websites.</1> A page or an email can carry hidden instructions for the AI (“send this to…”). Google and OpenAI warn about it in their own help pages."
+          },
+          {
+            "es": "<1>Tus cuentas abiertas.</1> En tu navegador la IA entra en las webs donde ya tienes la sesión iniciada: correo, tiendas, redes… Lo que haga allí cuenta como si",
+            "vuelve": "<1>Your accounts, wide open.</1> In your browser, the AI gets into the sites where you're already logged in: email, shops, socials… Whatever it does there counts as if you'd done it yourself.",
+            "se_quita": "<1>Your open accounts.</1> In your browser, the AI gets into the sites where you're already logged in: email, shops, social media… Whatever it does there counts as if you'd done it yourself."
+          },
+          {
+            "es": "<1>Las de otros pueden traer sorpresas.</1> Si instalas una skill o un asistente hecho por otra persona, puede llevar instrucciones escondidas. Usa solo los de ",
+            "vuelve": "<1>Other people’s can come with surprises.</1> If you install a skill or an assistant made by someone else, it may carry hidden instructions. Only use ones from trusted sources and read what it does f",
+            "se_quita": "<1>Other people’s can come with surprises.</1> If you install a skill or an assistant made by someone else, it may carry hidden instructions. Only use ones from trusted sources and read what they do f"
+          },
+          {
+            "es": "No hemos encontrado en su web oficial una forma de crear asistentes a medida. Lo más parecido: guardar tus instrucciones en un documento y pegarlas al empezar c",
+            "vuelve": "We haven’t found a way to create custom assistants on their official website. The closest thing: save your instructions in a document and paste them in at the start of each chat.",
+            "se_quita": "We haven’t found a way to create custom assistants on their official website. The closest thing is to save your instructions in a document and paste them at the start of each chat."
+          },
+          {
+            "es": "Descríbela en el chat, sube un documento para que Kimi la saque de él, o escribe «/skill-creator». Para usarla, escribe «/» y elígela; Kimi también la usa sola ",
+            "vuelve": "Describe it in the chat, upload a document for Kimi to pull it from, or type “/skill-creator”. To use it, type “/” and pick it; Kimi also uses it on its own when it fits.",
+            "se_quita": "Describe it in the chat, upload a document for Kimi to build it from, or type “/skill-creator”. To use it, type “/” and pick it; Kimi also uses it on its own when it fits."
+          },
+          {
+            "es": "Hasta ahora, la IA contestaba cuando le preguntabas. Ahora también <1>trabaja mientras tú haces otra cosa</1>: investiga media hora seguida, te manda un resumen",
+            "vuelve": "Until now, the AI answered when you asked it something. Now it also <1>works while you’re doing something else</1>: it researches for half an hour straight, sends you a summary every morning or puts t",
+            "se_quita": "Until now, the AI answered when you asked it something. Now it also <1>works while you’re doing something else</1>: it researches for half an hour straight, sends you a summary every morning or puts t"
+          },
+          {
+            "es": "<1>Mira tu lista de tareas programadas</1> de vez en cuando (en casi todas se llama «Scheduled» o «Programadas») y borra lo que ya no uses.",
+            "vuelve": "<1>Check your scheduled tasks list</1> now and then (in almost all apps it’s called “Scheduled” or “Scheduled tasks”) and delete what you no longer use.",
+            "se_quita": "<1>Check your scheduled tasks list</1> now and then (in almost all of them it’s called “Scheduled” or “Scheduled tasks”) and delete what you no longer use."
+          },
+          {
+            "es": "El antiguo «modo agente» se ha retirado. Su sitio lo ocupa ChatGPT Work, un agente para trabajos largos de varios pasos que entrega cosas terminadas.",
+            "vuelve": "The old “agent mode” has been retired. ChatGPT Work takes its place, an agent for long, multi-step jobs that delivers finished work.",
+            "se_quita": "The old “agent mode” has been retired. ChatGPT Work takes its place: an agent for long, multi-step jobs that delivers finished work."
+          },
+          {
+            "es": "Sí: «Research» (botón abajo a la izquierda del chat). Hace muchas búsquedas seguidas, mira también tus conectores y entrega la respuesta con citas. Hace falta t",
+            "vuelve": "Yep: “Research” (button at the bottom left of the chat). It runs loads of searches in a row, also checks your connectors and gives you the answer with citations. You need web search turned on.",
+            "se_quita": "Yep: “Research” (button at the bottom left of the chat). It runs many searches in a row, also checks your connectors, and gives you the answer with citations. You need web search turned on."
+          },
+          {
+            "es": "Sí: «Scheduled», en la barra lateral. Le escribes el encargo y la frecuencia; se ejecutan en la nube aunque tengas el ordenador dormido o la app cerrada.",
+            "vuelve": "Yep: “Scheduled,” in the sidebar. You type in the job and how often you want it; they run in the cloud even if your computer's asleep or the app's closed.",
+            "se_quita": "Yep: “Scheduled,” in the sidebar. You type in the task and the frequency; they run in the cloud even if your computer's asleep or the app's closed."
+          },
+          {
+            "es": "No para el chat. Lo que hay es «DeepSeek Harness», en vista previa, para Mac (con chip de Apple) y Windows de {n1} bits: un agente que organiza documentos, anal",
+            "vuelve": "Not for the chat. What there is is “DeepSeek Harness”, in preview, for Mac (with an Apple chip) and {n1}-bit Windows: an agent that organizes documents, analyzes spreadsheets, writes code and does sch",
+            "se_quita": "Not for the chat. There is, however, “DeepSeek Harness”, in preview, for Mac (with an Apple chip) and {n1}-bit Windows: an agent that organizes documents, analyzes spreadsheets, writes code and does s"
+          },
+          {
+            "es": "No hemos encontrado extensión oficial. Ojo: en la tienda de Chrome hay extensiones con «Mistral» en el nombre que no son de Mistral.",
+            "vuelve": "We haven’t found an official extension. Watch out: in the Chrome store there are extensions with “Mistral” in the name that aren’t from Mistral.",
+            "se_quita": "We haven’t found an official extension. Watch out: in the Chrome Web Store there are extensions with “Mistral” in the name that aren’t from Mistral."
+          },
+          {
+            "es": "Su documentación no lo explica para la app de escritorio. Revisa siempre lo que propone antes de aprobarlo.",
+            "vuelve": "Its documentation doesn’t explain it for the desktop app. Always review what it proposes before approving it.",
+            "se_quita": "Its documentation doesn’t explain it for the desktop app. Always check what it suggests before approving it."
+          },
+          {
+            "es": "No hemos encontrado una función oficial para que haga clics por ti.",
+            "vuelve": "We haven’t found an official feature for it to click for you.",
+            "se_quita": "We haven’t found an official feature that lets it click for you."
+          },
+          {
+            "es": "Sí: «Kimi Work», para Windows y Mac con chip de Apple. Trabaja con las carpetas que le dejes, hace tareas programadas y entrega PowerPoint, Excel, PDF o Word.",
+            "vuelve": "Yes: “Kimi Work”, for Windows and Mac with an Apple chip. It works with the folders you give it, does scheduled tasks and delivers PowerPoint, Excel, PDF or Word.",
+            "se_quita": "Yes: “Kimi Work”, for Windows and Apple silicon Macs. It works with the folders you give it, does scheduled tasks and delivers PowerPoint, Excel, PDF or Word."
+          },
+          {
+            "es": "Sí: la extensión abre páginas, hace clics, rellena formularios y saca datos. Kimi Work la usa para las tareas de navegador.",
+            "vuelve": "Yes: the extension opens pages, clicks, fills in forms and pulls out data. Kimi Work uses it for browser tasks.",
+            "se_quita": "Yes: the extension opens pages, clicks, fills in forms and extracts data. Kimi Work uses it for browser tasks."
+          }
+        ]
+      },
+      "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2091,
-      "por_revisar": 54,
-      "sellados": 52,
-      "corregidos": 19,
-      "ejemplos": [
-        {
-          "antes": "<1>Diga o que se vê</1>, como se você estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "ahora": "<1>Diga o que se vê</1>, como se estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "motivo": "Mezcla de trato: «Diga» (usted) con «você»"
-        },
-        {
-          "antes": "O centro de ajuda dele tem uma seção “Projects”, mas não conseguimos ver o que ela inclui.",
-          "ahora": "O centro de ajuda dele tem uma seção “Projects”, mas não conseguimos ver o que ele inclui.",
-          "motivo": "«ela inclui»: el sujeto es «centro de ajuda», masculino"
-        },
-        {
-          "antes": "Para quem trabalha com áudio de verdade: jornalistas que transcrevem entrevistas, equipes que gravam reuniões longas ou desenvolvedores que montam agentes de voz. Se você só quer passar uma nota de voz curta para texto, ",
-          "ahora": "Para quem trabalha com áudio de verdade: jornalistas que transcrevem entrevistas, equipes que gravam reuniões longas ou desenvolvedores que montam agentes de voz. Se você só quer passar uma nota de voz curta para texto, ",
-          "motivo": "«exagero para você» suena literal; en Brasil se dice «é mais do que você precisa»"
-        },
-        {
-          "antes": "Agora você pode passar ao Gemini uma tarefa que envolva outro aplicativo sem sair da conversa. Por exemplo, se você precisa organizar algo que fica num serviço conectado, você pede direto ao assistente em vez de abrir es",
-          "ahora": "Agora você pode passar ao Gemini uma tarefa que envolva outro aplicativo sem sair da conversa. Por exemplo, se você precisa organizar algo que fica num serviço conectado, você pede direto ao assistente em vez de abrir es",
-          "motivo": "«fazer você mesmo» es literal; en Brasil se dice «fazer sozinho»"
-        },
-        {
-          "antes": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, uma plantilha…",
-          "ahora": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, uma planilha…",
-          "motivo": "«plantilha» no existe; es «planilha» o «modelo»"
-        },
-        {
-          "antes": "Descreva no chat, envie um documento para o Kimi extrair a skill dele, ou escreva “/skill-creator”. Para usá-la, escreva “/” e escolha a skill; o Kimi também a usa sozinho quando faz sentido.",
-          "ahora": "Descreva no chat, envie um documento para o Kimi extrair dela, ou escreva “/skill-creator”. Para usá-la, escreva “/” e escolha a skill; o Kimi também a usa sozinho quando faz sentido.",
-          "motivo": "«extrair a skill dele» suena raro y añade «a skill»"
-        },
-        {
-          "antes": "<1>Testa com uma pergunta fácil</1>, como “o que eu tenho amanhã?”, e vê de onde a IA tira a resposta.",
-          "ahora": "<1>Teste com uma pergunta fácil</1>, como “o que eu tenho amanhã?”, e veja de onde a IA tira a resposta.",
-          "motivo": "«Testa» es de tú; el resto usa você"
-        },
-        {
-          "antes": "<1>Diga o que se vê</1>, como se estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "ahora": "<1>Diga o que se vê</1>, como se você estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "motivo": "Mezcla de trato: «Diga» (usted) con «se estivesse» (você)"
-        },
-        {
-          "antes": "O centro de ajuda dele tem uma seção “Projects”, mas não conseguimos ver o que ele inclui.",
-          "ahora": "O centro de ajuda tem uma seção “Projects”, mas não conseguimos ver o que ela inclui.",
-          "motivo": "«O centro de ajuda dele» suena raro; el original no dice «dele»"
-        },
-        {
-          "antes": "Para quem trabalha com áudio de verdade: jornalistas que transcrevem entrevistas, equipes que gravam reuniões longas ou desenvolvedores que montam agentes de voz. Se você só quer passar uma nota de voz curta para texto, ",
-          "ahora": "Para quem trabalha com áudio de verdade: jornalistas que transcrevem entrevistas, equipes que gravam reuniões longas ou desenvolvedores que montam agentes de voz. Se você só quer passar uma nota de voz curta para texto, ",
-          "motivo": "«isso é mais do que você precisa» cambia el sentido de «esto te sobra»"
-        },
-        {
-          "antes": "Agora você pode passar ao Gemini uma tarefa que envolva outro aplicativo sem sair da conversa. Por exemplo, se você precisa organizar algo que fica num serviço conectado, você pede direto ao assistente em vez de abrir es",
-          "ahora": "Agora você pode passar ao Gemini uma tarefa que envolva outro aplicativo sem sair da conversa. Por exemplo, se você precisa organizar algo que fica num serviço conectado, você pede direto ao assistente em vez de abrir es",
-          "motivo": "«fazer sozinho» omite el «tú» del original"
-        },
-        {
-          "antes": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, uma planilha…",
-          "ahora": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, um modelo…",
-          "motivo": "«planilha» no es «plantilla»"
-        },
-        {
-          "antes": "Descreva no chat, envie um documento para o Kimi extrair dela, ou escreva “/skill-creator”. Para usá-la, escreva “/” e escolha a skill; o Kimi também a usa sozinho quando faz sentido.",
-          "ahora": "Descreva no chat, envie um documento para o Kimi extrair a habilidade dele, ou escreva “/skill-creator”. Para usá-la, escreva “/” e escolha a habilidade; o Kimi também a usa sozinho quando faz sentido.",
-          "motivo": "«extrair dela» no concuerda; «skill» en inglés sin traducir"
-        },
-        {
-          "antes": "<1>Teste com uma pergunta fácil</1>, como “o que eu tenho amanhã?”, e veja de onde a IA tira a resposta.",
-          "ahora": "<1>Teste com uma pergunta fácil</1>, como “o que eu tenho amanhã?”, e veja de onde tira a resposta.",
-          "motivo": "Añade «a IA», que no está en el original"
-        },
-        {
-          "antes": "<1>Diga o que se vê</1>, como se você estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "ahora": "<1>Diga o que se vê</1>, como se estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "motivo": "Mezcla de trato: «Diga» (usted) con «você»"
-        },
-        {
-          "antes": "Para quem trabalha com áudio de verdade: jornalistas que transcrevem entrevistas, equipes que gravam reuniões longas ou desenvolvedores que montam agentes de voz. Se você só quer passar uma nota de voz curta para texto, ",
-          "ahora": "Para quem trabalha com áudio de verdade: jornalistas que transcrevem entrevistas, equipes que gravam reuniões longas ou desenvolvedores que montam agentes de voz. Se você só quer passar uma nota de voz curta para texto, ",
-          "motivo": "«isso é demais para você» suena a traducción literal; «aparecer» no es natural aquí"
-        },
-        {
-          "antes": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, um modelo…",
-          "ahora": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, um template…",
-          "motivo": "«um modelo» repetido; el original dice «una plantilla»"
-        },
-        {
-          "antes": "<1>Diga o que se vê</1>, como se estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "ahora": "<1>Diga o que se vê</1>, como se você estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
-          "motivo": "Mezcla de trato: «Diga» (usted) con «se estivesse contando» (você)."
-        },
-        {
-          "antes": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, um template…",
-          "ahora": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, um modelo…",
-          "motivo": "«template» en inglés; en portugués es «modelo»."
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
           "es": "<1>Di qué se ve</1>, como si se lo contaras a alguien por teléfono: quién, dónde, haciendo qué.",
-          "tr": "<1>Diga o que se vê</1>, como se você estivesse contando para alguém por telefone: quem, onde, fazendo o quê."
-        },
-        {
-          "es": "<1>Ejemplos o documentos</1> (si hacen falta): un texto modelo, tu catálogo, una plantilla…",
-          "tr": "<1>Exemplos ou documentos</1> (se forem necessários): um texto modelo, seu catálogo, um modelo…"
+          "ahora": "<1>Diga o que aparece na imagem</1>, como se contasse para alguém por telefone: quem, onde, fazendo o quê.",
+          "propuesta": "<1>Diga o que se vê</1>, como se estivesse contando para alguém por telefone: quem, onde, fazendo o quê.",
+          "motivo": "mezcla de trato: «Diga» (usted) con «se contasse»; además «o que aparece na imagem» añade «na imagem»"
         }
       ],
-      "quedan": 2
+      "sin_sello": [],
+      "comparados": {
+        "total": 332,
+        "vuelve_la_anterior": 140,
+        "se_queda_la_nueva": 192,
+        "ninguna": 0,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "En el chat, no. DeepSeek Harness (la app de escritorio en vista previa) sí hace tareas programadas.",
+            "vuelve": "No chat, não. O DeepSeek Harness (o app de desktop em versão prévia) faz, sim, tarefas programadas.",
+            "se_quita": "No chat, não. O DeepSeek Harness (o aplicativo de desktop em versão prévia) sim, faz tarefas programadas."
+          },
+          {
+            "es": "Su página no lo explica. Es una vista previa y DeepSeek avisa de que irá cambiando.",
+            "vuelve": "A página deles não explica. É uma prévia e a DeepSeek avisa que vai mudar.",
+            "se_quita": "A página dela não explica. É uma prévia e a DeepSeek avisa que vai mudar."
+          },
+          {
+            "es": "Sí, pero ha cambiado de sitio: el «Deep Research» del Chat clásico va desapareciendo y ahora es la skill «Deep Research» dentro de Vibe Work.",
+            "vuelve": "Sim, mas mudou de lugar: o “Deep Research” do Chat clássico está sumindo e agora é a skill “Deep Research” dentro do Vibe Work.",
+            "se_quita": "Sim, mas mudou de lugar: o “Deep Research” do Chat clássico está desaparecendo e agora é a skill “Deep Research” dentro do Vibe Work."
+          },
+          {
+            "es": "Sí, en Vibe Work → «Scheduled» (en vista previa): una vez, cada día, semana, mes o año, a la hora que elijas. Puede usar tus conectores, bibliotecas y proyectos",
+            "vuelve": "Sim, no Vibe Work → “Scheduled” (em versão prévia): uma vez, todo dia, toda semana, todo mês ou todo ano, na hora que você escolher. Pode usar seus conectores, bibliotecas e projetos.",
+            "se_quita": "Sim, no Vibe Work → “Scheduled” (em versão prévia): uma vez, por dia, por semana, por mês ou por ano, na hora que você escolher. Pode usar seus conectores, bibliotecas e projetos."
+          },
+          {
+            "es": "Sí: Vibe Work es su agente para tareas largas de varios pasos con tus apps y herramientas, en la web, el móvil o la app de escritorio.",
+            "vuelve": "Sim: o Vibe Work é o agente deles para tarefas longas de vários passos com seus apps e ferramentas, na web, no celular ou no app de desktop.",
+            "se_quita": "Sim: o Vibe Work é o agente dele para tarefas longas de vários passos com seus aplicativos e ferramentas, na web, no celular ou no aplicativo de desktop."
+          },
+          {
+            "es": "Según el mismo anuncio: resúmenes diarios con tu calendario y encargos que se repiten (menús semanales, novedades de un tema).",
+            "vuelve": "Segundo o mesmo anúncio: resumos diários com a sua agenda e tarefas que se repetem (cardápios semanais, novidades de um tema).",
+            "se_quita": "Segundo o próprio anúncio: resumos diários com a sua agenda e tarefas que se repetem (cardápios semanais, novidades de um tema)."
+          },
+          {
+            "es": "Organiza cosas y hace tareas por ti con tu correo y tu calendario conectados, y puedes decidir hasta dónde actúa por su cuenta.",
+            "vuelve": "Organiza as coisas e faz tarefas por você com o seu e-mail e a sua agenda conectados, e você pode decidir até onde ele age por conta própria.",
+            "se_quita": "Organiza as coisas e faz tarefas por você com o seu e-mail e a sua agenda conectados, e você pode decidir até onde ele atua por conta própria."
+          },
+          {
+            "es": "Sí: «Deep Research» (kimi.com/deep-research o, en la app, el modo Deep Research Agent). Te hace preguntas antes, tarda de {n1} a {n2} minutos, sigue aunque cier",
+            "vuelve": "Sim: “Deep Research” (kimi.com/deep-research ou, no app, o modo Deep Research Agent). Ele te faz perguntas antes, leva de {n1} a {n2} minutos, continua mesmo se você fechar a página e entrega um relat",
+            "se_quita": "Sim: “Deep Research” (kimi.com/deep-research ou, no app, o modo Deep Research Agent). Ele faz perguntas antes, leva de {n1} a {n2} minutos, continua mesmo se você fechar a página e entrega um relatóri"
+          },
+          {
+            "es": "En Kimi Work, con «Ask before acting» activado, te pide permiso antes de cambiar archivos o ejecutar código. En la búsqueda a fondo, su ayuda pide no pulsar «St",
+            "vuelve": "No Kimi Work, com “Ask before acting” ativado, ele pede sua permissão antes de mudar arquivos ou executar código. Na busca a fundo, a ajuda dele pede para não clicar em “Stop output” se a página parec",
+            "se_quita": "No Kimi Work, com “Ask before acting” ativado, ele pede permissão a você antes de mudar arquivos ou executar código. Na busca a fundo, a ajuda dele pede para não clicar em “Stop output” se a página pa"
+          },
+          {
+            "es": "Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, agentes… Cada casa le pone un nombre, y ",
+            "vuelve": "Se você pede a mesma coisa à IA uma vez atrás da outra, ensine uma vez só. Isso é um assistente sob medida: GPTs, Gems, skills, agentes… Cada casa dá um nome, e em {n1} quase todas estão indo parar no",
+            "se_quita": "Se você pede a mesma coisa à IA uma vez atrás da outra, ensine uma vez só. Isso é um assistente sob medida: GPTs, Gems, skills, agentes… Cada casa dá um nome, e em {n1} quase todas estão convergindo p"
+          },
+          {
+            "es": "<1>Instrucciones:</1> qué tiene que hacer, paso a paso, y cómo te lo devuelve.",
+            "vuelve": "<1>Instruções:</1> o que ele tem que fazer, passo a passo, e como devolve pra você.",
+            "se_quita": "<1>Instruções:</1> o que ele deve fazer, passo a passo, e como devolve para você."
+          },
+          {
+            "es": "<1>¿Y en qué se diferencia de un proyecto</1> (<2>clase {n1}</2>)? Un proyecto es una carpeta para <3>un tema</3> (tu mudanza, tu asignatura). Un asistente a me",
+            "vuelve": "<1>E no que ele é diferente de um projeto</1> (<2>aula {n1}</2>)? Um projeto é uma pasta para <3>um tema</3> (sua mudança, sua matéria). Um assistente sob medida é um jeito de fazer <4>uma tarefa</4> ",
+            "se_quita": "<1>E em que ele é diferente de um projeto</1> (<2>aula {n1}</2>)? Um projeto é uma pasta para <3>um tema</3> (sua mudança, sua matéria). Um assistente sob medida é um jeito de fazer <4>uma tarefa</4> "
+          },
+          {
+            "es": "<1>ChatGPT:</1> ya no se pueden crear GPTs nuevos en las cuentas personales, y OpenAI tiene previsto retirarlos y pasarlos a <2>plugins</2>, que llevan dentro <",
+            "vuelve": "<1>ChatGPT:</1> não dá mais para criar GPTs novos nas contas pessoais, e a OpenAI pretende aposentá-los e passá-los para <2>plugins</2>, que trazem <3>skills</3> dentro.",
+            "se_quita": "<1>ChatGPT:</1> não dá mais para criar GPTs novos nas contas pessoais, e a OpenAI pretende aposentá-los e passá-los para <2>plugins</2>, que levam dentro <3>skills</3>."
+          },
+          {
+            "es": "Hay noticias de «agentes personalizados» con nombre e instrucciones propias, pero no hemos encontrado cómo funcionan en su ayuda oficial. Las skills de su docum",
+            "vuelve": "Há notícias de “agentes personalizados” com nome e instruções próprias, mas não achamos como funcionam na ajuda oficial deles. As skills da documentação oficial deles são para o Grok Build, uma ferram",
+            "se_quita": "Há notícias de “agentes personalizados” com nome e instruções próprias, mas não achamos como funcionam na ajuda oficial. As skills da documentação oficial são para o Grok Build, uma ferramenta para pr"
+          },
+          {
+            "es": "No hemos encontrado en su web oficial una forma de crear asistentes a medida. Lo más parecido: guardar tus instrucciones en un documento y pegarlas al empezar c",
+            "vuelve": "Não achamos no site oficial deles uma forma de criar assistentes sob medida. O mais parecido: guardar suas instruções em um documento e colar no começo de cada chat.",
+            "se_quita": "Não encontramos no site oficial uma forma de criar assistentes sob medida. O mais próximo: guardar suas instruções em um documento e colar no começo de cada chat."
+          },
+          {
+            "es": "Instrucciones, tono y límites, tus documentos (con sus «Bibliotecas») y herramientas como buscar en internet, ejecutar código, el lienzo (Canvas), crear imágene",
+            "vuelve": "Instruções, tom e limites, seus documentos (com as “Bibliotecas” deles) e ferramentas como buscar na internet, executar código, o canvas (Canvas), criar imagens ou conectores.",
+            "se_quita": "Instruções, tom e limites, seus documentos (com as “Bibliotecas” deles) e ferramentas como buscar na internet, executar código, o Canvas, criar imagens ou conectores."
+          },
+          {
+            "es": "Mistral está quitando poco a poco la pestaña «Chat» y, con ella, los agentes. Su relevo son las «Skills»: instrucciones, herramientas y documentos que preparas ",
+            "vuelve": "A Mistral está tirando aos poucos a aba “Chat” e, com ela, os agentes. O substituto são as “Skills”: instruções, ferramentas e documentos que você prepara uma vez e reutiliza.",
+            "se_quita": "A Mistral está removendo aos poucos a aba “Chat” e, com ela, os agentes. O substituto são as “Skills”: instruções, ferramentas e documentos que você prepara uma vez e reutiliza."
+          },
+          {
+            "es": "Con AI Studio se podían crear personajes de IA. Meta avisó el {d1} de que ya no se pueden crear personajes nuevos ni editar los que hay. Los que ya existen sigu",
+            "vuelve": "Com o AI Studio dava para criar personagens de IA. A Meta avisou em {d1} que já não dá para criar personagens novos nem editar os que existem. Os que já existem continuam funcionando.",
+            "se_quita": "Com o AI Studio era possível criar personagens de IA. A Meta avisou em {d1} que não dá mais para criar personagens novos nem editar os que existem. Os que já existem continuam funcionando."
+          },
+          {
+            "es": "Ya no se puede.",
+            "vuelve": "Já não dá.",
+            "se_quita": "Não dá mais."
+          },
+          {
+            "es": "No hemos encontrado asistentes a medida en el chat de Qwen. Sus skills oficiales son para Qwen Code, una herramienta para programar.",
+            "vuelve": "Não encontramos assistentes sob medida no chat do Qwen. As skills oficiais dele são para o Qwen Code, uma ferramenta para programar.",
+            "se_quita": "Não encontramos assistentes personalizados no chat do Qwen. As skills oficiais dele são para o Qwen Code, uma ferramenta para programar."
+          },
+          {
+            "es": "Descríbela en el chat, sube un documento para que Kimi la saque de él, o escribe «/skill-creator». Para usarla, escribe «/» y elígela; Kimi también la usa sola ",
+            "vuelve": "Descreva no chat, envie um documento para o Kimi tirar dali, ou escreva “/skill-creator”. Para usar, escreva “/” e escolha; o Kimi também usa sozinho quando faz sentido.",
+            "se_quita": "Descreva no chat, envie um documento para o Kimi extrair a habilidade dele, ou escreva “/skill-creator”. Para usá-la, escreva “/” e escolha a habilidade; o Kimi também a usa sozinho quando faz sentido"
+          },
+          {
+            "es": "Conectar la IA con tus apps",
+            "vuelve": "Conectar a IA com seus apps",
+            "se_quita": "Conectar a IA aos seus apps"
+          },
+          {
+            "es": "Conectar la IA con tu correo, tu calendario y tus documentos",
+            "vuelve": "Conectar a IA com seu e-mail, sua agenda e seus documentos",
+            "se_quita": "Conectar a IA ao seu e-mail, à sua agenda e aos seus documentos"
+          },
+          {
+            "es": "Qué son los conectores de las IAs, qué es MCP explicado fácil, qué datos ve la IA y cómo quitarle el acceso. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral y l",
+            "vuelve": "O que são os conectores das IAs, o que é MCP explicado de um jeito fácil, quais dados a IA vê e como tirar o acesso dela. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral e as demais, com links para a ",
+            "se_quita": "O que são os conectores das IAs, o que é MCP explicado de forma simples, quais dados a IA vê e como tirar o acesso dela. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral e as demais, com links para a a"
+          },
+          {
+            "es": "Tu correo, tu calendario, tus documentos… Si los conectas, la IA puede buscar en ellos y hasta hacer cosas por ti. Es muy cómodo, pero es como darle una llave d",
+            "vuelve": "Seu e-mail, sua agenda, seus documentos… Se você conectar, a IA pode procurar neles e até fazer coisas por você. É bem prático, mas é como dar a chave de casa para ela: aqui a gente conta <1>o que voc",
+            "se_quita": "Seu e-mail, sua agenda, seus documentos… Se você conectar, a IA pode procurar neles e até fazer coisas por você. É bem prático, mas é como dar a chave de casa para ela: aqui contamos para você <1>o qu"
+          }
+        ]
+      },
+      "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2128,
-      "por_revisar": 46,
-      "sellados": 46,
-      "corregidos": 10,
+      "por_revisar": 0,
+      "sellados": 1,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "«Ouvre le site de la mairie, cherche le formulaire de bateau et remplis-le avec mes données, mais NE l'envoie PAS.»",
-          "ahora": "«Ouvre le site de la mairie, cherche le formulaire de passage piéton et remplis-le avec mes données, mais NE l'envoie PAS.»",
-          "motivo": "«vado» es paso de peatones, no «bateau»"
-        },
-        {
-          "antes": "Ce que DeepSeek peut faire, quelle IA elle contient et pour quelles tâches elle convient le mieux selon des classements publics.",
-          "ahora": "Ce que DeepSeek peut faire, quelle IA il contient et pour quelles tâches il convient le mieux selon des classements publics.",
-          "motivo": "«elle contient»: DeepSeek es masculino (le modèle)"
-        },
-        {
-          "antes": "Pour ceux qui travaillent vraiment avec de l’audio : journalistes qui transcrivent des entretiens, équipes qui enregistrent de longues réunions ou développeurs qui montent des agents vocaux. Si tu veux juste passer une n",
-          "ahora": "Pour ceux qui travaillent vraiment avec de l’audio : journalistes qui transcrivent des entretiens, équipes qui enregistrent de longues réunions ou développeurs qui montent des agents vocaux. Si tu veux juste passer une n",
-          "motivo": "«ça te suffit» cambia el sentido: el original dice que te sobra"
-        },
-        {
-          "antes": "Le numéro est la place de son meilleur modèle dans le classement public de <1/> (CC BY {n1}). Données adaptées par TokenTapas. Attention : LMArena note souvent la version de chaque modèle qui « réfléchit » le plus. Au qu",
-          "ahora": "Le numéro est la place de son meilleur modèle dans le classement public de <1/> (CC BY {n1}). Données adaptées par TokenTapas. Attention : LMArena note souvent la version de chaque modèle qui « réfléchit » le plus. Au qu",
-          "motivo": "«ne sont pas des nôtres, les {n2}» es una construcción forzada y ambigua"
-        },
-        {
-          "antes": "Une illustration d’un chat orange qui dort à la fenêtre sous la pluie, style aquarelle, couleurs chaudes, format carré, sans texte.",
-          "ahora": "Une illustration d’une chatte orange qui dort à la fenêtre sous la pluie, style aquarelle, couleurs chaudes, format carré, sans texte.",
-          "motivo": "«un chat orange» cambia el sexo de la gata"
-        },
-        {
-          "antes": "Quelle IA est la mieux pour écrire, étudier, programmer, créer des images, traduire et {n1} choses de plus, d’après des classements publics expliqués simplement.",
-          "ahora": "Quelle IA est la mieux pour écrire, étudier, programmer, créer des images, traduire et {n1} autres choses, d’après des classements publics expliqués simplement.",
-          "motivo": "«{n1} choses de plus» es literal; se dice «et {n1} autres choses»"
-        },
-        {
-          "antes": "Qwen-Agent est un cadre pour créer des applications avec les modèles Qwen. Avec cet outil, tu peux créer un agent qui lit des fichiers, utilise des outils et dispose même d’une interface web pour discuter avec lui.",
-          "ahora": "Qwen-Agent est un framework pour créer des applications avec les modèles Qwen. Avec cet outil, tu peux créer un agent qui lit des fichiers, utilise des outils et dispose même d’une interface web pour discuter avec lui.",
-          "motivo": "«cadre» es calco de «marco»; en francés se dice «framework»"
-        },
-        {
-          "antes": "«Ouvre le site de la mairie, cherche le formulaire de passage piéton et remplis-le avec mes données, mais NE l'envoie PAS.»",
-          "ahora": "«Ouvre le site de la mairie, cherche le formulaire de bateau et remplis-le avec mes données, mais NE l'envoie PAS.»",
-          "motivo": "«vado» es paso de vehículos, no «passage piéton»"
-        },
-        {
-          "antes": "Pour ceux qui travaillent vraiment avec de l’audio : journalistes qui transcrivent des entretiens, équipes qui enregistrent de longues réunions ou développeurs qui montent des agents vocaux. Si tu veux juste passer une n",
-          "ahora": "Pour ceux qui travaillent vraiment avec de l’audio : journalistes qui transcrivent des entretiens, équipes qui enregistrent de longues réunions ou développeurs qui montent des agents vocaux. Si tu veux juste passer une n",
-          "motivo": "«ça te suffit largement» añade matiz ausente"
-        },
-        {
-          "antes": "Le numéro est la place de son meilleur modèle dans le classement public de <1/> (CC BY {n1}). Données adaptées par TokenTapas. Attention : LMArena note souvent la version de chaque modèle qui « réfléchit » le plus. Au qu",
-          "ahora": "Le numéro est la place de son meilleur modèle dans le classement public de <1/> (CC BY {n1}). Données adaptées par TokenTapas. Attention : LMArena note souvent la version de chaque modèle qui « réfléchit » le plus. Au qu",
-          "motivo": "«Hors carte» no es la expresión francesa; se dice «Hors menu»"
+          "antes": "La source ne détaille pas quelles nouvelles applications s’ajoutent ni quelles tâches concrètes tu peux déléguer dans chacune. Ce qu’elle précise bien, c’est la direction : plus il y a d’applications connectées, plus l’a",
+          "ahora": "La source ne détaille pas quelles nouvelles applications s’ajoutent ni quelles tâches concrètes tu peux déléguer dans chacune. Ce qu’elle précise bien, c’est la direction : plus il y a d’applications connectées, plus l’a",
+          "motivo": "«de demandes» suena a calco; en francés se dice «des demandes»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
+      "comparados": {
+        "total": 482,
+        "vuelve_la_anterior": 196,
+        "se_queda_la_nueva": 285,
+        "ninguna": 1,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, agentes… Cada casa le pone un nombre, y ",
+            "vuelve": "Si tu demandes toujours la même chose à l'IA, apprends-le-lui une seule fois. C'est ça, un assistant sur mesure : GPTs, Gems, skills, agents… Chaque maison lui donne un nom, et en {n1} presque toutes ",
+            "se_quita": "Si tu demandes toujours la même chose à l'IA, apprends-le-lui une seule fois. C'est ça, un assistant sur mesure : GPTs, Gems, skills, agents… Chaque plateforme lui donne un nom, et en {n1} presque tou"
+          },
+          {
+            "es": "<1>¿Y en qué se diferencia de un proyecto</1> (<2>clase {n1}</2>)? Un proyecto es una carpeta para <3>un tema</3> (tu mudanza, tu asignatura). Un asistente a me",
+            "vuelve": "<1>Et en quoi ça diffère d’un projet</1> (<2>classe {n1}</2>) ? Un projet, c’est un dossier pour <3>un sujet</3> (ton déménagement, ta matière). Un assistant sur mesure, c’est une façon de faire <4>un",
+            "se_quita": "<1>Et en quoi ça diffère d’un projet</1> (<2>classe {n1}</2>) ? Un projet, c’est un dossier pour <3>un sujet</3> (ton déménagement, ta matière). Un assistant sur mesure, c’est une façon de faire <4>un"
+          },
+          {
+            "es": "Revisa tus correos o trabajos siempre igual: faltas, frases largas y tono. Sin que tengas que explicarlo cada vez.",
+            "vuelve": "Relis tes mails ou tes travaux toujours de la même façon : fautes, phrases longues et ton. Sans que tu aies à l’expliquer à chaque fois.",
+            "se_quita": "Vérifie tes mails ou tes devoirs toujours de la même façon : fautes, phrases longues et ton. Sans que tu aies à l’expliquer à chaque fois."
+          },
+          {
+            "es": "Le dices lo que hay en la nevera y te propone recetas con tus gustos y para cuántos sois.",
+            "vuelve": "Tu lui dis ce qu’il y a dans le frigo et il te propose des recettes selon tes goûts et pour combien de personnes vous êtes.",
+            "se_quita": "Tu lui dis ce qu’il y a dans le frigo et il te propose des recettes selon tes goûts et pour le nombre de personnes."
+          },
+          {
+            "es": "Contesta a clientes con el tono de tu tienda, tus horarios y tus servicios.",
+            "vuelve": "Réponds aux clients avec le ton de ta boutique, tes horaires et tes services.",
+            "se_quita": "Réponds à tes clients avec le ton de ta boutique, tes horaires et tes services."
+          },
+          {
+            "es": "Te explica cualquier tema paso a paso, con un ejemplo, y te hace una pregunta al final para ver si lo has pillado.",
+            "vuelve": "Il t'explique n'importe quel sujet pas à pas, avec un exemple, et te pose une question à la fin pour voir si tu as capté.",
+            "se_quita": "Il t'explique n'importe quel sujet pas à pas, avec un exemple, et te pose une question à la fin pour voir si tu as bien compris."
+          },
+          {
+            "es": "<1>Las de otros pueden traer sorpresas.</1> Si instalas una skill o un asistente hecho por otra persona, puede llevar instrucciones escondidas. Usa solo los de ",
+            "vuelve": "<1>Celles des autres peuvent réserver des surprises.</1> Si tu installes une skill ou un assistant fait par quelqu’un d’autre, il peut contenir des instructions cachées. N’utilise que ceux de sources ",
+            "se_quita": "<1>Celles des autres peuvent réserver des surprises.</1> Si tu installes une skill ou un assistant fait par quelqu’un d’autre, cela peut contenir des instructions cachées. N’utilise que ceux de source"
+          },
+          {
+            "es": "<1>Cambian muy rápido</1>: nombres, menús y quién los tiene. Por eso enlazamos siempre la ayuda oficial.",
+            "vuelve": "<1>Ça change très vite</1> : les noms, les menus et qui les a. C’est pour ça qu’on met toujours le lien vers l’aide officielle.",
+            "se_quita": "<1>Ça change très vite</1> : les noms, les menus et qui y a accès. C’est pour ça qu’on met toujours le lien vers l’aide officielle."
+          },
+          {
+            "es": "No damos consejos médicos, legales ni económicos. En temas de salud o de papeles, te decimos qué IA explica mejor, pero la última palabra la tiene un profesiona",
+            "vuelve": "On ne donne pas de conseils médicaux, juridiques ni financiers. Pour la santé ou les papiers, on te dit quelle IA explique mieux, mais le dernier mot revient à un professionnel.",
+            "se_quita": "On ne donne pas de conseils médicaux, juridiques ni financiers. Pour la santé ou les démarches administratives, on te dit quelle IA explique mieux, mais le dernier mot revient à un professionnel."
+          },
+          {
+            "es": "Hasta ahora, la IA contestaba cuando le preguntabas. Ahora también <1>trabaja mientras tú haces otra cosa</1>: investiga media hora seguida, te manda un resumen",
+            "vuelve": "Jusqu'ici, l'IA répondait quand tu lui posais une question. Maintenant, elle <1>travaille aussi pendant que tu fais autre chose</1> : elle enquête une demi-heure d'affilée, t'envoie un résumé chaque m",
+            "se_quita": "Jusqu'ici, l'IA répondait quand tu lui posais une question. Maintenant, elle <1>travaille aussi pendant que tu fais autre chose</1> : elle mène une recherche pendant une demi-heure d'affilée, t'envoie"
+          },
+          {
+            "es": "En inglés, «deep research». Le haces una pregunta difícil y la IA se pasa entre {n1} y {n2} minutos leyendo decenas de webs. Al final te entrega un informe con ",
+            "vuelve": "En anglais, « deep research ». Tu lui poses une question difficile et l’IA passe entre {n1} et {n2} minutes à lire des dizaines de sites. À la fin, elle te remet un rapport avec les sources liées.",
+            "se_quita": "En anglais, « deep research ». Tu lui poses une question difficile et l’IA passe entre {n1} et {n2} minutes à lire des dizaines de sites. À la fin, elle te remet un rapport avec les sources en lien."
+          },
+          {
+            "es": "Quiero que investigues a fondo: [la pregunta, por ejemplo «qué ayudas hay en {n1} para cambiar las ventanas de casa en mi zona»].\n\nPara qué lo quiero: [por ejem",
+            "vuelve": "Je veux que tu creuses à fond : [la question, par exemple « quelles aides existent en {n1} pour changer les fenêtres de ma maison dans mon coin »].\n\nPourquoi j’en ai besoin : [par exemple « décider si",
+            "se_quita": "Je veux que tu approfondisses : [la question, par exemple « quelles aides existent en {n1} pour changer les fenêtres de ma maison dans ma région »].\n\nPourquoi j’en ai besoin : [par exemple « décider s"
+          },
+          {
+            "es": "<1>Mira tu lista de tareas programadas</1> de vez en cuando (en casi todas se llama «Scheduled» o «Programadas») y borra lo que ya no uses.",
+            "vuelve": "<1>Jette un œil à ta liste de tâches programmées</1> de temps en temps (presque partout, ça s’appelle « Scheduled » ou « Programmées ») et supprime ce que tu n’utilises plus.",
+            "se_quita": "<1>Jette un œil à ta liste de tâches programmées</1> de temps en temps (dans presque toutes les applis, ça s’appelle « Scheduled » ou « Programadas ») et supprime ce que tu n’utilises plus."
+          },
+          {
+            "es": "Cómo se crea",
+            "vuelve": "Comment ça se crée",
+            "se_quita": "Comment la créer"
+          },
+          {
+            "es": "OpenAI tiene previsto retirar los GPTs y pasarlos a plugins. En las cuentas de empresa, la fecha prevista es el {d1}; en las demás, sigue el aviso que te salga ",
+            "vuelve": "OpenAI prévoit de retirer les GPTs et de les passer en plugins. Sur les comptes d'entreprise, la date prévue est le {d1} ; sur les autres, suis l'avis qui s'affiche dans l'app. Créer de nouveaux GPTs ",
+            "se_quita": "OpenAI prévoit de retirer les GPTs et de les transformer en plugins. Sur les comptes d'entreprise, la date prévue est le {d1} ; sur les autres, suis l'avis qui s'affiche dans l'app. Créer de nouveaux "
+          },
+          {
+            "es": "«Customize» → «Skills» → «+» → «Create skill» → «Upload a skill» y subes la carpeta en un ZIP. Claude la usa sola cuando encaja con lo que le pides, y puedes ac",
+            "vuelve": "« Customize » → « Skills » → « + » → « Create skill » → « Upload a skill » et tu envoies le dossier en ZIP. Claude l'utilise toute seule quand ça correspond à ce que tu lui demandes, et tu peux l'acti",
+            "se_quita": "« Customize » → « Skills » → « + » → « Create skill » → « Upload a skill » et tu téléverses le dossier au format ZIP. Claude l’utilise seule quand ça correspond à ce que tu lui demandes, et tu peux l’"
+          },
+          {
+            "es": "gemini.google.com → «Personalizar» en la barra lateral → «Skills» → «Crear»: con ayuda de Gemini, a mano o subiendo un SKILL.md. Para usarla, escribe «/» y su n",
+            "vuelve": "gemini.google.com → « Personnaliser » dans la barre latérale → « Skills » → « Créer » : avec l'aide de Gemini, à la main ou en téléversant un SKILL.md. Pour l'utiliser, tape « / » et son nom dans le c",
+            "se_quita": "gemini.google.com → « Personnaliser » dans la barre latérale → « Skills » → « Créer » : avec l'aide de Gemini, à la main ou en téléversant un SKILL.md. Pour l'utiliser, tape « / » et son nom dans le c"
+          },
+          {
+            "es": "En las cuentas personales, los Gems quedaron en «solo lectura» el {d1} y desaparecen el {d2}. Se convierten solos en skills, pero los archivos grandes o de cier",
+            "vuelve": "Sur les comptes personnels, les Gems sont passés en « lecture seule » le {d1} et disparaissent le {d2}. Ils se transforment tout seuls en skills, mais les fichiers volumineux ou de certains types ne p",
+            "se_quita": "Sur les comptes personnels, les Gems sont passés en « lecture seule » le {d1} et disparaissent le {d2}. Ils se transforment tout seuls en skills, mais les fichiers volumineux ou de certains types ne s"
+          },
+          {
+            "es": "Hay noticias de «agentes personalizados» con nombre e instrucciones propias, pero no hemos encontrado cómo funcionan en su ayuda oficial. Las skills de su docum",
+            "vuelve": "On entend parler d’« agents personnalisés » avec nom et instructions propres, mais on n’a pas trouvé comment ils fonctionnent dans leur aide officielle. Les skills de leur documentation officielle son",
+            "se_quita": "On parle d’« agents personnalisés » avec nom et instructions propres, mais on n’a pas trouvé comment ils fonctionnent dans leur aide officielle. Les skills de leur documentation officielle sont pour G"
+          },
+          {
+            "es": "No hemos encontrado en su web oficial una forma de crear asistentes a medida. Lo más parecido: guardar tus instrucciones en un documento y pegarlas al empezar c",
+            "vuelve": "On n’a pas trouvé sur leur site officiel de moyen de créer des assistants sur mesure. Le plus proche : enregistrer tes instructions dans un document et les coller au début de chaque chat.",
+            "se_quita": "On n’a pas trouvé sur leur site officiel de moyen de créer des assistants sur mesure. Ce qui s’en rapproche le plus : enregistrer tes instructions dans un document et les coller au début de chaque cha"
+          },
+          {
+            "es": "No hemos encontrado asistentes a medida en el chat de Qwen. Sus skills oficiales son para Qwen Code, una herramienta para programar.",
+            "vuelve": "Nous n'avons pas trouvé d'assistants sur mesure dans le chat de Qwen. Ses skills officielles sont pour Qwen Code, un outil pour programmer.",
+            "se_quita": "Nous n'avons pas trouvé d'assistants personnalisés dans le chat de Qwen. Ses skills officielles sont pour Qwen Code, un outil pour programmer."
+          },
+          {
+            "es": "Descríbela en el chat, sube un documento para que Kimi la saque de él, o escribe «/skill-creator». Para usarla, escribe «/» y elígela; Kimi también la usa sola ",
+            "vuelve": "Décris-la dans le chat, téléverse un document pour que Kimi la crée à partir de lui, ou écris « /skill-creator ». Pour l'utiliser, écris « / » et choisis-la ; Kimi l'utilise aussi toute seule quand ça",
+            "se_quita": "Décris-la dans le chat, téléverse un document pour que Kimi la crée à partir de celui-ci, ou écris «/skill-creator». Pour l'utiliser, écris «/» et choisis-la ; Kimi l'utilise aussi d'elle-même quand c"
+          },
+          {
+            "es": "Tu correo, tu calendario, tus documentos… Si los conectas, la IA puede buscar en ellos y hasta hacer cosas por ti. Es muy cómodo, pero es como darle una llave d",
+            "vuelve": "Ton courrier, ton agenda, tes documents… Si tu les connectes, l'IA peut y chercher et même faire des choses pour toi. C'est très pratique, mais c'est comme lui donner une clé de chez toi : ici on te d",
+            "se_quita": "Tes mails, ton agenda, tes documents… Si tu les connectes, l'IA peut y chercher et même faire des choses pour toi. C'est très pratique, mais c'est comme lui donner une clé de chez toi : ici on te dit "
+          },
+          {
+            "es": "Sí: «Deep research». Primero te enseña un plan que puedes cambiar y luego busca en la web, en tus archivos y en las apps que tengas conectadas. Se elige en el m",
+            "vuelve": "Oui : « Deep research ». D’abord il te montre un plan que tu peux modifier, puis il cherche sur le web, dans tes fichiers et dans les applis que tu as connectées. Ça se choisit dans le menu + ou en ta",
+            "se_quita": "Oui : « Deep research ». Il commence par te montrer un plan que tu peux modifier, puis il cherche sur le web, dans tes fichiers et dans les applis que tu as connectées. Ça se choisit dans le menu + ou"
+          },
+          {
+            "es": "El antiguo «modo agente» se ha retirado. Su sitio lo ocupa ChatGPT Work, un agente para trabajos largos de varios pasos que entrega cosas terminadas.",
+            "vuelve": "L’ancien « mode agent » a été retiré. Sa place est prise par ChatGPT Work, un agent pour les tâches longues en plusieurs étapes qui fournit des résultats aboutis.",
+            "se_quita": "L’ancien « mode agent » a été retiré. Sa place est prise par ChatGPT Work, un agent pour les tâches longues en plusieurs étapes qui livre des résultats finis."
+          }
+        ]
+      },
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2128,
-      "por_revisar": 67,
-      "sellados": 65,
-      "corregidos": 37,
-      "ejemplos": [
+      "por_revisar": 2,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Google hat neue verbundene Anwendungen innerhalb von Gemini angekündigt. Das Unternehmen erklärt, dass es bis heute mehr als siebzig verbundene Anwendungen in Betrieb genommen hat und dass das Ziel ist, es dir leichter z",
-          "ahora": "Google hat neue verbundene Anwendungen innerhalb von Gemini angekündigt. Das Unternehmen erklärt, dass es bis heute mehr als siebzig verbundene Anwendungen in Betrieb genommen hat und dass das Ziel ist, es dir leichter z",
-          "motivo": "«Google» añadido como objeto de «überlassen»; el original dice «le delegues»"
-        },
-        {
-          "antes": "Es gibt Berichte über „Arbeitsbereiche“ mit Dateien und Anweisungen, aber in der offiziellen Hilfe steht nicht, wie sie funktionieren.",
-          "ahora": "Es gibt Berichte über „Arbeitsbereiche“ mit Dateien und Anweisungen, aber wir haben nicht herausgefunden, wie sie in der offiziellen Hilfe funktionieren.",
-          "motivo": "«no hemos encontrado» cambia a «steht nicht»; pierde el sujeto y el matiz"
-        },
-        {
-          "antes": "Fotos bearbeiten, indem du es darum bittest oder eine Zeichnung anfertigst",
-          "ahora": "Fotos bearbeiten, indem du es darum bittest oder es aufzeichnest",
-          "motivo": "«dibujando» es dibujar tú, no pedir un dibujo; «eine Zeichnung anfertigst» cambia el sentido"
-        },
-        {
-          "antes": "Laut ihrer Richtlinie hat es im letzten Jahr keine deiner personenbezogenen Daten verkauft",
-          "ahora": "Laut ihrer Richtlinie hat sie im letzten Jahr keine deiner personenbezogenen Daten verkauft",
-          "motivo": "«es» sin referente claro; el original habla de la política"
-        },
-        {
-          "antes": "Wenn du eine Antwort mit „Gefällt mir“ oder „Gefällt mir nicht“ bewertest, speichert es dieses Gespräch als Meinung",
-          "ahora": "Wenn du eine Antwort mit „Gefällt mir“ oder „Gefällt mir nicht“ bewertest, wird dieses Gespräch als Meinung gespeichert",
-          "motivo": "«es» sin referente; el original no tiene sujeto explícito"
-        },
-        {
-          "antes": "TokenTapas macht keine eigenen Tests. Wir sammeln öffentliche Daten, die andere veröffentlichen (Rankings wie LMArena, Tests von Epoch AI, die Nutzung von Modellen auf OpenRouter und die Fähigkeiten jedes Modells auf mod",
-          "ahora": "TokenTapas macht keine eigenen Tests. Wir sammeln öffentliche Daten, die andere veröffentlichen (Rankings wie LMArena, Tests von Epoch AI, die Nutzung von Modellen auf OpenRouter und die Fähigkeiten jedes Modells auf mod",
-          "motivo": "«frei verfügbare Prompts» no es «dominio público»; coma tras «Datum» en vez de punto"
-        },
-        {
-          "antes": "Wenn du der KI immer wieder dasselbe sagst, erklär es ihr einmal. Das ist ein maßgeschneiderter Assistent: GPTs, Gems, Skills, Agenten… Jede Firma gibt ihm einen Namen, und in {n1} enden fast alle beim selben: <1>Skills<",
-          "ahora": "Wenn du der KI immer wieder dasselbe sagst, erklär sie ihr einmal. Das ist ein maßgeschneiderter Assistent: GPTs, Gems, Skills, Agenten… Jede Anbieterin gibt ihm einen Namen, und in {n1} enden fast alle beim selben: <1>S",
-          "motivo": "«Jede Firma» no es «cada casa»; y «erklär es ihr» suena raro, mejor «erklär sie ihr»"
-        },
-        {
-          "antes": "Name: [kurz und klar, zum Beispiel: E-Mail-Korrektor]\n\nWann du sie einsetzt: [in einem Satz: „wenn ich dich bitte, eine Mail vor dem Absenden durchzusehen“]\n\nWas du tun sollst:\n{n1}. [erster Schritt: „Rechtschreibfehler ",
-          "ahora": "Name: [kurz und klar, zum Beispiel: mail-korrektor]\n\nWann du sie benutzt: [in einem Satz: „wenn ich dich bitte, eine Mail vor dem Absenden durchzusehen“]\n\nWas du tun sollst:\n{n1}. [erster Schritt: „Rechtschreibfehler und",
-          "motivo": "«Wann du sie einsetzt» cambia el original («Cuándo usarla»); y «E-Mail-Korrektor» no es un nombre de ejemplo fiel"
-        },
-        {
-          "antes": "In der Seitenleiste → „Connectors“ → in der Karte des Dienstes „Connect“ → du meldest dich bei diesem Dienst an. Danach nutzt es ihn nur, wenn nötig, oder du aktivierst ihn im Chat über + → „Tools“.",
-          "ahora": "In der Seitenleiste → „Connectors“ → in der Karte des Dienstes „Connect“ → du meldest dich bei diesem Dienst an. Danach nutzt er ihn nur, wenn nötig, oder du aktivierst ihn im Chat über + → „Tools“.",
-          "motivo": "«es» sin referente claro; el original dice «lo usa» (el servicio)"
-        },
-        {
-          "antes": "Offizielle Erweiterung für Chrome, die du aus der App selbst installierst (Plugins → Chrome). Sein Browser Atlas wurde eingestellt: OpenAI hat ihn am {d1} eingestellt.",
-          "ahora": "Offizielle Erweiterung für Chrome, die du aus der App selbst installierst (Plugins → Chrome). Sein Browser Atlas wurde zurückgezogen: OpenAI hat ihn am {d1} für beendet erklärt.",
-          "motivo": "«einstellen» repetido; el original dice «se ha retirado» y «lo dio por terminado»"
-        },
-        {
-          "antes": "Ja: Tippe in der Meta AI App auf „Erstellen“ und beschreibe das Bild (klappt besser, wenn du mit „stell dir vor“ beginnst). Du kannst selbst darauf zu sehen sein oder andere Personen.",
-          "ahora": "Ja: Tippe in der Meta AI App auf „Erstellen“ und beschreibe das Bild (klappt besser, wenn du mit „stell dir vor“ beginnst). Du kannst selbst darauf zu sehen sein oder andere Personen abbilden.",
-          "motivo": "«Du kannst selbst darauf zu sehen sein» es agramatical; y «otras personas» sin verbo"
-        },
-        {
-          "antes": "Google hat nicht gesagt, wann das Gesprächsgedächtnis in anderen Sprachen oder anderen Ländern verfügbar sein wird. Das Unternehmen hat auch nicht erläutert, welche verbundenen Apps künftig funktionieren oder ob es mehr ",
-          "ahora": "Google hat nicht gesagt, wann das Gesprächsgedächtnis in anderen Sprachen oder anderen Ländern verfügbar sein wird. Das Unternehmen hat auch nicht erläutert, welche verbundenen Apps künftig funktionieren oder ob es mehr ",
-          "motivo": "«Datenschutzrechte» no es lo mismo que «permisos de privacidad»"
-        },
-        {
-          "antes": "Es ist für alle, die Gemini auf dem Handy nutzen und mehr aus der Sprachfunktion herausholen wollen. Wenn du der KI oft etwas sagst, während du andere Dinge machst, spart dir dieses Update Schritte. Anfänger können mit d",
-          "ahora": "Es ist für alle, die Gemini auf dem Handy nutzen und mehr aus der Sprachfunktion herausholen wollen. Wenn du der KI oft etwas sagst, während du andere Dinge machst, spart dir dieses Update Schritte. Anfänger können mit d",
-          "motivo": "«einfache Dinge bitten» es incorrecto en alemán"
-        },
-        {
-          "antes": "Die Ankündigung stammt aus dem offiziellen Google-Blog und dreht sich um eine neue Funktion für Flow: einen kreativen Agenten, der direkt im Tool arbeitet. Die Idee ist, dass du ihm erzählst, was du willst, als würdest d",
-          "ahora": "Die Ankündigung stammt aus dem offiziellen Google-Blog und dreht sich um eine neue Funktion für Flow: einen kreativen Agenten, der direkt im Tool arbeitet. Die Idee ist, dass du ihm erzählst, was du willst, als würdest d",
-          "motivo": "«Shots» es anglicismo innecesario; «das Video» no está en el original"
-        },
-        {
-          "antes": "Das Wort „Agent“ bedeutet hier, dass die KI nicht nur ein einzelnes Bild oder einen isolierten Clip erzeugt. Sie agiert wie ein Helfer, der Schritte aneinanderreiht: Sie versteht deinen Auftrag, schlägt vor, wie man ihn ",
-          "ahora": "Das Wort „Agent“ bedeutet hier, dass die KI nicht nur ein einzelnes Bild oder einen isolierten Clip erzeugt. Sie agiert wie ein Helfer, der Schritte aneinanderreiht: Sie versteht deinen Auftrag, schlägt vor, wie man ihn ",
-          "motivo": "«Shot» es anglicismo innecesario"
-        },
-        {
-          "antes": "<1>✎</1> Text mit KI-Hilfe geschrieben. Die Positionen, Noten und Daten füllt der Code aus den öffentlichen Daten ein. <2>So machen wir das</2>",
-          "ahora": "<1>✎</1> Text mit KI-Hilfe geschrieben. Die Positionen, Bewertungen und Daten füllt der Code aus den öffentlichen Daten ein. <2>So machen wir das</2>",
-          "motivo": "«Noten» no es «notas» (valoraciones)"
-        },
-        {
-          "antes": "Kurze Videos aus Text oder aus einem Bild und Video-Retuschen. Welche KI dafür am besten passt, laut öffentlichen Rankings, einfach erklärt.",
-          "ahora": "Kurze Videos aus Text oder aus einem Bild und Videobearbeitung. Welche KI dafür am besten passt, laut öffentlichen Rankings, einfach erklärt.",
-          "motivo": "«Video-Retuschen» no es natural; «Retuschen» es sustantivo"
-        },
-        {
-          "antes": "Kurze Videos aus Text oder aus einem Bild und Video-Retuschen.",
-          "ahora": "Kurze Videos aus Text oder aus einem Bild und Videobearbeitung.",
-          "motivo": "«Video-Retuschen» no es natural"
-        },
-        {
-          "antes": "Mach mir eine einseitige Webseite für meinen Friseursalon: Name, Öffnungszeiten, Adresse, eine Schaltfläche zum Anrufen und drei Beispielbilder. Schlichter Stil und auf dem Handy gut aussehend.",
-          "ahora": "Mach mir eine einseitige Webseite für meinen Friseursalon: Name, Öffnungszeiten, Adresse, eine Schaltfläche zum Anrufen und drei Beispielbilder. Schlichter Stil und auf dem Handy gut lesbar.",
-          "motivo": "«auf dem Handy gut aussehend» suena a traducción literal"
-        },
-        {
-          "antes": "<1>Achtung:</1> Lade keine Dokumente mit sehr persönlichen Daten hoch (Ausweis, Konten, Krankenakten), wenn du nicht weißt, was die KI damit macht. Schau dir ihre Datenschutzseite in La carta an.",
-          "ahora": "<1>Achtung:</1> Lade keine Dokumente mit sehr persönlichen Daten hoch (Ausweis, Konten, Krankenakten), wenn du nicht weißt, was die KI damit macht. Schau dir ihre Datenschutzseite in der Karte an.",
-          "motivo": "«La carta» queda en español"
-        },
-        {
-          "antes": "<1><2/></1><3/>Vorher NotebookLM. Du lädst deine Dokumente hoch, und es fasst sie dir zusammen, beantwortet Fragen dazu und gibt sie dir als Audioaufnahme wieder.",
-          "ahora": "<1><2/></1><3/>Vorher NotebookLM. Du lädst deine Dokumente hoch, und es fasst sie dir zusammen, beantwortet Fragen dazu und erzählt sie dir als Audioaufnahme.",
-          "motivo": "«gibt sie dir als Audioaufnahme wieder» cambia el sentido (te lo cuenta en audio)"
-        },
-        {
-          "antes": "Häng eine Tabelle an Gemini an und bitte es, ein Diagramm mit deinen Daten zu erstellen. Danach kannst du es anpassen: Diagrammtyp oder Beschriftungen ändern und es aktualisieren.",
-          "ahora": "Häng eine Tabelle bei Gemini an und bitte es, ein Diagramm mit deinen Daten zu erstellen. Danach kannst du es anpassen: den Diagrammtyp oder die Beschriftungen ändern und es aktualisieren.",
-          "motivo": "«Häng eine Tabelle an Gemini an» es torpe; «Diagrammtyp» sin artículo"
-        },
-        {
-          "antes": "<1><2/></1><3/>Vorher NotebookLM. Du lädst deine Dokumente hoch, und es fasst sie dir zusammen, beantwortet Fragen dazu und erzählt sie dir als Audioaufnahme.",
-          "ahora": "<1><2/></1><3/>Vorher NotebookLM. Du lädst deine Dokumente hoch, und es fasst sie dir zusammen, beantwortet Fragen dazu und gibt sie dir als Audioaufnahme wieder.",
-          "motivo": "«erzählt sie dir als Audioaufnahme» suena literal; en alemán se dice «liest sie dir vor» o «gibt sie als Audioaufnahme wieder»"
-        },
-        {
-          "antes": "Fotos bearbeiten, indem du es darum bittest oder es aufzeichnest",
-          "ahora": "Fotos bearbeiten, indem du darum bittest oder sie aufzeichnest",
-          "motivo": "«dibujando» es dibujar, no grabar; además falta el objeto"
-        },
-        {
-          "antes": "Wenn du der KI immer wieder dasselbe sagst, erklär sie ihr einmal. Das ist ein maßgeschneiderter Assistent: GPTs, Gems, Skills, Agenten… Jede Anbieterin gibt ihm einen Namen, und in {n1} enden fast alle beim selben: <1>S",
-          "ahora": "Wenn du der KI immer wieder dasselbe sagst, erklär es ihr einmal. Das ist ein maßgeschneiderter Assistent: GPTs, Gems, Skills, Agenten… Jedes Unternehmen gibt ihm einen Namen, und in {n1} enden fast alle beim selben: <1>",
-          "motivo": "«erklär sie ihr» es incorrecto; «Jede Anbieterin» suena raro"
+          "es": "Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, agentes… Cada casa le pone un nombre, y en {n1} casi todas están acabando en el mismo: <1>skills</1>.",
+          "ahora": "Wenn du die KI immer wieder um dasselbe bittest, bring es ihr ein einziges Mal bei. Genau das ist ein maßgeschneiderter Assistent: GPTs, Gems, Skills, Agenten… Jeder Anbieter nennt ihn anders, und {n1} landen fast alle beim selben Namen: <1>Skills</1>.",
+          "propuesta": "Wenn du die KI immer wieder um dasselbe bittest, bring es ihr ein einziges Mal bei. Genau das ist ein maßgeschneiderter Assistent: GPTs, Gems, Skills, Agenten… Jeder Anbieter nennt ihn anders, und in {n1} landen fast alle beim selben Namen: <1>Skills</1>.",
+          "motivo": "«{n1} landen»: falta el sujeto (casi todas las casas); además «bring es ihr bei» suena raro"
         }
       ],
-      "propuestas": [],
-      "sin_sello": [
-        {
-          "es": "Editar fotos pidiéndolo o dibujando",
-          "tr": "Fotos bearbeiten, indem du es beschreibst oder zeichnest"
-        },
-        {
-          "es": "Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, ",
-          "tr": "Wenn du die KI immer wieder um dasselbe bittest, zeig es ihr einmal. Das ist ein maßgeschneiderter Assistent: GPTs, Gems"
-        }
-      ],
-      "quedan": 2
+      "sin_sello": [],
+      "comparados": {
+        "total": 435,
+        "vuelve_la_anterior": 186,
+        "se_queda_la_nueva": 248,
+        "ninguna": 1,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "Por eso las páginas con textos de la IA llevan el aviso <1>«hecho con ayuda de IA»</1>. Las guías largas de <2>la escuela</2> también se escriben con ayuda de I",
+            "vuelve": "Deshalb tragen die Seiten mit KI-Texten den Hinweis <1>„mit KI-Unterstützung erstellt“</1>. Die langen Leitfäden von <2>der Schule</2> werden ebenfalls mit KI-Unterstützung geschrieben, auf Basis der ",
+            "se_quita": "Deshalb tragen die Seiten mit KI-Texten den Hinweis <1>„mit KI-Unterstützung erstellt“</1>. Die langen Leitfäden von <2>Unsere Schule</2> werden ebenfalls mit KI-Unterstützung geschrieben, auf Basis d"
+          },
+          {
+            "es": "Lo que no hacemos",
+            "vuelve": "Was wir nicht machen",
+            "se_quita": "Was wir nicht tun"
+          },
+          {
+            "es": "Hasta ahora, la IA contestaba cuando le preguntabas. Ahora también <1>trabaja mientras tú haces otra cosa</1>: investiga media hora seguida, te manda un resumen",
+            "vuelve": "Bisher hat die KI geantwortet, wenn du sie gefragt hast. Jetzt <1>arbeitet sie auch, während du etwas anderes machst</1>: sie recherchiert eine halbe Stunde am Stück, schickt dir jeden Morgen eine Zus",
+            "se_quita": "Bisher hat die KI geantwortet, wenn du sie gefragt hast. Jetzt <1>arbeitet sie auch, während du etwas anderes machst</1>: sie recherchiert eine halbe Stunde am Stück, schickt dir jeden Morgen eine Zus"
+          },
+          {
+            "es": "Le das un objetivo y la IA decide los pasos: busca, abre webs, usa tus apps y te entrega algo terminado (una hoja, una presentación, un borrador). Tú solo revis",
+            "vuelve": "Du gibst ein Ziel vor und die KI entscheidet die Schritte: Sie sucht, öffnet Websites, nutzt deine Apps und liefert dir etwas Fertiges (ein Blatt, eine Präsentation, einen Entwurf). Du prüfst und gibs",
+            "se_quita": "Du gibst ein Ziel vor und die KI entscheidet die Schritte: Sie sucht, öffnet Websites, nutzt deine Apps und liefert dir etwas Fertiges (eine Tabelle, eine Präsentation, einen Entwurf). Du prüfst und g"
+          },
+          {
+            "es": "TokenTapas es un proyecto personal de <1/>, que lo lleva con la ayuda de programas automáticos y de inteligencia artificial y responde de lo que se publica. Sus",
+            "vuelve": "TokenTapas ist ein persönliches Projekt von <1/>, der es mit Hilfe von automatischen Programmen und künstlicher Intelligenz betreibt und für das verantwortlich ist, was hier veröffentlicht wird. Seine",
+            "se_quita": "TokenTapas ist ein persönliches Projekt von <1/>, das es mit Hilfe von automatischen Programmen und künstlicher Intelligenz betreibt und für das verantwortlich ist, was hier veröffentlicht wird. Die K"
+          },
+          {
+            "es": "Cada semana sale una IA nueva y cada una dice ser la mejor. Los rankings que de verdad comparan IAs existen, pero están en inglés, llenos de jerga y pensados pa",
+            "vuelve": "Jede Woche kommt eine neue KI raus und jede behauptet, die beste zu sein. Rankings, die KIs wirklich vergleichen, gibt es, aber die sind auf Englisch, voller Fachjargon und für technisches Publikum ge",
+            "se_quita": "Jede Woche kommt eine neue KI auf den Markt und jede behauptet, die beste zu sein. Rankings, die KIs wirklich vergleichen, gibt es, aber die sind auf Englisch, voller Fachsprache und für technisches P"
+          },
+          {
+            "es": "<1>Recogemos datos públicos.</1> Cada mañana, unos programas descargan los datos de las fuentes que citamos: rankings públicos (LMArena, Epoch AI, OpenRouter), ",
+            "vuelve": "<1>Wir sammeln öffentliche Daten.</1> Jeden Morgen laden ein paar Programme die Daten aus den Quellen, die wir nennen: öffentliche Rankings (LMArena, Epoch AI, OpenRouter), Modellkarten (models.dev), ",
+            "se_quita": "<1>Wir sammeln öffentliche Daten.</1> Jeden Morgen laden ein paar Programme die Daten aus den Quellen, die wir nennen: öffentliche Rankings (LMArena, Epoch AI, OpenRouter), Modellprofile (models.dev),"
+          },
+          {
+            "es": "<1>La IA solo redacta.</1> Una IA escribe los textos explicativos: el resumen de cada guía, las novedades, los trucos y las fichas. Le pedimos lenguaje sencillo",
+            "vuelve": "<1>Die KI schreibt nur.</1> Eine KI verfasst die erklärenden Texte: die Zusammenfassung jedes Leitfadens, die Neuigkeiten, die Tricks und die Einträge. Wir verlangen einfache Sprache und verbieten ihr",
+            "se_quita": "<1>Die KI schreibt nur.</1> Eine KI verfasst die erklärenden Texte: die Zusammenfassung jedes Leitfadens, die Neuigkeiten, die Tricks und die Einträge. Wir verlangen einfache Sprache und verbieten ihr"
+          },
+          {
+            "es": "<1>Un revisor automático lo para si algo falla.</1> Antes de publicar, otro programa vuelve a mirar la fuente oficial (si el anuncio ya no está, no se publica),",
+            "vuelve": "<1>Ein automatischer Prüfer stoppt es, wenn etwas schiefgeht.</1> Vor der Veröffentlichung schaut ein anderes Programm noch einmal in die offizielle Quelle (wenn die Ankündigung nicht mehr da ist, wir",
+            "se_quita": "<1>Ein automatischer Prüfer stoppt, wenn etwas schiefgeht.</1> Vor der Veröffentlichung schaut ein anderes Programm noch einmal in die offizielle Quelle (wenn die Ankündigung nicht mehr da ist, wird n"
+          },
+          {
+            "es": "Microsoft avisa de que Copilot puede equivocarse, malinterpretar lo que le pides o dejarse engañar por instrucciones escondidas.",
+            "vuelve": "Microsoft warnt, dass Copilot sich irren, deine Anweisung falsch verstehen oder sich von versteckten Anweisungen täuschen lassen kann.",
+            "se_quita": "Microsoft warnt, dass Copilot sich irren, deine Anweisungen falsch verstehen oder sich von versteckten Anweisungen täuschen lassen kann."
+          },
+          {
+            "es": "Su página no lo explica. Es una vista previa y DeepSeek avisa de que irá cambiando.",
+            "vuelve": "Auf ihrer Seite wird das nicht erklärt. Es ist eine Vorschau, und DeepSeek warnt, dass sich noch einiges ändern wird.",
+            "se_quita": "Auf der Seite von DeepSeek wird das nicht erklärt. Es ist eine Vorschau, und DeepSeek warnt, dass sich noch einiges ändern wird."
+          },
+          {
+            "es": "Sí, en Vibe Work → «Scheduled» (en vista previa): una vez, cada día, semana, mes o año, a la hora que elijas. Puede usar tus conectores, bibliotecas y proyectos",
+            "vuelve": "Ja, in Vibe Work → „Scheduled“ (in der Vorschau): einmalig, täglich, wöchentlich, monatlich oder jährlich, zu der Uhrzeit, die du wählst. Es kann deine Konnektoren, Bibliotheken und Projekte nutzen.",
+            "se_quita": "Ja, in Vibe Work → „Scheduled“ (in der Vorschau): einmalig, täglich, wöchentlich, monatlich oder jährlich, zu der Uhrzeit, die du wählst. Sie kann deine Konnektoren, Bibliotheken und Projekte nutzen."
+          },
+          {
+            "es": "Qué son los asistentes a medida de las IAs (GPTs, Gems, skills, agentes), qué ha cambiado en {n1} y cómo crear el tuyo en ChatGPT, Claude, Gemini, Mistral y las",
+            "vuelve": "Was die maßgeschneiderten Assistenten der KIs sind (GPTs, Gems, Skills, Agenten), was sich in {n1} geändert hat und wie du deinen eigenen in ChatGPT, Claude, Gemini, Mistral und den anderen baust. Mit",
+            "se_quita": "Was die maßgeschneiderten KI-Assistenten sind (GPTs, Gems, Skills, Agenten), was sich in {n1} geändert hat und wie du deinen eigenen in ChatGPT, Claude, Gemini, Mistral und den anderen erstellst. Mit "
+          },
+          {
+            "es": "Recién salido",
+            "vuelve": "Frisch raus",
+            "se_quita": "Brandneu"
+          },
+          {
+            "es": "«Avísame cuando salgan las ayudas al alquiler de este año y dime el plazo para pedirlas.»",
+            "vuelve": "„Sag mir Bescheid, wenn die Mietzuschüsse dieses Jahres rauskommen, und nenn mir die Frist für den Antrag.“",
+            "se_quita": "„Sag mir Bescheid, wenn die Mietzuschüsse dieses Jahres veröffentlicht werden, und nenn mir die Frist für den Antrag.“"
+          },
+          {
+            "es": "«Prepárame una escapada de {n1} días con poco presupuesto y ponlo en una tabla con horarios y enlaces.»",
+            "vuelve": "„Stell mir einen Kurzurlaub von {n1} Tagen mit kleinem Budget zusammen und pack ihn in eine Tabelle mit Zeiten und Links.“",
+            "se_quita": "„Stell mir einen Kurztrip von {n1} Tagen mit kleinem Budget zusammen und pack ihn in eine Tabelle mit Zeitplan und Links.“"
+          },
+          {
+            "es": "<1>Búsqueda a fondo:</1> cuando la respuesta está repartida en muchas webs y la quieres ordenada y con fuentes. Tarda minutos y gasta bastante: en casi todas ha",
+            "vuelve": "<1>Gründliche Suche:</1> wenn die Antwort über viele Websites verstreut ist und du sie geordnet und mit Quellen willst. Dauert Minuten und verbraucht ziemlich viel: Bei fast allen gibt es nur eine beg",
+            "se_quita": "<1>Gründliche Suche:</1> wenn die Antwort über viele Websites verstreut ist und du sie geordnet und mit Quellen willst. Dauert Minuten und verbraucht ziemlich viel: Bei fast allen gibt es nur eine beg"
+          },
+          {
+            "es": "<1>Actívala</1> en el menú de herramientas de tu IA (se llama «Deep research», «Research» o parecido). Abajo tienes dónde está en cada una.",
+            "vuelve": "<1>Aktiviere sie</1> im Werkzeugmenü deiner KI (heißt „Deep research“, „Research“ oder ähnlich). Unten steht, wo du sie bei jeder findest.",
+            "se_quita": "<1>Aktiviere es</1> im Werkzeugmenü deiner KI (heißt „Deep research“, „Research“ oder ähnlich). Unten steht, wo du es bei jeder findest."
+          },
+          {
+            "es": "<1>Revisa el plan.</1> Casi todas te enseñan antes qué van a buscar o te hacen preguntas. Corrígelo ahí: luego es más difícil.",
+            "vuelve": "<1>Prüf den Plan.</1> Fast alle zeigen dir vorher, was sie suchen werden, oder stellen dir Fragen. Korrigier das dort: hinterher ist es schwieriger.",
+            "se_quita": "<1>Prüf den Plan.</1> Fast alle zeigen dir vorher, was sie suchen werden, oder stellen dir Fragen. Korrigiere das dort: hinterher ist es schwieriger."
+          },
+          {
+            "es": "<1>Y para programar una tarea:</1> haz primero el encargo en un chat normal hasta que el resultado te guste. Después, en ese mismo chat, dile «haz esto cada lun",
+            "vuelve": "<1>Und für eine geplante Aufgabe:</1> Mach den Auftrag erst in einem normalen Chat, bis dir das Ergebnis gefällt. Dann sag in genau diesem Chat „mach das jeden Montag um {n1}“ oder leg sie im Bereich ",
+            "se_quita": "<1>Und für eine geplante Aufgabe:</1> Erledige den Auftrag zuerst in einem normalen Chat, bis dir das Ergebnis gefällt. Dann sag in genau diesem Chat „Mach das jeden Montag um {n1}“ oder leg sie im Be"
+          },
+          {
+            "es": "Cambia lo que va entre corchetes. Sirve también como encargo de una tarea programada: solo añade «hazlo cada [día / semana / mes]».",
+            "vuelve": "Ändere, was in den eckigen Klammern steht. Funktioniert auch als Auftrag für eine geplante Aufgabe: Füge einfach „mach das jeden [Tag / jede Woche / jeden Monat]“ hinzu.",
+            "se_quita": "Ändere, was in den eckigen Klammern steht. Funktioniert auch als Auftrag für eine geplante Aufgabe: Füge einfach „Mach das [jeden Tag / jede Woche / jeden Monat]“ hinzu."
+          },
+          {
+            "es": "<1>Gastan mucho.</1> Una búsqueda a fondo o un agente consume tu límite mucho más rápido que un chat. Casi siempre hay un número limitado al mes.",
+            "vuelve": "<1>Sie verbrauchen viel.</1> Eine gründliche Recherche oder ein Agent verbraucht dein Limit viel schneller als ein Chat. Meist gibt es eine begrenzte Anzahl pro Monat.",
+            "se_quita": "<1>Sie verbrauchen viel.</1> Eine gründliche Recherche oder ein Agent verbraucht dein Kontingent viel schneller als ein Chat. Meist gibt es eine begrenzte Anzahl pro Monat."
+          },
+          {
+            "es": "<1>Lo programado se olvida.</1> Una tarea que nadie lee sigue gastando. Y alguna IA las pausa sola si no las miras.",
+            "vuelve": "<1>Geplantes wird vergessen.</1> Eine Aufgabe, die niemand liest, verbraucht weiter. Und manche KI pausiert sie von selbst, wenn du nicht hinschaust.",
+            "se_quita": "<1>Geplante Aufgaben geraten in Vergessenheit.</1> Eine Aufgabe, die niemand liest, verbraucht weiter. Und manche KI pausiert sie von selbst, wenn du nicht hinschaust."
+          },
+          {
+            "es": "<1>Webs con trampa.</1> Un agente que lee webs y correos puede encontrarse instrucciones escondidas («manda esto a…»). Google, OpenAI, Anthropic y Microsoft lo ",
+            "vuelve": "<1>Websites mit Fallen.</1> Ein Agent, der Websites und E-Mails liest, kann auf versteckte Anweisungen stoßen („schick das an …“). Google, OpenAI, Anthropic und Microsoft warnen in ihrer eigenen Hilfe",
+            "se_quita": "<1>Websites mit Hintertürchen.</1> Ein Agent, der Websites und E-Mails liest, kann auf versteckte Anweisungen stoßen („schick das an …“). Google, OpenAI, Anthropic und Microsoft warnen in ihren eigene"
+          },
+          {
+            "es": "<1>Lo que no tiene vuelta atrás, lo apruebas tú:</1> enviar, comprar, pagar, borrar o firmar. Y en salud, dinero o trámites, el informe es un punto de partida: ",
+            "vuelve": "<1>Was nicht rückgängig zu machen ist, gibst du selbst frei:</1> senden, kaufen, zahlen, löschen oder unterschreiben. Und bei Gesundheit, Geld oder Behördengängen ist der Bericht ein Ausgangspunkt: Da",
+            "se_quita": "<1>Was nicht rückgängig zu machen ist, gibst du selbst frei:</1> senden, kaufen, zahlen, löschen oder unterschreiben. Und bei Gesundheit, Geld oder Behördengängen ist der Bericht ein Ausgangspunkt: Da"
+          }
+        ]
+      },
+      "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 2128,
-      "por_revisar": 39,
-      "sellados": 38,
-      "corregidos": 41,
-      "ejemplos": [
-        {
-          "antes": "← Tutti i trucchi della casa",
-          "ahora": "← Tutti i trucchi della nostra scuola",
-          "motivo": "«La casa» no se usa así en italiano; la indicación dice «La nostra scuola»."
-        },
-        {
-          "antes": "Prompt che condivide la gente, cose che monta con l'IA e complementi per tirarne fuori il massimo. Ogni giorno entra qualcosa di nuovo. C'è di tutto: per iniziare, con un po' di pratica e avanzato.",
-          "ahora": "Prompt che condivide la gente, cose che monta con l'IA e complementi per tirarne fuori il massimo. Ogni giorno entra qualcosa di nuovo. C'è di tutto: per iniziare, con un po' di pratica e per chi è più avanzato.",
-          "motivo": "«avanzato» no concuerda con «di tutto»; suena a literal"
-        },
-        {
-          "antes": "Avviso: dopo aver lanciato questo prompt, apri un terminale vero (per esempio, un container con `docker run -it ubuntu:latest /bin/bash`), scrivi i comandi che ti dà l'IA e incollagli l'output. Non eseguire niente che ro",
-          "ahora": "Avviso: dopo aver lanciato questo prompt, apri un terminale vero (per esempio, un container con `docker run -it ubuntu:latest /bin/bash`), scrivi i comandi che ti dà l'IA e incollagli l'output. Non eseguire niente che ro",
-          "motivo": "«incollagli» errato; «accenti gravi» literal; «producono tanto HTML» raro"
-        },
-        {
-          "antes": "<1>Come usarlo:</1> Copia il prompt nella tua chat con l'IA e vai incollando i suoi comandi in un terminale reale, restituendole l'output. Tieni il blocco di codice e le parentesi graffe per non farla confondere.",
-          "ahora": "<1>Come usarlo:</1> Copia il prompt nella tua chat con l'IA e vai incollando i suoi comandi in un terminale reale, restituendole l'output. Tieni il blocco di codice e le parentesi graffe per non confonderla.",
-          "motivo": "«per non farla confondere» suena a literal"
-        },
-        {
-          "antes": "Ora puoi pensare di passare a testo registrazioni molto lunghe senza spezzettarle, e dire al modello quali parole concrete deve riconoscere a tutti i costi. Per esempio, se registri una lezione su un argomento con nomi s",
-          "ahora": "Ora puoi pensare di trascrivere registrazioni molto lunghe senza spezzettarle, e dire al modello quali parole concrete deve riconoscere a tutti i costi. Per esempio, se registri una lezione su un argomento con nomi stran",
-          "motivo": "«termini di orientamento» no es «términos de sesgo»; «passare a testo» literal"
-        },
-        {
-          "antes": "Usiamo programmi e IA perché il mondo dell'IA cambia ogni giorno: senza di loro non potremmo tenere aggiornate le classifiche e le novità. Quello che non lasciamo fare all'IA riguarda i dati: le cifre, le posizioni e le ",
-          "ahora": "Usiamo programmi e IA perché il mondo dell'IA cambia ogni giorno: senza di loro non potremmo tenere aggiornate le classifiche e le novità. Quello che non lasciamo in mano all'IA sono i dati: le cifre, le posizioni e le d",
-          "motivo": "«Quello che non lasciamo fare all'IA riguarda i dati» cambia el sentido"
-        },
-        {
-          "antes": "Gli dai un obiettivo e l’IA decide i passi: cerca, apre siti, usa le tue app e ti consegna qualcosa di pronto (un foglio, una presentazione, una bozza). Controlli e approvi tu.",
-          "ahora": "Gli dai un obiettivo e l’IA decide i passi: cerca, apre siti, usa le tue app e ti consegna qualcosa di pronto (un foglio, una presentazione, una bozza). Tu controlli e approvi.",
-          "motivo": "«Controlli e approvi tu» suena forzado"
-        },
-        {
-          "antes": "<1>Chiedi con precisione:</1> cosa vuoi sapere, a cosa ti serve, per quali date e per quale paese. Più sei concreto, migliore sarà il report.",
-          "ahora": "<1>Chiedi con precisione:</1> cosa vuoi sapere, a cosa ti serve, per quali date e per quale Paese. Più sei concreto, migliore sarà il rapporto.",
-          "motivo": "«report» en inglés; «paese» en minúscula"
-        },
-        {
-          "antes": "<1>E per programmare un’attività:</1> fai prima la richiesta in una chat normale finché il risultato non ti convince. Poi, in quella stessa chat, scrivile “fai questo ogni lunedì alle {n1}” oppure creala nella sezione de",
-          "ahora": "<1>E per programmare un’attività:</1> fai prima la richiesta in una chat normale finché il risultato non ti convince. Poi, in quella stessa chat, scrivi “fai questo ogni lunedì alle {n1}” oppure creala nella sezione dell",
-          "motivo": "«scrivile» no concuerda con «chat»"
-        },
-        {
-          "antes": "La vecchia “modalità agente” è stata ritirata. Al suo posto c’è ChatGPT Work, un agente per lavori lunghi a più passaggi che consegna cose finite.",
-          "ahora": "La vecchia “modalità agente” è stata ritirata. Al suo posto c’è ChatGPT Work, un agente per lavori lunghi a più passaggi che consegna cose già fatte.",
-          "motivo": "«cose finite» suena raro"
-        },
-        {
-          "antes": "Se chiedi all'IA sempre la stessa cosa, insegnaglielo una volta sola. È un assistente su misura: GPTs, Gems, skills, agenti… Ogni casa gli dà un nome, e in {n1} quasi tutte stanno finendo sullo stesso: <1>skills</1>.",
-          "ahora": "Se chiedi all'IA la stessa cosa una volta dopo l'altra, insegnaglielo una volta sola. È un assistente su misura: GPTs, Gems, skills, agenti… Ogni casa gli dà un nome, e in {n1} quasi tutte stanno finendo sullo stesso: <1",
-          "motivo": "«sempre la stessa cosa» no es «lo mismo una y otra vez»"
-        },
-        {
-          "antes": "Le skills che carichi sono solo tue. Installa solo skills da fonti affidabili: una skill con cattive intenzioni può far fare all'IA cose che non vuoi o farle rubare i tuoi dati. Serve avere attivata l'opzione per eseguir",
-          "ahora": "Le skills che carichi sono solo tue. Installa solo skills da fonti affidabili: una skill con cattive intenzioni può far fare all'IA cose che non vuoi o farle tirare fuori i tuoi dati. Serve avere attivata l'opzione per e",
-          "motivo": "«farle rubare i tuoi dati» cambia el sentido"
-        },
-        {
-          "antes": "È un <1>permesso perché l’IA entri in un’altra app tua</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Ogni casa le dà un nome: connettori, app collegate, plugin.",
-          "ahora": "È un <1>permesso che consente all’IA di entrare in un'altra app tua</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Ogni casa le dà un nome: connettori, app collegate, plugin.",
-          "motivo": "«permesso perché l'IA entri» suena literal"
-        },
-        {
-          "antes": "In Gmail, Grok chiede più permessi se attivi la possibilità di scrivere, cancellare o inviare. Se vuoi solo che legga, non attivare quelle opzioni. xAI dice che non si addestra sui tuoi dati di Gmail, Calendar o Drive. L",
-          "ahora": "In Gmail, Grok chiede più permessi se attivi la possibilità di scrivere, cancellare o inviare. Se vuoi solo che legga, non attivare quelle opzioni. xAI dice che non addestra i suoi modelli con i tuoi dati di Gmail, Calen",
-          "motivo": "«si addestra» y «sono per tutti» ambiguos"
-        },
-        {
-          "antes": "<1>Siti con trabocchetti.</1> Una pagina o un’email può contenere istruzioni nascoste per l’IA (“manda questo a…”). Google e OpenAI lo avvertono nella loro guida.",
-          "ahora": "<1>Siti con trappole.</1> Una pagina o un’email può contenere istruzioni nascoste per l’IA (“manda questo a…”). Google e OpenAI lo avvertono nella loro guida.",
-          "motivo": "«trabocchetti» no es «trampa»; «guida» no es «ayuda»"
-        },
-        {
-          "antes": "App desktop",
-          "ahora": "App per desktop",
-          "motivo": "«desktop» en inglés"
-        },
-        {
-          "antes": "Con “Copilot Vision” vede lo schermo o la finestra che condividi e ti dice cosa fare, ma non fa clic al posto tuo. La funzione di clic in Edge (“Navigare con Copilot”) è stata chiusa come test e, secondo la sua guida, pa",
-          "ahora": "Con “Copilot Vision” vede lo schermo o la finestra che condividi e ti dice cosa fare, ma non fa clic al posto tuo. La funzione di clic in Edge (“Navigare con Copilot”) è terminata come test e, secondo la sua guida, passa",
-          "motivo": "«chiusa come test» suena raro"
-        },
-        {
-          "antes": "Mentre naviga, salva schermate delle pagine nella tua cronologia. Non vede le tue password salvate, il riempimento automatico né il portafoglio di Edge, e Edge blocca i siti a rischio (scommesse, per esempio). La navigaz",
-          "ahora": "Mentre naviga, guarda le schermate delle pagine nella tua cronologia. Non vede le tue password salvate, il riempimento automatico né il portafoglio di Edge, e Edge blocca i siti a rischio (scommesse, per esempio). La nav",
-          "motivo": "«salva schermate» no es «guarda capturas»"
-        },
-        {
-          "antes": "Non per la chat. Quello che c'è è “DeepSeek Harness”, in anteprima, per Mac (con chip Apple) e Windows a {n1} bit: un agente che organizza documenti, analizza fogli di calcolo, scrive codice e svolge attività programmate",
-          "ahora": "Non per la chat. Quello che c'è è “DeepSeek Harness”, in anteprima, per Mac (con chip Apple) e Windows da {n1} bit: un agente che organizza documenti, analizza fogli di calcolo, scrive codice e svolge attività programmat",
-          "motivo": "«a {n1} bit» no es «de {n1} bits»"
-        },
-        {
-          "antes": "Se è disponibile, è attivata",
-          "ahora": "Se è disponibile, viene attivata",
-          "motivo": "«è attivata» suena raro"
-        },
-        {
-          "antes": "Le classifiche sono indicative: misurano come rispondono i modelli nei test e nelle votazioni, non come andrà a te in ogni caso. TokenTapas non vende né contratta nessuno di questi servizi: prima di usarne uno, leggi le ",
-          "ahora": "Le classifiche sono indicative: misurano come rispondono i modelli nei test e nelle votazioni, non come andrà a te in ogni caso. TokenTapas non vende né assume nessuno di questi servizi: prima di usarne uno, leggi le sue",
-          "motivo": "«contratta» no es «contrata»"
-        },
-        {
-          "antes": "Queste aziende possono trattare dati fuori dall'Unione Europea, per esempio negli USA. Lo fanno con le garanzie che richiede il GDPR: il Quadro di privacy dei dati UE-USA o le clausole contrattuali tipo approvate dalla C",
-          "ahora": "Queste aziende possono trattare dati fuori dall'Unione Europea, per esempio negli USA. Lo fanno con le garanzie che richiede il GDPR: il Data Privacy Framework UE-USA o le clausole contrattuali tipo approvate dalla Commi",
-          "motivo": "«Quadro di privacy dei dati» no es el nombre oficial"
-        },
-        {
-          "antes": "Quello che bolle in pentola: trucchi, progetti e complementi di IA che la gente fa",
-          "ahora": "Quello che bolle in pentola: trucchi, progetti e accessori di IA che la gente fa",
-          "motivo": "«complementi» no es «complementos»"
-        },
-        {
-          "antes": "Le classifiche sono indicative: misurano come rispondono i modelli nei test e nelle votazioni, non come andrà a te in ogni caso. TokenTapas non vende né assume nessuno di questi servizi: prima di usarne uno, leggi le sue",
-          "ahora": "Le classifiche sono indicative: misurano come rispondono i modelli nei test e nelle votazioni, non come andrà a te in ogni caso. TokenTapas non vende né contratta nessuno di questi servizi: prima di usarne uno, leggi le ",
-          "motivo": "«assume» significa contratar personal; aquí es «contratta»"
-        },
-        {
-          "antes": "Quello che bolle in pentola: trucchi, progetti e accessori di IA che la gente fa",
-          "ahora": "Quello che bolle in pentola: trucchi, progetti e strumenti di IA che la gente fa",
-          "motivo": "«accessori» no es «complementos» en este contexto"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "La escuela",
-          "ahora": "La scuola",
-          "propuesta": "La nostra scuola",
-          "motivo": "«La escuela» es «La nostra scuola»"
-        },
-        {
-          "es": "De la casa",
-          "ahora": "Della casa",
-          "propuesta": "La nostra scuola",
-          "motivo": "«De la casa» es «La nostra scuola»"
-        },
-        {
-          "es": "La IA,<1/>en <2>raciones</2><3/>pequeñas.",
-          "ahora": "L'IA,<1/>in <2>piccole</2><3/>porzioni.",
-          "propuesta": "L'IA,<1/>in <2>piccole</2><3/>razioni.",
-          "motivo": "«porzioni» no es «raciones»"
-        }
-      ],
-      "sin_sello": [
-        {
-          "es": "Prompts que comparte la gente, cosas que monta con IA y complementos para sacarle más jugo. Cada día entra algo nuevo. H",
-          "tr": "Prompt che condivide la gente, cose che monta con l'IA e complementi per tirarne fuori il massimo. Ogni giorno entra qua"
-        }
-      ],
-      "quedan": 1
+      "por_revisar": 1,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "comparados": {
+        "total": 401,
+        "vuelve_la_anterior": 186,
+        "se_queda_la_nueva": 214,
+        "ninguna": 1,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "<1>La buena noticia:</1> todas usan un formato parecido, una carpeta con un archivo llamado <2>SKILL.md</2>. Por eso, una skill que hagas para una IA se puede s",
+            "vuelve": "<1>La buona notizia:</1> tutte usano un formato simile, una cartella con un file chiamato <2>SKILL.md</2>. Per questo, una skill che fai per un'IA si può caricare su un'altra che accetta quel file (Ge",
+            "se_quita": "<1>La buona notizia:</1> tutte usano un formato simile, una cartella con un file chiamato <2>SKILL.md</2>. Per questo, una skill che fai per una IA si può caricare su un'altra che accetta quel file (G"
+          },
+          {
+            "es": "Contesta a clientes con el tono de tu tienda, tus horarios y tus servicios.",
+            "vuelve": "Rispondi ai clienti con il tono del tuo locale, i tuoi orari e i tuoi servizi.",
+            "se_quita": "Risponde ai clienti con il tono del tuo locale, i tuoi orari e i tuoi servizi."
+          },
+          {
+            "es": "AI Studio (cerrado para crear)",
+            "vuelve": "AI Studio (chiuso per creare)",
+            "se_quita": "AI Studio (chiuso per la creazione)"
+          },
+          {
+            "es": "Con AI Studio se podían crear personajes de IA. Meta avisó el {d1} de que ya no se pueden crear personajes nuevos ni editar los que hay. Los que ya existen sigu",
+            "vuelve": "Con AI Studio si potevano creare personaggi di IA. Meta ha avvisato il {d1} che non si possono più creare personaggi nuovi né modificare quelli che ci sono. Quelli che esistono già continuano a funzio",
+            "se_quita": "Con AI Studio si potevano creare personaggi di IA. Meta ha comunicato il {d1} che non si possono più creare personaggi nuovi né modificare quelli che ci sono. Quelli che esistono già continuano a funz"
+          },
+          {
+            "es": "No hemos encontrado asistentes a medida en el chat de Qwen. Sus skills oficiales son para Qwen Code, una herramienta para programar.",
+            "vuelve": "Non abbiamo trovato assistenti su misura nella chat di Qwen. Le sue skills ufficiali sono per Qwen Code, uno strumento per programmare.",
+            "se_quita": "Non abbiamo trovato assistenti personalizzati nella chat di Qwen. Le sue skills ufficiali sono per Qwen Code, uno strumento per programmare."
+          },
+          {
+            "es": "Quiero que investigues a fondo: [la pregunta, por ejemplo «qué ayudas hay en {n1} para cambiar las ventanas de casa en mi zona»].\n\nPara qué lo quiero: [por ejem",
+            "vuelve": "Voglio che indaghi a fondo: [la domanda, per esempio “quali aiuti ci sono in {n1} per cambiare le finestre di casa nella mia zona”].\n\nA cosa mi serve: [per esempio “decidere se cambiarle quest’anno”].",
+            "se_quita": "Voglio che indaghi a fondo: [la domanda, per esempio “quali aiuti ci sono in {n1} per cambiare le finestre di casa nella mia zona”].\n\nA cosa mi serve: [per esempio “decidere se cambiarle quest’anno”]."
+          },
+          {
+            "es": "<1>Gastan mucho.</1> Una búsqueda a fondo o un agente consume tu límite mucho más rápido que un chat. Casi siempre hay un número limitado al mes.",
+            "vuelve": "<1>Consumano molto.</1> Una ricerca approfondita o un agente consuma il tuo limite molto più in fretta di una chat. Quasi sempre c’è un numero limitato al mese.",
+            "se_quita": "<1>Consumano molto.</1> Una ricerca approfondita o un agente consumano il tuo limite molto più in fretta di una chat. Quasi sempre c’è un numero limitato al mese."
+          },
+          {
+            "es": "<1>Mira tu lista de tareas programadas</1> de vez en cuando (en casi todas se llama «Scheduled» o «Programadas») y borra lo que ya no uses.",
+            "vuelve": "<1>Dai un’occhiata alla tua lista di attività programmate</1> ogni tanto (quasi ovunque si chiama “Scheduled” o “Programmate”) e cancella quello che non usi più.",
+            "se_quita": "<1>Dai un’occhiata alla tua lista di attività pianificate</1> ogni tanto (di solito si chiama “Scheduled” o “Pianificate”) e cancella quello che non usi più."
+          },
+          {
+            "es": "Sí: «Deep research». Primero te enseña un plan que puedes cambiar y luego busca en la web, en tus archivos y en las apps que tengas conectadas. Se elige en el m",
+            "vuelve": "Sì: “Deep research”. Prima ti mostra un piano che puoi modificare e poi cerca sul web, nei tuoi file e nelle app che hai collegato. Si sceglie dal menu + o scrivendo /Deepresearch.",
+            "se_quita": "Sì: “Deep research”. Prima ti mostra un piano che puoi modificare e poi cerca sul web, nei tuoi file e nelle app che hai collegato. Si sceglie dal menù + o scrivendo /Deepresearch."
+          },
+          {
+            "es": "Sí: «Scheduled» (Programadas), en la barra lateral. Tareas de una vez o que se repiten, como mucho una vez por hora. También puedes pedírselo en el chat («recué",
+            "vuelve": "Sì: “Scheduled” (Programmate), nella barra laterale. Attività una tantum o ricorrenti, al massimo una volta all’ora. Puoi anche chiederglielo in chat (“ricordami ogni lunedì…”).",
+            "se_quita": "Sì: “Scheduled” (Programmate), nella barra laterale. Attività singole o ricorrenti, al massimo una volta all’ora. Puoi anche chiederglielo in chat (“ricordami ogni lunedì…”)."
+          },
+          {
+            "es": "El antiguo «modo agente» se ha retirado. Su sitio lo ocupa ChatGPT Work, un agente para trabajos largos de varios pasos que entrega cosas terminadas.",
+            "vuelve": "La vecchia “modalità agente” è stata ritirata. Al suo posto c’è ChatGPT Work, un agente per lavori lunghi a più passaggi che consegna cose finite.",
+            "se_quita": "La vecchia “modalità agente” è stata ritirata. Al suo posto c’è ChatGPT Work, un agente per lavori lunghi a più passaggi che consegna cose già fatte."
+          },
+          {
+            "es": "Programadas → los tres puntos de cada tarea → Pausar o Eliminar. Si borras el chat de una tarea, la tarea se pausa. La búsqueda a fondo la puedes interrumpir pa",
+            "vuelve": "Programmate → i tre puntini di ogni attività → Metti in pausa o Elimina. Se cancelli la chat di un’attività, l’attività va in pausa. La ricerca approfondita la puoi interrompere per cambiare rotta.",
+            "se_quita": "Programmate → i tre puntini di ogni attività → Metti in pausa o Elimina. Se cancelli la chat di un’attività, l’attività va in pausa. La ricerca approfondita la puoi interrompere per cambiare direzione"
+          },
+          {
+            "es": "Sí: Claude Cowork, que lleva a tu trabajo diario lo que Claude Code hace al programar. Trabaja con tus archivos, tus conectores y el navegador, en el ordenador,",
+            "vuelve": "Sì: Claude Cowork, che porta nel tuo lavoro quotidiano quello che Claude Code fa programmando. Lavora con i tuoi file, i tuoi connettori e il browser, sul computer, sul web o sul cellulare.",
+            "se_quita": "Sì: Claude Cowork, che porta nel tuo lavoro quotidiano quello che Claude Code fa quando programmi. Lavora con i tuoi file, i tuoi connettori e il browser, sul computer, sul web o sul cellulare."
+          },
+          {
+            "es": "Qué son los conectores de las IAs, qué es MCP explicado fácil, qué datos ve la IA y cómo quitarle el acceso. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral y l",
+            "vuelve": "Cosa sono i connettori delle IA, cos’è MCP spiegato facile, quali dati vede l’IA e come toglierle l’accesso. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral e le altre, con link al loro aiuto ufficial",
+            "se_quita": "Cosa sono i connettori delle IA, cos’è MCP spiegato in modo semplice, quali dati vede l’IA e come toglierle l’accesso. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral e le altre, con link al loro aiut"
+          },
+          {
+            "es": "Tu correo, tu calendario, tus documentos… Si los conectas, la IA puede buscar en ellos y hasta hacer cosas por ti. Es muy cómodo, pero es como darle una llave d",
+            "vuelve": "La tua posta, il tuo calendario, i tuoi documenti… Se li colleghi, l’IA può cercarci dentro e persino fare cose per te. È comodissimo, ma è come darle le chiavi di casa: qui ti raccontiamo <1>cosa ci ",
+            "se_quita": "La tua posta, il tuo calendario, i tuoi documenti… Se li colleghi, l’IA può cercare al loro interno e persino fare cose per te. È comodissimo, ma è come darle la chiave di casa: qui ti raccontiamo <1>"
+          },
+          {
+            "es": "Es un <1>permiso para que la IA entre en otra app tuya</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Cada casa le pone un nombre: conectores, apps conectad",
+            "vuelve": "È un <1>permesso perché l’IA entri in un’altra app tua</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Ogni casa gli dà un nome: connettori, app collegate, plugin.",
+            "se_quita": "È un <1>permesso che consente all’IA di entrare in un'altra app tua</1>: Gmail, Google Drive, Outlook, Notion, GitHub… Ogni casa le dà un nome: connettori, app collegate, plugin."
+          },
+          {
+            "es": "<1>Con conector:</1> le dices «busca el correo del casero» y lo busca ella.",
+            "vuelve": "<1>Con il connettore:</1> le dici “cerca l’email del padrone di casa” e la cerca lei.",
+            "se_quita": "<1>Con il connettore:</1> le dici “cerca l’email del padrone di casa” e la cerca da sola."
+          },
+          {
+            "es": "Algunos conectores <1>solo leen</1> (buscar, resumir). Otros también <2>hacen cosas</2>: crear un evento, escribir un borrador o enviar un correo. Esa diferenci",
+            "vuelve": "Alcuni connettori <1>solo leggono</1> (cercare, riassumere). Altri anche <2>fanno cose</2>: creare un evento, scrivere una bozza o inviare un’email. Questa differenza è quella che conta di più, e la v",
+            "se_quita": "Alcuni connettori <1>solo leggono</1> (cercare, riassumere). Altri invece <2>fanno cose</2>: creare un evento, scrivere una bozza o inviare un’email. Questa differenza è quella che conta di più, e la "
+          },
+          {
+            "es": "<1>La IA ve lo que tú ves.</1> Si tu cuenta puede abrir un archivo, la IA también. Incluidos los papeles del banco o del médico.",
+            "vuelve": "<1>L'IA vede quello che vedi tu.</1> Se il tuo account può aprire un file, può farlo anche l'IA. Comprese le carte della banca o del medico.",
+            "se_quita": "<1>L'IA vede quello che vedi tu.</1> Se il tuo account può aprire un file, può farlo anche l'IA. Compresi i documenti della banca o del medico."
+          },
+          {
+            "es": "Por eso las páginas con textos de la IA llevan el aviso <1>«hecho con ayuda de IA»</1>. Las guías largas de <2>la escuela</2> también se escriben con ayuda de I",
+            "vuelve": "Per questo le pagine con testi dell'IA portano l'avviso <1>“fatto con l'aiuto dell'IA”</1>. Anche le guide lunghe di <2>la scuola</2> si scrivono con l'aiuto dell'IA, partendo dall'aiuto ufficiale di ",
+            "se_quita": "Per questo le pagine con testi dell'IA portano l'avviso <1>“fatto con l'aiuto dell'IA”</1>. Anche le guide lunghe di <2>la nostra scuola</2> si scrivono con l'aiuto dell'IA, partendo dall'aiuto uffici"
+          },
+          {
+            "es": "Qué es la búsqueda a fondo (deep research), cómo programar tareas para que la IA las haga sola y qué pueden hacer los agentes. ChatGPT, Claude, Gemini, Copilot,",
+            "vuelve": "Cos'è la ricerca approfondita (deep research), come programmare attività perché l'IA le faccia da sola e cosa possono fare gli agenti. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral e gli altri, con ",
+            "se_quita": "Cos'è la ricerca approfondita (deep research), come programmare attività perché l'IA le faccia da sola e cosa possono fare gli agenti. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral e gli altri, con "
+          },
+          {
+            "es": "En inglés, «deep research». Le haces una pregunta difícil y la IA se pasa entre {n1} y {n2} minutos leyendo decenas de webs. Al final te entrega un informe con ",
+            "vuelve": "In inglese, “deep research”. Le fai una domanda difficile e l’IA passa tra {n1} e {n2} minuti a leggere decine di siti. Alla fine ti consegna un rapporto con le fonti linkate.",
+            "se_quita": "In inglese, “deep research”. Le fai una domanda difficile e l’IA passa tra {n1} e {n2} minuti a leggere decine di pagine web. Alla fine ti consegna un resoconto con le fonti collegate."
+          },
+          {
+            "es": "Le das un objetivo y la IA decide los pasos: busca, abre webs, usa tus apps y te entrega algo terminado (una hoja, una presentación, un borrador). Tú solo revis",
+            "vuelve": "Gli dai un obiettivo e l’IA decide i passi: cerca, apre siti, usa le tue app e ti consegna qualcosa di finito (un foglio, una presentazione, una bozza). Tu controlli e approvi e basta.",
+            "se_quita": "Gli dai un obiettivo e l’IA decide i passi: cerca, apre siti, usa le tue app e ti consegna qualcosa di pronto (un foglio di calcolo, una presentazione, una bozza). Tu controlli e approvi soltanto."
+          },
+          {
+            "es": "«Prepárame una escapada de {n1} días con poco presupuesto y ponlo en una tabla con horarios y enlaces.»",
+            "vuelve": "“Preparami una scappata di {n1} giorni con pochi soldi e mettila in una tabella con orari e link.”",
+            "se_quita": "“Preparami una gita di {n1} giorni con un budget ridotto e mettila in una tabella con orari e link.”"
+          },
+          {
+            "es": "<1>Agente:</1> cuando quieres un trabajo terminado (una tabla, un documento, un viaje organizado) y no solo una respuesta. Es lo más potente y lo que más vigila",
+            "vuelve": "<1>Agente:</1> quando vuoi un lavoro finito (una tabella, un documento, un viaggio organizzato) e non solo una risposta. È il più potente e quello che richiede più sorveglianza.",
+            "se_quita": "<1>Agente:</1> quando vuoi un lavoro finito (una tabella, un documento, un viaggio organizzato) e non solo una risposta. È lo strumento più potente e quello che richiede più attenzione."
+          }
+        ]
+      },
+      "rechazadas": 1,
+      "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2128,
-      "por_revisar": 135,
-      "sellados": 127,
-      "corregidos": 91,
-      "ejemplos": [
-        {
-          "antes": "<1>Tanya dia apa yang dia tahu tentangmu.</1> “Apa yang kamu ingat tentang saya?” berfungsi di beberapa AI dan membuatmu tidak perlu mencari menunya.",
-          "ahora": "<1>Tanya dia apa yang dia tahu tentangmu.</1> “Apa yang kamu ingat tentangku?” berfungsi di beberapa AI dan membuatmu tidak perlu mencari menunya.",
-          "motivo": "«saya» mezcla el trato de usted; debe ser «kamu»"
-        },
-        {
-          "antes": "Peringkat itu hanya perkiraan: yang diukur adalah cara model menjawab dalam pengujian dan pemungutan suara, bukan bagaimana hasilnya untukmu dalam setiap kasus. TokenTapas tidak menjual atau memakai layanan-layanan ini: ",
-          "ahora": "Peringkat itu hanya perkiraan: yang diukur adalah cara model menjawab dalam pengujian dan pemungutan suara, bukan bagaimana hasilnya untukmu dalam setiap kasus. TokenTapas tidak menjual atau menyewa layanan-layanan ini: ",
-          "motivo": "«memakai» cambia el sentido de «contrata»"
-        },
-        {
-          "antes": "Singkatnya: <1>TokenTapas tidak meminta data pribadimu</1>. Tidak ada pendaftaran, formulir, atau buletin. Di sini kami jelaskan data yang diproses sedikit dan hakmu, sesuai Peraturan Umum Perlindungan Data (RGPD) dan Un",
-          "ahora": "Singkatnya: <1>TokenTapas tidak meminta data pribadimu</1>. Tidak ada pendaftaran, formulir, atau buletin. Di sini kami jelaskan sedikit data yang diproses dan hakmu, sesuai Peraturan Umum Perlindungan Data (RGPD) dan Un",
-          "motivo": "frase confusa; «lo poco que se trata» es «data yang diproses»"
-        },
-        {
-          "antes": "Tugas: [yang kamu mau, misalnya “bandingkan {n1} penyedot debu di situs-situs ini”].\n\nTempat yang boleh kamu masuki: [hanya situs-situs ini atau hanya folder ini].\n\nAturan:\n- Jangan beli, jangan kirim, jangan hapus, dan ",
-          "ahora": "Tugas: [yang kamu mau, misalnya “bandingkan {n1} penyedot debu di situs-situs ini”].\n\nTempat yang boleh kamu masuki: [hanya situs-situs ini atau hanya folder ini].\n\nAturan:\n- Jangan beli, jangan kirim, jangan hapus, dan ",
-          "motivo": "«eso lo hago yo» se traduce como «itu kamu urus sendiri», que invierte quién lo hace"
-        },
-        {
-          "antes": "Foto sebuah benda yang rusak, label pakaian, atau tanaman: “Ini apa dan apa yang harus kamu lakukan?”",
-          "ahora": "Foto sebuah benda yang rusak, label pakaian, atau tanaman: “Ini apa dan apa yang harus aku lakukan?”",
-          "motivo": "«qué hago con ello» se traduce como «apa yang harus kamu lakukan», cambia el sujeto"
-        },
-        {
-          "antes": "Buatkan gambar dari: [apa yang ingin kamu lihat, misalnya “seekor gilda raksasa, sejenis camilan pincho, di bar tua”].\n\nGaya: [foto realistis / gambar pensil / cat air / poster datar / 3D].\nFormat: [persegi untuk media s",
-          "ahora": "Buatkan gambar dari: [apa yang ingin kamu lihat, misalnya “seekor gilda raksasa di bar tua”].\n\nGaya: [foto realistis / gambar pensil / cat air / poster datar / 3D].\nFormat: [persegi untuk media sosial / vertikal untuk po",
-          "motivo": "«gilda» no se entiende; la aclaración añadida es rara y no está en el original"
-        },
-        {
-          "antes": "Aku mau kamu meneliti mendalam: [pertanyaannya, misalnya “bantuan apa saja yang ada di {n1} untuk mengganti jendela rumah di daerahku”].\n\nUntuk apa aku memerlukannya: [misalnya “memutuskan apakah aku ganti tahun ini”].\n\n",
-          "ahora": "Kamu mau aku meneliti mendalam: [pertanyaannya, misalnya “bantuan apa saja yang ada di {n1} untuk mengganti jendela rumah di daerahmu”].\n\nUntuk apa kamu memerlukannya: [misalnya “memutuskan apakah aku ganti tahun ini”].\n",
-          "motivo": "«Aku» mezcla el trato; debe ser «kamu»"
-        },
-        {
-          "antes": "<1>Cek daftar tugas terjadwalmu</1> sesekali (di hampir semuanya namanya “Scheduled”) dan hapus yang sudah tidak kamu pakai.",
-          "ahora": "<1>Cek daftar tugas terjadwalmu</1> sesekali (di hampir semuanya namanya “Scheduled” atau “Terjadwal”) dan hapus yang sudah tidak kamu pakai.",
-          "motivo": "Falta la traducción de «Programadas»"
-        },
-        {
-          "antes": "<1>Skill atau asisten buatan orang lain bisa membawa kejutan.</1> Kalau kamu memasang skill atau asisten buatan orang lain, bisa ada instruksi tersembunyi. Pakai hanya dari sumber tepercaya dan baca dulu apa yang dilakuk",
-          "ahora": "<1>Yang buatan orang lain bisa membawa kejutan.</1> Kalau kamu memasang skill atau asisten buatan orang lain, bisa ada instruksi tersembunyi. Pakai hanya dari sumber tepercaya dan baca dulu apa yang dilakukannya.",
-          "motivo": "«Skill atau asisten» no corresponde a «Las de otros»"
-        },
-        {
-          "antes": "Instruksi, gaya bicara, dan batasan, dokumenmu (beserta “Perpustakaan”-nya), dan alat seperti mencari di internet, menjalankan kode, Canvas, membuat gambar, atau konektor.",
-          "ahora": "Instruksi, nada bicara, dan batasan, dokumenmu (beserta “Perpustakaan”-nya), dan alat seperti mencari di internet, menjalankan kode, kanvas (Canvas), membuat gambar, atau konektor.",
-          "motivo": "«Canvas» sin traducir y «konektor» no es natural; «gaya bicara» cambia el sentido de «tono»."
-        },
-        {
-          "antes": "Prompt yang tepat: cara meminta sesuatu kepada AI (dengan contoh)",
-          "ahora": "Prompt yang tepat: cara meminta sesuatu kepada AI (dengan templat)",
-          "motivo": "«con ejemplo» en vez de «plantilla»."
-        },
-        {
-          "antes": "Bayangkan AI itu pelayan baru yang sangat pintar tapi belum kenal kamu sama sekali. Kalau kamu bilang “kasih apa saja”, dia akan membawa sembarang. Kalau kamu bilang “bir dingin dan camilan tanpa gluten”, dia akan tepat ",
-          "ahora": "Bayangkan AI itu pelayan baru yang sangat pintar tapi belum kenal kamu sama sekali. Kalau kamu bilang “kasih apa saja”, dia akan membawa sembarang. Kalau kamu bilang “segelas bir dingin dan camilan tanpa gluten”, dia aka",
-          "motivo": "«bir dingin» no es «una caña»; «camilan» pierde «para picar»."
-        },
-        {
-          "antes": "Kamu [siapa: ahli dalam…, guru…, pengacara yang menjelaskan dengan mudah…].\n\nAku ingin kamu [tugasnya, pakai kata kerja: tulis, jelaskan, ringkas, bandingkan, koreksi…].\n\nKonteks: [situasimu, untuk siapa, apa yang sudah ",
-          "ahora": "Kamu [siapa: ahli dalam…, guru…, pengacara yang menjelaskan dengan mudah…].\n\nAku ingin kamu [tugasnya, pakai kata kerja: tulis, jelaskan, ringkas, bandingkan, koreksi…].\n\nKonteks: [situasimu, untuk siapa, apa yang sudah ",
-          "motivo": "«Aku» mezcla el trato; «Contoh yang kamu suka» cambia el sentido."
-        },
-        {
-          "antes": "<1>Terlalu pendek.</1> “Buatkan saya CV” hanya menghasilkan CV milik siapa pun. Ceritakan pengalamanmu dan untuk pekerjaan apa.",
-          "ahora": "<1>Terlalu pendek.</1> “Buatkan aku CV” hanya menghasilkan CV milik siapa pun. Ceritakan pengalamanmu dan untuk pekerjaan apa.",
-          "motivo": "«Buatkan saya» mezcla el trato."
-        },
-        {
-          "antes": "Nomor KTP, paspor, atau nomor dokumen apa pun.",
-          "ahora": "Nomor DNI, paspor, atau nomor dokumen apa pun.",
-          "motivo": "«KTP» no es «DNI»; añade un dato."
-        },
-        {
-          "antes": "Aku mau kamu bertindak sebagai perekrut. Aku akan memberimu informasi tentang lowongan kerja dan tugasmu adalah mengusulkan strategi untuk menemukan kandidat yang berkualitas. Kamu bisa menghubungi calon kandidat lewat m",
-          "ahora": "Aku mau kamu bertindak sebagai perekrut. Aku akan memberimu informasi tentang lowongan kerja dan tugasmu adalah mengusulkan strategi untuk menemukan kandidat yang berkualitas. Kamu bisa menghubungi calon kandidat lewat m",
-          "motivo": "«butuh» es forma de chat; usar «perlu»"
-        },
-        {
-          "antes": "Apa yang perlu dipelajari untuk kerja jarak jauh sebagai lulusan Fakultas Ekonomi",
-          "ahora": "Apa yang perlu dipelajari untuk bekerja jarak jauh sebagai lulusan Fakultas Ekonomi",
-          "motivo": "«currar» es coloquial; «kerja jarak jauh» no refleja «en remoto»"
-        },
-        {
-          "antes": "<1>Kenapa keren:</1> Mengatasi kerumitan punya sesi agen di laptop dan server yang tidak saling terhubung dan tidak bisa memakai browser kamu.",
-          "ahora": "<1>Kenapa keren:</1> Mengatasi kerumitan punya sesi agen di laptop dan server yang tidak saling terhubung dan tidak bisa memakai browser-mu.",
-          "motivo": "«browser kamu» mezcla inglés; usar «peramban» o «browser-mu»"
-        },
-        {
-          "antes": "Pengeditannya berjalan langkah demi langkah, secara presisi, seperti yang dijelaskan perusahaan. Artinya, kamu bisa melakukan perubahan konkret pada gambar, bukan langsung meminta hasil jadi sekali jalan.",
-          "ahora": "Pengeditannya berjalan langkah demi langkah, dengan presisi, seperti yang dijelaskan perusahaan. Artinya, kamu bisa melakukan perubahan konkret pada gambar, bukan langsung meminta hasil jadi sekali jalan.",
-          "motivo": "«secara presisi» suena a traducción literal; en indonesio se dice «dengan presisi» o «secara tepat»."
-        },
-        {
-          "antes": "Selain itu, model ini bisa bekerja dengan latar belakang transparan. Jadi, gambar yang dibuat atau diedit bisa tersimpan tanpa latar belakang, berguna untuk dipakai lagi di tempat lain.",
-          "ahora": "Selain itu, model ini memungkinkan kamu bekerja dengan latar belakang transparan. Jadi, gambar yang dibuat atau diedit bisa tersimpan tanpa latar belakang, berguna untuk dipakai lagi di tempat lain.",
-          "motivo": "«bisa bekerja» cambia el sentido: el modelo permite trabajar con fondos transparentes."
-        },
-        {
-          "antes": "Sumbernya menyoroti tiga hal konkret: akurasi lebih tinggi dalam transkripsi suara untuk agen yang bekerja langsung, rekaman audio hingga delapan jam berturut-turut, dan mekanisme untuk mengarahkan pengenalan ke istilah ",
-          "ahora": "Sumbernya menyoroti tiga hal konkret: akurasi lebih tinggi dalam transkripsi suara untuk agen yang bekerja langsung, rekaman audio hingga delapan jam berturut-turut, dan mekanisme untuk mengarahkan pengenalan ke istilah ",
-          "motivo": "«nama orang dan tempat» añade «tempat»; el original solo dice «nombres propios»."
-        },
-        {
-          "antes": "Kalau kamu programmer, fitur ini sudah tersedia di API Gemini dan Google AI Studio. Kalau bukan, Google bilang transkripsi ini hadir di aplikasi Gemini dan takarir otomatis YouTube, dan sedang diperluas ke Chrome. Tidak ",
-          "ahora": "Kalau kamu seorang programmer, fitur ini sudah tersedia di API Gemini dan Google AI Studio. Kalau bukan, Google bilang transkripsi ini hadir di aplikasi Gemini dan takarir otomatis YouTube, dan sedang diperluas ke Chrome",
-          "motivo": "«Kalau kamu programmer» mezcla inglés; mejor «Kalau kamu seorang programmer» o «Kalau kamu mengembangkan»."
-        },
-        {
-          "antes": "Cara kerjanya seperti yang dijelaskan sumber itu, sama seperti koneksi sejenis biasanya: alih-alih membuka tiap layanan terpisah, kamu memberi tahu Gemini apa yang kamu butuhkan dan dia bekerja dengan aplikasi yang sesua",
-          "ahora": "Cara kerjanya seperti yang dijelaskan sumber itu, sama seperti koneksi sejenis pada umumnya: alih-alih membuka tiap layanan terpisah, kamu memberi tahu Gemini apa yang kamu butuhkan dan dia bekerja dengan aplikasi yang s",
-          "motivo": "«Cara kerjanya seperti yang dijelaskan sumber itu, sama seperti…» es una construcción torpe y redundante."
-        },
-        {
-          "antes": "Sebutkan periode yang kamu mau: “minggu ini”, “tahun ini”.",
-          "ahora": "Sebutkan tanggal yang kamu mau: “minggu ini”, “tahun ini”.",
-          "motivo": "«Di de qué fechas» es «Sebutkan tanggal»; falta el matiz de fechas"
-        },
-        {
-          "antes": "Di kulkas ada ayam, paprika, bawang, dan nasi. Kami berdua dan kamu punya {n1} menit. Kasih resep yang mudah, langkahnya bernomor, dan tanpa bahan aneh-aneh.",
-          "ahora": "Di kulkas ada ayam, paprika, bawang, dan nasi. Kami berdua dan aku punya {n1} menit. Kasih resep yang mudah, langkahnya bernomor, dan tanpa bahan aneh-aneh.",
-          "motivo": "«tengo» es «aku punya», no «kamu punya»"
-        }
-      ],
+      "por_revisar": 8,
+      "sellados": 9,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [
         {
-          "es": "¿Qué IA uso?",
-          "ahora": "Pilih AI",
-          "propuesta": "AI mana yang aku pakai?",
-          "motivo": "Traducción no corresponde al original"
-        }
-      ],
-      "sin_sello": [
-        {
-          "es": "Habla con Gemini en voz alta y sin escribir con Gemini Live",
-          "tr": "Bicara dengan Gemini dengan suara lantang dan tanpa mengetik, pakai Gemini Live"
-        },
-        {
-          "es": "Tengo en la nevera pollo, pimiento, cebolla y arroz. Somos dos y tengo {n1} minutos. Dame una receta fácil, con los paso",
-          "tr": "Di kulkas ada ayam, paprika, bawang, dan beras. Kami berdua dan aku punya {n1} menit. Kasih resep yang mudah, langkahnya"
-        },
-        {
-          "es": "El prompt perfecto: cómo pedirle las cosas a una IA (con plantilla)",
-          "tr": "Prompt sempurna: cara meminta sesuatu kepada AI (dengan templat)"
+          "es": "Instrucciones, tono y límites, tus documentos (con sus «Bibliotecas») y herramientas como buscar en internet, ejecutar código, el lienzo (Canvas), crear imágenes o conectores.",
+          "ahora": "Instruksi, gaya bahasa, dan batasan, dokumenmu (lewat “Libraries”), serta alat seperti pencarian internet, menjalankan kode, Canvas, membuat gambar, atau konektor.",
+          "propuesta": "Instruksi, gaya bahasa, dan batasan, dokumenmu (lewat “Bibliotecas”), serta alat seperti pencarian internet, menjalankan kode, kanvas (Canvas), membuat gambar, atau konektor.",
+          "motivo": "«Libraries» en inglés y «Canvas» sin traducir; el original dice «Bibliotecas» y «lienzo (Canvas)»"
         },
         {
           "es": "Tu DNI, pasaporte o cualquier número de documento.",
-          "tr": "DNI-mu, paspor, atau nomor dokumen apa pun."
-        },
-        {
-          "es": "Qué aprender para currar en remoto siendo de Económicas",
-          "tr": "Apa yang perlu dipelajari untuk kerja jarak jauh kalau kamu dari jurusan Ekonomi"
+          "ahora": "Nomor KTP, paspor, atau dokumen apa pun milikmu.",
+          "propuesta": "Nomor DNI, paspor, atau nomor dokumen apa pun milikmu.",
+          "motivo": "«KTP» no aparece en el original; dice «DNI»"
         },
         {
           "es": "Foto de una pieza rota, de una etiqueta de lavado o de una planta: «¿Qué es y qué hago con ello?»",
-          "tr": "Foto sebuah benda yang rusak, label cucian, atau tanaman: “Ini apa dan apa yang harus aku lakukan?”"
+          "ahora": "Foto komponen yang rusak, label perawatan pakaian, atau tanaman: “Ini apa dan harus kuapakan?”",
+          "propuesta": "Foto sebuah komponen yang rusak, label perawatan pakaian, atau tanaman: “Ini apa dan apa yang harus kulakukan dengannya?”",
+          "motivo": "«komponen» no es «pieza»; «kuapakan» suena a chat"
         },
         {
-          "es": "<1>Las de otros pueden traer sorpresas.</1> Si instalas una skill o un asistente hecho por otra persona, puede llevar in",
-          "tr": "<1>Yang buatan orang lain bisa membawa kejutan.</1> Kalau kamu memasang keterampilan atau asisten buatan orang lain, bis"
+          "es": "Qué aprender para currar en remoto siendo de Económicas",
+          "ahora": "Apa yang perlu dipelajari lulusan ekonomi untuk bekerja jarak jauh",
+          "propuesta": "Apa yang perlu dipelajari untuk bekerja jarak jauh kalau kamu dari jurusan Ekonomi",
+          "motivo": "«lulusan ekonomi» no es «siendo de Económicas»; «currar» es trabajar"
         },
         {
-          "es": "Instrucciones, tono y límites, tus documentos (con sus «Bibliotecas») y herramientas como buscar en internet, ejecutar c",
-          "tr": "Instruksi, nada, dan batasan, dokumenmu (beserta “Perpustakaan”), dan alat seperti mencari di internet, menjalankan kode"
+          "es": "Tengo en la nevera pollo, pimiento, cebolla y arroz. Somos dos y tengo {n1} minutos. Dame una receta fácil, con los pasos numerados y sin ingredientes raros.",
+          "ahora": "Di kulkas ada ayam, paprika, bawang bombai, dan nasi. Kami berdua dan aku punya waktu {n1} menit. Beri aku resep mudah dengan langkah bernomor dan tanpa bahan yang aneh-aneh.",
+          "propuesta": "Di kulkas ada ayam, cabai, bawang bombai, dan beras. Kami berdua dan aku punya waktu {n1} menit. Beri aku resep mudah dengan langkah bernomor dan tanpa bahan yang aneh-aneh.",
+          "motivo": "«paprika» no es «pimiento»; «nasi» es arroz cocido, no arroz"
         }
       ],
-      "quedan": 8
+      "sin_sello": [],
+      "comparados": {
+        "total": 882,
+        "vuelve_la_anterior": 474,
+        "se_queda_la_nueva": 407,
+        "ninguna": 1,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "Esta página no está en la carta",
+            "vuelve": "Halaman ini nggak ada di menu",
+            "se_quita": "Halaman ini tidak ada di daftar menu"
+          },
+          {
+            "es": "La página que buscas no existe o ha cambiado de sitio.",
+            "vuelve": "Halaman yang kamu cari nggak ada atau udah pindah tempat.",
+            "se_quita": "Halaman yang kamu cari tidak ada atau sudah pindah tempat."
+          },
+          {
+            "es": "Resultados revisados cada mañana",
+            "vuelve": "Hasilnya dicek tiap pagi",
+            "se_quita": "Hasil diperiksa setiap pagi"
+          },
+          {
+            "es": "Esto no está en la carta",
+            "vuelve": "Ini nggak ada di menu",
+            "se_quita": "Ini tidak ada di menu"
+          },
+          {
+            "es": "Volver al inicio",
+            "vuelve": "Balik ke awal",
+            "se_quita": "Kembali ke beranda"
+          },
+          {
+            "es": "Somos una web independiente: no trabajamos para ninguna de las empresas que salen aquí. Cada dato lleva su fecha y el enlace a la fuente de donde lo sacamos.",
+            "vuelve": "Kami situs independen: nggak kerja buat perusahaan mana pun yang muncul di sini. Tiap data ada tanggalnya dan tautan ke sumbernya.",
+            "se_quita": "Kami adalah situs independen: kami tidak bekerja untuk perusahaan mana pun yang muncul di sini. Setiap data mencantumkan tanggalnya dan tautan ke sumber dari mana kami mengambilnya."
+          },
+          {
+            "es": "Cada semana sale una IA nueva y cada una dice ser la mejor. Los rankings que de verdad comparan IAs existen, pero están en inglés, llenos de jerga y pensados pa",
+            "vuelve": "Tiap minggu muncul AI baru dan semuanya mengaku paling jago. Ranking yang benar-benar membandingkan AI memang ada, tapi berbahasa Inggris, penuh istilah teknis, dan ditujukan untuk orang teknis. Kami ",
+            "se_quita": "Tiap minggu muncul AI baru dan semuanya mengaku paling hebat. Ranking yang benar-benar membandingkan AI memang ada, tapi berbahasa Inggris, penuh istilah teknis, dan ditujukan untuk orang teknis. Kami"
+          },
+          {
+            "es": "<1>Recogemos datos públicos.</1> Cada mañana, unos programas descargan los datos de las fuentes que citamos: rankings públicos (LMArena, Epoch AI, OpenRouter), ",
+            "vuelve": "<1>Kami kumpulkan data publik.</1> Setiap pagi, beberapa program mengunduh data dari sumber yang kami sebutkan: peringkat publik (LMArena, Epoch AI, OpenRouter), kartu model (models.dev), kanal RSS re",
+            "se_quita": "<1>Kami kumpulkan data publik.</1> Setiap pagi, beberapa program mengunduh data dari sumber yang kami sebutkan: peringkat publik (LMArena, Epoch AI, OpenRouter), lembar data model (models.dev), kanal "
+          },
+          {
+            "es": "<1>Comprobamos que cuadran.</1> Otro programa revisa que cada dato coincide con su fuente y que su licencia nos deja usarlo. Si algo no se puede comprobar, la w",
+            "vuelve": "<1>Kami cek apakah cocok.</1> Program lain memeriksa bahwa setiap data sesuai dengan sumbernya dan lisensinya mengizinkan kami memakainya. Kalau ada yang nggak bisa dicek, webnya menulis “belum dipast",
+            "se_quita": "<1>Kami periksa apakah cocok.</1> Program lain memastikan setiap data sesuai dengan sumbernya dan lisensinya mengizinkan kami memakainya. Kalau ada yang tidak bisa diperiksa, situsnya menulis “belum d"
+          },
+          {
+            "es": "<1>Los puestos los calcula el código.</1> Qué IA va primera en cada tarea, sus puestos y sus fechas los saca un programa a partir de los datos, sin IA. Así nadi",
+            "vuelve": "<1>Posisinya dihitung oleh kode.</1> AI mana yang nomor satu di tiap tugas, posisinya, dan tanggalnya ditentukan oleh program berdasarkan data, tanpa AI. Jadi nggak ada yang bisa “menyelipkan” satu AI",
+            "se_quita": "<1>Posisinya dihitung oleh kode.</1> AI mana yang berada di urutan pertama di tiap tugas, posisinya, dan tanggalnya ditentukan oleh program berdasarkan data, tanpa AI. Jadi tidak ada yang bisa “menyel"
+          },
+          {
+            "es": "<1>La IA solo redacta.</1> Una IA escribe los textos explicativos: el resumen de cada guía, las novedades, los trucos y las fichas. Le pedimos lenguaje sencillo",
+            "vuelve": "<1>AI cuma menulis.</1> Sebuah AI menulis teks penjelasannya: ringkasan tiap panduan, kabar baru, trik, dan kartu. Kami minta bahasanya sederhana dan melarangnya mengarang angka. Di kabar baru Google,",
+            "se_quita": "<1>AI hanya menulis.</1> Sebuah AI menulis teks penjelasannya: ringkasan tiap panduan, kabar terbaru, trik, dan lembar data. Kami minta bahasanya sederhana dan melarangnya mengarang angka. Di kabar te"
+          },
+          {
+            "es": "<1>Un revisor automático lo para si algo falla.</1> Antes de publicar, otro programa vuelve a mirar la fuente oficial (si el anuncio ya no está, no se publica),",
+            "vuelve": "<1>Pemeriksa otomatis menghentikannya kalau ada yang salah.</1> Sebelum terbit, program lain mengecek ulang sumber resminya (kalau pengumumannya sudah nggak ada, nggak diterbitkan), membuang kabar bar",
+            "se_quita": "<1>Pemeriksa otomatis menghentikannya kalau ada yang salah.</1> Sebelum terbit, program lain memeriksa ulang sumber resminya (kalau pengumumannya sudah tidak ada, tidak diterbitkan), membuang berita t"
+          },
+          {
+            "es": "<1>Lo programado se olvida.</1> Una tarea que nadie lee sigue gastando. Y alguna IA las pausa sola si no las miras.",
+            "vuelve": "<1>Yang terjadwal bisa terlupa.</1> Tugas yang nggak ada yang baca tetap makan kuota. Dan beberapa AI menjeda sendiri kalau nggak kamu cek.",
+            "se_quita": "<1>Yang terjadwal bisa terlupakan.</1> Tugas yang tidak ada yang baca tetap memakan biaya. Dan beberapa AI menghentikannya sendiri kalau tidak kamu cek."
+          },
+          {
+            "es": "<1>Mira tu lista de tareas programadas</1> de vez en cuando (en casi todas se llama «Scheduled» o «Programadas») y borra lo que ya no uses.",
+            "vuelve": "<1>Cek daftar tugas terjadwalmu</1> sesekali (di hampir semua aplikasi namanya “Scheduled” atau “Programadas”) dan hapus yang sudah nggak kamu pakai.",
+            "se_quita": "<1>Cek daftar tugas terjadwalmu</1> sesekali (di hampir semuanya namanya “Scheduled” atau “Programadas”) dan hapus yang sudah tidak kamu pakai."
+          },
+          {
+            "es": "Sí: «Scheduled» (Programadas), en la barra lateral. Tareas de una vez o que se repiten, como mucho una vez por hora. También puedes pedírselo en el chat («recué",
+            "vuelve": "Ya: “Scheduled” (Programadas), di sidebar. Tugas sekali jalan atau berulang, paling banyak sekali per jam. Bisa juga kamu minta di chat (“ingatkan aku tiap Senin…”).",
+            "se_quita": "Ada: “Scheduled” (Terjadwal), di bilah samping. Tugas sekali saja atau berulang, paling banyak sekali per jam. Bisa juga kamu minta di chat (“ingatkan aku tiap Senin…”)."
+          },
+          {
+            "es": "Por eso las páginas con textos de la IA llevan el aviso <1>«hecho con ayuda de IA»</1>. Las guías largas de <2>la escuela</2> también se escriben con ayuda de I",
+            "vuelve": "Makanya halaman yang teksnya ditulis AI membawa pemberitahuan <1>“dibuat dengan bantuan AI”</1>. Panduan panjang di <2>sekolahnya</2> juga ditulis dengan bantuan AI, berdasarkan bantuan resmi tiap per",
+            "se_quita": "Makanya halaman yang teksnya ditulis AI membawa pemberitahuan <1>“dibuat dengan bantuan AI”</1>. Panduan panjang di <2>Sekolah kami</2> juga ditulis dengan bantuan AI, berdasarkan bantuan resmi tiap p"
+          },
+          {
+            "es": "Usamos programas e IA porque el mundo de la IA cambia cada día: sin ellos no podríamos tener los rankings y las novedades al día. Lo que no dejamos en manos de ",
+            "vuelve": "Kami pakai program dan AI karena dunia AI berubah tiap hari: tanpa itu kami nggak bisa menjaga peringkat dan kabar baru tetap mutakhir. Yang nggak kami serahkan ke AI adalah datanya: angka, posisi, da",
+            "se_quita": "Kami menggunakan program dan AI karena dunia AI berubah setiap hari: tanpa itu kami tidak bisa menjaga peringkat dan kabar terbaru tetap mutakhir. Yang tidak kami serahkan ke AI adalah datanya: angka,"
+          },
+          {
+            "es": "Lo que no hacemos",
+            "vuelve": "Yang nggak kami lakukan",
+            "se_quita": "Yang tidak kami lakukan"
+          },
+          {
+            "es": "No inventamos datos. Si no está comprobado, pone «por confirmar».",
+            "vuelve": "Kami nggak mengarang data. Kalau belum dicek, ditulis “belum dipastikan”.",
+            "se_quita": "Kami tidak mengarang data. Kalau belum dicek, ditulis “belum terkonfirmasi”."
+          },
+          {
+            "es": "No hablamos de precios ni de planes de pago: solo de para qué sirve cada IA.",
+            "vuelve": "Kami nggak membahas harga atau paket berbayar: cuma soal untuk apa tiap AI berguna.",
+            "se_quita": "Kami tidak membahas harga atau paket berbayar: hanya soal untuk apa tiap AI berguna."
+          },
+          {
+            "es": "No recorremos con programas las webs de las compañías de IA: solo usamos los canales que ofrecen para ello. La única excepción son los centros de ayuda de Googl",
+            "vuelve": "Kami nggak menjelajahi web perusahaan AI dengan program: kami cuma pakai kanal yang mereka sediakan untuk itu. Satu-satunya pengecualian adalah pusat bantuan Google, karena syarat mereka mengizinkanny",
+            "se_quita": "Kami tidak menelusuri situs perusahaan AI dengan program: kami hanya memakai saluran yang mereka sediakan untuk itu. Satu-satunya pengecualian adalah pusat bantuan Google, karena syarat mereka mengizi"
+          },
+          {
+            "es": "No cambiamos la fecha de una página para que parezca nueva: la fecha dice cuándo se comprobaron los datos.",
+            "vuelve": "Kami nggak mengubah tanggal sebuah halaman supaya kelihatan baru: tanggalnya menunjukkan kapan datanya dicek.",
+            "se_quita": "Kami tidak mengubah tanggal sebuah halaman supaya terlihat baru: tanggalnya menunjukkan kapan datanya diperiksa."
+          },
+          {
+            "es": "No damos consejos médicos, legales ni económicos. En temas de salud o de papeles, te decimos qué IA explica mejor, pero la última palabra la tiene un profesiona",
+            "vuelve": "Kami nggak memberi saran medis, hukum, atau keuangan. Untuk soal kesehatan atau dokumen, kami bilang AI mana yang menjelaskan paling baik, tapi keputusan akhirnya ada di tangan profesional.",
+            "se_quita": "Kami tidak memberi saran medis, hukum, atau keuangan. Untuk soal kesehatan atau dokumen, kami memberi tahu AI mana yang menjelaskan paling baik, tapi kata terakhir ada di tangan profesional."
+          },
+          {
+            "es": "Si un dato no coincide con su fuente o algo está mal explicado, escríbenos (el correo está en el <1>aviso legal</1>). Todas las fuentes, con sus licencias, está",
+            "vuelve": "Kalau ada data yang nggak cocok dengan sumbernya atau ada yang salah dijelaskan, tulis ke kami (alamat emailnya ada di <1>pemberitahuan hukum</1>). Semua sumber, beserta lisensinya, ada di <2>Sumber d",
+            "se_quita": "Kalau ada data yang tidak cocok dengan sumbernya atau ada yang salah dijelaskan, tulis ke kami (alamat emailnya ada di <1>pemberitahuan hukum</1>). Semua sumber, beserta lisensinya, ada di <2>Sumber d"
+          },
+          {
+            "es": "Ideas",
+            "vuelve": "Ide",
+            "se_quita": "Ide-ide"
+          }
+        ]
+      },
+      "rechazadas": 1,
+      "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2128,
-      "por_revisar": 68,
-      "sellados": 63,
-      "corregidos": 60,
-      "ejemplos": [
-        {
-          "antes": "Burada, sen konuşurken senden bir şeyler not alan yapay zekânın ta kendisidir: vejetaryen olduğunu, iki çocuğun olduğunu, bir sınava hazırlandığını… Sonra bunları kullanır.",
-          "ahora": "Burada, sen konuşurken senden bir şeyler not alan yapay zekâ var: vejetaryen olduğunu, iki çocuğun olduğunu, bir sınava hazırlandığını… Sonra bunları kullanır.",
-          "motivo": "«yapay zekânın ta kendisidir» suena raro y cambia el matiz; «Burada, sen konuşurken senden bir şeyler not alan yapay zekâ var»"
-        },
-        {
-          "antes": "Bu proje [ne için: … sınavına hazırlanmak, … işi aramak, … tadilatı] için.\n\nYüklediğim belgeler [ne oldukları: notlarım, CV'm, bütçeler…].\n\nSana bir şey sorduğumda:\n- Önce belgelerime dayan ve her veriyi hangisinden aldı",
-          "ahora": "Bu proje [ne için: … sınavına hazırlanmak, … işi aramak, … tadilatı] için.\n\nYüklediğim belgeler [ne oldukları: notlarım, CV'm, bütçeler…].\n\nSana bir şey sorduğumda:\n- Önce belgelerime dayan ve her veriyi hangisinden aldı",
-          "motivo": "«Sade bir İspanyolcayla»: el original pide español sencillo, no «İspanyolca»"
-        },
-        {
-          "antes": "OpenRouter'da en çok kullanılan yapay zekâ modelleri; birçok uygulamanın ve programın üzerinden geçen bir platform.",
-          "ahora": "OpenRouter'da en çok kullanılan yapay zekâ modelleri; birçok uygulamanın ve programın kullandığı bir platform.",
-          "motivo": "«üzerinden geçen bir platform» es literal; se dice «üzerinden geçen» mal, pero mejor «aracılığıyla»"
-        },
-        {
-          "antes": "Ses ve görüntü",
-          "ahora": "Ses ve ses kaydı",
-          "motivo": "«audio» es ses, no görüntü"
-        },
-        {
-          "antes": "Özetle şöyle: <1>TokenTapas senden kişisel veri istemiyor</1>. Kayıt yok, form yok, bülten yok. Burada, Genel Veri Koruma Tüzüğü (GDPR) ve {n1}/2018 sayılı Kanun'un (LOPDGDD) istediği gibi, işlenen azıcık veriyi ve senin",
-          "ahora": "Özetle şöyle: <1>TokenTapas senden kişisel veri istemiyor</1>. Kayıt yok, form yok, bülten yok. Burada, Genel Veri Koruma Tüzüğü'nün (RGPD) ve {n1}/2018 sayılı Kanun'un (LOPDGDD) istediği gibi, işlenen az veriyi ve senin",
-          "motivo": "«GDPR» en turco se usa «KVKK» no; pero el original cita RGPD; además «işlenen azıcık veriyi» añade matiz. Mejor mantener siglas y «lo poco»"
-        },
-        {
-          "antes": "Bu şirketler verileri Avrupa Birliği dışında, örneğin ABD'de işleyebilir. Bunu AB Genel Veri Koruma Tüzüğü'nün (GDPR) istediği güvencelerle yapıyorlar: AB-ABD Veri Gizliliği Çerçevesi ya da Avrupa Komisyonu'nun onayladığ",
-          "ahora": "Bu şirketler verileri Avrupa Birliği dışında, örneğin ABD'de işleyebilir. Bunu Genel Veri Koruma Tüzüğü'nün (RGPD) istediği güvencelerle yapıyorlar: AB-ABD Veri Gizliliği Çerçevesi ya da Avrupa Komisyonu'nun onayladığı s",
-          "motivo": "«GDPR» no es la sigla que usa el original (RGPD); y «AB Genel Veri Koruma Tüzüğü» ya incluye AB"
-        },
-        {
-          "antes": "İnsanların paylaştığı promptlar, yapay zekâyla kurdukları şeyler ve daha fazla verim almak için eklentiler. Her gün yeni bir şey giriyor. Her şey var: başlamak için, biraz pratik yapmış olanlar için ve ileri seviye.",
-          "ahora": "İnsanların paylaştığı promptlar, yapay zekâyla kurdukları şeyler ve daha fazlasını almak için eklentiler. Her gün yeni bir şey giriyor. Her türden var: başlamak için, biraz pratik yapmış olanlar için ve ileri seviye.",
-          "motivo": "«daha fazla verim almak» cambia «sacar más jugo»; y «Her şey var» no refleja «Hay de todo»"
-        },
-        {
-          "antes": "Şirkete göre bu eklemeler, içerik üreticileri ve görsel tasarımcıların görsellerini daha kolay ince ayar yapıp iyileştirebilmesini amaçlıyor. Hedef, rötuş işinin Flow içinde daha rahat hale gelmesi.",
-          "ahora": "Şirkete göre bu eklemeler, içerik üreticileri ve görsel tasarımcıların görsellerine daha kolay ince ayar yapıp iyileştirebilmesini amaçlıyor. Hedef, rötuş işinin Flow içinde daha rahat hale gelmesi.",
-          "motivo": "«amaçlıyor» yanlış; «daha kolay ince ayar yapıp» bozuk"
-        },
-        {
-          "antes": "Programcıysan artık Gemini API'sinde ve Google AI Studio'da var. Değilsen Google, bu transkripsiyonun Gemini uygulamasına ve YouTube'un otomatik altyazılarına geldiğini, Chrome'a da yayılmakta olduğunu söylüyor. Her yere",
-          "ahora": "Programcıysan artık Gemini API'sinde ve Google AI Studio'da var. Değilsen Google, bu transkripsiyonun Gemini uygulamasına ve YouTube'un otomatik altyazılarına ulaştığını, Chrome'a da yayılmakta olduğunu söylüyor. Her yer",
-          "motivo": "«Programcıysan» doğal değil; «geldiğini» yerine «ulaştığını» daha uygun"
-        },
-        {
-          "antes": "Bu yenilik, {n1} Aralık'ta duyurulan, görevlerini devretmen için daha fazla uygulama bağlama doğrultusundaki Gemini çizgisine ekleniyor. “Gemini Live ile yüksek sesle ve yazmadan Gemini ile konuş” hilesiyle de bağlantılı",
-          "ahora": "Bu yenilik, {n1} Aralık'ta duyurulan, görevlerini devretmen için daha fazla uygulama bağlama doğrultusundaki Gemini çizgisine ekleniyor. “Gemini Live ile yüksek sesle ve yazmadan Gemini ile konuş” ipucuyla da bağlantılı;",
-          "motivo": "«doğrultusundaki Gemini çizgisine» bozuk; «hilesiyle» yerine «ipucuyla» daha uygun"
-        },
-        {
-          "antes": "Google, yapay zekâ ile video oluşturma aracı Flow'un içine yeni bir yaratıcı ajan sundu. Ajan bir test aşamasına giriyor ve yazılı bir fikri, aynı çalışma alanından çıkmadan birden çok çekimli, bitmiş bir videoya dönüştü",
-          "ahora": "Google, yapay zekâ ile video oluşturma aracı Flow'un içine yeni bir yaratıcı ajan tanıttı. Ajan bir test aşamasına giriyor ve yazılı bir fikri, aynı çalışma alanından çıkmadan birden çok çekimli, bitmiş bir videoya dönüş",
-          "motivo": "«bin türlü araçla uğraşmaktan çok» anlam kayması; «sunmuş» yerine «tanıttı»"
-        },
-        {
-          "antes": "Tablo bizim testimiz değil: birçok kişinin yanıtları körlemesine karşılaştırdığı herkese açık sıralamalardan geliyor. Her şirketten şu anki en iyi modelini koyduk. <1>Bunu böyle yapıyoruz</1>.",
-          "ahora": "Tablo bizim testimiz değil: birçok kişinin yanıtları kör karşılaştırdığı herkese açık sıralamalardan geliyor. Her şirketten şu anki en iyi modelini koyduk. <1>Bunu böyle yapıyoruz</1>.",
-          "motivo": "«körlemesine» yerine «kör»; «Bunu böyle yapıyoruz» doğal değil"
-        },
-        {
-          "antes": "Sevdiğin şeyler hakkında öneriler, özetler ve sohbet. Bunun için hangi yapay zekânın daha iyi olduğu, herkese açık sıralamalara göre basitçe anlatılıyor.",
-          "ahora": "Sevdiğin şeyler hakkında öneriler, özetler ve sohbet. Bunun için hangi yapay zekânın daha iyi olduğu, herkese açık sıralamalara göre kolayca anlatılıyor.",
-          "motivo": "«basitçe anlatılıyor» doğal değil"
-        },
-        {
-          "antes": "Gözden kaçmasın",
-          "ahora": "Dikkat et",
-          "motivo": "«Gözden kaçmasın» anlam kayması"
-        },
-        {
-          "antes": "gemini.google.com adresine gir ve sol üstte “Kitaplık” (Library) ile kenar çubuğunu aç.",
-          "ahora": "gemini.google.com adresine gir ve sol üstte “Kütüphane” (Library) ile kenar çubuğunu aç.",
-          "motivo": "«Kitaplık» yerine «Kütüphane»; «ile kenar çubuğunu aç» doğal değil"
-        },
-        {
-          "antes": "Research, kotanı normal bir sohbetten daha hızlı tüketir. Telefonda yalnızca web'de arar, bağlayıcıların olmadan, ve bunu sana söylemez.",
-          "ahora": "Research, limitini normal bir sohbetten daha hızlı tüketir. Telefonda yalnızca webde arar, bağlayıcıların olmadan, ve bunu sana söylemez.",
-          "motivo": "«límite» es «limit», no «kota»; «web'de» mal escrito."
-        },
-        {
-          "antes": "Evet: “Deep Research”, Araçlar'da. Düzenleyebileceğin bir plan önerir ve yaklaşık {n1}–{n2} dakika sürer. Dosyalarını ekleyebilirsin, sonra raporu sesli dinleyebilirsin.",
-          "ahora": "Evet: “Deep Research”, Araçlar'da. Düzenleyebileceğin bir plan önerir ve yaklaşık {n1} ile {n2} dakika arası sürer. Dosyalarını ekleyebilirsin, sonra raporu sesli dinleyebilirsin.",
-          "motivo": "«{n1} a {n2} minutos» es «{n1} ile {n2} dakika arası», no «{n1}–{n2}»."
-        },
-        {
-          "antes": "Evet, ama yeri değişti: klasik Chat'teki “Deep Research” yavaş yavaş kalkıyor ve artık Vibe Work içindeki “Deep Research” skill'i oluyor.",
-          "ahora": "Evet, ama yeri değişti: klasik Sohbet'teki “Deep Research” yavaş yavaş ortadan kalkıyor ve artık Vibe Work içindeki “Deep Research” becerisi oluyor.",
-          "motivo": "«skill» en inglés; «yavaş yavaş kalkıyor» no dice «va desapareciendo»; «Chat'teki» mal escrito."
-        },
-        {
-          "antes": "GPTs, Gems ve skills: kendine özel yapay zekâ asistanını nasıl oluşturursun",
-          "ahora": "GPTs, Gems ve beceriler: kişiye özel yapay zekâ asistanını nasıl oluşturursun",
-          "motivo": "«skills» en inglés; «kendine özel» no es «a medida» (kişiye özel)."
-        },
-        {
-          "antes": "Yapay zekâların kendine özel asistanları (GPTs, Gems, skills, ajanlar) nedir, {n1} neler değişti ve ChatGPT, Claude, Gemini, Mistral ve diğerlerinde kendininkini nasıl oluşturursun. Resmî yardım bağlantılarıyla.",
-          "ahora": "Yapay zekâların kişiye özel asistanları (GPTs, Gems, beceriler, ajanlar) nedir, {n1} de neler değişti ve ChatGPT, Claude, Gemini, Mistral ve diğerlerinde kendininkini nasıl oluşturursun. Resmî yardım bağlantılarıyla.",
-          "motivo": "«skills» en inglés; «{n1} neler değişti» falta «de»; «kendininkini» raro."
-        },
-        {
-          "antes": "Yapay zekâya aynı şeyi tekrar tekrar soruyorsan, ona bir kez öğret. İşte kişiye özel asistan bu: GPTs, Gems, skills, ajanlar… Her platform ona bir ad veriyor ve {n1} neredeyse hepsi aynı adda buluşuyor: <1>skills</1>.",
-          "ahora": "Yapay zekâya aynı şeyi tekrar tekrar soruyorsan, ona bir kez öğret. İşte kişiye özel asistan bu: GPTs, Gems, beceriler, ajanlar… Her firma ona bir ad veriyor ve {n1} neredeyse hepsi aynı adda buluşuyor: <1>beceriler</1>.",
-          "motivo": "«skills» en inglés; «Cada casa» es «her platform» (cada casa/empresa)."
-        },
-        {
-          "antes": "<1>Gemini:</1> kişisel hesaplarda Gems'lerin yerini <2>skills</2> aldı. Gems'ler salt okunur kalıyor ve {d1} silinecekler.",
-          "ahora": "<1>Gemini:</1> kişisel hesaplarda Gems'lerin yerini <2>beceriler</2> aldı. Gems'ler salt okunur kalıyor ve {d1} silinecekler.",
-          "motivo": "«skills» en inglés; «Gems'lerin» mal escrito."
-        },
-        {
-          "antes": "Yapay zekâların bağlantıları nedir, MCP nedir kolay anlatımıyla, yapay zekâ hangi verileri görür ve erişimini nasıl kaldırırsın. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral ve diğerleri, resmî yardım bağlantılarıyla.",
-          "ahora": "Yapay zekâların bağlayıcıları nedir, MCP nedir kolayca anlatımı, yapay zekâ hangi verileri görür ve erişimini nasıl kaldırırsın. ChatGPT, Claude, Gemini, Copilot, Grok, Mistral ve diğerleri, resmî yardım bağlantılarıyla.",
-          "motivo": "«bağlantıları» no es «conectores»; «kolay anlatımıyla» suena a traducción."
-        },
-        {
-          "antes": "Bir uygulamayı sürpriz olmadan nasıl bağlarsın",
-          "ahora": "Bir uygulamayı sorunsuz nasıl bağlarsın",
-          "motivo": "«sin sustos» es «korkmadan/sorunsuz», no «sürpriz olmadan»."
-        },
-        {
-          "antes": "Kusursuz prompt: bir yapay zekâdan bir şeyi nasıl istersin (şablonla)",
-          "ahora": "Kusursuz prompt: bir yapay zekâdan bir şeyleri nasıl istersin (şablonla)",
-          "motivo": "«Kusursuz prompt» falta «El»; «bir şeyi nasıl istersin» no es «cómo pedirle las cosas»."
-        }
-      ],
+      "por_revisar": 5,
+      "sellados": 5,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [
         {
-          "es": "Lo que se cuece",
-          "ahora": "Mutfakta neler kaynıyor",
-          "propuesta": "Neler oluyor",
-          "motivo": "«Lo que se cuece» es «neler oluyor/pisiyor»; «Mutfakta neler kaynıyor» cambia el sentido."
-        }
-      ],
-      "sin_sello": [
-        {
-          "es": "Qué son los asistentes a medida de las IAs (GPTs, Gems, skills, agentes), qué ha cambiado en {n1} y cómo crear el tuyo e",
-          "tr": "Yapay zekâların kişiye özel asistanları (GPTs, Gems, skills, ajanlar) nedir, {n1}'de neler değişti ve ChatGPT, Claude, G"
+          "es": "Qué son los asistentes a medida de las IAs (GPTs, Gems, skills, agentes), qué ha cambiado en {n1} y cómo crear el tuyo en ChatGPT, Claude, Gemini, Mistral y las demás. Con enlaces a su ayuda oficial.",
+          "ahora": "Yapay zekâların kişiye özel asistanları (GPT’ler, Gems, skills, ajanlar) nedir, {n1} yılında neler değişti ve ChatGPT, Claude, Gemini, Mistral ve diğerlerinde kendi asistanını nasıl oluşturursun? Resmî yardım sayfalarının bağlantılarıyla.",
+          "propuesta": "Yapay zekâların kişiye özel asistanları (GPT’ler, Gems, beceriler, ajanlar) nedir, {n1} yılında neler değişti ve ChatGPT, Claude, Gemini, Mistral ve diğerlerinde kendi asistanını nasıl oluşturursun? Resmî yardım sayfalarının bağlantılarıyla.",
+          "motivo": "«skills» en inglés y «{n1} yılında» añade «yılında»; el original dice «en {n1}»"
         },
         {
-          "es": "Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, ",
-          "tr": "Yapay zekâya aynı şeyi tekrar tekrar soruyorsan, ona bir kez öğret. İşte kişiye özel asistan bu: GPTs, Gems, skills, aja"
+          "es": "Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, agentes… Cada casa le pone un nombre, y en {n1} casi todas están acabando en el mismo: <1>skills</1>.",
+          "ahora": "Yapay zekâdan aynı şeyi tekrar tekrar istiyorsan, ona bir kez öğret. Kişiye özel asistan işte budur: GPT’ler, Gems, skills, ajanlar… Her şirket ona başka bir ad veriyor ve {n1} yılında neredeyse hepsi aynı adda buluşuyor: <1>skills</1>.",
+          "propuesta": "Yapay zekâdan aynı şeyi tekrar tekrar istiyorsan, ona bir kez öğret. Kişiye özel asistan işte budur: GPT’ler, Gems, beceriler, ajanlar… Her mekân ona başka bir ad veriyor ve {n1} yılında neredeyse hepsi aynı adda buluşuyor: <1>beceriler</1>.",
+          "motivo": "«skills» en inglés; «Her şirket» no es «cada casa»"
         },
         {
-          "es": "<1>Gemini:</1> los Gems se han cambiado por <2>skills</2> en las cuentas personales. Los Gems quedan en solo lectura y s",
-          "tr": "<1>Gemini:</1> kişisel hesaplarda Gems'lerin yerini <2>skills</2> aldı. Gems'ler salt okunur kalıyor ve {d1} silinecekle"
-        },
-        {
-          "es": "Lo que tienes en pantalla, explicado",
-          "tr": "Ekranda gördüklerin, açıklandı"
+          "es": "<1>Gemini:</1> los Gems se han cambiado por <2>skills</2> en las cuentas personales. Los Gems quedan en solo lectura y se borran el {d1}.",
+          "ahora": "<1>Gemini:</1> Kişisel hesaplarda Gems’in yerini <2>skills</2> aldı. Gems artık yalnızca okunabiliyor ve silinme tarihi: {d1}.",
+          "propuesta": "<1>Gemini:</1> Kişisel hesaplarda Gems’in yerini <2>beceriler</2> aldı. Gems artık yalnızca okunabiliyor ve {d1} tarihinde silinecek.",
+          "motivo": "«skills» en inglés; «silinme tarihi: {d1}» no refleja «se borran el {d1}»"
         },
         {
           "es": "Voz y audio",
-          "tr": "Ses ve audio"
+          "ahora": "Ses",
+          "propuesta": "Ses ve ses kaydı",
+          "motivo": "«Voz y audio» incluye audio; la traducción solo dice «Ses»"
         }
       ],
-      "quedan": 5
+      "sin_sello": [],
+      "comparados": {
+        "total": 432,
+        "vuelve_la_anterior": 184,
+        "se_queda_la_nueva": 248,
+        "ninguna": 0,
+        "sin_hacer": 0,
+        "ejemplos": [
+          {
+            "es": "«Gemini Agent», en Herramientas → Agente: ordena el correo, busca vuelos y hoteles, rellena webs y trabaja con Gmail, Calendar, Docs… Pero no está disponible en",
+            "vuelve": "“Gemini Agent”, Araçlar → Ajan bölümünde: e-postaları düzenler, uçuş ve otel arar, web sitelerini doldurur ve Gmail, Calendar, Docs… ile çalışır. Ama her yerde yok: yaşadığın yere gelip gelmediğini öğ",
+            "se_quita": "“Gemini Agent”, Araçlar → Ajan bölümünde: e-postaları düzenler, uçuş ve otel arar, web formlarını doldurur ve Gmail, Calendar, Docs… ile çalışır. Ama her yerde yok: yaşadığın yere gelip gelmediğini öğ"
+          },
+          {
+            "es": "Es una <1>receta guardada</1> para una tarea que repites. Dentro lleva:",
+            "vuelve": "Tekrarladığın bir iş için <1>kaydedilmiş bir tarif</1>. İçinde şunlar var:",
+            "se_quita": "Tekrarladığın bir iş için <1>kaydedilmiş bir tarif</1> gibidir. İçinde şunlar var:"
+          },
+          {
+            "es": "<1>Instrucciones:</1> qué tiene que hacer, paso a paso, y cómo te lo devuelve.",
+            "vuelve": "<1>Talimatlar:</1> ne yapması gerektiği, adım adım, ve sana nasıl geri vereceği.",
+            "se_quita": "<1>Talimatlar:</1> ne yapması gerektiği, adım adım, ve sana nasıl geri döneceği."
+          },
+          {
+            "es": "De la casa",
+            "vuelve": "Mekândan",
+            "se_quita": "Mekânın"
+          },
+          {
+            "es": "Cómo se crea",
+            "vuelve": "Nasıl oluşturulur",
+            "se_quita": "Nasıl yapılır:"
+          },
+          {
+            "es": "Las skills que subes son solo tuyas. Instala solo skills de fuentes de confianza: una skill con mala intención puede hacer que la IA haga cosas que no quieres o",
+            "vuelve": "Yüklediğin skills yalnızca sana ait. Sadece güvendiğin kaynaklardan skill yükle: kötü niyetli bir skill, yapay zekânın istemediğin şeyleri yapmasına ya da verilerini dışarı çıkarmasına yol açabilir. K",
+            "se_quita": "Yüklediğin skills yalnızca sana ait. Sadece güvendiğin kaynaklardan skill yükle: kötü niyetli bir skill, yapay zekânın istemediğin şeyleri yapmasına ya da verilerini sızdırmasına yol açabilir. Kod çal"
+          },
+          {
+            "es": "Nombre, descripción, instrucciones y archivos de referencia (hasta {n1} MB en total; no valen audio, vídeo ni archivos comprimidos).",
+            "vuelve": "Ad, açıklama, talimatlar ve referans dosyaları (toplamda en fazla {n1} MB; ses, video ve sıkıştırılmış dosyalar olmaz).",
+            "se_quita": "Ad, açıklama, talimatlar ve referans dosyaları (toplamda en fazla {n1} MB; ses, video ve sıkıştırılmış dosyalar kabul edilmez)."
+          },
+          {
+            "es": "En las cuentas personales, los Gems quedaron en «solo lectura» el {d1} y desaparecen el {d2}. Se convierten solos en skills, pero los archivos grandes o de cier",
+            "vuelve": "Kişisel hesaplarda Gems {d1} tarihinde “salt okunur” oldu ve {d2} tarihinde kaybolacak. Kendiliğinden skills'e dönüşüyorlar ama büyük ya da bazı türdeki dosyalar geçmiyor: önceden indir. Kişisel bir G",
+            "se_quita": "Kişisel hesaplarda Gems {d1} tarihinde “salt okunur” oldu ve {d2} tarihinde ortadan kalkıyor. Kendiliğinden skills'e dönüşüyorlar ama büyük ya da bazı türdeki dosyalar geçmiyor: önceden indir. Kişisel"
+          },
+          {
+            "es": "Nombre, descripción, instrucciones, documentos de consulta y preguntas de ejemplo.",
+            "vuelve": "Ad, açıklama, talimatlar, başvuru belgeleri ve örnek sorular.",
+            "se_quita": "Ad, açıklama, talimatlar, danışma belgeleri ve örnek sorular."
+          },
+          {
+            "es": "¿Y qué es eso de MCP?",
+            "vuelve": "Peki bu MCP de ne?",
+            "se_quita": "Peki bu MCP de nedir?"
+          },
+          {
+            "es": "Por eso las páginas con textos de la IA llevan el aviso <1>«hecho con ayuda de IA»</1>. Las guías largas de <2>la escuela</2> también se escriben con ayuda de I",
+            "vuelve": "Bu yüzden yapay zekâ metinleri içeren sayfalarda <1>“yapay zekâ yardımıyla yapıldı”</1> uyarısı bulunur. <2>Okul</2>daki uzun rehberler de yapay zekâ yardımıyla, her şirketin resmî yardımından yola çı",
+            "se_quita": "Bu yüzden yapay zekâ metinleri içeren sayfalarda <1>“yapay zekâ yardımıyla yapıldı”</1> uyarısı bulunur. <2>Bizim okul</2>daki uzun rehberler de yapay zekâ yardımıyla, her şirketin resmî yardımından y"
+          },
+          {
+            "es": "<1>La escuela de la casa</1> › Clase {n1}",
+            "vuelve": "<1>Mekânın okulu</1> › Ders {n1}",
+            "se_quita": "<1>Bizim okul</1> › Ders {n1}"
+          },
+          {
+            "es": "«Prepárame una escapada de {n1} días con poco presupuesto y ponlo en una tabla con horarios y enlaces.»",
+            "vuelve": "“Bana az bütçeyle {n1} günlük bir kaçamak hazırla ve saatleriyle, bağlantılarıyla birlikte bir tabloya koy.”",
+            "se_quita": "“Bana az bütçeyle {n1} günlük bir kaçamak hazırla ve saatleri ve bağlantıları içeren bir tabloya koy.”"
+          },
+          {
+            "es": "<1>Agente:</1> cuando quieres un trabajo terminado (una tabla, un documento, un viaje organizado) y no solo una respuesta. Es lo más potente y lo que más vigila",
+            "vuelve": "<1>Ajan:</1> sadece bir cevap değil, bitmiş bir iş istiyorsan (bir tablo, bir belge, düzenlenmiş bir gezi). En güçlüsü bu ve en çok göz kulak olman gereken de bu.",
+            "se_quita": "<1>Ajan:</1> sadece bir cevap değil, bitmiş bir iş istiyorsan (bir tablo, bir belge, organize edilmiş bir gezi). En güçlüsü bu ve en çok denetim isteyen de bu."
+          },
+          {
+            "es": "Cómo encargar una búsqueda a fondo",
+            "vuelve": "Derin araştırmayı nasıl sipariş edersin",
+            "se_quita": "Derin bir araştırmayı nasıl sipariş edersin"
+          },
+          {
+            "es": "<1>Comprueba los datos importantes</1> abriendo sus enlaces. Que tenga fuentes no quiere decir que las haya entendido bien.",
+            "vuelve": "<1>Önemli verileri doğrula</1>, bağlantılarını açarak. Kaynağı olması, onları doğru anladığı anlamına gelmez.",
+            "se_quita": "<1>Önemli verileri doğrula</1>; bağlantılarını açarak kontrol et. Kaynağı olması, onları doğru anladığı anlamına gelmez."
+          },
+          {
+            "es": "Programadas → los tres puntos de cada tarea → Pausar o Eliminar. Si borras el chat de una tarea, la tarea se pausa. La búsqueda a fondo la puedes interrumpir pa",
+            "vuelve": "Zamanlanmış görevler → her görevin üç noktası → Duraklat veya Sil. Bir görevin sohbetini silersen görev duraklatılır. Derin araştırmayı yön değiştirmek için kesebilirsin.",
+            "se_quita": "Programadas → her görevin üç noktası → Duraklat veya Sil. Bir görevin sohbetini silersen görev duraklatılır. Derin araştırmayı yön değiştirmek için kesebilirsin."
+          },
+          {
+            "es": "Eres [quién: un experto en…, un profesor de…, un abogado que explica fácil…].\n\nQuiero que [la tarea, con un verbo: escribe, explica, resume, compara, corrige…].",
+            "vuelve": "Sen [kim: … konusunda bir uzman, … öğretmeni, kolayca anlatan bir avukat…]sın.\n\nİstiyorum ki [görev, bir fiille: yaz, açıkla, özetle, karşılaştır, düzelt…].\n\nBağlam: [durumun, kimin için olduğu, zaten",
+            "se_quita": "Sen [kim: … konusunda bir uzman, … öğretmeni, kolayca anlatan bir avukat]sın.\n\nİstiyorum ki [görev, bir fiille: yaz, açıkla, özetle, karşılaştır, düzelt…].\n\nBağlam: [durumun, kimin için olduğu, zaten "
+          },
+          {
+            "es": "<1>Después</1>Tengo {n1} años y tengo examen de la fotosíntesis el lunes. Explícamela con palabras sencillas y un ejemplo de la vida real. Después hazme {n2} pr",
+            "vuelve": "<1>Sonrası</1>{n1} yaşındayım ve pazartesi fotosentez sınavım var. Bana basit kelimelerle ve gerçek hayattan bir örnekle açıkla. Sonra bana {n2} çoktan seçmeli soru sor, tek tek, ve her cevabımı düzel",
+            "se_quita": "<1>Sonrası</1>{n1} yaşındayım ve pazartesi fotosentez sınavım var. Bana basit kelimelerle ve gerçek hayattan bir örnekle açıkla. Sonra bana {n2} test sorusu sor, tek tek, ve her cevabımı düzelt."
+          },
+          {
+            "es": "¿Aún no sabes qué IA usar? Mira <1>¿Qué IA uso para…?</1>. Estas son las próximas clases de la escuela:",
+            "vuelve": "Hangi yapay zekâyı kullanacağını hâlâ bilmiyor musun? <1>Hangi yapay zekâyı kullanayım…?</1> sayfasına bak. Okulun sıradaki dersleri şunlar:",
+            "se_quita": "Hangi yapay zekâyı kullanacağını hâlâ bilmiyor musun? <1>Ne için hangi yapay zekâyı kullanmalıyım?</1> sayfasına bak. Okulun sıradaki dersleri şunlar:"
+          },
+          {
+            "es": "Un trámite web, a medias",
+            "vuelve": "Yarım kalmış bir web işlemi",
+            "se_quita": "Yarım kalmış bir internet işlemi"
+          },
+          {
+            "es": "Cómo instalarla sin sustos",
+            "vuelve": "Korkmadan nasıl kurulur",
+            "se_quita": "Sorunsuz nasıl kurulur"
+          },
+          {
+            "es": "<1>Empieza por lo más bajo de la escalera:</1> compartir una ventana antes que dejarle hacer clics.",
+            "vuelve": "<1>Merdivenin en alt basamağından başla:</1> tıklama yapmasına izin vermeden önce bir pencereyi paylaş.",
+            "se_quita": "<1>Merdivenin en alt basamağından başla:</1> tıklama yapmasına izin vermekten önce bir pencereyi paylaş."
+          },
+          {
+            "es": "Cambia lo que va entre corchetes. Así sabe hasta dónde puede llegar y dónde se tiene que parar.",
+            "vuelve": "Köşeli parantezlerin arasındakileri değiştir. Böylece ne kadar ileri gidebileceğini ve nerede durması gerektiğini bilir.",
+            "se_quita": "Köşeli parantez içindekileri değiştir. Böylece ne kadar ileri gidebileceğini ve nerede durması gerektiğini bilir."
+          },
+          {
+            "es": "<1>Empieza por una sola app</1> y por algo que no sea delicado (el calendario, por ejemplo).",
+            "vuelve": "<1>Tek bir uygulamayla başla</1> ve hassas olmayan bir şeyle dene (takvim mesela).",
+            "se_quita": "<1>Tek bir uygulamayla başla</1> ve hassas olmayan bir şeyle (takvim mesela)."
+          }
+        ]
+      },
+      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 62,
-    "entrada": 122083,
-    "salida": 30249
+    "llamadas": 479,
+    "entrada": 922829,
+    "salida": 24057
   },
-  "gasto_dolares": 0.036,
+  "gasto_dolares": 0.153,
   "avisos": []
 }
