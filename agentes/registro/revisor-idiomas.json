@@ -1,26 +1,27 @@
 {
-  "fecha": "2026-12-16T11:23",
+  "fecha": "2026-12-16T12:06",
   "fecha_dia": "2026-12-16",
-  "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 6,
+  "estado": "ojo",
+  "resumen": "3856 textos revisados y dados por buenos, 281 correcciones; quedan 3 sin sello.",
+  "segundos": 159,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2091,
-      "por_revisar": 0,
-      "sellados": 0,
+      "por_revisar": 2,
+      "sellados": 2,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2091,
-      "por_revisar": 0,
-      "sellados": 0,
+      "por_revisar": 2,
+      "sellados": 2,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -30,8 +31,8 @@
     "fr": {
       "nombre": "Français",
       "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "por_revisar": 2,
+      "sellados": 2,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -41,8 +42,8 @@
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "por_revisar": 2,
+      "sellados": 2,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -52,8 +53,8 @@
     "it": {
       "nombre": "Italiano",
       "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "por_revisar": 2,
+      "sellados": 2,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -63,31 +64,382 @@
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Kabar baru lainnya adalah memori. Gemini Live bisa mengingat percakapan sebelumnya dan memakai informasi dari aplikasi yang terhubung untuk memberi jawaban yang lebih personal. Tapi, fitur personalisasi ini untuk sekaran",
+          "ahora": "Kabar baru lainnya adalah memori. Gemini Live bisa mengingat percakapan sebelumnya dan memakai informasi dari aplikasi yang terhubung untuk memberi jawaban yang lebih personal. Tapi, fitur personalisasi ini untuk sekaran",
+          "motivo": "«Inteligensi personal» no es el nombre en indonesio; se dice «kecerdasan»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Sonrası</1>İki yetişkin ve {n1} yaşında bir çocuğuz. Aralık’ta, evden (yaşadığımız yer: [şehrin]) arabayla en fazla {n2} saat uzaklıkta, biraz doğayla iç içe ve çok harcamadan bir hafta sonu geçirmek istiyoruz. Bana b",
+          "ahora": "<1>Sonra</1>İki yetişkin ve {n1} yaşında bir çocuğuz. Aralık’ta, evden (yaşadığımız şehir: [şehrin]) arabayla en fazla {n2} saat uzaklıkta, biraz doğayla iç içe ve çok harcamadan bir hafta sonu geçirmek istiyoruz. Bana b",
+          "motivo": "«Sonrası» no traduce «Después»; «yaşadığımız yer» cambia el original"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 2088,
+      "por_revisar": 2088,
+      "sellados": 2088,
+      "corregidos": 158,
+      "ejemplos": [
+        {
+          "antes": "“Waarschuw me wanneer de huursubsidie van dit jaar opengaat en vertel me de deadline om aan te vragen.”",
+          "ahora": "“Waarschuw me wanneer de huursubsidie van dit jaar opengaat en vertel me de termijn om ze aan te vragen.”",
+          "motivo": "«deadline» y «aanvragen» sin objeto"
+        },
+        {
+          "antes": "<1>Diepgaande zoekopdracht:</1> als het antwoord verspreid staat over veel websites en je het netjes en met bronnen wilt. Duurt minuten en gebruikt veel: bij bijna allemaal is er een beperkt aantal rapporten.",
+          "ahora": "<1>Diepgaande zoekopdracht:</1> als het antwoord verspreid staat over veel websites en je het netjes en met bronnen wilt. Duurt minuten en gebruikt veel: bij bijna alle AI’s is er een beperkt aantal rapporten.",
+          "motivo": "«bij bijna allemaal» klinkt niet; falta «het»"
+        },
+        {
+          "antes": "<1>Agent:</1> als je een afgeronde klus wilt (een tabel, een document, een geregeld uitje) en niet alleen een antwoord. Het is het krachtigst en vraagt de meeste controle.",
+          "ahora": "<1>Agent:</1> als je een afgeronde klus wilt (een tabel, een document, een geregelde reis) en niet alleen een antwoord. Het is het krachtigst en vraagt de meeste controle.",
+          "motivo": "«uitje» cambia el sentido de «viaje»"
+        },
+        {
+          "antes": "<1>Laat hem werken.</1> Bij veel van ze kun je het tabblad sluiten; je krijgt een melding als hij klaar is.",
+          "ahora": "<1>Laat hem werken.</1> Bij veel AI’s kun je het tabblad sluiten; je krijgt een melding als hij klaar is.",
+          "motivo": "«Bij veel van ze» klinkt niet natuurlijk"
+        },
+        {
+          "antes": "<1>De AI schrijft alleen de tekst.</1> Een AI schrijft de uitleg: de samenvatting van elke gids, het nieuws, de tips en de fiches. We vragen om eenvoudige taal en verbieden het verzinnen van cijfers. Bij het nieuws van G",
+          "ahora": "<1>De AI schrijft alleen de tekst.</1> Een AI schrijft de uitleg: de samenvatting van elke gids, het nieuws, de tips en de profielen. We vragen om eenvoudige taal en verbieden het verzinnen van cijfers. Bij het nieuws va",
+          "motivo": "«fiches» es anglicismo innecesario; «hij» para una IA es aceptable pero el original no marca género"
+        },
+        {
+          "antes": "Verander wat tussen de haken staat. Het werkt ook als opdracht voor een geplande taak: voeg alleen “doe dit elke [dag / week / maand]” toe.",
+          "ahora": "Verander wat tussen de vierkante haken staat. Het werkt ook als opdracht voor een geplande taak: voeg alleen “doe dit elke [dag / week / maand]” toe.",
+          "motivo": "«haken» es literal; en neerlandés se dice «vierkante haken»"
+        },
+        {
+          "antes": "Selecteer het en kopieer het met de hand",
+          "ahora": "Selecteer de sjabloon en kopieer die met de hand",
+          "motivo": "«het» debe concordar con «de sjabloon»"
+        },
+        {
+          "antes": "<1>Kies je meldingen goed:</1> laat ze op je telefoon of in je mail binnenkomen, zodat je weet wat hij doet.",
+          "ahora": "<1>Kies je meldingen goed:</1> laat ze op je telefoon of in je mail binnenkomen, zodat je weet wat de AI doet.",
+          "motivo": "«hij» sin antecedente claro; mejor «de AI»"
+        },
+        {
+          "antes": "De oude “agentmodus” is teruggetrokken. Zijn plek wordt ingenomen door ChatGPT Work, een agent voor lange taken met meerdere stappen die afgewerkte dingen oplevert.",
+          "ahora": "De oude “agentmodus” is teruggetrokken. Zijn plek wordt ingenomen door ChatGPT Work, een agent voor lange taken met meerdere stappen die kant-en-klare resultaten oplevert.",
+          "motivo": "«afgewerkte dingen» literal y vago"
+        },
+        {
+          "antes": "Programadas → de drie puntjes bij elke taak → Pauzeren of Verwijderen. Als je de chat van een taak verwijdert, wordt de taak gepauzeerd. Het diepgaande zoeken kun je onderbreken om een andere koers te varen.",
+          "ahora": "Programadas → de drie puntjes bij elke taak → Pauzeren of Verwijderen. Als je de chat van een taak verwijdert, wordt de taak gepauzeerd. Het diepgaande zoeken kun je onderbreken om een andere richting in te slaan.",
+          "motivo": "«Programadas» en español; «een andere koers te varen» frase hecha"
+        },
+        {
+          "antes": "Ja: Claude Cowork, dat naar je dagelijkse werk brengt wat Claude Code doet bij het programmeren. Werkt met je bestanden, je connectoren en de browser, op de computer, op het web of op de mobiel.",
+          "ahora": "Ja: Claude Cowork, dat naar je dagelijkse werk brengt wat Claude Code doet bij het programmeren. Werkt met je bestanden, je connectoren en de browser, op de computer, op het web of op je telefoon.",
+          "motivo": "«op de mobiel» niet idiomatisch"
+        },
+        {
+          "antes": "Ja: “Deep Research”, onder Tools. Het stelt een plan voor dat je kunt aanpassen en duurt zo’n {n1} tot {n2} minuten. Je kunt je bestanden toevoegen en het rapport daarna als audio beluisteren.",
+          "ahora": "Ja: “Deep Research”, onder Gereedschap. Het stelt een plan voor dat je kunt aanpassen en duurt zo’n {n1} tot {n2} minuten. Je kunt je bestanden toevoegen en het rapport daarna als audio beluisteren.",
+          "motivo": "«onder Tools» en inglés; «duurt» zonder onderwerp"
+        },
+        {
+          "antes": "“Gemini Agent”, onder Tools → Agent: ruimt je mail op, zoekt vluchten en hotels, vult websites in en werkt met Gmail, Calendar, Docs… Maar het is niet overal beschikbaar: kijk in de hulp of het bij jou komt.",
+          "ahora": "“Gemini Agent”, onder Gereedschap → Agent: ruimt je mail op, zoekt vluchten en hotels, vult websites in en werkt met Gmail, Calendar, Docs… Maar het is niet overal beschikbaar: kijk in de hulp of het bij jou komt.",
+          "motivo": "«onder Tools» en inglés"
+        },
+        {
+          "antes": "Gemini Agent vraagt altijd toestemming voordat het berichten verstuurt, verwijdert, koopt, betaalt, formulieren verstuurt of inlogt, ook als je “Permitir siempre” hebt gezegd. En oude rapporten worden alleen bewaard als ",
+          "ahora": "Gemini Agent vraagt altijd toestemming voordat het berichten verstuurt, verwijdert, koopt, betaalt, formulieren verstuurt of inlogt, ook als je “Altijd toestaan” hebt gezegd. En oude rapporten worden alleen bewaard als j",
+          "motivo": "«Permitir siempre» en español"
+        },
+        {
+          "antes": "De versies in andere talen vertalen we met hulp van AI vanuit de Spaanse. Een programma controleert of er geen gegeven of link ontbreekt, en een tweede AI, die alleen fouten zoekt, leest elke tekst.",
+          "ahora": "De versies in andere talen vertalen we met hulp van AI vanuit het Spaans. Een programma controleert of er geen gegeven of link ontbreekt, en een tweede AI, die alleen fouten zoekt, leest elke tekst.",
+          "motivo": "«de Spaanse» sin sustantivo suena raro"
+        },
+        {
+          "antes": "We crawlen de websites van AI-bedrijven niet met programma’s: we gebruiken alleen de kanalen die ze daarvoor bieden. De enige uitzondering zijn de helpcentra van Google, omdat hun voorwaarden dat toestaan.",
+          "ahora": "We doorzoeken de websites van AI-bedrijven niet met programma’s: we gebruiken alleen de kanalen die ze daarvoor bieden. De enige uitzondering zijn de helpcentra van Google, omdat hun voorwaarden dat toestaan.",
+          "motivo": "«crawlen» es anglicismo innecesario"
+        },
+        {
+          "antes": "Tot nu toe antwoordde de AI als je iets vroeg. Nu <1>werkt hij ook terwijl jij iets anders doet</1>: hij onderzoekt een half uur achter elkaar, stuurt je elke ochtend een samenvatting of maakt een heel werkstuk. Hier ver",
+          "ahora": "Tot nu toe antwoordde de AI als je iets vroeg. Nu <1>werkt hij ook terwijl jij iets anders doet</1>: hij onderzoekt een half uur achter elkaar, stuurt je elke ochtend een samenvatting of maakt een heel verslag. Hier vert",
+          "motivo": "«een heel werkstuk» añade matiz escolar; «waar de rem zit» es literal"
+        },
+        {
+          "antes": "Drie manieren waarop de AI zelf werkt",
+          "ahora": "Drie manieren waarop de AI zelf aan de slag gaat",
+          "motivo": "«waarop de AI zelf werkt» suena literal; mejor «zelf aan de slag gaat»"
+        },
+        {
+          "antes": "In het Engels “deep research”. Je stelt een moeilijke vraag en de AI leest {n1} tot {n2} minuten lang tientallen websites. Uiteindelijk krijg je een rapport met de bronnen gelinkt.",
+          "ahora": "In het Engels “deep research”. Je stelt een moeilijke vraag en de AI is {n1} tot {n2} minuten bezig met het lezen van tientallen websites. Uiteindelijk krijg je een rapport met de bronnen erbij gelinkt.",
+          "motivo": "«gelinkt» es anglicismo; «leest … minuten lang» es literal"
+        },
+        {
+          "antes": "Je geeft een opdracht met datum en tijd: “elke maandag om {n1} uur, vat de nieuwtjes uit mijn buurt voor me samen”. De AI doet het zelf en waarschuwt je op je mobiel of per e-mail.",
+          "ahora": "Je geeft een opdracht met datum en tijd: “elke maandag om {n1} uur, vat de nieuwtjes uit mijn buurt voor me samen”. De AI doet het zelf en laat het je weten op je mobiel of per e-mail.",
+          "motivo": "«waarschuwt je» suena a alarma; mejor «laat het je weten»"
+        },
+        {
+          "antes": "Ja: Vibe Work is hun agent voor lange taken met meerdere stappen met je apps en tools, op de web, de mobiel of de desktopapp.",
+          "ahora": "Ja: Vibe Work is hun agent voor lange taken met meerdere stappen met je apps en tools, op het web, op je mobiel of in de desktopapp.",
+          "motivo": "«de web» y «de mobiel» incorrectos"
+        },
+        {
+          "antes": "<1>Het goede nieuws:</1> ze gebruiken allemaal een vergelijkbaar formaat, een map met een bestand dat <2>SKILL.md</2> heet. Daarom kun je een skill die je voor de ene AI maakt, uploaden naar een andere die dat bestand ac",
+          "ahora": "<1>Het goede nieuws:</1> ze gebruiken allemaal een vergelijkbaar formaat, een map met een bestand dat <2>SKILL.md</2> heet. Daarom kun je een skill die je voor de ene AI maakt, uploaden naar een andere die dat bestand ac",
+          "motivo": "«De details van elk» concuerda mal; debe ser «van elke AI»"
+        },
+        {
+          "antes": "De kok van huis",
+          "ahora": "De kok in huis",
+          "motivo": "«De kok van huis» no es natural; mejor «De kok in huis»"
+        },
+        {
+          "antes": "Beschrijf het in de chat, upload een document zodat Kimi het eruit haalt, of typ “/skill-creator”. Om ze te gebruiken typ je “/” en kies je ze; Kimi gebruikt ze ook zelf als het past.",
+          "ahora": "Beschrijf de skill in de chat, upload een document zodat Kimi hem eruit haalt, of typ “/skill-creator”. Om ze te gebruiken typ je “/” en kies je ze; Kimi gebruikt ze ook zelf als het past.",
+          "motivo": "«het» y «ze» no concuerdan con «skill» (de skill)"
+        },
+        {
+          "antes": "De skills die je uploadt zijn alleen van jou. Installeer alleen skills van betrouwbare bronnen: een skill met kwade bedoelingen kan ervoor zorgen dat de AI dingen doet die je niet wilt of je gegevens eruit haalt. Je moet",
+          "ahora": "De skills die je uploadt zijn alleen van jou. Installeer alleen skills van betrouwbare bronnen: een skill met kwade bedoelingen kan ervoor zorgen dat de AI dingen doet die je niet wilt of je gegevens buitmaakt. Je moet d",
+          "motivo": "«eruit haalt» es literal; falta concordancia con «skills»"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Saltar al contenido",
+          "ahora": "Naar de inhoud",
+          "propuesta": "Naar de inhoud springen",
+          "motivo": "«Naar de inhoud» no es la fórmula habitual; falta el verbo"
+        },
+        {
+          "es": "¿Qué IA uso?",
+          "ahora": "Welke AI?",
+          "propuesta": "Welke AI gebruik ik?",
+          "motivo": "Falta el verbo «gebruik ik» del original"
+        },
+        {
+          "es": "Novedades",
+          "ahora": "Nieuws",
+          "propuesta": "Nieuwtjes",
+          "motivo": "«Novedades» es «Nieuwtjes», no «Nieuws»"
+        },
+        {
+          "es": "Sin trampa ni cartón",
+          "ahora": "Zonder trucjes",
+          "propuesta": "Zonder trucjes of geheimzinnigheid",
+          "motivo": "«Zonder trucjes» no recoge «ni cartón»; suena a traducción incompleta"
+        },
+        {
+          "es": "Se comenta en la barra",
+          "ahora": "Aan de bar gehoord",
+          "propuesta": "In de kroeg gehoord",
+          "motivo": "«Aan de bar gehoord» no es natural; se dice «In de kroeg gehoord»"
+        },
+        {
+          "es": "Otro",
+          "ahora": "Overig",
+          "propuesta": "Nog een",
+          "motivo": "«Otro» aquí es «Nog een», no «Overig»"
+        },
+        {
+          "es": "La tapa del día",
+          "ahora": "Tapa van de dag",
+          "propuesta": "De tapa van de dag",
+          "motivo": "falta el artículo: «De tapa van de dag»"
+        },
+        {
+          "es": "¿Te apetece algo concreto?",
+          "ahora": "Trek in iets specifieks?",
+          "propuesta": "Heb je zin in iets specifieks?",
+          "motivo": "«Trek in iets specifieks?» no es natural; falta el verbo"
+        }
+      ],
+      "sin_sello": [],
+      "rechazadas": 201,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 1757,
+      "por_revisar": 1757,
+      "sellados": 1754,
+      "corregidos": 121,
+      "ejemplos": [
+        {
+          "antes": "Wyniki sprawdzane każdego rana",
+          "ahora": "Wyniki sprawdzane każdego ranka",
+          "motivo": "«każdego rana» es incorrecto; debe ser «każdego ranka»"
+        },
+        {
+          "antes": "Wersje w innych językach tłumaczymy z pomocą AI z hiszpańskiej. Program sprawdza, czy nie brakuje żadnego danych ani linku, a druga AI, która szuka tylko błędów, czyta każdy tekst.",
+          "ahora": "Wersje w innych językach tłumaczymy z pomocą AI z hiszpańskiej. Program sprawdza, czy nie brakuje żadnych danych ani linku, a druga AI, która szuka tylko błędów, czyta każdy tekst.",
+          "motivo": "«żadnego danych»: błąd zgody"
+        },
+        {
+          "antes": "GPTs, Gems i skills: jak stworzyć własnego asystenta AI",
+          "ahora": "GPTs, Gems i skills: jak stworzyć własnego asystenta AI na miarę",
+          "motivo": "falta «a medida» (na miarę)"
+        },
+        {
+          "antes": "Sprawdza twoje maile albo prace zawsze tak samo: literówki, za długie zdania i ton. Bez tłumaczenia tego za każdym razem.",
+          "ahora": "Sprawdza twoje maile albo prace zawsze tak samo: błędy, za długie zdania i ton. Bez tłumaczenia tego za każdym razem.",
+          "motivo": "«literówki» no es «faltas»; falta sujeto"
+        },
+        {
+          "antes": "<1>Poproś o pomoc samą AI.</1> W kilku możesz napisać coś w stylu „pomóż mi stworzyć skill, który…” i sama zadaje pytania, żeby go złożyć.",
+          "ahora": "<1>Poproś o pomoc samą AI.</1> W kilku z nich możesz napisać coś w stylu „pomóż mi stworzyć skill, który…” i AI zadaje pytania, żeby go złożyć.",
+          "motivo": "«W kilku» sin sustantivo; «sama» ambiguo"
+        },
+        {
+          "antes": "Skills, które wgrywasz, są tylko twoje. Instaluj tylko skille ze sprawdzonych źródeł: skill z złymi zamiarami może sprawić, że AI zrobi rzeczy, których nie chcesz, albo wyciągnie twoje dane. Trzeba mieć włączoną opcję ur",
+          "ahora": "Skills, które wgrywasz, są tylko twoje. Instaluj tylko skille ze sprawdzonych źródeł: skill ze złymi zamiarami może sprawić, że AI zrobi rzeczy, których nie chcesz, albo wyciągnie twoje dane. Trzeba mieć włączoną opcję u",
+          "motivo": "«z złymi» → «ze złymi»; concordancia de «skill» (femenino en polaco: «ta skill»)."
+        },
+        {
+          "antes": "Na kontach osobistych Gems przeszły w tryb „tylko do odczytu” {d1} i znikają {d2}. Same zamieniają się w skills, ale duże pliki i pliki niektórych typów nie przechodzą: pobierz je wcześniej. Potrzebne jest osobiste konto",
+          "ahora": "Na kontach osobistych Gems przeszły w tryb „tylko do odczytu” {d1} i znikają {d2}. Same zamieniają się w skills, ale duże pliki i pliki niektórych typów nie przechodzą: pobierz je wcześniej. Potrzebne jest osobiste konto",
+          "motivo": "«ukończone {n1} lat» suena raro; mejor «skończone {n1} lat» o «co najmniej {n1} lat»."
+        },
+        {
+          "antes": "<1>Czasem używa się sama.</1> Niektóre AI wybierają skilla, nawet o to nie prosisz. Jeśli nie chcesz, wyłącz go.",
+          "ahora": "<1>Czasem używa się sama.</1> Niektóre AI wybierają skilla, nawet jeśli o to nie prosisz. Jeśli nie chcesz, wyłącz go.",
+          "motivo": "«nawet o to nie prosisz» falta «jeśli»; «wybierają skilla» debe concordar con «AI» femenino"
+        },
+        {
+          "antes": "<1>Zmieniają się bardzo szybko</1>: nazwy, menu i to, kto je ma. Dlatego zawsze linkujemy oficjalną pomoc.",
+          "ahora": "<1>Zmieniają się bardzo szybko</1>: nazwy, menu i to, kto je ma. Dlatego zawsze dajemy link do oficjalnej pomocy.",
+          "motivo": "«linkujemy» es anglicismo; mejor «podlinkowujemy» o «dajemy link»"
+        },
+        {
+          "antes": "Nazwy w menu mogą się różnić w zależności od języka i wersji aplikacji. Dlatego zawsze linkujemy oficjalną pomoc. Wszystko sprawdzone {d1}.",
+          "ahora": "Nazwy w menu mogą się różnić w zależności od języka i wersji aplikacji. Dlatego zawsze dajemy link do oficjalnej pomocy. Wszystko sprawdzone {d1}.",
+          "motivo": "«linkujemy» es anglicismo; mejor «dajemy link»"
+        },
+        {
+          "antes": "Kto my",
+          "ahora": "Kim jesteśmy",
+          "motivo": "«Kto my» no es natural; el original es un rótulo de sección"
+        },
+        {
+          "antes": "<1>Automatyczny recenzent zatrzymuje to, jeśli coś nie gra.</1> Przed publikacją inny program jeszcze raz sprawdza oficjalne źródło (jeśli ogłoszenia już nie ma, tekst nie idzie do publikacji), odrzuca powtórzone nowości",
+          "ahora": "<1>Automatyczny kontroler wstrzymuje publikację, jeśli coś nie gra.</1> Przed publikacją inny program jeszcze raz sprawdza oficjalne źródło (jeśli ogłoszenia już nie ma, tekst nie idzie do publikacji), odrzuca powtórzone",
+          "motivo": "«recenzent» no encaja; «zatrzymuje to» es poco natural"
+        },
+        {
+          "antes": "<1>Sprawdzamy to codziennie.</1> Ostatni program każdego ranka sprawdza, czy wszystko poszło dobrze, i daje znać, jeśli coś zostało niedokończone. Poza tym raz w miesiącu przeglądamy to, czego nie da się sprawdzić samemu",
+          "ahora": "<1>Pilnujemy tego codziennie.</1> Ostatni program każdego ranka sprawdza, czy wszystko poszło dobrze, i daje znać, jeśli coś zostało niedokończone. Poza tym raz w miesiącu przeglądamy to, czego nie da się sprawdzić samem",
+          "motivo": "«Sprawdzamy to codziennie» cambia el sujeto del original (un programa)"
+        },
+        {
+          "antes": "To nie to samo, co pokazać AI coś, a pozwolić jej coś zrobić. Każdy szczebel daje jej więcej władzy, a także więcej pola do pomyłki:",
+          "ahora": "Pokazać AI coś to nie to samo, co pozwolić jej coś zrobić. Każdy szczebel daje jej więcej władzy, a także więcej pola do pomyłki:",
+          "motivo": "«To nie to samo, co» cambia el sentido: el original contrapone enseñar y dejar hacer"
+        },
+        {
+          "antes": "<1>Za krótko.</1> „Zrób mi CV” daje CV nikogo. Opowiedz o swoim doświadczeniu i o jaką pracę chodzi.",
+          "ahora": "<1>Za krótko.</1> „Zrób mi CV” daje CV nie wiadomo kogo. Opowiedz o swoim doświadczeniu i o jaką pracę chodzi.",
+          "motivo": "«CV nikogo» suena literal; falta verbo"
+        },
+        {
+          "antes": "Swojego numeru PESEL, paszportu ani żadnego numeru dokumentu.",
+          "ahora": "Swojego numeru dokumentu, paszportu ani żadnego innego numeru dokumentu.",
+          "motivo": "cambia DNI por PESEL; añade dato"
+        },
+        {
+          "antes": "Różnica widać",
+          "ahora": "Różnicę widać",
+          "motivo": "Concordancia: «różnica» es femenino"
+        },
+        {
+          "antes": "<1>Po</1>Mam {n1} lat i w poniedziałek mam egzamin z fotosyntezy. Wyjaśnij mi ją prostymi słowami i z przykładem z życia. Potem zadaj mi {n2} pytań testowych, po jednym na raz, i poprawiaj każdą odpowiedź.",
+          "ahora": "<1>Po</1>Mam {n1} lat i w poniedziałek mam egzamin z fotosyntezy. Wyjaśnij mi ją prostymi słowami i podaj przykład z życia. Potem zadaj mi {n2} pytań testowych, po jednym na raz, i popraw każdą odpowiedź.",
+          "motivo": "«z przykładem» suena literal; «poprawiaj» mejor como «popraw»"
+        },
+        {
+          "antes": "<1>Po</1>Jesteśmy dwoje dorosłych i dziecko w wieku {n1} lat. Chcemy spędzić weekend mniej niż {n2} godziny jazdy samochodem od domu (mieszkamy w [twoje miasto]), w grudniu, z trochę natury i bez dużych wydatków. Daj {n3",
+          "ahora": "<1>Po</1>Jesteśmy dwoje dorosłych i dziecko w wieku {n1} lat. Chcemy spędzić weekend w odległości mniejszej niż {n2} godziny jazdy samochodem od domu (mieszkamy w [twoje miasto]), w grudniu, z odrobiną natury i bez dużyc",
+          "motivo": "«z trochę natury» no es natural; «mniej niż 2 godziny» debe concordar"
+        },
+        {
+          "antes": "Nazwy menu zmieniają się w zależności od języka, kraju i wersji. Dlatego zawsze linkujemy oficjalną pomoc. Wszystko sprawdzone {d1}.",
+          "ahora": "Nazwy menu zmieniają się w zależności od języka, kraju i wersji. Dlatego zawsze podajemy link do oficjalnej pomocy. Wszystko sprawdzone {d1}.",
+          "motivo": "«menu» sin declinar y «linkujemy» calco"
+        },
+        {
+          "antes": "Oficjalne rozszerzenie do Chrome, które instaluje się z samej aplikacji (Plugins → Chrome). Jej przeglądarka Atlas została wycofana: OpenAI uznało ją za zakończoną {d1}.",
+          "ahora": "Oficjalne rozszerzenie do Chrome, które instaluje się z samej aplikacji (Plugins → Chrome). Jej przeglądarka Atlas została wycofana: OpenAI zakończyło jej działanie {d1}.",
+          "motivo": "«uznało ją za zakończoną» no suena natural"
+        },
+        {
+          "antes": "Do zadania albo przejmij kontrolę, kiedy chcesz. W „Ustawienia → Computer use” usuwasz aplikacje, które zostawiłeś w „Zezwalaj zawsze”. Na Macu dodatkowo: Ustawienia systemowe → Prywatność i bezpieczeństwo → usuń „Nagryw",
+          "ahora": "Zatrzymaj zadanie albo przejmij kontrolę, kiedy chcesz. W „Ustawienia → Computer use” usuwasz aplikacje, które zostawiłeś w „Zezwalaj zawsze”. Na Macu dodatkowo: Ustawienia systemowe → Prywatność i bezpieczeństwo → usuń ",
+          "motivo": "«Do zadania» calco de «Para la tarea»"
+        },
+        {
+          "antes": "Już wiesz <1>jakiej AI użyć</1>. Tutaj nauczysz się, jak o to poprosić i wycisnąć z niej wszystko. Krótkie lekcje, z przykładami i bez dziwnych słów.",
+          "ahora": "Już wiesz <1>jakiej AI użyć</1>. Tutaj nauczysz się, jak ją o to poprosić i wycisnąć z niej wszystko. Krótkie lekcje, z przykładami i bez dziwnych słów.",
+          "motivo": "«jak o to poprosić» nie ma jasnego odniesienia"
+        },
+        {
+          "antes": "<1>Do zadań:</1> wszystkie te, które klikają, mają przycisk zatrzymania albo „przejęcia kontroli”. Używaj go bez obaw.",
+          "ahora": "<1>Zatrzymanie zadania:</1> wszystkie te, które klikają, mają przycisk zatrzymania albo „przejęcia kontroli”. Używaj go bez obaw.",
+          "motivo": "«Do zadań» zmienia sens («Para la tarea» = zatrzymanie zadania)"
+        },
+        {
+          "antes": "O mnie:\n- Nazywam się [imię] i mieszkam w [miasto / kraj].\n- Pracuję jako [zawód] / studiuję [co].\n- Używam AI głównie do [do czego].\n\nJak chcę odpowiedzi:\n- Po polsku, prosto, bez słów technicznych.\n- Krótko i do rzeczy",
+          "ahora": "O mnie:\n- Nazywam się [imię] i mieszkam w [miasto / kraj].\n- Pracuję jako [zawód] / studiuję [co].\n- Używam AI głównie do [do czego].\n\nJak chcę odpowiedzi:\n- Po polsku, prosto, bez słów technicznych.\n- Krótko i do rzeczy",
+          "motivo": "«pewna» marca género de la IA; mejor forma neutra"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [
+        {
+          "es": "Aprende a escribir un buen prompt para ChatGPT, Gemini, Claude o cualquier IA: las {n1} piezas, una plantilla para copia",
+          "tr": "Naucz się pisać dobry prompt do ChatGPT, Gemini, Claude czy dowolnej AI: {n1} elementów, szablon do skopiowania, przykła"
+        },
+        {
+          "es": "Las {n1} piezas de un buen prompt",
+          "tr": "{n1} elementów dobrego promptu"
+        },
+        {
+          "es": "Ver las {n1} tareas",
+          "tr": "Zobacz {n1} zadań"
+        }
+      ],
+      "rechazadas": 164,
+      "quedan": 3
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 449,
+    "entrada": 642841,
+    "salida": 65183
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.136,
   "avisos": []
 }

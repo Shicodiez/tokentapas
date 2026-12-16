@@ -1,50 +1,158 @@
 {
-  "fecha": "2026-12-16T11:23",
+  "fecha": "2026-12-16T12:03",
   "fecha_dia": "2026-12-16",
-  "estado": "ok",
-  "resumen": "0 textos traducidos en 7 idiomas; quedan 0.",
-  "segundos": 8,
+  "estado": "ojo",
+  "resumen": "4179 textos traducidos en 9 idiomas; quedan 16.",
+  "segundos": 172,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 1,
+      "rechazadas": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "faltaban": 2094,
+      "hechas": 2092,
+      "corregidas": 13,
+      "rechazadas": [
+        {
+          "es": "Ahora mismo TokenTapas no tiene enlaces de afiliado ni publicidad. Si algún día los tiene, los enlaces de afiliado se ma",
+          "fallo": "quedan palabras en español: los"
+        },
+        {
+          "es": "Esta novedad se suma a la línea de Gemini de conectar más aplicaciones para que le pases tus tareas, anunciada el {n1} d",
+          "fallo": "las marcas <1>, {n1}… no coinciden con el original, o hay un < o > de más"
+        }
+      ],
+      "quedan": 2
+    },
+    "pl": {
+      "nombre": "Polski",
+      "faltaban": 2094,
+      "hechas": 2080,
+      "corregidas": 5,
+      "rechazadas": [
+        {
+          "es": "Las tareas que se activan con un correo de Gmail, un mensaje de Slack o algo de GitHub van con Work.",
+          "fallo": "los nombres no coinciden con el original: falta GitHub, Gmail, Slack"
+        },
+        {
+          "es": "gemini.google.com → «Personalizar» (o «Más») en la barra lateral → «Conectores» → «Añadir» junto a la app. O simplemente",
+          "fallo": "los nombres no coinciden con el original: falta Gmail"
+        },
+        {
+          "es": "Gmail, Docs, Drive, Calendar, Tasks y Keep (todo con la app «Google Workspace»), además de YouTube Music, Google Home, S",
+          "fallo": "los nombres no coinciden con el original: falta Android"
+        },
+        {
+          "es": "Para usar Gmail hay que tener activadas las «funciones inteligentes» en los ajustes de Gmail. Gemini puede equivocarse o",
+          "fallo": "los nombres no coinciden con el original: falta Gmail"
+        },
+        {
+          "es": "Sí: documentos, hojas, código, imágenes, audio y vídeo. Hasta {n1} MB por archivo; en la web, unos {n2} a la vez; en And",
+          "fallo": "los nombres no coinciden con el original: falta Android"
+        },
+        {
+          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
+          "fallo": "quedan palabras en español: del"
+        },
+        {
+          "es": "Para usar Gemini Live, abre la app de Gemini en tu móvil o tableta Android y toca el botón Live en la parte inferior, o ",
+          "fallo": "los nombres no coinciden con el original: falta Android"
+        },
+        {
+          "es": "Tengo este error en Python: [pega aquí el error completo]. Este es el código: [pega el código]. Explícame qué falla y da",
+          "fallo": "los nombres no coinciden con el original: falta Python"
+        },
+        {
+          "es": "Copia el fragmento que te sirva y pégalo en tu proyecto, adaptándolo a tu lenguaje si no usas Python.",
+          "fallo": "los nombres no coinciden con el original: falta Python"
+        },
+        {
+          "es": "Los ejemplos vienen en Python; si usas otro lenguaje, tendrás que adaptar el código.",
+          "fallo": "los nombres no coinciden con el original: falta Python"
+        },
+        {
+          "es": "Los ejemplos están sobre todo en Python, aunque las ideas valen para cualquier lenguaje que hable con la API.",
+          "fallo": "los nombres no coinciden con el original: falta Python"
+        },
+        {
+          "es": "Abre la app de Gemini en tu móvil o tableta Android.",
+          "fallo": "los nombres no coinciden con el original: falta Android"
+        },
+        {
+          "es": "Necesitas un móvil o tableta Android con la app de Gemini o Gemini como asistente del móvil.",
+          "fallo": "los nombres no coinciden con el original: falta Android"
+        },
+        {
+          "es": "La interfaz gráfica requiere Python {n1} o superior.",
+          "fallo": "los nombres no coinciden con el original: falta Python"
+        }
+      ],
+      "quedan": 14
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 434,
+    "entrada": 851743,
+    "salida": 259812
   },
-  "avisos": []
+  "gasto_dolares": 0.284,
+  "avisos": [
+    "Polski: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1029 (line 1 column 1030)",
+    "Nederlands: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2628 (line 1 column 2629)",
+    "Polski: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2466 (line 1 column 2467)"
+  ]
 }
