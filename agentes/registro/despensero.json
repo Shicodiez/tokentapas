@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-15T06:40:41.284Z",
-  "fecha_dia": "2026-12-15",
+  "fecha": "2026-12-16T06:40:46.970Z",
+  "fecha_dia": "2026-12-16",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 3,
@@ -24,8 +24,8 @@
       "pagina_url": "https://leonardo.ai",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "Midjourney",
@@ -34,8 +34,8 @@
       "pagina_url": "https://www.midjourney.com",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "Luma Dream Machine",
@@ -98,20 +98,20 @@
       "motivo": null
     },
     {
-      "nombre": "Local Bakery",
-      "titulo": "Local Bakery",
-      "url": "https://localbakery.co/",
-      "pagina_url": "https://localbakery.co/",
-      "tema": "video",
+      "nombre": "Opsh",
+      "titulo": "Opsh",
+      "url": "https://opsh.dev/",
+      "pagina_url": "https://opsh.dev/",
+      "tema": "programacion",
       "tipo": "rellenar",
       "ok": false,
       "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
-      "nombre": "Turaen",
-      "titulo": "Turaen",
-      "url": "https://turaen.com/",
-      "pagina_url": "https://turaen.com/",
+      "nombre": "GoModel",
+      "titulo": "GoModel",
+      "url": "https://gomodel.enterpilot.io/",
+      "pagina_url": "https://gomodel.enterpilot.io/",
       "tema": "programacion",
       "tipo": "rellenar",
       "ok": false,
@@ -122,37 +122,10 @@
   "bajas": [],
   "cambios": [
     {
-      "dominio": "leonardo.ai",
-      "nombre": "Leonardo.Ai",
-      "nombre_antes": "Leonardo.Ai",
-      "cambio_nombre": null,
-      "antes": "Imágenes y diseños con muchos estilos para elegir.",
-      "despues": "Imágenes y diseños con muchos estilos para elegir.",
-      "fuente": "https://leonardo.ai",
-      "wikidata": "Q124157014"
-    },
-    {
-      "dominio": "midjourney.com",
-      "nombre": "Midjourney",
-      "nombre_antes": "Midjourney",
-      "cambio_nombre": null,
-      "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "despues": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "fuente": "https://www.midjourney.com",
-      "wikidata": "Q113070628"
-    },
-    {
       "dominio": "lumalabs.ai",
-      "nombre": "Luma",
+      "nombre": "Luma Dream Machine",
       "nombre_antes": "Luma Dream Machine",
-      "cambio_nombre": {
-        "de": "Luma Dream Machine",
-        "a": "Luma",
-        "fechas": [
-          "2026-12-14",
-          "2026-12-15"
-        ]
-      },
+      "cambio_nombre": null,
       "antes": "Convierte una frase o una foto en un vídeo corto.",
       "despues": "Convierte una frase o una foto en un vídeo corto.",
       "fuente": "https://lumalabs.ai",
@@ -190,16 +163,9 @@
     },
     {
       "dominio": "deepl.com",
-      "nombre": "DeepL Traductor",
+      "nombre": "DeepL",
       "nombre_antes": "DeepL",
-      "cambio_nombre": {
-        "de": "DeepL",
-        "a": "DeepL Traductor",
-        "fechas": [
-          "2026-12-14",
-          "2026-12-15"
-        ]
-      },
+      "cambio_nombre": null,
       "antes": "Traductor muy fino para textos y documentos.",
       "despues": "Traductor muy fino para textos y documentos.",
       "fuente": "https://www.deepl.com",
@@ -320,15 +286,17 @@
     }
   ],
   "avisos": [
-    "Local Bakery no está en Wikidata: la revisa Claude a mano.",
-    "Turaen no está en Wikidata: la revisa Claude a mano."
+    "Leonardo.Ai: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Midjourney: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Opsh no está en Wikidata: la revisa Claude a mano.",
+    "GoModel no está en Wikidata: la revisa Claude a mano."
   ],
   "propuesta": {
     "escrita": true,
     "archivo": "agentes/borradores/tematicas.json",
     "motivo": null
   },
-  "resumen": "Ha dejado 8 herramientas revisadas en Wikidata, 8 cambios. 2 avisos.",
+  "resumen": "Ha dejado 6 herramientas revisadas en Wikidata, 6 cambios. 4 avisos.",
   "estado": "ok",
-  "duracion_seg": 11
+  "duracion_seg": 29
 }
