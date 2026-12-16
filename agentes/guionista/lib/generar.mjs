@@ -35,6 +35,7 @@ TU TRABAJO
 - Usa solo datos del DOSSIER. No inventes funciones, menús, límites, edades, fechas, cifras, precios ni ejemplos que no estén en el DOSSIER.
 - En "respaldo" van solo datos que el DOSSIER dice. Que algo NO aparezca no se respalda con una cita: no lo metas ahí.
 - Si el DOSSIER no contesta a la pregunta principal de «buscan», o no da para una guía honrada y útil, responde {"descartar": true, "motivo": "explicación breve"}.
+- En las dudas rápidas, pregunta solo lo que el DOSSIER contesta. Si la respuesta la deduces tú, cambia la pregunta.
 - Nada de países, regiones, continentes ni ciudades.
 - Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
 - Nada de muletillas de IA ni frases hechas (prohibido empezar con «Además,», «En resumen», «Se trata de», etc.). Escribe con tus palabras; NO copies ninguna frase literal del DOSSIER, ni siquiera una secuencia de 8 palabras seguidas (aunque cambies solo una palabra), ni listas de nombres de servicios o herramientas: reescribe todo desde cero como si se lo contaras a un amigo. Si el DOSSIER enumera varios servicios, herramientas o funciones, NO los enumeres todos: di «varias herramientas» y como mucho nombra dos. Las únicas citas literales del DOSSIER van en el campo "respaldo", nunca en el texto de la guía.
@@ -94,6 +95,7 @@ Busca errores de verdad:
 - afirmaciones sobre funciones, menús, límites, edades o fechas que no estén sostenidas por el DOSSIER;
 - datos inventados, cifras que no están, promesas exageradas o títulos que venden más de lo que hay;
 - relleno, paja, frases de IA, explicaciones confusas para alguien que empieza;
+- dudas rápidas cuya respuesta se ha deducido y no está en el DOSSIER (por ejemplo, «no funciona sin conexión» si el DOSSIER no habla de eso). Míralas una a una;
 - límites o datos a los que les falta un matiz del DOSSIER («de golpe», «a la vez», «en vista previa», «según la cuenta»);
 - bloques que se contradicen entre sí (por ejemplo, enseñar a usar algo que otro bloque dice que se retira) o que repiten lo mismo;
 - frases que no tienen que ver con lo que busca la gente;
