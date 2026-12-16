@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-16T12:21",
+  "fecha": "2026-12-16T13:36",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "1 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 9,
+  "resumen": "253 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 34,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 2091,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2095,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,20 +18,33 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 2091,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2095,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "As IAs que os apps mais usam por dentro",
+          "propuesta": "As que os apps mais usam por dentro",
+          "motivo": "«As IAs» sobra; el original no dice «las IAs»"
+        },
+        {
+          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
+          "ahora": "Muitos apps funcionam com uma IA de outra empresa. Estas são as que mais trabalharam na última semana no OpenRouter, uma plataforma por onde passam muitos desses apps. Isso não mede qual é a melhor nem qual as pessoas mais usam. Juntamos as versões de um mesmo modelo.",
+          "propuesta": "Muitas apps funcionam com uma IA de outra empresa. Estas são as que mais trabalharam na última semana no OpenRouter, uma plataforma por onde passam muitas dessas apps. Isso não mede qual é a melhor nem qual as pessoas mais usam. Juntamos as versões de um mesmo modelo.",
+          "motivo": "«Muitos apps» y «muitos desses apps»: en portugués de Brasil, «apps» es femenino"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -40,75 +53,261 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "Diese KIs stecken am häufigsten in Apps",
+          "propuesta": "Diese stecken am häufigsten in Apps",
+          "motivo": "«Diese KIs» no es natural; el original dice «las que más usan las apps por dentro»"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
+          "ahora": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten angepasst von TokenTapas. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Nicht auf der Karte“ markierten sind nicht von unseren {n2}: Sie liegen auf dem Niveau der besten oder davor im selben Ranking; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine bestimmte Sache gedacht sind, findest du unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
+          "propuesta": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten angepasst von TokenTapas. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Nicht auf der Speisekarte“ markierten sind nicht von unseren {n2}: Sie liegen auf dem Niveau der besten oder davor im selben Ranking; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine bestimmte Sache gedacht sind, findest du unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
+          "motivo": "«Nicht auf der Karte» calca «Fuera de la carta»; en alemán no se entiende así"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
+          "ahora": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten von TokenTapas angepasst. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Außerhalb der Karte“ markierten gehören nicht zu unseren {n2}: Es sind speziellere Werkzeuge, die im selben Ranking an einigen von ihnen vorbeiziehen; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine Sache gedacht sind, unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
+          "propuesta": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten angepasst von TokenTapas. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Nicht auf der Speisekarte“ markierten gehören nicht zu unseren {n2}: Es sind speziellere Werkzeuge, die im selben Ranking an einigen von ihnen vorbeiziehen; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine Sache gedacht sind, unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
+          "motivo": "«Außerhalb der Karte» calca «Fuera de la carta»; en alemán no se entiende así"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "Le IA più usate dentro le app",
+          "propuesta": "Le più usate dalle app al loro interno",
+          "motivo": "«Le IA» incorrecto; además «dentro le app» suena literal"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
+          "ahora": "Il numero piccolo è il posto del suo miglior modello nella classifica pubblica di <1/> (CC BY {n1}). Dati adattati da TokenTapas. Occhio: LMArena di solito valuta la versione di ogni modello che “pensa” di più. Nel quotidiano, la risposta che ti dà l'app può restare un po' sotto. Ogni nome apre il sito ufficiale di quell'IA. Quelle segnate “Fuori menu” non sono delle nostre {n2}: sono al livello della migliore o davanti nella stessa classifica; se non hanno link è perché non abbiamo ancora controllato il loro sito ufficiale. Altri strumenti pensati solo per ogni cosa in <2>Per tema</2>.<3>Fonti e licenze</3>",
+          "propuesta": "Il numero piccolo è il posto del suo miglior modello nella classifica pubblica di <1/> (CC BY {n1}). Dati adattati da TokenTapas. Occhio: LMArena di solito valuta la versione di ogni modello che “pensa” di più. Nel quotidiano, la risposta che ti dà l'app può restare un po' sotto. Ogni nome apre il sito ufficiale di quell'IA. Quelle segnate “Fuori dalla carta” non sono delle nostre {n2}: sono al livello della migliore o davanti nella stessa classifica; se non hanno link è perché non abbiamo ancora controllato il loro sito ufficiale. Altri strumenti pensati solo per ogni cosa in <2>Per tematica</2>.<3>Fonti e licenze</3>",
+          "motivo": "«Fuori menu» no es la expresión de la web; «Per tema» no sigue la indicación"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
+          "ahora": "Kami beri tahu AI mana yang paling cocok untuk <1>setiap keperluan</1>",
+          "propuesta": "Kami beri tahu AI mana yang paling cocok untuk <1>segala hal</1>",
+          "motivo": "«setiap keperluan» suena literal; mejor «segala hal»"
+        },
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "AI yang paling banyak dipakai di balik aplikasi",
+          "propuesta": "Yang paling banyak dipakai di balik aplikasi",
+          "motivo": "«AI yang» no concuerda con el original plural «Las que»"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
+          "ahora": "<1>Hangi iş</1> için hangi yapay zekânın daha iyi olduğunu söylüyoruz",
+          "propuesta": "Hangi yapay zekânın <1>her iş</1> için daha iyi olduğunu söylüyoruz",
+          "motivo": "El enlace debe envolver «cada cosa», no «Hangi iş»"
+        },
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "Uygulamaların içinde en çok çalışan yapay zekâlar",
+          "propuesta": "Uygulamaların içinde en çok kullanılan yapay zekâlar",
+          "motivo": "«çalışan» no expresa «usan por dentro»"
+        },
+        {
+          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
+          "ahora": "Birçok uygulama, başka bir şirketin yapay zekâsıyla çalışır. Bunlar, bu uygulamaların çoğunun geçtiği OpenRouter platformunda son bir haftada en çok çalışanlar. Hangisinin en iyi olduğunu ya da insanların en çok hangisini kullandığını ölçmez. Aynı modelin sürümlerini bir arada sayıyoruz.",
+          "propuesta": "Birçok uygulama, başka bir şirketin yapay zekâsıyla çalışır. Bunlar, bu uygulamaların çoğunun geçtiği OpenRouter platformunda son bir haftada en çok kullanılanlar. Hangisinin en iyi olduğunu ya da insanların en çok hangisini kullandığını ölçmez. Aynı modelin sürümlerini bir arada sayıyoruz.",
+          "motivo": "«çalışanlar» suena a trabajar; el original dice «han trabajado»"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
+          "ahora": "Küçük numara, en iyi modelinin <1/> kamuya açık sıralamasındaki yeridir (CC BY {n1}). Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük hayatta uygulamanın sana verdiği yanıt biraz daha aşağıda kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Menüde yok” diye işaretlenenler bizim {n2} mezelerimizden değil: aynı sıralamada en iyisiyle aynı seviyede ya da onun önünde; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her işe özel daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
+          "propuesta": "Küçük sayı, en iyi modelinin <1/> kamuya açık sıralamasındaki yeridir (CC BY {n1}). Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük hayatta uygulamanın sana verdiği yanıt biraz daha aşağıda kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Menüde yok” diye işaretlenenler bizim {n2} mezemizden değil: aynı sıralamada en iyisiyle aynı seviyede ya da onun önünde; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her işe özel daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
+          "motivo": "«numara» en vez de «sayı»; «bizim {n2} mezelerimizden» no concuerda con el número"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}), <2/> (CC BY {n2}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA.<3>Fuentes y licencias</3>",
+          "ahora": "Küçük numara, en iyi modelinin <1/> (CC BY {n1}), <2/> (CC BY {n2}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar.<3>Kaynaklar ve lisanslar</3>",
+          "propuesta": "Küçük sayı, en iyi modelinin <1/> (CC BY {n1}), <2/> (CC BY {n2}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar.<3>Kaynaklar ve lisanslar</3>",
+          "motivo": "«numara» en vez de «sayı»"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
+          "ahora": "Küçük numara, en iyi modelinin <1/> (CC BY {n1}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Kart dışı” diye işaretlenenler bizim {n2} değil: aynı sıralamada bunlardan birini geçen daha özel araçlar; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her iş için düşünülmüş daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
+          "propuesta": "Küçük sayı, en iyi modelinin <1/> (CC BY {n1}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Kart dışı” diye işaretlenenler bizim {n2} mezemizden değil: aynı sıralamada bunlardan birini geçen daha özel araçlar; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her iş için düşünülmüş daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
+          "motivo": "«numara» en vez de «sayı»; «bizim {n2} değil» no concuerda con el número"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
+          "ahora": "Wij vertellen je welke AI <1>waarvoor</1> het beste is",
+          "propuesta": "Wij vertellen je welke AI het beste is <1>voor elk ding</1>",
+          "motivo": "«waarvoor» no reproduce «para cada cosa»"
+        },
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "De AI’s die apps onder de motorkap het meest gebruiken",
+          "propuesta": "De AI’s die apps het meest gebruiken",
+          "motivo": "«onder de motorkap» añade matiz no presente"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
+          "ahora": "Podpowiadamy, która AI <1>do czego</1> nadaje się najlepiej",
+          "propuesta": "Podpowiadamy, która AI najlepiej nadaje się do <1>każdej rzeczy</1>",
+          "motivo": "«do czego» cambia el sentido de «cada cosa»"
+        },
+        {
+          "es": "Escribir un correo",
+          "ahora": "Napisać maila",
+          "propuesta": "Napisać e-maila",
+          "motivo": "«maila» es anglicismo; mejor «e-maila» o «wiadomość»"
+        },
+        {
+          "es": "Estudiar",
+          "ahora": "Pouczyć się",
+          "propuesta": "Uczyć się",
+          "motivo": "«Pouczyć się» suena raro como opción"
+        },
+        {
+          "es": "Crear una imagen",
+          "ahora": "Stworzyć obraz",
+          "propuesta": "Wygenerować obraz",
+          "motivo": "«Stworzyć obraz» es literal; natural «Wygenerować obraz»"
+        },
+        {
+          "es": "Retocar una foto",
+          "ahora": "Poprawić zdjęcie",
+          "propuesta": "Retuszować zdjęcie",
+          "motivo": "«Poprawić zdjęcie» es aceptable, pero «Retuszować zdjęcie» es más natural"
+        },
+        {
+          "es": "Leer un PDF",
+          "ahora": "Przeczytać PDF",
+          "propuesta": "Przeczytać PDF-a",
+          "motivo": "Falta verbo natural: «Przeczytać PDF» suena telegráfico"
+        },
+        {
+          "es": "Traducir",
+          "ahora": "Przetłumaczyć tekst",
+          "propuesta": "Przetłumaczyć",
+          "motivo": "Añade «tekst», que no está en el original"
+        },
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "AI, z których aplikacje korzystają najczęściej",
+          "propuesta": "Te, z których aplikacje korzystają najczęściej",
+          "motivo": "«AI, z których» cambia el sujeto; el original habla de las que más usan las apps"
+        },
+        {
+          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
+          "ahora": "Wiele aplikacji działa dzięki AI innej firmy. Oto te, które w ostatnim tygodniu pracowały najwięcej w OpenRouter, platformie, przez którą przechodzi wiele takich aplikacji. To nie pokazuje, która jest najlepsza ani z której ludzie korzystają najczęściej. Wersje tego samego modelu liczymy razem.",
+          "propuesta": "Wiele aplikacji ma w środku AI innej firmy. Oto te, które w ostatnim tygodniu najwięcej pracują w OpenRouter, platformie, przez którą przechodzi wiele takich aplikacji. To nie pokazuje, która jest najlepsza ani z której ludzie korzystają najczęściej. Wersje tego samego modelu liczymy razem.",
+          "motivo": "«działa dzięki AI» no es «llevan dentro una IA»; y «pracowały» es pasado"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
+          "ahora": "Mała liczba to miejsce jej najlepszego modelu w publicznym rankingu <1/> (CC BY {n1}). Dane dostosowane przez TokenTapas. Uwaga: LMArena zwykle ocenia wersję każdego modelu, która najbardziej „myśli”. Na co dzień odpowiedź, którą da ci aplikacja, może być nieco niżej. Każda nazwa otwiera oficjalną stronę tej AI. Te oznaczone „Poza kartą” nie są z naszych {n2}: to bardziej wyspecjalizowane narzędzia, które wyprzedzają niektóre z nich w tym samym rankingu; jeśli nie mają linku, to znaczy, że jeszcze nie sprawdziliśmy ich oficjalnej strony. Więcej narzędzi pomyślanych tylko do każdej rzeczy w <2>Według tematu</2>.<3>Źródła i licencje</3>",
+          "propuesta": "Mała liczba to miejsce jej najlepszego modelu w publicznym rankingu <1/> (CC BY {n1}). Dane zaadaptowane przez TokenTapas. Uwaga: LMArena zwykle ocenia wersję każdego modelu, która najbardziej „myśli”. Na co dzień odpowiedź, którą da ci aplikacja, może wypaść nieco niżej. Każda nazwa otwiera oficjalną stronę tej AI. Te oznaczone „Poza kartą” nie są z naszych {n2}: to bardziej wyspecjalizowane narzędzia, które wyprzedzają niektóre z nich w tym samym rankingu; jeśli nie mają linku, to znaczy, że jeszcze nie sprawdziliśmy ich oficjalnej strony. Więcej narzędzi do konkretnych zadań w <2>Według tematu</2>.<3>Źródła i licencje</3>",
+          "motivo": "«Dane dostosowane» y «pomyślanych tylko do każdej rzeczy» son literales; además «może być nieco niżej»"
+        },
+        {
+          "es": "{d1} · Fácil · DeepSeek",
+          "ahora": "{d1} · Łatwe · DeepSeek",
+          "propuesta": "{d1} · Łatwy · DeepSeek",
+          "motivo": "«Łatwe» no concuerda con el sustantivo implícito (poziom); mejor «Łatwy»"
+        },
+        {
+          "es": "{d1} · Avanzado · Grok",
+          "ahora": "{d1} · Zaawansowane · Grok",
+          "propuesta": "{d1} · Zaawansowany · Grok",
+          "motivo": "«Zaawansowane» no concuerda; mejor «Zaawansowany»"
+        },
+        {
+          "es": "{d1} · Avanzado · Gemini",
+          "ahora": "{d1} · Zaawansowane · Gemini",
+          "propuesta": "{d1} · Zaawansowany · Gemini",
+          "motivo": "«Zaawansowane» no concuerda; mejor «Zaawansowany»"
+        },
+        {
+          "es": "{d1} · Fácil · Gemini",
+          "ahora": "{d1} · Łatwe · Gemini",
+          "propuesta": "{d1} · Łatwy · Gemini",
+          "motivo": "«Łatwe» no concuerda; mejor «Łatwy»"
+        },
+        {
+          "es": "{d1} · Fácil · Qwen",
+          "ahora": "{d1} · Łatwe · Qwen",
+          "propuesta": "{d1} · Łatwy · Qwen",
+          "motivo": "«Łatwe» no concuerda; mejor «Łatwy»"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 2128,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -117,21 +316,64 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 2128,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2132,
+      "por_revisar": 23,
+      "sellados": 23,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
+          "ahora": "Vi berättar vilken AI som är bäst <1>på vad</1>",
+          "propuesta": "Vi berättar vilken AI som är bäst <1>till vad</1>",
+          "motivo": "«på vad» suena literal; mejor «till vad»"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA.<2>Fuentes y licencias</2>",
+          "ahora": "Den lilla siffran är placeringen för deras bästa modell i den offentliga rankningen från <1/> (CC BY {n1}). Uppgifter anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n.<2>Källor och licenser</2>",
+          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen från <1/> (CC BY {n1}). Uppgifter anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n.<2>Källor och licenser</2>",
+          "motivo": "«deras» no concuerda con «siffran»; «webbplatsen» mejor que «webben»"
+        },
+        {
+          "es": "Las que más usan las apps por dentro",
+          "ahora": "De AI:er som appar använder mest under huven",
+          "propuesta": "De AI:er som apparna använder mest i bakgrunden",
+          "motivo": "«De AI:er» no concuerda con «som»; «under huven» es literal"
+        },
+        {
+          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
+          "ahora": "Många appar drivs av ett annat företags AI. De här har arbetat mest den senaste veckan på OpenRouter, en plattform som många av apparna går via. Det visar inte vilken som är bäst eller vilken folk använder mest. Vi räknar ihop versioner av samma modell.",
+          "propuesta": "Många appar har en AI från ett annat företag inuti. De här har arbetat mest den senaste veckan på OpenRouter, en plattform som många av apparna använder. Det visar inte vilken som är bäst eller vilken folk använder mest. Vi räknar ihop versioner av samma modell.",
+          "motivo": "«drivs av» cambia el sentido; «går via» suena raro"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
+          "ahora": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna en bit under. Varje namn öppnar den officiella webben för den AI:n. De som är märkta ”Utanför menyn” är inte bland våra {n2}: de ligger på nivå med den bästa eller före i samma rankning; om de saknar länk har vi ännu inte kontrollerat deras officiella webb. Fler verktyg gjorda bara för varje sak finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
+          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna en bit under. Varje namn öppnar den officiella webbplatsen för den AI:n. De som är märkta ”Utanför menyn” är inte bland våra {n2}: de ligger på nivå med den bästa eller före i samma rankning; om de saknar länk har vi ännu inte kontrollerat deras officiella webbplats. Fler verktyg gjorda för särskilda saker finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
+          "motivo": "«dess» no concuerda con «siffran»; «webben» y «varje sak» suenan literales"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}), <2/> (CC BY {n2}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA.<3>Fuentes y licencias</3>",
+          "ahora": "Den lilla siffran är platsen för deras bästa modell i den offentliga rankningen från <1/> (CC BY {n1}), <2/> (CC BY {n2}). Data anpassad av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webben för den AI:n.<3>Källor och licenser</3>",
+          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen från <1/> (CC BY {n1}), <2/> (CC BY {n2}). Data anpassad av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n.<3>Källor och licenser</3>",
+          "motivo": "«deras» no concuerda con «siffran»; «webben» mejor «webbplatsen»"
+        },
+        {
+          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
+          "ahora": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webben för den AI:n. De som är märkta ”Utanför menyn” är inte från våra {n2}: de är mer specialiserade verktyg som går om någon av dem i samma rankning; om de saknar länk har vi ännu inte kollat deras officiella webb. Fler verktyg gjorda bara för varje sak finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
+          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n. De som är märkta ”Utanför menyn” är inte från våra {n2}: de är mer specialiserade verktyg som går om någon av dem i samma rankning; om de saknar länk har vi ännu inte kollat deras officiella webbplats. Fler verktyg gjorda för särskilda saker finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
+          "motivo": "«dess» no concuerda con «siffran»; «varje sak» y «webben» suenan literales"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 1,
-    "entrada": 1021,
-    "salida": 6
+    "llamadas": 11,
+    "entrada": 29089,
+    "salida": 5080
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.007,
   "avisos": []
 }
