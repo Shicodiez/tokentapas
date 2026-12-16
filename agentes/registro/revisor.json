@@ -1,38 +1,28 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-15T05:13:54.328Z",
-  "fecha_dia": "2026-12-15",
+  "fecha": "2026-12-16T05:17:57.139Z",
+  "fecha_dia": "2026-12-16",
   "modo": "programado (tras el Redactor)",
   "revisados": [
     {
-      "archivo": "2026-12-15-chatgpt-ya-puede-ver-y-manejar-tu-mac-en-tiempo-real.md",
-      "titulo": "ChatGPT ya puede ver y manejar tu Mac en tiempo real",
-      "ia": "chatgpt",
-      "fuente": "https://openai.com/index/meet-skydive",
-      "estado": "aprobado",
-      "motivos": [],
-      "instrucciones": null,
-      "segunda_opinion": "acepta"
-    },
-    {
-      "archivo": "2026-12-15-gemini-live-se-convierte-en-un-agente-personal-que-actua.md",
-      "titulo": "Gemini Live se convierte en un agente personal que actúa por ti",
+      "archivo": "2026-12-16-google-flow-estrena-un-agente-creativo-que-convierte-ideas.md",
+      "titulo": "Google Flow estrena un agente creativo que convierte ideas en vídeos de varios planos",
       "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
       "estado": "aprobado",
       "motivos": [],
       "instrucciones": null,
       "segunda_opinion": "acepta"
     }
   ],
-  "aprobados": 2,
+  "aprobados": 1,
   "rechazados": 0,
-  "guias_revisadas": 3,
-  "guias_aprobadas": 3,
+  "guias_revisadas": 18,
+  "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "tematicas": {
-    "estado": "parcial",
+    "estado": "rechazado",
     "saltado": false,
     "motivos": [
       "leonardo.ai: falta la cita literal de qué hace la herramienta",
@@ -46,39 +36,34 @@
     ],
     "comprobacion": {
       "citas_comprobadas": 0,
-      "fichas_wikidata": 2,
+      "fichas_wikidata": 0,
       "aprobadas_sergio": 0,
       "altas": 0,
       "bajas": 0,
-      "cambios": 10,
+      "cambios": 8,
       "actualizaciones": 0,
       "max_altas_dia": 3,
-      "aprobadas": 2,
+      "aprobadas": 0,
       "rechazadas": 8
     },
     "aprobadas": {
       "altas": [],
       "bajas": [],
-      "cambios": [
-        "elevenlabs.io",
-        "otter.ai"
-      ],
+      "cambios": [],
       "actualizaciones": []
     },
     "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "rechazado",
+    "estado": "aprobado",
     "saltado": false,
-    "motivos": [
-      "segunda opinión: La traducción sustituye 'Istanbul' por '[ciudad]', eliminando un dato concreto del original y añadiendo una instrucción de personalización no presente."
-    ],
+    "motivos": [],
     "comprobacion": {
       "licencia": true,
       "original_en_csv": true,
       "sin_descarte": true,
       "sin_repetir": true,
-      "segunda_opinion": "rechaza",
+      "segunda_opinion": "acepta",
       "aporta": true
     }
   },
@@ -89,7 +74,7 @@
     "comprobacion": {
       "hilo": true,
       "mismo_titulo": true,
-      "repo": "ok",
+      "repo": null,
       "sin_repetir": true,
       "segunda_opinion": "acepta",
       "aporta": true
@@ -110,11 +95,11 @@
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 2,
+    "disponibles": 1,
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 3 aprobadas y 0 rechazadas. Por temática: parcial. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+  "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 10
+  "duracion_seg": 8
 }

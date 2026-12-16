@@ -736,60 +736,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-15T06:14",
-    "proxima": "2026-12-15T07:00",
-    "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 3 aprobadas y 0 rechazadas. Por temática: parcial. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+    "ultima": "2026-12-16T06:18",
+    "proxima": "2026-12-16T07:00",
+    "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Nano Banana 3: edición de imágenes más precisa y con fondos transparentes».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-09T06:12",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Nano Banana 3 llega a Google Pics con edición por capas».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-10T06:13",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado «Gemini agente: una caja para preguntar, trabajar y programar»: segunda opinión: Es un producto para cuentas de empresa y el texto no explica cómo acceder ni qué cambia de verdad: solo reformula el titular oficial. Un principiante se queda sin saber si puede usarlo.",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-10T06:13",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazada la propuesta de «Por temática»: busqueda[2]: la frase tiene que ser una sola frase; la puesta al día de napkin.ai no viene explicada en el detalle",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-10T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «Qué aprender para currar en remoto siendo de Económicas».",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
       {
         "fecha": "2026-12-10T06:13",
         "nivel": "info",
@@ -1038,6 +988,56 @@
         "tipo": "complementos",
         "confirmado": true,
         "fuente": "https://github.com/yeshimei/bz",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T06:17",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazada la propuesta de «Por temática»: leonardo.ai: falta la cita literal de qué hace la herramienta; midjourney.com: falta la cita literal de qué hace la herramienta",
+        "slug": null,
+        "tipo": "tematicas",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T06:18",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Google Flow estrena un agente creativo que convierte ideas en vídeos de varios planos».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T06:18",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «IA que intenta escapar de la caja».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T06:18",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «No Slop UI: una habilidad para que tu IA no te deje interfaces chapuceras».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50865101",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-16T06:18",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «opencodex».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/lidge-jun/opencodex",
         "cita": null
       }
     ]
