@@ -1,16 +1,21 @@
 {
-  "fecha": "2026-12-16T10:19",
+  "fecha": "2026-12-16T10:29",
   "fecha_dia": "2026-12-16",
-  "estado": "fallo",
-  "resumen": "0 textos traducidos en 4 idiomas; quedan 3.",
-  "segundos": 11,
+  "estado": "ojo",
+  "resumen": "0 textos traducidos en 7 idiomas; quedan 3.",
+  "segundos": 18,
   "idiomas": {
     "en": {
       "nombre": "English",
       "faltaban": 1,
       "hechas": 0,
       "corregidas": 0,
-      "rechazadas": [],
+      "rechazadas": [
+        {
+          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
+          "fallo": "la palabra «histórico» está escrita en español"
+        }
+      ],
       "quedan": 1
     },
     "pt": {
@@ -23,7 +28,12 @@
       "faltaban": 1,
       "hechas": 0,
       "corregidas": 0,
-      "rechazadas": [],
+      "rechazadas": [
+        {
+          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
+          "fallo": "quedan palabras en español: del"
+        }
+      ],
       "quedan": 1
     },
     "de": {
@@ -31,18 +41,34 @@
       "faltaban": 1,
       "hechas": 0,
       "corregidas": 0,
-      "rechazadas": [],
+      "rechazadas": [
+        {
+          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
+          "fallo": "quedan palabras en español: del"
+        }
+      ],
       "quedan": 1
+    },
+    "it": {
+      "nombre": "Italiano",
+      "faltaban": 0,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "faltaban": 0,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "faltaban": 0,
+      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 18,
+    "entrada": 17287,
+    "salida": 3055
   },
-  "avisos": [
-    "Deutsch: DeepSeek respondió 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c6f5eb0b-bb2a-4771-9ce0-01092362eba6)\",\"type\":\"insufficient_balance_error\",\"param",
-    "La IA no contesta: DeepSeek respondió 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c6f5eb0b-bb2a-4771-9ce0-01092362eba6)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_erro",
-    "Français: DeepSeek respondió 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 33efb03e-fb3d-42a8-9095-b9a3fdeca162)\",\"type\":\"insufficient_balance_error\",\"param"
-  ]
+  "avisos": []
 }
