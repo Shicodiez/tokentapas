@@ -1,69 +1,37 @@
 {
-  "fecha": "2026-12-16T15:52",
+  "fecha": "2026-12-16T15:54",
   "fecha_dia": "2026-12-16",
-  "estado": "ojo",
-  "resumen": "169 textos revisados y dados por buenos, 8 correcciones; quedan 1 sin sello.",
-  "segundos": 43,
+  "estado": "ok",
+  "resumen": "2 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 11,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2415,
-      "por_revisar": 50,
-      "sellados": 50,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "What is Copilot and what's Microsoft's AI for",
-          "ahora": "What Copilot is and what Microsoft's AI is for",
-          "motivo": "Falta el verbo y el orden suena raro; «what's Microsoft's AI for» no es natural"
-        },
-        {
-          "antes": "The name game",
-          "ahora": "The name confusion",
-          "motivo": "«The name game» no traduce «El lío de los nombres»"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "Cuántos Copilot hay",
-          "ahora": "How many kinds of Copilot there are",
-          "propuesta": "How many Copilots there are",
-          "motivo": "Falta el verbo; suena a traducción literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2415,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Cómo va de nota",
-          "ahora": "Que nota ele tira",
-          "propuesta": "Como ele se sai na nota",
-          "motivo": "«Que nota ele tira» es literal y no natural; además falta el «cómo va»"
-        },
-        {
-          "es": "La prueba del algodón",
-          "ahora": "A prova dos nove",
-          "propuesta": "O teste do algodão",
-          "motivo": "«A prova dos nove» es una expresión brasileña válida, pero no equivale a «prueba del algodón» (test de fiabilidad); suena a otra cosa"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2452,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -73,8 +41,8 @@
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2452,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -84,8 +52,8 @@
     "it": {
       "nombre": "Italiano",
       "en_uso": 2452,
-      "por_revisar": 5,
-      "sellados": 5,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -95,8 +63,8 @@
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2452,
-      "por_revisar": 1,
-      "sellados": 1,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -106,38 +74,19 @@
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2452,
-      "por_revisar": 53,
-      "sellados": 53,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "<1>Öğrencisin:</1> <2>matematik ve ödev</2> listesindeki ilkini seç ve senden ödevi yapmasını değil, dersi sana sormasını iste.",
-          "ahora": "<1>Öğrencisin:</1> <2>matematik ve ödev</2> arasından ilkini seç ve senden ödevi yapmasını değil, dersi sana sormasını iste.",
-          "motivo": "«listesindeki» añade un dato que no está en el original"
-        },
-        {
-          "antes": "İki yapay zekâyı beş dakikada nasıl denerim",
-          "ahora": "İki yapay zekâyı beş dakikada nasıl denersin",
-          "motivo": "El original es un rótulo, no una pregunta en primera persona"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "La prueba del algodón",
-          "ahora": "Asıl sınav",
-          "propuesta": "Turnusol testi",
-          "motivo": "«Asıl sınav» no recoge la expresión «prueba del algodón»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2452,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -147,53 +96,26 @@
     "pl": {
       "nombre": "Polski",
       "en_uso": 2452,
-      "por_revisar": 49,
-      "sellados": 48,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Napisz do niego w swoim języku. Jeśli odpowie w innym, dodaj „odpowiadaj mi w moim języku” i jedź dalej.",
-          "ahora": "Napisz do niego w swoim języku. Jeśli odpowie w innym, dodaj „odpowiadaj mi w moim języku” i kontynuuj.",
-          "motivo": "«jedź dalej» es literal y suena raro"
-        },
-        {
-          "antes": "W twoim przypadku prawie na pewno: jej modele pracują z ponad setką. Jeśli odpowiedź brzmi dziwnie, poproś o przepisanie prostszymi zdaniami.",
-          "ahora": "W twoim języku, prawie na pewno: jej modele pracują z ponad setką. Jeśli odpowiedź brzmi dziwnie, poproś o przepisanie prostszymi zdaniami.",
-          "motivo": "«W twoim przypadku» no traduce «En el tuyo» (el idioma)"
-        },
-        {
-          "antes": "Oba mają otwarte modele, które możesz pobrać. Żeby wybrać, pomyśl, co chcesz zrobić, i porównaj ich miejsca w <1>Jaka AI?</1>.",
-          "ahora": "Oba mają otwarte modele, które możesz pobrać. Żeby wybrać, pomyśl, co chcesz zrobić, i porównaj ich miejsca w <1>Jaka AI do…?</1>.",
-          "motivo": "«Jaka AI?» no es el nombre de la sección «¿Qué IA uso para…?»"
-        },
-        {
-          "antes": "Jeśli nigdy nie instalowało się niczego podobnego, zacznij od czatu, a to zostaw na spokojne popołudnie.",
-          "ahora": "Jeśli nigdy nie instalowało się nic podobnego, zacznij od czatu, a to zostaw na spokojne popołudnie.",
-          "motivo": "«nie instalowało się» suena raro; mejor forma impersonal natural"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [
         {
           "es": "Se escribe con Q y W, sin U en medio. Si lo has buscado como «qween», «qwan» o «qwin», has llegado bien.",
-          "ahora": "Pisze się przez Q i W, bez U w środku. Jeśli w wyszukiwarce pojawiło się „qween”, „qwan” albo „qwin”, to dobre miejsce.",
-          "propuesta": "Pisze się przez Q i W, bez U w środku. Jeśli szukasz go jako „qween”, „qwan” albo „qwin”, trafiłeś we właściwe miejsce.",
-          "motivo": "«w wyszukiwarce pojawiło się» cambia el original; «to dobre miejsce» suena raro"
+          "ahora": "Pisze się przez Q i W, bez U w środku. Szukasz „qween”, „qwan” albo „qwin”? To właściwa strona.",
+          "propuesta": "Pisze się przez Q i W, bez U w środku. Jeśli szukasz „qween”, „qwan” albo „qwin”, trafiłeś we właściwe miejsce.",
+          "motivo": "«Si lo has buscado» es pasado con género; además cambia la estructura"
         }
       ],
-      "sin_sello": [
-        {
-          "es": "Copilot es el asistente de inteligencia artificial de Microsoft. Le escribes o le hablas como a una persona y te respond",
-          "tr": "Copilot to asystent sztucznej inteligencji od Microsoft. Piszesz do niego albo mówisz jak do osoby, a on odpowiada, napi"
-        }
-      ],
-      "rechazadas": 3,
-      "quedan": 1
+      "sin_sello": [],
+      "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2452,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -203,8 +125,8 @@
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2452,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -213,10 +135,10 @@
     }
   },
   "uso": {
-    "llamadas": 29,
-    "entrada": 32094,
-    "salida": 2425
+    "llamadas": 1,
+    "entrada": 1180,
+    "salida": 73
   },
-  "gasto_dolares": 0.006,
+  "gasto_dolares": 0,
   "avisos": []
 }
