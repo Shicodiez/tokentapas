@@ -1,40 +1,77 @@
 {
-  "fecha": "2026-12-16T13:36",
+  "fecha": "2026-12-16T14:11",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "253 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 34,
+  "resumen": "396 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 46,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 2095,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2109,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Sigue por aquí",
+          "ahora": "Keep going from here",
+          "propuesta": "Keep reading",
+          "motivo": "«Sigue por aquí» es una llamada a seguir leyendo; «Keep going from here» suena literal y raro como rótulo"
+        },
+        {
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "The {n1} most used AIs and what each one can do",
+          "propuesta": "The {n1} most-used AIs and what each one can do",
+          "motivo": "Concordancia: «10 most used AIs» suena a traducción; lo natural es «most-used»"
+        },
+        {
+          "es": "<1/> sube del puesto {n1} al {n2}",
+          "ahora": "<1/> goes up from number {n1} to {n2}",
+          "propuesta": "<1/> moves up from No. {n1} to No. {n2}",
+          "motivo": "«goes up from number 20 to 18» no se dice así en inglés"
+        },
+        {
+          "es": "<1/> baja del puesto {n1} al {n2}",
+          "ahora": "<1/> goes down from number {n1} to {n2}",
+          "propuesta": "<1/> moves down from No. {n1} to No. {n2}",
+          "motivo": "«goes down from number 18 to 20» no se dice así en inglés"
+        },
+        {
+          "es": "<1/> sube del puesto {n1} al {n2} con otro modelo: <2/>",
+          "ahora": "<1/> goes up from number {n1} to {n2} with a different model: <2/>",
+          "propuesta": "<1/> moves up from No. {n1} to No. {n2} with a different model: <2/>",
+          "motivo": "«goes up from number 9 to 7» no se dice así en inglés"
+        },
+        {
+          "es": "<1/> baja del puesto {n1} al {n2} con otro modelo: <2/>",
+          "ahora": "<1/> goes down from number {n1} to {n2} with a different model: <2/>",
+          "propuesta": "<1/> moves down from No. {n1} to No. {n2} with a different model: <2/>",
+          "motivo": "«goes down from number 37 to 71» no se dice así en inglés"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 2095,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2109,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "As IAs que os apps mais usam por dentro",
-          "propuesta": "As que os apps mais usam por dentro",
-          "motivo": "«As IAs» sobra; el original no dice «las IAs»"
+          "es": "TokenTapas no hace pruebas propias. Junta datos públicos que publican otros (rankings como LMArena, pruebas de Epoch AI, el uso de modelos en OpenRouter y las capacidades de cada modelo en models.dev), los ordena por tareas y los explica en lenguaje sencillo. Cada dato indica su fuente y su fecha. Para <1>Lo que se cuece</1> usamos además prompts de dominio público de prompts.chat, proyectos que s",
+          "ahora": "O TokenTapas não faz testes próprios. Reúne dados públicos que outros publicam (rankings como o LMArena, testes da Epoch AI, o uso de modelos no OpenRouter e as capacidades de cada modelo no models.dev), organiza-os por tarefa e os explica em linguagem simples. Cada dado indica sua fonte e sua data. Para <1>O que está no fogo</1> usamos também prompts de domínio público do prompts.chat, projetos que seus autores mostram no Hacker News e programas com licença livre publicados no GitHub, sempre com link para o original. Em <2>Fontes e licenças</2> está a licença de cada uma. Os dados de terceiros estão adaptados (traduzidos, agrupados e resumidos) e nenhuma dessas fontes revisa nem endossa o TokenTapas.",
+          "propuesta": "O TokenTapas não faz testes próprios. Reúne dados públicos que outros publicam (rankings como o LMArena, testes da Epoch AI, o uso de modelos no OpenRouter e as capacidades de cada modelo no models.dev), organiza-os por tarefa e os explica em linguagem simples. Cada dado indica sua fonte e sua data. Para <1>O que está rolando</1> usamos também prompts de domínio público do prompts.chat, projetos que seus autores mostram no Hacker News e programas com licença livre publicados no GitHub, sempre com link para o original. Em <2>Fontes e licenças</2> está a licença de cada uma. Os dados de terceiros estão adaptados (traduzidos, agrupados e resumidos) e nenhuma dessas fontes revisa nem endossa o TokenTapas.",
+          "motivo": "«O que está no fogo» no es la expresión; «Lo que se cuece» es «O que está rolando»"
         },
         {
-          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
-          "ahora": "Muitos apps funcionam com uma IA de outra empresa. Estas são as que mais trabalharam na última semana no OpenRouter, uma plataforma por onde passam muitos desses apps. Isso não mede qual é a melhor nem qual as pessoas mais usam. Juntamos as versões de um mesmo modelo.",
-          "propuesta": "Muitas apps funcionam com uma IA de outra empresa. Estas são as que mais trabalharam na última semana no OpenRouter, uma plataforma por onde passam muitas dessas apps. Isso não mede qual é a melhor nem qual as pessoas mais usam. Juntamos as versões de um mesmo modelo.",
-          "motivo": "«Muitos apps» y «muitos desses apps»: en portugués de Brasil, «apps» es femenino"
+          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
+          "ahora": "O que está no fogo: truques e projetos de IA feitos por gente",
+          "propuesta": "O que está rolando: truques e projetos de IA feitos por gente",
+          "motivo": "«O que está no fogo» no es la expresión; «Lo que se cuece» es «O que está rolando»"
         }
       ],
       "sin_sello": [],
@@ -42,40 +79,125 @@
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "Agents IA et tâches programmées : à quoi ça sert et comment faire",
+          "propuesta": "Agents IA et tâches programmées : ce que c’est et comment les utiliser",
+          "motivo": "«à quoi ça sert» cambia el sentido: el original dice qué son y cómo usarlos"
+        },
+        {
+          "es": "Sigue por aquí",
+          "ahora": "Continue par ici",
+          "propuesta": "Suis par ici",
+          "motivo": "«Continue par ici» no es natural; el original invita a seguir"
+        },
+        {
+          "es": "<1/> sube del puesto {n1} al {n2}",
+          "ahora": "<1/> monte de la place {n1} à la place {n2}",
+          "propuesta": "<1/> monte de la position {n1} à la {n2}",
+          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
+        },
+        {
+          "es": "<1/> baja del puesto {n1} al {n2}",
+          "ahora": "<1/> descend de la place {n1} à la place {n2}",
+          "propuesta": "<1/> descend de la position {n1} à la {n2}",
+          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
+        },
+        {
+          "es": "<1/> sube del puesto {n1} al {n2} con otro modelo: <2/>",
+          "ahora": "<1/> monte de la place {n1} à la place {n2} avec un autre modèle : <2/>",
+          "propuesta": "<1/> monte de la position {n1} à la {n2} avec un autre modèle : <2/>",
+          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
+        },
+        {
+          "es": "<1/> baja del puesto {n1} al {n2} con otro modelo: <2/>",
+          "ahora": "<1/> descend de la place {n1} à la place {n2} avec un autre modèle : <2/>",
+          "propuesta": "<1/> descend de la position {n1} à la {n2} avec un autre modèle : <2/>",
+          "motivo": "«place» no se usa así para puestos de ranking; mejor «position»"
+        },
+        {
+          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
+          "ahora": "Retoucher une photo avec Gemini : effacer, recadrer, styles",
+          "propuesta": "Comment faire : retoucher une photo avec Gemini : effacer, recadrer et styles",
+          "motivo": "Falta «Cómo» y el verbo en infinitivo tras «Comment faire :»"
+        },
+        {
+          "es": "Cuadernos de Gemini: cómo organizar tus proyectos",
+          "ahora": "Carnets Gemini : comment organiser tes projets",
+          "propuesta": "Cuadernos de Gemini : comment organiser tes projets",
+          "motivo": "«Carnets» no es el nombre de la función; se dice «Cuadernos»"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "Diese KIs stecken am häufigsten in Apps",
-          "propuesta": "Diese stecken am häufigsten in Apps",
-          "motivo": "«Diese KIs» no es natural; el original dice «las que más usan las apps por dentro»"
+          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
+          "ahora": "Fotos mit Gemini bearbeiten: löschen, zuschneiden, Stile",
+          "propuesta": "Fotos mit Gemini bearbeiten: löschen, zuschneiden und Stile",
+          "motivo": "«löschen» es borrar; el original dice «editar» (bearbeiten)"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
-          "ahora": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten angepasst von TokenTapas. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Nicht auf der Karte“ markierten sind nicht von unseren {n2}: Sie liegen auf dem Niveau der besten oder davor im selben Ranking; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine bestimmte Sache gedacht sind, findest du unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
-          "propuesta": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten angepasst von TokenTapas. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Nicht auf der Speisekarte“ markierten sind nicht von unseren {n2}: Sie liegen auf dem Niveau der besten oder davor im selben Ranking; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine bestimmte Sache gedacht sind, findest du unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
-          "motivo": "«Nicht auf der Karte» calca «Fuera de la carta»; en alemán no se entiende así"
+          "es": "Cómo transcribir audios con la API de Gemini, paso a paso",
+          "ahora": "Audio mit der Gemini-API transkribieren, Schritt für Schritt",
+          "propuesta": "Audios mit der Gemini-API transkribieren, Schritt für Schritt",
+          "motivo": "«Audio» en singular; el original dice «audios» (plural)"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
-          "ahora": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten von TokenTapas angepasst. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Außerhalb der Karte“ markierten gehören nicht zu unseren {n2}: Es sind speziellere Werkzeuge, die im selben Ranking an einigen von ihnen vorbeiziehen; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine Sache gedacht sind, unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
-          "propuesta": "Die kleine Zahl ist der Platz ihres besten Modells im öffentlichen Ranking von <1/> (CC BY {n1}). Daten angepasst von TokenTapas. Achtung: LMArena bewertet meist die Version jedes Modells, die am meisten „denkt“. Im Alltag kann die Antwort, die dir die App gibt, etwas darunter liegen. Jeder Name öffnet die offizielle Website dieser KI. Die mit „Nicht auf der Speisekarte“ markierten gehören nicht zu unseren {n2}: Es sind speziellere Werkzeuge, die im selben Ranking an einigen von ihnen vorbeiziehen; wenn kein Link dabei ist, haben wir ihre offizielle Website noch nicht geprüft. Mehr Werkzeuge, die nur für eine Sache gedacht sind, unter <2>Nach Thema</2>.<3>Quellen und Lizenzen</3>",
-          "motivo": "«Außerhalb der Karte» calca «Fuera de la carta»; en alemán no se entiende así"
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "KI-Agenten und geplante Aufgaben: Was das ist und wie es geht",
+          "propuesta": "KI-Agenten und geplante Aufgaben: Was sie sind und wie du sie nutzt",
+          "motivo": "«Was das ist» no concuerda con el plural «KI-Agenten»"
+        },
+        {
+          "es": "Cómo crear imágenes con IA, hablar con ella y pasarle fotos",
+          "ahora": "Mit KI Bilder erstellen, sprechen und Fotos teilen",
+          "propuesta": "Mit KI Bilder erstellen, mit ihr sprechen und ihr Fotos geben",
+          "motivo": "«Fotos teilen» no es lo que dice el original (pasarle fotos)"
+        },
+        {
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "Die {n1} meistgenutzten KIs und was jede kann",
+          "propuesta": "Die {n1} meistgenutzten KI-Anwendungen und was jede kann",
+          "motivo": "«KIs» es raro en alemán; mejor «KI-Anwendungen»"
+        },
+        {
+          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
+          "ahora": "Was gerade läuft: KI-Tricks und Projekte aus der Community",
+          "propuesta": "Was gerade im Topf ist: KI-Tricks und Projekte, die Leute machen",
+          "motivo": "«Was gerade läuft» y «aus der Community» no reflejan el original"
+        },
+        {
+          "es": "Gemini Transcribe {n1}: así pasa Gemini el audio a texto",
+          "ahora": "Gemini Transcribe {n1}: So macht Gemini aus Audio Text",
+          "propuesta": "Gemini Transcribe {n1}: So wandelt Gemini Audio in Text um",
+          "motivo": "«aus Audio Text» suena a traducción literal"
+        },
+        {
+          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
+          "ahora": "Die KIs auf unserer Karte stehen seit dem {c1} in derselben Reihenfolge.",
+          "propuesta": "Die KIs auf unserer Liste stehen seit dem {c1} in derselben Reihenfolge.",
+          "motivo": "«Karte» no es «carta» en el sentido de lista; mejor «Liste»"
+        },
+        {
+          "es": "Solo contamos los cambios de orden entre las IAs de nuestra carta.",
+          "ahora": "Wir zählen nur, wenn sich die Reihenfolge der KIs auf unserer Karte ändert.",
+          "propuesta": "Wir zählen nur, wenn sich die Reihenfolge der KIs auf unserer Liste ändert.",
+          "motivo": "«Karte» no es «carta» en el sentido de lista; mejor «Liste»"
         }
       ],
       "sin_sello": [],
@@ -83,23 +205,23 @@
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "Le IA più usate dentro le app",
-          "propuesta": "Le più usate dalle app al loro interno",
-          "motivo": "«Le IA» incorrecto; además «dentro le app» suena literal"
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "Agenti IA e attività programmate: cosa sono e come usarli",
+          "propuesta": "Agenti IA e attività programmate: cosa sono e come usarle",
+          "motivo": "«usarli» no concuerda con «attività» (fem. pl.)"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
-          "ahora": "Il numero piccolo è il posto del suo miglior modello nella classifica pubblica di <1/> (CC BY {n1}). Dati adattati da TokenTapas. Occhio: LMArena di solito valuta la versione di ogni modello che “pensa” di più. Nel quotidiano, la risposta che ti dà l'app può restare un po' sotto. Ogni nome apre il sito ufficiale di quell'IA. Quelle segnate “Fuori menu” non sono delle nostre {n2}: sono al livello della migliore o davanti nella stessa classifica; se non hanno link è perché non abbiamo ancora controllato il loro sito ufficiale. Altri strumenti pensati solo per ogni cosa in <2>Per tema</2>.<3>Fonti e licenze</3>",
-          "propuesta": "Il numero piccolo è il posto del suo miglior modello nella classifica pubblica di <1/> (CC BY {n1}). Dati adattati da TokenTapas. Occhio: LMArena di solito valuta la versione di ogni modello che “pensa” di più. Nel quotidiano, la risposta che ti dà l'app può restare un po' sotto. Ogni nome apre il sito ufficiale di quell'IA. Quelle segnate “Fuori dalla carta” non sono delle nostre {n2}: sono al livello della migliore o davanti nella stessa classifica; se non hanno link è perché non abbiamo ancora controllato il loro sito ufficiale. Altri strumenti pensati solo per ogni cosa in <2>Per tematica</2>.<3>Fonti e licenze</3>",
-          "motivo": "«Fuori menu» no es la expresión de la web; «Per tema» no sigue la indicación"
+          "es": "Sigue por aquí",
+          "ahora": "Continua da qui",
+          "propuesta": "Continua da questa parte",
+          "motivo": "«Continua da qui» no es natural; el original invita a seguir por ahí"
         }
       ],
       "sin_sello": [],
@@ -107,23 +229,83 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
-          "ahora": "Kami beri tahu AI mana yang paling cocok untuk <1>setiap keperluan</1>",
-          "propuesta": "Kami beri tahu AI mana yang paling cocok untuk <1>segala hal</1>",
-          "motivo": "«setiap keperluan» suena literal; mejor «segala hal»"
+          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
+          "ahora": "Cara mengedit foto dengan Gemini: hapus, potong, dan gaya",
+          "propuesta": "Cara mengedit foto dengan Gemini: menghapus, memotong, dan memberi gaya",
+          "motivo": "«gaya» no concuerda con «hapus, potong»; falta verbo"
         },
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "AI yang paling banyak dipakai di balik aplikasi",
-          "propuesta": "Yang paling banyak dipakai di balik aplikasi",
-          "motivo": "«AI yang» no concuerda con el original plural «Las que»"
+          "es": "Gemini Live: cómo hablar con Gemini en voz alta",
+          "ahora": "Gemini Live: cara mengobrol dengan Gemini lewat suara",
+          "propuesta": "Gemini Live: cara berbicara dengan Gemini lewat suara",
+          "motivo": "«mengobrol» no es «hablar en voz alta»"
+        },
+        {
+          "es": "Cómo transcribir audios con la API de Gemini, paso a paso",
+          "ahora": "Cara mentranskripsi audio dengan API Gemini, selangkah demi selangkah",
+          "propuesta": "Cara mentranskripsi audio dengan API Gemini, langkah demi langkah",
+          "motivo": "«selangkah demi selangkah» es literal; se dice «langkah demi langkah»"
+        },
+        {
+          "es": "Sigue por aquí",
+          "ahora": "Lanjut ke sini",
+          "propuesta": "Ikuti terus di sini",
+          "motivo": "«Lanjut ke sini» suena literal; mejor «Ikuti terus di sini»"
+        },
+        {
+          "es": "Cómo hacer un buen prompt para la IA (con plantilla)",
+          "ahora": "Cara menulis prompt AI yang bagus (dengan templat)",
+          "propuesta": "Cara menulis prompt AI yang bagus (dengan template)",
+          "motivo": "«templat» es malayo; en indonesio es «templat»→«templat» no, es «templat»… usar «templat» no; «template»"
+        },
+        {
+          "es": "Cómo crear imágenes con IA, hablar con ella y pasarle fotos",
+          "ahora": "Cara membuat gambar dengan AI, mengobrol, dan mengirim foto",
+          "propuesta": "Cara membuat gambar dengan AI, berbicara dengannya, dan mengirim foto",
+          "motivo": "«mengobrol» pierde «hablar con ella» (con la IA)"
+        },
+        {
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "{n1} AI yang paling sering dipakai dan kemampuannya",
+          "propuesta": "{n1} AI yang paling sering dipakai dan apa yang bisa dilakukan masing-masing",
+          "motivo": "Falta «qué puede hacer cada una»; «kemampuannya» no lo recoge"
+        },
+        {
+          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
+          "ahora": "Yang lagi hangat: trik dan proyek AI buatan banyak orang",
+          "propuesta": "Yang lagi hangat: trik dan proyek AI yang dibuat orang-orang",
+          "motivo": "«buatan banyak orang» cambia el sentido de «que hace la gente»"
+        },
+        {
+          "es": "¿Quieres que te avise tu lector de noticias? Añade <1>nuestro RSS</1>: novedades y trucos, sin dar tu correo.",
+          "ahora": "Mau dapat kabar lewat pembaca beritamu? Tambahkan <1>RSS kami</1>: kabar baru dan trik, tanpa memberikan emailmu.",
+          "propuesta": "Mau diberi tahu oleh pembaca beritamu? Tambahkan <1>RSS kami</1>: kabar baru dan trik, tanpa memberikan emailmu.",
+          "motivo": "«Mau dapat kabar» demasiado coloquial; «pembaca beritamu» ambigu"
+        },
+        {
+          "es": "Datos del {d1}",
+          "ahora": "Data per {d1}",
+          "propuesta": "Data tanggal {d1}",
+          "motivo": "«Data per {d1}» no es natural; mejor «Data tanggal {d1}»"
+        },
+        {
+          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
+          "ahora": "Urutan AI di menu kami tetap sama sejak {c1}.",
+          "propuesta": "Urutan AI di daftar kami tetap sama sejak {c1}.",
+          "motivo": "«menu» no traduce «carta» (la carta del bar); usar «daftar»"
+        },
+        {
+          "es": "Solo contamos los cambios de orden entre las IAs de nuestra carta.",
+          "ahora": "Kami hanya menghitung perubahan urutan di antara AI di menu kami.",
+          "propuesta": "Kami hanya menghitung perubahan urutan di antara AI di daftar kami.",
+          "motivo": "«menu» no traduce «carta»"
         }
       ],
       "sin_sello": [],
@@ -131,47 +313,113 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
-          "ahora": "<1>Hangi iş</1> için hangi yapay zekânın daha iyi olduğunu söylüyoruz",
-          "propuesta": "Hangi yapay zekânın <1>her iş</1> için daha iyi olduğunu söylüyoruz",
-          "motivo": "El enlace debe envolver «cada cosa», no «Hangi iş»"
+          "es": "Cómo crear un agente de IA con Qwen-Agent, paso a paso",
+          "ahora": "Qwen-Agent ile yapay zekâ ajanı nasıl yapılır? Adım adım",
+          "propuesta": "Qwen-Agent ile yapay zekâ ajanı nasıl yapılır: adım adım",
+          "motivo": "«Cómo crear…» es «nasıl yapılır», no «nasıl yapılır?»; el original no es pregunta"
         },
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "Uygulamaların içinde en çok çalışan yapay zekâlar",
-          "propuesta": "Uygulamaların içinde en çok kullanılan yapay zekâlar",
-          "motivo": "«çalışan» no expresa «usan por dentro»"
+          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
+          "ahora": "Gemini ile fotoğraf düzenleme: silme, kırpma ve stiller",
+          "propuesta": "Gemini ile fotoğraf nasıl düzenlenir: silme, kırpma ve stiller",
+          "motivo": "«Cómo editar una foto» es «nasıl düzenlenir», no sustantivo «düzenleme»"
         },
         {
-          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
-          "ahora": "Birçok uygulama, başka bir şirketin yapay zekâsıyla çalışır. Bunlar, bu uygulamaların çoğunun geçtiği OpenRouter platformunda son bir haftada en çok çalışanlar. Hangisinin en iyi olduğunu ya da insanların en çok hangisini kullandığını ölçmez. Aynı modelin sürümlerini bir arada sayıyoruz.",
-          "propuesta": "Birçok uygulama, başka bir şirketin yapay zekâsıyla çalışır. Bunlar, bu uygulamaların çoğunun geçtiği OpenRouter platformunda son bir haftada en çok kullanılanlar. Hangisinin en iyi olduğunu ya da insanların en çok hangisini kullandığını ölçmez. Aynı modelin sürümlerini bir arada sayıyoruz.",
-          "motivo": "«çalışanlar» suena a trabajar; el original dice «han trabajado»"
+          "es": "Cómo guardar una respuesta de ChatGPT en un proyecto",
+          "ahora": "ChatGPT yanıtı bir projeye nasıl kaydedilir?",
+          "propuesta": "ChatGPT yanıtı bir projeye nasıl kaydedilir",
+          "motivo": "«Cómo guardar» es «nasıl kaydedilir», no «nasıl kaydedilir?»"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
-          "ahora": "Küçük numara, en iyi modelinin <1/> kamuya açık sıralamasındaki yeridir (CC BY {n1}). Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük hayatta uygulamanın sana verdiği yanıt biraz daha aşağıda kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Menüde yok” diye işaretlenenler bizim {n2} mezelerimizden değil: aynı sıralamada en iyisiyle aynı seviyede ya da onun önünde; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her işe özel daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
-          "propuesta": "Küçük sayı, en iyi modelinin <1/> kamuya açık sıralamasındaki yeridir (CC BY {n1}). Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük hayatta uygulamanın sana verdiği yanıt biraz daha aşağıda kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Menüde yok” diye işaretlenenler bizim {n2} mezemizden değil: aynı sıralamada en iyisiyle aynı seviyede ya da onun önünde; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her işe özel daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
-          "motivo": "«numara» en vez de «sayı»; «bizim {n2} mezelerimizden» no concuerda con el número"
+          "es": "Gemini Live: cómo hablar con Gemini en voz alta",
+          "ahora": "Gemini Live: Gemini ile sesli nasıl konuşulur?",
+          "propuesta": "Gemini Live: Gemini ile sesli nasıl konuşulur",
+          "motivo": "«Cómo hablar» es «nasıl konuşulur», no «nasıl konuşulur?»"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}), <2/> (CC BY {n2}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA.<3>Fuentes y licencias</3>",
-          "ahora": "Küçük numara, en iyi modelinin <1/> (CC BY {n1}), <2/> (CC BY {n2}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar.<3>Kaynaklar ve lisanslar</3>",
-          "propuesta": "Küçük sayı, en iyi modelinin <1/> (CC BY {n1}), <2/> (CC BY {n2}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar.<3>Kaynaklar ve lisanslar</3>",
-          "motivo": "«numara» en vez de «sayı»"
+          "es": "Cuadernos de Gemini: cómo organizar tus proyectos",
+          "ahora": "Gemini defterleri: projelerini nasıl düzenlersin?",
+          "propuesta": "Gemini defterleri: projelerini nasıl düzenlersin",
+          "motivo": "«Cómo organizar tus proyectos» es «projelerini nasıl düzenlersin», no pregunta"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
-          "ahora": "Küçük numara, en iyi modelinin <1/> (CC BY {n1}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Kart dışı” diye işaretlenenler bizim {n2} değil: aynı sıralamada bunlardan birini geçen daha özel araçlar; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her iş için düşünülmüş daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
-          "propuesta": "Küçük sayı, en iyi modelinin <1/> (CC BY {n1}) herkese açık sıralamasındaki yeridir. Veriler TokenTapas tarafından uyarlanmıştır. Dikkat: LMArena genelde her modelin en çok “düşünen” sürümünü puanlar. Günlük kullanımda uygulamanın sana verdiği yanıt biraz geride kalabilir. Her ad, o yapay zekânın resmî sitesini açar. “Kart dışı” diye işaretlenenler bizim {n2} mezemizden değil: aynı sıralamada bunlardan birini geçen daha özel araçlar; bağlantı yoksa resmî sitelerini henüz kontrol etmemişiz demektir. Her iş için düşünülmüş daha fazla araç <2>Konuya göre</2> bölümünde.<3>Kaynaklar ve lisanslar</3>",
-          "motivo": "«numara» en vez de «sayı»; «bizim {n2} değil» no concuerda con el número"
+          "es": "Cómo hacer un gráfico con Gemini desde una hoja de cálculo",
+          "ahora": "Gemini ile hesap tablosundan grafik nasıl yapılır?",
+          "propuesta": "Gemini ile hesap tablosundan grafik nasıl yapılır",
+          "motivo": "«Cómo hacer» es «nasıl yapılır», no «nasıl yapılır?»"
+        },
+        {
+          "es": "Cómo usar @ en Gemini para elegir una app conectada",
+          "ahora": "Gemini’de @ ile bağlı bir uygulama nasıl seçilir?",
+          "propuesta": "Gemini’de @ ile bağlı bir uygulama nasıl seçilir",
+          "motivo": "«Cómo usar» es «nasıl kullanılır», no «nasıl seçilir?»"
+        },
+        {
+          "es": "Qwen-MT: cómo traducir entre {n1} idiomas con IA",
+          "ahora": "Qwen-MT: yapay zekâ ile {n1} dil arasında çeviri",
+          "propuesta": "Qwen-MT: yapay zekâ ile {n1} dil arasında nasıl çevrilir",
+          "motivo": "«Cómo traducir» es «nasıl çevrilir»; falta el verbo"
+        },
+        {
+          "es": "Cómo transcribir audios con la API de Gemini, paso a paso",
+          "ahora": "Gemini API ile ses kaydı nasıl yazıya dökülür? Adım adım",
+          "propuesta": "Gemini API ile ses kaydı nasıl yazıya dökülür: adım adım",
+          "motivo": "«Cómo transcribir» es «nasıl yazıya dökülür», no «nasıl yazıya dökülür?»"
+        },
+        {
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "Yapay zekâ ajanları ve zamanlanmış görevler nasıl kullanılır?",
+          "propuesta": "Yapay zekâ ajanları ve zamanlanmış görevler: nedir, nasıl kullanılır?",
+          "motivo": "Falta la parte «qué son»"
+        },
+        {
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "En çok kullanılan {n1} yapay zekâ ve neler yapabildikleri",
+          "propuesta": "En çok kullanılan {n1} yapay zekâ ve her birinin neler yapabildiği",
+          "motivo": "Concordancia con el número"
+        },
+        {
+          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
+          "ahora": "Mutfakta neler kaynıyor: yapay zekâ ipuçları ve projeleri",
+          "propuesta": "Mutfakta neler kaynıyor: insanların yaptığı yapay zekâ ipuçları ve projeleri",
+          "motivo": "Falta «que hace la gente»"
+        },
+        {
+          "es": "Página hecha con ayuda de IA. <1>Cómo lo hacemos</1>",
+          "ahora": "Bu sayfa yapay zekâ yardımıyla hazırlandı. <1>Nasıl çalışıyoruz</1>",
+          "propuesta": "Bu sayfa yapay zekâ yardımıyla hazırlandı. <1>Bunu nasıl yapıyoruz</1>",
+          "motivo": "«Cómo lo hacemos» no es «Nasıl çalışıyoruz»"
+        },
+        {
+          "es": "<1/> sube del puesto {n1} al {n2}",
+          "ahora": "<1/> yükseldi: önce {n1}. sıradaydı, şimdi {n2}. sırada",
+          "propuesta": "<1/> yükseldi: {n1}. sıradan {n2}. sıraya çıktı",
+          "motivo": "Orden de los puestos invertido"
+        },
+        {
+          "es": "<1/> baja del puesto {n1} al {n2}",
+          "ahora": "<1/> düştü: önce {n1}. sıradaydı, şimdi {n2}. sırada",
+          "propuesta": "<1/> düştü: {n1}. sıradan {n2}. sıraya indi",
+          "motivo": "Orden de los puestos invertido"
+        },
+        {
+          "es": "<1/> sube del puesto {n1} al {n2} con otro modelo: <2/>",
+          "ahora": "<1/> başka bir modelle yükseldi (<2/>): önce {n1}. sıradaydı, şimdi {n2}. sırada",
+          "propuesta": "<1/> başka bir modelle yükseldi (<2/>): {n1}. sıradan {n2}. sıraya çıktı",
+          "motivo": "Orden de los puestos invertido"
+        },
+        {
+          "es": "<1/> baja del puesto {n1} al {n2} con otro modelo: <2/>",
+          "ahora": "<1/> başka bir modelle düştü (<2/>): önce {n1}. sıradaydı, şimdi {n2}. sırada",
+          "propuesta": "<1/> başka bir modelle düştü (<2/>): {n1}. sıradan {n2}. sıraya indi",
+          "motivo": "Orden de los puestos invertido"
         }
       ],
       "sin_sello": [],
@@ -179,23 +427,41 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
-          "ahora": "Wij vertellen je welke AI <1>waarvoor</1> het beste is",
-          "propuesta": "Wij vertellen je welke AI het beste is <1>voor elk ding</1>",
-          "motivo": "«waarvoor» no reproduce «para cada cosa»"
+          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
+          "ahora": "Een foto bewerken met Gemini: wissen, bijsnijden en stijlen",
+          "propuesta": "Een foto bewerken met Gemini: verwijderen, bijsnijden en stijlen",
+          "motivo": "«wissen» es borrar con goma; el original dice «borrar» (eliminar)"
         },
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "De AI’s die apps onder de motorkap het meest gebruiken",
-          "propuesta": "De AI’s die apps het meest gebruiken",
-          "motivo": "«onder de motorkap» añade matiz no presente"
+          "es": "Cómo guardar una respuesta de ChatGPT en un proyecto",
+          "ahora": "Een antwoord van ChatGPT bewaren in een project: zo doe je dat",
+          "propuesta": "Een antwoord van ChatGPT bewaren in een project",
+          "motivo": "añade «zo doe je dat», que no está en el original"
+        },
+        {
+          "es": "Cuadernos de Gemini: cómo organizar tus proyectos",
+          "ahora": "Notitieboeken van Gemini: zo orden je je projecten",
+          "propuesta": "Notebooks van Gemini: zo orden je je projecten",
+          "motivo": "«Notitieboeken» no es el nombre de la función; se dice «Notebooks»"
+        },
+        {
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "De {n1} meest gebruikte AI’s en wat ze kunnen",
+          "propuesta": "De {n1} meest gebruikte AI's en wat elke kan",
+          "motivo": "«AI’s» con apóstrofo no es normativo; además falta «en wat ze kunnen» referido a cada una"
+        },
+        {
+          "es": "Página hecha con ayuda de IA. <1>Cómo lo hacemos</1>",
+          "ahora": "Pagina gemaakt met hulp van AI. <1>Zo werken wij</1>",
+          "propuesta": "Pagina gemaakt met hulp van AI. <1>Zo doen we dat</1>",
+          "motivo": "«Zo werken wij» cambia el original y mezcla el trato"
         }
       ],
       "sin_sello": [],
@@ -203,166 +469,168 @@
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
-          "ahora": "Podpowiadamy, która AI <1>do czego</1> nadaje się najlepiej",
-          "propuesta": "Podpowiadamy, która AI najlepiej nadaje się do <1>każdej rzeczy</1>",
-          "motivo": "«do czego» cambia el sentido de «cada cosa»"
+          "es": "Qwen-MT: cómo traducir entre {n1} idiomas con IA",
+          "ahora": "Qwen-MT: jak tłumaczyć z AI, gdy do wyboru jest {n1} języków",
+          "propuesta": "Qwen-MT: jak tłumaczyć między {n1} językami z AI",
+          "motivo": "«z AI, gdy do wyboru jest {n1} języków» añade y no concuerda; el original dice «entre {n1} idiomas»"
         },
         {
-          "es": "Escribir un correo",
-          "ahora": "Napisać maila",
-          "propuesta": "Napisać e-maila",
-          "motivo": "«maila» es anglicismo; mejor «e-maila» o «wiadomość»"
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "Agenci AI i zaplanowane zadania: co to jest i jak ich używać",
+          "propuesta": "Agenci AI i zaplanowane zadania: co to są i jak ich używać",
+          "motivo": "«co to jest» en singular no concuerda con «Agenci AI i zaplanowane zadania»"
         },
         {
-          "es": "Estudiar",
-          "ahora": "Pouczyć się",
-          "propuesta": "Uczyć się",
-          "motivo": "«Pouczyć się» suena raro como opción"
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "{n1} najczęściej używanych AI i co potrafi każda z nich",
+          "propuesta": "Te {n1} AI, których używa się najczęściej, i co potrafi każda z nich",
+          "motivo": "«najczęściej używanych AI» no concuerda con «10»; falta «te»"
         },
         {
-          "es": "Crear una imagen",
-          "ahora": "Stworzyć obraz",
-          "propuesta": "Wygenerować obraz",
-          "motivo": "«Stworzyć obraz» es literal; natural «Wygenerować obraz»"
+          "es": "Lo que se cuece: trucos y proyectos de IA que hace la gente",
+          "ahora": "Co się pichci: triki i projekty AI tworzone przez ludzi",
+          "propuesta": "Co się pichci: triki i projekty AI, które robią ludzie",
+          "motivo": "«projekty AI tworzone przez ludzi» cambia el sentido de «que hace la gente»"
         },
         {
-          "es": "Retocar una foto",
-          "ahora": "Poprawić zdjęcie",
-          "propuesta": "Retuszować zdjęcie",
-          "motivo": "«Poprawić zdjęcie» es aceptable, pero «Retuszować zdjęcie» es más natural"
+          "es": "¿Quieres que te avise tu lector de noticias? Añade <1>nuestro RSS</1>: novedades y trucos, sin dar tu correo.",
+          "ahora": "Chcesz dostawać powiadomienia w czytniku wiadomości? Dodaj <1>nasz kanał RSS</1>: nowości i triki, bez podawania e-maila.",
+          "propuesta": "Chcesz, żeby twój czytnik wiadomości cię powiadamiał? Dodaj <1>nasz kanał RSS</1>: nowości i triki, bez podawania e-maila.",
+          "motivo": "«Chcesz dostawać powiadomienia w czytniku» no refleja «que te avise tu lector»"
         },
         {
-          "es": "Leer un PDF",
-          "ahora": "Przeczytać PDF",
-          "propuesta": "Przeczytać PDF-a",
-          "motivo": "Falta verbo natural: «Przeczytać PDF» suena telegráfico"
+          "es": "Según los votos públicos de <1/>",
+          "ahora": "Według publicznych głosów w <1/>",
+          "propuesta": "Według publicznych głosów z <1/>",
+          "motivo": "«głosów w <1/>» suena raro; mejor «według publicznych głosów z <1/>»"
         },
         {
-          "es": "Traducir",
-          "ahora": "Przetłumaczyć tekst",
-          "propuesta": "Przetłumaczyć",
-          "motivo": "Añade «tekst», que no está en el original"
+          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
+          "ahora": "Kolejność AI z naszej karty nie zmieniła się od {c1}.",
+          "propuesta": "AI z naszej karty są w tej samej kolejności od {c1}.",
+          "motivo": "«Kolejność AI z naszej karty» no refleja «siguen en el mismo orden»"
+        }
+      ],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
+        {
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "Agenți AI și sarcini programate: ce sunt și cum îi folosești",
+          "propuesta": "Agenți AI și sarcini programate: ce sunt și cum le folosești",
+          "motivo": "«îi» no concuerda con «sarcini»; además «Agenți AI» es plural masculin, pero el verbo se refiere a las tareas"
         },
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "AI, z których aplikacje korzystają najczęściej",
-          "propuesta": "Te, z których aplikacje korzystają najczęściej",
-          "motivo": "«AI, z których» cambia el sujeto; el original habla de las que más usan las apps"
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "Cele {n1} AI-uri cele mai folosite și ce poate face fiecare",
+          "propuesta": "Cele {n1} AI cele mai folosite și ce poate face fiecare",
+          "motivo": "«AI-uri» no se usa; se dice «AI» en plural"
         },
         {
-          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
-          "ahora": "Wiele aplikacji działa dzięki AI innej firmy. Oto te, które w ostatnim tygodniu pracowały najwięcej w OpenRouter, platformie, przez którą przechodzi wiele takich aplikacji. To nie pokazuje, która jest najlepsza ani z której ludzie korzystają najczęściej. Wersje tego samego modelu liczymy razem.",
-          "propuesta": "Wiele aplikacji ma w środku AI innej firmy. Oto te, które w ostatnim tygodniu najwięcej pracują w OpenRouter, platformie, przez którą przechodzi wiele takich aplikacji. To nie pokazuje, która jest najlepsza ani z której ludzie korzystają najczęściej. Wersje tego samego modelu liczymy razem.",
-          "motivo": "«działa dzięki AI» no es «llevan dentro una IA»; y «pracowały» es pasado"
+          "es": "Las IAs de nuestra carta siguen en el mismo orden desde el {c1}.",
+          "ahora": "AI-urile din meniul nostru sunt în aceeași ordine din {c1}.",
+          "propuesta": "AI din meniul nostru sunt în aceeași ordine din {c1}.",
+          "motivo": "«AI-urile» no se usa; se dice «AI» en plural"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
-          "ahora": "Mała liczba to miejsce jej najlepszego modelu w publicznym rankingu <1/> (CC BY {n1}). Dane dostosowane przez TokenTapas. Uwaga: LMArena zwykle ocenia wersję każdego modelu, która najbardziej „myśli”. Na co dzień odpowiedź, którą da ci aplikacja, może być nieco niżej. Każda nazwa otwiera oficjalną stronę tej AI. Te oznaczone „Poza kartą” nie są z naszych {n2}: to bardziej wyspecjalizowane narzędzia, które wyprzedzają niektóre z nich w tym samym rankingu; jeśli nie mają linku, to znaczy, że jeszcze nie sprawdziliśmy ich oficjalnej strony. Więcej narzędzi pomyślanych tylko do każdej rzeczy w <2>Według tematu</2>.<3>Źródła i licencje</3>",
-          "propuesta": "Mała liczba to miejsce jej najlepszego modelu w publicznym rankingu <1/> (CC BY {n1}). Dane zaadaptowane przez TokenTapas. Uwaga: LMArena zwykle ocenia wersję każdego modelu, która najbardziej „myśli”. Na co dzień odpowiedź, którą da ci aplikacja, może wypaść nieco niżej. Każda nazwa otwiera oficjalną stronę tej AI. Te oznaczone „Poza kartą” nie są z naszych {n2}: to bardziej wyspecjalizowane narzędzia, które wyprzedzają niektóre z nich w tym samym rankingu; jeśli nie mają linku, to znaczy, że jeszcze nie sprawdziliśmy ich oficjalnej strony. Więcej narzędzi do konkretnych zadań w <2>Według tematu</2>.<3>Źródła i licencje</3>",
-          "motivo": "«Dane dostosowane» y «pomyślanych tylko do każdej rzeczy» son literales; además «może być nieco niżej»"
+          "es": "Solo contamos los cambios de orden entre las IAs de nuestra carta.",
+          "ahora": "Numărăm doar schimbările de ordine dintre AI-urile din meniul nostru.",
+          "propuesta": "Numărăm doar schimbările de ordine dintre AI din meniul nostru.",
+          "motivo": "«AI-urile» no se usa; se dice «AI» en plural"
         },
         {
-          "es": "{d1} · Fácil · DeepSeek",
-          "ahora": "{d1} · Łatwe · DeepSeek",
-          "propuesta": "{d1} · Łatwy · DeepSeek",
-          "motivo": "«Łatwe» no concuerda con el sustantivo implícito (poziom); mejor «Łatwy»"
+          "es": "API de Claude: ejemplos de código listos para copiar",
+          "ahora": "API-ul Claude: exemple de cod gata de copiat",
+          "propuesta": "API Claude: exemple de cod gata de copiat",
+          "motivo": "«API-ul» no; se dice «API»"
         },
         {
-          "es": "{d1} · Avanzado · Grok",
-          "ahora": "{d1} · Zaawansowane · Grok",
-          "propuesta": "{d1} · Zaawansowany · Grok",
-          "motivo": "«Zaawansowane» no concuerda; mejor «Zaawansowany»"
+          "es": "Cómo crear un agente de IA con Qwen-Agent, paso a paso",
+          "ahora": "Cum creezi un agent AI cu Qwen-Agent, pas cu pas",
+          "propuesta": "Cum creezi un agent de AI cu Qwen-Agent, pas cu pas",
+          "motivo": "«agent AI» suena raro; mejor «agent de AI»"
         },
         {
-          "es": "{d1} · Avanzado · Gemini",
-          "ahora": "{d1} · Zaawansowane · Gemini",
-          "propuesta": "{d1} · Zaawansowany · Gemini",
-          "motivo": "«Zaawansowane» no concuerda; mejor «Zaawansowany»"
-        },
-        {
-          "es": "{d1} · Fácil · Gemini",
-          "ahora": "{d1} · Łatwe · Gemini",
-          "propuesta": "{d1} · Łatwy · Gemini",
-          "motivo": "«Łatwe» no concuerda; mejor «Łatwy»"
-        },
-        {
-          "es": "{d1} · Fácil · Qwen",
-          "ahora": "{d1} · Łatwe · Qwen",
-          "propuesta": "{d1} · Łatwy · Qwen",
-          "motivo": "«Łatwe» no concuerda; mejor «Łatwy»"
+          "es": "La IA, en raciones pequeñas.",
+          "ahora": "AI-ul, în porții mici.",
+          "propuesta": "AI, în porții mici.",
+          "motivo": "«AI-ul» no; se dice «AI»"
         }
       ],
       "sin_sello": [],
       "quedan": 0
     },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 2132,
-      "por_revisar": 23,
-      "sellados": 23,
+      "en_uso": 2146,
+      "por_revisar": 36,
+      "sellados": 36,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [
         {
-          "es": "Te decimos qué IA va mejor para <1>cada cosa</1>",
-          "ahora": "Vi berättar vilken AI som är bäst <1>på vad</1>",
-          "propuesta": "Vi berättar vilken AI som är bäst <1>till vad</1>",
-          "motivo": "«på vad» suena literal; mejor «till vad»"
+          "es": "Cómo editar una foto con Gemini: borrar, recortar y estilos",
+          "ahora": "Redigera ett foto med Gemini: sudda, beskära och byta stil",
+          "propuesta": "Redigera ett foto med Gemini: sudda, beskära och stilar",
+          "motivo": "«estilos» en plural, no «byta stil»"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA.<2>Fuentes y licencias</2>",
-          "ahora": "Den lilla siffran är placeringen för deras bästa modell i den offentliga rankningen från <1/> (CC BY {n1}). Uppgifter anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n.<2>Källor och licenser</2>",
-          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen från <1/> (CC BY {n1}). Uppgifter anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n.<2>Källor och licenser</2>",
-          "motivo": "«deras» no concuerda con «siffran»; «webbplatsen» mejor que «webben»"
+          "es": "Gemini Live: cómo hablar con Gemini en voz alta",
+          "ahora": "Gemini Live: så pratar du högt med Gemini",
+          "propuesta": "Gemini Live: så pratar du med Gemini med rösten",
+          "motivo": "«en voz alta» es «med rösten», no «högt»"
         },
         {
-          "es": "Las que más usan las apps por dentro",
-          "ahora": "De AI:er som appar använder mest under huven",
-          "propuesta": "De AI:er som apparna använder mest i bakgrunden",
-          "motivo": "«De AI:er» no concuerda con «som»; «under huven» es literal"
+          "es": "Qwen-MT: cómo traducir entre {n1} idiomas con IA",
+          "ahora": "Qwen-MT: översätt mellan {n1} språk med AI",
+          "propuesta": "Qwen-MT: så översätter du mellan {n1} språk med AI",
+          "motivo": "falta «Så» y concordancia con 92"
         },
         {
-          "es": "Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.",
-          "ahora": "Många appar drivs av ett annat företags AI. De här har arbetat mest den senaste veckan på OpenRouter, en plattform som många av apparna går via. Det visar inte vilken som är bäst eller vilken folk använder mest. Vi räknar ihop versioner av samma modell.",
-          "propuesta": "Många appar har en AI från ett annat företag inuti. De här har arbetat mest den senaste veckan på OpenRouter, en plattform som många av apparna använder. Det visar inte vilken som är bäst eller vilken folk använder mest. Vi räknar ihop versioner av samma modell.",
-          "motivo": "«drivs av» cambia el sentido; «går via» suena raro"
+          "es": "Agentes de IA y tareas programadas: qué son y cómo usarlos",
+          "ahora": "AI-agenter och schemalagda uppgifter: så använder du dem",
+          "propuesta": "AI-agenter och schemalagda uppgifter: vad de är och så använder du dem",
+          "motivo": "falta «qué son y»"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: están al nivel de la me",
-          "ahora": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna en bit under. Varje namn öppnar den officiella webben för den AI:n. De som är märkta ”Utanför menyn” är inte bland våra {n2}: de ligger på nivå med den bästa eller före i samma rankning; om de saknar länk har vi ännu inte kontrollerat deras officiella webb. Fler verktyg gjorda bara för varje sak finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
-          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna en bit under. Varje namn öppnar den officiella webbplatsen för den AI:n. De som är märkta ”Utanför menyn” är inte bland våra {n2}: de ligger på nivå med den bästa eller före i samma rankning; om de saknar länk har vi ännu inte kontrollerat deras officiella webbplats. Fler verktyg gjorda för särskilda saker finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
-          "motivo": "«dess» no concuerda con «siffran»; «webben» y «varje sak» suenan literales"
+          "es": "Cómo crear imágenes con IA, hablar con ella y pasarle fotos",
+          "ahora": "Skapa bilder med AI, prata med den och skicka foton",
+          "propuesta": "Så skapar du bilder med AI, pratar med den och skickar foton",
+          "motivo": "falta «Cómo»"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}), <2/> (CC BY {n2}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA.<3>Fuentes y licencias</3>",
-          "ahora": "Den lilla siffran är platsen för deras bästa modell i den offentliga rankningen från <1/> (CC BY {n1}), <2/> (CC BY {n2}). Data anpassad av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webben för den AI:n.<3>Källor och licenser</3>",
-          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen från <1/> (CC BY {n1}), <2/> (CC BY {n2}). Data anpassad av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n.<3>Källor och licenser</3>",
-          "motivo": "«deras» no concuerda con «siffran»; «webben» mejor «webbplatsen»"
+          "es": "Qué puede hacer cada IA: tabla de funciones",
+          "ahora": "Det här kan varje AI: tabell över funktioner",
+          "propuesta": "Vad varje AI kan: tabell över funktioner",
+          "motivo": "falta «Qué puede hacer cada»"
         },
         {
-          "es": "El número pequeño es el puesto de su mejor modelo en el ranking público de <1/> (CC BY {n1}). Datos adaptados por TokenTapas. Ojo: LMArena suele puntuar la versión de cada modelo que más «piensa». En el día a día, la respuesta que te dé la app puede quedarse algo por debajo. Cada nombre abre la web oficial de esa IA. Las marcadas «Fuera de la carta» no son de nuestras {n2}: son herramientas más es",
-          "ahora": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webben för den AI:n. De som är märkta ”Utanför menyn” är inte från våra {n2}: de är mer specialiserade verktyg som går om någon av dem i samma rankning; om de saknar länk har vi ännu inte kollat deras officiella webb. Fler verktyg gjorda bara för varje sak finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
-          "propuesta": "Den lilla siffran är placeringen för dess bästa modell i den offentliga rankningen på <1/> (CC BY {n1}). Data anpassade av TokenTapas. Obs: LMArena brukar poängsätta den version av varje modell som ”tänker” mest. I vardagen kan svaret du får i appen hamna lite lägre. Varje namn öppnar den officiella webbplatsen för den AI:n. De som är märkta ”Utanför menyn” är inte från våra {n2}: de är mer specialiserade verktyg som går om någon av dem i samma rankning; om de saknar länk har vi ännu inte kollat deras officiella webbplats. Fler verktyg gjorda för särskilda saker finns under <2>Efter ämne</2>.<3>Källor och licenser</3>",
-          "motivo": "«dess» no concuerda con «siffran»; «varje sak» y «webben» suenan literales"
+          "es": "Las {n1} IAs que más se usan y qué puede hacer cada una",
+          "ahora": "De {n1} mest använda AI:erna och vad de kan",
+          "propuesta": "De {n1} mest använda AI:erna och vad var och en kan",
+          "motivo": "falta «vad var och en kan»"
+        },
+        {
+          "es": "Cómo usar DeepSeek en su web oficial, paso a paso",
+          "ahora": "Så använder du DeepSeek på den officiella webbplatsen",
+          "propuesta": "Så använder du DeepSeek på den officiella webbplatsen, steg för steg",
+          "motivo": "falta «paso a paso»"
         }
       ],
       "sin_sello": [],
@@ -370,10 +638,12 @@
     }
   },
   "uso": {
-    "llamadas": 11,
-    "entrada": 29089,
-    "salida": 5080
+    "llamadas": 25,
+    "entrada": 40179,
+    "salida": 5306
   },
-  "gasto_dolares": 0.007,
-  "avisos": []
+  "gasto_dolares": 0.009,
+  "avisos": [
+    "Italiano: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1082 (line 1 column 1083)"
+  ]
 }
