@@ -601,7 +601,7 @@ await prueba('Guionista: tema descartado y sigue con el siguiente (máximo 3)', 
   assert.equal(temas.temas[1].estado, 'publicada');
 });
 
-await prueba('Guionista: si la segunda opinión tumba dos veces, no publica y avisa', async () => {
+await prueba('Guionista: si la segunda opinión tumba todos los intentos, no publica y avisa', async () => {
   const raiz = prepararRaiz('tumba');
   let veces = 0;
   const r = await procesarGuionista({
@@ -616,7 +616,7 @@ await prueba('Guionista: si la segunda opinión tumba dos veces, no publica y av
       return { json: { rechazar: true, motivo: 'hay un dato que no se sostiene', problemas: [] } };
     },
   });
-  assert.equal(veces, 2);
+  assert.equal(veces, 4);
   assert.equal(r.publicada, null);
   assert.equal(r.estado, 'ok');
   assert.ok(r.avisos.length > 0);

@@ -36,6 +36,8 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ ? path.resolve(process.env.TOKENTAPAS_RAIZ) : path.resolve(AQUI, '..', '..');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const MAX_TEMAS_POR_PASADA = 3;
+// Cada intento corrige el anterior; los controles son los mismos en todos.
+const MAX_INTENTOS = 4;
 const DIAS_GUIA_RECIENTE = 6;
 
 export function diaSemana(fecha) {
@@ -261,7 +263,7 @@ export async function procesarGuionista({
     let falloApi = false;
     let respuestaPrevia = null;
 
-    for (let intento = 1; intento <= 2; intento += 1) {
+    for (let intento = 1; intento <= MAX_INTENTOS; intento += 1) {
       let salida;
       try {
         const respuesta = await preguntar({
@@ -337,7 +339,7 @@ export async function procesarGuionista({
       registro.avisos.push(`No se ha publicado la guía de «${tema.titulo ?? tema.tema ?? tema.slug}»: ${motivo}`);
       avisosControl.push(
         avisoControl(
-          `Guionista: no se ha publicado la guía de «${tema.titulo ?? tema.tema ?? tema.slug}» tras dos intentos (${motivo}).`,
+          `Guionista: no se ha publicado la guía de «${tema.titulo ?? tema.tema ?? tema.slug}» tras ${MAX_INTENTOS} intentos (${motivo}).`,
           'ojo',
           falloApi ? 'fuente' : 'guionista',
         ),

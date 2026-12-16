@@ -14,7 +14,7 @@
   No abre webs de otras compañías ni usa lo que «sepa» la IA. Lo que el dossier diga «por confirmar» no se afirma.
 - Si el dossier no da para una guía honrada, el tema pasa a `descartado` con su motivo y se prueba el siguiente (máximo 3 temas por pasada).
 - Escribe el JSON de `docs/FORMATO-DATOS.md` («Guías a fondo»): entre 650 y 950 palabras, `publicado` = hoy, `comprobado` = la fecha más antigua que traen las páginas del dossier (nunca hoy por defecto), `titulo_google` con las búsquedas reales, bloque `especial: "puestos"` si el tema lo pide (sin nombres de modelo ni puestos en el texto) y `fuentes` solo con enlaces oficiales que estén en el dossier. Devuelve aparte un `respaldo`: cada afirmación sobre una IA con una cita literal del dossier; se guarda en `agentes/registro/guionista-respaldo-<slug>.json`, nunca dentro de la guía.
-- Controles, en este orden; si algo falla hay un segundo intento con los motivos y, si vuelve a fallar, no se publica y se avisa:
+- Controles, en este orden; si algo falla, corrige lo escrito con los motivos (4 intentos en total) y, si sigue fallando, no se publica y se avisa:
   1. `agentes/comun/guia-fondo-validacion.mjs`: largo, pago, lugares, muletillas, enlaces internos; además cifras y rutas de menú (`Menú → Opción`) que salgan del dossier, citas literales del respaldo y nada de puestos ni nombres de modelos.
   2. Parecido máximo de 0,4 con cualquier guía, clase, ficha o truco nuestro (`parecidoCon`) y ninguna secuencia copiada: 8 palabras de la ayuda de Google o 14 de nuestras páginas.
   3. El filtro de piezas peligrosas del punto 1.
@@ -22,7 +22,7 @@
   5. `npm run build` sin errores con la guía puesta y `dist/guias/<slug>/index.html`; si no, se retira la guía.
 - Al publicar: `estado: "publicada"` y la fecha en el tema, fila `guionista` en `control/agentes.json`, registro en `agentes/registro/guionista.json` y el respaldo en `agentes/registro/guionista-respaldo-<slug>.json`.
 - Workflow propio `guionista.yml` (`workflow_call` y `workflow_dispatch`), freno `agentes/PARADA`. En la Cadena va después del Publicador y antes del Traductor; su fallo no para ni la Cadena ni el Vigilante.
-- Si un tema falla sus dos intentos, se le suma 1 en `fallos` y pasa detrás de los que aún no se han probado: no puede atascar la cola.
+- Si un tema falla sus 4 intentos, se le suma 1 en `fallos` y pasa detrás de los que aún no se han probado: no puede atascar la cola.
 - El agente recibe una guía escrita por Claude (`que-es-qwen`) como modelo de forma y tono, nunca como fuente de datos.
 
 ## El despertador de Cloudflare
