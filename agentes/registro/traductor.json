@@ -1,93 +1,146 @@
 {
-  "fecha": "2026-12-16T15:08",
+  "fecha": "2026-12-16T15:46",
   "fecha_dia": "2026-12-16",
-  "estado": "ok",
-  "resumen": "0 textos traducidos en 11 idiomas; quedan 0.",
-  "segundos": 15,
+  "estado": "ojo",
+  "resumen": "2999 textos traducidos en 11 idiomas; quedan 4.",
+  "segundos": 98,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 0,
+      "faltaban": 273,
+      "hechas": 272,
+      "corregidas": 1,
+      "rechazadas": [
+        {
+          "es": "Cuántos Copilot hay",
+          "fallo": "los nombres no coinciden con el original: falta Copilot"
+        }
+      ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 0
+      "quedan": 1
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 6,
+      "rechazadas": [],
       "titulos_largos": 0,
       "titulos_acortados": 0,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 0,
-      "titulos_largos": 0,
-      "titulos_acortados": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 1,
+      "titulos_acortados": 1,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 0,
-      "titulos_largos": 0,
-      "titulos_acortados": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 1,
+      "titulos_acortados": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 0,
+      "faltaban": 273,
+      "hechas": 272,
+      "corregidas": 1,
+      "rechazadas": [
+        {
+          "es": "La IA de SpaceXSI, la empresa que nació como xAI y que ahora es de SpaceX. Se puede usar en su propia web y app, y tambi",
+          "fallo": "los nombres no coinciden con el original: falta SpaceXSI"
+        }
+      ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 0
+      "quedan": 1
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 0,
-      "titulos_largos": 0,
-      "titulos_acortados": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 1,
+      "rechazadas": [],
+      "titulos_largos": 1,
+      "titulos_acortados": 1,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 0,
-      "titulos_largos": 0,
-      "titulos_acortados": 0,
-      "quedan": 0
+      "faltaban": 273,
+      "hechas": 272,
+      "corregidas": 0,
+      "rechazadas": [
+        {
+          "es": "No hay una IA que gane en todo. Unas escriben mejor, otras buscan mejor en internet y otras son las que hay que usar par",
+          "fallo": "los nombres no coinciden con el original: sobra Kimi"
+        }
+      ],
+      "titulos_largos": 1,
+      "titulos_acortados": 1,
+      "quedan": 1
     },
     "nl": {
       "nombre": "Nederlands",
-      "faltaban": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 0,
+      "rechazadas": [],
       "titulos_largos": 0,
       "titulos_acortados": 0,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "faltaban": 0,
+      "faltaban": 273,
+      "hechas": 272,
+      "corregidas": 2,
+      "rechazadas": [
+        {
+          "es": "Se escribe con Q y W, sin U en medio. Si lo has buscado como «qween», «qwan» o «qwin», has llegado bien.",
+          "fallo": "el pasado en «-łeś/-łaś» obliga a decir si el lector es hombre o mujer: usa el presente o una forma impersonal"
+        }
+      ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 0
+      "quedan": 1
     },
     "ro": {
       "nombre": "Română",
-      "faltaban": 0,
-      "titulos_largos": 0,
-      "titulos_acortados": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 1,
+      "rechazadas": [],
+      "titulos_largos": 1,
+      "titulos_acortados": 1,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "faltaban": 0,
-      "titulos_largos": 0,
-      "titulos_acortados": 0,
+      "faltaban": 273,
+      "hechas": 273,
+      "corregidas": 1,
+      "rechazadas": [],
+      "titulos_largos": 1,
+      "titulos_acortados": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 278,
+    "entrada": 502859,
+    "salida": 154816
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.168,
   "avisos": []
 }
