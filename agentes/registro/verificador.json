@@ -1,8 +1,8 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-15T06:11:34.692Z",
-  "fecha_dia": "2026-12-15",
+  "fecha": "2026-12-16T05:12:50.866Z",
+  "fecha_dia": "2026-12-16",
   "modo": "programado (tras el Explorador)",
   "estado": "ok",
   "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
@@ -11,7 +11,7 @@
       "estado": "ok",
       "publicado": true,
       "categorias": 30,
-      "fecha_datos": "2026-12-13"
+      "fecha_datos": "2026-12-15"
     },
     "epoch": {
       "estado": "ok",
@@ -23,12 +23,12 @@
       "estado": "ok",
       "publicado": true,
       "modelos": 50,
-      "fecha": "2026-12-14"
+      "fecha": "2026-12-15"
     },
     "modelsdev": {
       "estado": "ok",
       "publicado": true,
-      "modelos": 22
+      "modelos": 21
     }
   },
   "apps": [
@@ -123,9 +123,9 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-15T07:11",
+      "fecha": "2026-12-16T06:11",
       "nivel": "info",
-      "texto": "LMArena cambió 1 de 4744 filas mientras se comprobaba; se publica la descarga nueva.",
+      "texto": "LMArena cambió 3 de 4746 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
       "tipo": "fuente",
       "confirmado": false,
@@ -133,27 +133,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-15T07:11",
-      "nivel": "info",
-      "texto": "ChatGPT: el modelo «GPT-5.5 (High)» no tiene equivalencia en models.dev; se queda sin capacidades.",
-      "slug": "chatgpt",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-15T07:11",
-      "nivel": "info",
-      "texto": "DeepSeek: el modelo «DeepSeek-V4.1-Flash-20260910 (Max)» no tiene equivalencia en models.dev; se queda sin capacidades.",
-      "slug": "deepseek",
-      "tipo": "modelo",
-      "confirmado": false,
-      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-15T07:11",
+      "fecha": "2026-12-16T06:11",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -163,5 +143,5 @@
       "cita": null
     }
   ],
-  "duracion_seg": 16
+  "duracion_seg": 86
 }
