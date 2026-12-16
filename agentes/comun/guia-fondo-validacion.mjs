@@ -1,0 +1,162 @@
+// Validación compartida de las guías a fondo (bloque 5, 16 dic 2026).
+// La usan la prueba `agentes/pruebas/guias-fondo.mjs`, el Guionista antes de
+// publicar y el Vigilante para avisar si una guía publicada deja de cumplir.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { motivosDePago } from './sin-pago.mjs';
+import { paisMencionado } from './paises.mjs';
+import { muletillasEn } from './estilo.mjs';
+
+export const FIJAS = new Set([
+  '/que-ia-uso/',
+  '/tematicas/',
+  '/como-lo-hacemos/',
+  '/ias/',
+  '/trucos/',
+  '/escuela/',
+  '/guias/',
+  '/fuentes/',
+]);
+
+export function textosDeGuia(g) {
+  if (!g || typeof g !== 'object') return [];
+  const bloques = Array.isArray(g.bloques) ? g.bloques : [];
+  return [
+    g.titulo,
+    g.titulo_google,
+    g.descripcion,
+    g.respuesta,
+    ...bloques.flatMap((b) => [
+      b?.rotulo,
+      b?.titulo,
+      ...(Array.isArray(b?.parrafos) ? b.parrafos : []),
+      ...(Array.isArray(b?.puntos) ? b.puntos : []),
+      ...(Array.isArray(b?.pasos) ? b.pasos : []),
+      ...(Array.isArray(b?.prompts) ? b.prompts : []),
+      ...(Array.isArray(b?.tarjetas) ? b.tarjetas.flatMap((x) => [x?.t, x?.d]) : []),
+      ...(Array.isArray(b?.preguntas) ? b.preguntas.flatMap((x) => [x?.p, x?.r]) : []),
+    ]),
+  ].filter((t) => typeof t === 'string');
+}
+
+export function textoVisibleGuia(g) {
+  return textosDeGuia(g).join('\n');
+}
+
+export function slugDeTitulo(t) {
+  return String(t ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/, '');
+}
+
+function leerJson(ruta, porDefecto) {
+  try {
+    return JSON.parse(fs.readFileSync(ruta, 'utf8').replace(/^\uFEFF/, ''));
+  } catch {
+    return porDefecto;
+  }
+}
+
+export function crearContextoGuias(raiz) {
+  const dirGuias = path.join(raiz, 'data', 'guias-fondo');
+  let guias = [];
+  try {
+    guias = fs.readdirSync(dirGuias).filter((f) => f.endsWith('.json'));
+  } catch {
+    guias = [];
+  }
+  const tareasData = leerJson(path.join(raiz, 'agentes', 'tareas.json'), { tareas: [] });
+  const tareas = new Set((tareasData?.tareas ?? []).map((t) => t.slug).filter(Boolean));
+  const trucosData = leerJson(path.join(raiz, 'data', 'trucos.json'), []);
+  const trucos = new Set(
+    (Array.isArray(trucosData) ? trucosData : []).map((t) => slugDeTitulo(t?.titulo)).filter(Boolean),
+  );
+  let ias = new Set();
+  try {
+    ias = new Set(
+      fs
+        .readdirSync(path.join(raiz, 'data', 'ias'))
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => f.replace(/\.json$/, '')),
+    );
+  } catch {
+    ias = new Set();
+  }
+  let clases = new Set();
+  try {
+    const escuela = fs.readFileSync(path.join(raiz, 'src', 'lib', 'escuela.ts'), 'utf8');
+    clases = new Set([...escuela.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]));
+  } catch {
+    clases = new Set();
+  }
+  const guiasSet = new Set(guias.map((g) => g.replace(/\.json$/, '')));
+  const enlaceExiste = (u) => {
+    const [a, b] = String(u ?? '').split('/').filter(Boolean);
+    const conjunto = {
+      'que-ia-uso': tareas,
+      ia: ias,
+      escuela: clases,
+      trucos,
+      guias: guiasSet,
+    }[a];
+    return FIJAS.has(u) || (Boolean(b) && Boolean(conjunto?.has(b)));
+  };
+  return { raiz, tareas, trucos, ias, clases, guias: guiasSet, enlaceExiste };
+}
+
+export function validarGuiaFondo(g, { contexto, minPalabras = 500, maxPalabras = null } = {}) {
+  const fallos = [];
+  const pedir = (ok, que) => {
+    if (!ok) fallos.push(que);
+  };
+  if (!g || typeof g !== 'object') return { fallos: ['la guía no es un objeto'], palabras: 0, textos: [] };
+  const ctx = contexto ?? crearContextoGuias(process.cwd());
+  const textos = textosDeGuia(g);
+  const palabras = textos.join(' ').split(/\s+/).filter(Boolean).length;
+
+  pedir(typeof g.slug === 'string' && g.slug.trim().length > 0, 'falta el slug');
+  pedir(typeof g.titulo_google === 'string' && g.titulo_google.length <= 65, `título de Google de ${String(g.titulo_google ?? '').length} letras (máximo 65)`);
+  pedir(
+    typeof g.descripcion === 'string' && g.descripcion.length >= 70 && g.descripcion.length <= 160,
+    `descripción de ${String(g.descripcion ?? '').length} letras (70-160)`,
+  );
+  pedir(palabras >= minPalabras, `${palabras} palabras (mínimo ${minPalabras})`);
+  if (maxPalabras !== null) pedir(palabras <= maxPalabras, `${palabras} palabras (máximo ${maxPalabras})`);
+  const bloques = Array.isArray(g.bloques) ? g.bloques : [];
+  pedir(bloques.some((b) => Array.isArray(b?.pasos) && b.pasos.length), 'no tiene ningún paso a paso');
+  pedir(bloques.some((b) => Array.isArray(b?.prompts) && b.prompts.length), 'no tiene ejemplos para copiar');
+  pedir(bloques.some((b) => /ojo|no te dice/i.test(String(b?.titulo ?? ''))), 'no tiene avisos');
+  pedir(bloques.some((b) => Array.isArray(b?.preguntas) && b.preguntas.length >= 3), 'faltan dudas rápidas (3 o más)');
+  pedir(
+    Array.isArray(g.fuentes) && g.fuentes.length >= 1 && g.fuentes.every((x) => typeof x?.url === 'string' && x.url.startsWith('https://')),
+    'fuentes sin https',
+  );
+  pedir(
+    /^\d{4}-\d{2}-\d{2}$/.test(String(g.publicado ?? '')) && /^\d{4}-\d{2}-\d{2}$/.test(String(g.comprobado ?? '')),
+    'fechas mal escritas',
+  );
+  for (const t of textos) {
+    const pagos = motivosDePago(t);
+    pedir(pagos.length === 0, `habla de pago (${pagos[0]?.texto}): ${String(t).slice(0, 70)}`);
+    const lugar = paisMencionado(t);
+    pedir(lugar === null, `nombra un lugar (${lugar}): ${String(t).slice(0, 70)}`);
+    pedir(muletillasEn(t).length === 0, `muletilla: ${String(t).slice(0, 70)}`);
+    for (const [, u] of String(t).matchAll(/\]\((\/[^)]*)\)/g)) {
+      pedir(ctx.enlaceExiste(u), `enlace interno que no existe: ${u}`);
+    }
+  }
+  for (const [k, c] of [
+    ['tareas', ctx.tareas],
+    ['clases', ctx.clases],
+    ['trucos', ctx.trucos],
+  ]) {
+    for (const x of Array.isArray(g[k]) ? g[k] : []) pedir(c.has(x), `${k}: «${x}» no existe`);
+  }
+  return { fallos, palabras, textos };
+}

@@ -3,6 +3,7 @@ import { paisMencionado } from './paises.mjs';
 import { motivosDePago } from './sin-pago.mjs';
 import { pedir } from './red.mjs';
 import { motivoEstilo } from './estilo.mjs';
+import { motivosPeligrosos } from './piezas-peligrosas.mjs';
 
 export const MAX_MONTAJES = 30;
 export const MAX_COMPLEMENTOS = 40;
@@ -298,6 +299,8 @@ export function validarMontaje({ salida, item, repo, hoy, cfg = {} }) {
   const copia = secuenciaCopiada(original, completo, 8);
   if (copia) errores.push(`copia una secuencia de 8 palabras del original («${copia}»)`);
   if (motivoDescarteComun(original)) errores.push('el proyecto original no es apto para el público general');
+  const peligros = motivosPeligrosos(completo, original, item?.texto, repo?.readme);
+  if (peligros.length > 0) errores.push(`texto peligroso: ${peligros.join('; ')}`);
 
   if (errores.length > 0) return { ok: false, errores: [...new Set(errores)] };
 
@@ -363,6 +366,8 @@ export function validarComplemento({ salida, repo, readme, hoy }) {
   if (motivoDescarteCategoria(`${repo?.descripcion ?? ''}\n${readme ?? ''}`)) {
     errores.push('el proyecto no es apto para el público general');
   }
+  const peligros = motivosPeligrosos(completo, readme, original);
+  if (peligros.length > 0) errores.push(`texto peligroso: ${peligros.join('; ')}`);
 
   if (errores.length > 0) return { ok: false, errores: [...new Set(errores)] };
 

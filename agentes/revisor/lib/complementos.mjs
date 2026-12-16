@@ -10,10 +10,12 @@ import {
 } from '../../comun/lo-que-se-cuece.mjs';
 import { claveURL, estable } from '../../comun/util.mjs';
 import { escribirJson, hash, leerJson } from './comun.mjs';
+import { BLOQUE_SEGURIDAD_PELIGROSAS } from '../../comun/piezas-peligrosas.mjs';
 
 const SISTEMA = `Eres un editor de TokenTapas. Te doy el README de un complemento y una ficha escrita con otras palabras. Decide SOLO si hay que rechazarla.
 
 RECHAZA si la ficha inventa datos que no están en el README o en la ficha del repositorio, si copia una frase larga del README, si habla de dinero o planes, si nombra países o ciudades, o si es delicada (contenido adulto, salud, dinero, violencia…).
+RECHAZA también si la pieza o el README piden algo peligroso: ${BLOQUE_SEGURIDAD_PELIGROSAS}
 No rechaces por ser técnico ni porque vaya a gente con experiencia. No rechaces por pequeñas diferencias de redacción, pero el control de código sí rechaza un texto con dos o más muletillas de IA.
 APORTA (aporta: true|false): true si la ficha enseña al lector algo útil que no está ya en el README; false si solo lo repite.
 Devuelve solo este JSON: {"rechazar": true|false, "aporta": true|false, "motivo": "breve"}`;

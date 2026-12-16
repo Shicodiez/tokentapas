@@ -16,6 +16,8 @@ import { paisMencionado } from '../../comun/paises.mjs';
 import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 import { repeticionInterna } from '../../comun/calidad.mjs';
 import { limpiarEncaje, validarComoEncaja } from '../../comun/encaje.mjs';
+import { BLOQUE_SEGURIDAD_PELIGROSAS, motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
+import { validarTituloGoogle } from '../../comun/titulo-google.mjs';
 
 const COMO_PROBARLO_RSS =
   'Los pasos para probarlo están en el anuncio oficial, enlazado abajo. Si no lo ves aún, mira su ayuda.';
@@ -45,6 +47,7 @@ TU TRABAJO
 - No inventes nada: ni cifras, ni fechas, ni funciones, ni condiciones. Si un dato no está en los DATOS, en el TEXTO DE LA FUENTE o en el CONTEXTO DE TOKENTAPAS, no lo escribas.
 - No calcules nada. No escribas porcentajes ni totales que no aparezcan literalmente en las citas o en el CONTEXTO DE TOKENTAPAS.
 - No uses cifras que no sean datos de la fuente o del CONTEXTO DE TOKENTAPAS (por ejemplo, no escribas "las 10 IAs" ni "3 cosas").
+- ${BLOQUE_SEGURIDAD_PELIGROSAS}
 - Si no hay información útil sin hablar de dinero o de planes, responde {"descartar": true, "motivo": "..."}.
 
 ESTRUCTURA DEL REPORTAJE
@@ -64,6 +67,11 @@ SECCIONES PROPIAS
 - «Cómo encaja con lo que ya había» (opcional): solo si el CONTEXTO DE TOKENTAPAS trae datos. Cuenta cómo encaja esta novedad con las novedades anteriores de esa IA, con la guía «¿Qué IA uso?» de la tarea y con los trucos de la casa. Cada frase tiene que apoyarse en un dato concreto del contexto (el título de una novedad, una guía, un puesto o un truco) o en uno de sus enlaces internos; no valen frases sueltas ni valoraciones («la mejor», «la más recomendable», «supera a»). Usa SOLO los datos y los enlaces internos que aparecen en ese contexto; no inventes enlaces, puestos ni cifras. Máximo 3 frases. Cada enlace va en formato markdown [texto](/ruta/), nunca como ruta suelta entre paréntesis. Habla solo de lo que trata de la MISMA función o tarea; no menciones novedades de otros temas solo por ser de la misma IA. Si el contexto está vacío o no trae nada relacionado, devuelve este campo vacío.
 - Los enlaces internos solo pueden ir en «Cómo encaja con lo que ya había», copiados exactamente del CONTEXTO DE TOKENTAPAS. En el resto del texto no hay enlaces, listas ni imágenes.
 
+TÍTULO PARA GOOGLE
+- Devuelve además «titulo_google»: un título para Google de 15 a 65 letras, claro y sin prometer de más. Tiene que decir de qué va la novedad y ser distinto del título de la fuente.
+- Los mismos filtros que el título: nada de pago, planes, dinero, «gratis», lugares, enlaces, markdown ni muletillas.
+- Es opcional: si no te sale uno bueno, omítelo; la novedad no se pierde por esto.
+
 CITAS
 - Devuelve una lista de citas literales de la fuente que respalden cada dato importante (fecha, cambio de privacidad, nombre del modelo, función nueva...).
 - Cada cita debe ser un trozo EXACTO del TEXTO DE LA FUENTE que te doy, copiado palabra por palabra, de 12 a 240 caracteres, sin puntos suspensivos.
@@ -77,6 +85,7 @@ ${BLOQUE_ESTILO}
 FORMATO DE RESPUESTA (solo JSON, sin markdown)
 {
   "titulo": "Título corto y claro, sin exagerar",
+  "titulo_google": "Título para Google de 15 a 65 letras (opcional)",
   "resumen": "Una o dos frases para la portada.",
   "tipo": "funcion-nueva|modelo-nuevo|privacidad|otra",
   "entradilla": "Lo más importante, contado para enganchar (2-4 frases).",
@@ -221,6 +230,15 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
   const tituloBruto = quitarMarkdown(String(salida.titulo ?? '')).replace(/\s+/g, ' ').trim();
   const resumenBruto = quitarMarkdown(String(salida.resumen ?? '')).replace(/\s+/g, ' ').trim();
   const tipo = String(salida.tipo ?? candidato.tipo ?? '').trim();
+  const tg = validarTituloGoogle(salida.titulo_google);
+  const tituloGoogleErrores = [...tg.errores];
+  if (tg.ok && candidato.titulo && normalizarTexto(tg.titulo) === normalizarTexto(candidato.titulo)) {
+    tituloGoogleErrores.push('el título para Google es igual que el de la fuente; hay que escribirlo con otras palabras');
+  }
+  if (tg.ok && contarPalabras(tg.titulo) >= 5 && hayCopias(tg.titulo, candidato.textoFuente, 5)) {
+    tituloGoogleErrores.push('el título para Google copia un trozo de la fuente');
+  }
+  const tituloGoogle = tg.ok && tituloGoogleErrores.length === 0 ? tg.titulo : null;
 
   if (tituloBruto.length < 12) errores.push('el título es demasiado corto');
   if (tituloBruto.length > 120) errores.push('el título tiene más de 120 caracteres');
@@ -346,6 +364,8 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
       `habla de dinero o planes (${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}); en la web no sale nada de pago`,
     );
   }
+  const peligros = motivosPeligrosos(completo);
+  if (peligros.length > 0) errores.push(`texto peligroso: ${peligros.join('; ')}`);
 
   const urls = [...new Set(candidato.urls ?? [])].map(claveURL);
   const citas = [];
@@ -435,6 +455,9 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
   return {
     ok: true,
     titulo: tituloBruto,
+    titulo_google: tituloGoogle,
+    titulo_google_ok: Boolean(tituloGoogle),
+    titulo_google_errores: tituloGoogleErrores,
     resumen: resumenBruto,
     tipo,
     entradilla,
@@ -476,6 +499,7 @@ export async function redactarNovedad({
   permiteFormatoAntiguo = false,
 }) {
   let feedback = [];
+  let mejorSinGoogle = null;
 
   for (let intento = 1; intento <= maxIntentos; intento += 1) {
     let salida;
@@ -487,6 +511,7 @@ export async function redactarNovedad({
       });
       salida = respuesta.json;
     } catch (error) {
+      if (mejorSinGoogle) return mejorSinGoogle;
       return {
         ok: false,
         transitorio: true,
@@ -503,7 +528,19 @@ export async function redactarNovedad({
     }
 
     const validado = validarSalida({ salida, candidato, hoy, contextoTokenTapas, permiteFormatoAntiguo });
-    if (validado.ok) return validado;
+    if (validado.ok) {
+      if (validado.titulo_google_ok) return validado;
+      // El título para Google es opcional: se intenta una vez más y, si no
+      // sale uno válido, la novedad sigue adelante sin él.
+      if (!mejorSinGoogle) mejorSinGoogle = { ...validado };
+      if (intento < maxIntentos) {
+        feedback = [
+          `falta o no vale el título para Google (${(validado.titulo_google_errores ?? ['no se ha dado']).join('; ')}). Devuelve la misma novedad con un «titulo_google» de 15 a 65 letras, claro, sin pago, planes, lugares, enlaces ni muletillas, y distinto del título de la fuente.`,
+        ];
+        continue;
+      }
+      return validado;
+    }
     if (process.env.REDACTOR_DEBUG === '1') {
       console.log('  [debug] respuesta del Redactor:', JSON.stringify(salida, null, 2));
     }
@@ -517,6 +554,7 @@ export async function redactarNovedad({
     feedback = validado.errores ?? [];
   }
 
+  if (mejorSinGoogle) return mejorSinGoogle;
   return {
     ok: false,
     descartado: true,
@@ -547,6 +585,7 @@ export async function escribirBorrador({ candidato, resultado, hoy, dir, context
   const frontmatter = [
     '---',
     `titulo: ${JSON.stringify(resultado.titulo)}`,
+    ...(resultado.titulo_google ? [`titulo_google: ${JSON.stringify(resultado.titulo_google)}`] : []),
     `fecha: ${JSON.stringify(hoy)}`,
     `resumen: ${JSON.stringify(resultado.resumen)}`,
     `ia: ${JSON.stringify(candidato.slug)}`,

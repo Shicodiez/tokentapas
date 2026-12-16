@@ -157,11 +157,43 @@ export async function leerFuenteOriginal({
   };
 }
 
+export function marcarNoIndexar(crudo, motivo) {
+  const texto = String(crudo ?? '');
+  const m = texto.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!m) return texto;
+  let frontmatter = m[1];
+  const linea = 'indexar: false';
+  if (/^indexar:\s*.*$/m.test(frontmatter)) frontmatter = frontmatter.replace(/^indexar:\s*.*$/m, linea);
+  else frontmatter += `\n${linea}`;
+  const motivoLinea = `motivo_no_indexar: ${JSON.stringify(String(motivo ?? 'la fuente no da para 220 palabras'))}`;
+  if (/^motivo_no_indexar:\s*.*$/m.test(frontmatter)) {
+    frontmatter = frontmatter.replace(/^motivo_no_indexar:\s*.*$/m, motivoLinea);
+  } else {
+    frontmatter += `\n${motivoLinea}`;
+  }
+  return `${texto.slice(0, m.index)}---\n${frontmatter}\n---${texto.slice(m.index + m[0].length)}`;
+}
+
+export async function dejarNoIndexable({ ruta, crudo, motivo, deps = {} }) {
+  const nuevo = marcarNoIndexar(crudo, motivo);
+  const escribir = deps.escribirTexto ?? escribirTexto;
+  if (nuevo !== crudo) await escribir(ruta, nuevo);
+  return {
+    ok: false,
+    marcada_no_indexar: true,
+    archivo: path.basename(ruta),
+    motivo,
+    palabras_antes: contarPalabras(parsearFrontmatter(crudo).cuerpo),
+  };
+}
+
 export function componerNovedadRehecha({ datos, resultado, calidad, fuentes }) {
   const fecha = String(datos.fecha ?? '');
+  const tituloGoogle = resultado.titulo_google ?? datos.titulo_google ?? null;
   const lineas = [
     '---',
     `titulo: ${JSON.stringify(resultado.titulo)}`,
+    ...(tituloGoogle ? [`titulo_google: ${JSON.stringify(tituloGoogle)}`] : []),
     `fecha: ${JSON.stringify(fecha)}`,
     `resumen: ${JSON.stringify(resultado.resumen)}`,
     `ia: ${JSON.stringify(datos.ia)}`,
@@ -211,13 +243,16 @@ export async function escribirConBuild({ ruta, contenido, raiz, build, timeoutMs
 }
 
 function borradorDe({ datos, resultado, fuentes, citasJson, contexto }) {
+  const tituloGoogle = resultado.titulo_google ?? datos.titulo_google ?? null;
   const frontmatter = [
     '---',
     `titulo: ${JSON.stringify(resultado.titulo)}`,
+    ...(tituloGoogle ? [`titulo_google: ${JSON.stringify(tituloGoogle)}`] : []),
     `fecha: ${JSON.stringify(datos.fecha)}`,
     `resumen: ${JSON.stringify(resultado.resumen)}`,
     `ia: ${JSON.stringify(datos.ia)}`,
     `tipo: ${JSON.stringify(resultado.tipo ?? datos.tipo)}`,
+    'formato: "reportaje"',
     `fuentes: [${[...new Set(fuentes)].map((u) => JSON.stringify(u)).join(', ')}]`,
     '---',
     '',
@@ -239,6 +274,12 @@ export async function rehacerNovedadArchivo({ raiz = RAIZ, ruta, hoy, deps = {} 
   const leerFuente = deps.leerFuente ?? leerFuenteOriginal;
   const fuente = await leerFuente({ datos, cfg });
   if (!fuente?.ok) return { ok: false, saltado: true, motivo: fuente?.motivo ?? 'la fuente ya no está' };
+
+  const palabrasFuente = contarPalabras(fuente.texto);
+  if (palabrasFuente < 220) {
+    const motivo = `la fuente no da para 220 palabras (tiene ${palabrasFuente}); se queda como está y no se indexa`;
+    return dejarNoIndexable({ ruta, crudo, motivo, deps });
+  }
 
   const urlsOriginales = urlsDe(datos);
   const verificaciones = Array.isArray(fuente.verificacion)
@@ -286,10 +327,21 @@ export async function rehacerNovedadArchivo({ raiz = RAIZ, ruta, hoy, deps = {} 
   const redactar = deps.redactar ?? redactarNovedad;
   const resultado = await redactar({ candidato, hoy, contextoTokenTapas: contexto });
   if (!resultado?.ok) {
+    const motivo = resultado?.motivo ?? 'no se ha podido reescribir';
+    // Solo si de verdad falta texto: «copia 8 palabras» es otro fallo y no
+    // puede sacar la novedad de Google.
+    if (/demasiado cort[ao]|faltan palabras|no llega a \d+ palabras/i.test(motivo)) {
+      return dejarNoIndexable({
+        ruta,
+        crudo,
+        motivo: `la fuente no da para 220 palabras (${motivo})`,
+        deps,
+      });
+    }
     return {
       ok: false,
       intento: true,
-      motivo: resultado?.motivo ?? 'no se ha podido reescribir',
+      motivo,
     };
   }
   if (resultado.formatoReportaje !== true) {
@@ -304,7 +356,11 @@ export async function rehacerNovedadArchivo({ raiz = RAIZ, ruta, hoy, deps = {} 
   // final, con las fuentes que ya estaban en el frontmatter.
   const actualizaciones = actualizacionesDe(crudo);
   const textoFinal = [String(resultado.texto ?? '').trim(), ...actualizaciones].filter(Boolean).join('\n\n');
-  const resultadoFinal = { ...resultado, texto: textoFinal };
+  const resultadoFinal = {
+    ...resultado,
+    titulo_google: resultado.titulo_google ?? datos.titulo_google ?? null,
+    texto: textoFinal,
+  };
 
   const fuentesFinales = [...new Set([...(candidato.urls ?? []), ...urlsOriginales])];
   const verificacion = [...verificaciones];
@@ -380,10 +436,14 @@ export async function rehacerNovedadArchivo({ raiz = RAIZ, ruta, hoy, deps = {} 
     },
   );
   if (calidad.indexar === false) {
+    const motivo = `el filtro de calidad no lo aprueba: ${motivoEnCastellano(calidad.motivos) ?? 'no llega'}`;
+    if ((calidad.motivos ?? []).some((m) => /demasiado corta/i.test(String(m)))) {
+      return dejarNoIndexable({ ruta, crudo, motivo, deps });
+    }
     return {
       ok: false,
       intento: true,
-      motivo: `el filtro de calidad no lo aprueba: ${motivoEnCastellano(calidad.motivos) ?? 'no llega'}`,
+      motivo,
     };
   }
 
@@ -481,6 +541,9 @@ export async function procesarRehaceres({
     if (resultado.ok) {
       delDia.rehacidas.push({ archivo: fichero, titulo: resultado.titulo, fecha: hoy });
       console.log(`  rehecha (${resultado.palabras_antes} → ${resultado.palabras_despues} palabras)`);
+    } else if (resultado.marcada_no_indexar) {
+      delDia.marcadas_no_indexar = [...(delDia.marcadas_no_indexar ?? []), { archivo: fichero, motivo: resultado.motivo }];
+      console.log(`  se queda como está y se marca indexar: false (${resultado.motivo})`);
     } else {
       console.log(`  se deja como está: ${resultado.motivo}`);
     }

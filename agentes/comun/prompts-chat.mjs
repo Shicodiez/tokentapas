@@ -9,6 +9,7 @@ import { pedir } from './red.mjs';
 import { claveURL, contarPalabras, normalizarTexto } from './util.mjs';
 import { motivosDePago } from './sin-pago.mjs';
 import { BLOQUE_ESTILO, motivoEstilo } from './estilo.mjs';
+import { BLOQUE_SEGURIDAD_PELIGROSAS, motivosPeligrosos } from './piezas-peligrosas.mjs';
 
 export const REPO = 'f/awesome-chatgpt-prompts';
 export const README_URL = `https://api.github.com/repos/${REPO}/readme`;
@@ -187,6 +188,7 @@ REGLAS
 - Castellano de calle, claro y corto.
 - Conserva los huecos entre corchetes tal cual (por ejemplo [tema]).
 - El título no puede copiar el nombre original palabra por palabra si es muy largo.
+- ${BLOQUE_SEGURIDAD_PELIGROSAS}
 
 ${BLOQUE_ESTILO}
 
@@ -255,6 +257,8 @@ export function validarTraduccion({ salida, original, hoy }) {
   if (motivoDescarte({ act: original?.act, prompt: original?.prompt })) {
     errores.push('el prompt original es delicado o no apto');
   }
+  const peligros = motivosPeligrosos(completo, original?.prompt, original?.act);
+  if (peligros.length > 0) errores.push(`texto peligroso: ${peligros.join('; ')}`);
 
   if (errores.length > 0) return { ok: false, errores };
   return {

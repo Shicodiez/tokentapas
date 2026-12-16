@@ -139,9 +139,17 @@ async function main() {
 
   console.log('[explorador] LMArena');
   const lmarena = await descargarLmarena({ tareas: tareas.tareas ?? tareas });
-  for (const a of lmarena.avisos ?? []) registro.avisos.push(`LMArena: ${a}`);
+  for (const a of lmarena.avisos ?? []) {
+    const texto = typeof a === 'string' ? a.trim() : '';
+    if (!texto) continue;
+    registro.avisos.push(/^LMArena\b/i.test(texto) ? texto : `LMArena: ${texto}`);
+  }
   if (!lmarena.ok) {
-    const motivo = lmarena.motivo ?? 'Hugging Face no ha devuelto datos de LMArena.';
+    const motivo =
+      String(lmarena.motivo ?? '').trim() ||
+      (lmarena.licencia_cambiada
+        ? `la licencia de LMArena ya no es CC BY 4.0 (ahora: ${lmarena.licencia ?? 'desconocida'})`
+        : 'Hugging Face no ha devuelto datos de LMArena.');
     registro.fallos.push({ fuente: 'lmarena', motivo });
     avisos.push({
       fecha: fechaHoraMadrid(),

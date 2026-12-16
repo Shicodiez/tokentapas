@@ -2,6 +2,7 @@
 // una guía o una clase de ese tema. Todo es código: aquí no se llama a la IA.
 
 import path from 'node:path';
+import { readdir } from 'node:fs/promises';
 import { leerJson, leerTexto, normalizarTexto } from '../../comun/util.mjs';
 import { normalizarTema } from './tendencias.mjs';
 
@@ -58,6 +59,38 @@ export async function leerContenidoWeb({ raiz }) {
         descripcion: m[3] ?? '',
       });
     }
+  }
+
+  try {
+    const dirGuias = path.join(raiz, 'data', 'guias-fondo');
+    for (const f of (await readdir(dirGuias)).filter((x) => x.endsWith('.json'))) {
+      const g = await leerJson(path.join(dirGuias, f), null);
+      if (!g?.slug || !g?.titulo) continue;
+      contenido.push({
+        tipo: 'guia',
+        slug: g.slug,
+        titulo: g.titulo,
+        descripcion: `${g.titulo_google ?? ''} ${g.descripcion ?? ''}`.trim(),
+      });
+    }
+  } catch {
+    /* sin guías a fondo */
+  }
+
+  try {
+    const dirIas = path.join(raiz, 'data', 'ias');
+    for (const f of (await readdir(dirIas)).filter((x) => x.endsWith('.json'))) {
+      const ia = await leerJson(path.join(dirIas, f), null);
+      if (!ia?.slug || !ia?.nombre) continue;
+      contenido.push({
+        tipo: 'ficha',
+        slug: ia.slug,
+        titulo: ia.nombre,
+        descripcion: `${ia.nombre} ${ia.descripcion ?? ''}`.trim(),
+      });
+    }
+  } catch {
+    /* sin fichas */
   }
 
   return contenido;

@@ -55,40 +55,44 @@ You can change the question and send another request.`;
 const BUENA_API = {
   titulo: 'Pide respuestas a Gemini desde la terminal',
   texto:
-    'Puedes usar la API de Gemini desde una terminal y recibir la respuesta allí. Antes necesitas una clave de API y saber abrir la terminal.',
+    'Puedes usar la API de Gemini desde una terminal y recibir la respuesta allí; antes necesitas una clave de API y saber abrir la terminal. Con una petición corta obtienes la contestación sin salir de la ventana.',
   para_que_te_sirve:
-    'Te sirve para consultar a Gemini sin abrir el navegador. Por ejemplo, cuando estás trabajando en una carpeta y no quieres cambiar de ventana.',
+    'Te sirve para consultar a Gemini sin abrir el navegador. Por ejemplo, cuando estás trabajando en una carpeta y no quieres cambiar de ventana. También vale para probar una duda rápida mientras preparas un documento o revisas un archivo del proyecto.',
   categoria: 'Otro',
   dificultad: 'Avanzado',
   cita: 'To use the Gemini API, you need an API key',
   pasos: [
-    'Abre una terminal en tu ordenador.',
-    'Comprueba que tienes una clave de API y que está configurada.',
-    'Envía una petición con una pregunta corta y espera la respuesta.',
-    'Si da error, revisa que la clave de API siga puesta.',
+    'Abre una terminal en tu ordenador y prepara el entorno con calma.',
+    'Comprueba que tienes una clave de API de Gemini y que está configurada antes de lanzar la petición.',
+    'Envía una petición con una pregunta corta y espera la respuesta de Gemini en la misma terminal.',
+    'Si el comando da error, revisa que la clave de API siga puesta y vuelve a intentarlo.',
+    'Cambia la pregunta por otra y envía una nueva petición para ver cómo cambia la contestación.',
   ],
-  necesitas: ['Necesitas saber abrir una terminal y tener una clave de API.'],
+  necesitas: [
+    'Necesitas saber abrir una terminal en tu ordenador y tener una clave de API de Gemini.',
+    'La clave de API tiene que estar configurada antes de enviar la petición a Gemini.',
+  ],
 };
 
 const BUENA = {
   titulo: 'Pide a Gemini un gráfico con los datos de tu hoja de cálculo',
   texto:
-    'Adjunta una hoja de cálculo y pide un gráfico con tus datos. Luego puedes cambiar el tipo o las etiquetas y actualizarlo.',
+    'Adjunta una hoja de cálculo y pide un gráfico con tus datos; Gemini lo crea a partir de la hoja que subes en la conversación. Luego puedes cambiar el tipo o las etiquetas y actualizarlo.',
   para_que_te_sirve:
-    'Te sirve para enseñar tus números sin montar el gráfico a mano. Por ejemplo, cuando tienes que presentar las ventas del mes en una reunión y quieres una imagen clara.',
+    'Te sirve para enseñar tus números sin montar el gráfico a mano. Por ejemplo, cuando tienes que presentar las ventas del mes en una reunión y quieres una imagen clara. También te saca de un apuro si preparas una entrega para clase o para tu equipo y no quieres perder tiempo maquetando la hoja de cálculo.',
   categoria: 'Otro',
   dificultad: 'Fácil',
   cita: 'Gemini can create a chart from a spreadsheet',
   pasos: [
-    'Entra en gemini.google.com y ten la sesión iniciada.',
+    'Entra en gemini.google.com y ten la sesión iniciada con tu cuenta de Google.',
     'En la caja de texto de abajo, escribe qué gráfico quieres. Por ejemplo: «Hazme un gráfico de barras con las ventas de cada mes».',
-    'Pulsa «Añadir archivos» (Add files) y después «Subir» (Upload) para elegir tu hoja de cálculo.',
-    'Envía el mensaje y Gemini te dibuja el gráfico con tus datos.',
+    'Pulsa «Añadir archivos» (Add files) y después «Subir» (Upload) para elegir tu hoja de cálculo entre tus archivos.',
+    'Envía el mensaje y Gemini te dibuja el gráfico con tus datos en la misma conversación.',
     'Pulsa «Editar» (Edit) debajo del gráfico, explica qué cambiar y pulsa «Actualizar» (Update).',
   ],
   necesitas: [
-    'Tener la sesión iniciada en Gemini.',
-    'Hasta 10 archivos por mensaje y de hasta 100 MB cada uno.',
+    'Tener la sesión iniciada en Gemini antes de empezar.',
+    'Hasta 10 archivos por mensaje y de hasta 100 MB cada uno; si Gemini no puede leer el archivo, vuelve a adjuntarlo.',
   ],
 };
 

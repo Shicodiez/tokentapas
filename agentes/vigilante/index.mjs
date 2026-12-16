@@ -15,6 +15,8 @@ import {
   normalizarTexto,
 } from './lib/comun.mjs';
 import { motivosDePago } from '../comun/sin-pago.mjs';
+import { motivosPeligrosos } from '../comun/piezas-peligrosas.mjs';
+import { crearContextoGuias, validarGuiaFondo } from '../comun/guia-fondo-validacion.mjs';
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
 import { contarCalidadSemana } from '../comun/calidad-archivo.mjs';
@@ -31,8 +33,13 @@ const FICHERO_VIGILANTE = path.join(RAIZ, 'control', 'vigilante.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_TRUCOS = path.join(RAIZ, 'data', 'trucos.json');
 const FICHERO_REVISOR_TEMATICAS = path.join(RAIZ, 'agentes', 'revisor', 'estado', 'tematicas.json');
-const DIR_ESTADO = path.join(AQUI, 'estado');
+const DIR_ESTADO = path.join(RAIZ, 'agentes', 'vigilante', 'estado');
+const FICHERO_AVISOS_ESTADO = path.join(DIR_ESTADO, 'avisos.json');
 const FICHERO_REGISTRO = path.join(DIR_REGISTRO, 'vigilante.json');
+const FICHERO_TEMAS_GUIONISTA = path.join(RAIZ, 'agentes', 'guionista', 'temas.json');
+const FICHERO_MENSUAL = path.join(RAIZ, 'control', 'mensual.json');
+const FICHERO_OTRA_IA = path.join(RAIZ, 'data', 'otra-ia.json');
+const DIR_GUIAS_FONDO = path.join(RAIZ, 'data', 'guias-fondo');
 
 const DIARIOS = [
   { id: 'explorador', nombre: 'Explorador' },
@@ -45,8 +52,79 @@ const DIARIOS = [
 
 const TIPOS_GRAVES = new Set(['fallo', 'build', 'freno', 'instrucciones', 'pago']);
 
-function aviso(nivel, texto, agente, tipo) {
-  return { nivel, texto: corto(texto), agente, tipo };
+function aviso(nivel, texto, agente, tipo, clave = null) {
+  return { nivel, texto: corto(texto, 240), agente, tipo, ...(clave ? { clave } : {}) };
+}
+
+async function leerGuiasFondo() {
+  const guias = [];
+  for (const fichero of await listarJson(DIR_GUIAS_FONDO)) {
+    const guia = await leerJson(path.join(DIR_GUIAS_FONDO, fichero), null);
+    if (guia && typeof guia === 'object') guias.push({ fichero, guia });
+  }
+  return guias;
+}
+
+async function leerTemasGuionista() {
+  const doc = await leerJson(FICHERO_TEMAS_GUIONISTA, null);
+  if (!doc || !Array.isArray(doc.temas)) return null;
+  return doc.temas;
+}
+
+function fechasComprobadoDe(valor, etiqueta, salida) {
+  if (valor === null || valor === undefined) return;
+  if (Array.isArray(valor)) {
+    valor.forEach((v, i) => fechasComprobadoDe(v, `${etiqueta}[${i}]`, salida));
+    return;
+  }
+  if (typeof valor === 'object') {
+    for (const [k, v] of Object.entries(valor)) {
+      if (k === 'comprobado' && esFecha(v)) salida.push({ etiqueta, fecha: v });
+      else if (v && typeof v === 'object') fechasComprobadoDe(v, `${etiqueta}${etiqueta ? '.' : ''}${k}`, salida);
+    }
+  }
+}
+
+async function avisosPeligrososPublicados() {
+  const avisosPeligrosos = [];
+  const revisar = (origen, titulo, valor) => {
+    const motivos = motivosPeligrosos(valor);
+    if (motivos.length === 0) return;
+    avisosPeligrosos.push(
+      aviso(
+        'ojo',
+        `La pieza publicada «${titulo ?? 'sin título'}» (${origen}) cae en el filtro de seguridad: ${motivos.join('; ')}.`,
+        'vigilante',
+        'peligrosa',
+        `peligrosa:${origen}:${titulo ?? ''}`,
+      ),
+    );
+  };
+  const trucosRaw = await leerJson(FICHERO_TRUCOS, []);
+  const trucos = Array.isArray(trucosRaw) ? trucosRaw : Array.isArray(trucosRaw?.trucos) ? trucosRaw.trucos : [];
+  for (const t of trucos) revisar('data/trucos.json', t?.titulo ?? t?.id, t);
+  for (const [origen, ruta] of [
+    ['trucos-gente.json', path.join(RAIZ, 'data', 'trucos-gente.json')],
+    ['montajes.json', path.join(RAIZ, 'data', 'montajes.json')],
+    ['complementos.json', path.join(RAIZ, 'data', 'complementos.json')],
+  ]) {
+    const lista = await leerJson(ruta, []);
+    for (const item of Array.isArray(lista) ? lista : []) {
+      revisar(origen, item?.titulo ?? item?.nombre, item);
+    }
+  }
+  for (const fichero of await listarMd(DIR_NOVEDADES)) {
+    const texto = await leerTexto(path.join(DIR_NOVEDADES, fichero));
+    if (texto) revisar(`novedad ${fichero}`, fichero, texto);
+  }
+  for (const { fichero, guia } of await leerGuiasFondo()) {
+    revisar(`guía ${fichero}`, guia?.slug ?? fichero, guia);
+  }
+  for (const fichero of await listarJson(path.join(RAIZ, 'data', 'guias'))) {
+    const guia = await leerJson(path.join(RAIZ, 'data', 'guias', fichero), null);
+    if (guia) revisar(`guía de tarea ${fichero}`, guia?.titulo ?? guia?.tarea ?? fichero, guia);
+  }
+  return avisosPeligrosos;
 }
 
 function fechaDeAviso(aviso) {
@@ -169,7 +247,7 @@ async function textosDeWeb() {
 
 async function main() {
   const arranque = Date.now();
-  const hoy = hoyMadrid();
+  const hoy = String(process.env.VIGILANTE_HOY ?? '').trim() || hoyMadrid();
   const avisos = [];
 
   const parada = await existe(FICHERO_PARADA);
@@ -465,12 +543,156 @@ async function main() {
     }
   }
 
+  // Avisos nuevos del bloque 5: guía, temas, comprobados, hoja mensual, truco.
+  const guiasFondo = await leerGuiasFondo();
+  const temasGuionista = await leerTemasGuionista();
+  const pendientesTemas = temasGuionista
+    ? temasGuionista.filter((t) => (t?.estado ?? 'pendiente') === 'pendiente').length
+    : null;
+  const fechasGuias = guiasFondo
+    .map(({ guia }) => guia?.publicado)
+    .filter((f) => esFecha(f))
+    .sort();
+  const ultimaGuiaFecha = fechasGuias.at(-1) ?? null;
+  if (ultimaGuiaFecha && pendientesTemas > 0) {
+    const dias = diasEntre(ultimaGuiaFecha, hoy);
+    if (dias !== null && dias > 9) {
+      avisos.push(
+        aviso(
+          'ojo',
+          `Hace ${dias} días que no se publica ninguna guía y quedan ${pendientesTemas} temas pendientes.`,
+          'guionista',
+          'guia',
+          'guionista:sin-guia',
+        ),
+      );
+    }
+  }
+
+  const contextoGuias = crearContextoGuias(RAIZ);
+  for (const { guia } of guiasFondo) {
+    const { fallos } = validarGuiaFondo(guia, { contexto: contextoGuias, minPalabras: 500 });
+    if (fallos.length > 0) {
+      avisos.push(
+        aviso(
+          'ojo',
+          `La guía «${guia?.slug ?? 'sin slug'}» no pasa su prueba: ${fallos[0]}.`,
+          'guionista',
+          'guia',
+          `guia:no-pasa:${guia?.slug ?? ''}`,
+        ),
+      );
+    }
+  }
+
+  avisos.push(...(await avisosPeligrososPublicados()));
+
+  if (pendientesTemas !== null && pendientesTemas <= 4) {
+    const texto =
+      pendientesTemas === 0
+        ? 'No quedan temas pendientes para las guías.'
+        : `Quedan ${pendientesTemas} ${pendientesTemas === 1 ? 'tema pendiente' : 'temas pendientes'} para las guías.`;
+    avisos.push(aviso('info', texto, 'guionista', 'guia', `guionista:pocos-temas:${pendientesTemas}`));
+  }
+
+  const comprobados = [];
+  const otraIa = await leerJson(FICHERO_OTRA_IA, null);
+  if (otraIa) fechasComprobadoDe(otraIa, 'data/otra-ia.json', comprobados);
+  for (const { fichero, guia } of guiasFondo) {
+    fechasComprobadoDe(guia, `guía ${guia?.slug ?? fichero}`, comprobados);
+  }
+  const vistosComprobado = new Set();
+  const comprobadosViejos = [];
+  for (const item of comprobados) {
+    const dias = diasEntre(item.fecha, hoy);
+    if (dias === null || dias <= 60) continue;
+    const clave = `${item.etiqueta}|${item.fecha}`;
+    if (vistosComprobado.has(clave)) continue;
+    vistosComprobado.add(clave);
+    comprobadosViejos.push(`${item.etiqueta} (${item.fecha})`);
+  }
+  if (comprobadosViejos.length > 0) {
+    avisos.push(
+      aviso(
+        'info',
+        `Hay comprobados con más de 60 días: ${comprobadosViejos.slice(0, 6).join(', ')}${comprobadosViejos.length > 6 ? '…' : ''}.`,
+        'sistema',
+        'comprobado',
+        `comprobado:${comprobadosViejos.join(',')}`,
+      ),
+    );
+  }
+
+  for (const { guia } of guiasFondo) {
+    if (guia?.publicado === hoy) {
+      avisos.push(
+        aviso(
+          'info',
+          `Se ha publicado una guía: «${guia.titulo ?? guia.slug}».`,
+          'guionista',
+          'guia',
+          `guionista:publicada:${guia.slug ?? guia.titulo ?? ''}`,
+        ),
+      );
+    }
+  }
+
+  const docMensual = await leerJson(FICHERO_MENSUAL, null);
+  if (docMensual && Array.isArray(docMensual.meses)) {
+    for (const hoja of docMensual.meses) {
+      const fechaGenerado = String(hoja?.generado ?? hoja?.fecha ?? '').slice(0, 10);
+      if (fechaGenerado === hoy && hoja?.mes) {
+        avisos.push(
+          aviso('info', `Hay hoja mensual nueva: la de ${hoja.mes}.`, 'analista', 'mensual', `mensual:${hoja.mes}`),
+        );
+      }
+    }
+  }
+
+  if (ultimoTrucoFecha) {
+    const diasSinTruco = diasEntre(ultimoTrucoFecha, hoy);
+    if (diasSinTruco !== null && diasSinTruco >= 3) {
+      avisos.push(
+        aviso(
+          'info',
+          `Hace ${diasSinTruco} días que no se publica ningún truco.`,
+          'redactor',
+          'truco',
+          'redactor:sin-truco',
+        ),
+      );
+    }
+  }
+
   const unicos = new Map();
   for (const a of avisos) {
-    const clave = `${a.nivel}|${a.agente}|${a.tipo}|${a.texto}`;
-    if (!unicos.has(clave)) unicos.set(clave, a);
+    const clave = a.clave ?? `${a.nivel}|${a.agente}|${a.tipo}|${a.texto}`;
+    if (!unicos.has(clave)) unicos.set(clave, { ...a, clave });
   }
-  const listaFinal = [...unicos.values()].sort((a, b) => {
+  const estadoPrevio = (await leerJson(FICHERO_AVISOS_ESTADO, null)) ?? {};
+  const presentes = new Set();
+  const nuevoEstado = {};
+  const sinRepetir = [];
+  const siguen = [];
+  for (const a of unicos.values()) {
+    const noUrgente = a.nivel !== 'urgente';
+    if (noUrgente) presentes.add(a.clave);
+    // El mismo día sí se repite: una segunda pasada no puede borrar los avisos
+    // de la primera antes de que alguien los lea.
+    if (noUrgente && estadoPrevio[a.clave] && estadoPrevio[a.clave] !== hoy) {
+      if (a.nivel === 'ojo') siguen.push(a.texto);
+      continue;
+    }
+    const { clave, ...limpio } = a;
+    sinRepetir.push(limpio);
+    if (noUrgente) nuevoEstado[a.clave] = hoy;
+  }
+  for (const clave of presentes) {
+    if (estadoPrevio[clave] && !nuevoEstado[clave]) nuevoEstado[clave] = estadoPrevio[clave];
+  }
+  await escribirJson(FICHERO_AVISOS_ESTADO, nuevoEstado);
+
+  const listaFinal = sinRepetir.sort((a, b) => {
     const orden = (x) => (x.nivel === 'urgente' ? 0 : x.nivel === 'ojo' ? 1 : 2);
     return orden(a) - orden(b) || String(a.agente).localeCompare(String(b.agente)) || a.texto.localeCompare(b.texto);
   });
@@ -486,6 +708,9 @@ async function main() {
   else if (estado === 'atencion') resumen = `Hay ${urgentes.length + ojos.length} ${urgentes.length + ojos.length === 1 ? 'aviso que mirar' : 'avisos que mirar'} (ninguno grave).`;
   else if (infos.length > 0) resumen = `Todo en orden. Hay ${infos.length} ${infos.length === 1 ? 'aviso informativo' : 'avisos informativos'}.`;
   else resumen = 'Todo en orden.';
+  if (siguen.length > 0) {
+    resumen = `${resumen.replace(/^Todo en orden\./, 'Nada nuevo.')} Sin resolver de otros días: ${siguen.length}.`;
+  }
 
   const salida = {
     actualizado: fechaHoraMadrid(),
@@ -493,6 +718,7 @@ async function main() {
     estado,
     resumen,
     avisos: listaFinal,
+    siguen_sin_resolver: siguen,
   };
 
   await escribirJson(FICHERO_VIGILANTE, salida);

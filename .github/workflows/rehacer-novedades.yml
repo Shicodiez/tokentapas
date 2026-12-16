@@ -1,0 +1,92 @@
+name: Rehacer novedades
+
+# Se lanza a mano. Reescribe como reportaje las novedades antiguas que no lo
+# son, una o varias cada vez. Lo lanza Claude empezando por una.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Cuántas novedades intentar como mucho (1 a 3)"
+        required: false
+        default: "1"
+      solo:
+        description: "Solo archivos cuyo nombre contenga este texto (vacío = todos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rehacer-novedades
+  cancel-in-progress: false
+
+jobs:
+  rehacer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado: no se rehace ninguna novedad." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar la web
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci --no-audit --no-fund
+
+      - name: Rehacer las novedades antiguas
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MAX: ${{ inputs.max || '1' }}
+          SOLO: ${{ inputs.solo }}
+        run: node agentes/herramientas/rehacer-novedades.mjs --max="$MAX" ${SOLO:+"--solo=$SOLO"}
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/herramientas/estado/rehacer-novedades.json ]; then
+            node -e "
+              const e = require('./agentes/herramientas/estado/rehacer-novedades.json');
+              const l = ['### Rehacer novedades', '', 'Fecha: ' + (e.fecha || ''), 'Intentos: ' + (e.intentos ? e.intentos.length : 0), 'Rehechas: ' + (e.rehacidas ? e.rehacidas.length : 0)];
+              for (const r of e.rehacidas || []) l.push('- Rehecha: ' + r.archivo);
+              for (const r of e.intentos || []) if (!r.ok) l.push('- Sin cambiar: ' + r.archivo + ' — ' + (r.motivo || ''));
+              require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, l.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always() && steps.freno.outputs.parado == 'false'
+        env:
+          SOLO: ${{ inputs.solo }}
+        run: |
+          git config user.name "TokenTapas Rehacer"
+          git config user.email "rehacer@tokentapas.com"
+          git add -A -- data/novedades agentes/herramientas/estado/rehacer-novedades.json
+          if git diff --cached --quiet; then
+            echo "No hay cambios que guardar."
+          else
+            git commit -m "Rehacer novedades: ${SOLO:-lote manual}"
+            git push || (git pull --rebase && git push)
+          fi

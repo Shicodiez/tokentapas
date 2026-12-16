@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import {
   corto,
@@ -21,6 +22,13 @@ import {
 } from './lib/tendencias.mjs';
 import { CITA_WIKIMEDIA, URL_WIKIMEDIA, leerWikipedia } from './lib/wikipedia.mjs';
 import { combinarTemas, leerContenidoWeb } from './lib/temas.mjs';
+import {
+  SITIO_SEARCH_CONSOLE,
+  idiomasDeProyecto,
+  obtenerSearchConsole28,
+  obtenerSearchConsoleMes,
+} from './lib/searchconsole.mjs';
+import { construirHojaMensual, guardarHojaMensual, mesPendiente } from './lib/mensual.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ
@@ -28,8 +36,10 @@ const RAIZ = process.env.TOKENTAPAS_RAIZ
   : path.resolve(AQUI, '..', '..');
 const FICHERO_ANALISTA = path.join(RAIZ, 'control', 'analista.json');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
+const FICHERO_MENSUAL = path.join(RAIZ, 'control', 'mensual.json');
 const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'analista.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
+const SITIO_SC = process.env.SEARCH_CONSOLE_SITE || SITIO_SEARCH_CONSOLE;
 const WIKI_CONFIG = path.join(RAIZ, 'agentes', 'analista', 'tendencias', 'wikipedia.json');
 
 const SITIO = (process.env.ANALISTA_SITIO ?? 'https://tokentapas.com').replace(/\/+$/, '');
@@ -106,6 +116,21 @@ async function actualizarControl(resumen, estado, avisosNuevos = []) {
   await escribirJson(FICHERO_CONTROL, lista);
 }
 
+async function leerGuiasFondo() {
+  try {
+    const dir = path.join(RAIZ, 'data', 'guias-fondo');
+    const ficheros = (await readdir(dir)).filter((f) => f.endsWith('.json'));
+    const guias = [];
+    for (const f of ficheros) {
+      const g = await leerJson(path.join(dir, f), null);
+      if (g?.slug && g?.publicado) guias.push({ slug: g.slug, titulo: g.titulo ?? '', publicado: g.publicado });
+    }
+    return guias;
+  } catch {
+    return [];
+  }
+}
+
 async function leerTemas({ hoy, contenidoWeb }) {
   let tendencias;
   try {
@@ -180,6 +205,7 @@ async function main() {
   let cf = null;
   let cfError = null;
   let detalle = null;
+  let cfSiteTag = null;
 
   if (!sinClaves) {
     try {
@@ -214,6 +240,7 @@ async function main() {
         siteTag = String(sitio.site_tag ?? '').trim();
       }
       if (!siteTag) throw new Error('El sitio de Cloudflare no tiene identificador (site tag).');
+      cfSiteTag = siteTag;
 
       const hasta = sumarDias(hoy, -1);
       const desde = sumarDias(hasta, -6);
@@ -239,6 +266,83 @@ async function main() {
     } catch (error) {
       cfError = error.message;
     }
+  }
+
+  const tokenSC = String(process.env.SEARCH_CONSOLE_ACCESS_TOKEN ?? '').trim();
+  const idiomas = idiomasDeProyecto(RAIZ);
+  let sc;
+  if (SIN_RED) {
+    sc = { estado: 'sin-datos' };
+  } else if (!tokenSC) {
+    sc = { estado: 'sin-acceso' };
+  } else {
+    try {
+      sc = await obtenerSearchConsole28({ token: tokenSC, sitio: SITIO_SC, hoy, idiomas });
+    } catch (error) {
+      sc = { estado: 'sin-datos', motivo: corto(error.message, 200) };
+    }
+  }
+  if (!sc || !sc.estado) sc = { estado: 'sin-datos' };
+  const searchConsolePublico = sc.estado === 'ok' ? sc : { estado: sc.estado };
+
+  let hojaMensualNueva = null;
+  try {
+    const pendiente = await mesPendiente({ ruta: FICHERO_MENSUAL, hoy });
+    if (pendiente.pendiente) {
+      let cfMes = null;
+      let cfMesAnterior = null;
+      if (!sinClaves && cfSiteTag) {
+        try {
+          const filasMes = await consultar({
+            token,
+            account,
+            siteTag: cfSiteTag,
+            desde: pendiente.desde,
+            hasta: pendiente.hasta,
+          });
+          const filasPrevias = await consultar({
+            token,
+            account,
+            siteTag: cfSiteTag,
+            desde: pendiente.anterior_desde,
+            hasta: pendiente.anterior_hasta,
+          });
+          cfMes = agregar(filasMes);
+          cfMesAnterior = agregar(filasPrevias);
+        } catch (error) {
+          console.log(`[analista] No se han podido leer las visitas del mes anterior: ${corto(error.message, 160)}`);
+        }
+      }
+      let scMes = tokenSC && !SIN_RED ? null : { estado: tokenSC ? 'sin-datos' : 'sin-acceso' };
+      if (!scMes) {
+        try {
+          scMes = await obtenerSearchConsoleMes({
+            token: tokenSC,
+            sitio: SITIO_SC,
+            desde: pendiente.desde,
+            hasta: pendiente.hasta,
+            idiomas,
+          });
+        } catch (error) {
+          scMes = { estado: 'sin-datos' };
+          console.log(`[analista] No se ha podido leer Search Console del mes: ${corto(error.message, 160)}`);
+        }
+      }
+      const guiasMes = await leerGuiasFondo();
+      hojaMensualNueva = construirHojaMensual({
+        hoy,
+        cfActual: cfMes,
+        cfAnterior: cfMesAnterior,
+        searchConsole: scMes,
+        guias: guiasMes,
+        contenidoWeb,
+        generado: fechaHoraMadrid(),
+      });
+      await guardarHojaMensual({ ruta: FICHERO_MENSUAL, hoja: hojaMensualNueva });
+      console.log(`[analista] Hoja mensual de ${hojaMensualNueva.mes} guardada.`);
+    }
+  } catch (error) {
+    console.log(`[analista] No se ha podido escribir la hoja mensual: ${corto(error.message, 200)}`);
   }
 
   let seo = null;
@@ -288,6 +392,7 @@ async function main() {
       subidas: (wikipedia.subidas ?? []).slice(0, 10),
       bajadas: (wikipedia.bajadas ?? []).slice(0, 10),
     },
+    search_console: searchConsolePublico,
     fuentes: fuentes().map(({ nombre, cita }) => ({ nombre, cita })),
   };
 
@@ -341,6 +446,7 @@ async function main() {
           robots: seo.robots,
         }
       : null,
+    search_console: searchConsolePublico,
     propuestas: propuestas.propuestas,
     tendencias: temas.map((tema) => ({
       tema: tema.tema,
@@ -363,6 +469,33 @@ async function main() {
   await escribirJson(FICHERO_ANALISTA, salida);
 
   const avisos = [];
+  if (sc.estado !== 'ok') {
+    avisos.push({
+      fecha: fechaHoraMadrid(),
+      nivel: 'info',
+      texto:
+        sc.estado === 'sin-acceso'
+          ? 'Analista: Search Console ha respondido sin acceso (sin-acceso); el informe sale sin datos de Google.'
+          : 'Analista: este lunes no hay datos nuevos de Search Console (sin-datos); el informe sale sin datos de Google.',
+      slug: null,
+      tipo: 'search_console',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    });
+  }
+  if (hojaMensualNueva) {
+    avisos.push({
+      fecha: fechaHoraMadrid(),
+      nivel: 'info',
+      texto: `Analista: nueva hoja mensual de ${hojaMensualNueva.mes} en control/mensual.json.`,
+      slug: null,
+      tipo: 'mensual',
+      confirmado: true,
+      fuente: null,
+      cita: null,
+    });
+  }
   if (estado === 'ok') {
     avisos.push({
       fecha: fechaHoraMadrid(),
@@ -397,6 +530,8 @@ async function main() {
   registro.propuestas = propuestas.propuestas.length;
   registro.visitas = cf?.actual.visitas ?? null;
   registro.tendencias = temas.length;
+  registro.search_console = sc.estado;
+  registro.mensual = hojaMensualNueva?.mes ?? null;
   registro.resumen = resumen;
   registro.duracion_seg = Math.round((Date.now() - arranque) / 1000);
   await escribirJson(FICHERO_REGISTRO, registro);

@@ -70,6 +70,9 @@ const FUENTE = [
   'La compañía explica que el control de edición permite cambiar una parte de la imagen sin tocar el resto. Así se puede ajustar el fondo de una portada y dejar el texto como estaba.',
   'Según el anuncio oficial, la herramienta está pensada para quien crea o retoca imágenes dentro de la aplicación. El equipo de Google dice que los estilos se eligen con un toque y que la edición mantiene el resto de la imagen igual.',
   'La fuente también cuenta que la función llega primero a la aplicación de Gemini. No detalla cuándo estará en todos los dispositivos ni si cambiará de nombre más adelante.',
+  'Google indica que el anuncio está disponible para cuentas personales y que los paquetes de estilo se pueden combinar con otras herramientas de edición. La empresa recomienda revisar el resultado antes de guardar la imagen final y probar varias opciones hasta dar con el aspecto deseado.',
+  'Otra novedad que menciona la compañía es que la edición parcial ayuda a mantener el texto de una portada sin cambios cuando solo se quiere cambiar el fondo o el color. El anuncio no incluye precios ni fechas exactas de llegada a otros dispositivos.',
+  'La ayuda oficial recuerda que estas funciones pueden cambiar de nombre con el tiempo y que conviene mirar las opciones disponibles en la aplicación antes de usarlas. Si una opción no aparece, lo mejor es volver a abrir la aplicación y comprobar que está actualizada.',
 ].join('\n\n');
 
 const CANDIDATO = {
@@ -321,16 +324,21 @@ await prueba('Truco con ojo_con que no sale de la ayuda oficial: rechazado', asy
     texto:
       'Sirve para ver tus datos en un gráfico sin dibujarlo a mano. Adjuntas la hoja y pides lo que quieres.',
     para_que_te_sirve:
-      'Te sirve para preparar una presentación con los números del mes. Por ejemplo, cuando tienes que enseñar las ventas en una reunión y no quieres montar el gráfico a mano.',
+      'Te sirve para preparar una presentación con los números del mes. Por ejemplo, cuando tienes que enseñar las ventas en una reunión y no quieres montar el gráfico a mano. También te saca de un apuro si preparas una entrega para clase o para tu equipo y no quieres perder tiempo maquetando la hoja de cálculo.',
     categoria: 'Otro',
     dificultad: 'Fácil',
     cita: 'Gemini permite crear un gráfico a partir de una hoja de cálculo',
     pasos: [
-      'Abre Gemini y ten la sesión iniciada en tu cuenta.',
-      'Adjunta tu hoja de cálculo desde la caja de texto.',
-      'Pide el gráfico que quieras y envía el mensaje.',
+      'Abre Gemini y ten la sesión iniciada en tu cuenta antes de empezar a trabajar con tu hoja de cálculo.',
+      'Adjunta tu hoja de cálculo desde la caja de texto y comprueba que Gemini la ha leído correctamente.',
+      'Pide el gráfico que quieras y envía el mensaje con tus palabras para que Gemini lo dibuje.',
+      'Pulsa «Editar» debajo del gráfico y explica qué etiquetas o qué tipo de gráfico quieres cambiar.',
+      'Revisa el resultado y, si algo no te encaja, vuelve a explicar el cambio y pide una actualización.',
     ],
-    necesitas: ['Ten la sesión iniciada en Gemini.'],
+    necesitas: [
+      'Ten la sesión iniciada en Gemini para poder subir tu archivo y pedir el gráfico.',
+      'Si Gemini tarda un poco en leer el archivo, espera sin cerrar la conversación y vuelve a intentarlo.',
+    ],
     ojo_con: [],
   };
   const contexto = {
@@ -426,7 +434,7 @@ await prueba('Rehacer conserva todas las fuentes y la actualización', async () 
           { url: 'https://blog.google/a', texto: 'Fuente A con datos.', verificacion: { tipo: 'rss', url: 'https://feed/a', enlace: 'https://blog.google/a' } },
           { url: 'https://blog.google/b', texto: 'Fuente B con datos.', verificacion: { tipo: 'rss', url: 'https://feed/b', enlace: 'https://blog.google/b' } },
         ],
-        texto: 'TEXTO DE LA FUENTE 1 (https://blog.google/a):\nFuente A con datos.\n\nTEXTO DE LA FUENTE 2 (https://blog.google/b):\nFuente B con datos.',
+        texto: `TEXTO DE LA FUENTE 1 (https://blog.google/a):\nFuente A con datos.\n\nTEXTO DE LA FUENTE 2 (https://blog.google/b):\nFuente B con datos.\n\n${FUENTE}\n\n${FUENTE}`.replace(/\n\n\n+/g, '\n\n'),
         verificacion: [
           { tipo: 'rss', url: 'https://feed/a', enlace: 'https://blog.google/a' },
           { tipo: 'rss', url: 'https://feed/b', enlace: 'https://blog.google/b' },

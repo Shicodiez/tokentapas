@@ -15,6 +15,7 @@ import {
 import { escribirJson, leerJson } from './comun.mjs';
 import { claveURL, estable, hash } from '../../comun/util.mjs';
 import { BLOQUE_ESTILO } from '../../comun/estilo.mjs';
+import { BLOQUE_SEGURIDAD_PELIGROSAS } from '../../comun/piezas-peligrosas.mjs';
 
 const RUTA_PROPUESTA = ['agentes', 'borradores', 'montajes', 'propuesta.json'];
 const RUTA_ESTADO = ['agentes', 'redactor', 'estado', 'montajes-usados.json'];
@@ -38,6 +39,8 @@ REGLAS
 - Nada de enlaces dentro de los textos.
 - Si el proyecto es de cripto, apuestas, contenido adulto, salud, abogacía, dinero, vigilancia, spam, saltarse normas, imitar personas reales o hacking, descártalo.
 - Puedes contar proyectos técnicos; si hace falta usar código, la terminal o una API, dilo en una frase y marca el nivel «avanzado».
+
+${BLOQUE_SEGURIDAD_PELIGROSAS}
 
 ${BLOQUE_ESTILO}
 

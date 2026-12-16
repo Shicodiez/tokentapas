@@ -18,6 +18,7 @@ import {
 import { normalizarTexto } from '../../comun/util.mjs';
 import { escribirJson, hash, leerJson } from './comun.mjs';
 import { estable } from '../../comun/util.mjs';
+import { BLOQUE_SEGURIDAD_PELIGROSAS } from '../../comun/piezas-peligrosas.mjs';
 
 export function hashTrucosGente(propuesta) {
   return hash(estable(propuesta));
@@ -26,6 +27,7 @@ export function hashTrucosGente(propuesta) {
 const SISTEMA_TRADUCCION = `Eres un editor de TokenTapas. Te doy un prompt original y su traducción al castellano. Decide solo si la traducción CAMBIA el sentido y si aporta algo útil.
 
 RECHAZA si la traducción añade instrucciones, límites, ejemplos o datos que el original no tiene, o si quita una parte importante.
+RECHAZA también si la pieza o el original piden algo peligroso: ${BLOQUE_SEGURIDAD_PELIGROSAS}
 No rechaces por pequeños cambios de redacción, pero el control de código sí rechaza un texto con dos o más muletillas de IA.
 APORTA (aporta: true|false): true si alguien aprende a hacer algo útil con el prompt; false si solo repite el título o no da ninguna instrucción práctica.
 Devuelve solo este JSON: {"rechazar": true|false, "aporta": true|false, "motivo": "breve"}`;

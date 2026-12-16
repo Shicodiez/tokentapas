@@ -5,6 +5,7 @@
 
 import { diasEntre, normalizarTexto } from './comun.mjs';
 import { leerBorradoresExistentes } from './usadas.mjs';
+import { empresaCanonica } from '../../comun/empresa.mjs';
 
 const VENTANA_DIAS = 7;
 
@@ -62,7 +63,12 @@ export function productoDeCandidato(candidato) {
 }
 
 export function empresaDe(candidato) {
-  return candidato?.slug ?? candidato?.empresa ?? null;
+  if (candidato?.slug) return candidato.slug;
+  const empresa = candidato?.empresa ?? null;
+  if (!empresa) return null;
+  const canonica = empresaCanonica(empresa);
+  if (canonica === 'spacexsi') return 'grok';
+  return canonica || empresa;
 }
 
 function dentroDeVentana(fecha, hoy, dias = VENTANA_DIAS) {

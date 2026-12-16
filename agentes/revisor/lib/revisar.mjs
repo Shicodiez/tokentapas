@@ -17,6 +17,8 @@ import { paisMencionado } from '../../comun/paises.mjs';
 import { BLOQUE_ESTILO, motivoEstilo } from '../../comun/estilo.mjs';
 import { repeticionInterna } from '../../comun/calidad.mjs';
 import { limpiarEncaje, validarComoEncaja } from '../../comun/encaje.mjs';
+import { BLOQUE_SEGURIDAD_PELIGROSAS, motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
+import { validarTituloGoogle } from '../../comun/titulo-google.mjs';
 import { separarActualizaciones } from '../../comun/actualizaciones-texto.mjs';
 
 export const TIPOS = ['funcion-nueva', 'modelo-nuevo', 'privacidad', 'otra'];
@@ -271,6 +273,16 @@ export function validarFormato({ datos, cuerpo, hoy, contextoTokenTapas = null }
   else if (fecha > hoy) errores.push('la fecha es futura');
   if (!TIPOS.includes(tipo)) errores.push(`el tipo "${tipo || '(vacío)'}" no es uno de los 4 permitidos`);
   if (ia && !/^[a-z0-9-]+$/.test(ia)) errores.push(`el slug de la IA "${ia}" no es válido`);
+  const tituloGoogleBruto =
+    datos.titulo_google === undefined || datos.titulo_google === null || String(datos.titulo_google).trim() === ''
+      ? null
+      : String(datos.titulo_google).trim();
+  let tituloGoogle = null;
+  if (tituloGoogleBruto) {
+    const tg = validarTituloGoogle(tituloGoogleBruto);
+    if (!tg.ok) errores.push(`título de Google: ${tg.errores.join('; ')}`);
+    else tituloGoogle = tg.titulo;
+  }
   if (fuentes.length === 0) errores.push('no hay ninguna fuente');
   for (const url of fuentes) {
     if (!esURL(url)) errores.push(`la fuente "${url}" no es una dirección web válida`);
@@ -338,7 +350,7 @@ export function validarFormato({ datos, cuerpo, hoy, contextoTokenTapas = null }
     .join('\n\n')
     .trim();
   const texto = [textoBase, ...actualizaciones].join('\n\n').trim();
-  const completo = `${titulo}\n${resumen}\n${texto}`;
+  const completo = `${titulo}\n${tituloGoogle ?? ''}\n${resumen}\n${texto}`;
   const textoParaCopias = [
     prosa,
     secciones.que_cambia ?? '',
@@ -377,6 +389,8 @@ export function validarFormato({ datos, cuerpo, hoy, contextoTokenTapas = null }
   if (/<\/?[a-z][\s\S]*?>/i.test(completo)) errores.push('el texto no puede llevar HTML');
   const motivoDeEstilo = motivoEstilo(completo);
   if (motivoDeEstilo) errores.push(motivoDeEstilo);
+  const peligros = motivosPeligrosos(completo);
+  if (peligros.length > 0) errores.push(`texto peligroso: ${peligros.join('; ')}`);
 
   const repeticion = repeticionInterna(textoParaRepeticion);
   if (repeticion) {
@@ -386,6 +400,7 @@ export function validarFormato({ datos, cuerpo, hoy, contextoTokenTapas = null }
   return {
     errores,
     titulo,
+    titulo_google: tituloGoogle,
     resumen,
     fecha,
     tipo,
@@ -629,6 +644,7 @@ export async function revisarFuentesYTexto({
 export const SISTEMA_SEGUNDA_OPINION = `Eres un editor de TokenTapas, una web para todos los niveles, desde principiantes hasta gente con experiencia, que quiere entender las novedades de las inteligencias artificiales. Te doy una noticia ya escrita con sus citas literales. Tu trabajo es decidir si hay que rechazarla y si aporta algo propio.
 
 RECHAZA (rechazar: true) si:
+- ${BLOQUE_SEGURIDAD_PELIGROSAS}
 - está mal explicada: alguien que empieza no entendería ni de qué va, aunque el tema sea avanzado;
 - el título exagera o promete más de lo que dicen las citas;
 - solo sirve para empresas (cuentas de empresa que una persona no puede tener).
@@ -653,6 +669,7 @@ export async function segundaOpinion({ formato, citas, ia }) {
   const usuario = [
     `IA: ${ia}`,
     `Título: ${formato.titulo}`,
+    ...(formato.titulo_google ? [`Título para Google: ${formato.titulo_google}`] : []),
     `Resumen: ${formato.resumen}`,
     '',
     'Texto de la novedad:',

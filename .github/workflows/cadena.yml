@@ -2,7 +2,7 @@ name: Cadena
 
 # GitHub solo permite encadenar 3 niveles de workflow_run. Para que la cadena
 # completa funcione, este workflow arranca al terminar el Verificador y llama
-# en orden a los demás (Archivista -> Redactor -> Revisor -> Publicador -> Traductor -> Vigilante).
+# en orden a los demás (Archivista -> Redactor -> Revisor -> Publicador -> Guionista -> Traductor -> Vigilante).
 # Antes de nada comprueba las marcas del día: solo corre una vez y solo si el
 # Explorador y el Verificador hicieron una pasada real. Un lanzamiento a mano
 # siempre funciona.
@@ -59,21 +59,32 @@ jobs:
     uses: ./.github/workflows/publicador.yml
     secrets: inherit
 
+  # Guía a fondo de la semana (miércoles; reintenta jueves y viernes). Su fallo
+  # no puede parar la Cadena ni el Vigilante: traductor y vigilante llevan
+  # !cancelled(), que corre aunque algo de antes falle. Aquí no se puede poner
+  # continue-on-error (GitHub no lo admite en un job con «uses» y no arrancaría
+  # la Cadena entera): va dentro de guionista.yml.
+  guionista:
+    needs: [comprobar, publicador]
+    if: needs.comprobar.outputs.seguir == 'true' && !cancelled() && needs.publicador.result == 'success'
+    uses: ./.github/workflows/guionista.yml
+    secrets: inherit
+
   # Lo publicado hoy, a todos los idiomas. Si falla, la web española sigue igual y el Vigilante avisa.
   traductor:
-    needs: [comprobar, publicador]
+    needs: [comprobar, publicador, guionista]
     if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/traductor.yml
     secrets: inherit
 
   vigilante:
-    needs: [comprobar, publicador, traductor]
+    needs: [comprobar, publicador, guionista, traductor]
     if: needs.comprobar.outputs.seguir == 'true' && !cancelled()
     uses: ./.github/workflows/vigilante.yml
     secrets: inherit
 
   marcar:
-    needs: [comprobar, archivista, redactor, revisor, publicador, vigilante]
+    needs: [comprobar, archivista, redactor, revisor, publicador, guionista, vigilante]
     if: |
       always() &&
       needs.comprobar.outputs.seguir == 'true' &&

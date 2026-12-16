@@ -1,9 +1,29 @@
 # Agentes y horarios
 
 ## Pasada diaria (Madrid)
-- **06:10** — Explorador → Verificador → Cadena (Archivista → Redactor → Revisor → Publicador → Vigilante). Respaldo a las **07:10**.
+- **06:10** — Explorador → Verificador → Cadena (Archivista → Redactor → Revisor → Publicador → Guionista → Traductor → Vigilante). Respaldo a las **07:10**.
 - **07:40** — Despensero. Respaldo a las **08:40**.
 - Los horarios `schedule` de GitHub se mantienen como respaldo del respaldo.
+
+## El Guionista (miércoles; reintenta jueves y viernes)
+- Escribe como mucho **una guía a fondo por semana** para `/guias/`. Si ya hay una publicada en los últimos 6 días, no hace nada.
+- Objetivo: `agentes/guionista/temas.json` (el primero con `estado: "pendiente"`). Claude añade temas; el agente solo cambia su estado (`pendiente` → `publicada` o `descartado`).
+- Antes de empezar compila la web con `SIN_IMAGENES=1` y monta el **dossier** solo con:
+  - las páginas propias del tema (`dossier`, leyendo `dist/<ruta>/index.html`; si lleva `#id`, solo ese elemento) y sus enlaces oficiales;
+  - las páginas de `ayuda_google` (solo `support.google.com`, por `agentes/comun/red.mjs`).
+  No abre webs de otras compañías ni usa lo que «sepa» la IA. Lo que el dossier diga «por confirmar» no se afirma.
+- Si el dossier no da para una guía honrada, el tema pasa a `descartado` con su motivo y se prueba el siguiente (máximo 3 temas por pasada).
+- Escribe el JSON de `docs/FORMATO-DATOS.md` («Guías a fondo»): entre 650 y 950 palabras, `publicado` = hoy, `comprobado` = la fecha más antigua que traen las páginas del dossier (nunca hoy por defecto), `titulo_google` con las búsquedas reales, bloque `especial: "puestos"` si el tema lo pide (sin nombres de modelo ni puestos en el texto) y `fuentes` solo con enlaces oficiales que estén en el dossier. Devuelve aparte un `respaldo`: cada afirmación sobre una IA con una cita literal del dossier; se guarda en `agentes/registro/guionista-respaldo-<slug>.json`, nunca dentro de la guía.
+- Controles, en este orden; si algo falla hay un segundo intento con los motivos y, si vuelve a fallar, no se publica y se avisa:
+  1. `agentes/comun/guia-fondo-validacion.mjs`: largo, pago, lugares, muletillas, enlaces internos; además cifras y rutas de menú (`Menú → Opción`) que salgan del dossier, citas literales del respaldo y nada de puestos ni nombres de modelos.
+  2. Parecido máximo de 0,4 con cualquier guía, clase, ficha o truco nuestro (`parecidoCon`) y ninguna secuencia de 8 palabras copiada del dossier.
+  3. El filtro de piezas peligrosas del punto 1.
+  4. Segunda opinión con el encargo contrario: puede tumbar la guía, nunca aprobarla sola.
+  5. `npm run build` sin errores con la guía puesta y `dist/guias/<slug>/index.html`; si no, se retira la guía.
+- Al publicar: `estado: "publicada"` y la fecha en el tema, fila `guionista` en `control/agentes.json`, registro en `agentes/registro/guionista.json` y el respaldo en `agentes/registro/guionista-respaldo-<slug>.json`.
+- Workflow propio `guionista.yml` (`workflow_call` y `workflow_dispatch`), freno `agentes/PARADA`. En la Cadena va después del Publicador y antes del Traductor; su fallo no para ni la Cadena ni el Vigilante.
+- Si un tema falla sus dos intentos, se le suma 1 en `fallos` y pasa detrás de los que aún no se han probado: no puede atascar la cola.
+- El agente recibe una guía escrita por Claude (`que-es-qwen`) como modelo de forma y tono, nunca como fuente de datos.
 
 ## El despertador de Cloudflare
 GitHub a veces no lanza sus ejecuciones programadas. Para no depender de eso, Sergio tiene un Worker de Cloudflare («despertador», código en `despertador/despertador.js`, fuera del repositorio) que llama a la API de GitHub y arranca los workflows con `workflow_dispatch`:
@@ -21,11 +41,23 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 
 ## El Analista (lunes)
 - **08:10** — Analista: lee las visitas de Cloudflare, revisa el SEO, junta las tendencias de IA de la semana y las visitas de Wikipedia, y deja 3-5 propuestas para Sergio. Solo propone; no cambia nada.
+- **Search Console (solo lectura, sin claves):** en `analista.yml` pide `id-token: write` y usa `google-github-actions/auth@v2` con `token_format: access_token`, alcance `https://www.googleapis.com/auth/webmasters.readonly` y `continue-on-error: true`. La cuenta es `analista-search-console@tokentapas-analista.iam.gserviceaccount.com` y la propiedad `sc-domain:tokentapas.com`. **Nunca** se crea una clave JSON.
+- `agentes/analista/lib/searchconsole.mjs` consulta con `fetch`, solo lectura: búsquedas, páginas y total por carpeta de idioma (`/en/`, `/pt/`…; sin carpeta, español) de los últimos 28 días con datos (hasta hace 3 días, lo que tarda Google) frente a los 28 anteriores. Antes de guardar quita búsquedas con posibles datos personales (correos, teléfonos, nombres con apellidos) y las que nombren lugares: el repositorio es público.
+- Si Search Console responde 401 o 403, el informe sale igual con `search_console: { "estado": "sin-acceso" }`; es un aviso `info`, nunca un fallo.
+- **Hoja mensual:** en su primera pasada de cada mes a partir del día 4 (antes Google no tiene cerrado el mes) escribe `control/mensual.json` con el mes anterior completo (visitas y comparación, 10 páginas más vistas, de dónde vienen, clics e impresiones de Google por idioma, 10 páginas y 20 búsquedas con más impresiones, guías publicadas y 3 frases en castellano sencillo). Guarda los 12 últimos meses; lo que no exista va a `null` y la frase lo dice. **No se mide quién vuelve** (pediría aviso de cookies).
+- Las búsquedas con impresiones que no contesta ninguna guía, clase ni ficha van en `ideas_guias` (para Claude); el Guionista no las usa directamente.
 - El **Despensero** lee cada día el feed RSS oficial de «Tendencias del momento» de Google Trends en 13 países y guarda solo las búsquedas de IA en `agentes/analista/estado/tendencias.json` (máximo 60 días). Ese paso es solo código, sin DeepSeek, y va con `continue-on-error`.
-- Fuentes: Google Trends (solo `/trending/rss`) y Wikimedia pageviews (CC0). Prohibido `/explore`, `/trends/api`, pytrends y los servicios de pago.
+- Fuentes: Google Trends (solo `/trending/rss`), Wikimedia pageviews (CC0) y Search Console (solo lectura). Prohibido `/explore`, `/trends/api`, pytrends y los servicios de pago.
 
 ## Secciones nuevas (sin workflows nuevos)
 - **Trucos de la gente:** el Revisor ya no rechaza la propuesta del día por encontrarse a sí misma; los usados quedan como `publicado` o `rechazado`. Como mucho 1 de cada 3 trucos publicados puede ser de imagen; el resto son tareas de texto.
 - **Lo que monta la gente:** va dentro del Redactor, el Revisor y el Publicador que ya corren en la Cadena. Coge «Show HN» de IA de los últimos 14 días con 20 puntos o más, escribe la ficha y la publica en `data/montajes.json` (máximo 1 al día y 30 a la vez). Se puede saltar con `--sin-montajes`.
 - **Complementos:** también dentro de la Cadena. Busca extensiones y programas pequeños en GitHub con licencia libre, 200 estrellas o más y cambios recientes; publica en `data/complementos.json` (máximo 1 al día y 40 a la vez) y repasa cada 30 días los que ya están. Se puede saltar con `--sin-complementos`.
 - **Vigilante:** avisa con nivel `ojo` si pasan 3 días seguidos sin publicar nada en estas tres secciones.
+- **Filtro de piezas peligrosas (16 dic 2026):** `agentes/comun/piezas-peligrosas.mjs` (`motivosPeligrosos`) rechaza lo que anime a ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; dar a una IA contraseñas, claves, dinero o control total; saltarse normas o filtros de una IA (jailbreak, «sin restricciones», «escapar») o fingir que no es una IA; o apagar antivirus, permisos o avisos de seguridad. Se aplica en el Redactor (trucos de la casa, trucos de la gente, montajes y complementos) antes de proponer, y en el Revisor antes de aprobar, mirando el texto y también el original en inglés. Programar con IA, un truco avanzado con terminal y pasos oficiales o una herramienta de seguridad que explica riesgos son válidos.
+- **Vigilante (bloque 5, 16 dic 2026):**
+  - `ojo`: más de 9 días sin guía nueva y con temas pendientes; una guía de `data/guias-fondo/` no pasa `validarGuiaFondo`; una pieza publicada cae en el filtro de piezas peligrosas.
+  - `info`: quedan 4 temas o menos; algún `comprobado` de `data/otra-ia.json` o de las guías tiene más de 60 días; se ha publicado una guía; hay hoja mensual nueva; tres días seguidos sin truco.
+  - Los avisos no urgentes no se repiten cada día si no han cambiado (`agentes/vigilante/estado/avisos.json`), aunque el mismo día sí; los «ojo» que siguen sin arreglar se cuentan en el resumen y van en `siguen_sin_resolver`. Los `urgente` se repiten siempre. El aviso viejo «LMArena: undefined» se arregló para que diga qué pasa.
+- **Novedades antiguas:** workflow manual `rehacer-novedades.yml` (`workflow_dispatch`, con `max` y `solo`), con la clave de GitHub como secreto (`DEEPSEEK_API_KEY`). Usa `agentes/herramientas/rehacer-novedades.mjs`, conserva fecha, dirección, fuentes, `titulo_google` y los bloques «Actualización», y pasa por el Revisor. Si la fuente no da para 220 palabras (o el filtro la deja corta), la pieza se queda como está y se marca `indexar: false` con su `motivo_no_indexar`. No se ejecuta solo: lo lanza Claude.
+- **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.

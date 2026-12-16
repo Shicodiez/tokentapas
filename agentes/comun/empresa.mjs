@@ -1,5 +1,24 @@
 import { normalizar } from './util.mjs';
 
+// xAI pasó a llamarse SpaceXSI (16 dic 2026). Las dos formas son la misma
+// empresa para deduplicar y para reconocer avisos de fuentes.
+const ALIAS_EMPRESA = new Map([
+  ['xai', 'spacexsi'],
+  ['spacexsi', 'spacexsi'],
+  ['spacex', 'spacexsi'],
+]);
+
+export function empresaCanonica(valor) {
+  const normal = normalizar(valor);
+  return ALIAS_EMPRESA.get(normal) ?? normal;
+}
+
+export function mismaEmpresa(a, b) {
+  const ca = empresaCanonica(a);
+  const cb = empresaCanonica(b);
+  return Boolean(ca && cb && ca === cb);
+}
+
 export function restoEsVariante(resto) {
   if (!resto) return true;
   const compacto = String(resto).replace(/\s+/g, '');

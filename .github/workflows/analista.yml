@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: analista
@@ -27,12 +28,25 @@ jobs:
         with:
           node-version: "22"
 
+      # Federación de identidades con GitHub: sin claves JSON guardadas.
+      # Si Google no da permiso, el paso falla pero el Analista sigue sin datos de Google.
+      - name: Pedir permiso a Google (Search Console, solo lectura)
+        id: google-auth
+        uses: google-github-actions/auth@v2
+        continue-on-error: true
+        with:
+          workload_identity_provider: "projects/108179937319/locations/global/workloadIdentityPools/github/providers/github-actions"
+          service_account: "analista-search-console@tokentapas-analista.iam.gserviceaccount.com"
+          token_format: access_token
+          access_token_scopes: "https://www.googleapis.com/auth/webmasters.readonly"
+
       - name: Leer las visitas y revisar el SEO
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SEARCH_CONSOLE_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
           WIKIMEDIA_USER_AGENT: "TokenTapas-Analista/1.0 (https://tokentapas.com; tokentapas@gmail.com)"
         run: node agentes/analista/index.mjs
 
@@ -70,7 +84,7 @@ jobs:
         run: |
           git config user.name "Analista TokenTapas"
           git config user.email "analista@tokentapas.com"
-          for fichero in control/analista.json control/agentes.json agentes/registro/analista.json; do
+          for fichero in control/analista.json control/agentes.json control/mensual.json agentes/registro/analista.json; do
             if [ -e "$fichero" ]; then git add -A -- "$fichero"; fi
           done
           if git diff --cached --quiet; then

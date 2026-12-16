@@ -1,0 +1,111 @@
+name: Guionista
+
+on:
+  workflow_dispatch:
+    inputs:
+      hoy:
+        description: "Fecha de prueba AAAA-MM-DD (vacío = hoy en Madrid)"
+        required: false
+        default: ""
+      forzar:
+        description: "1 = saltar la comprobación de día y de guía reciente (solo pruebas)"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      hoy:
+        description: "Fecha de prueba AAAA-MM-DD (vacío = hoy en Madrid)"
+        required: false
+        type: string
+        default: ""
+      forzar:
+        description: "1 = saltar la comprobación de día y de guía reciente (solo pruebas)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guionista
+  cancel-in-progress: false
+
+jobs:
+  guion:
+    runs-on: ubuntu-latest
+    # Si falla, la Cadena sigue; el aviso queda en control/agentes.json.
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar el botón de emergencia
+        id: freno
+        run: |
+          if [ -f agentes/PARADA ]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existe el archivo agentes/PARADA, así que el Guionista no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parado=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node
+        if: steps.freno.outputs.parado == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar la web (para el dossier y el build)
+        if: steps.freno.outputs.parado == 'false'
+        run: npm ci --no-audit --no-fund
+
+      - name: Escribir y comprobar la guía de la semana
+        if: steps.freno.outputs.parado == 'false'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GUIONISTA_HOY: ${{ inputs.hoy }}
+          GUIONISTA_FORZAR: ${{ inputs.forzar }}
+        run: node agentes/guionista/index.mjs
+
+      - name: Apuntar el resultado en el resumen
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          if [ -f agentes/registro/guionista.json ]; then
+            node -e "
+              const r = require('./agentes/registro/guionista.json');
+              const lineas = ['### Guionista', '', r.resumen || '', ''];
+              if (r.publicada) lineas.push('**Guía publicada:** ' + r.publicada.titulo + ' (' + r.publicada.slug + ')');
+              if (r.descartados && r.descartados.length) {
+                lineas.push('', '**Temas descartados:**');
+                for (const d of r.descartados) lineas.push('- ' + d.slug + ': ' + d.motivo);
+              }
+              if (r.avisos && r.avisos.length) {
+                lineas.push('', '**Avisos:**');
+                for (const a of r.avisos) lineas.push('- ' + a);
+              }
+              require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join('\n') + '\n');
+            "
+          fi
+
+      - name: Guardar cambios (solo si hay)
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git config user.name "Guionista TokenTapas"
+          git config user.email "guionista@tokentapas.com"
+          for carpeta in data/guias-fondo agentes/guionista/temas.json agentes/registro/guionista.json agentes/registro/guionista-respaldo-*.json control/agentes.json; do
+            if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Guionista: guía del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi

@@ -452,7 +452,7 @@ Un array con los trucos publicados, del más nuevo al más viejo. Cada truco tie
   }
 ]
 ```
-- `titulo`: 10-100 caracteres. `texto`: 25-320 caracteres y como mucho dos frases. `para_que_te_sirve`: un caso real en 2 o 3 frases. `pasos`: 3-7 pasos concretos. `necesitas`: 0-4 requisitos o avisos.
+- `titulo`: 10-100 caracteres; tiene que decir qué consigues y nombrar la IA. `titulo_google` (opcional, 15-65 letras) es el título para Google. `texto`: 25-320 caracteres y como mucho dos frases. `para_que_te_sirve`: un caso real en 2 o 3 frases. `pasos`: 3-7 pasos concretos. `necesitas`: 0-4 requisitos o avisos. Extensión total orientativa: 220-350 palabras (mínimo 180 para publicar; si no llega, el candidato se descarta y se prueba el siguiente).
 - `categoria`: `Skills`, `GPTs`, `Gems`, `GitHub`, `Agentes`, `Proyectos`, `Conectores` u `Otro`. `dificultad`: `Fácil`, `Medio` o `Avanzado`. `ia`: slug de una de las 10 IAs.
 - `ojo_con` (opcional; encargo 9 dic 2026): de 1 a 3 errores típicos o límites **que diga la ayuda oficial**, en castellano sencillo y frases de 10-200 caracteres. Si la ayuda no los dice, se deja como lista vacía (`[]`) o no se pone. El Redactor exige una cita literal de la página para cada aviso; si no puede citarlo, no lo pone.
 - `con_otra_ia` (opcional; Claude, 16 dic 2026): 1 o 2 formas de hacer lo mismo con otra de las 10 IAs: `[{ "ia": "chatgpt", "texto": "2-4 frases", "enlace": "https://…" }]`. El enlace es siempre la ayuda o web oficial de esa otra IA, comprobada. Si falta o está mal, el recuadro «¿Y con otra IA?» no sale.
@@ -486,3 +486,65 @@ Opcional. En `data/trucos.json` es un campo más; en las novedades, una línea d
 
 ## `data/otra-ia.json`: «¿Y con otra IA?» y categorías (16 dic 2026)
 Lo escribe y lo repasa Claude (revisión mensual). Si un truco no trae `con_otra_ia`, la web busca en el título la primera función cuya `pista` encaje y pone sola el recuadro; si la categoría es «Otro», también la saca de ahí. Los agentes no tienen que rellenar ninguno de los dos campos.
+
+## 20. `control/mensual.json` — hoja mensual del Analista (16 dic 2026)
+La escribe el Analista en su primera pasada de cada mes (cuando falta el mes anterior) y guarda los 12 últimos meses, del más viejo al más nuevo. Es un archivo interno de control; la web no lo lee.
+```json
+{
+  "version": 1,
+  "actualizado": "2026-12-01T10:05",
+  "meses": [
+    {
+      "mes": "2026-11",
+      "periodo": { "desde": "2026-11-01", "hasta": "2026-11-30", "mes_anterior": "2026-10" },
+      "visitas": { "total": 1200, "anterior": 1000, "diferencia": 200, "porcentaje": 20 } ,
+      "paginas": [{ "ruta": "/", "visitas": 700 }],
+      "origenes": [{ "origen": "google.com", "visitas": 900 }],
+      "search_console": {
+        "estado": "ok",
+        "por_idioma": { "es": { "clics": 50, "impresiones": 500, "ctr": 0.1 } },
+        "paginas": [{ "url": "https://tokentapas.com/", "ruta": "/", "clics": 50, "impresiones": 500 }],
+        "busquedas": [{ "consulta": "chatgpt", "clics": 20, "impresiones": 200 }]
+      },
+      "guias_publicadas": [{ "slug": "que-es-grok", "titulo": "…", "publicado": "2026-11-12" }],
+      "ideas_guias": [{ "busqueda": "cómo ordenar fotos viejas", "impresiones": 80, "clics": 1 }],
+      "frases": ["Han subido las visitas un 20 %…", "Lo que más trae gente es…", "Yo miraría…"],
+      "generado": "2026-12-01T10:05"
+    }
+  ]
+}
+```
+- `visitas`, `paginas` y `origenes` van a `null` si ese mes no hay datos de Cloudflare; `search_console.por_idioma`, `paginas` y `busquedas` van a `null` si no hay Search Console (`estado: "sin-acceso"` o `"sin-datos"`), y `ideas_guias` también. La frase correspondiente dice que no hay datos.
+- `paginas` (Cloudflare) son las 10 más vistas; `origenes`, de dónde vienen. En `search_console.paginas` van las 10 con más impresiones y en `busquedas` las 20 con más impresiones (ya sin datos personales ni lugares).
+- `ideas_guias`: búsquedas con impresiones que no contesta ninguna guía, clase ni ficha; son para que Claude las convierta en temas. El Guionista no las usa directamente.
+- No existe ningún campo de usuarios que vuelven: medirlo pediría aviso de cookies.
+
+## 21. `agentes/guionista/temas.json` y registros del Guionista (16 dic 2026)
+Lo escribe Claude; el Guionista solo lee los temas `pendiente` y, en ejecución real, cambia su estado y añade la fecha o el motivo. No se toca a mano desde el agente.
+```json
+{
+  "temas": [
+    {
+      "slug": "que-es-mistral-vibe",
+      "titulo": "¿Qué es Mistral Vibe y cómo se usa?",
+      "buscan": ["qué es mistral vibe", "mistral vibe"],
+      "ia": "mistral",
+      "especial": "puestos",
+      "dossier": ["/ia/mistral/", "/escuela/quien-tiene-que/#mistral"],
+      "ayuda_google": ["https://support.google.com/gemini/answer/…"],
+      "nota": "Indicaciones de Claude para esta guía.",
+      "tareas": ["programar"],
+      "clases": ["quien-tiene-que"],
+      "estado": "pendiente",
+      "motivo_descarte": null,
+      "fecha_publicada": null
+    }
+  ]
+}
+```
+- `estado`: `pendiente` (por escribir), `publicada` (ya está en `data/guias-fondo/`) o `descartado` (el dossier no da para una guía honrada; lleva `motivo_descarte`). Al publicar se añade `fecha_publicada` (`AAAA-MM-DD`).
+- `especial`: `"puestos"` si la guía lleva el bloque de puestos; `null` o ausente si no.
+- `agentes/registro/guionista.json`: registro de la pasada (intentos, temas descartados, publicada, avisos y duración).
+- `agentes/registro/guionista-respaldo-<slug>.json`: el `respaldo` que devuelve la IA (afirmación + cita literal del dossier), la segunda opinión, las fuentes y el parecido máximo. **No va dentro de la guía**.
+- `data/guias-fondo/<slug>.json` sigue el formato de «Guías a fondo»; el Guionista usa la misma validación que `node agentes/pruebas/guias-fondo.mjs` (`agentes/comun/guia-fondo-validacion.mjs`) más sus controles propios (650-950 palabras, respaldo, cifras, menús, sin puestos/nombres de modelos, parecido y copias).
+- `fallos` (número, lo pone el agente): veces que el tema no ha pasado los controles. Cuantos más, más atrás en la cola.
