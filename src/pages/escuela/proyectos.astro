@@ -3,6 +3,8 @@
 // Regla de la escuela: cada dato de una IA concreta sale de su ayuda o documentación oficial, con enlace y fecha.
 // Si no está claro en una fuente oficial: «por confirmar».
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
@@ -158,6 +160,8 @@ const siguientes = lecciones.slice(3, 7);
         ))}
       </div>
     </article>
+
+    <Relacionado {...deClase('proyectos')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

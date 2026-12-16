@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { paginasTraducidas } from './idiomas.mjs';
 import { pizarraOg } from '../src/lib/pizarra-og.mjs';
 
@@ -60,6 +61,7 @@ export default function ogPaginas() {
           if (idioma) etiqueta = ['TokenTapas', tr(etiqueta.replace('TokenTapas · ', ''))].filter(Boolean).join(' · ');
           const png = await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, dibujoSvg: dibujos[dibujo] });
           fs.writeFileSync(path.join(path.dirname(archivo), 'og.png'), png);
+          if (idioma && /^novedades\/./.test(origen)) await sharp(png).resize(480).webp({ quality: 72 }).toFile(path.join(path.dirname(archivo), 'miniatura.webp')); // lista de Novedades
           const nueva = new URL(`/${rel}/og.png`, meta[1]).href;
           html = html.replace(meta[0], `<meta property="og:image" content="${nueva}"`);
           fs.writeFileSync(archivo, html);

@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { segmentos, segmentoSuelto, traduccionValida, soloMarcas, montar, escaparAttr } from './idiomas/segmentos.mjs';
-import { cargarIdiomas, cargarMemoria, ORIGEN, SUELTOS } from './idiomas/config.mjs';
+import { cargarIdiomas, cargarMemoria, cargarTitulos, ORIGEN, SUELTOS } from './idiomas/config.mjs';
 import { esPatron, porPatron, textosDePatrones } from '../src/idiomas/patrones.mjs';
 
 // Filtro para Google (Sergio, 16 dic 2026). Una página traducida solo se le enseña si:
@@ -23,7 +23,7 @@ import { esPatron, porPatron, textosDePatrones } from '../src/idiomas/patrones.m
 export const sello = (es, tr) => crypto.createHash('sha1').update(`${es}\0${tr}`).digest('hex').slice(0, 12);
 const CORTA = 200;
 const SOLO_ORIGINAL = new Set(['/lo-que-se-cuece/']);
-const palabras = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const palabras = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<section class="racion ancha relacionado"[\s\S]*?<\/section>/g, ' ').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 // Para og-paginas: de qué página española sale cada traducida. «en/ai/claude» → { origen: 'ia/claude', idioma }
 export const paginasTraducidas = new Map();
@@ -37,6 +37,9 @@ function* htmls(dir, raiz = dir) {
     else if (e.name === 'index.html' || (dir === raiz && e.name === '404.html')) yield path.relative(raiz, p).split(path.sep).join('/');
   }
 }
+// Título para el buscador: Google corta a partir de unas 65 letras. Si la traducción se pasa, se usa su versión corta (cargarTitulos).
+export const TITULO_MAX = 65;
+const esTitulo = (s) => s.clase === 'titulo' || (s.clase === 'atributo' && s.clave === 'og:title');
 const dentro = (x, b) => x.ini >= b.ini && x.fin <= b.fin;
 
 function traductor(idioma, raizProyecto) {
@@ -86,6 +89,8 @@ export default function idiomas() {
         for (const idioma of IDIOMAS) {
           const tr = traductor(idioma, proyecto);
           const faltan = new Map([...SUELTOS, ...textosDePatrones(idioma.codigo)].filter((t) => tr(t) === null).map((t) => [t, ['(texto suelto)']]));
+          const cortos = cargarTitulos(idioma.codigo, proyecto), largos = new Map();
+          const titulo = (s) => (traduccionValida(s.es, cortos[s.es]) ? cortos[s.es] : tr(s.es));
           const rutas = new Map(), usadas = new Set();
           for (const p of paginas) {
             const completas = p.segs.bloques.filter((b) => b.tipo === 'completa');
@@ -155,13 +160,19 @@ export default function idiomas() {
             p.oculta[idioma.codigo] = p.oculta.es || sinRevisar > 0 || SOLO_ORIGINAL.has(p.ruta);
           }
           for (const t of [...SUELTOS, ...textosDePatrones(idioma.codigo)]) if (tr(t) !== null && !enUso.has(t)) enUso.set(t, { es: t, tr: tr(t), pagina: '(texto suelto)' });
-          listos.push({ idioma, tr, rutas, quitar, enUso });
+          for (const p of paginas) {
+            const s = rutas.has(p.ruta) && !p.noindex && p.segs.find((x) => x.clase === 'titulo');
+            const texto = s && montar(s, titulo(s), idioma.formato);
+            if (s && texto.length > TITULO_MAX && !esPatron(s.es)) largos.set(s.es, { es: s.es, tr: tr(s.es), letras: texto.length, pagina: p.ruta });
+          }
+          listos.push({ idioma, tr, titulo, rutas, quitar, enUso });
           const dirPend = path.join(proyecto, 'pendientes-idiomas');
           fs.mkdirSync(dirPend, { recursive: true });
           fs.writeFileSync(path.join(dirPend, `${idioma.codigo}.json`), JSON.stringify([...faltan].map(([es, en]) => conNumeros({ es, paginas: en })), null, 1));
           fs.writeFileSync(path.join(dirPend, `${idioma.codigo}-en-uso.json`), JSON.stringify([...listos.at(-1).enUso.values()].map(conNumeros), null, 1));
+          fs.writeFileSync(path.join(dirPend, `${idioma.codigo}-titulos.json`), JSON.stringify([...largos.values()], null, 1));
           const ocultas = paginas.filter((p) => rutas.has(p.ruta) && !p.noindex && p.oculta[idioma.codigo]).length;
-          logger.info(`${idioma.nombre}: ${rutas.size} de ${paginas.length} páginas; faltan ${faltan.size} textos por traducir; ${ocultas} páginas no se enseñan a Google`);
+          logger.info(`${idioma.nombre}: ${rutas.size} de ${paginas.length} páginas; faltan ${faltan.size} textos por traducir; ${ocultas} páginas no se enseñan a Google; ${largos.size} títulos largos`);
         }
 
         // 3. Piezas comunes a todas: selector y hreflang
@@ -186,13 +197,15 @@ export default function idiomas() {
           .replace(/ data-idioma="[^"]*"/g, '');
 
         // 4. Escribir las traducidas
-        for (const { idioma, tr, rutas, quitar } of listos) {
+        for (const { idioma, tr, titulo, rutas, quitar } of listos) {
           const sueltas = (t) => { const s = segmentoSuelto(t); const v = tr(s.es); return v === null ? t : montar(s, v, idioma.formato); };
           // Dirección interna → la de este idioma (también la imagen de compartir de esa página). null si no existe.
           const enIdioma = (u) => {
             const [, camino, cola] = u.match(/^([^?#]*)(.*)$/);
-            const m = camino.match(/^(.*\/)(og\.png|imagen\.png)?$/);
+            if (camino === '/rss.xml') return `/${idioma.codigo}/rss.xml`;
+            const m = camino.match(/^(.*\/)(og\.png|imagen\.png|miniatura\.webp)?$/);
             if (!m || !rutas.has(m[1])) return null;
+            if (m[2] === 'miniatura.webp') return idioma.latino ? `${rutas.get(m[1])}miniatura.webp` : null;
             if (m[2] && !idioma.latino) return '/og.png'; // la letra de tiza no tiene ese alfabeto
             return rutas.get(m[1]) + (m[2] ? 'og.png' : '') + cola;
           };
@@ -203,7 +216,7 @@ export default function idiomas() {
             const cambios = fuera.filter((b) => !fuera.some((o) => o !== b && dentro(b, o) && !(dentro(o, b) && fuera.indexOf(o) > fuera.indexOf(b)))).map((b) => ({ ini: b.ini, fin: b.fin, por: '' }));
             for (const s of p.segs) {
               if (fuera.some((b) => dentro(s, b))) continue;
-              const t = montar(s, tr(s.es), idioma.formato);
+              const t = montar(s, esTitulo(s) ? titulo(s) : tr(s.es), idioma.formato);
               cambios.push({ ini: s.ini, fin: s.fin, por: s.clase === 'atributo' ? `${s.nombre}="${escaparAttr(t)}"` : s.clase === 'titulo' ? escaparAttr(t) : s.antes + t + s.despues });
             }
             cambios.sort((a, b) => b.ini - a.ini);
@@ -237,6 +250,25 @@ export default function idiomas() {
             fs.mkdirSync(path.join(raiz, path.dirname(archivo)), { recursive: true });
             fs.writeFileSync(path.join(raiz, archivo), html);
             if (p.ruta !== '/404/') paginasTraducidas.set(ruta.replace(/^\/|\/$/g, ''), { origen: p.ruta.replace(/^\/|\/$/g, ''), idioma, tr });
+          }
+        }
+        // RSS de cada idioma: las mismas piezas que el español, si existen y están revisadas
+        const rss = path.join(raiz, 'rss.xml');
+        if (fs.existsSync(rss)) {
+          const original = fs.readFileSync(rss, 'utf8');
+          const leer = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+          for (const { idioma, tr, rutas } of listos) {
+            if (!rutas.size) continue;
+            const texto = (t) => { const s = segmentoSuelto(leer(t)); const v = tr(s.es); return v === null ? null : escaparAttr(montar(s, v, idioma.formato)).replace(/&quot;/g, '"'); };
+            const salida = original.replace(/<item>[\s\S]*?<\/item>\n?/g, (item) => {
+              const ruta = item.match(/<link>([^<]+)<\/link>/)[1].slice(sitio.length);
+              const [, tit] = item.match(/<title>([^<]*)<\/title>/), [, des] = item.match(/<description>([^<]*)<\/description>/);
+              const t = texto(tit), d = texto(des);
+              if (!rutas.has(ruta) || porRuta.get(ruta).oculta[idioma.codigo] || !t || !d) return '';
+              return item.replace(`<title>${tit}<`, () => `<title>${t}<`).replace(`<description>${des}<`, () => `<description>${d}<`).replaceAll(`${sitio}${ruta}<`, `${sitio}${rutas.get(ruta)}<`);
+            }).replace(/<description>([^<]*)<\/description>/, (todo, d) => `<description>${texto(d) ?? 'TokenTapas'}</description>`)
+              .replace(`<link>${sitio}/</link>`, `<link>${sitio}/${idioma.codigo}/</link>`).replace('<language>es<', `<language>${idioma.html.toLowerCase()}<`).replace(`${sitio}/rss.xml"`, `${sitio}/${idioma.codigo}/rss.xml"`);
+            fs.writeFileSync(path.join(raiz, idioma.codigo, 'rss.xml'), salida);
           }
         }
         for (const p of paginas) fs.writeFileSync(path.join(raiz, p.archivo), vestir(p.html, p, ORIGEN.codigo, 'Idiomas'));

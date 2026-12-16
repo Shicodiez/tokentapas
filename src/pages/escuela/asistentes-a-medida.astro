@@ -4,6 +4,8 @@
 // Si no está claro en una fuente oficial: «por confirmar».
 // Ojo al mantenerla: en otoño de 2026 los GPTs (ChatGPT) y los Gems (Gemini) se están cambiando por «skills». Revisar fechas.
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
@@ -212,6 +214,8 @@ const siguientes = lecciones.slice(4, 8);
         ))}
       </div>
     </article>
+
+    <Relacionado {...deClase('asistentes-a-medida')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

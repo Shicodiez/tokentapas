@@ -6,6 +6,8 @@
 // ChatGPT (qué apps hay en el plan gratis), Claude (su ayuda dice que el gratis los tiene; una página de preguntas antigua decía que no),
 // Copilot (la ayuda solo habla de Microsoft 365 Personal/Familia/Premium/Pro) y Meta AI (la ayuda de conectores es de la app «Muse»).
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
@@ -224,6 +226,8 @@ const siguientes = lecciones.slice(5, 9);
         ))}
       </div>
     </article>
+
+    <Relacionado {...deClase('conectores')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

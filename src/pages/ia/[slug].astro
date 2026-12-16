@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deFicha } from '../../lib/relacionados';
 import { ias, novedadesEnLista as novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
@@ -102,6 +104,8 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
           ))}</ul>
         </section>
       )}
+
+      <Relacionado {...deFicha(ia.slug)} />
     </div>
   </article>
 </Base>

@@ -8,6 +8,8 @@
 // Copilot («Navegar con Copilot» terminó como prueba y pasa a Copilot Cowork, Microsoft 365 Premium, solo en algunos lugares),
 // DeepSeek Harness (vista previa: no dice si es gratis), Meta AI y Qwen (sin ayuda oficial de app de escritorio).
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
@@ -252,6 +254,8 @@ const siguientes = lecciones.slice(6, 9);
         ))}
       </div>
     </article>
+
+    <Relacionado {...deClase('en-tu-ordenador')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

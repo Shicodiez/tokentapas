@@ -9,6 +9,7 @@ import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data
       <p class="antetitulo">Recién salido de cocina</p>
       <h1>Novedades</h1>
       <p class="intro">Lo nuevo de las IAs que usas, contado en pocas líneas y con el enlace a la fuente original.</p>
+      <p class="seguir-rss" data-idioma="completa">¿Quieres que te avise tu lector de noticias? Añade <a href="/rss.xml">nuestro RSS</a>: novedades y trucos, sin dar tu correo.</p>
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
@@ -17,7 +18,7 @@ import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data
     {novedades.length ? (
       <ul class="comandas con-imagen" data-idioma="imprescindible">{novedades.map((n) => (
         <li data-idioma="completa"><a href={`/novedades/${n.slug}/`}>
-          <img class="miniatura" src={`/novedades/${n.slug}/imagen.png`} alt="" width="240" height="126" loading="lazy" />
+          <img class="miniatura" src={`/novedades/${n.slug}/miniatura.webp`} alt="" width="240" height="126" loading="lazy" />
           <span><span class="mano fecha-comanda"><time datetime={n.fecha}>{fecha(n.fecha)}</time></span><br /><strong>{n.titulo}</strong><br /><span class="comanda-resumen">{n.resumen}</span></span>
         </a></li>
       ))}</ul>

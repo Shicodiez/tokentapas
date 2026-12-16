@@ -2,6 +2,8 @@
 // Escuela, clase 1: el prompt perfecto (escrita por Claude, 4 dic 2026).
 // Consejos generales, válidos para cualquier IA. Nada de datos de una IA concreta (eso va en las otras clases, con fuente y fecha).
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const piezas = [
@@ -179,6 +181,8 @@ const siguientes = lecciones.slice(1, 5);
       </ul>
       <p class="fuente">Enlaces comprobados el 4 de diciembre de 2026.</p>
     </article>
+
+    <Relacionado {...deClase('el-prompt-perfecto')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

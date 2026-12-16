@@ -9,6 +9,8 @@
 // Mistral (el Chat clásico desaparece y todo pasa a Vibe Work; tareas programadas en vista previa),
 // Meta AI (solo el anuncio del 24 jul 2026, «en algunos mercados»), Grok (la búsqueda a fondo no tiene ayuda oficial) y Qwen.
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
@@ -253,6 +255,8 @@ const siguientes = lecciones.slice(7, 9);
         ))}
       </div>
     </article>
+
+    <Relacionado {...deClase('agentes-y-tareas')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

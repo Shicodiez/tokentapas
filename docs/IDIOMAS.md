@@ -20,7 +20,15 @@ Corre dentro de la Cadena (después del Publicador y antes del Vigilante), con c
 Otra IA con el encargo contrario: leer cada texto en uso y buscar fallos. Lo bueno recibe un sello en `data/i18n/revisados/<código>.json`; lo malo se corrige y se vuelve a leer, hasta 4 vueltas. Si cambia el español o la traducción, el sello deja de valer.
 
 ## Filtro para Google (`integraciones/idiomas.mjs`)
-Llevan `noindex` y no salen en el sitemap ni en hreflang: las páginas traducidas con algún texto sin sello, las noticias y trucos de menos de 200 palabras (también en español) y «Lo que se cuece» en los demás idiomas (es una recopilación traducida). Se siguen viendo en la web.
+Llevan `noindex` y no salen en el sitemap ni en hreflang: las páginas traducidas con algún texto sin sello, las noticias y trucos de menos de 200 palabras (también en español; no cuentan los enlaces de «Sigue por aquí») y «Lo que se cuece» en los demás idiomas (es una recopilación traducida). Se siguen viendo en la web.
+
+## Títulos para Google (16 dic 2026)
+Google enseña unas 65 letras. El `<title>` (y el título al compartir) puede ser distinto del titular de la página; el titular y la dirección no se tocan.
+- En español: `src/data/titulos-google.ts` (clave: la dirección de la página).
+- En los demás idiomas, si la traducción del título pasa de 65 letras: versión corta en `src/idiomas/titulos-cortos.json` (a mano, manda) o en `data/i18n/titulos/<código>.json` (la escribe el Traductor, con una segunda lectura). Las que faltan salen en `pendientes-idiomas/<código>-titulos.json`.
+
+## RSS
+`src/pages/rss.xml.ts` hace el español (solo lo que se le enseña a Google) e `integraciones/idiomas.mjs` saca el de cada idioma (`/en/rss.xml`…).
 
 ## Marcas que hay que respetar
 - `<1>…</1>` y `<1/>`: enlaces, negritas o nombres que no se tocan.

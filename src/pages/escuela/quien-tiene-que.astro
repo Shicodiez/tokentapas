@@ -3,6 +3,8 @@
 // Los datos salen SOLO de las fichas IA por IA de las clases 2 a 8, que ya están comprobadas en la ayuda oficial de cada IA.
 // Si cambias un dato aquí, cámbialo también en su clase (y al revés). Sin nombrar países ni regiones.
 import Base from '../../layouts/Base.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
@@ -305,6 +307,8 @@ const siPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 's').length);
         <li><strong>Los nombres cambian.</strong> GPTs, Gems, agentes, skills… Por eso cada casilla enlaza a la ayuda oficial.</li>
       </ul>
     </article>
+
+    <Relacionado {...deClase('quien-tiene-que')} />
 
     <article class="racion ancha" id="siguiente">
       <span class="rotulo">Y ahora</span>

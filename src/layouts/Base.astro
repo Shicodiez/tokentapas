@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
+import { titulosGoogle } from '../data/titulos-google';
 interface Miga { nombre: string; url: string }
 interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string; migas?: Miga[]; datos?: Record<string, unknown> | Record<string, unknown>[] }
-const { titulo, descripcion, noindex = false, imagen = '/og.png', migas = [], datos } = Astro.props;
+const { titulo: tituloNormal, descripcion, noindex = false, imagen = '/og.png', migas = [], datos } = Astro.props;
+const titulo = titulosGoogle[Astro.url.pathname] ?? tituloNormal;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(imagen, Astro.site);
 // Datos estructurados para Google (JSON-LD). Solo tipos que Google sigue usando:
@@ -50,6 +52,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <meta name="theme-color" content="#15110E" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="application/rss+xml" title="TokenTapas" href="/rss.xml" />
   {ldTexto.map((t) => <script type="application/ld+json" set:html={t} />)}
 </head>
 <body>
@@ -87,6 +90,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
       <ul>
         <li><a href="/como-lo-hacemos/">Quiénes somos y cómo lo hacemos</a></li>
         <li><a href="/fuentes/">Fuentes y licencias</a></li>
+        <li><a href="/rss.xml" translate="no">RSS</a></li>
         <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
         <li><a href="/legal/privacidad/">Privacidad</a></li>
         <li><a href="/legal/cookies/">Cookies</a></li>

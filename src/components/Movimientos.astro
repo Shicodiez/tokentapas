@@ -1,0 +1,29 @@
+---
+import { iaPorSlug, fechaCorta, type FilaResultado } from '../lib/data';
+import { movimientosDe } from '../lib/movimientos';
+interface Props { tarea: string; fecha: string; ranking: FilaResultado[] }
+const { tarea, fecha, ranking } = Astro.props;
+const m = movimientosDe(tarea, fecha, ranking);
+const nombre = (s: string) => iaPorSlug(s)?.nombre;
+const lista = (m?.lista ?? []).filter((x) => nombre(x.slug));
+---
+{m && (lista.length > 0 ? (
+  <div class="movimientos" data-idioma="completa">
+    <h2>Quién sube y quién baja desde el {fechaCorta(m.desde)}</h2>
+    <ul>{lista.map((x) => (
+      <li class={`mov-${x.tipo}`}><p>
+        {x.tipo === 'sube' && (x.modeloNuevo
+          ? <><strong translate="no">{nombre(x.slug)}</strong> sube del puesto {x.antes} al {x.ahora} con otro modelo: <span translate="no">{x.modeloNuevo}</span></>
+          : <><strong translate="no">{nombre(x.slug)}</strong> sube del puesto {x.antes} al {x.ahora}</>)}
+        {x.tipo === 'baja' && (x.modeloNuevo
+          ? <><strong translate="no">{nombre(x.slug)}</strong> baja del puesto {x.antes} al {x.ahora} con otro modelo: <span translate="no">{x.modeloNuevo}</span></>
+          : <><strong translate="no">{nombre(x.slug)}</strong> baja del puesto {x.antes} al {x.ahora}</>)}
+        {x.tipo === 'entra' && <><strong translate="no">{nombre(x.slug)}</strong> entra en la tabla, en el puesto {x.ahora}</>}
+        {x.tipo === 'sale' && <><strong translate="no">{nombre(x.slug)}</strong> sale de la tabla</>}
+      </p></li>
+    ))}</ul>
+    <p class="fuente">Solo contamos los cambios de orden entre las IAs de nuestra carta.</p>
+  </div>
+) : (
+  <p class="movimientos quieto" data-idioma="completa">Las IAs de nuestra carta siguen en el mismo orden desde el {fechaCorta(m.desde)}.</p>
+))}

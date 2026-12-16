@@ -69,7 +69,7 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 /* LA PIZARRA: carta oscura sobre una tabla de madera iluminada por detrás */
 .madera{background:repeating-linear-gradient(92deg,#7A4E2C 0 7px,#6B4423 7px 15px,#83552F 15px 19px,#5E3B1E 19px 30px)}
 .tabla{position:relative;padding:14px;border-radius:18px;background:repeating-linear-gradient(92deg,#7A4E2C 0 7px,#6B4423 7px 15px,#83552F 15px 19px,#5E3B1E 19px 30px);box-shadow:0 0 60px rgba(255,138,42,.33),0 30px 60px rgba(0,0,0,.65)}
-.pegatina{position:absolute;top:-16px;right:28px;z-index:1;margin:0;background:var(--oliva);color:#FFF4E6;font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px;transform:rotate(4deg)}
+.pegatina{position:absolute;top:-16px;right:28px;z-index:1;margin:0;background:var(--oliva-claro);color:var(--barra);font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px;transform:rotate(4deg)}
 .pizarra{position:relative;color:var(--tiza);font-family:var(--mano);border-radius:10px;
   background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 50%),var(--pizarra);
   padding:26px clamp(18px,3.5vw,32px) 20px}
@@ -279,7 +279,7 @@ td.num,th.num{text-align:right}
 .migas a:hover{color:var(--ambar-claro);text-decoration:underline}
 .chapas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
 .chapas li{font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(245,233,216,.1);border:1px solid var(--linea);color:var(--crema)}
-.chapas li.ok{background:var(--oliva);border-color:var(--oliva);color:#FFF4E6}
+.chapas li.ok{background:var(--oliva-claro);border-color:var(--oliva-claro);color:var(--barra)}
 .chapas li.ambar{background:var(--ambar);border-color:var(--ambar);color:var(--barra)}
 .chapas li.revision{background:transparent;border-color:rgba(255,180,94,.5);color:var(--ambar-claro)}
 
@@ -463,3 +463,22 @@ td.num,th.num{text-align:right}
 /* Otros idiomas: palabras muy largas (alemán, turco…) que no caben en una línea */
 h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .pizarra .nota a:last-child{margin-inline-start:.25em}
+
+/* Guías: de dónde sale, arriba del todo; y quién sube y quién baja (16 dic 2026) */
+.origen{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:.95rem;color:var(--crema)}
+.origen li{position:relative}
+.origen li+li::before{content:"";position:absolute;left:-13px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--ambar)}
+.origen a,.seguir-rss a{color:var(--ambar-claro)}
+@media (max-width:640px){.origen{flex-direction:column;gap:2px}.origen li+li::before{display:none}}
+.movimientos{position:relative;z-index:1;margin:34px 0 0;padding:16px 20px;border-left:4px solid var(--ambar);border-radius:0 14px 14px 0;background:var(--mesa)}
+.movimientos h2{font-size:1.3rem;margin:0 0 8px}
+.movimientos ul{list-style:none;margin:0;padding:0}
+.movimientos li{position:relative;padding:3px 0 3px 26px}
+.movimientos li p{margin:0}
+.movimientos li::before{content:"";position:absolute;left:4px;top:.75em;border:6px solid transparent}
+.movimientos li.mov-sube::before,.movimientos li.mov-entra::before{border-bottom-color:var(--oliva-claro);border-top:0}
+.movimientos li.mov-baja::before,.movimientos li.mov-sale::before{border-top-color:var(--cobre);border-bottom:0}
+.movimientos .fuente{margin:8px 0 0}
+.movimientos.quieto{color:var(--gris)}
+.relacionado-grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 28px}
+.relacionado h3{font-size:1.1rem;margin:0 0 4px}

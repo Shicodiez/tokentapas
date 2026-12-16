@@ -1,0 +1,24 @@
+---
+// «Sigue por aquí»: enlaces a las guías, clases y trucos que hablan de lo mismo. Los elige src/lib/relacionados.ts.
+import type { Relacionado } from '../lib/relacionados';
+const { tareas = [], clases = [], trucos = [] } = Astro.props as Relacionado;
+const grupos = [
+  { titulo: '¿Qué IA uso?', enlaces: tareas.map((t) => ({ href: `/que-ia-uso/${t.slug}/`, txt: t.titulo })) },
+  { titulo: 'La escuela', enlaces: clases.map((l) => ({ href: `/escuela/${l.slug}/`, txt: l.titulo })) },
+  { titulo: 'Trucos de la casa', enlaces: trucos.map((t) => ({ href: `/trucos/${t.slug}/`, txt: t.titulo })) },
+].filter((g) => g.enlaces.length);
+---
+{grupos.length > 0 && (
+  <section class="racion ancha relacionado" data-idioma="con-hijos" aria-labelledby="t-relacionado">
+    <span class="rotulo">Para picar más</span>
+    <h2 id="t-relacionado">Sigue por aquí</h2>
+    <div class="relacionado-grupos">
+      {grupos.map((g) => (
+        <div data-idioma="con-hijos">
+          <h3>{g.titulo}</h3>
+          <ul>{g.enlaces.map((e) => <li data-idioma="completa"><a href={e.href}>{e.txt}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+)}

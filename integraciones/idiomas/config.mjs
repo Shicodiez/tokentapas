@@ -7,7 +7,7 @@ import path from 'node:path';
 export const ORIGEN = { codigo: 'es', nombre: 'Español' };
 
 // Textos que la web necesita aunque no salgan en ninguna página española.
-export const SUELTOS = ['Idiomas', '¿Qué IA uso?', 'La carta', 'La escuela', 'Trucos de la casa', 'Por temática', 'Novedades', 'Lo que se cuece', 'Lo legal'];
+export const SUELTOS = ['Idiomas', '¿Qué IA uso?', 'La carta', 'La escuela', 'Trucos de la casa', 'Por temática', 'Novedades', 'Lo que se cuece', 'Lo legal', 'La IA, en raciones pequeñas.'];
 
 const ordinalEn = (n) => { const d = n % 100; return n + (d > 10 && d < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'); };
 const ORDINAL = {
@@ -39,3 +39,5 @@ export function cargarIdiomas(proyecto = process.cwd()) {
 }
 // Memoria de un idioma: lo fijo que escribe Claude manda sobre lo que escribe el agente.
 export const cargarMemoria = (codigo, proyecto = process.cwd()) => ({ ...leer(path.join(proyecto, 'data/i18n', `${codigo}.json`)), ...leer(path.join(proyecto, 'src/idiomas', `${codigo}.json`)) });
+// Versiones cortas de los títulos que, traducidos, no caben en Google: { título en español: versión corta }. Manda lo escrito a mano.
+export const cargarTitulos = (codigo, proyecto = process.cwd()) => ({ ...leer(path.join(proyecto, 'data/i18n/titulos', `${codigo}.json`)), ...leer(path.join(proyecto, 'src/idiomas/titulos-cortos.json'))?.[codigo] });

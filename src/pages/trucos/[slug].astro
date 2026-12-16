@@ -2,6 +2,8 @@
 import { autorArticulo } from '../../lib/titular';
 import Base from '../../layouts/Base.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { deTruco, otrosTrucos } from '../../lib/relacionados';
 import { trucos, iaPorSlug, fecha } from '../../lib/data';
 export function getStaticPaths() {
   return trucos.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -9,9 +11,9 @@ export function getStaticPaths() {
 const { t } = Astro.props as any;
 const ia = t.ia ? iaPorSlug(t.ia) : undefined;
 const guia = t.enlace ?? t.fuentes[0];
-const otros = trucos.filter((x) => x.slug !== t.slug).slice(0, 4);
+const otros = otrosTrucos(t);
 ---
-<Base noindex={t.indexar === false} titulo={`Cómo se hace: ${t.titulo}`} descripcion={t.texto} migas={[{ nombre: 'Trucos de la casa', url: '/trucos/' }, { nombre: t.titulo, url: `/trucos/${t.slug}/` }]} datos={{ '@type': 'Article', headline: `Cómo se hace: ${t.titulo}`, description: t.texto, datePublished: t.fecha, inLanguage: 'es', image: new URL(`/trucos/${t.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }}>
+<Base noindex={t.indexar === false} titulo={t.titulo} descripcion={t.texto} migas={[{ nombre: 'Trucos de la casa', url: '/trucos/' }, { nombre: t.titulo, url: `/trucos/${t.slug}/` }]} datos={{ '@type': 'Article', headline: t.titulo, description: t.texto, datePublished: t.fecha, inLanguage: 'es', image: new URL(`/trucos/${t.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio">
@@ -65,6 +67,7 @@ const otros = trucos.filter((x) => x.slug !== t.slug).slice(0, 4);
         <p>Los pasos salen de la guía oficial{ia ? ` de ${ia.nombre}` : ''}. Las apps cambian a menudo: si un botón no se llama igual, mira la guía.</p>
         <ul>{t.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow"><span translate="no">{new URL(f).hostname}</span></a></li>)}</ul>
       </section>
+      <Relacionado {...deTruco(t)} />
       {otros.length > 0 && (
         <section class="racion ancha" data-idioma="con-hijos" aria-labelledby="t-otros">
           <span class="rotulo">Para picar más</span>
