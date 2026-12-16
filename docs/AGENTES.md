@@ -63,13 +63,16 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.
 
 ## Redes (16 dic 2026, de Claude)
-- `agentes/redes/`: publica los vídeos en las redes. De momento, solo **Bluesky** (`tokentapas.bsky.social`), por su API oficial. Solo código, sin IA ni paquetes.
+- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Hechas: Bluesky (`tokentapas.bsky.social`) y YouTube (`@Tokentapas`).
 - Qué hacer lo dice `agentes/redes/orden.json`; al subir ese archivo a `main` arranca el workflow `redes.yml`:
   - `{ "accion": "ninguna" }`: nada.
-  - `{ "accion": "probar" }`: entra y pregunta si la cuenta puede subir vídeos. No publica.
+  - `{ "accion": "probar", "red": "youtube" }`: entra y comprueba el permiso. No publica. Sin `red`, prueba todas las activas.
   - `{ "accion": "publicar", "video": "<id>" }`: publica ese vídeo de `videos.json`, solo si tiene `"aprobado": true`.
-- No repite: mira su registro (`agentes/registro/redes.json`) y las últimas 100 publicaciones de la cuenta.
+- Antes de publicar en ninguna comprueba que todas están listas. Si una falla a mitad, se repite la misma orden y solo se completa la que falta.
+- No repite: mira su registro (`agentes/registro/redes.json`) y lo último publicado en cada cuenta.
 - El vídeo (`archivo`) tiene que estar en una dirección de `raw.githubusercontent.com/Shicodiez/tokentapas/`.
-- Clave: secreto `BLUESKY_APP_PASSWORD` de GitHub, una **contraseña de aplicación** sin acceso a mensajes directos; la pone Sergio. Nunca la contraseña de la cuenta. El código rechaza cualquier otra forma.
-- Respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes-bluesky.mjs`.
+- Claves, siempre como secretos de GitHub y puestas por Sergio:
+  - Bluesky: `BLUESKY_APP_PASSWORD`, una contraseña de aplicación sin acceso a mensajes directos.
+  - YouTube: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` y `YOUTUBE_REFRESH_TOKEN`, con los permisos `youtube.upload` y `youtube.readonly`. La app de Google tiene que estar «En producción»: en «Prueba» el permiso caduca a los 7 días. También caduca si pasa 6 meses sin usarse.
+- Respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.
 - Cuando empiece a publicar, contarlo en `/como-lo-hacemos/`.

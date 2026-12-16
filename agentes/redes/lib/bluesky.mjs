@@ -53,7 +53,8 @@ async function llamar(pedir, base, metodo, { token, params, cuerpo, tipo, acepta
   return datos;
 }
 
-export async function entrar({ clave, pedir = fetch }) {
+export async function entrar({ claves = {}, pedir = fetch }) {
+  const clave = claves.BLUESKY_APP_PASSWORD;
   if (!clave) throw new Error('Falta el secreto BLUESKY_APP_PASSWORD en GitHub.');
   const limpia = clave.trim();
   if (!/^[a-z0-9]{4}(-[a-z0-9]{4}){3}$/i.test(limpia)) {
@@ -77,10 +78,16 @@ async function permiso(sesion, aud, lxm, segundos) {
 }
 
 // Pregunta si la cuenta puede subir vídeos hoy. No publica nada.
-export async function limitesVideo(sesion) {
+async function limitesVideo(sesion) {
   const metodo = 'app.bsky.video.getUploadLimits';
   const token = await permiso(sesion, 'did:web:video.bsky.app', metodo, 60);
   return llamar(sesion.pedir, VIDEO, metodo, { token });
+}
+
+export async function probar(sesion) {
+  const l = await limitesVideo(sesion);
+  if (!l.canUpload) throw new Error(`Bluesky no deja subir vídeos ahora: ${l.message ?? l.error ?? 'sin motivo'}`);
+  return `Conectado a Bluesky como ${USUARIO}. Puede subir vídeos.`;
 }
 
 async function subirVideo(sesion, video, nombre, { espera = 2000, intentos = 300 } = {}) {
@@ -118,7 +125,8 @@ async function yaPublicado(sesion, texto) {
   return records.find((x) => x.value?.text === texto) ?? null;
 }
 
-export function comprobarPublicacion({ texto, alt, ancho, alto, bytes }) {
+export function comprobar({ textos, alt, ancho, alto, bytes }) {
+  const texto = textos?.bluesky;
   const fallos = [];
   if (!texto?.trim()) fallos.push('falta el texto');
   else if (contarLetras(texto) > MAX_LETRAS) fallos.push(`el texto pasa de ${MAX_LETRAS} letras (${contarLetras(texto)})`);
@@ -128,18 +136,13 @@ export function comprobarPublicacion({ texto, alt, ancho, alto, bytes }) {
   return fallos;
 }
 
-export async function publicarVideo(sesion, { video, nombre, texto, alt, ancho, alto, idioma = 'es' }, opciones) {
-  const fallos = comprobarPublicacion({ texto, alt, ancho, alto, bytes: video.length });
-  if (fallos.length) throw new Error(`No se publica: ${fallos.join('; ')}.`);
-
+export async function publicar(sesion, { video, id, textos, alt, ancho, alto, idioma = 'es' }, opciones) {
+  const texto = textos.bluesky;
   // Si una pasada anterior publicó y se cortó antes de apuntarlo, no se repite.
   const previo = await yaPublicado(sesion, texto);
-  if (previo) return { uri: previo.uri, enlace: enlacePublico(previo.uri), repetido: true };
+  if (previo) return { id: previo.uri, enlace: enlacePublico(previo.uri), repetido: true };
 
-  const limites = await limitesVideo(sesion);
-  if (!limites.canUpload) throw new Error(`Bluesky no deja subir vídeos ahora: ${limites.message ?? limites.error ?? 'sin motivo'}`);
-
-  const blob = await subirVideo(sesion, video, nombre, opciones);
+  const blob = await subirVideo(sesion, video, `${id}.mp4`, opciones);
   const r = await llamar(sesion.pedir, sesion.servidor, 'com.atproto.repo.createRecord', {
     token: sesion.token,
     cuerpo: {
@@ -155,5 +158,5 @@ export async function publicarVideo(sesion, { video, nombre, texto, alt, ancho, 
       },
     },
   });
-  return { uri: r.uri, enlace: enlacePublico(r.uri), repetido: false };
+  return { id: r.uri, enlace: enlacePublico(r.uri), repetido: false };
 }

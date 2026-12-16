@@ -1,12 +1,14 @@
-// Pruebas del publicador de redes con un Bluesky de mentira: no sale nada a internet.
+// Pruebas del publicador de redes con un Bluesky y un YouTube de mentira: no sale nada a internet.
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { facetas, contarLetras, comprobarPublicacion } from '../redes/lib/bluesky.mjs';
+import { facetas, contarLetras, comprobar } from '../redes/lib/bluesky.mjs';
+import { CANAL, comprobar as comprobarYT } from '../redes/lib/youtube.mjs';
 import { ejecutar } from '../redes/index.mjs';
 
 const CLAVE = 'abcd-efgh-ijkl-mnop';
+const YT = { YOUTUBE_CLIENT_ID: 'id', YOUTUBE_CLIENT_SECRET: 'secreto-yt', YOUTUBE_REFRESH_TOKEN: 'refresco-yt' };
 let fallos = 0;
 async function prueba(nombre, fn) {
   try { await fn(); console.log(`OK   ${nombre}`); } catch (e) { fallos++; console.log(`FALLO ${nombre}: ${e.message}`); }
@@ -14,14 +16,16 @@ async function prueba(nombre, fn) {
 
 const VIDEO = {
   id: 'b', aprobado: true, archivo: 'https://raw.githubusercontent.com/Shicodiez/tokentapas/videos/b.mp4',
-  ancho: 1080, alto: 1920, alt: 'Un camarero', idioma: 'es', textos: { bluesky: 'Más en tokentapas.com #IA' },
+  ancho: 1080, alto: 1920, alt: 'Un camarero', idioma: 'es', 
+  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' } },
 };
 
-async function montar(orden, { videos = [VIDEO], parada = false } = {}) {
+async function montar(orden, { videos = [VIDEO], parada = false, activas = ['bluesky'] } = {}) {
   const raiz = await mkdtemp(path.join(os.tmpdir(), 'redes-'));
   await mkdir(path.join(raiz, 'agentes/redes'), { recursive: true });
   await writeFile(path.join(raiz, 'agentes/redes/orden.json'), JSON.stringify(orden));
   await writeFile(path.join(raiz, 'agentes/redes/videos.json'), JSON.stringify(videos));
+  await writeFile(path.join(raiz, 'agentes/redes/activas.json'), JSON.stringify(activas));
   if (parada) await writeFile(path.join(raiz, 'agentes/PARADA'), '');
   return raiz;
 }
@@ -61,7 +65,7 @@ function blueskyFalso({ canUpload = true, posts = [], handle = 'tokentapas.bsky.
   };
   return { pedir, visto };
 }
-const lanzar = (raiz, pedir, clave = CLAVE) => ejecutar({ raiz, clave, pedir, opciones: { espera: 0, intentos: 5 } });
+const lanzar = (raiz, pedir, clave = CLAVE) => ejecutar({ raiz, claves: { ...YT, BLUESKY_APP_PASSWORD: clave }, pedir, opciones: { espera: 0, intentos: 5 } });
 
 await prueba('Los enlaces cuentan bytes, también con tildes y emojis', () => {
   const t = '¿Más tapas? 🍢 tokentapas.com #IA';
@@ -73,7 +77,7 @@ await prueba('Los enlaces cuentan bytes, también con tildes y emojis', () => {
   assert.equal(contarLetras('👩‍🍳ñ'), 2);
 });
 await prueba('Más de 300 letras o sin descripción no pasa', () => {
-  assert.equal(comprobarPublicacion({ texto: 'a'.repeat(301), alt: '', ancho: 1, alto: 1 }).length, 2);
+  assert.equal(comprobar({ textos: { bluesky: 'a'.repeat(301) }, alt: '', ancho: 1, alto: 1 }).length, 2);
 });
 await prueba('Probar entra y no publica ni sube nada', async () => {
   const { pedir, visto } = blueskyFalso();
@@ -130,5 +134,88 @@ await prueba('Clave vacía, mal escrita o caducada: aviso claro y la clave no sa
     const reg = await readFile(path.join(raiz, 'agentes/registro/redes.json'), 'utf8');
     if (clave) assert.ok(!reg.includes(clave));
   }
+});
+
+// --- YouTube ---
+function youtubeFalso({ canal = CANAL, caduca = false, scope = 'https://www.googleapis.com/auth/youtube.upload x', titulos = null, cortes = 0, rechazo = false, privado = false } = {}) {
+  const visto = { creados: [], bytes: 0, inicios: 0 };
+  const json = (d, status = 200, headers) => new Response(JSON.stringify(d), { status, headers });
+  const pedir = async (u, o = {}) => {
+    const url = new URL(u);
+    if (url.host === 'oauth2.googleapis.com') return caduca ? json({ error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }, 400) : json({ access_token: 'T', scope });
+    if (url.pathname.endsWith('/channels')) return json({ items: [{ id: canal, snippet: { title: 'TokenTapas' } }] });
+    if (url.pathname.endsWith('/playlistItems')) {
+      if (!titulos) return json({ error: { message: 'not found' } }, 404);
+      return json({ items: titulos.map((title) => ({ snippet: { title, resourceId: { videoId: 'viejo' } } })) });
+    }
+    if (o.method === 'POST') { visto.inicios++; visto.ficha = JSON.parse(o.body); return new Response('', { status: 200, headers: { location: 'https://www.googleapis.com/subida/1' } }); }
+    if (o.method === 'PUT') {
+      if (!o.body) return new Response(null, { status: 308, headers: visto.bytes ? { range: `bytes=0-${visto.bytes - 1}` } : {} });
+      if (rechazo) return json({ error: { message: 'uploadLimitExceeded' } }, 400);
+      if (cortes-- > 0) { visto.bytes += 2; return json({}, 503); }
+      visto.bytes += o.body.length;
+      visto.creados.push(1);
+      return json({ id: 'nuevo', status: { privacyStatus: privado ? 'private' : 'public' } }, 201);
+    }
+    return json({}, 404);
+  };
+  return { pedir, visto };
+}
+const juntar = (b, y) => (u, o) => (/googleapis\.com$/.test(new URL(u).host) ? y.pedir(u, o) : b.pedir(u, o));
+const AMBAS = { activas: ['bluesky', 'youtube'] };
+const PUBLICAR = { accion: 'publicar', video: 'b' };
+const registroDe = async (raiz) => JSON.parse(await readFile(path.join(raiz, 'agentes/registro/redes.json'), 'utf8'));
+
+await prueba('YouTube: probar solo esa red no toca Bluesky ni sube nada', async () => {
+  const b = blueskyFalso(); const y = youtubeFalso();
+  const r = await lanzar(await montar({ accion: 'probar', red: 'youtube' }), juntar(b, y));
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.equal(b.visto.llamadas.length + y.visto.inicios, 0);
+});
+await prueba('Una sola orden publica en las dos redes, y repetirla no duplica', async () => {
+  const b = blueskyFalso(); const y = youtubeFalso();
+  const raiz = await montar(PUBLICAR, AMBAS);
+  const r = await lanzar(raiz, juntar(b, y));
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.deepEqual((await registroDe(raiz)).publicados.map((p) => p.red), ['bluesky', 'youtube']);
+  assert.equal(y.visto.ficha.status.privacyStatus, 'public');
+  assert.equal(y.visto.ficha.status.selfDeclaredMadeForKids, false);
+  await lanzar(raiz, juntar(b, y));
+  assert.equal(b.visto.records.length, 1); assert.equal(y.visto.creados.length, 1);
+});
+await prueba('Si una red no está lista, no se publica en ninguna', async () => {
+  for (const c of [{ caduca: true }, { canal: 'UCotro' }, { scope: 'x' }]) {
+    const b = blueskyFalso(); const y = youtubeFalso(c);
+    const r = await lanzar(await montar(PUBLICAR, AMBAS), juntar(b, y));
+    assert.equal(r.estado, 'error');
+    assert.equal(b.visto.records.length + y.visto.inicios, 0);
+  }
+});
+await prueba('Si una falla a mitad, se apunta la otra y el reintento completa solo la que falta', async () => {
+  const b = blueskyFalso(); const raiz = await montar(PUBLICAR, AMBAS);
+  assert.equal((await lanzar(raiz, juntar(b, youtubeFalso({ rechazo: true })))).estado, 'error');
+  assert.deepEqual((await registroDe(raiz)).publicados.map((p) => p.red), ['bluesky']);
+  const y = youtubeFalso();
+  assert.equal((await lanzar(raiz, juntar(b, y))).estado, 'ok');
+  assert.equal(b.visto.records.length, 1); assert.equal(y.visto.creados.length, 1);
+});
+await prueba('YouTube: una subida cortada sigue donde se quedó, sin crear otro vídeo', async () => {
+  const y = youtubeFalso({ cortes: 1 });
+  const r = await lanzar(await montar(PUBLICAR, { activas: ['youtube'] }), juntar(blueskyFalso(), y));
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.equal(y.visto.bytes, 5); assert.equal(y.visto.inicios, 1);
+});
+await prueba('YouTube: si el título ya está en el canal no se repite, y avisa si queda privado', async () => {
+  const y = youtubeFalso({ titulos: ['El truco'] });
+  assert.match((await lanzar(await montar(PUBLICAR, { activas: ['youtube'] }), juntar(blueskyFalso(), y))).resumen, /ya estaba/);
+  assert.equal(y.visto.inicios, 0);
+  assert.match((await lanzar(await montar(PUBLICAR, { activas: ['youtube'] }), juntar(blueskyFalso(), youtubeFalso({ privado: true })))).resumen, /OJO/);
+  assert.equal(comprobarYT({ textos: { youtube: { titulo: 'a'.repeat(101), descripcion: '<b>' } } }).length, 2);
+});
+await prueba('YouTube: con el permiso caducado el registro no enseña claves', async () => {
+  const raiz = await montar({ accion: 'probar', red: 'youtube' });
+  const r = await lanzar(raiz, juntar(blueskyFalso(), youtubeFalso({ caduca: true })));
+  assert.match(r.resumen, /invalid_grant/);
+  assert.ok(!/secreto-yt|refresco-yt/.test(JSON.stringify(await registroDe(raiz))));
 });
 if (fallos) process.exit(1);
