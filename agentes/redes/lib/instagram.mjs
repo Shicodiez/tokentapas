@@ -1,19 +1,20 @@
-// Conexión con Instagram por su API oficial (Instagram API with Instagram Login), sin dependencias.
-// Permisos: instagram_business_basic e instagram_business_content_publish. Cuenta propia: no hace falta la revisión de Meta.
+// Conexión con Instagram por su API oficial (Instagram API with Unified Login), sin dependencias.
+// La clave es de un «usuario del sistema» del porfolio TokenTapas y no caduca.
+// Permisos: instagram_basic e instagram_content_publish. Cuenta propia: no hace falta la revisión de Meta.
 // https://developers.facebook.com/documentation/instagram-platform/content-publishing
 
 import { llamar, leerClave, esperarContenedor, yaPublicado, publicarContenedor } from './meta.mjs';
 
 export const USUARIO = 'tokentapas';
-const BASE = 'https://graph.instagram.com/v27.0';
+const BASE = 'https://graph.facebook.com/v27.0';
 const MAX_BYTES = 300 * 1024 * 1024;
 
 export async function entrar({ claves = {}, pedir = fetch }) {
   const sesion = { pedir, red: 'Instagram', base: BASE, token: leerClave(claves, 'INSTAGRAM_TOKEN') };
-  const d = await llamar(sesion, 'me', { params: { fields: 'user_id,username' } });
-  const yo = d.data?.[0] ?? d;
-  if (yo.username !== USUARIO) throw new Error(`Instagram: la clave es de otra cuenta (${yo.username}), no de ${USUARIO}.`);
-  return { ...sesion, id: yo.user_id };
+  const { data = [] } = await llamar(sesion, 'me/assigned_instagram_accounts', { params: { fields: 'id,username' } });
+  const yo = data.find((c) => c.username === USUARIO);
+  if (!yo) throw new Error(`Instagram: la clave no es de ${USUARIO} (da acceso a: ${data.map((c) => c.username).join(', ') || 'ninguna cuenta'}).`);
+  return { ...sesion, id: yo.id };
 }
 
 // Pide el cupo de publicaciones: solo contesta si hay permiso para publicar.

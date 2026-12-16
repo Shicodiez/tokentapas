@@ -75,9 +75,9 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - Claves, siempre como secretos de GitHub y puestas por Sergio:
   - Bluesky: `BLUESKY_APP_PASSWORD`, una contraseña de aplicación sin acceso a mensajes directos.
   - YouTube: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` y `YOUTUBE_REFRESH_TOKEN`, con los permisos `youtube.upload` y `youtube.readonly`. La app de Google tiene que estar «En producción»: en «Prueba» el permiso caduca a los 7 días. También caduca si pasa 6 meses sin usarse.
-  - Instagram: `INSTAGRAM_TOKEN`, con los permisos `instagram_business_basic` e `instagram_business_content_publish`.
+  - Instagram: `INSTAGRAM_TOKEN`, con los permisos `instagram_basic` e `instagram_content_publish`. Sale de «API setup with Unified login» (app «TokenTapas Redes», porfolio TokenTapas) y no caduca. Deja de valer si la cuenta cambia de porfolio o se quita la app.
   - Threads: `THREADS_TOKEN` (permisos `threads_basic` y `threads_content_publish`) y `THREADS_APP_SECRET`, por si la clave sale de las que duran 1 hora. El perfil tiene que ser público: si no, el permiso caduca a los 90 días.
   - `REDES_LLAVERO`: permiso de GitHub que solo lee y escribe los secretos de este repositorio. Sirve para guardar las claves renovadas.
-- **Renovación:** las claves de Instagram y Threads duran 60 días. `redes-claves.yml` las renueva cada lunes (`agentes/redes/renovar.mjs`) y apunta solo las fechas en `agentes/registro/redes-claves.json`. Si falla o pasan 20 días sin renovar, el Vigilante avisa como urgente. Sigue funcionando con el freno echado, para no perder las claves.
+- **Renovación:** la clave de Threads dura 60 días. `redes-claves.yml` la renueva cada lunes (`agentes/redes/renovar.mjs`) y apunta solo las fechas en `agentes/registro/redes-claves.json`. Si falla o pasan 20 días sin renovar, el Vigilante avisa como urgente. Sigue funcionando con el freno echado, para no perder la clave.
 - El publicador respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.
 - Cuando empiece a publicar, contarlo en `/como-lo-hacemos/`.

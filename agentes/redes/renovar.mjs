@@ -1,4 +1,4 @@
-// Renueva las claves de Instagram y Threads, que caducan a los 60 días, y guarda la nueva en los secretos de GitHub.
+// Renueva la clave de Threads, que caduca a los 60 días, y guarda la nueva en los secretos de GitHub.
 // Lo lanza redes-claves.yml cada lunes. Para guardar usa REDES_LLAVERO: un permiso que solo sirve para los secretos de este repo.
 // Nunca escribe una clave en pantalla ni en el registro, solo las fechas.
 
@@ -6,12 +6,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { leerJson, escribirJson, fechaHoraMadrid, hoyMadrid } from '../comun/util.mjs';
-import * as instagram from './lib/instagram.mjs';
 import * as threads from './lib/threads.mjs';
 
 const REPO = 'Shicodiez/tokentapas';
 const REDES = {
-  instagram: { red: instagram, secreto: 'INSTAGRAM_TOKEN', base: 'https://graph.instagram.com', prefijo: 'ig', app: 'INSTAGRAM_APP_SECRET' },
   threads: { red: threads, secreto: 'THREADS_TOKEN', base: 'https://graph.threads.com', prefijo: 'th', app: 'THREADS_APP_SECRET' },
 };
 

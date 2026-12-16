@@ -229,13 +229,14 @@ function metaFalso({ usuario = 'tokentapas', sinPermiso = false, estado = 'FINIS
   let vueltas = 0;
   const json = (d, status = 200) => new Response(JSON.stringify(d), { status });
   const pedir = async (u, o = {}) => {
-    const url = new URL(u); const ig = url.host === 'graph.instagram.com'; const c = url.pathname.split('/').pop();
+    const url = new URL(u); const ig = url.host === 'graph.facebook.com'; const c = url.pathname.split('/').pop();
     visto.url.push(url.href);
     const clave = ig ? 'clave-ig' : 'clave-th';
     if (c === 'refresh_access_token') return renueva ? json({ access_token: `nueva-${ig ? 'ig' : 'th'}`, expires_in: 5184000 }) : json({ error: { message: `no vale ${clave}` } }, 400);
     if (c === 'access_token') return cambia ? json({ access_token: 'larga-th', expires_in: 5184000 }) : json({ error: { message: 'no vale secreto-app' } }, 400);
     assert.equal(o.headers.Authorization, `Bearer ${clave}`);
-    if (c === 'me') return json(ig ? { data: [{ user_id: '11', username: usuario }] } : { id: '22', username: usuario });
+    if (c === 'assigned_instagram_accounts') return json({ data: [{ id: '10', username: 'otra' }, { id: '11', username: usuario }] });
+    if (c === 'me') return json({ id: '22', username: usuario });
     if (/publishing_limit$/.test(c)) return sinPermiso ? json({ error: { message: `sin permiso ${clave}` } }, 403) : json({ data: [{ quota_usage: 0 }] });
     if (o.method === 'POST') {
       const b = Object.fromEntries(o.body);
@@ -303,11 +304,11 @@ await prueba('Límites de texto, y los del vídeo B preparado', async () => {
 });
 const claves = { ...META, REDES_LLAVERO: 'llavero' };
 const clavesDe = async (raiz) => readFile(path.join(raiz, 'agentes/registro/redes-claves.json'), 'utf8');
-await prueba('Renovar guarda las claves nuevas y apunta solo fechas', async () => {
+await prueba('Renovar guarda la clave nueva de Threads y apunta solo fechas', async () => {
   const m = metaFalso(); const raiz = await montar({});
   const r = await renovar({ raiz, claves, ...m });
   assert.equal(r.estado, 'ok', r.resumen);
-  assert.deepEqual(m.visto.guardadas, { INSTAGRAM_TOKEN: 'nueva-ig', THREADS_TOKEN: 'nueva-th' });
+  assert.deepEqual(m.visto.guardadas, { THREADS_TOKEN: 'nueva-th' });
   assert.ok(!/nueva-|clave-/.test(await clavesDe(raiz)));
 });
 await prueba('Renovar: una clave de 1 hora se cambia por una larga; si no se puede, queda pendiente sin enseñarla', async () => {

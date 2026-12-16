@@ -1,6 +1,6 @@
 name: Redes, claves
 
-# Las claves de Instagram y Threads caducan a los 60 días: se renuevan solas cada lunes.
+# La clave de Threads caduca a los 60 días: se renueva sola cada lunes. (La de Instagram no caduca.)
 on:
   workflow_dispatch:
   schedule:
@@ -36,8 +36,6 @@ jobs:
 
       - name: Renovar las claves
         env:
-          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
-          INSTAGRAM_APP_SECRET: ${{ secrets.INSTAGRAM_APP_SECRET }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
           REDES_LLAVERO: ${{ secrets.REDES_LLAVERO }}
