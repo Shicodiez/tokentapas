@@ -551,12 +551,17 @@ export function validarGuiaGenerada({
   // páginas solo se evita el copia y pega (14): repetir «revisa lo que propone
   // antes de aprobarlo» no es copiar a nadie, y el parecido ya se mide aparte.
   const ayudaAjena = (dossier?.ayuda_google ?? []).map((x) => x?.texto ?? '').join('\n');
-  const copiaAjena = ayudaAjena ? secuenciaCopiada(ayudaAjena, visible, 8) : null;
-  const copia = copiaAjena ?? secuenciaCopiada(dossier?.texto ?? '', visible, 14);
-  if (copia) {
-    errores.push(
-      `copia una secuencia de ${copiaAjena ? 8 : 14} palabras del dossier («${copia}»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra.`,
-    );
+  for (const [fuente, largo, dueno] of [
+    [ayudaAjena, 8, 'la ayuda oficial'],
+    [dossier?.texto ?? '', 14, 'el dossier'],
+  ]) {
+    // Todas de una vez y con el trozo de la guía tal cual, para que se pueda corregir.
+    const copiados = fuente ? textos.filter((x) => secuenciaCopiada(fuente, x, largo)) : [];
+    for (const x of copiados.slice(0, 6)) {
+      errores.push(
+        `copia una secuencia de ${largo} palabras de ${dueno} («${secuenciaCopiada(fuente, x, largo)}»). Está en este trozo de tu guía: «${x.slice(0, 300)}». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle.`,
+      );
+    }
   }
 
   const peligros = motivosPeligrosos(visible);
