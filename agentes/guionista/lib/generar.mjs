@@ -160,7 +160,7 @@ export function construirUsuarioGuionista({ tema, dossier, hoy, modelo = null, a
   ];
   if (feedback.length > 0) {
     if (anterior) {
-      partes.push('', 'TU RESPUESTA ANTERIOR (corrígela: cambia solo lo que falla y deja igual el resto):', JSON.stringify(anterior));
+      partes.push('', 'TU RESPUESTA ANTERIOR (devuélvela CORREGIDA; si repites lo mismo se volverá a rechazar. Lo que no falla puede quedarse igual):', JSON.stringify(anterior));
     }
     partes.push('', 'CORRIGE ESTOS PROBLEMAS DE LA RESPUESTA ANTERIOR:');
     for (const error of feedback.slice(0, 12)) partes.push(`- ${error}`);
@@ -494,7 +494,7 @@ export function validarGuiaGenerada({
   errores.push(...base.fallos);
   if (base.palabras < minPalabras) {
     errores.push(
-      `faltan ${minPalabras - base.palabras} palabras (tiene ${base.palabras}, mínimo ${minPalabras}): amplía con lo que diga el dossier en pasos, ejemplos, avisos y dudas, sin inventar.`,
+      `faltan ${minPalabras - base.palabras} palabras (tiene ${base.palabras}, mínimo ${minPalabras}): no devuelvas el mismo texto. AÑADE dos preguntas nuevas con respuestas de 30 palabras y un párrafo nuevo de 40-50 palabras, con datos del dossier que aún no salgan en la guía.`,
     );
   }
   if (maxPalabras !== null && base.palabras > maxPalabras) {
