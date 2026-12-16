@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-16T11:01",
+  "fecha": "2026-12-16T11:14",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "0 textos traducidos en 7 idiomas; quedan 0.",
-  "segundos": 6,
+  "resumen": "1 textos traducidos en 7 idiomas; quedan 0.",
+  "segundos": 16,
   "idiomas": {
     "en": {
       "nombre": "English",
@@ -32,7 +32,10 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 0,
+      "faltaban": 1,
+      "hechas": 1,
+      "corregidas": 0,
+      "rechazadas": [],
       "quedan": 0
     },
     "tr": {
@@ -42,9 +45,11 @@
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 2,
+    "entrada": 1732,
+    "salida": 96
   },
-  "avisos": []
+  "avisos": [
+    "Bahasa Indonesia: 1 textos guardados no pasan el control y se rehacen."
+  ]
 }
