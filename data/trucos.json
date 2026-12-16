@@ -193,14 +193,26 @@
     "necesitas": [
       "Necesitas saber Python y manejar la terminal para instalar y ejecutar el código.",
       "Para el intérprete de código, Docker debe estar instalado y en marcha en tu equipo.",
-      "La interfaz gráfica requiere Python 3.10 o superior.",
-      "El intérprete de código no está aislado del todo: úsalo con cuidado."
+      "La interfaz gráfica requiere Python 3.10 o superior."
     ],
     "respaldo": {
       "tipo": "github",
       "url": "https://github.com/QwenLM/Qwen-Agent",
       "fecha": null
-    }
+    },
+    "para_que_te_sirve": "Tienes una carpeta llena de manuales en PDF y siempre acabas buscando lo mismo. Montas un agente, le das esos PDF y le preguntas: «¿Cada cuánto hay que cambiar el filtro?». Si además le dejas usar el intérprete de código, puede hacerte cuentas con lo que encuentre.",
+    "ojo_con": [
+      "El intérprete de código no está aislado del todo: úsalo con cuidado.",
+      "La primera vez que uses el intérprete de código toca esperar: hay que preparar el contenedor de Docker, y depende de tu conexión.",
+      "La instalación mínima no trae la interfaz web ni lo necesario para consultar documentos: se añaden aparte, como «gui» y «rag»."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "chatgpt",
+        "texto": "OpenAI, la casa de ChatGPT, tiene su propio kit para montar agentes: el Agents SDK. Se instala con «pip install openai-agents» y a cada agente le das un nombre, unas instrucciones y sus herramientas. Necesitas Python 3.10 o superior y una clave de la API de OpenAI.",
+        "enlace": "https://openai.github.io/openai-agents-python/quickstart/"
+      }
+    ]
   },
   {
     "fecha": "2026-12-08",
@@ -218,7 +230,7 @@
       "En la parte de abajo, toca «Live» (Live) o desliza el dedo hacia la izquierda.",
       "Si es la primera vez, sigue las instrucciones que aparezcan en pantalla.",
       "Empieza a hablar con normalidad y espera a que Gemini te conteste en voz alta.",
-      "Para cortar el micrófono, toca «Mantener» (Hold) o «Finalizar» (End).",
+      "Para que no te oiga un momento, toca «Silenciar» (Mute): la charla sigue abierta. Si prefieres ponerla en pausa, toca «Mantener» (Hold).",
       "Para terminar la conversación y ver la transcripción, toca «Finalizar» (End) o desliza hacia la derecha."
     ],
     "necesitas": [
@@ -231,7 +243,20 @@
       "tipo": "web",
       "url": "https://support.google.com/gemini/answer/15274899?hl=en",
       "fecha": null
-    }
+    },
+    "para_que_te_sirve": "Mañana tienes una entrevista y quieres practicar en voz alta. Abre Live y dile: «Hazme de entrevistador, pregúntame de una en una y dime al final qué puedo mejorar». Si se enrolla, le cortas y sigues.",
+    "ojo_con": [
+      "Estos pasos son los de Android: el iPhone y el iPad tienen su propia guía oficial.",
+      "Si compartes la pantalla, se ve entera. Cierra antes lo que no quieras enseñar.",
+      "Si hay más gente en la conversación, pídele permiso antes: lo recomienda la propia guía."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "chatgpt",
+        "texto": "En chatgpt.com, pulsa «Iniciar voz» (Start Voice) en la caja de mensajes; en la app, el icono de las ondas. También puedes interrumpirle y silenciar tu micrófono. Tiene una ventaja sobre Gemini Live: funciona en la web, sin coger el móvil.",
+        "enlace": "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      }
+    ]
   },
   {
     "fecha": "2026-12-07",
@@ -258,9 +283,20 @@
     ],
     "necesitas": [
       "Tener la sesión iniciada en Gemini.",
-      "La guía oficial explica estos pasos en el ordenador; para el móvil no los detalla.",
+      "La guía oficial explica estos pasos en el ordenador; para el móvil no los detalla."
+    ],
+    "para_que_te_sirve": "Apuntas los gastos de casa en una hoja y quieres ver en qué se va el mes. Súbela y escribe: «Hazme un gráfico de barras con el total de cada categoría, de mayor a menor». Te ahorras pelearte con los menús de la hoja de cálculo.",
+    "ojo_con": [
       "Hasta 10 archivos por mensaje y de hasta 100 MB cada uno.",
-      "Si Gemini dice que no ha podido leer el archivo, vuelve a adjuntarlo."
+      "Si Gemini dice que no ha podido leer el archivo, vuelve a adjuntarlo.",
+      "Con archivos muy grandes se le pueden escapar detalles: sube solo los datos que necesites."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "chatgpt",
+        "texto": "Sube tu hoja (.xlsx, .xls o .csv) y pide el gráfico igual que aquí. Los de barras, líneas, tarta y puntos pueden salir interactivos. Funciona mejor si cada columna tiene un nombre claro y cada fila es un solo registro.",
+        "enlace": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt"
+      }
     ]
   },
   {
@@ -291,6 +327,19 @@
       "Para la mayoría de apps, tener activado el historial de Gemini.",
       "No está igual en todas partes, idiomas y dispositivos.",
       "Con una cuenta del trabajo o del centro de estudios, el proceso es distinto: lo explica otra guía oficial."
+    ],
+    "para_que_te_sirve": "Sabes que el taller te escribió con el día de la cita, pero no encuentras el correo. Escribe @, elige la app de tu correo y pide: «Busca el último mensaje del taller y dime qué día y a qué hora tengo que ir». Así Gemini no tiene que adivinar dónde mirar.",
+    "ojo_con": [
+      "Puede equivocarse o coger un correo viejo: comprueba el dato en el mensaje original.",
+      "No todas las apps hacen de todo. En «Conectores» (Connectors), abre la app y verás qué acciones admite y cuáles no.",
+      "En Google Messages, Gemini no puede usar las apps conectadas por ahora."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "claude",
+        "texto": "Pulsa el botón «+» de la caja del chat (o escribe «/»), entra en «Connectors» y enciende solo los servicios que quieras usar en esa conversación. Antes tienes que haberlos conectado con tu cuenta.",
+        "enlace": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
     ]
   },
   {
@@ -319,6 +368,19 @@
     "necesitas": [
       "Trabaja con 92 idiomas y dialectos.",
       "La demo y la API están enlazadas desde el artículo oficial de Qwen."
+    ],
+    "para_que_te_sirve": "Te llega un correo en un idioma que no dominas y hay que contestar hoy. Pega el texto en la demo, elige el idioma y léelo en el tuyo. Luego haz el camino al revés con tu respuesta.",
+    "ojo_con": [
+      "La demo está en una página pública (Hugging Face): no pegues contraseñas, datos personales ni papeles privados.",
+      "Fijar palabras clave y elegir el tema solo viene explicado para la API, no para la demo.",
+      "Es una traducción automática: revisa nombres, fechas y cifras antes de enviar algo importante."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "chatgpt",
+        "texto": "ChatGPT tiene una página solo para traducir: chatgpt.com/translate. Sirve para texto, voz y fotos, y trabaja con más de 40 idiomas. En el chat normal también puedes pedirle el tono: «Tradúcelo al inglés, amable pero formal».",
+        "enlace": "https://chatgpt.com/translate/"
+      }
     ]
   },
   {
@@ -350,6 +412,19 @@
       "Tener conectado Gemini Notebook. Casi siempre se conecta solo; si no, pide algo con «@Gemini Notebook» en un chat y te ofrecerá conectarlo.",
       "Algunas funciones (como la memoria del cuaderno o las fuentes de Drive) necesitan el historial de Gemini activado.",
       "Para encontrarlo luego: menú → «Cuadernos» → «Todos los cuadernos»."
+    ],
+    "para_que_te_sirve": "Preparas un examen y tienes los apuntes repartidos entre PDF, fotos y enlaces. Mételos en un cuaderno y pide: «Hazme diez preguntas de este tema y corrígeme usando solo mis apuntes». Otro día sigues donde lo dejaste, sin volver a subir nada.",
+    "ojo_con": [
+      "Si borras un cuaderno, se borran también sus fuentes y los chats que le hayas añadido.",
+      "Un cuaderno no puede usar otro cuaderno como fuente.",
+      "Está llegando poco a poco: puede que a ti todavía no te salga."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "claude",
+        "texto": "Aquí se llaman «Proyectos» y están en el menú de la izquierda (o en claude.ai/projects). Creas uno, subes tus documentos y le pones instrucciones. Los chats de un mismo proyecto no se pasan información entre ellos: lo que deba saber siempre, súbelo como documento.",
+        "enlace": "https://support.claude.com/en/articles/9519177"
+      }
     ]
   },
   {
@@ -372,8 +447,20 @@
     ],
     "necesitas": [
       "Solo funciona con chats que estén dentro de un proyecto.",
-      "Un chat que ya tienes se puede meter en el proyecto arrastrándolo, o con «Mover al proyecto» en su menú.",
+      "Un chat que ya tienes se puede meter en el proyecto arrastrándolo, o con «Mover al proyecto» en su menú."
+    ],
+    "para_que_te_sirve": "Preparas una mudanza en un proyecto y ChatGPT te hace una lista de tareas que te encaja. Guárdala en las fuentes. Otro día abres un chat nuevo en ese proyecto y pides: «Con la lista de la mudanza, dime qué toca esta semana».",
+    "ojo_con": [
+      "Si el proyecto es compartido, los demás también ven lo que guardas en las fuentes.",
+      "Borrar un proyecto elimina sus archivos, sus chats y sus instrucciones, y no se puede deshacer.",
       "Los chats hechos con un GPT no se pueden mover a un proyecto."
+    ],
+    "con_otra_ia": [
+      {
+        "ia": "gemini",
+        "texto": "En los cuadernos de Gemini se guarda el chat entero, no una respuesta suelta. En la web, abre el menú, entra en «Buscar chats» (Search chats), pulsa «Más» (More) junto al chat y elige «Añadir al cuaderno» (Add to notebook).",
+        "enlace": "https://support.google.com/gemini/answer/16972047?hl=en"
+      }
     ]
   }
 ]

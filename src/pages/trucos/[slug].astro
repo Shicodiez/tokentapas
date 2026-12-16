@@ -32,7 +32,7 @@ const otros = otrosTrucos(t);
     <div class="envoltorio lectura raciones fin-pagina">
       <AvisoIA />
       {t.para_que_te_sirve && (
-        <section class="racion ancha oliva" aria-labelledby="t-sirve">
+        <section class="racion ancha oliva" data-idioma="completa" aria-labelledby="t-sirve">
           <span class="rotulo">Un ejemplo de verdad</span>
           <h2 id="t-sirve">Para qué te sirve</h2>
           <p>{t.para_que_te_sirve}</p>
@@ -55,10 +55,22 @@ const otros = otrosTrucos(t);
         </section>
       )}
       {t.ojo_con.length > 0 && (
-        <section class="racion ancha" aria-labelledby="t-ojo">
+        <section class="racion ancha" data-idioma="completa" aria-labelledby="t-ojo">
           <span class="rotulo">Que no te pille</span>
           <h2 id="t-ojo">Ojo con esto</h2>
           <ul>{t.ojo_con.map((o: string) => <li>{o}</li>)}</ul>
+        </section>
+      )}
+      {t.con_otra_ia.length > 0 && (
+        <section class="racion ancha oliva" data-idioma="completa" aria-labelledby="t-otra">
+          <span class="rotulo">Si usas otra</span>
+          <h2 id="t-otra">¿Y con otra IA?</h2>
+          {t.con_otra_ia.map((o: any) => (
+            <>
+              <h3><a href={`/ia/${o.ia}/`}><span translate="no">{iaPorSlug(o.ia)!.nombre}</span></a></h3>
+              <p>{o.texto} <a href={o.enlace} rel="noopener nofollow">Míralo en su web oficial</a>.</p>
+            </>
+          ))}
         </section>
       )}
       <section class="racion ancha" aria-labelledby="t-fuentes">

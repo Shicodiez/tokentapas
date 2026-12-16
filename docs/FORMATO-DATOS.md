@@ -455,6 +455,7 @@ Un array con los trucos publicados, del más nuevo al más viejo. Cada truco tie
 - `titulo`: 10-100 caracteres. `texto`: 25-320 caracteres y como mucho dos frases. `para_que_te_sirve`: un caso real en 2 o 3 frases. `pasos`: 3-7 pasos concretos. `necesitas`: 0-4 requisitos o avisos.
 - `categoria`: `Skills`, `GPTs`, `Gems`, `GitHub`, `Agentes`, `Proyectos`, `Conectores` u `Otro`. `dificultad`: `Fácil`, `Medio` o `Avanzado`. `ia`: slug de una de las 10 IAs.
 - `ojo_con` (opcional; encargo 9 dic 2026): de 1 a 3 errores típicos o límites **que diga la ayuda oficial**, en castellano sencillo y frases de 10-200 caracteres. Si la ayuda no los dice, se deja como lista vacía (`[]`) o no se pone. El Redactor exige una cita literal de la página para cada aviso; si no puede citarlo, no lo pone.
+- `con_otra_ia` (opcional; Claude, 16 dic 2026): 1 o 2 formas de hacer lo mismo con otra de las 10 IAs: `[{ "ia": "chatgpt", "texto": "2-4 frases", "enlace": "https://…" }]`. El enlace es siempre la ayuda o web oficial de esa otra IA, comprobada. Si falta o está mal, el recuadro «¿Y con otra IA?» no sale.
 - El título, el texto, el «para qué sirve», los pasos y los avisos pasan por el filtro «sin pago», el de países y el de copias.
 - Flujo: Redactor → `data/trucos.json` (con `indexar` y `motivo_no_indexar` del filtro de calidad). Las piezas con `indexar: false` se ven pero llevan `noindex`.
 

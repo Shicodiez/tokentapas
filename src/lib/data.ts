@@ -25,14 +25,14 @@ const tapaBruta: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 // Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
 // «Otro» no dice nada a quien lee: se guarda en los datos, pero no se enseña (categoria vacía).
 // Cada truco tiene su página interna /trucos/<slug>/ con el «cómo se hace» (pasos y lo que necesitas).
-export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[]; indexar?: boolean; para_que_te_sirve?: string | null; ojo_con: string[] }
+export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[]; indexar?: boolean; para_que_te_sirve?: string | null; ojo_con: string[]; con_otra_ia: { ia: string; texto: string; enlace: string }[] }
 export const slugDe = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 const textos = (x: unknown) => (Array.isArray(x) ? x.filter((p) => typeof p === 'string' && p.trim()).map((p) => p.trim()) : []);
 const trucoFiles = import.meta.glob<any[]>('../../data/trucos.json', { eager: true, import: 'default' });
 export const trucos: Truco[] = [...(Object.values(trucoFiles)[0] ?? [])]
   .filter((t) => t && t.titulo && t.fuentes?.length)
-  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas), categoria: t.categoria === 'Otro' ? '' : t.categoria, ojo_con: textos(t.ojo_con).slice(0, 3), para_que_te_sirve: typeof t.para_que_te_sirve === 'string' && t.para_que_te_sirve.trim() ? t.para_que_te_sirve.trim() : null }))
+  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas), categoria: t.categoria === 'Otro' ? '' : t.categoria, ojo_con: textos(t.ojo_con).slice(0, 3), para_que_te_sirve: typeof t.para_que_te_sirve === 'string' && t.para_que_te_sirve.trim() ? t.para_que_te_sirve.trim() : null, con_otra_ia: (Array.isArray(t.con_otra_ia) ? t.con_otra_ia : []).filter((o: any) => o?.texto?.trim?.() && iaPorSlug(o.ia) && /^https:\/\//.test(o.enlace ?? '')).slice(0, 2) }))
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
 import tematicasData from '../../data/tematicas.json';
