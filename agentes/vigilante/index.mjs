@@ -414,6 +414,15 @@ async function main() {
     avisos.push(aviso('ojo', `Despensero: la pasada ha fallado (${motivo}).`, 'despensero', 'fallo'));
   }
 
+  // Claves de Instagram y Threads (16 dic 2026): duran 60 días y se renuevan cada lunes.
+  const clavesRedes = await leerJson(path.join(DIR_REGISTRO, 'redes-claves.json'), null);
+  for (const [red, c] of Object.entries(clavesRedes?.claves ?? {})) {
+    const dias = diasEntre(c?.renovada ?? c?.desde, hoy);
+    if (c?.estado === 'error' || dias === null || dias > 20) {
+      avisos.push(aviso('urgente', `La clave de ${red} no se está renovando (${c?.motivo ?? `lleva ${dias} días`}). Caduca: ${c?.caduca ?? 'sin saber'}.`, 'redes', 'clave'));
+    }
+  }
+
   // Traductor (15 dic 2026): lo publicado tiene que salir en todos los idiomas.
   const traductor = await leerJson(path.join(DIR_REGISTRO, 'traductor.json'), null);
   if (!parada && traductor?.fecha_dia) {

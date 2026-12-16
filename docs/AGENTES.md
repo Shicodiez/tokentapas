@@ -63,10 +63,11 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.
 
 ## Redes (16 dic 2026, de Claude)
-- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Hechas: Bluesky (`tokentapas.bsky.social`) y YouTube (`@Tokentapas`).
+- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram y Threads (`tokentapas`).
 - Qué hacer lo dice `agentes/redes/orden.json`; al subir ese archivo a `main` arranca el workflow `redes.yml`:
   - `{ "accion": "ninguna" }`: nada.
   - `{ "accion": "probar", "red": "youtube" }`: entra y comprueba el permiso. No publica. Sin `red`, prueba todas las activas.
+  - `{ "accion": "ensayar", "video": "<id>" }`: lo comprueba todo y deja que Instagram y Threads bajen y preparen el vídeo. No publica.
   - `{ "accion": "publicar", "video": "<id>" }`: publica ese vídeo de `videos.json`, solo si tiene `"aprobado": true`.
 - Antes de publicar en ninguna comprueba que todas están listas. Si una falla a mitad, se repite la misma orden y solo se completa la que falta.
 - No repite: mira su registro (`agentes/registro/redes.json`) y lo último publicado en cada cuenta.
@@ -74,5 +75,9 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - Claves, siempre como secretos de GitHub y puestas por Sergio:
   - Bluesky: `BLUESKY_APP_PASSWORD`, una contraseña de aplicación sin acceso a mensajes directos.
   - YouTube: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` y `YOUTUBE_REFRESH_TOKEN`, con los permisos `youtube.upload` y `youtube.readonly`. La app de Google tiene que estar «En producción»: en «Prueba» el permiso caduca a los 7 días. También caduca si pasa 6 meses sin usarse.
-- Respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.
+  - Instagram: `INSTAGRAM_TOKEN`, con los permisos `instagram_business_basic` e `instagram_business_content_publish`.
+  - Threads: `THREADS_TOKEN` (permisos `threads_basic` y `threads_content_publish`) y `THREADS_APP_SECRET`, por si la clave sale de las que duran 1 hora. El perfil tiene que ser público: si no, el permiso caduca a los 90 días.
+  - `REDES_LLAVERO`: permiso de GitHub que solo lee y escribe los secretos de este repositorio. Sirve para guardar las claves renovadas.
+- **Renovación:** las claves de Instagram y Threads duran 60 días. `redes-claves.yml` las renueva cada lunes (`agentes/redes/renovar.mjs`) y apunta solo las fechas en `agentes/registro/redes-claves.json`. Si falla o pasan 20 días sin renovar, el Vigilante avisa como urgente. Sigue funcionando con el freno echado, para no perder las claves.
+- El publicador respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.
 - Cuando empiece a publicar, contarlo en `/como-lo-hacemos/`.

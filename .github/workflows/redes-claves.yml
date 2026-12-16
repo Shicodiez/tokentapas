@@ -1,0 +1,58 @@
+name: Redes, claves
+
+# Las claves de Instagram y Threads caducan a los 60 días: se renuevan solas cada lunes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - agentes/redes/renovar.mjs
+      - .github/workflows/redes-claves.yml
+
+permissions:
+  contents: write
+
+# Mismo grupo que redes.yml: nunca se cambia una clave mientras se publica.
+concurrency:
+  group: redes
+  cancel-in-progress: false
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Renovar las claves
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_APP_SECRET: ${{ secrets.INSTAGRAM_APP_SECRET }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          REDES_LLAVERO: ${{ secrets.REDES_LLAVERO }}
+        run: node agentes/redes/renovar.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+      - name: Guardar el registro (solo fechas)
+        if: always()
+        run: |
+          git config user.name "Redes TokenTapas"
+          git config user.email "redes@tokentapas.com"
+          if [ -f agentes/registro/redes-claves.json ]; then git add agentes/registro/redes-claves.json; fi
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Redes: claves revisadas el $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi

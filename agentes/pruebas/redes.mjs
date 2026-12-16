@@ -1,14 +1,18 @@
-// Pruebas del publicador de redes con un Bluesky y un YouTube de mentira: no sale nada a internet.
+// Pruebas del publicador de redes con unas redes de mentira: no sale nada a internet.
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { facetas, contarLetras, comprobar } from '../redes/lib/bluesky.mjs';
 import { CANAL, comprobar as comprobarYT } from '../redes/lib/youtube.mjs';
+import { comprobar as comprobarIG } from '../redes/lib/instagram.mjs';
+import { contarLetras as contarTH, comprobar as comprobarTH } from '../redes/lib/threads.mjs';
+import { renovar } from '../redes/renovar.mjs';
 import { ejecutar } from '../redes/index.mjs';
 
 const CLAVE = 'abcd-efgh-ijkl-mnop';
 const YT = { YOUTUBE_CLIENT_ID: 'id', YOUTUBE_CLIENT_SECRET: 'secreto-yt', YOUTUBE_REFRESH_TOKEN: 'refresco-yt' };
+const META = { INSTAGRAM_TOKEN: 'clave-ig', THREADS_TOKEN: 'clave-th' };
 let fallos = 0;
 async function prueba(nombre, fn) {
   try { await fn(); console.log(`OK   ${nombre}`); } catch (e) { fallos++; console.log(`FALLO ${nombre}: ${e.message}`); }
@@ -17,7 +21,7 @@ async function prueba(nombre, fn) {
 const VIDEO = {
   id: 'b', aprobado: true, archivo: 'https://raw.githubusercontent.com/Shicodiez/tokentapas/videos/b.mp4',
   ancho: 1080, alto: 1920, alt: 'Un camarero', idioma: 'es', 
-  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' } },
+  textos: { bluesky: 'Más en tokentapas.com #IA', youtube: { titulo: 'El truco', descripcion: 'Más en tokentapas.com' }, instagram: 'Texto IG #IA', threads: { texto: 'Texto TH', tema: 'IA' } },
 };
 
 async function montar(orden, { videos = [VIDEO], parada = false, activas = ['bluesky'] } = {}) {
@@ -65,7 +69,7 @@ function blueskyFalso({ canUpload = true, posts = [], handle = 'tokentapas.bsky.
   };
   return { pedir, visto };
 }
-const lanzar = (raiz, pedir, clave = CLAVE) => ejecutar({ raiz, claves: { ...YT, BLUESKY_APP_PASSWORD: clave }, pedir, opciones: { espera: 0, intentos: 5 } });
+const lanzar = (raiz, pedir, clave = CLAVE) => ejecutar({ raiz, claves: { ...YT, ...META, BLUESKY_APP_PASSWORD: clave }, pedir, opciones: { espera: 0, intentos: 5 } });
 
 await prueba('Los enlaces cuentan bytes, también con tildes y emojis', () => {
   const t = '¿Más tapas? 🍢 tokentapas.com #IA';
@@ -217,5 +221,111 @@ await prueba('YouTube: con el permiso caducado el registro no enseña claves', a
   const r = await lanzar(raiz, juntar(blueskyFalso(), youtubeFalso({ caduca: true })));
   assert.match(r.resumen, /invalid_grant/);
   assert.ok(!/secreto-yt|refresco-yt/.test(JSON.stringify(await registroDe(raiz))));
+});
+
+// --- Instagram y Threads ---
+function metaFalso({ usuario = 'tokentapas', sinPermiso = false, estado = 'FINISHED', posts = [], renueva = true, cambia = true } = {}) {
+  const visto = { contenedores: [], publicados: [], url: [], guardadas: {} };
+  let vueltas = 0;
+  const json = (d, status = 200) => new Response(JSON.stringify(d), { status });
+  const pedir = async (u, o = {}) => {
+    const url = new URL(u); const ig = url.host === 'graph.instagram.com'; const c = url.pathname.split('/').pop();
+    visto.url.push(url.href);
+    const clave = ig ? 'clave-ig' : 'clave-th';
+    if (c === 'refresh_access_token') return renueva ? json({ access_token: `nueva-${ig ? 'ig' : 'th'}`, expires_in: 5184000 }) : json({ error: { message: `no vale ${clave}` } }, 400);
+    if (c === 'access_token') return cambia ? json({ access_token: 'larga-th', expires_in: 5184000 }) : json({ error: { message: 'no vale secreto-app' } }, 400);
+    assert.equal(o.headers.Authorization, `Bearer ${clave}`);
+    if (c === 'me') return json(ig ? { data: [{ user_id: '11', username: usuario }] } : { id: '22', username: usuario });
+    if (/publishing_limit$/.test(c)) return sinPermiso ? json({ error: { message: `sin permiso ${clave}` } }, 403) : json({ data: [{ quota_usage: 0 }] });
+    if (o.method === 'POST') {
+      const b = Object.fromEntries(o.body);
+      if (/publish$/.test(c)) { visto.publicados.push(b.creation_id); return json({ id: '99' }); }
+      visto.contenedores.push(b); return json({ id: ig ? '71' : '72' });
+    }
+    if (c === 'media' || c === 'threads') return json({ data: posts });
+    if (c === '99') return json({ permalink: `https://${ig ? 'instagram' : 'threads'}/p/99` });
+    const e = ++vueltas % 2 ? 'IN_PROGRESS' : estado;
+    return json({ status_code: e, status: e, error_message: 'x' });
+  };
+  return { pedir, visto, llavero: { sirve: (k) => k === 'llavero', guardar: (_, n, v) => { visto.guardadas[n] = v; return true; } } };
+}
+const conMeta = (b, m) => (u, o) => (/graph\./.test(new URL(u).host) ? m.pedir(u, o) : b.pedir(u, o));
+const TRES = { activas: ['bluesky', 'instagram', 'threads'] };
+
+await prueba('Instagram y Threads: probar no crea ni publica nada, y la clave no va en la dirección', async () => {
+  for (const red of ['instagram', 'threads']) {
+    const m = metaFalso();
+    const r = await lanzar(await montar({ accion: 'probar', red }), m.pedir);
+    assert.equal(r.estado, 'ok', r.resumen);
+    assert.equal(m.visto.contenedores.length + m.visto.publicados.length, 0);
+    assert.ok(!m.visto.url.some((u) => u.includes('clave-')));
+  }
+});
+await prueba('Instagram y Threads: publican con su texto y la marca de IA, y repetir no duplica', async () => {
+  const b = blueskyFalso(); const m = metaFalso(); const raiz = await montar(PUBLICAR, TRES);
+  const r = await lanzar(raiz, conMeta(b, m));
+  assert.equal(r.estado, 'ok', r.resumen);
+  const [ig, th] = m.visto.contenedores;
+  assert.equal(ig.media_type, 'REELS'); assert.equal(ig.is_ai_generated, 'true'); assert.equal(ig.video_url, VIDEO.archivo);
+  assert.equal(th.media_type, 'VIDEO'); assert.equal(th.is_made_with_ai, 'true'); assert.equal(th.topic_tag, 'IA'); assert.equal(th.alt_text, VIDEO.alt);
+  assert.deepEqual(m.visto.publicados, ['71', '72']);
+  await lanzar(raiz, conMeta(b, m));
+  assert.equal(m.visto.publicados.length, 2);
+});
+await prueba('Ensayar prepara el vídeo (aunque no esté aprobado) y no publica en ninguna', async () => {
+  const b = blueskyFalso(); const m = metaFalso();
+  const raiz = await montar({ accion: 'ensayar', video: 'b' }, { ...TRES, videos: [{ ...VIDEO, aprobado: false }] });
+  const r = await lanzar(raiz, conMeta(b, m));
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.equal(m.visto.contenedores.length, 2);
+  assert.equal(m.visto.publicados.length + b.visto.records.length + (await registroDe(raiz)).publicados.length, 0);
+});
+await prueba('Si Meta rechaza el vídeo, falta permiso o es otra cuenta, no sale en ninguna y no se ve la clave', async () => {
+  for (const c of [{ estado: 'ERROR' }, { estado: 'EXPIRED' }, { sinPermiso: true }, { usuario: 'otra' }]) {
+    const b = blueskyFalso(); const m = metaFalso(c); const raiz = await montar(PUBLICAR, TRES);
+    assert.equal((await lanzar(raiz, conMeta(b, m))).estado, 'error');
+    assert.equal(b.visto.records.length + m.visto.publicados.length, 0);
+    assert.ok(!JSON.stringify(await registroDe(raiz)).includes('clave-'));
+  }
+});
+await prueba('Instagram y Threads: si ya está publicado, no se repite', async () => {
+  const m = metaFalso({ posts: [{ id: '5', permalink: 'https://x/5', caption: 'Texto IG  #IA', text: 'Texto TH' }] });
+  assert.match((await lanzar(await montar(PUBLICAR, { activas: ['instagram', 'threads'] }), conMeta(blueskyFalso(), m))).resumen, /ya estaba.*ya estaba/);
+  assert.equal(m.visto.contenedores.length, 0);
+});
+await prueba('Límites de texto, y los del vídeo B preparado', async () => {
+  assert.equal(comprobarIG({ textos: { instagram: '#a #b #c #d #e #f' } }).length, 1);
+  assert.equal(contarTH('ñ🍢'), 5);
+  assert.equal(comprobarTH({ textos: { threads: { texto: 'a'.repeat(501), tema: 'a.b' } }, alt: 'x' }).length, 2);
+  for (const v of JSON.parse(await readFile(new URL('../redes/videos.json', import.meta.url), 'utf8'))) {
+    assert.deepEqual([...comprobar(v), ...comprobarYT(v), ...comprobarIG(v), ...comprobarTH(v)], []);
+  }
+});
+const claves = { ...META, REDES_LLAVERO: 'llavero' };
+const clavesDe = async (raiz) => readFile(path.join(raiz, 'agentes/registro/redes-claves.json'), 'utf8');
+await prueba('Renovar guarda las claves nuevas y apunta solo fechas', async () => {
+  const m = metaFalso(); const raiz = await montar({});
+  const r = await renovar({ raiz, claves, ...m });
+  assert.equal(r.estado, 'ok', r.resumen);
+  assert.deepEqual(m.visto.guardadas, { INSTAGRAM_TOKEN: 'nueva-ig', THREADS_TOKEN: 'nueva-th' });
+  assert.ok(!/nueva-|clave-/.test(await clavesDe(raiz)));
+});
+await prueba('Renovar: una clave de 1 hora se cambia por una larga; si no se puede, queda pendiente sin enseñarla', async () => {
+  const m = metaFalso({ renueva: false }); const raiz = await montar({});
+  await renovar({ raiz, claves: { ...claves, THREADS_APP_SECRET: 'secreto-app' }, ...m });
+  assert.deepEqual(m.visto.guardadas, { THREADS_TOKEN: 'larga-th' });
+  const n = metaFalso({ renueva: false, cambia: false });
+  await renovar({ raiz, claves: { ...claves, THREADS_APP_SECRET: 'secreto-app' }, ...n });
+  assert.deepEqual(n.visto.guardadas, {});
+  const t = await clavesDe(raiz);
+  assert.equal(JSON.parse(t).claves.threads.estado, 'pendiente');
+  assert.ok(JSON.parse(t).claves.threads.caduca);
+  assert.ok(!/clave-|secreto-app|larga-/.test(t));
+});
+await prueba('Renovar: sin permiso para guardar no pide ninguna clave nueva', async () => {
+  const m = metaFalso();
+  assert.equal((await renovar({ raiz: await montar({}), claves: META, ...m })).estado, 'error');
+  assert.equal(m.visto.url.length, 0);
+  assert.equal((await renovar({ raiz: await montar({}), claves: {}, ...m })).estado, 'ok');
 });
 if (fallos) process.exit(1);

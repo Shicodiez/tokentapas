@@ -2,6 +2,7 @@
 // Redes conectadas: agentes/redes/activas.json. Qué hacer lo dice agentes/redes/orden.json:
 //   { "accion": "ninguna" }                      no hace nada
 //   { "accion": "probar", "red": "youtube" }     entra y comprueba el permiso; NO publica (sin "red", todas las activas)
+//   { "accion": "ensayar", "video": "<id>" }     lo comprueba todo y lo deja a punto en las activas (o en "red"); NO publica
 //   { "accion": "publicar", "video": "<id>" }    publica ese vídeo de videos.json en todas las activas
 // Un vídeo solo sale con "aprobado": true. Antes de publicar en ninguna se comprueba que todas están listas.
 // Si una falla a mitad, se repite la misma orden: las que ya lo tienen se saltan.
@@ -10,9 +11,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existe, leerJson, escribirJson, fechaHoraMadrid } from '../comun/util.mjs';
 import * as bluesky from './lib/bluesky.mjs';
+import * as instagram from './lib/instagram.mjs';
+import * as threads from './lib/threads.mjs';
 import * as youtube from './lib/youtube.mjs';
 
-const REDES = { bluesky, youtube };
+const REDES = { bluesky, youtube, instagram, threads };
 const ORIGEN_VIDEOS = 'https://raw.githubusercontent.com/Shicodiez/tokentapas/';
 
 async function bajarVideo(url, pedir) {
@@ -44,8 +47,8 @@ async function probarRedes(nombres, contexto) {
   };
 }
 
-async function publicarVideo(v, activas, registro, contexto, opciones) {
-  if (v.aprobado !== true) throw new Error(`El vídeo «${v.id}» no está aprobado.`);
+async function publicarVideo(v, activas, registro, contexto, opciones, ensayo) {
+  if (!ensayo && v.aprobado !== true) throw new Error(`El vídeo «${v.id}» no está aprobado.`);
   const hechas = registro.publicados.filter((p) => p.video === v.id).map((p) => p.red);
   const faltan = activas.filter((n) => !hechas.includes(n));
   if (!faltan.length) return { estado: 'ok', resumen: `«${v.id}» ya está en todas las redes.` };
@@ -56,9 +59,12 @@ async function publicarVideo(v, activas, registro, contexto, opciones) {
     if (fallos.length) throw new Error(fallos.join('; '));
     const sesion = await REDES[n].entrar(contexto);
     await REDES[n].probar(sesion);
-    return sesion;
+    // Instagram y Threads bajan y preparan el vídeo antes: si lo rechazan, no sale en ninguna.
+    return REDES[n].preparar ? REDES[n].preparar(sesion, v, opciones) : sesion;
   });
   if (previa.mal.length) throw new Error(`No se publica en ninguna red. ${previa.mal.join(' | ')}`);
+
+  if (ensayo) return { estado: 'ok', resumen: `«${v.id}» está a punto en: ${faltan.join(', ')}. No se ha publicado nada.` };
 
   const { bien, mal } = await enTodas(faltan, async (n) => {
     const p = await REDES[n].publicar(previa.bien[n], { ...v, video }, opciones);
@@ -87,10 +93,10 @@ export async function ejecutar({ raiz, claves = {}, pedir = fetch, opciones } = 
     if (raras.length || !nombres.length) throw new Error(`Red desconocida: ${raras.join(', ') || 'ninguna activa'}.`);
     if (orden.accion === 'probar') {
       resultado = await probarRedes(nombres, contexto);
-    } else if (orden.accion === 'publicar') {
+    } else if (orden.accion === 'publicar' || orden.accion === 'ensayar') {
       const v = (await leerJson(ruta('agentes/redes/videos.json'), [])).find((x) => x.id === orden.video);
       if (!v) throw new Error(`No existe el vídeo «${orden.video}» en videos.json.`);
-      resultado = await publicarVideo(v, nombres, registro, contexto, opciones);
+      resultado = await publicarVideo(v, nombres, registro, contexto, opciones, orden.accion === 'ensayar');
     } else {
       throw new Error(`Orden desconocida: «${orden.accion}».`);
     }
