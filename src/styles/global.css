@@ -87,7 +87,23 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 @media (min-width:900px){.tabla:not(.pequena) .carta{columns:2 260px;column-gap:40px}.tabla:not(.pequena) .carta li{break-inside:avoid}}
 .portada-pizarra .tabla .carta{columns:1}
 
-/* Trucos de la casa (lo primero de la portada) */
+/* Franja de arriba: qué hacemos y «¿Qué quieres hacer?» (16 dic 2026). Baja a propósito: los trucos tienen que asomar en la primera pantalla */
+.franja{background:var(--mesa);padding:26px 0 28px}
+.franja-fila{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}
+.franja h1{flex:1 1 300px;min-width:0;margin:0;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.08}
+.franja h1{text-wrap:balance}
+.franja h1 .mano{color:var(--ambar);letter-spacing:0}
+@media (min-width:380px){.franja h1 .mano{white-space:nowrap}}
+.franja-tareas{flex:1.9 1 480px;min-width:0}
+.franja-tareas h2{margin:0 0 10px;font-size:1.2rem;letter-spacing:0}
+.franja-tareas ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.franja-tareas a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ambar);color:var(--barra);font-weight:700;line-height:1.15;text-decoration:none}
+.franja-tareas a:hover{background:var(--ambar-claro);color:var(--barra)}
+.franja-tareas a.todas{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 2px var(--ambar)}
+.franja-tareas a.todas:hover{background:transparent;color:var(--ambar-claro)}
+@media (max-width:760px){.franja{padding:16px 0 18px}.franja-fila{gap:12px}.franja h1,.franja-tareas{flex-basis:100%}.franja h1{font-size:1.5rem}.franja-tareas h2{font-size:1.05rem;margin-bottom:8px}.franja-tareas a{padding:0 12px;font-size:.95rem}}
+
+/* Trucos de la casa (justo debajo de la franja) */
 .mano{font-family:var(--mano);font-weight:700}
 .trucos{background:radial-gradient(ellipse at 20% 0%,rgba(255,138,42,.19),transparent 60%),var(--barra);padding:32px 0 26px}
 .trucos h2{margin:0 0 18px}
@@ -115,8 +131,8 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .portada-texto{flex:1 1 400px;min-width:0}
 .portada-pizarra{flex:1 1 420px;min-width:0;transform:rotate(1deg)}
 .antetitulo{margin:0 0 12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--oliva-claro)}
-.portada-texto h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.92;margin:0}
-.portada-texto h1 .mano{color:var(--ambar);letter-spacing:0}
+.portada-texto h2{font-size:clamp(3rem,7vw,5.6rem);line-height:.92;margin:0}
+.portada-texto h2 .mano{color:var(--ambar);letter-spacing:0}
 .entradilla{margin:24px 0 28px;font-size:1.15rem;max-width:32ch;color:#D9C8B2}
 .botones{display:flex;gap:12px;flex-wrap:wrap}
 .boton.secundario{background:transparent;border:2px solid var(--crema);color:var(--crema);box-shadow:none}
@@ -341,6 +357,8 @@ td.num,th.num{text-align:right}
 .res-lista .puesto{flex:0 0 auto;min-width:2.6em;text-align:center;color:var(--ambar);font-weight:700}
 .res-app{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .res-app .modelo{font-family:var(--texto);font-size:.85rem;color:var(--gris);white-space:normal}
+.res-segun{font-family:var(--texto);font-size:.95rem;color:var(--crema);margin:4px 0 2px}
+.res-real{display:block;font-size:.8rem}
 .res-vacio{font-family:var(--texto);font-size:.95rem;color:var(--gris);margin:6px 0 0;padding:10px 12px;border:1px dashed rgba(245,233,216,.25);border-radius:8px}
 .res-mas{margin:16px 0 0}
 .pizarra.resultados .nota a{color:var(--tiza)}
@@ -376,10 +394,10 @@ td.num,th.num{text-align:right}
 
 /* Fuentes y licencias, y «Las más usadas» (nuevo rumbo, 1 dic 2026) */
 .cita-fuente{font-family:ui-monospace,monospace;font-size:.85rem;background:rgba(245,233,216,.06);padding:8px 10px;border-radius:8px}
-.usadas{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.usadas{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .usadas li{padding:12px 14px;border-radius:12px;background:var(--mesa);border:1px solid var(--linea)}
 .usadas .mano{color:var(--ambar);font-size:1.3rem;margin-right:4px}
-.usadas-prov{color:var(--gris);font-size:.9rem}
+.usadas-prov{display:block;color:var(--gris);font-size:.9rem}
 
 /* La escuela de la casa (4 dic 2026) */
 .escuela-lista{counter-reset:none}

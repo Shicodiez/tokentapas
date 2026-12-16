@@ -23,6 +23,7 @@ const tapaFiles = import.meta.glob<Tapa>('../../data/tapa-del-dia.json', { eager
 const tapaBruta: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 
 // Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
+// «Otro» no dice nada a quien lee: se guarda en los datos, pero no se enseña (categoria vacía).
 // Cada truco tiene su página interna /trucos/<slug>/ con el «cómo se hace» (pasos y lo que necesitas).
 export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[]; indexar?: boolean; para_que_te_sirve?: string | null; ojo_con: string[] }
 export const slugDe = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -31,7 +32,7 @@ const textos = (x: unknown) => (Array.isArray(x) ? x.filter((p) => typeof p === 
 const trucoFiles = import.meta.glob<any[]>('../../data/trucos.json', { eager: true, import: 'default' });
 export const trucos: Truco[] = [...(Object.values(trucoFiles)[0] ?? [])]
   .filter((t) => t && t.titulo && t.fuentes?.length)
-  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas), ojo_con: textos(t.ojo_con).slice(0, 3), para_que_te_sirve: typeof t.para_que_te_sirve === 'string' && t.para_que_te_sirve.trim() ? t.para_que_te_sirve.trim() : null }))
+  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas), categoria: t.categoria === 'Otro' ? '' : t.categoria, ojo_con: textos(t.ojo_con).slice(0, 3), para_que_te_sirve: typeof t.para_que_te_sirve === 'string' && t.para_que_te_sirve.trim() ? t.para_que_te_sirve.trim() : null }))
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
 import tematicasData from '../../data/tematicas.json';
@@ -295,3 +296,33 @@ export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): Fu
     .slice(0, max)
     .map(({ puntuacion, ...f }) => ({ ...f, motivo: (especializada || f.tematica ? 'especializada' : 'mejor') as FueraCarta['motivo'] }));
 }
+
+
+// ── «Las que más usan las apps por dentro» (portada). OpenRouter da un nombre técnico por cada versión con su fecha
+// («deepseek/deepseek-v4.1-flash-20261214»): aquí se ponen nombres normales y se suman las versiones de un mismo modelo.
+import openrouterData from '../../data/openrouter.json';
+const EMPRESAS: Record<string, string> = {
+  deepseek: 'DeepSeek', meta: 'Meta', 'meta-llama': 'Meta', 'z-ai': 'Z.ai', anthropic: 'Anthropic', openai: 'OpenAI', moonshotai: 'Moonshot AI', google: 'Google',
+  qwen: 'Alibaba', mistralai: 'Mistral AI', 'x-ai': 'xAI', microsoft: 'Microsoft', nvidia: 'NVIDIA', minimax: 'MiniMax', xiaomi: 'Xiaomi', tencent: 'Tencent', perplexity: 'Perplexity', amazon: 'Amazon',
+};
+const ASI_SE_ESCRIBE: Record<string, string> = { deepseek: 'DeepSeek', gpt: 'GPT', glm: 'GLM', minimax: 'MiniMax', mimo: 'MiMo', oss: 'OSS', vl: 'VL', it: 'IT' };
+const mayuscula = (p: string) => p.charAt(0).toUpperCase() + p.slice(1);
+export function nombreDeUso(id: string): string {
+  const base = id.split('/').pop()!.replace(/:.*$/, '').replace(/-\d{8}$/, '');
+  return base.split('-').map((p) => ASI_SE_ESCRIBE[p] ?? mayuscula(p)).join(' ').replace(/^GPT (\d)/, 'GPT-$1');
+}
+export const masUsadas: { cita: string; modelos: { nombre: string; empresa: string | null }[] } | null = (() => {
+  const d = openrouterData as any;
+  if (!d?.cita || !Array.isArray(d.modelos)) return null; // la cita es obligatoria (CC BY 4.0)
+  const suma = new Map<string, { nombre: string; empresa: string | null; tokens: number }>();
+  for (const m of d.modelos) {
+    if (typeof m?.modelo !== 'string' || !(Number(m.tokens) > 0)) continue;
+    const nombre = nombreDeUso(m.modelo);
+    const clave = `${m.proveedor}/${nombre}`;
+    const ya = suma.get(clave);
+    if (ya) ya.tokens += Number(m.tokens);
+    else suma.set(clave, { nombre, empresa: EMPRESAS[m.proveedor] ?? (m.proveedor ? mayuscula(m.proveedor) : null), tokens: Number(m.tokens) });
+  }
+  const modelos = [...suma.values()].sort((a, b) => b.tokens - a.tokens).slice(0, 5);
+  return modelos.length ? { cita: d.cita, modelos } : null;
+})();

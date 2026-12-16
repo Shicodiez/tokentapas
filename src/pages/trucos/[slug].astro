@@ -18,7 +18,7 @@ const otros = trucos.filter((x) => x.slug !== t.slug).slice(0, 4);
         <p class="migas"><a href="/trucos/">← Todos los trucos de la casa</a></p>
         <ul class="chapas">
           <li class="ambar"><time datetime={t.fecha}>{fecha(t.fecha)}</time></li>
-          <li>{t.categoria}</li>
+          {t.categoria && <li>{t.categoria}</li>}
           <li>{t.dificultad}</li>
           {ia && <li><a href={`/ia/${ia.slug}/`}>{ia.nombre}</a></li>}
         </ul>

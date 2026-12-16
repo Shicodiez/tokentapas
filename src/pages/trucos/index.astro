@@ -18,7 +18,7 @@ import { trucos, iaPorSlug, fecha } from '../../lib/data';
         return (
           <li data-idioma="completa"><a href={`/trucos/${t.slug}/`}><strong>{t.titulo}</strong></a>
             <p>{t.texto}</p>
-            <p class="mano">{fecha(t.fecha)} · {t.categoria} · {t.dificultad}{ia && ` · ${ia.nombre}`}</p></li>
+            <p class="mano">{fecha(t.fecha)}{t.categoria && ` · ${t.categoria}`} · {t.dificultad}{ia && ` · ${ia.nombre}`}</p></li>
         );
       })}</ul>
     ) : <p>Aún no hay trucos. Vuelve mañana.</p>}
