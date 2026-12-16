@@ -61,3 +61,15 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
   - Los avisos no urgentes no se repiten cada día si no han cambiado (`agentes/vigilante/estado/avisos.json`), aunque el mismo día sí; los «ojo» que siguen sin arreglar se cuentan en el resumen y van en `siguen_sin_resolver`. Los `urgente` se repiten siempre. El aviso viejo «LMArena: undefined» se arregló para que diga qué pasa.
 - **Novedades antiguas:** workflow manual `rehacer-novedades.yml` (`workflow_dispatch`, con `max` y `solo`), con la clave de GitHub como secreto (`DEEPSEEK_API_KEY`). Usa `agentes/herramientas/rehacer-novedades.mjs`, conserva fecha, dirección, fuentes, `titulo_google` y los bloques «Actualización», y pasa por el Revisor. Si la fuente no da para 220 palabras (o el filtro la deja corta), la pieza se queda como está y se marca `indexar: false` con su `motivo_no_indexar`. No se ejecuta solo: lo lanza Claude.
 - **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.
+
+## Redes (16 dic 2026, de Claude)
+- `agentes/redes/`: publica los vídeos en las redes. De momento, solo **Bluesky** (`tokentapas.bsky.social`), por su API oficial. Solo código, sin IA ni paquetes.
+- Qué hacer lo dice `agentes/redes/orden.json`; al subir ese archivo a `main` arranca el workflow `redes.yml`:
+  - `{ "accion": "ninguna" }`: nada.
+  - `{ "accion": "probar" }`: entra y pregunta si la cuenta puede subir vídeos. No publica.
+  - `{ "accion": "publicar", "video": "<id>" }`: publica ese vídeo de `videos.json`, solo si tiene `"aprobado": true`.
+- No repite: mira su registro (`agentes/registro/redes.json`) y las últimas 100 publicaciones de la cuenta.
+- El vídeo (`archivo`) tiene que estar en una dirección de `raw.githubusercontent.com/Shicodiez/tokentapas/`.
+- Clave: secreto `BLUESKY_APP_PASSWORD` de GitHub, una **contraseña de aplicación** sin acceso a mensajes directos; la pone Sergio. Nunca la contraseña de la cuenta. El código rechaza cualquier otra forma.
+- Respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes-bluesky.mjs`.
+- Cuando empiece a publicar, contarlo en `/como-lo-hacemos/`.

@@ -1,0 +1,50 @@
+name: Redes
+
+# Se lanza al cambiar agentes/redes/orden.json en main, o a mano.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - agentes/redes/orden.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redes
+  cancel-in-progress: false
+
+jobs:
+  redes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cumplir la orden
+        env:
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: node agentes/redes/index.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+      - name: Guardar el registro
+        if: always()
+        run: |
+          git config user.name "Redes TokenTapas"
+          git config user.email "redes@tokentapas.com"
+          if [ -f agentes/registro/redes.json ]; then git add agentes/registro/redes.json; fi
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "Redes: registro del $(date -u +%F)"
+            git push || (git pull --rebase && git push)
+          fi
