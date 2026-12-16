@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-16T12:03",
+  "fecha": "2026-12-16T12:12",
   "fecha_dia": "2026-12-16",
   "estado": "ojo",
-  "resumen": "4179 textos traducidos en 9 idiomas; quedan 16.",
-  "segundos": 172,
+  "resumen": "4205 textos traducidos en 11 idiomas; quedan 8.",
+  "segundos": 188,
   "idiomas": {
     "en": {
       "nombre": "English",
       "faltaban": 1,
       "hechas": 1,
-      "corregidas": 1,
+      "corregidas": 0,
       "rechazadas": [],
       "quedan": 0
     },
@@ -63,13 +63,39 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "faltaban": 2094,
-      "hechas": 2092,
-      "corregidas": 13,
+      "faltaban": 3,
+      "hechas": 2,
+      "corregidas": 0,
       "rechazadas": [
         {
           "es": "Ahora mismo TokenTapas no tiene enlaces de afiliado ni publicidad. Si algún día los tiene, los enlaces de afiliado se ma",
           "fallo": "quedan palabras en español: los"
+        }
+      ],
+      "quedan": 1
+    },
+    "pl": {
+      "nombre": "Polski",
+      "faltaban": 15,
+      "hechas": 14,
+      "corregidas": 0,
+      "rechazadas": [
+        {
+          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
+          "fallo": "quedan palabras en español: del"
+        }
+      ],
+      "quedan": 1
+    },
+    "ro": {
+      "nombre": "Română",
+      "faltaban": 2094,
+      "hechas": 2092,
+      "corregidas": 15,
+      "rechazadas": [
+        {
+          "es": "gemini.google.com → «Personalizar» en la barra lateral → «Skills» → «Crear»: con ayuda de Gemini, a mano o subiendo un S",
+          "fallo": "el botón o texto «Personalizar» se ha quedado en español: ponlo en el idioma de destino"
         },
         {
           "es": "Esta novedad se suma a la línea de Gemini de conectar más aplicaciones para que le pases tus tareas, anunciada el {n1} d",
@@ -78,81 +104,39 @@
       ],
       "quedan": 2
     },
-    "pl": {
-      "nombre": "Polski",
+    "sv": {
+      "nombre": "Svenska",
       "faltaban": 2094,
-      "hechas": 2080,
-      "corregidas": 5,
+      "hechas": 2090,
+      "corregidas": 0,
       "rechazadas": [
         {
-          "es": "Las tareas que se activan con un correo de Gmail, un mensaje de Slack o algo de GitHub van con Work.",
-          "fallo": "los nombres no coinciden con el original: falta GitHub, Gmail, Slack"
+          "es": "Con «Copilot Vision» ve la pantalla o la ventana que compartas y te dice qué hacer, pero no hace clics por ti. Lo de hac",
+          "fallo": "quedan palabras en español: con"
         },
         {
-          "es": "gemini.google.com → «Personalizar» (o «Más») en la barra lateral → «Conectores» → «Añadir» junto a la app. O simplemente",
-          "fallo": "los nombres no coinciden con el original: falta Gmail"
+          "es": "Epoch AI (epoch.ai/data), CC BY {n1}. Parte de sus datos vienen de otros proyectos y mantienen su propia licencia.",
+          "fallo": "quedan palabras en español: del, sin"
         },
         {
-          "es": "Gmail, Docs, Drive, Calendar, Tasks y Keep (todo con la app «Google Workspace»), además de YouTube Music, Google Home, S",
-          "fallo": "los nombres no coinciden con el original: falta Android"
+          "es": "Para estar siempre al día, TokenTapas usa programas automáticos, algunos con inteligencia artificial. Cada día descargan",
+          "fallo": "quedan palabras en español: del, sin"
         },
         {
-          "es": "Para usar Gmail hay que tener activadas las «funciones inteligentes» en los ajustes de Gmail. Gemini puede equivocarse o",
-          "fallo": "los nombres no coinciden con el original: falta Gmail"
-        },
-        {
-          "es": "Sí: documentos, hojas, código, imágenes, audio y vídeo. Hasta {n1} MB por archivo; en la web, unos {n2} a la vez; en And",
-          "fallo": "los nombres no coinciden con el original: falta Android"
-        },
-        {
-          "es": "Una infografía arquitectónica de estilo vintage de [nombre_del_lugar_histórico] que mezcla arte y claridad técnica: un a",
-          "fallo": "quedan palabras en español: del"
-        },
-        {
-          "es": "Para usar Gemini Live, abre la app de Gemini en tu móvil o tableta Android y toca el botón Live en la parte inferior, o ",
-          "fallo": "los nombres no coinciden con el original: falta Android"
-        },
-        {
-          "es": "Tengo este error en Python: [pega aquí el error completo]. Este es el código: [pega el código]. Explícame qué falla y da",
-          "fallo": "los nombres no coinciden con el original: falta Python"
-        },
-        {
-          "es": "Copia el fragmento que te sirva y pégalo en tu proyecto, adaptándolo a tu lenguaje si no usas Python.",
-          "fallo": "los nombres no coinciden con el original: falta Python"
-        },
-        {
-          "es": "Los ejemplos vienen en Python; si usas otro lenguaje, tendrás que adaptar el código.",
-          "fallo": "los nombres no coinciden con el original: falta Python"
-        },
-        {
-          "es": "Los ejemplos están sobre todo en Python, aunque las ideas valen para cualquier lenguaje que hable con la API.",
-          "fallo": "los nombres no coinciden con el original: falta Python"
-        },
-        {
-          "es": "Abre la app de Gemini en tu móvil o tableta Android.",
-          "fallo": "los nombres no coinciden con el original: falta Android"
-        },
-        {
-          "es": "Necesitas un móvil o tableta Android con la app de Gemini o Gemini como asistente del móvil.",
-          "fallo": "los nombres no coinciden con el original: falta Android"
-        },
-        {
-          "es": "La interfaz gráfica requiere Python {n1} o superior.",
-          "fallo": "los nombres no coinciden con el original: falta Python"
+          "es": "Gemini te deja abrir una imagen en su editor y retocarla sin salir de la app: describes el cambio, aplicas otro estilo, ",
+          "fallo": "quedan palabras en español: sin, del"
         }
       ],
-      "quedan": 14
+      "quedan": 4
     }
   },
   "uso": {
-    "llamadas": 434,
-    "entrada": 851743,
-    "salida": 259812
+    "llamadas": 380,
+    "entrada": 825388,
+    "salida": 293121
   },
-  "gasto_dolares": 0.284,
+  "gasto_dolares": 0.3,
   "avisos": [
-    "Polski: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1029 (line 1 column 1030)",
-    "Nederlands: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2628 (line 1 column 2629)",
-    "Polski: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2466 (line 1 column 2467)"
+    "Română: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2586 (line 1 column 2587)"
   ]
 }
