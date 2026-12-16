@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-16T12:19",
+  "fecha": "2026-12-16T12:21",
   "fecha_dia": "2026-12-16",
-  "estado": "ojo",
-  "resumen": "129 textos revisados y dados por buenos, 2 correcciones; quedan 1 sin sello.",
-  "segundos": 29,
+  "estado": "ok",
+  "resumen": "1 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 9,
   "idiomas": {
     "en": {
       "nombre": "English",
@@ -118,37 +118,20 @@
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2128,
-      "por_revisar": 130,
-      "sellados": 129,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "I Grok Bot: Ajustes → Computer → stäng av ”Execution on this computer”.",
-          "ahora": "I Grok Bot: Inställningar → Computer → stäng av ”Execution on this computer”.",
-          "motivo": "«Ajustes» está en español"
-        },
-        {
-          "antes": "Ja, med ”automatisk surfning” i Chrome. Men än så länge når det inte överallt: bara på vissa platser, för personer över {n1}, med datorn på engelska och inte på alla konton. I Mac-appen sorterar ”Gemini Spark” mapparna s",
-          "ahora": "Ja, med ”automatisk surfning” i Chrome. Men än så länge når det inte överallt: bara på vissa platser, för personer över {n1} år, med datorn inställd på engelska och inte på alla konton. I Mac-appen sorterar ”Gemini Spark",
-          "motivo": "«för personer över {n1}» falta «år»; «än så länge når det inte överallt» aceptable, pero «med datorn på engelska» → «med datorn inställd på engelska»"
-        }
-      ],
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
-      "sin_sello": [
-        {
-          "es": "No para el chat. Lo que hay es «DeepSeek Harness», en vista previa, para Mac (con chip de Apple) y Windows de {n1} bits:",
-          "tr": "Inte för chatten. Det som finns är ”DeepSeek Harness”, i förhandsversion, för Mac (med Apple-chip) och Windows {n1} bita"
-        }
-      ],
-      "rechazadas": 8,
-      "quedan": 1
+      "sin_sello": [],
+      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 16,
-    "entrada": 25799,
-    "salida": 2045
+    "llamadas": 1,
+    "entrada": 1021,
+    "salida": 6
   },
-  "gasto_dolares": 0.005,
+  "gasto_dolares": 0,
   "avisos": []
 }
