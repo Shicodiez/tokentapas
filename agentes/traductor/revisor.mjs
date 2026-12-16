@@ -15,7 +15,27 @@ import { sello } from '../../integraciones/idiomas.mjs';
 import { tandas, revisarTraduccion } from './lib/control.mjs';
 
 const RAIZ = process.env.TOKENTAPAS_RAIZ ? path.resolve(process.env.TOKENTAPAS_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const MODELO = process.env.REVISOR_MODELO || 'deepseek-flash'; // piensa antes de contestar, al contrario que el Traductor
+// Sin «pensar» en voz alta: el 16 dic 2026 se probó pensando y salía cinco veces más caro.
+const MODELO = process.env.REVISOR_MODELO || 'deepseek-chat';
+// Freno de gasto: la clave es la misma que usan los demás agentes y no se puede quedar sin saldo.
+const TOPE = Number(process.env.REVISOR_TOPE_DOLARES || 0.8); // por pasada
+const RESERVA = 1; // dólares que nunca se tocan
+const GRANDE = 800; // más textos que esto solo se revisan en horas baratas
+const ahora = new Date();
+const horaPunta = ahora.getUTCDay() % 6 !== 0 && [1, 2, 3, 6, 7, 8, 9].includes(ahora.getUTCHours()); // tarifa de DeepSeek: el doble
+const gasto = () => ((uso.entrada * 0.15 + uso.salida * 0.6) / 1e6) * (horaPunta ? 2 : 1);
+let tope = TOPE;
+
+// Saldo en dólares, o null si no se puede saber. No se escribe nunca en el registro (el repositorio es público).
+async function saldo() {
+  if (process.env.TRADUCTOR_FALSO) return 5;
+  try {
+    const r = await fetch('https://api.deepseek.com/user/balance', { headers: { Authorization: `Bearer ${process.env.DEEPSEEK_API_KEY}` }, signal: AbortSignal.timeout(20000) });
+    const d = await r.json();
+    if (d.is_available === false) return 0;
+    return (d.balance_infos ?? []).reduce((n, b) => n + Number(b.total_balance) / (b.currency === 'CNY' ? 7.2 : 1), 0);
+  } catch { return null; }
+}
 const SOLO = String(process.env.TRADUCTOR_SOLO ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 const fin = Date.now() + Number(process.env.REVISOR_MINUTOS || 40) * 60000;
 const VUELTAS = 4;
@@ -54,27 +74,32 @@ async function revisarIdioma(idioma, informe) {
   const enUso = (await leerJson(path.join(RAIZ, 'pendientes-idiomas', `${idioma.codigo}-en-uso.json`), [])) ?? [];
   const sellos = new Set((await leerJson(fSellos, [])) ?? []);
   let cola = enUso.filter((x) => !sellos.has(sello(x.es, x.tr)));
+  const aplazar = horaPunta && cola.length > GRANDE;
   Object.assign(informe, { en_uso: enUso.length, por_revisar: cola.length, sellados: 0, corregidos: 0, ejemplos: [], propuestas: [], sin_sello: [] });
-  const guardar = async () => {
+  let tandasHechas = 0;
+  let guardando = Promise.resolve();
+  const guardar = () => { guardando = guardando.then(escribir); return guardando; };
+  const escribir = async () => {
     await escribirJson(fMemoria, Object.fromEntries(Object.entries(memoria).sort(([a], [b]) => (a < b ? -1 : 1))));
     // Solo se guardan los sellos que siguen valiendo
     const vivos = new Set([...Object.entries(memoria), ...Object.entries(aMano)].map(([es, tr]) => sello(es, tr)));
     await escribirJson(fSellos, [...sellos].filter((s) => vivos.has(s)).sort());
   };
 
+  if (aplazar) { informe.quedan = cola.length; informe.cortado = 'hora cara: se deja para la próxima pasada'; return; }
   for (let vuelta = 1; vuelta <= VUELTAS && cola.length; vuelta += 1) {
     const otra = [];
-    await enParalelo(tandas(cola, vuelta === 1 ? 25 : 10, 3500), 6, async (lista) => {
-      if (Date.now() > fin) { otra.push(...lista); informe.sin_tiempo = true; return; }
+    await enParalelo(tandas(cola, vuelta === 1 ? 25 : 10, 3500), 5, async (lista) => {
+      if (Date.now() > fin || gasto() > tope) { otra.push(...lista); informe.cortado = gasto() > tope ? 'tope de gasto' : 'tiempo'; return; }
       let fallos;
       try {
-        const r = await preguntar({ sistema: encargo(idioma), usuario: JSON.stringify({ pagina: lista[0].pagina, textos: Object.fromEntries(lista.map((x, n) => [n + 1, { es: x.es, traduccion: x.tr }])) }), maxTokens: 24000, modelo: MODELO, espera: 300000 });
+        const r = await preguntar({ sistema: encargo(idioma), usuario: JSON.stringify({ pagina: lista[0].pagina, textos: Object.fromEntries(lista.map((x, n) => [n + 1, { es: x.es, traduccion: x.tr }])) }), maxTokens: 8000, modelo: MODELO, espera: 180000 });
         uso.llamadas += 1; uso.entrada += r.uso?.prompt_tokens ?? 0; uso.salida += r.uso?.completion_tokens ?? 0;
         if (!r.json || typeof r.json.fallos !== 'object' || r.json.fallos === null) throw new Error('respuesta sin «fallos»');
         fallos = r.json.fallos;
       } catch (e) {
         avisos.push(`${idioma.nombre}: ${String(e.message).slice(0, 140)}`);
-        if (/ 40[123]|Falta DEEPSEEK/.test(e.message)) throw e;
+        if (/ 40[123]|Falta DEEPSEEK/.test(e.message)) { await guardar(); throw e; }
         otra.push(...lista); return;
       }
       lista.forEach((x, n) => {
@@ -94,10 +119,12 @@ async function revisarIdioma(idioma, informe) {
           otra.push({ ...x, tr: nuevo, veces: (x.veces ?? 0) + 1 });
         } else otra.push(x);
       });
+      tandasHechas += 1;
+      if (tandasHechas % 8 === 0) await guardar(); // lo pagado no se pierde si algo se corta
     });
     cola = otra;
     await guardar();
-    if (informe.sin_tiempo) break;
+    if (informe.cortado) break;
   }
   informe.quedan = cola.length;
   informe.sin_sello = cola.slice(0, 15).map((x) => ({ es: x.es.slice(0, 120), tr: x.tr.slice(0, 120) }));
@@ -112,13 +139,22 @@ async function main() {
   if (!primera.ok) { console.log(primera.cola); return 1; }
   const idiomas = cargarIdiomas(RAIZ).filter((i) => !SOLO.length || SOLO.includes(i.codigo));
   try {
-    await enParalelo(idiomas, 7, async (i) => { informes[i.codigo] = { nombre: i.nombre }; await revisarIdioma(i, informes[i.codigo]); });
+    const hay = await saldo();
+    if (hay !== null && hay <= RESERVA) {
+      estado = 'ojo'; avisos.push('El saldo de la IA está en la reserva: no se revisa para que los demás agentes puedan trabajar. Hay que recargar.');
+    } else {
+      tope = Math.min(TOPE, hay === null ? TOPE : hay - RESERVA);
+      for (const i of idiomas) { // de uno en uno: mejor un idioma entero que siete a medias
+        informes[i.codigo] = { nombre: i.nombre };
+        await revisarIdioma(i, informes[i.codigo]);
+      }
+    }
   } catch (e) { estado = 'fallo'; avisos.push(`La IA no contesta: ${String(e.message).slice(0, 200)}`); }
   if (Object.values(informes).some((x) => x.corregidos)) { const r = compilar(); if (!r.ok) { console.log(r.cola); return 2; } }
   const suma = (k) => Object.values(informes).reduce((n, x) => n + (x[k] ?? 0), 0);
   if (estado === 'ok' && suma('quedan')) estado = 'ojo';
   const resumen = `${suma('sellados')} textos revisados y dados por buenos, ${suma('corregidos')} correcciones; quedan ${suma('quedan')} sin sello.`;
-  await escribirJson(path.join(RAIZ, 'agentes/registro/revisor-idiomas.json'), { fecha: fechaHoraMadrid(), fecha_dia: hoyMadrid(), estado, resumen, segundos: Math.round((Date.now() - arranque) / 1000), idiomas: informes, uso, avisos: avisos.slice(0, 20) });
+  await escribirJson(path.join(RAIZ, 'agentes/registro/revisor-idiomas.json'), { fecha: fechaHoraMadrid(), fecha_dia: hoyMadrid(), estado, resumen, segundos: Math.round((Date.now() - arranque) / 1000), idiomas: informes, uso, gasto_dolares: Number(gasto().toFixed(3)), avisos: avisos.slice(0, 20) });
   const fPanel = path.join(RAIZ, 'control/agentes.json');
   const panel = await leerJson(fPanel, null);
   if (Array.isArray(panel)) {

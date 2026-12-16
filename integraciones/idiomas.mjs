@@ -133,7 +133,7 @@ export default function idiomas() {
           for (const [es, r] of rutas) if (es !== '/404/') versiones.get(es)[idioma.codigo] = r;
           // Textos que salen de verdad en este idioma, para el revisor, y páginas con algo sin revisar
           const ficheroSellos = path.join(proyecto, 'data/i18n/revisados', `${idioma.codigo}.json`);
-          const sellos = fs.existsSync(ficheroSellos) ? new Set(JSON.parse(fs.readFileSync(ficheroSellos, 'utf8'))) : null;
+          const sellos = new Set(fs.existsSync(ficheroSellos) ? JSON.parse(fs.readFileSync(ficheroSellos, 'utf8')) : []); // sin revisar = sin enseñar
           const enUso = new Map();
           for (const p of paginas) {
             if (!rutas.has(p.ruta)) continue;
@@ -143,7 +143,7 @@ export default function idiomas() {
               if (soloMarcas(s.es) || esPatron(s.es) || fuera.some((b) => dentro(s, b))) continue;
               const t = tr(s.es);
               if (!enUso.has(s.es)) enUso.set(s.es, { es: s.es, tr: t, pagina: p.ruta });
-              if (sellos && !sellos.has(sello(s.es, t))) sinRevisar += 1;
+              if (!sellos.has(sello(s.es, t))) sinRevisar += 1;
             }
             p.oculta[idioma.codigo] = p.oculta.es || sinRevisar > 0 || SOLO_ORIGINAL.has(p.ruta);
           }
