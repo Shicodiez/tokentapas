@@ -1,0 +1,276 @@
+{
+  "nota": "Banco de «¿Y con otra IA?» y de categorías (Claude, 16 dic 2026). Lo usa la web sola: si un truco no trae con_otra_ia o su categoría es «Otro», se busca aquí la primera función cuya «pista» salga en el título (sin acentos, en minúsculas). Solo datos comprobados en la escuela o en la ayuda oficial. Se repasa en la revisión mensual y entonces se cambia «comprobado». Los agentes no lo tocan.",
+  "funciones": [
+    {
+      "id": "retocar-foto",
+      "categoria": "Imágenes",
+      "pista": "\\b(edita|editar|retoca|retocar|borra|recorta)\\b.*\\b(foto|fotos|imagen|imagenes)\\b",
+      "opciones": [
+        {
+          "ia": "meta-ai",
+          "texto": "En WhatsApp, adjunta la foto en un chat y toca «Restyle with AI» (el botón puede salir traducido). Desde ahí eliges un estilo o describes el cambio. No está disponible en todas partes.",
+          "enlace": "https://faq.whatsapp.com/3894481717447270/",
+          "comprobado": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "crear-imagen",
+      "categoria": "Imágenes",
+      "pista": "\\b(crea|crear|genera|generar|dibuja)\\b.{0,30}\\b(imagen|imagenes|ilustracion|logo)\\b",
+      "opciones": [
+        {
+          "ia": "gemini",
+          "texto": "En Gemini, elige «Crear imagen» y describe lo que quieres ver. Luego puedes pedirle cambios sobre la misma imagen.",
+          "enlace": "https://support.google.com/gemini/answer/14286560",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "grok",
+          "texto": "Con Grok Imagine, en grok.com o en su app: escribes una frase y te hace la imagen. Sale con una marca de agua que no se puede quitar.",
+          "enlace": "https://docs.grok.com/grok/faq",
+          "comprobado": "2026-12-16"
+        },
+        {
+          "ia": "copilot",
+          "texto": "En Copilot también puedes: inicia sesión, describe la imagen en el chat y la crea.",
+          "enlace": "https://support.microsoft.com/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842",
+          "comprobado": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "podcast",
+      "categoria": "Voz y audio",
+      "pista": "\\bpodcasts?\\b",
+      "opciones": [
+        {
+          "ia": "gemini",
+          "texto": "Con Gemini Notebook (notebook.google.com): crea un cuaderno, añade el artículo como fuente y elige «Audio Overview» en el panel «Studio». Salen dos voces que lo comentan. Tarda un rato en generarse.",
+          "enlace": "https://support.google.com/notebooklm/answer/16212820",
+          "comprobado": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "categoria": "Vídeo",
+      "pista": "\\bvideos?\\b",
+      "opciones": [
+        {
+          "ia": "gemini",
+          "texto": "En Gemini, elige «Crear vídeo» y descríbelo con una frase, o parte de tus fotos. Salen vídeos de pocos segundos.",
+          "enlace": "https://support.google.com/gemini/answer/16126339",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "grok",
+          "texto": "Con Grok Imagine puedes hacer un vídeo corto desde una frase o desde una imagen. Gasta mucho más de tu límite que un mensaje.",
+          "enlace": "https://docs.grok.com/grok/faq",
+          "comprobado": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "categoria": "Voz y audio",
+      "pista": "\\btranscrib\\w+|\\baudios?\\b",
+      "opciones": [
+        {
+          "ia": "grok",
+          "texto": "Grok acepta archivos de audio: súbelo con el «+» que hay junto al cuadro de mensaje y pídele lo que necesites de él. Comprueba los nombres y las cifras, que es donde más falla cualquier IA.",
+          "enlace": "https://docs.grok.com/grok/faq",
+          "comprobado": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "voz",
+      "categoria": "Voz y audio",
+      "pista": "\\ben voz alta\\b|\\bmodo voz\\b",
+      "opciones": [
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT se llama «Voice»: lo abres desde el chat, en la web o en el móvil, y hablas. Puedes cortarle cuando quieras.",
+          "enlace": "https://help.openai.com/en/articles/8400625",
+          "comprobado": "2026-12-16"
+        },
+        {
+          "ia": "claude",
+          "texto": "Claude tiene modo voz, todavía en pruebas. Puedes dejar las manos libres o mantener pulsado para hablar, que va mejor si hay ruido.",
+          "enlace": "https://support.claude.com/en/articles/11101966",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "programadas",
+      "categoria": "Agentes",
+      "pista": "\\btareas? programadas?\\b|\\bprograma(r)? (una )?tareas?\\b|\\bacciones programadas\\b|\\bautomatizaciones\\b",
+      "opciones": [
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT están en «Scheduled» (Programadas), en la barra lateral. También vale pedírselo en el chat: «recuérdame cada lunes…».",
+          "enlace": "https://help.openai.com/en/articles/10291617",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "claude",
+          "texto": "En Claude, entra en «Scheduled», en la barra lateral, y escribe el encargo y cada cuánto lo quieres. Se hace aunque tengas la app cerrada.",
+          "enlace": "https://support.claude.com/en/articles/13854387",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "gemini",
+          "texto": "En Gemini se llaman acciones programadas y están en «Scheduled», en la barra lateral. Puedes tener hasta 10 a la vez.",
+          "enlace": "https://support.google.com/gemini/answer/16316416",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "busqueda",
+      "categoria": "Buscar",
+      "pista": "\\bdeep ?research\\b|\\b(busqueda|investigacion) a fondo\\b",
+      "opciones": [
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT, elige «Deep research» en el menú «+». Te enseña un plan que puedes cambiar antes de que empiece a buscar.",
+          "enlace": "https://help.openai.com/en/articles/10500283",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "gemini",
+          "texto": "En Gemini, «Deep Research» está en Herramientas. Te propone un plan, tarda unos minutos y te entrega un informe.",
+          "enlace": "https://support.google.com/gemini/answer/15719111",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "claude",
+          "texto": "En Claude, pulsa el botón «Research», abajo a la izquierda del chat. Hace falta tener encendida la búsqueda web.",
+          "enlace": "https://support.claude.com/en/articles/11088861",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "asistentes",
+      "categoria": "Skills",
+      "pista": "\\bskills?\\b|\\bgems?\\b|\\bgpts\\b|\\basistentes? a medida\\b",
+      "opciones": [
+        {
+          "ia": "claude",
+          "texto": "En Claude se llaman Skills: «Customize» → «Skills» → «+». Es una carpeta con tus instrucciones, y Claude la usa sola cuando encaja con lo que le pides.",
+          "enlace": "https://support.claude.com/en/articles/12512180",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "gemini",
+          "texto": "En Gemini también son Skills (antes, Gems). Se crean en «Personalizar» → «Skills» → «Crear», y las llamas escribiendo «/» y su nombre.",
+          "enlace": "https://support.google.com/gemini/answer/17094296",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT: barra lateral → «Plugins» → «Skills» → «Create». Puedes montarla hablando con él.",
+          "enlace": "https://help.openai.com/en/articles/20001066",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "conectores",
+      "categoria": "Conectores",
+      "pista": "\\bapps? (concreta|conectadas?)\\b|\\bconector\\w*\\b",
+      "opciones": [
+        {
+          "ia": "claude",
+          "texto": "En Claude, pulsa el «+» del chat → «Connectors», elige el servicio y dale permiso con tu cuenta. Solo ve lo que tu cuenta ya puede ver.",
+          "enlace": "https://support.claude.com/en/articles/11176164",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT: Ajustes → «Plugins», eliges la app y conectas tu cuenta. Puede pedirte permiso antes de leer algo o de hacer una acción.",
+          "enlace": "https://help.openai.com/en/articles/11487775",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "gemini",
+          "texto": "En Gemini: «Personalizar» → «Conectores» → «Añadir» junto a la app. También vale pedirle algo de tu Gmail y te ofrecerá conectarlo.",
+          "enlace": "https://support.google.com/gemini/answer/13695044",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "proyectos",
+      "categoria": "Proyectos",
+      "pista": "\\bproyectos?\\b|\\bcuadernos?\\b",
+      "opciones": [
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT se llaman Proyectos: el «+» junto a «Proyectos», en la barra lateral. Dentro metes chats, archivos e instrucciones solo para ese tema.",
+          "enlace": "https://help.openai.com/en/articles/10169521",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "claude",
+          "texto": "En Claude, «Proyectos» está en el menú de la izquierda. Sube tus documentos al conocimiento del proyecto y los tendrá en cuenta en todos sus chats.",
+          "enlace": "https://support.claude.com/en/articles/9519177",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "gemini",
+          "texto": "En Gemini se llaman cuadernos y están en el menú de gemini.google.com. Guardan tus fuentes, tus instrucciones y tus conversaciones.",
+          "enlace": "https://support.google.com/gemini/answer/16972047",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "memoria",
+      "categoria": "Memoria",
+      "pista": "\\bmemoria\\b|\\binstrucciones personalizadas\\b",
+      "opciones": [
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT: Ajustes → Personalización → Memoria. También puedes preguntarle «¿qué recuerdas de mí?».",
+          "enlace": "https://help.openai.com/en/articles/8590148",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "claude",
+          "texto": "En Claude la memoria viene encendida y se cambia en Ajustes. Para una charla que no se recuerde, usa el chat de incógnito.",
+          "enlace": "https://support.claude.com/en/articles/11817273",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "gemini",
+          "texto": "En Gemini: Configuración y ayuda → Inteligencia personalizada → Memoria. No ha llegado a todo el mundo.",
+          "enlace": "https://support.google.com/gemini/answer/16598469",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "archivos",
+      "categoria": "Documentos",
+      "pista": "\\bpdfs?\\b|\\bdocumentos?\\b|\\bhojas? de calculo\\b",
+      "opciones": [
+        {
+          "ia": "claude",
+          "texto": "Claude también lee documentos: hasta 20 archivos por chat. En los PDF de hasta 100 páginas mira además las imágenes y los gráficos.",
+          "enlace": "https://support.claude.com/en/articles/8241126",
+          "comprobado": "2026-12-04"
+        },
+        {
+          "ia": "chatgpt",
+          "texto": "En ChatGPT puedes subir documentos, hojas de cálculo y presentaciones, en la web y en el móvil, y preguntar por lo que llevan dentro.",
+          "enlace": "https://help.openai.com/en/articles/8555545",
+          "comprobado": "2026-12-04"
+        }
+      ]
+    }
+  ]
+}

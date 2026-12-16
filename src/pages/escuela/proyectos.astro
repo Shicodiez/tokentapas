@@ -38,14 +38,14 @@ const ias: Ia[] = [
     donde: '«Proyectos» en el menú de la izquierda (o claude.ai/projects) → «+ Nuevo proyecto».',
     ojo: 'Los chats de un mismo proyecto no se pasan información entre ellos: lo que quieras que sepa siempre, súbelo al conocimiento del proyecto. Cada proyecto tiene su propia memoria.',
     fuentes: [{ txt: 'Ayuda de Claude: crear y gestionar proyectos', url: 'https://support.claude.com/en/articles/9519177' }] },
-  { nombre: 'Gemini', slug: 'gemini', nombreFuncion: 'Cuadernos (en la app de Gemini) y NotebookLM',
-    queMetes: 'En los cuadernos: tus fuentes, instrucciones y conversaciones. En NotebookLM: documentos, PDF, enlaces y texto pegado, y la IA responde basándose solo en ellos.',
-    donde: 'Cuadernos: menú de gemini.google.com. NotebookLM: notebooklm.google.com → «Crear cuaderno».',
-    ojo: 'En NotebookLM cada cuaderno va por su cuenta: no puede mezclar información de varios cuadernos a la vez. Los cuadernos de Gemini piden una cuenta de Google personal (no de trabajo ni del colegio).',
+  { nombre: 'Gemini', slug: 'gemini', nombreFuncion: 'Cuadernos (en la app de Gemini) y Gemini Notebook',
+    queMetes: 'En los cuadernos: tus fuentes, instrucciones y conversaciones. En Gemini Notebook (antes, NotebookLM): documentos, PDF, enlaces y texto pegado, y la IA responde basándose solo en ellos.',
+    donde: 'Cuadernos: menú de gemini.google.com. Gemini Notebook: notebook.google.com → «Crear cuaderno».',
+    ojo: 'En Gemini Notebook cada cuaderno va por su cuenta: no puede mezclar información de varios cuadernos a la vez. Los cuadernos de Gemini piden una cuenta de Google personal (no de trabajo ni del colegio).',
     fuentes: [
       { txt: 'Ayuda de Gemini: cuadernos', url: 'https://support.google.com/gemini/answer/16972047' },
-      { txt: 'Ayuda de NotebookLM: crear un cuaderno', url: 'https://support.google.com/notebooklm/answer/16206563' },
-      { txt: 'Ayuda de NotebookLM: límites', url: 'https://support.google.com/notebooklm/answer/16269187' },
+      { txt: 'Ayuda de Gemini Notebook: crear un cuaderno', url: 'https://support.google.com/notebooklm/answer/16206563' },
+      { txt: 'Ayuda de Gemini Notebook: límites', url: 'https://support.google.com/notebooklm/answer/16269187' },
     ] },
   { nombre: 'Copilot', slug: 'copilot', nombreFuncion: 'Copilot Notebooks',
     queMetes: 'Archivos y páginas de referencia, e instrucciones propias del cuaderno.',
@@ -74,7 +74,7 @@ const ias: Ia[] = [
 
 const siguientes = lecciones.slice(3, 7);
 ---
-<Base titulo="Proyectos en ChatGPT, Claude, Gemini y más: tu carpeta de trabajo con IA" migas={[{ nombre: 'La escuela', url: '/escuela/' }, { nombre: 'Proyectos en ChatGPT, Claude, Gemini y más', url: Astro.url.pathname }]} descripcion="Qué son los proyectos y espacios de trabajo de las IAs, para qué sirven y cómo crearlos en ChatGPT, Claude, Gemini, NotebookLM, Copilot y las demás. Con enlaces a su ayuda oficial.">
+<Base titulo="Proyectos en ChatGPT, Claude, Gemini y más: tu carpeta de trabajo con IA" migas={[{ nombre: 'La escuela', url: '/escuela/' }, { nombre: 'Proyectos en ChatGPT, Claude, Gemini y más', url: Astro.url.pathname }]} descripcion="Qué son los proyectos y espacios de trabajo de las IAs, para qué sirven y cómo crearlos en ChatGPT, Claude, Gemini, Gemini Notebook, Copilot y las demás. Con enlaces a su ayuda oficial.">
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="migas"><a href="/escuela/">La escuela de la casa</a> › Clase 3</p>

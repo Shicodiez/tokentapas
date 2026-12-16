@@ -1,0 +1,60 @@
+---
+// «Quién sube y quién baja»: todas las tareas juntas (decidido el 16 dic 2026). La página nace sola cuando hay un mes de datos.
+// Para verla antes: PRUEBA_SUBE=1 npm run build
+import Base from '../layouts/Base.astro';
+import { hayUnMes, movimientosDe } from '../lib/movimientos';
+import { tareas, resultadoDe, iaPorSlug, fecha, fechaCorta } from '../lib/data';
+export function getStaticPaths() {
+  return hayUnMes ? [{ params: { resumen: 'quien-sube-y-quien-baja' } }] : [];
+}
+const filas = tareas.map((t) => {
+  const r = resultadoDe(t.slug);
+  const m = r ? movimientosDe(t.slug, r.fecha, r.ranking) : null;
+  return { t, desde: m?.desde, hoy: r?.fecha_datos ?? r?.fecha, lista: (m?.lista ?? []).filter((x) => iaPorSlug(x.slug)) };
+});
+const conCambios = filas.filter((f) => f.lista.length);
+const quietas = filas.filter((f) => !f.lista.length);
+const hoy = filas.map((f) => f.hoy).filter(Boolean).sort().at(-1);
+const desde = filas.map((f) => f.desde).filter(Boolean).sort()[0];
+const nombre = (s: string) => iaPorSlug(s)!.nombre;
+---
+<Base titulo="Qué IAs suben y cuáles bajan este mes, tarea por tarea" descripcion="Los cambios de puesto del último mes en los rankings públicos de IA: quién adelanta a quién al escribir, programar, crear imágenes y en el resto de tareas." migas={[{ nombre: '¿Qué IA uso?', url: '/que-ia-uso/' }, { nombre: 'Quién sube y quién baja', url: '/quien-sube-y-quien-baja/' }]}>
+  <header class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="migas"><a href="/que-ia-uso/">← Todas las tareas</a></p>
+      <p class="antetitulo">El marcador del bar</p>
+      <h1>Quién sube y quién baja</h1>
+      <p class="intro">Los puestos de las IAs se mueven más de lo que parece. Aquí tienes los cambios del último mes, tarea por tarea, entre las de nuestra carta. Se actualiza cada mañana.</p>
+      {desde && hoy && <p class="fuente">Del {fecha(desde)} al {fecha(hoy)}</p>}
+    </div>
+  </header>
+  <div class="led" aria-hidden="true"></div>
+  <div class="envoltorio raciones fin-pagina">
+    {conCambios.map(({ t, lista }) => (
+      <section class="racion movimientos" data-idioma="completa">
+        <h2><a href={`/que-ia-uso/${t.slug}/`}>{t.titulo}</a></h2>
+        <ul>{lista.map((x) => (
+          <li class={`mov-${x.tipo}`}><p>
+            {x.tipo === 'sube' && <><strong translate="no">{nombre(x.slug)}</strong> sube del puesto {x.antes} al {x.ahora}</>}
+            {x.tipo === 'baja' && <><strong translate="no">{nombre(x.slug)}</strong> baja del puesto {x.antes} al {x.ahora}</>}
+            {x.tipo === 'entra' && <><strong translate="no">{nombre(x.slug)}</strong> entra en la tabla, en el puesto {x.ahora}</>}
+            {x.tipo === 'sale' && <><strong translate="no">{nombre(x.slug)}</strong> sale de la tabla</>}
+          </p></li>
+        ))}</ul>
+      </section>
+    ))}
+    {quietas.length > 0 && (
+      <section class="racion ancha oliva" data-idioma="completa">
+        <span class="rotulo">Sin novedad en la barra</span>
+        <h2>Donde nadie ha adelantado a nadie</h2>
+        <ul>{quietas.map(({ t }) => <li><a href={`/que-ia-uso/${t.slug}/`}>{t.titulo}</a></li>)}</ul>
+      </section>
+    )}
+    <section class="racion ancha">
+      <span class="rotulo">Cómo lo contamos</span>
+      <h2>Qué es subir y qué es bajar</h2>
+      <p>Subir es adelantar a otra IA de la carta; bajar, que te adelanten. Si una cambia de número solo porque ha entrado un modelo de fuera, no lo contamos. Muchas veces el salto viene de que la compañía ha sacado un modelo nuevo.</p>
+      <p class="fuente">Puestos de los rankings públicos de LMArena (licencia CC BY 4.0), adaptados por TokenTapas. <a href="/fuentes/">Fuentes y licencias</a>.</p>
+    </section>
+  </div>
+</Base>

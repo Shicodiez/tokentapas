@@ -87,11 +87,10 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
       )}
 
       {ia.slug === 'claude' && (
-        <section class="racion ancha" aria-labelledby="t-fondo">
+        <section class="racion ancha" data-idioma="completa" aria-labelledby="t-fondo">
           <span class="rotulo">Para los de la barra</span>
           <h2 id="t-fondo">Claude a fondo</h2>
-          <p>Las Skills y los conectores que amplían Claude: los probamos y te decimos cuáles funcionan, para qué sirven y cuáles se han quedado abandonados.</p>
-          <p class="vacio-racion">Esta parte está en marcha.</p>
+          <p>Claude crece con dos cosas: las Skills, que son instrucciones guardadas para hacer algo siempre igual, y los conectores, que lo enlazan con tu correo, tu calendario o tus documentos. Te contamos cómo se ponen y qué permisos piden en <a href="/escuela/asistentes-a-medida/#claude">Asistentes a medida</a> y en <a href="/escuela/conectores/#claude">Conectar la IA con tus apps</a>.</p>
         </section>
       )}
 

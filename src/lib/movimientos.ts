@@ -35,3 +35,7 @@ export function movimientosDe(tarea: string, hoy: string, ranking: FilaResultado
   lista.sort((x, y) => peso[x.tipo] - peso[y.tipo] || (x.ahora ?? 999) - (y.ahora ?? 999));
   return { desde: foto.fecha > limite ? foto.fecha : limite, lista };
 }
+
+// ¿Hay ya un mes de datos? Entonces existe la página /quien-sube-y-quien-baja/ (src/pages/[resumen].astro).
+const todas = Object.values(fotos).flat().map((f) => f?.fecha).filter(Boolean).sort();
+export const hayUnMes = process.env.PRUEBA_SUBE === '1' || (todas.length > 0 && Date.parse(todas.at(-1)!) - Date.parse(todas[0]) >= DIAS * 864e5);

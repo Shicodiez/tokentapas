@@ -12,7 +12,7 @@ export interface ModeloPlan { nombre: string; id_lmarena?: string | null; id_mod
 export interface Herramienta { nombre: string; url: string; frase: string; fuente?: string; cita?: string; wikidata?: string; alta?: string; comprobado?: string; revisado_a_mano?: string }
 export interface Tematica { slug: string; nombre: string; emoji: string; herramientas: Herramienta[] }
 // indexar (9 dic 2026, filtro de calidad para Google): lo pone el agente. false = se ve en la web pero lleva noindex y no va al sitemap. Si falta, cuenta como true.
-export interface Novedad { slug: string; titulo: string; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any; indexar: boolean; juntadaCon?: string | null }
+export interface Novedad { slug: string; titulo: string; titulo_google?: string | null; fecha: string; resumen: string; ia?: string; tipo: Tipo; fuentes: string[]; Content: any; indexar: boolean; juntadaCon?: string | null }
 
 const iaFiles = import.meta.glob<IA>('../../data/ias/*.json', { eager: true, import: 'default' });
 export const ias: IA[] = Object.values(iaFiles).sort((a, b) => a.orden - b.orden);
@@ -23,16 +23,20 @@ const tapaFiles = import.meta.glob<Tapa>('../../data/tapa-del-dia.json', { eager
 const tapaBruta: Tapa | null = Object.values(tapaFiles)[0] ?? null;
 
 // Trucos de la casa (portada). Formato: docs/FORMATO-DATOS.md, apartado 5.
-// «Otro» no dice nada a quien lee: se guarda en los datos, pero no se enseña (categoria vacía).
+// «Otro» no dice nada a quien lee: la categoría sale entonces del título (src/lib/otra-ia.ts) y, si no, queda vacía.
 // Cada truco tiene su página interna /trucos/<slug>/ con el «cómo se hace» (pasos y lo que necesitas).
-export interface Truco { slug: string; fecha: string; titulo: string; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[]; indexar?: boolean; para_que_te_sirve?: string | null; ojo_con: string[]; con_otra_ia: { ia: string; texto: string; enlace: string }[] }
+// Título para el buscador que escriben los agentes (`titulo_google`): solo vale si cabe en Google.
+const tituloCorto = (t: unknown) => (typeof t === 'string' && t.trim().length >= 15 && t.trim().length <= 65 ? t.trim() : null);
+import { categoriaDe, otrasIasDe } from './otra-ia';
+export interface Truco { slug: string; fecha: string; titulo: string; titulo_google?: string | null; texto: string; categoria: string; dificultad: string; ia?: string | null; enlace?: string | null; fuentes: string[]; pasos: string[]; necesitas: string[]; indexar?: boolean; para_que_te_sirve?: string | null; ojo_con: string[]; con_otra_ia: { ia: string; texto: string; enlace: string }[] }
 export const slugDe = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 const textos = (x: unknown) => (Array.isArray(x) ? x.filter((p) => typeof p === 'string' && p.trim()).map((p) => p.trim()) : []);
 const trucoFiles = import.meta.glob<any[]>('../../data/trucos.json', { eager: true, import: 'default' });
 export const trucos: Truco[] = [...(Object.values(trucoFiles)[0] ?? [])]
   .filter((t) => t && t.titulo && t.fuentes?.length)
-  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas), categoria: t.categoria === 'Otro' ? '' : t.categoria, ojo_con: textos(t.ojo_con).slice(0, 3), para_que_te_sirve: typeof t.para_que_te_sirve === 'string' && t.para_que_te_sirve.trim() ? t.para_que_te_sirve.trim() : null, con_otra_ia: (Array.isArray(t.con_otra_ia) ? t.con_otra_ia : []).filter((o: any) => o?.texto?.trim?.() && iaPorSlug(o.ia) && /^https:\/\//.test(o.enlace ?? '')).slice(0, 2) }))
+  .map((t) => ({ ...t, slug: slugDe(t.titulo), pasos: textos(t.pasos), necesitas: textos(t.necesitas), categoria: t.categoria === 'Otro' || !t.categoria ? categoriaDe(t.titulo) : t.categoria, titulo_google: tituloCorto(t.titulo_google), ojo_con: textos(t.ojo_con).slice(0, 3), para_que_te_sirve: typeof t.para_que_te_sirve === 'string' && t.para_que_te_sirve.trim() ? t.para_que_te_sirve.trim() : null, con_otra_ia: (Array.isArray(t.con_otra_ia) ? t.con_otra_ia : []).filter((o: any) => o?.texto?.trim?.() && iaPorSlug(o.ia) && /^https:\/\//.test(o.enlace ?? '')).slice(0, 2) }))
+  .map((t) => (t.con_otra_ia.length ? t : { ...t, con_otra_ia: otrasIasDe(t.titulo, t.ia) }))
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
 import tematicasData from '../../data/tematicas.json';
@@ -58,7 +62,7 @@ const mdFiles = import.meta.glob<any>('../../data/novedades/*.md', { eager: true
 export const novedades: Novedad[] = Object.entries(mdFiles)
   .map(([path, m]) => ({
     slug: path.split('/').pop()!.replace(/\.md$/, ''),
-    titulo: m.frontmatter.titulo, fecha: m.frontmatter.fecha, resumen: m.frontmatter.resumen,
+    titulo: m.frontmatter.titulo, titulo_google: tituloCorto(m.frontmatter.titulo_google), fecha: m.frontmatter.fecha, resumen: m.frontmatter.resumen,
     ia: m.frontmatter.ia, tipo: tipoDe(m.frontmatter.tipo, path), fuentes: m.frontmatter.fuentes ?? [], Content: m.Content,
     indexar: m.frontmatter.indexar !== false,
     // «repetida: se ha juntado con <slug>»: su noticia ya sale como «Actualización» en la principal.

@@ -13,7 +13,7 @@ const ia = t.ia ? iaPorSlug(t.ia) : undefined;
 const guia = t.enlace ?? t.fuentes[0];
 const otros = otrosTrucos(t);
 ---
-<Base noindex={t.indexar === false} titulo={t.titulo} descripcion={t.texto} migas={[{ nombre: 'Trucos de la casa', url: '/trucos/' }, { nombre: t.titulo, url: `/trucos/${t.slug}/` }]} datos={{ '@type': 'Article', headline: t.titulo, description: t.texto, datePublished: t.fecha, inLanguage: 'es', image: new URL(`/trucos/${t.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }}>
+<Base noindex={t.indexar === false} titulo={t.titulo_google ?? t.titulo} descripcion={t.texto} migas={[{ nombre: 'Trucos de la casa', url: '/trucos/' }, { nombre: t.titulo, url: `/trucos/${t.slug}/` }]} datos={{ '@type': 'Article', headline: t.titulo, description: t.texto, datePublished: t.fecha, inLanguage: 'es', image: new URL(`/trucos/${t.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href }}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio">

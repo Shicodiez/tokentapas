@@ -480,3 +480,9 @@ Respuesta larga a una pregunta que la gente busca en Google. Sale en `/guias/<sl
 | `tareas`, `clases`, `trucos` | Slugs para «Sigue por aquí» |
 
 En los textos solo vale `**negrita**` y `[enlace](url)`. Tiene que llevar: un paso a paso, ejemplos para copiar, un bloque «Ojo con esto» y al menos 3 dudas rápidas. Comprobar antes de publicar: `node agentes/pruebas/guias-fondo.mjs` (largo, pago, lugares, muletillas y enlaces internos).
+
+## `titulo_google` en trucos y novedades (16 dic 2026)
+Opcional. En `data/trucos.json` es un campo más; en las novedades, una línea del frontmatter. De 15 a 65 letras, como lo buscaría la gente. Solo cambia el título que enseña Google: el titular y la dirección siguen igual. Si falta o no cabe, se usa `titulo`.
+
+## `data/otra-ia.json`: «¿Y con otra IA?» y categorías (16 dic 2026)
+Lo escribe y lo repasa Claude (revisión mensual). Si un truco no trae `con_otra_ia`, la web busca en el título la primera función cuya `pista` encaje y pone sola el recuadro; si la categoría es «Otro», también la saca de ahí. Los agentes no tienen que rellenar ninguno de los dos campos.

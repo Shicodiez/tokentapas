@@ -1,6 +1,6 @@
 ---
 import { iaPorSlug, fechaCorta, type FilaResultado } from '../lib/data';
-import { movimientosDe } from '../lib/movimientos';
+import { hayUnMes, movimientosDe } from '../lib/movimientos';
 interface Props { tarea: string; fecha: string; ranking: FilaResultado[] }
 const { tarea, fecha, ranking } = Astro.props;
 const m = movimientosDe(tarea, fecha, ranking);
@@ -23,6 +23,7 @@ const lista = (m?.lista ?? []).filter((x) => nombre(x.slug));
       </p></li>
     ))}</ul>
     <p class="fuente">Solo contamos los cambios de orden entre las IAs de nuestra carta.</p>
+    {hayUnMes && <p class="fuente" data-idioma="completa"><a href="/quien-sube-y-quien-baja/">Ver los cambios en todas las tareas</a></p>}
   </div>
 ) : (
   <p class="movimientos quieto" data-idioma="completa">Las IAs de nuestra carta siguen en el mismo orden desde el {fechaCorta(m.desde)}.</p>
