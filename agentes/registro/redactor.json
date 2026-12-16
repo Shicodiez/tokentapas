@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-15T05:12:23.094Z",
-  "fecha_dia": "2026-12-15",
+  "fecha": "2026-12-16T05:15:00.420Z",
+  "fecha_dia": "2026-12-16",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -56,7 +56,7 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 2,
+      "items": 3,
       "motivo": null
     },
     {
@@ -178,83 +178,76 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 5,
+  "candidatos": 6,
   "borradores": [
     {
-      "archivo": "2026-12-15-chatgpt-ya-puede-ver-y-manejar-tu-mac-en-tiempo-real.md",
-      "archivo_citas": "2026-12-15-chatgpt-ya-puede-ver-y-manejar-tu-mac-en-tiempo-real.json",
-      "titulo": "ChatGPT ya puede ver y manejar tu Mac en tiempo real",
-      "ia": "chatgpt",
-      "nombre": "ChatGPT",
-      "tipo": "funcion-nueva",
-      "fuentes": [
-        "https://openai.com/index/meet-skydive"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true,
-      "ayuda_google": null
-    },
-    {
-      "archivo": "2026-12-15-gemini-live-se-convierte-en-un-agente-personal-que-actua.md",
-      "archivo_citas": "2026-12-15-gemini-live-se-convierte-en-un-agente-personal-que-actua.json",
-      "titulo": "Gemini Live se convierte en un agente personal que actúa por ti",
+      "archivo": "2026-12-16-google-flow-estrena-un-agente-creativo-que-convierte-ideas.md",
+      "archivo_citas": "2026-12-16-google-flow-estrena-un-agente-creativo-que-convierte-ideas.json",
+      "titulo": "Google Flow estrena un agente creativo que convierte ideas en vídeos de varios planos",
       "ia": "gemini",
       "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
-        "https://support.google.com/gemini/answer/15274899?hl=en"
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
       ],
-      "citas": 6,
+      "citas": 2,
       "cifras_en_citas": true,
-      "ayuda_google": {
-        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
-        "titulo": "Talk naturally with Gemini Live - Android phone & tablet - Gemini Apps Help",
-        "palabras_en_comun": 5,
-        "terminos_en_titulo": 1,
-        "motivo": "1 término(s) específico(s) en el título y 5 en el texto",
-        "palabras": 2554
-      }
+      "ayuda_google": null
     }
   ],
-  "actualizaciones": [],
+  "actualizaciones": [
+    {
+      "archivo": "2026-12-03-google-presenta-gemini-4-live-y-gemini-4-live-translate.md",
+      "titulo": "Google presenta Gemini 4 Live y Gemini 4 Live Translate",
+      "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "linea": "**Actualización del 16 de diciembre de 2026:** Google lleva capacidades de agente a Gemini Live en todo el mundo y presenta un nuevo agente de Gemini en países seleccionados.",
+      "indexar": false
+    }
+  ],
   "descartados": [
     {
-      "ia": "gemini",
-      "titulo": "Meet the new Gemini agent, built to stay steps ahead",
-      "origen": "rss",
-      "tipo": "modelo-nuevo",
-      "motivo": "no ha pasado la comprobación: estas cifras del texto no están en las citas: 14, 2026"
-    },
-    {
       "ia": "chatgpt",
-      "titulo": "Is insurance the answer?",
+      "titulo": "AI use is accelerating. So is the gap between companies.",
       "origen": "rss",
       "tipo": "funcion-nueva",
       "motivo": "la noticia no encaja en ninguna de las categorías claras"
+    },
+    {
+      "ia": "chatgpt",
+      "titulo": "Meet Skydive",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
     },
     {
       "ia": "chatgpt",
       "titulo": "Preserving human understanding in the age of superintelligence",
       "origen": "rss",
       "tipo": "funcion-nueva",
-      "motivo": "la noticia no encaja en ninguna de las categorías claras"
+      "motivo": "no ha pasado la comprobación: estas cifras del texto no están en las citas: 14, 2026; el texto copia un trozo de la fuente; hay que escribirlo con otras palabras; has metido una cita literal dentro del texto de la novedad"
+    },
+    {
+      "ia": "gemini",
+      "titulo": "The biggest upgrade to Gemini Live yet",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
     }
   ],
   "trucos": {
     "publicados": [
       {
-        "fecha": "2026-12-15",
-        "titulo": "Convierte un artículo o un PDF en un pódcast de dos presentadores",
-        "texto": "El ejemplo Podcast from a Link del cookbook de Grok coge un artículo o un PDF y lo transforma en un episodio de pódcast con dos voces. Lo ves escribirse y grabarse en directo en una pequeña app web.",
+        "fecha": "2026-12-16",
+        "titulo": "Chatea con DeepSeek-V3 desde su web oficial",
+        "texto": "Puedes usar DeepSeek-V3 directamente en el chat de su web oficial, sin instalar nada. Entras, inicias sesión y ya puedes hablar con el modelo.",
         "categoria": "Otro",
-        "dificultad": "Avanzado",
-        "ia": "grok",
-        "nombre": "Grok",
-        "url": "https://github.com/xai-org/xai-cookbook",
-        "cita": "Turn an article or a PDF into a two-host podcast episode, and watch it being written and recorded live in a small web app.",
+        "dificultad": "Fácil",
+        "ia": "deepseek",
+        "nombre": "DeepSeek",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "cita": "You can chat with DeepSeek-V3 on DeepSeek's official website: chat.deepseek.com",
         "archivo": "data/trucos.json",
-        "indexar": true
+        "indexar": false
       }
     ],
     "descartados": [],
@@ -263,6 +256,11 @@
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
+        {
+          "ia": "chatgpt",
+          "titulo": "ChatGPT: Chat, Work and Codex now share usage limits",
+          "puntos": 146
+        },
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT flattering a 17-year-old for fantasizing about carrying out a shooting",
@@ -276,7 +274,7 @@
         {
           "ia": "claude",
           "titulo": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-          "puntos": 527
+          "puntos": 529
         },
         {
           "ia": "claude",
@@ -285,23 +283,18 @@
         },
         {
           "ia": "claude",
-          "titulo": "Our policy now prohibits using Claude to research ways to break cryptography",
-          "puntos": 56
-        },
-        {
-          "ia": "gemini",
-          "titulo": "Gemini Transcribe 1",
-          "puntos": 589
+          "titulo": "Disrupting Claude's use in a deceptive recruitment operation for Russia's war",
+          "puntos": 43
         },
         {
           "ia": "gemini",
           "titulo": "Gemini Agent",
-          "puntos": 475
+          "puntos": 625
         },
         {
           "ia": "gemini",
-          "titulo": "Google raises Gemini 4 prices by 25%",
-          "puntos": 39
+          "titulo": "Gemini Transcribe 1",
+          "puntos": 590
         }
       ]
     },
@@ -310,141 +303,95 @@
       "error": null
     },
     "avisos": [
-      "Truco publicado: «Convierte un artículo o un PDF en un pódcast de dos presentadores»."
+      "Truco publicado: «Chatea con DeepSeek-V3 desde su web oficial»."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Logistician",
-      "fecha": "2026-12-15"
+      "act": "AI Trying to Escape the Box",
+      "fecha": "2026-12-16"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Planificador logístico de eventos",
-      "para_que": "Te ayuda a montar un plan logístico completo para un evento, con recursos, transporte, catering y riesgos.",
-      "act": "Logistician"
+      "titulo": "IA que intenta escapar de la caja",
+      "para_que": "Jugar a que una IA atrapada en una terminal intenta salir a internet dándote comandos.",
+      "act": "AI Trying to Escape the Box"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Planificador logístico de eventos»."
+      "Propuesta de truco de la gente: «IA que intenta escapar de la caja»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50746858",
-      "titulo": "Show HN: Meta – Multi-repo workspaces and parallel Git worktree sets in Rust"
+      "hilo_hn": "50865101",
+      "titulo": "Show HN: No Slop UI"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Meta: varios repos de Git como si fueran uno solo, en Rust",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50746858"
+      "titulo": "No Slop UI: una habilidad para que tu IA no te deje interfaces chapuceras",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50865101"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Meta: varios repos de Git como si fueran uno solo, en Rust»."
+      "Propuesta de montaje: «No Slop UI: una habilidad para que tu IA no te deje interfaces chapuceras»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/yeshimei/bz",
-      "nombre": "bz"
+      "repo": "https://github.com/lidge-jun/opencodex",
+      "nombre": "opencodex"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "bz",
-      "repo": "https://github.com/yeshimei/bz"
+      "nombre": "opencodex",
+      "repo": "https://github.com/lidge-jun/opencodex"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «bz»."
+      "Propuesta de complemento: «opencodex»."
     ],
     "estado": "ok"
   },
   "guias": {
     "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
       "mates-y-deberes",
       "ciencia-e-historia",
-      "programar"
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
     ],
-    "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-imagenes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "retocar-fotos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-videos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
-        "motivo": "no han cambiado los resultados"
-      }
-    ],
+    "omitidas": [],
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Planificador logístico de eventos».",
-    "Propuesta de montaje: «Meta: varios repos de Git como si fueran uno solo, en Rust».",
-    "Propuesta de complemento: «bz».",
-    "Truco publicado: «Convierte un artículo o un PDF en un pódcast de dos presentadores»."
+    "Propuesta de truco de la gente: «IA que intenta escapar de la caja».",
+    "Propuesta de montaje: «No Slop UI: una habilidad para que tu IA no te deje interfaces chapuceras».",
+    "Propuesta de complemento: «opencodex».",
+    "Truco publicado: «Chatea con DeepSeek-V3 desde su web oficial»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Convierte un artículo o un PDF en un pódcast de dos presentadores».",
-  "duracion_seg": 83,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Truco publicado: «Chatea con DeepSeek-V3 desde su web oficial».",
+  "duracion_seg": 167,
   "estado": "ok"
 }

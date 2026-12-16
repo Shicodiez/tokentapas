@@ -2,27 +2,35 @@
   "tarea": "traducir-e-idiomas",
   "titulo": "¿Qué IA uso para traducir e idiomas?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-09",
-  "generado": "2026-12-14",
-  "firma": "a4e3901f884a7ee0",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "60bce02bb9eace7e",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para traducir e idiomas, lo que mejor funciona ahora es Gemini con Gemini 4 Hydrogen (High), en el puesto 1 de escribir en chino. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 1 de escribir en japonés y Qwen con Qwen3.8-Max, en el puesto 10 de escribir en francés. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para traducir e idiomas, lo que mejor funciona ahora es Gemini con Gemini 4 Argon (High), en el puesto 1 de escribir en chino. Le siguen ChatGPT con GPT-6.3 Astra (Max), en el puesto 1 de escribir en inglés y Claude con Claude Fable 5.1 (Max), en el puesto 2 de escribir en japonés. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 4 Hydrogen (High)",
+      "modelo": "Gemini 4 Argon (High)",
       "posicion": 1,
-      "nota": 1630.64,
+      "nota": 1608.19,
       "categoria": "text:chinese"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1551.89,
+      "categoria": "text:english"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Fable 5.1 (Max)",
-      "posicion": 1,
-      "nota": 1558.17,
+      "posicion": 2,
+      "nota": 1569.46,
       "categoria": "text:japanese"
     },
     {
@@ -30,23 +38,15 @@
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
       "posicion": 10,
-      "nota": 1504.17,
-      "categoria": "text:french"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.5 (High)",
-      "posicion": 11,
-      "nota": 1501.66,
-      "categoria": "text:japanese"
+      "nota": 1496.95,
+      "categoria": "text:spanish"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 12,
-      "nota": 1498.58,
+      "posicion": 11,
+      "nota": 1501.8,
       "categoria": "text:japanese"
     }
   ],
@@ -57,6 +57,13 @@
       "Entiende audio",
       "Entiende vídeo",
       "Razona paso a paso"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
     ],
     "claude": [
       "Entiende imágenes",
@@ -85,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

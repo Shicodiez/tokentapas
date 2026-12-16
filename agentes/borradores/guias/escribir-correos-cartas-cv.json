@@ -2,27 +2,35 @@
   "tarea": "escribir-correos-cartas-cv",
   "titulo": "¿Qué IA uso para escribir correos, cartas y el CV?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-09",
-  "generado": "2026-12-14",
-  "firma": "0251fd3cf0aba51f",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "31166d2a5c439d7d",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "En escribir correos, cartas y el cv, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1 de escribir textos. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 3 de escribir textos y Qwen con Qwen3.8-Max, en el puesto 18 de escribir textos. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En escribir correos, cartas y el cv, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1 de escribir textos. Le siguen ChatGPT con GPT-6.3 Astra (Max), en el puesto 2 de seguir instrucciones y Claude con Claude Opus 5.5 (High), en el puesto 4 de escribir textos. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1542.14,
+      "nota": 1550.19,
       "categoria": "text:industry_writing_and_literature_and_language"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 2,
+      "nota": 1539.43,
+      "categoria": "text:instruction_following"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (High)",
-      "posicion": 3,
-      "nota": 1529.76,
+      "posicion": 4,
+      "nota": 1528.29,
       "categoria": "text:industry_writing_and_literature_and_language"
     },
     {
@@ -30,7 +38,7 @@
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
       "posicion": 18,
-      "nota": 1480.23,
+      "nota": 1481.98,
       "categoria": "text:industry_writing_and_literature_and_language"
     },
     {
@@ -38,15 +46,7 @@
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
       "posicion": 20,
-      "nota": 1483.49,
-      "categoria": "text:instruction_following"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Sol (xHigh)",
-      "posicion": 22,
-      "nota": 1482.18,
+      "nota": 1486.02,
       "categoria": "text:instruction_following"
     }
   ],
@@ -57,6 +57,13 @@
       "Entiende audio",
       "Entiende vídeo",
       "Razona paso a paso"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
     ],
     "claude": [
       "Entiende imágenes",
@@ -78,13 +85,6 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1,05 millones de tokens"
     ]
   },
   "fuentes": [
@@ -92,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
