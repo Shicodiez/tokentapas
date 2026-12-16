@@ -1,160 +1,297 @@
 {
-  "fecha": "2026-12-16T19:06",
+  "fecha": "2026-12-16T19:15",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "33 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
-  "segundos": 46,
+  "resumen": "484 textos revisados y dados por buenos, 28 correcciones; quedan 0 sin sello.",
+  "segundos": 63,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 2421,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 2465,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "In the Inteligencia menu, Memorias, you can delete all memories or ask it to forget something specific. Turning off memory doesn't erase what's saved.",
+          "ahora": "In the Intelligence menu, Memories, you can delete all memories or ask it to forget something specific. Turning off memory doesn't erase what's saved.",
+          "motivo": "«Inteligencia» y «Memorias» quedan en español"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 2421,
-      "por_revisar": 3,
-      "sellados": 3,
+      "en_uso": 2465,
+      "por_revisar": 44,
+      "sellados": 44,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "<1>A gente confere todo dia.</1> Um último programa verifica toda manhã se tudo saiu bem e avisa se algo ficou pela metade. Também olhamos o que as pessoas buscam no Google para chegar até aqui, sempre em totais e sem sa",
-          "ahora": "<1>Vigiamos isso todo dia.</1> Um último programa verifica toda manhã se tudo saiu bem e avisa se algo ficou pela metade. Também olhamos o que as pessoas buscam no Google para chegar até aqui, sempre em totais e sem sabe",
-          "motivo": "«A gente confere» no corresponde a «Lo vigilamos»"
+          "antes": "Sim, no Vibe Work você tem tarefas programadas em prévia. Dá para escolher que se repitam todo dia, semana, mês ou ano, na hora que você quiser.",
+          "ahora": "Sim, no Vibe Work você tem tarefas programadas em versão preliminar. Dá para escolher que se repitam todo dia, semana, mês ou ano, na hora que você quiser.",
+          "motivo": "«prévia» no es la palabra; se dice «versão preliminar» o «prévia» mal usado"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
+      "rechazadas": 4,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 1,
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 4,
       "ejemplos": [
         {
-          "antes": "Les <1>guides</1> se font pareil : l’IA aide à rédiger, les sources vont en bas de la page et les postes, c’est le code qui les met chaque matin. Au maximum, il en sort un nouveau par semaine : il est écrit par un progra",
-          "ahora": "Les <1>guides</1> se font pareil : l’IA aide à rédiger, les sources vont en bas de la page et les positions, c’est le code qui les met chaque matin. Au maximum, il en sort un nouveau par semaine : il est écrit par un pro",
-          "motivo": "«les postes» no concuerda con «les guides»; «s’il manque» sin antecedente claro"
+          "antes": "Mistral Vibe, c’est pareil que Le Chat ?",
+          "ahora": "Mistral Vibe, c’est la même chose que Le Chat ?",
+          "motivo": "«pareil que» no es correcto en francés"
+        },
+        {
+          "antes": "Il se lie à plus de cent services pour utiliser tes apps sans quitter le chat.",
+          "ahora": "Il se connecte à plus de cent services pour utiliser tes apps sans quitter le chat.",
+          "motivo": "«se lie à» es literal; en francés se dice «se connecte à»"
+        },
+        {
+          "antes": "Pour les documents que tu utilises beaucoup, crée une Bibliothèque dans la barre latérale et téléverse-les une fois.",
+          "ahora": "Pour les documents que tu utilises beaucoup, crée une Bibliothèque dans la barre latérale et importe-les une fois.",
+          "motivo": "«téléverser» es poco natural; se dice «télécharger» o «importer»"
+        },
+        {
+          "antes": "Résume ce PDF en cinq points et dis-moi de quelle page vient chaque idée : [téléverse le fichier].",
+          "ahora": "Résume ce PDF en cinq points et dis-moi de quelle page vient chaque idée : [joins le fichier].",
+          "motivo": "«téléverse le fichier» suena a calco; mejor «joins le fichier»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 2,
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "pl": {
-      "nombre": "Polski",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 2,
-      "quedan": 0
-    },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "sv": {
-      "nombre": "Svenska",
-      "en_uso": 2458,
-      "por_revisar": 3,
-      "sellados": 3,
-      "corregidos": 1,
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "<1>En automatisk granskare stoppar den om något är fel.</1> Innan publicering tittar ett annat program igenom den officiella källan en gång till (om annonsen inte längre finns publiceras den inte), rensar bort dubbletter",
-          "ahora": "<1>En automatisk granskare stoppar den om något är fel.</1> Innan publicering tittar ett annat program igenom den officiella källan en gång till (om annonsen inte längre finns publiceras den inte), rensar bort dubbletter",
-          "motivo": "«ge en AI sina lösenord»: el posesivo debe concordar con el sujeto (tus contraseñas)"
+          "antes": "Die Connectors aus der Liste (Gmail, Notion, Slack…) aktivierst du selbst. Die MCP-Art, die technischer ist, braucht einen Administrator.",
+          "ahora": "Die Connectors aus der Liste (Gmail, Notion, Slack…) aktivierst du selbst. Die vom MCP-Typ, die technischer sind, brauchen einen Administrator.",
+          "motivo": "«Die MCP-Art» suena raro; el original habla de los de tipo MCP"
+        },
+        {
+          "antes": "Mit einem persönlichen Konto kann standardmäßig, was du schreibst, zum Trainieren ihrer Modelle verwendet werden. Du kannst das in den Einstellungen deaktivieren; in seinem <1>Eintrag</1> sagen wir dir, wo.",
+          "ahora": "Mit einem persönlichen Konto kann standardmäßig, was du schreibst, zum Trainieren ihrer Modelle verwendet werden. Du kannst das in den Einstellungen deaktivieren; in ihrem <1>Eintrag</1> sagen wir dir, wo.",
+          "motivo": "«ihrer» y «seinem» no concuerdan con Mistral AI (femenino) ni con el sujeto"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Ya, itu asisten yang sama dengan nama lain. Kamu hanya perlu mencari beberapa menu yang berpindah tempat.",
+          "ahora": "Iya, itu asisten yang sama dengan nama lain. Kamu hanya perlu mencari beberapa menu yang berpindah tempat.",
+          "motivo": "«Ya» es español; en indonesio es «Iya»"
+        },
+        {
+          "antes": "Kami tidak menemukan yang resmi. Di toko Chrome kamu akan melihat beberapa yang memakai nama “Mistral” dan itu bukan milik mereka: lebih baik jangan dipasang.",
+          "ahora": "Kami tidak menemukan yang resmi. Di toko Chrome kamu akan melihat beberapa yang memakai nama “Mistral” dan itu bukan milik Mistral: lebih baik jangan dipasang.",
+          "motivo": "«bukan milik mereka» no concuerda: son de Mistral, no de «ellos»"
+        },
+        {
+          "antes": "Apa itu Mistral Vibe dan untuk apa?",
+          "ahora": "Apa itu Mistral Vibe dan untuk apa kegunaannya?",
+          "motivo": "«para qué» sin verbo; suena incompleto"
+        },
+        {
+          "antes": "Mistral Vibe adalah asisten kecerdasan buatan dari Mistral AI. Dulu namanya Le Chat dan sekarang sudah berganti nama. Gunanya untuk menulis, memprogram, meneliti di web dan di dokumenmu, terhubung dengan berbagai alat, d",
+          "ahora": "Mistral Vibe adalah asisten kecerdasan buatan dari Mistral AI. Dulu namanya Le Chat dan sekarang sudah berganti nama. Gunanya untuk menulis, memprogram, meneliti di web dan di dokumenmu, terhubung dengan berbagai alat, d",
+          "motivo": "«ngobrol» es forma de chat; usar «berbicara»"
+        },
+        {
+          "antes": "Ganti nama ini juga membawa kabar baru soal cara kerja. Sekarang Vibe punya mode seperti Work dan Code, yang dirancang untuk tugas lebih panjang dan untuk memprogram. Kalau kamu datang dari Le Chat, luangkan waktu untuk ",
+          "ahora": "Ganti nama ini juga membawa hal baru soal cara kerja. Sekarang Vibe punya mode seperti Work dan Code, yang dirancang untuk tugas lebih panjang dan untuk memprogram. Kalau kamu datang dari Le Chat, luangkan waktu untuk me",
+          "motivo": "«kabar baru» no es «novedades»; suena raro"
+        },
+        {
+          "antes": "Membantumu dengan teks dan kode, dari draf sampai mencoba dan menerapkan.",
+          "ahora": "Membantumu dengan teks dan kode, dari draf sampai mencoba dan men-deploy.",
+          "motivo": "«menerapkan» no es «desplegar» (desplegar código)"
+        },
+        {
+          "antes": "Mencari di web dan di dokumen internalmu untuk memberimu jawaban lengkap dengan sumber.",
+          "ahora": "Mencari di web dan di dokumen internalmu untuk memberimu jawaban dengan sumber.",
+          "motivo": "«lengkap dengan» añade matiz; el original dice «con fuentes»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 10,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Ad değişikliği çalışma biçiminde de yenilikler getirdi. Artık Vibe'da Work ve Code gibi modlar var; daha uzun işler ve kod yazmak için düşünülmüş. Le Chat'ten geliyorsan yeni menüleri keşfetmek için biraz zaman ayır.",
+          "ahora": "Ad değişikliği çalışma biçiminde de yenilikler getirdi. Artık Vibe'de Work ve Code gibi modlar var; daha uzun işler ve kod yazmak için düşünülmüş. Le Chat'ten geliyorsan yeni menüleri keşfetmek için biraz zaman ayır.",
+          "motivo": "«Vibe'da» debe ser «Vibe'de» (armonía vocálica)"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 4,
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "Wat is Mistral Vibe en waar is het voor?",
+          "ahora": "Wat is Mistral Vibe en waarvoor is het?",
+          "motivo": "«waar is het voor?» es literal; en neerlandés se dice «waarvoor»"
+        },
+        {
+          "antes": "Mistral Vibe: wat is het en waar is deze AI voor?",
+          "ahora": "Mistral Vibe: wat is het en waarvoor is deze AI?",
+          "motivo": "«waar is deze AI voor?» suena literal; mejor «waarvoor»"
+        },
+        {
+          "antes": "Het is de modus van Vibe voor lange taken met meerdere stappen. Het kan je connectors, bibliotheken en projecten gebruiken, en is beschikbaar op de web, de mobiel en de desktopapp.",
+          "ahora": "Het is de modus van Vibe voor lange taken met meerdere stappen. Het kan je connectors, bibliotheken en projecten gebruiken, en is beschikbaar op het web, de mobiel en de desktopapp.",
+          "motivo": "«op de web, de mobiel» no es natural; mejor «op het web, de mobiel»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "Dlatego w starszych poradnikach normalnie znajdziesz obie nazwy pomieszane. Jeśli szukasz czegoś, co wcześniej było w Le Chat, zajrzyj do sekcji „Work” w Vibe.",
+          "ahora": "Dlatego to normalne, że w starszych poradnikach znajdziesz obie nazwy pomieszane. Jeśli szukasz czegoś, co wcześniej było w Le Chat, zajrzyj do sekcji „Work” w Vibe.",
+          "motivo": "«normalnie znajdziesz» no refleja «es normal que encuentres»"
+        },
+        {
+          "antes": "Zmiana nazwy przyniosła też nowości w sposobie pracy. Teraz Vibe ma tryby takie jak Work i Code, pomyślane do dłuższych zadań i do programowania. Jeśli przychodzisz z Le Chat, poświęć chwilę na zwiedzenie nowych menu.",
+          "ahora": "Zmiana nazwy przyniosła też nowości w sposobie pracy. Teraz Vibe ma tryby takie jak Work i Code, pomyślane do dłuższych zadań i do programowania. Jeśli przychodzisz z Le Chat, poświęć chwilę na przejrzenie nowych menu.",
+          "motivo": "«zwiedzenie nowych menu» es literal; en polaco se «przegląda»"
+        },
+        {
+          "antes": "Agentów się wycofuje; ich następcami są Skills. Nie przyzwyczajaj się do agentów.",
+          "ahora": "Agenci są wycofywani; ich następcami są Skills. Nie przyzwyczajaj się do agentów.",
+          "motivo": "«Agentów się wycofuje» es construcción forzada; el original es pasiva"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 5,
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "Sunt foldere în care păstrezi documente și pagini web ca să le ai disponibile în toate chat-urile tale. Poți încărca până la {n1} de fișiere deodată.",
+          "ahora": "Sunt foldere în care păstrezi documente și pagini web ca să le ai disponibile în toate chat-urile tale. Poți încărca până la {n1} fișiere deodată.",
+          "motivo": "«de» sobra con 100"
+        },
+        {
+          "antes": "Mistral Vibe este asistentul de inteligență artificială de la Mistral AI. Înainte se numea Le Chat și acum și-a schimbat numele. Folosește la scris, programat, căutat pe web și în documentele tale, la conectat cu diverse",
+          "ahora": "Mistral Vibe este asistentul de inteligență artificială de la Mistral AI. Înainte se numea Le Chat și acum și-a schimbat numele. Servește pentru a scrie, a programa, a căuta pe web și în documentele tale, a te conecta cu",
+          "motivo": "«Folosește la scris» es literal; mejor «Servește pentru»"
+        },
+        {
+          "antes": "Scris și programat",
+          "ahora": "A scrie și a programa",
+          "motivo": "«Scris și programat» suena a sustantivo verbal; mejor «A scrie și a programa»"
+        },
+        {
+          "antes": "Căutat",
+          "ahora": "Cercetare",
+          "motivo": "«Căutat» no funciona como rótulo; «Cercetare»"
+        },
+        {
+          "antes": "Conectat instrumente",
+          "ahora": "Conectarea instrumentelor",
+          "motivo": "«Conectat instrumente» es incorrecto; «Conectarea instrumentelor»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 3,
+      "quedan": 0
+    },
+    "sv": {
+      "nombre": "Svenska",
+      "en_uso": 2502,
+      "por_revisar": 44,
+      "sellados": 44,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "I menyn Inteligens, Minnen kan du radera alla minnen eller be den glömma något särskilt. Att stänga av minnet raderar inte det som sparats.",
+          "ahora": "I menyn Intelligens, Minnen kan du radera alla minnen eller be den glömma något särskilt. Att stänga av minnet raderar inte det som sparats.",
+          "motivo": "«Inteligens» no es el nombre del menú; el original dice «Inteligencia». Debe mantenerse el nombre del menú tal cual o traducirse como «Intelligens»."
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 24,
-    "entrada": 26487,
-    "salida": 2074
+    "llamadas": 64,
+    "entrada": 74407,
+    "salida": 6117
   },
-  "gasto_dolares": 0.005,
+  "gasto_dolares": 0.015,
   "avisos": []
 }
