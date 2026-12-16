@@ -8,12 +8,22 @@
 // Regla: nunca sale una página a medias. Si a un recuadro le falta algo, se quita el recuadro (data-idioma en las plantillas);
 // si le falta a la página, esa página no existe en ese idioma y los enlaces llevan a la española.
 // Lo que falta por traducir queda en pendientes-idiomas/<código>.json (no se sube a GitHub): es la lista de trabajo del traductor.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { segmentos, segmentoSuelto, traduccionValida, soloMarcas, montar, escaparAttr } from './idiomas/segmentos.mjs';
 import { cargarIdiomas, cargarMemoria, ORIGEN, SUELTOS } from './idiomas/config.mjs';
 import { esPatron, porPatron, textosDePatrones } from '../src/idiomas/patrones.mjs';
+
+// Filtro para Google (Sergio, 16 dic 2026). Una página traducida solo se le enseña si:
+//   - todos sus textos han pasado la revisión (data/i18n/revisados/<código>.json, lo escribe agentes/traductor/revisor.mjs), y
+//   - aporta lo suficiente: las noticias y trucos muy cortos, y la recopilación «Lo que se cuece», se ven en la web pero llevan noindex.
+// Las noticias y trucos muy cortos tampoco se le enseñan en español.
+export const sello = (es, tr) => crypto.createHash('sha1').update(`${es}\0${tr}`).digest('hex').slice(0, 12);
+const CORTA = 200;
+const SOLO_ORIGINAL = new Set(['/lo-que-se-cuece/']);
+const palabras = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 // Para og-paginas: de qué página española sale cada traducida. «en/ai/claude» → { origen: 'ia/claude', idioma }
 export const paginasTraducidas = new Map();
@@ -57,7 +67,10 @@ export default function idiomas() {
           const ruta = archivo === '404.html' ? '/404/' : `/${archivo.replace(/index\.html$/, '')}`;
           return { archivo, ruta, html };
         }).filter((p) => p.html.includes('data-idiomas')); // /guias/ solo redirige: no lleva plantilla
-        for (const p of paginas) { p.segs = segmentos(p.html); p.noindex = /<meta name="robots" content="noindex"/.test(p.html); }
+        for (const p of paginas) { p.segs = segmentos(p.html); p.noindex = /<meta name="robots" content="noindex"/.test(p.html);
+          p.corta = /^\/(novedades|trucos)\/./.test(p.ruta) && palabras(p.html) < CORTA;
+          p.oculta = { [ORIGEN.codigo]: p.noindex || p.corta }; // por idioma: ¿lleva noindex?
+        }
 
         // 2. Qué páginas existen en cada idioma y con qué dirección
         const versiones = new Map(paginas.map((p) => [p.ruta, { [ORIGEN.codigo]: p.ruta }]));
@@ -118,11 +131,30 @@ export default function idiomas() {
             }
           }
           for (const [es, r] of rutas) if (es !== '/404/') versiones.get(es)[idioma.codigo] = r;
-          listos.push({ idioma, tr, rutas, quitar });
+          // Textos que salen de verdad en este idioma, para el revisor, y páginas con algo sin revisar
+          const ficheroSellos = path.join(proyecto, 'data/i18n/revisados', `${idioma.codigo}.json`);
+          const sellos = fs.existsSync(ficheroSellos) ? new Set(JSON.parse(fs.readFileSync(ficheroSellos, 'utf8'))) : null;
+          const enUso = new Map();
+          for (const p of paginas) {
+            if (!rutas.has(p.ruta)) continue;
+            const fuera = quitar.get(p.ruta) ?? [];
+            let sinRevisar = 0;
+            for (const s of p.segs) {
+              if (soloMarcas(s.es) || esPatron(s.es) || fuera.some((b) => dentro(s, b))) continue;
+              const t = tr(s.es);
+              if (!enUso.has(s.es)) enUso.set(s.es, { es: s.es, tr: t, pagina: p.ruta });
+              if (sellos && !sellos.has(sello(s.es, t))) sinRevisar += 1;
+            }
+            p.oculta[idioma.codigo] = p.oculta.es || sinRevisar > 0 || SOLO_ORIGINAL.has(p.ruta);
+          }
+          for (const t of [...SUELTOS, ...textosDePatrones(idioma.codigo)]) if (tr(t) !== null && !enUso.has(t)) enUso.set(t, { es: t, tr: tr(t), pagina: '(texto suelto)' });
+          listos.push({ idioma, tr, rutas, quitar, enUso });
           const dirPend = path.join(proyecto, 'pendientes-idiomas');
           fs.mkdirSync(dirPend, { recursive: true });
           fs.writeFileSync(path.join(dirPend, `${idioma.codigo}.json`), JSON.stringify([...faltan].map(([es, en]) => ({ es, paginas: en })), null, 1));
-          logger.info(`${idioma.nombre}: ${rutas.size} de ${paginas.length} páginas; faltan ${faltan.size} textos por traducir`);
+          fs.writeFileSync(path.join(dirPend, `${idioma.codigo}-en-uso.json`), JSON.stringify([...listos.at(-1).enUso.values()], null, 1));
+          const ocultas = paginas.filter((p) => rutas.has(p.ruta) && !p.noindex && p.oculta[idioma.codigo]).length;
+          logger.info(`${idioma.nombre}: ${rutas.size} de ${paginas.length} páginas; faltan ${faltan.size} textos por traducir; ${ocultas} páginas no se enseñan a Google`);
         }
 
         // 3. Piezas comunes a todas: selector y hreflang
@@ -135,13 +167,15 @@ export default function idiomas() {
         const selector = (ruta, actual, etiqueta) => (todos.length > 4
           ? `<nav class="idiomas" aria-label="${etiqueta}"><details><summary title="${etiqueta}">${actual.toUpperCase()}</summary>${opciones(ruta, actual)}</details></nav>`
           : `<nav class="idiomas" aria-label="${etiqueta}">${opciones(ruta, actual)}</nav>`);
+        const porRuta = new Map(paginas.map((p) => [p.ruta, p]));
         const alternas = (ruta) => {
-          const v = versiones.get(ruta);
-          return Object.keys(v).length < 2 ? [] : [...Object.entries(v), ['x-default', v.en ?? v.es]].map(([c, r]) => [c, sitio + r]);
+          const p = porRuta.get(ruta);
+          const v = Object.fromEntries(Object.entries(versiones.get(ruta)).filter(([c]) => !p.oculta[c])); // solo las que Google puede ver
+          return Object.keys(v).length < 2 ? [] : [...Object.entries(v), ['x-default', v.en ?? Object.values(v)[0]]].map(([c, r]) => [c, sitio + r]);
         };
         const vestir = (html, p, codigo, etiqueta) => html
           .replace(/<div data-idiomas[^>]*><\/div>/, () => selector(p.ruta, codigo, etiqueta))
-          .replace('</head>', () => `${p.noindex ? '' : alternas(p.ruta).map(([c, u]) => `<link rel="alternate" hreflang="${c}" href="${u}" />`).join('')}</head>`)
+          .replace('</head>', () => `${p.oculta[codigo] && !p.noindex ? '<meta name="robots" content="noindex" />' : ''}${p.oculta[codigo] ? '' : alternas(p.ruta).map(([c, u]) => `<link rel="alternate" hreflang="${c}" href="${u}" />`).join('')}</head>`)
           .replace(/ data-idioma="[^"]*"/g, '');
 
         // 4. Escribir las traducidas
@@ -204,7 +238,7 @@ export default function idiomas() {
         const mapa = path.join(raiz, 'sitemap.xml');
         const rutasMapa = [...fs.readFileSync(mapa, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
         const url = (r, es) => `  <url><loc>${sitio}${r}</loc>${alternas(es).map(([c, u]) => `<xhtml:link rel="alternate" hreflang="${c}" href="${u}"/>`).join('')}</url>`;
-        fs.writeFileSync(mapa, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rutasMapa.flatMap((es) => Object.values(versiones.get(es) ?? { es }).map((r) => url(r, versiones.has(es) ? es : '/'))).join('\n')}\n</urlset>`);
+        fs.writeFileSync(mapa, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rutasMapa.flatMap((es) => Object.entries(versiones.get(es) ?? { es }).filter(([c]) => !porRuta.get(es)?.oculta[c]).map(([, r]) => url(r, versiones.has(es) ? es : '/'))).join('\n')}\n</urlset>`);
       },
     },
   };

@@ -351,6 +351,16 @@ async function main() {
     }
   }
 
+  const revisorIdiomas = await leerJson(path.join(DIR_REGISTRO, 'revisor-idiomas.json'), null);
+  if (!parada && revisorIdiomas?.fecha_dia) {
+    if (revisorIdiomas.fecha_dia !== hoy || revisorIdiomas.estado === 'fallo') {
+      avisos.push(aviso('ojo', `El Revisor de idiomas no ha terminado bien hoy: lo nuevo no se le enseña a Google. Última pasada: ${revisorIdiomas.fecha}.`, 'revisor-idiomas', 'fallo'));
+    } else {
+      const sinSello = Object.values(revisorIdiomas.idiomas ?? {}).reduce((n, i) => n + (Number(i?.quedan) || 0), 0);
+      if (sinSello > 0) avisos.push(aviso('info', `${sinSello} textos traducidos no han pasado la revisión: sus páginas se ven en la web, pero no se le enseñan a Google.`, 'revisor-idiomas', 'idiomas'));
+    }
+  }
+
   const candidatas = await leerJson(path.join(RAIZ, 'control', 'despensero-candidatas.json'), null);
   if (Array.isArray(candidatas?.candidatas) && candidatas.candidatas.length > 0) {
     avisos.push(aviso(

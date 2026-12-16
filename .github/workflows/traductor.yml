@@ -33,7 +33,7 @@ concurrency:
 jobs:
   traducir:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
@@ -77,13 +77,29 @@ jobs:
           if [ "$codigo" = "2" ]; then git checkout -- data/i18n src/idiomas 2>/dev/null; git clean -fdq data/i18n src/idiomas; fi
           exit $codigo
 
+      # Otra IA, con el encargo contrario: buscar fallos. Lo que no pasa no se le enseña a Google.
+      - name: Revisar lo traducido
+        id: revisar
+        if: always() && steps.freno.outputs.parado == 'false' && steps.traducir.outcome != 'skipped'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          TRADUCTOR_SOLO: ${{ inputs.solo }}
+          REVISOR_MINUTOS: "45"
+        run: |
+          set +e
+          cp -r data/i18n /tmp/i18n-antes
+          node agentes/traductor/revisor.mjs
+          codigo=$?
+          if [ "$codigo" = "2" ]; then rm -rf data/i18n; cp -r /tmp/i18n-antes data/i18n; fi
+          exit $codigo
+
       - name: Guardar las traducciones
         if: always() && steps.freno.outputs.parado == 'false'
         run: |
           node -e "const r=require('./agentes/registro/traductor.json');require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Traductor\n\n'+r.resumen+'\n')" || true
           git config user.name "Traductor TokenTapas"
           git config user.email "traductor@tokentapas.com"
-          for ruta in data/i18n src/idiomas/rutas agentes/registro/traductor.json control/agentes.json; do
+          for ruta in data/i18n src/idiomas/rutas agentes/registro/traductor.json agentes/registro/revisor-idiomas.json control/agentes.json; do
             if [ -e "$ruta" ]; then git add -A -- "$ruta"; fi
           done
           if git diff --cached --quiet; then

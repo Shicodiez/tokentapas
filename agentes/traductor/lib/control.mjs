@@ -14,7 +14,7 @@ export function tandas(lista, max = 30, letras = 4500) {
 
 const ESPANOL = /(?<!\p{L})(el|los|las|una|unas|unos|del|qué|cómo|más|también|puedes|tienes|cada|pero|está|están|esto|esta|hay|sus|tus|muy|desde|hasta|cuando|donde|aquí|según|sin)(?!\p{L})/giu;
 // Palabras de esa lista que existen igual en otros idiomas
-const IGUALES = { pt: /^(cada|está|donde|sin|esta|una|el)$/i, it: /^(una|del|sin|sus|el|cada|tus)$/i, fr: /^(sus|tus|sin|est|el|las)$/i, ca: /^(el|una|del|cada|sense|sus|sin|unes)$/i, gl: /./, tr: /^(el|en|tus|sin)$/i, ro: /^(una|sus|cada|el)$/i, id: /^(el|las)$/i, tl: /^(los|las|el|pero)$/i };
+const IGUALES = { pt: /^(cada|está|esta)$/i, it: /^(una|del|sin|sus|el|cada|tus)$/i, fr: /^(sus|tus|sin|est|el|las)$/i, ca: /^(el|una|del|cada|sense|sus|sin|unes)$/i, gl: /./, tr: /^(el|en|tus|sin)$/i, ro: /^(una|sus|cada|el)$/i, id: /^(el|las)$/i, tl: /^(los|las|el|pero)$/i };
 
 const marcasFuera = (t) => t.replace(/<\/?\d+\/?>|\{[ndoc]\d+\}/g, ' ');
 // Números escritos tal cual (no los que van como marca): GPT-5.5, 3x…
@@ -24,6 +24,27 @@ const enlaces = (t) => (marcasFuera(t).match(/[\w.+-]+@[\w-]+\.\w+|\b[\w-]+\.(?:
 // Botones y menús que se han quedado en español: «Añadir archivos» tiene que salir en el idioma del lector (o en inglés).
 const BOTON = /[áéíóúñ¿¡]|(?<!\p{L})(subir|cuadernos?|todos|todas|guardar|ajustes|detener|archivos?|nuevo|nueva|crear|ver|abrir|cerrar|borrar|datos|fuentes|aplicaciones|tareas|hoy)(?!\p{L})/iu;
 const COMUNES = { pt: /^(ver|abrir|todos|todas)$/i, gl: /./, ca: /^(nova|obrir)$/i, it: /^(nuova)$/i };
+// Palabras que delatan por sí solas que algo se ha quedado en español. Se miran fuera de comillas, webs y nombres propios.
+const DELATAN = new Set('el los las del una y con tus más también qué cómo aquí dónde puedes tienes hacer archivos ayuda imágenes preguntas nueva nuevo crear datos fuente fuentes números contraseñas salud subir búsqueda documentación anuncio cualquier otras otros personas cuando entre sobre desde hasta tarjeta cuenta hablar conectar instalar voz memoria'.split(' '));
+const SE_PARECEN = {
+  en: 'el los las del con y', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio', fr: 'las con tus entre y', de: 'los', it: 'una con del cuando memoria', id: 'las memoria', tr: 'el',
+  nl: 'el', ro: 'cu el una', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el', tl: 'y las los del',
+};
+function espanolColado(es, tr, codigo) {
+  const limpio = (t) => marcasFuera(t).replace(/Agencia Española de Protección de Datos/g, ' ').replace(/[“"„«‹「『‘][^”"“»›」』’]{0,160}[”"“»›」』’]/g, ' ').replace(/[\w.+-]*[\w-]+\.[a-z]{2,}(?:\/\S*)?/gi, ' ');
+  const pal = (t) => limpio(t).match(/(?<![\p{L}'’-])\p{L}+(?![\p{L}'’])/gu) ?? [];
+  const parecen = new Set((SE_PARECEN[codigo] ?? '').split(' '));
+  const enEs = new Set(pal(es).map((x) => x.toLowerCase()));
+  const primera = pal(tr)[0];
+  const malas = pal(tr).filter((x) => (x === x.toLowerCase() || x === primera || x.length > 3) && DELATAN.has(x.toLowerCase()) && !parecen.has(x.toLowerCase()) && enEs.has(x.toLowerCase()));
+  if (malas.length) return `quedan palabras en español: ${[...new Set(malas)].slice(0, 5).join(', ')}`;
+  const a = pal(es).filter((x) => x.length > 3 && x === x.toLowerCase()), b = new Set(pal(tr));
+  if (a.length >= 5 && a.filter((x) => b.has(x)).length / a.length > (codigo === 'pt' || codigo === 'gl' ? 0.9 : 0.7)) return 'se ha quedado en español';
+  return null;
+}
+
+// Idiomas que comparten tildes con el español
+const TILDES = { pt: /./, gl: /./, ca: /./, hu: /./, cs: /./, sk: /./, is: /./, ga: /./, vi: /./ };
 function botonSinTraducir(es, tr, codigo) {
   for (const [, b] of es.matchAll(/«([^»]{2,60})»/g)) {
     const m = b.match(BOTON);
@@ -47,6 +68,11 @@ export function revisarTraduccion(es, tr, idioma) {
   const iguales = IGUALES[idioma.codigo];
   const restos = (marcasFuera(tr).match(ESPANOL) ?? []).filter((p) => !iguales?.test(p));
   if (new Set(restos.map((x) => x.toLowerCase())).size >= 2) return `quedan palabras en español: ${[...new Set(restos)].slice(0, 4).join(', ')}`;
+  const colado = espanolColado(es, tr, idioma.codigo);
+  if (colado) return colado;
+  const tildes = (marcasFuera(es).replace(/Agencia Española de Protección de Datos/g, ' ').match(/\p{L}*[áíóúñ]\p{L}*/giu) ?? []).filter((p) => p.length > 3 && !TILDES[idioma.codigo]?.test(p));
+  const colada = tildes.find((p) => new RegExp(`(?<!\\p{L})${p}(?!\\p{L})`, 'iu').test(marcasFuera(tr)));
+  if (colada) return `la palabra «${colada}» está escrita en español`;
   const boton = botonSinTraducir(es, tr, idioma.codigo);
   if (boton) return `el botón o texto «${boton}» se ha quedado en español: ponlo en el idioma de destino`;
   if (idioma.codigo !== 'es' && es === tr && restos.length) return 'está sin traducir';

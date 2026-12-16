@@ -16,6 +16,12 @@ Las memorias son un objeto `{ "frase en español": "frase traducida" }`.
 ## El agente Traductor (`agentes/traductor/`, workflow `traductor.yml`)
 Corre dentro de la Cadena (después del Publicador y antes del Vigilante), con cada cambio de la web que se sube a `main` y a mano. Compila, lee `pendientes-idiomas/<código>.json` (no se sube), traduce por tandas, una segunda pasada corrige, el código comprueba (`lib/control.mjs`: marcas, números, webs, saltos de línea, longitud y restos de español), guarda y vuelve a compilar. Lo que falla tres veces se queda sin publicar y el Vigilante avisa. Motor: DeepSeek, con la clave de los demás agentes.
 
+## El Revisor de idiomas (`agentes/traductor/revisor.mjs`, mismo workflow)
+Otra IA con el encargo contrario: leer cada texto en uso y buscar fallos. Lo bueno recibe un sello en `data/i18n/revisados/<código>.json`; lo malo se corrige y se vuelve a leer, hasta 4 vueltas. Si cambia el español o la traducción, el sello deja de valer.
+
+## Filtro para Google (`integraciones/idiomas.mjs`)
+Llevan `noindex` y no salen en el sitemap ni en hreflang: las páginas traducidas con algún texto sin sello, las noticias y trucos de menos de 200 palabras (también en español) y «Lo que se cuece» en los demás idiomas (es una recopilación traducida). Se siguen viendo en la web.
+
 ## Marcas que hay que respetar
 - `<1>…</1>` y `<1/>`: enlaces, negritas o nombres que no se tocan.
 - `{n1}` número, `{o1}` puesto, `{d1}` fecha larga, `{c1}` fecha corta. El idioma ya les da su formato.
