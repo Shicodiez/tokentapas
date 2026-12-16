@@ -1,0 +1,114 @@
+---
+// Página de una guía a fondo. El texto sale de data/guias-fondo/<slug>.json; los puestos y la tabla los pone el código.
+import Base from '../../layouts/Base.astro';
+import AvisoIA from '../../components/AvisoIA.astro';
+import Relacionado from '../../components/Relacionado.astro';
+import { autorArticulo } from '../../lib/titular';
+import { guiasFondo, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
+import { tareas, resultadoDe, ordenarFilas, puestosDe, iaPorSlug, fecha } from '../../lib/data';
+export function getStaticPaths() {
+  return guiasFondo.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: GuiaFondo };
+const ia = g.ia ? iaPorSlug(g.ia) : undefined;
+const otras = guiasFondo.filter((x) => x.slug !== g.slug).slice(0, 5);
+const puestos = g.ia ? puestosDe(g.ia).sort((a, b) => a.f.posicion - b.f.posicion).slice(0, 6) : [];
+// Primera de nuestra carta en cada tarea (si empatan, salen las dos).
+const primeras = tareas.map((t) => {
+  const r = resultadoDe(t.slug);
+  const filas = r ? ordenarFilas(r.ranking) : [];
+  return { t, ganan: filas.filter((f) => f.posicion === filas[0].posicion), fecha: r?.fecha_datos ?? r?.fecha };
+}).filter((x) => x.ganan.length);
+const fechaDatos = primeras.map((x) => x.fecha).filter(Boolean).sort().at(-1);
+const cuenta = new Map<string, number>();
+for (const x of primeras) for (const f of x.ganan) cuenta.set(f.slug, (cuenta.get(f.slug) ?? 0) + 1);
+const masPrimeras = [...cuenta].sort((a, b) => b[1] - a[1]).map(([slug, n]) => ({ ia: iaPorSlug(slug)!, n })).filter((x) => x.ia);
+const bloques = g.bloques.filter((b) => (b.especial === 'puestos' ? puestos.length : b.especial ? primeras.length : true));
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base titulo={g.titulo_google} descripcion={g.descripcion} migas={[{ nombre: 'Guías', url: '/guias/' }, { nombre: g.titulo, url: `/guias/${g.slug}/` }]} datos={{ '@type': 'Article', headline: g.titulo, description: g.descripcion, datePublished: g.publicado, ...(g.comprobado !== g.publicado ? { dateModified: g.comprobado } : {}), inLanguage: 'es', image: new URL(`/guias/${g.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: url }}>
+  <article>
+    <header class="cabeza-pagina facetas">
+      <div class="envoltorio">
+        <p class="migas"><a href="/guias/">← Todas las guías</a></p>
+        <ul class="chapas">
+          <li class="ok">Datos comprobados el {fecha(g.comprobado)}</li>
+        </ul>
+        <h1>{g.titulo}</h1>
+        <p class="intro">{g.respuesta}</p>
+        <AvisoIA texto="Escrita con ayuda de IA a partir de las fuentes que tienes al final." />
+        {ia && <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a> <a class="boton secundario" href={`/ia/${ia.slug}/`}>Ver la ficha</a></p>}
+      </div>
+    </header>
+    <div class="led" aria-hidden="true"></div>
+    <div class="envoltorio raciones fin-pagina escuela">
+      {bloques.map((b, n) => (
+        <section class:list={['racion ancha', { oliva: b.oliva }]} aria-labelledby={`b${n}`}>
+          <span class="rotulo">{b.rotulo}</span>
+          <h2 id={`b${n}`}>{b.titulo}</h2>
+          {b.parrafos?.map((p) => <p set:html={rico(p)} />)}
+          {b.especial === 'puestos' && (
+            <>
+              <ul class="puestos">{puestos.map(({ t, f }) => (
+                <li><a href={`/que-ia-uso/${t.slug}/`}>
+                  <span class="p-tarea">{t.titulo}</span>
+                  <span class="p-num"><span class="p-puesto">Puesto {f.posicion}.º</span></span>
+                </a></li>
+              ))}</ul>
+              <p class="fuente">Puesto de su mejor modelo en los rankings públicos de LMArena (licencia CC BY 4.0). LMArena suele puntuar la versión de cada modelo que más «piensa». Datos adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>. <a href="/que-ia-uso/">Ver todas las tareas</a></p>
+            </>
+          )}
+          {b.especial === 'tabla-tareas' && (
+            <>
+              <table class="cada-cosa">
+                <thead><tr><th scope="col">Lo que quieres hacer</th><th scope="col">La que va primera</th></tr></thead>
+                <tbody>{primeras.map(({ t, ganan }) => (
+                  <tr><th scope="row"><a href={`/que-ia-uso/${t.slug}/`}>{t.titulo}</a></th><td translate="no">{ganan.map((f) => iaPorSlug(f.slug)?.nombre ?? f.nombre).join(' · ')}</td></tr>
+                ))}</tbody>
+              </table>
+              <p class="fuente">Entre las 10 IAs de nuestra carta, con los datos públicos de LMArena (licencia CC BY 4.0) adaptados por TokenTapas.{fechaDatos && <> Datos del {fecha(fechaDatos)}.</>} <a href="/fuentes/">Fuentes y licencias</a>.</p>
+            </>
+          )}
+          {b.especial === 'mas-primeras' && (
+            <ul class="puestos">{masPrimeras.map((x) => (
+              <li><a href={`/ia/${x.ia.slug}/`}>
+                <span class="p-tarea" translate="no">{x.ia.nombre}</span>
+                <span class="p-num"><span class="p-puesto">{x.n === 1 ? 'Primera en 1 tarea' : `Primera en ${x.n} tareas`}</span></span>
+              </a></li>
+            ))}</ul>
+          )}
+          {b.tarjetas && <div class="saber-rejilla">{b.tarjetas.map((x) => <div><h3>{x.t}</h3><p set:html={rico(x.d)} /></div>)}</div>}
+          {b.puntos && <ul>{b.puntos.map((p) => <li set:html={rico(p)} />)}</ul>}
+          {b.pasos && <ol>{b.pasos.map((p) => <li set:html={rico(p)} />)}</ol>}
+          {b.prompts && <div class="para-copiar">{b.prompts.map((p) => <blockquote>{p}</blockquote>)}</div>}
+          {b.preguntas?.map((x) => <><h3>{x.p}</h3><p set:html={rico(x.r)} /></>)}
+        </section>
+      ))}
+      <Relacionado {...relacionadoDe(g)} />
+      <section class="racion ancha" aria-labelledby="t-fuentes">
+        <span class="rotulo">De dónde sale</span>
+        <h2 id="t-fuentes">Fuentes</h2>
+        <ul>{g.fuentes.map((f) => <li><a href={f.url} rel="noopener nofollow">{f.nombre}</a></li>)}</ul>
+        <p class="fuente">Las apps cambian a menudo: si un botón no se llama igual, mira la ayuda oficial.</p>
+      </section>
+      {otras.length > 0 && (
+        <section class="racion ancha oliva" data-idioma="con-hijos" aria-labelledby="t-otras">
+          <span class="rotulo">Otra ronda</span>
+          <h2 id="t-otras">Más guías</h2>
+          <ul>{otras.map((o) => <li data-idioma="completa"><a href={`/guias/${o.slug}/`}>{o.titulo}</a></li>)}</ul>
+        </section>
+      )}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cada-cosa { width: 100%; border-collapse: collapse; }
+  .cada-cosa th, .cada-cosa td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  .cada-cosa thead th { color: var(--ambar); font-family: var(--mano); font-size: 1.1rem; }
+  .cada-cosa tbody th { font-weight: 400; }
+  .cada-cosa td { font-weight: 700; }
+  .cada-cosa tbody a { display: inline-block; padding: 3px 0; }
+  .para-copiar { display: grid; gap: 12px; }
+  .para-copiar blockquote { margin: 0; padding: .8em 1em; border-left: 4px solid var(--ambar, #e0a040); background: rgba(255,255,255,.05); border-radius: 6px; font-style: italic; }
+</style>

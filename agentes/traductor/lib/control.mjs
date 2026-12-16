@@ -56,7 +56,7 @@ function botonSinTraducir(es, tr, codigo) {
 }
 
 // Nombres que no se pueden cambiar por otros (el 16 dic 2026 el Revisor cambió «Gemini» por «DeepSeek» en algunas correcciones).
-const NOMBRES = ['ChatGPT', 'Claude', 'Gemini', 'Copilot', 'Grok', 'DeepSeek', 'Mistral', 'Vibe', 'Meta AI', 'Qwen', 'Kimi', 'OpenAI', 'Google', 'Microsoft', 'xAI', 'SpaceX', 'Anthropic', 'Alibaba', 'Moonshot', 'LMArena', 'Epoch AI', 'OpenRouter', 'GitHub', 'Hacker News', 'Wikidata', 'TokenTapas', 'Cloudflare', 'Gmail', 'WhatsApp', 'Instagram', 'Facebook', 'Windows', 'Word', 'Excel', 'PowerPoint', 'Python', 'NotebookLM', 'Nano Banana', 'Codex', 'Cowork', 'Canvas', 'Android', 'iPhone', 'Slack', 'Notion'];
+const NOMBRES = ['ChatGPT', 'Claude', 'Gemini', 'Copilot', 'Grok', 'DeepSeek', 'Mistral', 'Vibe', 'Meta AI', 'Qwen', 'Kimi', 'OpenAI', 'Google', 'Microsoft', 'xAI', 'SpaceXSI', 'SpaceX', 'Anthropic', 'Alibaba', 'Moonshot', 'LMArena', 'Epoch AI', 'OpenRouter', 'GitHub', 'Hacker News', 'Wikidata', 'TokenTapas', 'Cloudflare', 'Gmail', 'WhatsApp', 'Instagram', 'Facebook', 'Windows', 'Word', 'Excel', 'PowerPoint', 'Python', 'NotebookLM', 'Nano Banana', 'Codex', 'Cowork', 'Canvas', 'Android', 'iPhone', 'Slack', 'Notion'];
 // En estos idiomas los nombres llevan terminación («w Gmailu», «Pythona»): se admite una corta.
 const DECLINAN = new Set(['pl', 'cs', 'sk', 'hr', 'hu', 'fi', 'ro', 'sv']);
 const nombresDe = (t, codigo) => NOMBRES.filter((n) => new RegExp(`(?<![\\p{L}\\d])${n.replace(' ', '[ -]')}${DECLINAN.has(codigo) ? '\\p{Ll}{0,4}' : ''}(?!\\p{Ll})`, 'u').test(t));

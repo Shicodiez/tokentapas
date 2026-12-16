@@ -303,7 +303,7 @@ export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): Fu
 import openrouterData from '../../data/openrouter.json';
 const EMPRESAS: Record<string, string> = {
   deepseek: 'DeepSeek', meta: 'Meta', 'meta-llama': 'Meta', 'z-ai': 'Z.ai', anthropic: 'Anthropic', openai: 'OpenAI', moonshotai: 'Moonshot AI', google: 'Google',
-  qwen: 'Alibaba', mistralai: 'Mistral AI', 'x-ai': 'xAI', microsoft: 'Microsoft', nvidia: 'NVIDIA', minimax: 'MiniMax', xiaomi: 'Xiaomi', tencent: 'Tencent', perplexity: 'Perplexity', amazon: 'Amazon',
+  qwen: 'Alibaba', mistralai: 'Mistral AI', 'x-ai': 'SpaceXSI', microsoft: 'Microsoft', nvidia: 'NVIDIA', minimax: 'MiniMax', xiaomi: 'Xiaomi', tencent: 'Tencent', perplexity: 'Perplexity', amazon: 'Amazon',
 };
 const ASI_SE_ESCRIBE: Record<string, string> = { deepseek: 'DeepSeek', gpt: 'GPT', glm: 'GLM', minimax: 'MiniMax', mimo: 'MiMo', oss: 'OSS', vl: 'VL', it: 'IT' };
 const mayuscula = (p: string) => p.charAt(0).toUpperCase() + p.slice(1);

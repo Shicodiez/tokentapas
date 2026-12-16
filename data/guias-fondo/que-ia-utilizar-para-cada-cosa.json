@@ -1,0 +1,116 @@
+{
+  "slug": "que-ia-utilizar-para-cada-cosa",
+  "ia": null,
+  "publicado": "2026-12-16",
+  "comprobado": "2026-12-16",
+  "titulo": "¿Qué IA utilizar para cada cosa?",
+  "titulo_google": "Qué IA utilizar para cada cosa: tabla por tareas",
+  "descripcion": "Una tabla con la IA que va mejor para escribir, estudiar, programar, crear imágenes y más, y tres preguntas para elegir la tuya sin volverte loco.",
+  "respuesta": "No hay una IA que gane en todo. Unas escriben mejor, otras buscan mejor en internet y otras son las que hay que usar para una imagen. Aquí tienes la que va primera en cada tarea según los rankings públicos y, debajo, cómo quedarte con una o dos para no andar saltando de app en app.",
+  "bloques": [
+    {
+      "especial": "tabla-tareas",
+      "rotulo": "De un vistazo",
+      "titulo": "La que va mejor en cada tarea",
+      "parrafos": [
+        "La tabla se rehace sola cada mañana con los datos de los rankings. Toca una tarea para ver la lista entera, un ejemplo para copiar y los trucos."
+      ]
+    },
+    {
+      "especial": "mas-primeras",
+      "rotulo": "Si solo quieres una",
+      "titulo": "Las que más veces van primeras",
+      "parrafos": [
+        "Si te da pereza tener varias, empieza por una de estas. Contamos en cuántas tareas de la tabla va cada una por delante de las demás de nuestra carta; si empatan, cuenta para las dos."
+      ]
+    },
+    {
+      "rotulo": "Elige la tuya",
+      "titulo": "Tres preguntas antes de elegir",
+      "tarjetas": [
+        {
+          "t": "¿Qué haces más a menudo?",
+          "d": "Piensa en tu semana, no en lo que podrías hacer algún día. Si el noventa por ciento son correos, mira la fila de correos y olvídate del resto."
+        },
+        {
+          "t": "¿Dónde lo vas a usar?",
+          "d": "Si vives en Word y Excel, Copilot está ahí al lado. Si todo lo tienes en Gmail y Drive, Gemini se entiende con ellos. A veces la más cómoda gana a la que saca mejor nota."
+        },
+        {
+          "t": "¿Qué le vas a contar?",
+          "d": "Si son cosas del trabajo o personales, mira antes qué hace con ellas. Lo tienes resumido en la ficha de cada una, en La carta."
+        }
+      ]
+    },
+    {
+      "rotulo": "Ejemplos de verdad",
+      "titulo": "Según quién seas",
+      "oliva": true,
+      "puntos": [
+        "**Estudias:** quédate con la primera de [mates y deberes](/que-ia-uso/mates-y-deberes/) y pídele que te pregunte la lección, no que te haga el trabajo.",
+        "**Tienes un negocio pequeño:** una para [textos y números](/que-ia-uso/trabajo-y-negocio/) y, si haces carteles o fotos de producto, la primera de [imágenes](/que-ia-uso/crear-imagenes/). Puede que sea la misma.",
+        "**Lees documentos largos:** aquí cambia mucho de una a otra. Mira [leer PDFs y documentos](/que-ia-uso/leer-pdfs-y-documentos/).",
+        "**Quieres enterarte de lo de hoy:** usa una que [busque en internet](/que-ia-uso/buscar-en-internet/) y pídele los enlaces.",
+        "**Haces vídeos o fotos:** además de las de nuestra carta, hay herramientas hechas solo para eso. Están en [Por temática](/tematicas/)."
+      ]
+    },
+    {
+      "rotulo": "La prueba del algodón",
+      "titulo": "Cómo probar dos en cinco minutos",
+      "pasos": [
+        "Elige algo que tengas que hacer hoy de verdad: un correo, un resumen, una duda.",
+        "Escribe la petición una vez, bien explicada, y pégala igual en las dos.",
+        "Compara cuál tendrías que corregir menos. Esa es la tuya, diga lo que diga el ranking.",
+        "Repite la prueba dentro de unos meses. Los puestos se mueven mucho."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Una petición para comparar dos IAs",
+      "prompts": [
+        "Tengo que explicarle a mi jefe, en un correo de ocho líneas como mucho, que el pedido llega con una semana de retraso por culpa del proveedor. Propón una solución y usa un tono tranquilo. Antes de escribirlo, dime si te falta algún dato."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Lo que el ranking no te dice",
+      "oliva": true,
+      "puntos": [
+        "Ir primera por poco no se nota en el día a día. Entre las tres de arriba, quédate con la que te resulte más cómoda.",
+        "El ranking suele puntuar la versión que más «piensa» de cada IA. La que te abre la app puede quedarse algo por debajo.",
+        "Ir primera no es acertar siempre. Comprueba los datos importantes con cualquiera de ellas.",
+        "Copilot y Meta AI no salen en la tabla porque no sabemos con seguridad qué modelo contesta en cada momento. No quiere decir que sean malas."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Cuál es la mejor IA de todas?",
+          "r": "Depende de la tarea, y cambia cada pocas semanas. Por eso la tabla de arriba se actualiza cada día en vez de dar un nombre fijo."
+        },
+        {
+          "p": "¿Merece la pena usar varias?",
+          "r": "Con dos te sobra: una para el día a día y otra para lo que esa hace peor. Mira en la tabla dónde flojea la tuya."
+        },
+        {
+          "p": "¿Las pruebas las hacéis vosotros?",
+          "r": "No. Los puestos salen de rankings públicos, donde miles de personas votan a ciegas qué respuesta les gusta más. Te lo contamos en [cómo lo hacemos](/como-lo-hacemos/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "LMArena: rankings públicos por votos (CC BY 4.0), adaptados por TokenTapas",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+  ],
+  "tareas": [],
+  "clases": [
+    "el-prompt-perfecto",
+    "quien-tiene-que"
+  ],
+  "trucos": []
+}

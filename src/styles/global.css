@@ -39,7 +39,7 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--titulos);font-weight:800;font-size:1.75rem;letter-spacing:-.02em;color:var(--crema);text-decoration:none;line-height:1}
 .logo:hover{color:var(--ambar-claro)}
 .menu{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
-.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--crema);font-weight:700;text-decoration:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(9px,.85vw,11px);border-radius:999px;color:var(--crema);font-weight:700;text-decoration:none}
 .menu a:hover{color:var(--ambar-claro);background:var(--mesa)}
 .menu a[aria-current="page"]{background:var(--ambar);color:var(--barra)}
 .cab .idiomas{order:1}.cab nav:not(.idiomas){order:2;width:100%}

@@ -4,6 +4,7 @@ import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deFicha } from '../../lib/relacionados';
+import { guiaDeIA } from '../../lib/guias-fondo';
 import { ias, novedadesEnLista as novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
@@ -24,6 +25,7 @@ const privPuntos = limpio(ia.privacidad.puntos);
 const revisado = [ia.privacidad.actualizado, ia.especialidades?.actualizado, mejor?.fecha]
   .filter(Boolean).sort().pop() as string | undefined;
 const puestos = puestosDe(ia.slug);
+const guia = guiaDeIA(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 ---
 <Base titulo={`${ia.nombre}: qué puede hacer y qué IA hay detrás`} descripcion={desc} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
@@ -40,6 +42,7 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
             {revisado ? <li class="ok">Revisado el {fechaCorta(revisado)}</li> : <li class="revision">Datos en revisión</li>}
           </ul>
           {descripcion && <p data-idioma="completa">{descripcion}</p>}
+          {guia && <p data-idioma="completa">¿Empiezas de cero? Lee la guía: <a class="enlace-fuerte" href={`/guias/${guia.slug}/`}>{guia.titulo}</a></p>}
           <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA a partir de fuentes públicas." />
           <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a></p>
         </div>

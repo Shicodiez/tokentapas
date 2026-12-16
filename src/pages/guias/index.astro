@@ -1,0 +1,26 @@
+---
+// Índice de las guías (bloque 4, 16 dic 2026).
+import Base from '../../layouts/Base.astro';
+import { guiasFondo } from '../../lib/guias-fondo';
+---
+<Base titulo="Guías de IA para empezar: qué es cada una y cuál usar" descripcion="Respuestas claras a lo que más se busca sobre la IA: qué es Copilot, qué es Grok, cómo se usa Meta AI en WhatsApp o qué IA utilizar para cada cosa." migas={[{ nombre: 'Guías', url: '/guias/' }]}>
+  <header class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Con calma, en la mesa del fondo</p>
+      <h1>Guías</h1>
+      <p class="intro">Las preguntas que más se hacen sobre la IA, contestadas desde cero y con la fuente de cada dato.</p>
+    </div>
+  </header>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio bloque-portada fin-pagina">
+    <ul class="tareas-lista" data-idioma="imprescindible">
+      {guiasFondo.map((g, i) => (
+        <li data-idioma="completa"><a class={`placa p${i % 4} tarea-placa`} href={`/guias/${g.slug}/`}>
+          <span class="tarea-nombre">{g.titulo}</span>
+          <span class="tarea-desc">{g.descripcion}</span>
+        </a></li>
+      ))}
+    </ul>
+    <p style="margin-top:28px">¿Buscas qué IA va mejor para algo concreto? Está en <a class="enlace-fuerte" href="/que-ia-uso/">¿Qué IA uso para…?</a></p>
+  </section>
+</Base>

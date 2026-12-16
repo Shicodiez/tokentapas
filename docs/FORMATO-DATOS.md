@@ -461,3 +461,22 @@ Un array con los trucos publicados, del más nuevo al más viejo. Cada truco tie
 
 ## Cómo se publica
 Los agentes hacen commit de `data/` en GitHub → Cloudflare Pages reconstruye la web sola (`npm run build`, carpeta `dist`).
+
+## Guías a fondo (`data/guias-fondo/<slug>.json`, 16 dic 2026)
+Respuesta larga a una pregunta que la gente busca en Google. Sale en `/guias/<slug>/`, en el índice `/guias/`, en el sitemap y en el RSS; si lleva `ia`, también se enlaza desde su ficha. No confundir con `data/guias/` (texto de las 18 tareas). Las 5 primeras las escribió Claude y son el modelo: copiar su forma y su tono.
+
+| Campo | Qué es |
+|---|---|
+| `slug` | Igual que el nombre del archivo. No se cambia una vez publicado |
+| `ia` | Slug de la IA de la que habla, o `null`. Una guía como mucho por IA |
+| `publicado`, `comprobado` | `AAAA-MM-DD`. `comprobado` solo cambia si se han vuelto a mirar las fuentes |
+| `titulo` | La pregunta, como la haría una persona. Es el titular |
+| `titulo_google` | Hasta 65 letras, con las palabras que se buscan |
+| `descripcion` | De 70 a 160 letras |
+| `respuesta` | La respuesta entera en 2-4 frases. Va arriba del todo |
+| `bloques` | En orden. Cada uno: `rotulo`, `titulo`, `oliva` (opcional) y uno o varios de: `parrafos`, `puntos`, `pasos`, `prompts`, `tarjetas` (`t`, `d`), `preguntas` (`p`, `r`) |
+| `bloques[].especial` | Datos que pone el código: `puestos` (los de su `ia`), `tabla-tareas`, `mas-primeras`. Los puestos NUNCA se escriben en el texto: cambian cada día |
+| `fuentes` | `nombre` y `url`. Todo dato de una IA sale de una de ellas, a ser posible su ayuda oficial |
+| `tareas`, `clases`, `trucos` | Slugs para «Sigue por aquí» |
+
+En los textos solo vale `**negrita**` y `[enlace](url)`. Tiene que llevar: un paso a paso, ejemplos para copiar, un bloque «Ojo con esto» y al menos 3 dudas rápidas. Comprobar antes de publicar: `node agentes/pruebas/guias-fondo.mjs` (largo, pago, lugares, muletillas y enlaces internos).
