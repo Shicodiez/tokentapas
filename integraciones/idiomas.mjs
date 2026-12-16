@@ -257,6 +257,7 @@ export default function idiomas() {
         if (fs.existsSync(rss)) {
           const original = fs.readFileSync(rss, 'utf8');
           const leer = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+          fs.writeFileSync(rss, original.replace(/<item>[\s\S]*?<\/item>\n?/g, (item) => (porRuta.get(item.match(/<link>([^<]+)<\/link>/)[1].slice(sitio.length))?.oculta.es ? '' : item))); // fuera las muy cortas
           for (const { idioma, tr, rutas } of listos) {
             if (!rutas.size) continue;
             const texto = (t) => { const s = segmentoSuelto(leer(t)); const v = tr(s.es); return v === null ? null : escaparAttr(montar(s, v, idioma.formato)).replace(/&quot;/g, '"'); };
