@@ -1,236 +1,123 @@
 {
-  "fecha": "2026-12-16T15:02",
+  "fecha": "2026-12-16T15:08",
   "fecha_dia": "2026-12-16",
   "estado": "ok",
-  "resumen": "373 textos revisados y dados por buenos, 19 correcciones; quedan 0 sin sello.",
-  "segundos": 67,
+  "resumen": "3 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 15,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2142,
-      "por_revisar": 34,
-      "sellados": 34,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2142,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Você sabe que a oficina te escreveu com o dia da consulta, mas não acha o e-mail. Escreve @, escolhe o app do seu e-mail e pede: “Busque a última mensagem da oficina e me diga que dia e a que horas eu tenho que ir”. Assi",
-          "ahora": "Você sabe que a oficina te escreveu com o dia da consulta, mas não acha o e-mail. Escreva @, escolha o app do seu e-mail e peça: “Busque a última mensagem da oficina e me diga que dia e a que horas eu tenho que ir”. Assi",
-          "motivo": "mezcla «Você sabe» con «Escreve», «escolhe», «pede»"
-        }
-      ],
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [
         {
-          "es": "Para que no te oiga un momento, toca «Silenciar» (Mute): la charla sigue abierta. Si prefieres ponerla en pausa, toca «Mantener» (Hold).",
-          "ahora": "Para ele não ouvir você por um momento, toque em “Silenciar” (Mute): a conversa continua aberta. Se preferir pausar, toque em “Segurar” (Hold).",
-          "propuesta": "Para ele não ouvir você por um momento, toque em “Silenciar” (Mute): a conversa continua aberta. Se preferir pausar, toque em “Manter” (Hold).",
-          "motivo": "«Segurar» no es el término de la interfaz; el original da «Hold»"
+          "es": "Preparas una mudanza en un proyecto y ChatGPT te hace una lista de tareas que te encaja. Guárdala en las fuentes. Otro día abres un chat nuevo en ese proyecto y pides: «Con la lista de la mudanza, dime qué toca esta semana».",
+          "ahora": "Você está organizando uma mudança num projeto e o ChatGPT faz uma lista de tarefas que serve para você. Guarde essa lista nas fontes. Outro dia, abra um chat novo nesse projeto e peça: “Com a lista da mudança, me diga o que preciso fazer esta semana”.",
+          "propuesta": "Você está organizando uma mudança num projeto e o ChatGPT faz uma lista de tarefas que serve para você. Guarde essa lista nas fontes. Outro dia, abra um chat novo nesse projeto e peça: “Com a lista da mudança, me diga o que toca esta semana”.",
+          "motivo": "«o que preciso fazer» cambia el sujeto: el original pregunta qué toca esta semana, no qué tiene que hacer el usuario"
         }
       ],
       "sin_sello": [],
-      "rechazadas": 9,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Tu as un dossier plein de manuels en PDF et tu finis toujours par chercher la même chose. Tu montes un agent, tu lui donnes ces PDF et tu lui demandes : « Tous les combien faut-il changer le filtre ? ». Et si en plus tu ",
-          "ahora": "Tu as un dossier plein de manuels en PDF et tu finis toujours par chercher la même chose. Tu montes un agent, tu lui donnes ces PDF et tu lui demandes : « Tous les combien de temps faut-il changer le filtre ? ». Et si en",
-          "motivo": "«Tous les combien» no es natural; además «faire les comptes» cambia el sentido de «hacerte cuentas»"
-        }
-      ],
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Su chatgpt.com, premi “Avvia voce” (Start Voice) nella casella dei messaggi; nell’app, l’icona delle onde. Puoi anche interromperlo e silenziare il microfono. Ha un vantaggio su Gemini Live: funziona sul web, senza prend",
-          "ahora": "Su chatgpt.com, premi “Avvia voce” (Start Voice) nella casella dei messaggi; nell’app, l’icona delle onde. Puoi anche interromperla e silenziare il microfono. Ha un vantaggio su Gemini Live: funziona sul web, senza prend",
-          "motivo": "«interromperlo» no concuerda con «voce» (femenino)"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Tidak semua aplikasi melakukan segalanya. Di “Konektor” (Connectors), buka aplikasinya dan kamu akan melihat tindakan apa yang didukung dan mana yang tidak.",
-          "ahora": "Tidak semua aplikasi melakukan segalanya. Di “Konektor” (Connectors), buka aplikasinya dan kamu akan melihat aksi apa yang didukung dan mana yang tidak.",
-          "motivo": "«tindakan» suena literal; mejor «aksi»"
-        },
-        {
-          "antes": "Kamu punya folder penuh manual PDF dan selalu berakhir mencari hal yang sama. Kamu bikin agen, kasih PDF itu, lalu tanya: “Seberapa sering filter harus diganti?”. Kalau kamu juga membiarkannya memakai interpreter kode, d",
-          "ahora": "Kamu punya folder penuh manual PDF dan selalu berakhir mencari hal yang sama. Kamu bikin agen, kasih PDF itu, lalu tanya: “Seberapa sering filter harus diganti?”. Kalau kamu juga membiarkannya memakai interpreter kode, d",
-          "motivo": "«menghitungkan» no es natural; «apa yang dia temukan» suena literal"
-        },
-        {
-          "antes": "OpenAI, rumahnya ChatGPT, punya kit sendiri untuk membuat agen: Agents SDK. Dipasang dengan “pip install openai-agents” dan setiap agen kamu beri nama, instruksi, dan alatnya. Kamu perlu Python {n1} atau lebih tinggi dan",
-          "ahora": "OpenAI, pembuat ChatGPT, punya kit sendiri untuk membuat agen: Agents SDK. Dipasang dengan “pip install openai-agents” dan setiap agen kamu beri nama, instruksi, dan alatnya. Kamu perlu Python {n1} atau lebih tinggi dan ",
-          "motivo": "«rumahnya ChatGPT» es literal; «alatnya» ambigu"
-        },
-        {
-          "antes": "Kalau kamu membagikan layar, semuanya terlihat. Tutup dulu hal yang tidak ingin kamu tunjukkan.",
-          "ahora": "Kalau kamu membagikan layar, seluruh layar terlihat. Tutup dulu hal yang tidak ingin kamu tunjukkan.",
-          "motivo": "«semuanya terlihat» cambia el sentido: se ve entera la pantalla"
-        },
-        {
-          "antes": "Kamu mencatat pengeluaran rumah di sebuah lembar dan ingin melihat ke mana uang bulan ini pergi. Unggah dan tulis: “Buatkan grafik batang dengan total tiap kategori, dari terbesar ke terkecil”. Kamu tidak perlu repot den",
-          "ahora": "Kamu mencatat pengeluaran rumah di sebuah lembar kerja dan ingin melihat ke mana uang bulan ini pergi. Unggah dan tulis: “Buatkan grafik batang dengan total tiap kategori, dari terbesar ke terkecil”. Kamu jadi tidak perl",
-          "motivo": "«Kamu tidak perlu repot» añade matiz; «lembar» ambigu"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "Para que no te oiga un momento, toca «Silenciar» (Mute): la charla sigue abierta. Si prefieres ponerla en pausa, toca «Mantener» (Hold).",
-          "ahora": "Kalau kamu tidak ingin didengar sebentar, ketuk “Bisukan” (Mute): obrolan tetap terbuka. Kalau lebih suka menjedanya, ketuk “Tahan” (Hold).",
-          "propuesta": "Kalau kamu tidak ingin didengar sebentar, ketuk “Bisukan” (Mute): obrolan tetap terbuka. Kalau lebih suka menjeda, ketuk “Tahan” (Hold).",
-          "motivo": "«menjedanya» no es natural para poner en pausa"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 2178,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Klik op chatgpt.com op “Iniciar voz” (Start Voice) in het berichtvak; in de app op het golfjes-icoon. Je kunt hem ook onderbreken en je microfoon dempen. Het heeft een voordeel ten opzichte van Gemini Live: het werkt op ",
-          "ahora": "Klik op chatgpt.com op “Spraak starten” (Start Voice) in het berichtvak; in de app op het golfjes-icoon. Je kunt hem ook onderbreken en je microfoon dempen. Het heeft een voordeel ten opzichte van Gemini Live: het werkt ",
-          "motivo": "«Iniciar voz» sin traducir; «op de web» incorrecto"
-        },
-        {
-          "antes": "Hier heten ze “Proyectos” en staan ze in het menu links (of op claude.ai/projects). Je maakt er een, uploadt je documenten en zet er instructies bij. Chats in hetzelfde project geven geen informatie aan elkaar door: wat ",
-          "ahora": "Hier heten ze “Projecten” en staan ze in het menu links (of op claude.ai/projects). Je maakt er een, uploadt je documenten en zet er instructies bij. Chats in hetzelfde project geven geen informatie aan elkaar door: wat ",
-          "motivo": "«Proyectos» sin traducir"
-        }
-      ],
+      "en_uso": 2179,
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Dostajesz maila w języku, którego nie znasz, a trzeba odpowiedzieć dziś. Wklej tekst do demo, wybierz język i przeczytaj go po swojemu. Potem zrób to samo w drugą stronę ze swoją odpowiedzią.",
-          "ahora": "Dostajesz maila w języku, którego nie znasz, a trzeba odpowiedzieć dziś. Wklej tekst do demo, wybierz język i przeczytaj go w swoim języku. Potem zrób to samo w drugą stronę ze swoją odpowiedzią.",
-          "motivo": "«po swojemu» significa 'a su manera', no 'en tu idioma'"
-        },
-        {
-          "antes": "Planujesz przeprowadzkę w projekcie i ChatGPT robi ci listę zadań, która ci pasuje. Zapisujesz ją w źródłach. Innego dnia otwierasz nowy czat w tym projekcie i prosisz: „Z listą przeprowadzki powiedz mi, co wypada w tym ",
-          "ahora": "Planujesz przeprowadzkę w projekcie i ChatGPT robi ci listę zadań, która ci pasuje. Zapisujesz ją w źródłach. Innego dnia otwierasz nowy czat w tym projekcie i prosisz: „Z listą przeprowadzki powiedz mi, co trzeba zrobić",
-          "motivo": "«co wypada» significa «qué conviene», no «qué toca»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 6,
-      "ejemplos": [
-        {
-          "antes": "Poate greși sau lua un mail vechi: verifică datul în mesajul original.",
-          "ahora": "Poate greși sau lua un mail vechi: verifică data în mesajul original.",
-          "motivo": "«datul» no existe; es «datul» mal dicho, debe ser «dato»"
-        },
-        {
-          "antes": "ChatGPT are o pagină doar pentru traducere: chatgpt.com/translate. Merge pentru text, voce și poze și lucrează cu peste {n1} de limbi. În chatul normal îi poți cere și tonul: „Tradu-l în engleză, amabil dar formal”. <1>V",
-          "ahora": "ChatGPT are o pagină doar pentru traducere: chatgpt.com/translate. Merge pentru text, voce și poze și lucrează cu peste {n1} de limbi. În chatul normal îi poți cere și tonul: „Tradu-l în engleză, amabil dar formal”. <1>V",
-          "motivo": "«Vezi-o» no concuerda con «site-ul»; además «peste 40 de limbi» está bien, pero el enlace debe ser «Vezi pe site-ul oficial»"
-        },
-        {
-          "antes": "Și cu alt AI?",
-          "ahora": "Și cu altă AI?",
-          "motivo": "«AI» es femenino: «altă AI»"
-        },
-        {
-          "antes": "În caietele Gemini se salvează chat-ul întreg, nu un răspuns răzleț. Pe web, deschide meniul, intră în „Buscar chats” (Search chats), apasă „More” lângă chat și alege „Add to notebook”. <1>Vezi pe site-ul lor oficial</1>",
-          "ahora": "În caietele Gemini se salvează chat-ul întreg, nu un răspuns răzleț. Pe web, deschide meniul, intră în „Căutare chat-uri” (Search chats), apasă „Mai mult” (More) lângă chat și alege „Adaugă în caiet” (Add to notebook). <",
-          "motivo": "quedan nombres de botones en español"
-        },
-        {
-          "antes": "Mâine ai un interviu și vrei să exersezi cu voce tare. Deschide Live și spune-i: „Fă pe intervievatorul, întreabă-mă una câte una și spune-mi la final ce pot îmbunătăți”. Dacă se lungesc, îl întrerupi și continui.",
-          "ahora": "Mâine ai un interviu și vrei să exersezi cu voce tare. Deschide Live și spune-i: „Fă pe intervievatorul, întreabă-mă una câte una și spune-mi la final ce pot îmbunătăți”. Dacă se lungește, îl întrerupi și continui.",
-          "motivo": "«se lungesc» no concuerda con el entrevistador"
-        },
-        {
-          "antes": "Încă se întâmplă puțin câte puțin: poate că la tine încă nu apare.",
-          "ahora": "Încă se lansează puțin câte puțin: poate că la tine încă nu apare.",
-          "motivo": "«se întâmplă» cambia el sentido de «está llegando»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
@@ -238,33 +125,20 @@
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2179,
-      "por_revisar": 34,
-      "sellados": 34,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Första gången du använder kodtolkaren är det bara att vänta: Docker-containern ska förberedas, och det beror på din uppkoppling.",
-          "ahora": "Första gången du använder kodtolkaren får du vänta: Docker-containern ska förberedas, och det beror på din uppkoppling.",
-          "motivo": "«är det bara att vänta» cambia el sentido: toca esperar, no es solo esperar"
-        }
-      ],
-      "propuestas": [
-        {
-          "es": "Para que no te oiga un momento, toca «Silenciar» (Mute): la charla sigue abierta. Si prefieres ponerla en pausa, toca «Mantener» (Hold).",
-          "ahora": "Vill du inte att Gemini hör dig en stund trycker du på ”Stäng av ljudet” (Mute): samtalet är fortfarande öppet. Vill du hellre pausa det trycker du på ”Håll” (Hold).",
-          "propuesta": "Vill du inte att den hör dig en stund trycker du på ”Stäng av ljudet” (Mute): samtalet är fortfarande öppet. Vill du hellre pausa det trycker du på ”Håll” (Hold).",
-          "motivo": "añade «Gemini», que no está en el original"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 58,
-    "entrada": 85291,
-    "salida": 7038
+    "llamadas": 3,
+    "entrada": 2609,
+    "salida": 122
   },
-  "gasto_dolares": 0.017,
+  "gasto_dolares": 0,
   "avisos": []
 }
