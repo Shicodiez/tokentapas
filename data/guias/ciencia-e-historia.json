@@ -2,9 +2,9 @@
   "tarea": "ciencia-e-historia",
   "titulo": "¿Qué IA uso para ciencia, historia y explicaciones?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-09",
-  "generado": "2026-12-15",
-  "firma": "bca2e763ab2bcf5e",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "6a0ad1fe95aa486f",
   "fuente_ranking": "lmarena",
   "aviso": null,
   "resumen": "En ciencia, historia y explicaciones, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1 de preguntas de expertos. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 3 de preguntas de expertos y Qwen con Qwen3.8-Max, en el puesto 11 de ciencia y sociedad. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
@@ -14,7 +14,7 @@
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1580.5,
+      "nota": 1568.4,
       "categoria": "text:expert"
     },
     {
@@ -22,7 +22,7 @@
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (High)",
       "posicion": 3,
-      "nota": 1558.21,
+      "nota": 1562.85,
       "categoria": "text:expert"
     },
     {
@@ -30,23 +30,23 @@
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
       "posicion": 11,
-      "nota": 1514.19,
+      "nota": 1515.84,
       "categoria": "text:industry_life_and_physical_and_social_science"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Sol (xHigh)",
-      "posicion": 18,
-      "nota": 1515.9,
-      "categoria": "text:expert"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
+      "posicion": 18,
+      "nota": 1516.19,
+      "categoria": "text:expert"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-5.6 Sol (xHigh)",
       "posicion": 20,
-      "nota": 1515.09,
+      "nota": 1515.73,
       "categoria": "text:expert"
     }
   ],
@@ -72,19 +72,19 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1,05 millones de tokens"
-    ],
     "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de 1,05 millones de tokens"
     ]
   },
   "fuentes": [
@@ -92,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {

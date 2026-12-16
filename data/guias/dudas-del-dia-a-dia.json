@@ -2,52 +2,52 @@
   "tarea": "dudas-del-dia-a-dia",
   "titulo": "¿Qué IA uso para dudas del día a día?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-09",
-  "generado": "2026-12-14",
-  "firma": "22bab6ceb0e93106",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "b0a85bb1e368fcf8",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para dudas del día a día, lo que mejor funciona ahora es Gemini con Gemini 4 Carbon (High), en el puesto 1 de charlar de todo. Le siguen Claude con Claude Opus 5 (Max), en el puesto 1 de escribir en español y Qwen con Qwen3.8-Max, en el puesto 11 de escribir en español. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para dudas del día a día, lo que mejor funciona ahora es Gemini con Gemini 4 Carbon (High), en el puesto 1 de escribir en español. Le siguen ChatGPT con GPT-6.3 Astra (Max), en el puesto 1 de charlar de todo y Claude con Claude Opus 5 (Max), en el puesto 2 de escribir en español. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1538.87,
+      "nota": 1553.05,
+      "categoria": "text:spanish"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1545.99,
       "categoria": "text:overall"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Opus 5 (Max)",
-      "posicion": 1,
-      "nota": 1521.94,
+      "posicion": 2,
+      "nota": 1523.64,
       "categoria": "text:spanish"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 11,
-      "nota": 1492.61,
+      "posicion": 10,
+      "nota": 1496.95,
       "categoria": "text:spanish"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 15,
-      "nota": 1484.37,
+      "posicion": 16,
+      "nota": 1486.8,
       "categoria": "text:spanish"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.5 (High)",
-      "posicion": 34,
-      "nota": 1470.98,
-      "categoria": "text:overall"
     }
   ],
   "que_sabe_hacer": {
@@ -57,6 +57,13 @@
       "Entiende audio",
       "Entiende vídeo",
       "Razona paso a paso"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
     ],
     "claude": [
       "Entiende imágenes",
@@ -85,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

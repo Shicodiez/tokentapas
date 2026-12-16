@@ -2,51 +2,51 @@
   "tarea": "mates-y-deberes",
   "titulo": "¿Qué IA uso para estudiar y hacer deberes de mates?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-09",
-  "generado": "2026-12-15",
-  "firma": "d7bc47723cca98a3",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "cbf7e4bbb743c5e8",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para estudiar y hacer deberes de mates, lo que mejor funciona ahora es Gemini con Gemini 4 Argon (High), en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 14. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para estudiar y hacer deberes de mates, lo que mejor funciona ahora es Gemini con Gemini 4 Argon (High), en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 4 y Qwen con Qwen3.8-Max, en el puesto 16. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Argon (High)",
       "posicion": 1,
-      "nota": 1544.55,
+      "nota": 1540.22,
       "categoria": "text:math"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Fable 5.1 (Max)",
-      "posicion": 3,
-      "nota": 1533.81,
+      "posicion": 4,
+      "nota": 1532.05,
       "categoria": "text:math"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 14,
-      "nota": 1505.51,
+      "posicion": 16,
+      "nota": 1505.54,
       "categoria": "text:math"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 20,
-      "nota": 1494.94,
+      "posicion": 21,
+      "nota": 1497.43,
       "categoria": "text:math"
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-5.4 (High)",
-      "posicion": 26,
-      "nota": 1487.49,
+      "posicion": 25,
+      "nota": 1487.91,
       "categoria": "text:math"
     }
   ],
@@ -78,6 +78,13 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
     ]
   },
   "fuentes": [
@@ -85,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {

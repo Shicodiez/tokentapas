@@ -2,27 +2,27 @@
   "tarea": "papeles-y-tramites",
   "titulo": "¿Qué IA uso para entender papeles y trámites?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-09",
-  "generado": "2026-12-14",
-  "firma": "b7b4a877e414a012",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "e8d7a023dea68522",
   "fuente_ranking": "lmarena",
   "aviso": "No sustituye a un abogado. Para decisiones legales, consulta a un profesional.",
-  "resumen": "En entender papeles y trámites, Gemini con Gemini 4 Argon (High) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5 (Max), en el puesto 4 y Qwen con Qwen3.8-Max, en el puesto 14. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En entender papeles y trámites, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5 (Max), en el puesto 5 y Qwen con Qwen3.8-Max, en el puesto 14. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 4 Argon (High)",
+      "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1543.39,
+      "nota": 1555.74,
       "categoria": "text:industry_legal_and_government"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Opus 5 (Max)",
-      "posicion": 4,
-      "nota": 1527.1,
+      "posicion": 5,
+      "nota": 1527.05,
       "categoria": "text:industry_legal_and_government"
     },
     {
@@ -30,15 +30,15 @@
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
       "posicion": 14,
-      "nota": 1502,
+      "nota": 1503.44,
       "categoria": "text:industry_legal_and_government"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 18,
-      "nota": 1496.47,
+      "posicion": 19,
+      "nota": 1493.08,
       "categoria": "text:industry_legal_and_government"
     },
     {
@@ -46,7 +46,7 @@
       "nombre": "ChatGPT",
       "modelo": "GPT-5.5 (High)",
       "posicion": 20,
-      "nota": 1492.23,
+      "nota": 1491.85,
       "categoria": "text:industry_legal_and_government"
     }
   ],
@@ -78,6 +78,13 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
     ]
   },
   "fuentes": [
@@ -85,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

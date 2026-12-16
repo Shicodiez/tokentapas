@@ -2,9 +2,9 @@
   "tarea": "crear-web-o-app",
   "titulo": "¿Qué IA uso para crear una web o app sin saber programar?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-14",
-  "generado": "2026-12-14",
-  "firma": "1f1bcaea6af04688",
+  "actualizado": "2026-12-16",
+  "generado": "2026-12-16",
+  "firma": "5955e37d50583b31",
   "fuente_ranking": "lmarena",
   "aviso": null,
   "resumen": "En crear una web o app sin saber programar, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5.5 (Max), en el puesto 2 y Gemini con Gemini 4 Carbon (High), en el puesto 7. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
@@ -14,7 +14,7 @@
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
       "posicion": 1,
-      "nota": 1951.28,
+      "nota": 1948.99,
       "categoria": "webdev:overall"
     },
     {
@@ -22,7 +22,7 @@
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (Max)",
       "posicion": 2,
-      "nota": 1817.67,
+      "nota": 1817.56,
       "categoria": "webdev:overall"
     },
     {
@@ -30,7 +30,7 @@
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 7,
-      "nota": 1759.15,
+      "nota": 1758.36,
       "categoria": "webdev:overall"
     },
     {
@@ -38,15 +38,15 @@
       "nombre": "Qwen",
       "modelo": "Qwen4-Max (xHigh)",
       "posicion": 12,
-      "nota": 1740.84,
+      "nota": 1739.18,
       "categoria": "webdev:overall"
     },
     {
-      "slug": "kimi",
-      "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 22,
-      "nota": 1682.33,
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "modelo": "DeepSeek-V4.1-Flash-20261214 (Max)",
+      "posicion": 17,
+      "nota": 1709.62,
       "categoria": "webdev:overall"
     }
   ],
@@ -79,12 +79,10 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "kimi": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende vídeo",
+    "deepseek": [
       "Razona paso a paso",
-      "Usa herramientas"
+      "Usa herramientas",
+      "Memoria de 1,05 millones de tokens"
     ]
   },
   "fuentes": [
@@ -92,7 +90,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-13",
+      "fecha_datos": "2026-12-15",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
