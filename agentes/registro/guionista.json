@@ -1,50 +1,42 @@
 {
   "agente": "guionista",
   "version": 1,
-  "fecha": "2026-12-16T18:10:34.498Z",
+  "fecha": "2026-12-16T18:11:44.702Z",
   "fecha_dia": "2026-12-16",
   "modo": "forzado",
   "estado": "ok",
-  "resumen": "No se ha publicado ninguna guía: copia una secuencia de 14 palabras del dossier («con tus archivos o en un espacio en la nube en el navegador no»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra.",
+  "resumen": "Guía publicada: «¿Qué es Mistral Vibe y para qué sirve?» (707 palabras).",
   "intentos": [
     {
       "slug": "que-es-mistral-vibe",
       "intento": 1,
       "ok": false,
       "errores": [
-        "646 palabras (mínimo 650)",
-        "faltan 4 palabras (tiene 646, mínimo 650): no devuelvas el mismo texto. AÑADE dos preguntas nuevas con respuestas de 30 palabras y un párrafo nuevo de 40-50 palabras, con datos del dossier que aún no salgan en la guía."
+        "596 palabras (mínimo 650)",
+        "faltan 54 palabras (tiene 596, mínimo 650): no devuelvas el mismo texto. AÑADE dos preguntas nuevas con respuestas de 30 palabras y un párrafo nuevo de 40-50 palabras, con datos del dossier que aún no salgan en la guía."
       ]
     },
     {
       "slug": "que-es-mistral-vibe",
       "intento": 2,
-      "ok": false,
-      "errores": [
-        "copia una secuencia de 14 palabras del dossier («para mac y windows desde noviembre de 2026 trae los modos work y code»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra."
-      ]
-    },
-    {
-      "slug": "que-es-mistral-vibe",
-      "intento": 3,
-      "ok": false,
-      "errores": [
-        "copia una secuencia de 14 palabras del dossier («con tus archivos o en un espacio en la nube en el navegador no»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra."
-      ]
-    },
-    {
-      "slug": "que-es-mistral-vibe",
-      "intento": 4,
-      "ok": false,
-      "errores": [
-        "copia una secuencia de 14 palabras del dossier («con tus archivos o en un espacio en la nube en el navegador no»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra."
-      ]
+      "ok": true,
+      "palabras": 707,
+      "parecido": {
+        "nombre": "guía que-es-qwen",
+        "ratio": 0.07092198581560284
+      }
     }
   ],
   "descartados": [],
-  "publicada": null,
-  "avisos": [
-    "No se ha publicado la guía de «¿Qué es Mistral Vibe y para qué sirve?»: copia una secuencia de 14 palabras del dossier («con tus archivos o en un espacio en la nube en el navegador no»): reescribe por completo la frase que la contiene con otras palabras y otro orden, no cambies solo una palabra."
-  ],
-  "duracion_seg": 37
+  "publicada": {
+    "slug": "que-es-mistral-vibe",
+    "titulo": "¿Qué es Mistral Vibe y para qué sirve?",
+    "palabras": 707,
+    "parecido": {
+      "nombre": "guía que-es-qwen",
+      "ratio": 0.07092198581560284
+    }
+  },
+  "avisos": [],
+  "duracion_seg": 31
 }
