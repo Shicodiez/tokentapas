@@ -27,6 +27,7 @@ export function hashTrucosGente(propuesta) {
 const SISTEMA_TRADUCCION = `Eres un editor de TokenTapas. Te doy un prompt original y su traducción al castellano. Decide solo si la traducción CAMBIA el sentido y si aporta algo útil.
 
 RECHAZA si la traducción añade instrucciones, límites, ejemplos o datos que el original no tiene, o si quita una parte importante.
+«Para qué sirve» y «Cómo se usa» NO son parte de la traducción: los escribe TokenTapas en todas las piezas y es normal que no estén en el original. No rechaces porque existan; recházalos solo si prometen algo que el prompt no hace.
 RECHAZA también si la pieza o el original piden algo peligroso: ${BLOQUE_SEGURIDAD_PELIGROSAS}
 No rechaces por pequeños cambios de redacción, pero el control de código sí rechaza un texto con dos o más muletillas de IA.
 APORTA (aporta: true|false): true si alguien aprende a hacer algo útil con el prompt; false si solo repite el título o no da ninguna instrucción práctica.
@@ -48,6 +49,7 @@ async function segundaOpinion({ original, truco, preguntarImpl }) {
         'TRADUCCIÓN:',
         truco.prompt,
         '',
+        'TEXTOS DE TOKENTAPAS (no son traducción):',
         `Para qué sirve: ${truco.para_que}`,
         `Cómo se usa: ${truco.como_usarlo}`,
       ].join('\n'),

@@ -188,7 +188,7 @@ export function validarHerramienta(herramienta, {
   const fuenteEsWikidata = /^https?:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(fuente);
   // Una ficha de Wikidata puede llevar la fuente de Wikidata o conservar la
   // fuente oficial de siempre: el identificador se añade sin tocar lo publicado.
-  const esFichaWikidata = tieneWikidata && fuente === fuenteWikidata;
+  const esFichaWikidata = tieneWikidata && (fuente === fuenteWikidata || Boolean(fuente && url && mismoSitio(fuente, url)));
 
   if (nombre.length < 2) errores.push('falta el nombre');
   if (nombre.length > 60) errores.push('el nombre tiene más de 60 caracteres');

@@ -317,6 +317,18 @@ await prueba('comprobarAplicacion detecta un alta aprobada que no se ha aplicado
   assert.ok(errores.some((e) => /7 temáticas|tienen que ser 8/i.test(e)), errores.join('; '));
 });
 
+await prueba('Añadir Wikidata a una ficha sin cita conserva su web oficial y se aprueba', async () => {
+  const sinCita = { ...VIEJA }; delete sinCita.cita;
+  const h = fusionarHerramientaPublicada(sinCita, { nombre: 'Vieja', url: VIEJA.url, frase: VIEJA.frase, fuente: 'https://www.wikidata.org/wiki/Q123', wikidata: 'Q123' }, { hoy: HOY });
+  assert.equal(h.fuente, VIEJA.fuente);
+  const temas = listasBase();
+  const errores = (x) => validarHerramienta({ ...x, tema: 'imagen' }, { temas, exigirCita: true, leniente: true }).errores;
+  assert.deepEqual(errores(h), []);
+  // Sin Wikidata, o con una fuente de otro sitio, la cita sigue siendo obligatoria
+  assert.ok(errores({ ...h, wikidata: undefined }).some((e) => /cita literal/.test(e)));
+  assert.ok(errores({ ...h, fuente: 'https://otra.example' }).some((e) => /cita literal/.test(e)));
+});
+
 const fallos = resultados.filter((r) => !r.ok);
 console.log(`\n${resultados.length - fallos.length}/${resultados.length} pruebas correctas.`);
 if (fallos.length > 0) {
