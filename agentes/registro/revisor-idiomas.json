@@ -1,27 +1,26 @@
 {
-  "fecha": "2026-12-17T06:30",
+  "fecha": "2026-12-17T14:04",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "363 textos revisados y dados por buenos, 19 correcciones; quedan 0 sin sello.",
-  "segundos": 54,
+  "resumen": "12 textos revisados y dados por buenos, 1 correcciones; quedan 0 sin sello.",
+  "segundos": 23,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2549,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 2549,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -31,38 +30,21 @@
     "fr": {
       "nombre": "Français",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "<1>Idee für dich:</1> Bitte deine KI, dir zu erklären, wie man Puzzle-Level mit Filterregeln erzeugt, und schlag ihr drei Regeln vor, um langweilige auszusortieren.",
-          "ahora": "<1>Idee für dich:</1> Bitte deine KI, dir zu erklären, wie man Puzzle-Level mit Filterregeln erzeugt, und lass sie dir drei Regeln vorschlagen, um langweilige auszusortieren.",
-          "motivo": "«schlag ihr» cambia el sentido: el original pide que la IA proponga las reglas"
-        },
-        {
-          "antes": "Übersetzt beim Hovern oder Markieren von Text auf Websites, PDFs, YouTube mit doppelten Untertiteln und OCR in Bildern.",
-          "ahora": "Übersetzt beim Darüberfahren mit der Maus oder Markieren von Text auf Websites, PDFs, YouTube mit doppelten Untertiteln und OCR in Bildern.",
-          "motivo": "«Hovern» es anglicismo innecesario"
-        },
-        {
-          "antes": "Die Gemini-Neuigkeiten im Marketing kommen zu den Bildbearbeitungsfunktionen hinzu, die Gemini bereits bietet, wie die von <1>Nano Banana {n1}</1>. Um Grafiken aus Daten zu erstellen, kannst du den Trick <2>Gemini um ein",
-          "ahora": "Die Gemini-Neuigkeiten im Marketing kommen zu den Bildbearbeitungsfunktionen hinzu, die Gemini bereits bietet, wie die von <1>Nano Banana {n1}</1>. Um Grafiken aus Daten zu erstellen, kannst du den Trick anwenden, <2>Gem",
-          "motivo": "«Diagramm» no es «gráfico»; y «Trick … nutzen» suena torpe"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
@@ -70,151 +52,70 @@
     "it": {
       "nombre": "Italiano",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 8,
-      "ejemplos": [
-        {
-          "antes": "Panduan ini memakai tiga-tiga sebagai contoh; kamu harus menyesuaikannya kalau ingin memakai alat lain.",
-          "ahora": "Panduan ini memakai tic-tac-toe sebagai contoh; kamu harus menyesuaikannya kalau ingin memakai alat lain.",
-          "motivo": "«tiga-tiga» no existe; es «tic-tac-toe»"
-        },
-        {
-          "antes": "Google telah memperkenalkan kabar baru bulan Desember untuk platform marketingnya, dengan alat Gemini dan Commerce Media Suite baru untuk meningkatkan performa kampanye.",
-          "ahora": "Google telah memperkenalkan kabar terbaru bulan Desember untuk platform marketingnya, dengan alat Gemini dan Commerce Media Suite baru untuk meningkatkan performa kampanye.",
-          "motivo": "«kabar baru» no es «novedades»; suena raro"
-        },
-        {
-          "antes": "Google telah merilis kabar baru untuk platform marketingnya. Di antaranya ada alat baru berbasis Gemini dan Commerce Media Suite. Tujuannya agar kampanye berjalan lebih baik.",
-          "ahora": "Google telah merilis kabar terbaru untuk platform marketingnya. Di antaranya ada alat baru berbasis Gemini dan Commerce Media Suite. Tujuannya agar kampanye berjalan lebih baik.",
-          "motivo": "«kabar baru» no es «novedades»"
-        },
-        {
-          "antes": "Platform marketing Google mendapat paket kabar baru bulan ini. Perusahaan itu telah memperkenalkan Commerce Media Suite, sekumpulan alat yang dirancang untuk mengelola kampanye commerce. Mereka juga menambahkan fitur ber",
-          "ahora": "Platform marketing Google mendapat paket kabar terbaru bulan ini. Perusahaan itu telah memperkenalkan Commerce Media Suite, sekumpulan alat yang dirancang untuk mengelola kampanye perdagangan. Mereka juga menambahkan fit",
-          "motivo": "«kabar baru» no es «novedades»; «commerce» en inglés"
-        },
-        {
-          "antes": "Kabar baru ini bertujuan meningkatkan performa kampanye. Sumbernya menyebut bahwa alat Gemini membantu mengoptimalkan pekerjaan harian pengiklan. Commerce Media Suite berfokus pada e-commerce dan iklan yang terkait denga",
-          "ahora": "Kabar terbaru ini bertujuan meningkatkan performa kampanye. Sumbernya menyebut bahwa alat Gemini membantu mengoptimalkan pekerjaan harian pengiklan. Commerce Media Suite berfokus pada e-commerce dan iklan yang terkait de",
-          "motivo": "«kabar baru» no es «novedades»"
-        },
-        {
-          "antes": "Pengumuman ini bagian dari pembaruan bulanan platform. Google biasanya merilis kabar baru seperti ini di akhir setiap tahun. Kali ini, fokusnya pada AI yang diterapkan untuk periklanan.",
-          "ahora": "Pengumuman ini bagian dari pembaruan bulanan platform. Google biasanya merilis kabar terbaru seperti ini di akhir setiap tahun. Kali ini, fokusnya pada AI yang diterapkan untuk periklanan.",
-          "motivo": "«kabar baru» no es «novedades»"
-        },
-        {
-          "antes": "Ini ditujukan untuk profesional marketing dan periklanan yang memakai platform Google. Jika kamu mengelola kampanye atau bekerja dengan e-commerce, kabar baru ini bisa menarik untukmu. Untuk pemula, platform ini bisa ter",
-          "ahora": "Ini ditujukan untuk profesional marketing dan periklanan yang memakai platform Google. Jika kamu mengelola kampanye atau bekerja dengan e-commerce, kabar terbaru ini bisa menarik untukmu. Untuk pemula, platform ini bisa ",
-          "motivo": "«kabar baru» no es «novedades»"
-        },
-        {
-          "antes": "Kabar baru Gemini di marketing melengkapi fitur pengeditan gambar yang sudah ditawarkan Gemini, seperti <1>Nano Banana {n1}</1>. Untuk membuat grafik dari data, kamu bisa memakai trik <2>meminta Gemini membuat grafik dar",
-          "ahora": "Kabar terbaru Gemini di marketing melengkapi fitur pengeditan gambar yang sudah ditawarkan Gemini, seperti <1>Nano Banana {n1}</1>. Untuk membuat grafik dari data, kamu bisa memakai trik <2>meminta Gemini membuat grafik ",
-          "motivo": "«Kabar baru» no es «novedades»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Google’ın pazarlama platformu bu ay bir yenilik paketi alıyor. Şirket, ticaret kampanyalarını yönetmek için düşünülmüş bir araç seti olan Commerce Media Suite’i sundu. Ayrıca yapay zekâsı Gemini’a dayalı işlevler de ekle",
-          "ahora": "Google’ın pazarlama platformu bu ay bir yenilik paketi alıyor. Şirket, ticaret kampanyalarını yönetmek için düşünülmüş bir araç seti olan Commerce Media Suite’i sundu. Ayrıca yapay zekâsı Gemini’ye dayalı işlevler de ekl",
-          "motivo": "«Gemini’a» mal; Gemini’ye olmalı"
-        },
-        {
-          "antes": "Pazarlamadaki Gemini yenilikleri, Gemini’ın zaten sunduğu görsel düzenleme işlevlerine ekleniyor; örneğin <1>Nano Banana {n1}</1> gibi. Verilerden grafik oluşturmak için <2>Gemini’dan elektronik tablondan grafik isteme</",
-          "ahora": "Pazarlamadaki Gemini yenilikleri, Gemini’nin zaten sunduğu görsel düzenleme işlevlerine ekleniyor; örneğin <1>Nano Banana {n1}</1> gibi. Verilerden grafik oluşturmak için <2>Gemini’dan elektronik tablondan grafik isteme<",
-          "motivo": "«Gemini’ın» yanlış; «Gemini’nin» olmalı"
-        },
-        {
-          "antes": "Örnek olarak üç taş oyunuyla kendi MCP sunucunu nasıl kuracağını anlatan custom-mcp-server.md dosyasını oku.",
-          "ahora": "Örnek olarak üç taş oyununu kullanan, kendi MCP sunucunu nasıl kuracağını anlatan custom-mcp-server.md dosyasını oku.",
-          "motivo": "«üç taş oyunuyla» suena a literal; mejor «üç taş örneğiyle»."
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Het marketingplatform van Google krijgt deze maand een pakket nieuwtjes. Het bedrijf heeft de Commerce Media Suite gepresenteerd, een set tools om handelscampagnes te beheren. Ook zijn er functies op basis van Gemini toe",
-          "ahora": "Het marketingplatform van Google krijgt deze maand een pakket nieuwtjes. Het bedrijf heeft de Commerce Media Suite gepresenteerd, een set tools om handelscampagnes te beheren. Ook zijn er functies op basis van Gemini toe",
-          "motivo": "«hun AI» ambiguo; el original dice «su inteligencia artificial» (de Google)"
-        },
-        {
-          "antes": "De Gemini-nieuwtjes in marketing komen bovenop de functies voor beeldbewerking die Gemini al biedt, zoals die van <1>Nano Banana {n1}</1>. Om grafieken op basis van data te maken, kun je de truc gebruiken om <2>Gemini ee",
-          "ahora": "De Gemini-nieuwtjes in marketing komen bovenop de functies voor beeldbewerking die Gemini al biedt, zoals die van <1>Nano Banana {n1}</1>. Om grafieken op basis van data te maken, kun je de truc gebruiken om <2>Gemini ee",
-          "motivo": "«hun editor» ambiguo; el original dice «su editor» (de Gemini)"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 2573,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 3,
+      "en_uso": 2586,
+      "por_revisar": 12,
+      "sellados": 12,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Puzzle, w których układasz lustra, dzielniki i portale, żeby doprowadzić każdy laser do celu i zdobyć wszystkie gwiazdki.",
-          "ahora": "Puzzle, w którym układasz lustra, dzielniki i portale, żeby doprowadzić każdy laser do celu i zdobyć wszystkie gwiazdki.",
-          "motivo": "«Puzzle, w których»: número y género no concuerdan"
-        },
-        {
-          "antes": "Teraz możesz używać narzędzi Gemini w platformie marketingowej do zadań związanych z kampaniami. Na przykład, jeśli zarządzasz reklamami, możesz oprzeć się na tych funkcjach, żeby zoptymalizować pracę. Commerce Media Sui",
-          "ahora": "Teraz możesz używać narzędzi Gemini na platformie marketingowej do zadań związanych z kampaniami. Na przykład, jeśli zarządzasz reklamami, możesz oprzeć się na tych funkcjach, żeby zoptymalizować pracę. Commerce Media Su",
-          "motivo": "«w platformie»: suena a calco; mejor «na platformie»"
-        },
-        {
-          "antes": "Nowości Gemini w marketingu dochodzą do funkcji edycji obrazów, które Gemini już oferuje, takich jak <1>Nano Banana {n1}</1>. Do tworzenia wykresów z danych możesz użyć triku <2>poproś Gemini o wykres z twojego arkusza</",
-          "ahora": "Nowości Gemini w marketingu dołączają do funkcji edycji obrazów, które Gemini już oferuje, takich jak <1>Nano Banana {n1}</1>. Do tworzenia wykresów z danych możesz użyć triku <2>poproś Gemini o wykres z twojego arkusza<",
-          "motivo": "«dochodzą do»: calco; «trik» en singular y «edytować zdjęcie» poco natural"
+          "antes": "Dla sklepów, warsztatów, salonów fryzjerskich i każdego, kto pracuje na własny rachunek i nie ma nikogo, kto prowadzi mu social media. Jeśli już montujesz wideo, to Ci nie wystarczy.",
+          "ahora": "Dla sklepów, warsztatów, salonów fryzjerskich i każdego, kto pracuje na własny rachunek i nie ma nikogo, kto prowadzi mu social media. Jeśli już montujesz wideo, to będzie dla ciebie za mało.",
+          "motivo": "«Ci» con mayúscula y frase poco natural"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
+      "rechazadas": 2,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -224,21 +125,20 @@
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2586,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 43,
-    "entrada": 64157,
-    "salida": 4980
+    "llamadas": 3,
+    "entrada": 3883,
+    "salida": 460
   },
-  "gasto_dolares": 0.013,
+  "gasto_dolares": 0.001,
   "avisos": []
 }
