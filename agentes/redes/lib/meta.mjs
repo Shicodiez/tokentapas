@@ -15,7 +15,9 @@ export async function llamar({ pedir, red, base, token }, camino, { params = {},
   if (!r.ok || d.error) {
     const que = camino.split('/').pop().replace(/^\d+$/, 'consulta');
     const motivo = [d.error?.message, d.error?.error_user_msg].filter(Boolean).join(' ').replaceAll(token, '***');
-    throw new Error(`${red}, ${que}: ${r.status} ${motivo}`.trim());
+    const e = new Error(`${red}, ${que}: ${r.status} ${motivo}`.trim());
+    e.codigo = d.error?.code;
+    throw e;
   }
   return d;
 }
@@ -51,4 +53,17 @@ export async function publicarContenedor(sesion, camino) {
   const { id } = await llamar(sesion, camino, { cuerpo: { creation_id: sesion.contenedor } });
   const d = await llamar(sesion, id, { params: { fields: 'permalink' } }).catch(() => ({}));
   return { id, enlace: d.permalink ?? `${sesion.red} (publicado, sin enlace)`, repetido: false };
+}
+
+// Meta contesta 10 o 200-299 cuando la clave no tiene ese permiso.
+export const sinPermiso = (e) => e.codigo === 10 || (e.codigo >= 200 && e.codigo <= 299);
+
+// Las estadísticas vienen como [{ name, values: [{ value }] }] o [{ name, total_value: { value } }]. Lo que no venga queda sin saber (null), nunca a cero.
+export async function estadisticas(sesion, id, nombres) {
+  const { data = [] } = await llamar(sesion, `${id}/insights`, { params: { metric: nombres.join(',') } });
+  return Object.fromEntries(nombres.map((n) => {
+    const m = data.find((x) => x.name === n);
+    const v = m?.values?.[0]?.value ?? m?.total_value?.value;
+    return [n, Number.isFinite(v) ? v : null];
+  }));
 }

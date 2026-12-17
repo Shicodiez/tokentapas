@@ -132,3 +132,17 @@ export async function publicar(sesion, { video, textos, idioma = 'es' }, opcione
   const aviso = v.status?.privacyStatus === 'public' ? null : `YouTube lo ha dejado como «${v.status?.privacyStatus}», no público`;
   return { id: v.id, enlace: enlacePublico(v.id), repetido: false, aviso };
 }
+
+// Cómo van los vídeos: visitas, «me gusta» y comentarios (permiso youtube.readonly, el que ya hay).
+export async function medir(contexto, ids) {
+  const sesion = await entrar(contexto);
+  const numero = (s) => (s === undefined ? null : Number(s));
+  const salida = { seguidores: null, videos: {}, fallos: [] };
+  for (let i = 0; i < ids.length; i += 50) {
+    const { items = [] } = await leer(sesion, 'videos', { part: 'statistics', id: ids.slice(i, i + 50).join(',') });
+    for (const { id, statistics: s = {} } of items) salida.videos[id] = { vistas: numero(s.viewCount), gusta: numero(s.likeCount), comentarios: numero(s.commentCount) };
+  }
+  const { items = [] } = await leer(sesion, 'channels', { part: 'statistics', id: CANAL });
+  salida.seguidores = numero(items[0]?.statistics?.subscriberCount);
+  return salida;
+}

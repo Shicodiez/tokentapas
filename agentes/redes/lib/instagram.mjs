@@ -3,7 +3,7 @@
 // Permisos: instagram_basic e instagram_content_publish. Cuenta propia: no hace falta la revisión de Meta.
 // https://developers.facebook.com/documentation/instagram-platform/content-publishing
 
-import { llamar, leerClave, esperarContenedor, yaPublicado, publicarContenedor } from './meta.mjs';
+import { llamar, leerClave, esperarContenedor, yaPublicado, publicarContenedor, estadisticas, sinPermiso } from './meta.mjs';
 
 export const USUARIO = 'tokentapas';
 const BASE = 'https://graph.facebook.com/v27.0';
@@ -48,4 +48,26 @@ export async function preparar(sesion, { archivo, textos }, opciones) {
 
 export async function publicar(sesion) {
   return sesion.previo ?? publicarContenedor(sesion, `${sesion.id}/media_publish`);
+}
+
+// Cómo van los vídeos. Los «me gusta» y comentarios salen con instagram_basic; las visitas piden instagram_manage_insights.
+// https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights
+export async function medir(contexto, ids) {
+  const sesion = await entrar(contexto);
+  const { followers_count: seguidores = null } = await llamar(sesion, sesion.id, { params: { fields: 'followers_count' } });
+  const salida = { seguidores, videos: {}, fallos: [] };
+  for (const id of ids) {
+    try {
+      const d = await llamar(sesion, id, { params: { fields: 'like_count,comments_count' } });
+      const v = { gusta: d.like_count ?? null, comentarios: d.comments_count ?? null };
+      salida.videos[id] = v;
+      if (salida.falta_permiso) continue;
+      const e = await estadisticas(sesion, id, ['views', 'reach', 'saved', 'shares', 'ig_reels_avg_watch_time']);
+      Object.assign(v, { vistas: e.views, personas: e.reach, guardados: e.saved, compartidos: e.shares, segundos: e.ig_reels_avg_watch_time === null ? null : e.ig_reels_avg_watch_time / 1000 });
+    } catch (e) {
+      if (sinPermiso(e)) salida.falta_permiso = 'instagram_manage_insights';
+      else salida.fallos.push(e.message);
+    }
+  }
+  return salida;
 }

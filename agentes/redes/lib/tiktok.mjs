@@ -150,3 +150,27 @@ export async function publicar(sesion, { textos, portada }, { espera = 5000, int
     aviso: p.status === 'sent' ? null : 'Buffer aún no confirma que haya salido; mirar el perfil',
   };
 }
+
+// Cómo van los vídeos, según lo que TikTok le cuenta a Buffer. Buffer lo mira una vez al día y lo deja fijo a los 30 días.
+// Lo que TikTok no dice llega como 0; por eso, sin visitas apuntadas no se da nada por sabido.
+// https://developers.buffer.com/guides/post-metrics.html
+export async function medir(contexto, ids) {
+  const sesion = await entrar(contexto);
+  const salida = { seguidores: null, videos: {}, fallos: [] };
+  let posts;
+  try {
+    ({ posts } = await consultar(sesion, 'leer las estadísticas', `query($i: PostsInput!) {
+      posts(input: $i, first: 50) { edges { node { id metricsUpdatedAt metrics { type value } } } }
+    }`, { i: { organizationId: sesion.organizacion, filter: { channelIds: [sesion.canal.id], status: ['sent'] }, sort: [{ field: 'createdAt', direction: 'desc' }] } }));
+  } catch (e) {
+    if (/insightsRead|scope|permission|forbidden|not authorized/i.test(e.message)) return { ...salida, falta_permiso: 'insightsRead' };
+    throw e;
+  }
+  for (const { node } of posts?.edges ?? []) {
+    if (!ids.includes(node.id) || !node.metricsUpdatedAt || !node.metrics?.length) continue;
+    const de = (t) => node.metrics.find((m) => m.type === t)?.value ?? null;
+    if (!de('views')) continue;
+    salida.videos[node.id] = { vistas: de('views'), gusta: de('reactions') ?? de('likes'), comentarios: de('comments'), compartidos: de('shares'), segundos: de('averageTimeWatched') || null, leido: node.metricsUpdatedAt };
+  }
+  return salida;
+}

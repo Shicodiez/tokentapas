@@ -2,7 +2,7 @@
 // Permisos: threads_basic y threads_content_publish. Cuenta propia como «Threads Tester»: no hace falta la revisión de Meta.
 // https://developers.facebook.com/documentation/threads/posts
 
-import { llamar, leerClave, esperarContenedor, yaPublicado, publicarContenedor } from './meta.mjs';
+import { llamar, leerClave, esperarContenedor, yaPublicado, publicarContenedor, estadisticas, sinPermiso } from './meta.mjs';
 
 export const USUARIO = 'tokentapas';
 const BASE = 'https://graph.threads.com/v1.0';
@@ -53,4 +53,26 @@ export async function preparar(sesion, { archivo, alt, textos }, opciones) {
 
 export async function publicar(sesion) {
   return sesion.previo ?? publicarContenedor(sesion, `${sesion.id}/threads_publish`);
+}
+
+// Cómo van los vídeos. En Threads todo pide el permiso threads_manage_insights, hasta los «me gusta».
+// https://developers.facebook.com/documentation/threads/insights
+export async function medir(contexto, ids) {
+  const sesion = await entrar(contexto);
+  const salida = { seguidores: null, videos: {}, fallos: [] };
+  for (const id of ids) {
+    try {
+      const e = await estadisticas(sesion, id, ['views', 'likes', 'replies', 'reposts', 'quotes', 'shares']);
+      const pasados = [e.reposts, e.quotes, e.shares].filter((n) => n !== null);
+      salida.videos[id] = { vistas: e.views, gusta: e.likes, comentarios: e.replies, compartidos: pasados.length ? pasados.reduce((a, b) => a + b, 0) : null };
+    } catch (e) {
+      if (sinPermiso(e)) return { ...salida, falta_permiso: 'threads_manage_insights' };
+      salida.fallos.push(e.message);
+    }
+  }
+  try {
+    const { data = [] } = await llamar(sesion, `${sesion.id}/threads_insights`, { params: { metric: 'followers_count' } });
+    salida.seguidores = data[0]?.total_value?.value ?? null;
+  } catch { /* los seguidores son un extra */ }
+  return salida;
 }

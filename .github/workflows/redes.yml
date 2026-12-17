@@ -1,8 +1,12 @@
 name: Redes
 
 # Publica cuando cambia agentes/redes/orden.json, a mano, o cuando hay un vídeo con el «Vale» de Sergio:
-# al pulsarlo en La cocina (control/decisiones.json) y cada día al acabar la Cadena. Sale uno al día (agentes/redes/cola.mjs).
+# al pulsarlo en La cocina (control/decisiones.json), al acabar la Cadena y a las horas de agentes/redes/horario.json.
+# Sale uno al día (agentes/redes/cola.mjs). GitHub se salta o retrasa algunas pasadas con horario: por eso hay varias.
 on:
+  schedule:
+    - cron: "4,19,49 7,8,13,14,19,20 * * *"
+    - cron: "19 9,10,15,16,21 * * *"
   workflow_run:
     workflows: ["Cadena"]
     types: [completed]

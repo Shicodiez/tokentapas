@@ -1,10 +1,11 @@
 // La cola de los vídeos con el «Vale» de Sergio, que se da en La cocina (control/decisiones.json, tipo "video").
 // Sale UNO al día, el que lleve más tiempo con su Vale. Si uno se quedó a medias en alguna red, se termina antes.
+// La hora cambia cada día (agentes/redes/horario.json) para saber cuál funciona mejor. Si ya ha pasado, sale en cuanto se mire.
 //   node agentes/redes/cola.mjs   -> si toca, aprueba el vídeo en videos.json, deja la orden y escribe publicar=si en GITHUB_OUTPUT
 import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { existe, leerJson, escribirJson, hoyMadrid, sumarDias } from '../comun/util.mjs';
+import { diasEntre, existe, leerJson, escribirJson, fechaHoraMadrid, sumarDias } from '../comun/util.mjs';
 
 // Última palabra de Sergio sobre cada vídeo: Map(id -> { orden: 'vale' | 'no', fecha, mensaje, puesto })
 export function decisionesVideos(decisiones) {
@@ -17,7 +18,15 @@ export function decisionesVideos(decisiones) {
   return m;
 }
 
-export function siguiente({ videos, decisiones, registro, activas, hoy }) {
+// Las horas van rotando, una por día: así cada hora pasa por todos los días de la semana.
+export function horaDe(horario, dia) {
+  const horas = horario?.horas ?? [];
+  if (!horas.length) return '00:00';
+  const n = diasEntre(horario.desde, dia) ?? 0;
+  return horas[((n % horas.length) + horas.length) % horas.length];
+}
+
+export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '23:59', horario = null }) {
   const dichas = decisionesVideos(decisiones); const publicados = registro?.publicados ?? [];
   const en = (id) => publicados.filter((p) => p.video === id);
   const faltan = (id) => activas.filter((r) => !en(id).some((p) => p.red === r));
@@ -28,14 +37,17 @@ export function siguiente({ videos, decisiones, registro, activas, hoy }) {
   const nuevo = conVale.find((v) => !en(v.id).length);
   if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
   if (publicados.some((p) => p.fecha.startsWith(hoy))) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
+  const toca = horaDe(horario, hoy);
+  if (hora < toca) return { video: null, motivo: `«${nuevo.id}» sale hoy a partir de las ${toca}.` };
   return { video: nuevo.id, motivo: `Sale «${nuevo.id}».` };
 }
 
-export async function cola({ raiz, hoy = hoyMadrid() }) {
+export async function cola({ raiz, ahora = fechaHoraMadrid() }) {
+  const [hoy, hora] = ahora.split('T');
   const ruta = (r) => path.join(raiz, r);
   if (await existe(ruta('agentes/PARADA'))) return { video: null, motivo: 'Freno echado.' };
   const videos = await leerJson(ruta('agentes/redes/videos.json'), []);
-  const s = siguiente({ videos, hoy, decisiones: await leerJson(ruta('control/decisiones.json'), []), registro: await leerJson(ruta('agentes/registro/redes.json'), {}), activas: await leerJson(ruta('agentes/redes/activas.json'), []) });
+  const s = siguiente({ videos, hoy, hora, horario: await leerJson(ruta('agentes/redes/horario.json'), null), decisiones: await leerJson(ruta('control/decisiones.json'), []), registro: await leerJson(ruta('agentes/registro/redes.json'), {}), activas: await leerJson(ruta('agentes/redes/activas.json'), []) });
   if (s.video) {
     await escribirJson(ruta('agentes/redes/videos.json'), videos.map((v) => (v.id === s.video ? { ...v, aprobado: true } : v)));
     await escribirJson(ruta('agentes/redes/orden.json'), { accion: 'publicar', video: s.video });

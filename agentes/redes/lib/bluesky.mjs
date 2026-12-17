@@ -160,3 +160,21 @@ export async function publicar(sesion, { video, id, textos, alt, ancho, alto, id
   });
   return { id: r.uri, enlace: enlacePublico(r.uri), repetido: false };
 }
+
+// Cómo van los vídeos. Es información pública: no hace falta clave. Bluesky no cuenta las visitas.
+export async function medir({ pedir = fetch }, ids) {
+  const PUBLICO = 'https://public.api.bsky.app';
+  const salida = { seguidores: null, videos: {}, fallos: [] };
+  for (let i = 0; i < ids.length; i += 25) {
+    const url = new URL('/xrpc/app.bsky.feed.getPosts', PUBLICO);
+    for (const u of ids.slice(i, i + 25)) url.searchParams.append('uris', u);
+    const r = await pedir(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(60000) });
+    if (!r.ok) throw new Error(`Bluesky, leer los vídeos: ${r.status}`);
+    for (const p of (await r.json()).posts ?? []) {
+      salida.videos[p.uri] = { vistas: null, gusta: p.likeCount ?? null, comentarios: p.replyCount ?? null, compartidos: (p.repostCount ?? 0) + (p.quoteCount ?? 0) };
+    }
+  }
+  const perfil = await llamar(pedir, PUBLICO, 'app.bsky.actor.getProfile', { params: { actor: USUARIO } });
+  salida.seguidores = perfil.followersCount ?? null;
+  return salida;
+}

@@ -440,6 +440,16 @@ async function main() {
     }
     const redes = await leerJson(path.join(DIR_REGISTRO, 'redes.json'), null);
     if (redes?.estado === 'error') avisos.push(aviso('urgente', `El último vídeo no ha salido en todas las redes: ${redes.resumen}`, 'redes', 'fallo'));
+    // El medidor de las redes (agentes/redes/medir.mjs) corre cuatro veces al día.
+    const medidas = await leerJson(path.join(DIR_REGISTRO, 'redes-medidas.json'), null);
+    if (medidas?.fecha && (diasEntre(medidas.fecha.slice(0, 10), hoy) ?? 9) > 2) {
+      avisos.push(aviso('ojo', `Nadie mide los vídeos de las redes desde el ${medidas.fecha.slice(0, 10)}.`, 'redes', 'medir'));
+    }
+    for (const [red, r] of Object.entries(medidas?.redes ?? {})) {
+      if (r.fallo && (!r.bien || (diasEntre(r.bien.slice(0, 10), hoy) ?? 9) > 2)) {
+        avisos.push(aviso('ojo', `No se puede leer cómo van los vídeos en ${red}: ${r.fallo}`, 'redes', `medir-${red}`));
+      }
+    }
   }
 
   // Traductor (15 dic 2026): lo publicado tiene que salir en todos los idiomas.

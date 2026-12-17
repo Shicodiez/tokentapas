@@ -1,0 +1,59 @@
+name: Redes, medir
+
+# Cuatro veces al día lee visitas, «me gusta» y comentarios de los vídeos publicados y rehace el análisis de La cocina. Solo lee.
+on:
+  schedule:
+    - cron: "41 2,8,14,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - agentes/redes/medir.mjs
+      - agentes/redes/analisis.mjs
+      - .github/workflows/redes-medir.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redes-medir
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Medir
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node agentes/redes/medir.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+      - name: Guardar lo medido
+        if: always()
+        run: |
+          git config user.name "Redes TokenTapas"
+          git config user.email "redes@tokentapas.com"
+          for f in agentes/registro/redes-medidas.json control/redes.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then
+            echo "No hay nada nuevo que guardar."
+          else
+            git commit -m "[CF-Pages-Skip] Redes: medidas del $(date -u +'%F %H:%M')"
+            for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep $((i*3)); done; exit 1
+          fi
