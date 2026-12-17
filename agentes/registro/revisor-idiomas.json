@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-17T19:03",
+  "fecha": "2026-12-17T19:04",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "455 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 40,
+  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 11,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2910,
-      "por_revisar": 25,
-      "sellados": 25,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -19,863 +19,119 @@
     "pt": {
       "nombre": "Português",
       "en_uso": 2910,
-      "por_revisar": 56,
-      "sellados": 56,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Dime con qué puedo sustituir lo que me falte.",
-          "ahora": "Me diga com o que posso substituir o que estiver faltando.",
-          "propuesta": "Me diz com o que posso substituir o que estiver faltando.",
-          "motivo": "mezcla de trato: «Me diga» (usted) en vez de «Me diga»→«Me diz» (você)"
-        },
-        {
-          "es": "qué tienes que hacer, cuánto tiempo tienes y qué se te hace más difícil",
-          "ahora": "o que você tem que fazer, quanto tempo tem e o que acha mais difícil",
-          "propuesta": "o que você tem que fazer, quanto tempo tem e o que se torna mais difícil para você",
-          "motivo": "«acha mais difícil» cambia el sentido: es «se te hace más difícil», no «lo que opinas»"
-        },
-        {
-          "es": "qué se ve, dónde está y qué ambiente tiene",
-          "ahora": "o que aparece, onde está e que clima tem",
-          "propuesta": "o que aparece, onde está e que ambiente tem",
-          "motivo": "«clima» no es «ambiente» en este contexto"
-        },
-        {
-          "es": "Si no lo encuentras, dímelo. No te lo inventes.",
-          "ahora": "Se não encontrar, me diga. Não invente.",
-          "propuesta": "Se não encontrar, me diz. Não invente.",
-          "motivo": "mezcla de trato: «me diga» (usted) en vez de «me diz» (você)"
-        },
-        {
-          "es": "Dime qué no tienes claro y qué debería preguntarle a un profesional.",
-          "ahora": "Me diga o que você não tem claro e o que eu deveria perguntar a um profissional.",
-          "propuesta": "Me diz o que você não tem claro e o que eu deveria perguntar a um profissional.",
-          "motivo": "mezcla de trato: «Me diga» (usted) en vez de «Me diz» (você)"
-        },
-        {
-          "es": "Di qué quieres hacer. Te digo qué IA va mejor hoy y te doy el texto para pedírselo.",
-          "ahora": "Diga o que você quer fazer. Eu te digo qual IA está melhor hoje e te dou o texto para pedir.",
-          "propuesta": "Diga o que você quer fazer. Eu digo qual IA está melhor hoje e dou o texto para pedir a ela.",
-          "motivo": "Mezcla usted («Diga») y tú («te digo», «te dou»); además «pedir» sin objeto suena incompleto"
-        },
-        {
-          "es": "Cuéntamelo con tus palabras",
-          "ahora": "Me conte com suas palavras",
-          "propuesta": "Me conta com suas palavras",
-          "motivo": "Mezcla usted («Me conte») con el resto en tú"
-        },
-        {
-          "es": "Escríbelo entero, con un principio que enganche y un final que no se vea venir.",
-          "ahora": "Escreva inteiro, com um começo que prenda e um final que ninguém espera.",
-          "propuesta": "Escreva o texto inteiro, com um começo que prenda e um final que ninguém espera.",
-          "motivo": "«Escreva inteiro» suena literal; falta «o texto»"
-        },
-        {
-          "es": "Al final, propónme dos cambios posibles para darle otro aire.",
-          "ahora": "No final, me proponha duas mudanças possíveis para dar outra cara.",
-          "propuesta": "No final, me propõe duas mudanças possíveis para dar outra cara.",
-          "motivo": "Mezcla usted («me proponha») con el resto en tú"
-        },
-        {
-          "es": "De cada una, dime lo mejor, lo peor y para quién es.",
-          "ahora": "De cada uma, me diga o ponto forte, o ponto fraco e para quem é.",
-          "propuesta": "De cada uma, me diz o ponto forte, o ponto fraco e para quem é.",
-          "motivo": "Mezcla usted («me diga») con el resto en tú"
-        },
-        {
-          "es": "Debajo, explícame las frases que no tengan una traducción exacta.",
-          "ahora": "Abaixo, me explique as frases que não têm uma tradução exata.",
-          "propuesta": "Abaixo, me explica as frases que não têm uma tradução exata.",
-          "motivo": "Mezcla usted («me explique») con el resto en tú"
-        },
-        {
-          "es": "Señala lo que me puede perjudicar o me suene raro, y di en qué apartado está.",
-          "ahora": "Aponte o que pode me prejudicar ou o que parece estranho, e diga em qual seção está.",
-          "propuesta": "Aponta o que pode me prejudicar ou o que parece estranho, e diz em qual seção está.",
-          "motivo": "Mezcla usted («Aponte», «diga») con el resto en tú"
-        },
-        {
-          "es": "Explícame qué significa, sin alarmarme y sin quitarle importancia.",
-          "ahora": "Me explique o que significa, sem me alarmar e sem minimizar.",
-          "propuesta": "Me explica o que significa, sem me alarmar e sem minimizar.",
-          "motivo": "Mezcla usted («Me explique») con el resto en tú"
-        },
-        {
-          "es": "Dime qué señales son para ir al médico cuanto antes.",
-          "ahora": "Me diga quais sinais indicam que devo ir ao médico o quanto antes.",
-          "propuesta": "Me diz quais sinais indicam que devo ir ao médico o quanto antes.",
-          "motivo": "Mezcla usted («Me diga») con el resto en tú"
-        },
-        {
-          "es": "Dame una receta fácil con eso, sin ingredientes raros.",
-          "ahora": "Me dê uma receita fácil com isso, sem ingredientes difíceis de achar.",
-          "propuesta": "Me dá uma receita fácil com isso, sem ingredientes difíceis de achar.",
-          "motivo": "Mezcla usted («Me dê») con el resto en tú"
-        },
-        {
-          "es": "Primero las cantidades y luego los pasos numerados, con sus tiempos.",
-          "ahora": "Primeiro as quantidades e depois os passos numerados, com o tempo de cada um.",
-          "propuesta": "Primeiro as quantidades e depois os passos numerados, com os tempos de cada um.",
-          "motivo": "«con sus tiempos» (plural) se cambia por singular"
-        },
-        {
-          "es": "Avísame de los alérgenos y de en qué paso se suele fallar.",
-          "ahora": "Me avise sobre os alérgenos e em qual passo costuma dar errado.",
-          "propuesta": "Me avisa sobre os alérgenos e em qual passo costuma dar errado.",
-          "motivo": "mezcla usted («avise») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "Deja ratos libres y pon una alternativa por si llueve.",
-          "ahora": "Deixe horários livres e uma alternativa para o caso de chover.",
-          "propuesta": "Deixe horários livres e ponha uma alternativa para o caso de chover.",
-          "motivo": "falta el verbo «pon»"
-        },
-        {
-          "es": "Dime qué hay que reservar antes y qué suele llenarse.",
-          "ahora": "Me diga o que precisa ser reservado antes e o que costuma lotar.",
-          "propuesta": "Me diz o que precisa ser reservado antes e o que costuma lotar.",
-          "motivo": "mezcla usted («diga») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "Busca en internet los horarios y pon el enlace para que los compruebe.",
-          "ahora": "Procure os horários na internet e coloque o link para eu conferir.",
-          "propuesta": "Me procura os horários na internet e coloca o link para eu conferir.",
-          "motivo": "mezcla usted («Procure», «coloque») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "Pon primero lo urgente y di qué puedo dejar para otro día.",
-          "ahora": "Coloque primeiro o urgente e diga o que posso deixar para outro dia.",
-          "propuesta": "Me coloca primeiro o urgente e diz o que posso deixar para outro dia.",
-          "motivo": "mezcla usted («Coloque», «diga») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "Acaba con lo primero que puedo hacer en los próximos diez minutos.",
-          "ahora": "Termine com a primeira coisa que posso fazer nos próximos dez minutos.",
-          "propuesta": "Me termina com a primeira coisa que posso fazer nos próximos dez minutos.",
-          "motivo": "mezcla usted («Termine») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "qué te apetece y qué te ha gustado antes",
-          "ahora": "o que você está com vontade de ver ou ouvir e do que gostou antes",
-          "propuesta": "o que você está com vontade e do que gostou antes",
-          "motivo": "añade «ver ou ouvir», que no está en el original"
-        },
-        {
-          "es": "Recomiéndame cinco cosas, y que no sean las que salen en todas las listas.",
-          "ahora": "Me recomende cinco coisas, e que não sejam as que aparecem em todas as listas.",
-          "propuesta": "Me recomenda cinco coisas, e que não sejam as que aparecem em todas as listas.",
-          "motivo": "mezcla usted («recomende») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "De cada una, dime en una frase por qué me va a gustar. Sin destripar nada.",
-          "ahora": "De cada uma, me diga em uma frase por que eu vou gostar. Sem dar spoiler.",
-          "propuesta": "De cada uma, me diz em uma frase por que eu vou gostar. Sem dar spoiler.",
-          "motivo": "mezcla usted («diga») con tú («Me»); el original es tuteo"
-        },
-        {
-          "es": "Di cuál es la más segura y cuál la más arriesgada.",
-          "ahora": "Diga qual é a mais segura e qual é a mais arriscada.",
-          "propuesta": "Diz qual é a mais segura e qual é a mais arriscada.",
-          "motivo": "el original es tuteo; «Diga» es usted"
-        },
-        {
-          "es": "Recomienda solo cosas que existan de verdad.",
-          "ahora": "Recomende só coisas que existam de verdade.",
-          "propuesta": "Recomenda só coisas que existam de verdade.",
-          "motivo": "el original es tuteo; «Recomende» es usted"
-        },
-        {
-          "es": "Evita lo típico y aprovecha los detalles que te he contado.",
-          "ahora": "Evite o óbvio e aproveite os detalhes que eu te contei.",
-          "propuesta": "Evita o óbvio e aproveita os detalhes que eu te contei.",
-          "motivo": "mezcla usted («Evite») con tú («te contei»); el original es tuteo"
-        },
-        {
-          "es": "Di con cuál te quedarías tú y por qué.",
-          "ahora": "Diga com qual você ficaria e por quê.",
-          "propuesta": "Diz com qual você ficaria e por quê.",
-          "motivo": "mezcla usted («Diga») con tú («você»); el original es tuteo"
-        },
-        {
-          "es": "Si hay varias maneras de hacerlo, dime cuál elegirías y por qué.",
-          "ahora": "Se houver várias maneiras de fazer, me diga qual você escolheria e por quê.",
-          "propuesta": "Se houver várias maneiras de fazer, me diz qual você escolheria e por quê.",
-          "motivo": "mezcla usted («diga») con tú («você»); el original es tuteo"
-        },
-        {
-          "es": "Si no estás seguro de algo, dilo. No te lo inventes.",
-          "ahora": "Se não tiver certeza de algo, diga. Não invente.",
-          "propuesta": "Se não tiver certeza de algo, diz. Não inventa.",
-          "motivo": "mezcla usted («diga», «invente») con tú («tiver»); el original es tuteo"
-        },
-        {
-          "es": "¿Quieres aprender a escribirlos tú? Está en <1>La escuela</1>. Y si prefieres una para todo, haz <2>el test del camarero</2>.",
-          "ahora": "Quer aprender a escrever os seus? Está em <1>A escola</1>. E se preferir uma para tudo, faça <2>o teste do garçom</2>.",
-          "propuesta": "Quer aprender a escrever os seus? Está em <1>A escola</1>. E se preferir uma para tudo, faz <2>o teste do garçom</2>.",
-          "motivo": "mezcla usted («faça») con tú («Quer», «preferir»); el original es tuteo"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2947,
-      "por_revisar": 49,
-      "sellados": 49,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Pregunta en la barra. ¿Qué vas a querer?",
-          "ahora": "Demande au comptoir. Qu’est-ce que je te sers ?",
-          "propuesta": "Demande au comptoir. Qu’est-ce que tu veux ?",
-          "motivo": "«Qu’est-ce que je te sers ?» añade una pregunta que no está en el original"
-        },
-        {
-          "es": "qué buscas y de qué fechas",
-          "ahora": "ce que tu cherches et de quelle période",
-          "propuesta": "ce que tu cherches et pour quelles dates",
-          "motivo": "«de quelle période» no concuerda con «fechas» (plural)"
-        },
-        {
-          "es": "Cuando escriba «fin», hazme una lista con mis fallos y las palabras nuevas.",
-          "ahora": "Quand j’écrirai « fin », fais-moi une liste de mes fautes et des nouveaux mots.",
-          "propuesta": "Quand j’écrirai « fin », fais-moi une liste de mes fautes et de nouveaux mots.",
-          "motivo": "«des nouveaux mots» suena raro; mejor «de nouveaux mots»"
-        },
-        {
-          "es": "Señala lo que me puede perjudicar o me suene raro, y di en qué apartado está.",
-          "ahora": "Signale ce qui peut me nuire ou ce qui semble bizarre, et dis dans quelle partie ça se trouve.",
-          "propuesta": "Signale ce qui peut me nuire ou ce qui me paraît bizarre, et dis dans quelle partie ça se trouve.",
-          "motivo": "«semble bizarre» es literal; en francés se dice «paraît bizarre»"
-        },
-        {
-          "es": "Avísame de los alérgenos y de en qué paso se suele fallar.",
-          "ahora": "Préviens-moi pour les allergènes et dis-moi à quelle étape on se trompe souvent.",
-          "propuesta": "Préviens-moi des allergènes et dis-moi à quelle étape on se trompe souvent.",
-          "motivo": "«Préviens-moi pour» es literal; se dice «Préviens-moi des»"
-        },
-        {
-          "es": "Que parezca una fotografía real, con luz natural.",
-          "ahora": "Ça doit ressembler à une vraie photo, avec une lumière naturelle.",
-          "propuesta": "Que ça ressemble à une vraie photo, avec une lumière naturelle.",
-          "motivo": "«Ça doit ressembler» cambia el imperativo del original"
-        },
-        {
-          "es": "También van bien: <1/>",
-          "ahora": "Ça marche bien aussi avec : <1/>",
-          "propuesta": "Ça marche aussi très bien : <1/>",
-          "motivo": "«Ça marche bien aussi avec» cambia el sentido; el original dice que también van bien esas opciones"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2947,
-      "por_revisar": 47,
-      "sellados": 47,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Acaba con lo primero que puedo hacer en los próximos diez minutos.",
-          "ahora": "Schließ mit dem ab, was ich in den nächsten zehn Minuten als Erstes tun kann.",
-          "propuesta": "Fang mit dem an, was ich in den nächsten zehn Minuten als Erstes tun kann.",
-          "motivo": "«Acaba con» no significa «empieza por»; el original pide empezar por lo primero"
-        },
-        {
-          "es": "Hazte el tuyo en la barra",
-          "ahora": "Stell dir deinen eigenen Text an der Theke zusammen",
-          "propuesta": "Stell dir deinen eigenen an der Theke zusammen",
-          "motivo": "«Text» añade un dato que no está en el original"
-        },
-        {
-          "es": "Esto no es para una IA. Habla ahora con alguien de confianza o llama a emergencias. No tienes que pasarlo en soledad.",
-          "ahora": "Das ist nichts für eine KI. Sprich jetzt mit jemandem, dem du vertraust, oder ruf den Notruf an. Du musst da nicht allein durch.",
-          "propuesta": "Das ist nichts für eine KI. Sprich jetzt mit jemandem, dem du vertraust, oder wähl den Notruf. Du musst da nicht allein durch.",
-          "motivo": "«Notruf anrufen» es redundante; se dice «den Notruf wählen» o «die Notrufnummer anrufen»"
-        },
-        {
-          "es": "Primero, hazme un esquema con lo que no puede faltar.",
-          "ahora": "Mach mir zuerst eine Übersicht mit dem, was ich auf jeden Fall wissen muss.",
-          "propuesta": "Mach mir zuerst ein Gerüst mit dem, was ich auf jeden Fall wissen muss.",
-          "motivo": "«Übersicht» cambia el sentido de «esquema» (estructura/guion)"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 2947,
-      "por_revisar": 33,
-      "sellados": 33,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Pregunta en la barra. ¿Qué vas a querer?",
-          "ahora": "Chiedi al bancone. Cosa ti porto?",
-          "propuesta": "Chiedi al bancone. Cosa vuoi fare?",
-          "motivo": "«Cosa ti porto?» añade una pregunta que no está en el original"
-        },
-        {
-          "es": "Marchando",
-          "ahora": "Arriva subito",
-          "propuesta": "In arrivo",
-          "motivo": "«Arriva subito» no es lo que se dice al sacar una tapa"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2947,
-      "por_revisar": 27,
-      "sellados": 27,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Si no lo encuentras, dímelo. No te lo inventes.",
-          "ahora": "Kalau tidak ketemu, bilang saja. Jangan mengarang.",
-          "propuesta": "Kalau tidak menemukannya, bilang saja. Jangan mengarang.",
-          "motivo": "«ketemu» es coloquial; mejor «menemukannya»"
-        },
-        {
-          "es": "Dime qué no tienes claro y qué debería preguntarle a un profesional.",
-          "ahora": "Bilang apa yang belum jelas buatmu dan apa yang sebaiknya aku tanyakan ke profesional.",
-          "propuesta": "Bilang kepadaku apa yang belum jelas buatmu dan apa yang sebaiknya aku tanyakan ke profesional.",
-          "motivo": "«Bilang» sin objeto suena incompleto; falta «kepadaku»"
-        },
-        {
-          "es": "No lo he pillado del todo. ¿A cuál de estas se parece más?",
-          "ahora": "Aku belum menangkap maksudmu. Yang mana yang paling mirip?",
-          "propuesta": "Kamu belum menangkap maksudku. Yang mana yang paling mirip?",
-          "motivo": "«Aku» mezcla el trato; debe ser «kamu»"
-        },
-        {
-          "es": "Usa detalles concretos de lo que te he contado, nada de frases de tarjeta.",
-          "ahora": "Pakai detail konkret dari yang sudah aku ceritakan, bukan kalimat kartu ucapan.",
-          "propuesta": "Pakai detail konkret dari yang sudah kamu ceritakan, bukan kalimat kartu ucapan.",
-          "motivo": "«Aku» mezcla el trato; debe ser «kamu»"
-        },
-        {
-          "es": "Señala lo que me puede perjudicar o me suene raro, y di en qué apartado está.",
-          "ahora": "Tunjukkan hal yang bisa merugikanku atau terdengar aneh, dan sebutkan ada di bagian mana.",
-          "propuesta": "Tunjukkan hal yang bisa merugikanmu atau terdengar aneh, dan sebutkan ada di bagian mana.",
-          "motivo": "«Aku» mezcla el trato; debe ser «kamu»"
-        },
-        {
-          "es": "Dime qué señales son para ir al médico cuanto antes.",
-          "ahora": "Sebutkan tanda-tanda yang berarti aku harus segera ke dokter.",
-          "propuesta": "Sebutkan tanda-tanda yang berarti kamu harus segera ke dokter.",
-          "motivo": "«Aku» mezcla el trato; debe ser «kamu»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2947,
-      "por_revisar": 48,
-      "sellados": 48,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Pregunta en la barra. ¿Qué vas a querer?",
-          "ahora": "Bara sor. Ne alırsın?",
-          "propuesta": "Bara sor. Ne isteyeceksin?",
-          "motivo": "«Ne alırsın?» no traduce «¿Qué vas a querer?»"
-        },
-        {
-          "es": "Di qué quieres hacer. Te digo qué IA va mejor hoy y te doy el texto para pedírselo.",
-          "ahora": "Ne yapmak istediğini söyle. Bugün hangi yapay zekânın daha iyi olduğunu söyleyeyim, ona yazacağın metni de vereyim.",
-          "propuesta": "Ne yapmak istediğini söyle. Bugün hangi yapay zekânın daha uygun olduğunu söyleyeyim, ona yazacağın metni de vereyim.",
-          "motivo": "«daha iyi olduğunu» cambia el sentido: es la que va mejor, no la mejor"
-        },
-        {
-          "es": "Después de cada respuesta, dime qué ha estado bien y cómo la mejorarías.",
-          "ahora": "Her cevaptan sonra neyin iyi olduğunu ve nasıl geliştirebileceğimi söyle.",
-          "propuesta": "Her cevaptan sonra neyin iyi olduğunu ve onu nasıl geliştirebileceğini söyle.",
-          "motivo": "«nasıl geliştirebileceğimi»: el original dice «cómo la mejorarías» (tú)"
-        },
-        {
-          "es": "Primero, hazme un esquema con lo que no puede faltar.",
-          "ahora": "Önce mutlaka bilmem gerekenlerle bir özet çıkar.",
-          "propuesta": "Önce eksik olmaması gerekenlerle bir taslak çıkar.",
-          "motivo": "«mutlaka bilmem gerekenlerle» no traduce «lo que no puede faltar»"
-        },
-        {
-          "es": "qué tiene que hacer el programa, en qué lenguaje y qué falla",
-          "ahora": "program ne yapmalı, hangi dilde ve ne çalışmıyor",
-          "propuesta": "program ne yapmalı, hangi dilde ve ne hata veriyor",
-          "motivo": "«ne çalışmıyor»: el original dice «qué falla»"
-        },
-        {
-          "es": "entre qué dudas y para qué lo quieres",
-          "ahora": "hangi seçenekler arasında kaldın ve ne için istiyorsun",
-          "propuesta": "neyde kararsız kaldın ve ne için istiyorsun",
-          "motivo": "«hangi seçenekler arasında kaldın» añade «seçenekler»; el original dice «entre qué dudas»"
-        },
-        {
-          "es": "Debajo, explícame las frases que no tengan una traducción exacta.",
-          "ahora": "Altına, tam karşılığı olmayan ifadeleri açıkla.",
-          "propuesta": "Aşağıda, tam karşılığı olmayan ifadeleri açıkla.",
-          "motivo": "«Altına» no funciona como adverbio; suena literal"
-        },
-        {
-          "es": "Cuando escriba «fin», hazme una lista con mis fallos y las palabras nuevas.",
-          "ahora": "“bitti” yazdığımda, bana hatalarımın ve yeni kelimelerin listesini çıkar.",
-          "propuesta": "“bitti” yazdığımda bana hatalarımın ve yeni kelimelerin listesini çıkar.",
-          "motivo": "«hatalarımın ve yeni kelimelerin listesini»: falta «bana» y suena literal"
-        },
-        {
-          "es": "Propón primero el índice y, debajo, desarrolla cada parte.",
-          "ahora": "Önce içindekileri öner, altında da her bölümü geliştir.",
-          "propuesta": "Önce içindekileri öner, altına da her bölümü geliştir.",
-          "motivo": "«altında da» suena literal; mejor «altına»"
-        },
-        {
-          "es": "Empieza por la conclusión y apoya cada idea en un dato mío.",
-          "ahora": "Sonuçla başla ve her fikri benim verilerimden birine dayandır.",
-          "propuesta": "Sonuçla başla ve her fikri benim verdiğim bir bilgiye dayandır.",
-          "motivo": "«verilerimden birine»: «veri» no es «dato mío»; suena literal"
-        },
-        {
-          "es": "Hazme un plan día a día, con lo que está cerca junto.",
-          "ahora": "Bana gün gün bir plan yap, birbirine yakın yerleri bir araya koy.",
-          "propuesta": "Bana gün gün bir plan yap, yakın yerleri aynı güne koy.",
-          "motivo": "«birbirine yakın yerleri bir araya koy»: redundante y poco natural"
-        },
-        {
-          "es": "De cada una, dime en una frase por qué me va a gustar. Sin destripar nada.",
-          "ahora": "Her biri için tek cümleyle neden hoşuma gideceğini söyle. Sürprizini bozma.",
-          "propuesta": "Her biri için tek cümleyle neden hoşuma gideceğini söyle. Hiçbir şeyi açık etme.",
-          "motivo": "«Sürprizini bozma» no equivale a «sin destripar nada»"
-        },
-        {
-          "es": "Ponlo en una tabla.",
-          "ahora": "Tabloya koy.",
-          "propuesta": "Bunu bir tabloya koy.",
-          "motivo": "«Tabloya koy» suena literal; falta objeto"
-        },
-        {
-          "es": "Cómo funciona",
-          "ahora": "Nasıl çalışır?",
-          "propuesta": "Nasıl çalışır",
-          "motivo": "El original no lleva interrogación"
-        },
-        {
-          "es": "¿Quieres aprender a escribirlos tú? Está en <1>La escuela</1>. Y si prefieres una para todo, haz <2>el test del camarero</2>.",
-          "ahora": "Kendin yazmayı öğrenmek ister misin? <1>Okul</1> bölümüne bak. Her işe yarayan tek bir tane istiyorsan <2>garson testini</2> yap.",
-          "propuesta": "Kendin yazmayı öğrenmek ister misin? <1>Bizim okul</1> bölümüne bak. Her işe yarayan tek bir tane istiyorsan <2>garson testini</2> yap.",
-          "motivo": "«Okul» no es «La escuela de la casa»; «garson testini» suena literal"
-        },
-        {
-          "es": "Hoy es la número uno de nuestra carta en:",
-          "ahora": "Bugün menümüzün bir numarası, şu iş için:",
-          "propuesta": "Bugün menümüzde bir numara olan, şu iş için:",
-          "motivo": "«menümüzün bir numarası»: falta concordancia y suena literal"
-        },
-        {
-          "es": "qué se ve, dónde está y qué ambiente tiene",
-          "ahora": "ne görünüyor, nerede ve havası nasıl",
-          "propuesta": "ne görünüyor, nerede ve ortamı nasıl",
-          "motivo": "«ne görünüyor» suena literal; falta verbo"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2947,
-      "por_revisar": 31,
-      "sellados": 31,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Dime con qué puedo sustituir lo que me falte.",
-          "ahora": "Zeg me waarmee ik kan vervangen wat ik niet heb.",
-          "propuesta": "Zeg me waarmee ik kan vervangen wat ik mis.",
-          "motivo": "«Zeg me» suena literal; además el orden es forzado"
-        },
-        {
-          "es": "Que me haga preguntas antes",
-          "ahora": "Eerst vragen laten stellen",
-          "propuesta": "Laat hem eerst vragen aan mij stellen",
-          "motivo": "«Eerst vragen laten stellen» es ambiguo y no refleja «que me haga preguntas»"
-        },
-        {
-          "es": "Si no lo encuentras, dímelo. No te lo inventes.",
-          "ahora": "Als je het niet vindt, zeg het me. Verzin niets.",
-          "propuesta": "Als je het niet vindt, zeg het me dan. Verzin het niet.",
-          "motivo": "«Verzin niets» no es natural; falta el objeto"
-        },
-        {
-          "es": "Pregunta en la barra: qué IA usar y qué decirle",
-          "ahora": "Vraag het aan de bar: welke AI en wat je moet zeggen",
-          "propuesta": "Vraag het aan de bar: welke AI je gebruikt en wat je moet zeggen",
-          "motivo": "«qué IA usar» es «welke AI je gebruikt»; falta el verbo"
-        },
-        {
-          "es": "No lo he pillado del todo. ¿A cuál de estas se parece más?",
-          "ahora": "Ik heb het niet helemaal begrepen. Op welke van deze lijkt het het meest?",
-          "propuesta": "Ik heb het niet helemaal begrepen. Op welke van deze lijkt het er het meest op?",
-          "motivo": "«lijkt het het meest» es incorrecto; «se parece más» es «er het meest op lijkt»"
-        },
-        {
-          "es": "De cada una, dime lo mejor, lo peor y para quién es.",
-          "ahora": "Zeg van elke optie het sterkste punt, het zwakste punt en voor wie die geschikt is.",
-          "propuesta": "Zeg van elke optie het beste, het slechtste en voor wie die is.",
-          "motivo": "«sterkste punt» no traduce «lo mejor»; falta «para quién es»"
-        },
-        {
-          "es": "Debajo, explícame las frases que no tengan una traducción exacta.",
-          "ahora": "Leg eronder de zinnen uit die geen exacte vertaling hebben.",
-          "propuesta": "Leg eronder uit welke zinnen geen exacte vertaling hebben.",
-          "motivo": "«Leg eronder de zinnen uit» es una construcción forzada"
-        },
-        {
-          "es": "Cuando escriba «fin», hazme una lista con mis fallos y las palabras nuevas.",
-          "ahora": "Als ik “klaar” schrijf, maak dan een lijstje met mijn fouten en de nieuwe woorden.",
-          "propuesta": "Als ik “fin” schrijf, maak dan een lijstje met mijn fouten en de nieuwe woorden.",
-          "motivo": "«klaar» no es «fin»; el original pide escribir «fin»"
-        },
-        {
-          "es": "Señala lo que me puede perjudicar o me suene raro, y di en qué apartado está.",
-          "ahora": "Wijs aan wat me kan schaden of wat vreemd klinkt, en zeg in welk onderdeel het staat.",
-          "propuesta": "Geef aan wat me kan schaden of wat vreemd klinkt, en zeg in welk onderdeel het staat.",
-          "motivo": "«Wijs aan» no traduce «Señala»; «onderdeel» por «apartado»"
-        },
-        {
-          "es": "Hazme un plan día a día, con lo que está cerca junto.",
-          "ahora": "Maak voor mij een plan per dag en zet bij elkaar wat dicht bij elkaar ligt.",
-          "propuesta": "Maak voor mij een plan per dag, met wat dichtbij ligt bij elkaar.",
-          "motivo": "«dicht bij elkaar ligt» no traduce «lo que está cerca»"
-        },
-        {
-          "es": "Organizarme",
-          "ahora": "Mijn zaken op orde krijgen",
-          "propuesta": "Mezelf organiseren",
-          "motivo": "«Mijn zaken op orde krijgen» añade sentido; el original es «Organizarme»"
-        },
-        {
-          "es": "Hazte el tuyo en la barra",
-          "ahora": "Maak je eigen tekst aan de bar",
-          "propuesta": "Maak je eigen versie aan de bar",
-          "motivo": "«Maak je eigen tekst» añade «tekst»; el original no lo dice"
-        },
-        {
-          "es": "Hoy es la número uno de nuestra carta en:",
-          "ahora": "Vandaag nummer één op onze kaart voor:",
-          "propuesta": "Vandaag is het nummer één van onze kaart op het gebied van:",
-          "motivo": "«nummer één op onze kaart voor» es una traducción literal; falta «de nuestra carta en»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 2947,
-      "por_revisar": 50,
-      "sellados": 50,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "No añadas nada que yo no haya dicho. Al final, dime qué tres cosas mejorarías.",
-          "ahora": "Nie dodawaj niczego, czego tu nie ma. Na końcu powiedz mi, jakie trzy rzeczy warto poprawić.",
-          "propuesta": "Nie dodawaj niczego, czego nie powiedziałem. Na końcu powiedz mi, jakie trzy rzeczy warto poprawić.",
-          "motivo": "«czego tu nie ma» cambia el sentido: el original dice «que yo no haya dicho»"
-        },
-        {
-          "es": "Usa detalles concretos de lo que te he contado, nada de frases de tarjeta.",
-          "ahora": "Użyj konkretnych szczegółów z tego, co podaję, zero tekstów jak z kartki.",
-          "propuesta": "Użyj konkretnych szczegółów z tego, co podaję, zero oklepanych frazesów.",
-          "motivo": "«tekstów jak z kartki» no es natural; el original habla de frases de tarjeta"
-        },
-        {
-          "es": "Explícame en pocas líneas qué has hecho y por qué.",
-          "ahora": "Wyjaśnij mi w kilku zdaniach, co zmieniasz i dlaczego.",
-          "propuesta": "Wyjaśnij mi w kilku zdaniach, co zrobiłeś i dlaczego.",
-          "motivo": "«co zmieniasz» no corresponde a «qué has hecho»"
-        },
-        {
-          "es": "Hacer una hoja de cálculo o unas cuentas",
-          "ahora": "Zrobić arkusz kalkulacyjny albo obliczenia",
-          "propuesta": "Arkusz kalkulacyjny albo obliczenia",
-          "motivo": "«Zrobić» es infinitivo; el original es una etiqueta nominal"
-        },
-        {
-          "es": "Darle vueltas a un negocio o a un proyecto",
-          "ahora": "Przemyśleć biznes albo projekt",
-          "propuesta": "Zastanowić się nad biznesem albo projektem",
-          "motivo": "«Przemyśleć» no recoge «darle vueltas»"
-        },
-        {
-          "es": "Acaba con el primer paso que darías tú mañana.",
-          "ahora": "Zakończ pierwszym krokiem, który warto zrobić już jutro.",
-          "propuesta": "Zakończ pierwszym krokiem, który sam zrobiłbyś jutro.",
-          "motivo": "«warto zrobić» añade matiz y no dice «darías tú»"
-        },
-        {
-          "es": "Entender un tema de salud",
-          "ahora": "Zrozumieć temat zdrowotny",
-          "propuesta": "Zrozumieć coś o zdrowiu",
-          "motivo": "«temat zdrowotny» suena a traducción literal"
-        },
-        {
-          "es": "Hazme un plan día a día, con lo que está cerca junto.",
-          "ahora": "Zrób mi plan dzień po dniu i połącz miejsca, które są blisko siebie.",
-          "propuesta": "Zrób mi plan dzień po dniu, z bliskimi sobie miejscami obok siebie.",
-          "motivo": "«Zrób mi plan» es literal; «junto» mal traducido"
-        },
-        {
-          "es": "Busca en internet los horarios y pon el enlace para que los compruebe.",
-          "ahora": "Poszukaj w internecie godzin otwarcia i podaj link do sprawdzenia.",
-          "propuesta": "Poszukaj w internecie godzin i podaj link, żebym mógł sprawdzić.",
-          "motivo": "«godzin otwarcia» añade dato; falta «para que los compruebe»"
-        },
-        {
-          "es": "Organizarme",
-          "ahora": "Zorganizować sobie czas",
-          "propuesta": "Zorganizować się",
-          "motivo": "«Zorganizować sobie czas» añade «czas»"
-        },
-        {
-          "es": "Evita lo típico y aprovecha los detalles que te he contado.",
-          "ahora": "Unikaj oczywistości i wykorzystaj szczegóły, które podaję.",
-          "propuesta": "Unikaj oczywistości i wykorzystaj szczegóły, które ci opowiedziałem.",
-          "motivo": "«podaję» cambia el original «te he contado»"
-        },
-        {
-          "es": "Di con cuál te quedarías tú y por qué.",
-          "ahora": "Powiedz, który pomysł jest twoim faworytem i dlaczego.",
-          "propuesta": "Powiedz, który byś wybrał i dlaczego.",
-          "motivo": "«pomysł» y «faworyt» añaden matiz no presente"
-        },
-        {
-          "es": "Si hay varias maneras de hacerlo, dime cuál elegirías y por qué.",
-          "ahora": "Jeśli jest kilka sposobów, powiedz, który polecasz i dlaczego.",
-          "propuesta": "Jeśli jest kilka sposobów, powiedz, który byś wybrał i dlaczego.",
-          "motivo": "«polecasz» no es «elegirías»"
-        },
-        {
-          "es": "¿Quieres aprender a escribirlos tú? Está en <1>La escuela</1>. Y si prefieres una para todo, haz <2>el test del camarero</2>.",
-          "ahora": "Chcesz nauczyć się pisać je samodzielnie? Zajrzyj do <1>Szkoły</1>. A jeśli wolisz jedną do wszystkiego, zrób <2>test kelnera</2>.",
-          "propuesta": "Chcesz nauczyć się pisać je samodzielnie? Jest w <1>Szkole</1>. A jeśli wolisz jedną do wszystkiego, zrób <2>test kelnera</2>.",
-          "motivo": "«Szkoły» con mayúscula y «Zajrzyj» añadido"
-        },
-        {
-          "es": "Hoy es la número uno de nuestra carta en:",
-          "ahora": "Dziś numer jeden w naszej karcie w zadaniu:",
-          "propuesta": "Dziś jest numerem jeden w naszej karcie w:",
-          "motivo": "«w zadaniu» no corresponde a «en nuestra carta en:»"
-        },
-        {
-          "es": "qué tienes que hacer, cuánto tiempo tienes y qué se te hace más difícil",
-          "ahora": "co masz do zrobienia, ile masz czasu i co sprawia ci największą trudność",
-          "propuesta": "co masz do zrobienia, ile masz czasu i co ci idzie najtrudniej",
-          "motivo": "«sprawia ci największą trudność» se aleja del original"
-        },
-        {
-          "es": "Dime qué no tienes claro y qué debería preguntarle a un profesional.",
-          "ahora": "Powiedz, co nie jest dla ciebie jasne i o co warto zapytać specjalistę.",
-          "propuesta": "Powiedz, co nie jest dla ciebie jasne i o co powinienem zapytać specjalistę.",
-          "motivo": "«warto zapytać» cambia «debería preguntarle»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2947,
-      "por_revisar": 60,
-      "sellados": 60,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Si no estás seguro de algo, dilo. No te lo inventes.",
-          "ahora": "Dacă ai dubii, spune. Nu inventa.",
-          "propuesta": "Dacă ai dubii, spune-mi. Nu inventa.",
-          "motivo": "«spune» sin complemento suena incompleto; falta «-mi»"
-        },
-        {
-          "es": "Si no lo encuentras, dímelo. No te lo inventes.",
-          "ahora": "Dacă nu găsești, spune-mi. Nu inventa.",
-          "propuesta": "Dacă nu-l găsești, spune-mi. Nu inventa.",
-          "motivo": "«spune-mi» ya está bien; pero «Dacă nu găsești» sin objeto suena incompleto"
-        },
-        {
-          "es": "entre qué dudas y para qué lo quieres",
-          "ahora": "între ce eziți și pentru ce îți trebuie",
-          "propuesta": "între ce ezitați și pentru ce îți trebuie",
-          "motivo": "«eziți» no existe; es «ezitați» o reformular"
-        },
-        {
-          "es": "Cuando escriba «fin», hazme una lista con mis fallos y las palabras nuevas.",
-          "ahora": "Când scriu „gata”, fă-mi o listă cu greșelile mele și cuvintele noi.",
-          "propuesta": "Când scriu „fin”, fă-mi o listă cu greșelile mele și cuvintele noi.",
-          "motivo": "«gata» no es «fin»"
-        },
-        {
-          "es": "Empieza por la conclusión y apoya cada idea en un dato mío.",
-          "ahora": "Începe cu concluzia și sprijină fiecare idee pe datele mele.",
-          "propuesta": "Începe cu concluzia și sprijină fiecare idee pe un dat al meu.",
-          "motivo": "«datele mele» cambia el sentido (un dato mío)"
-        },
-        {
-          "es": "qué te apetece y qué te ha gustado antes",
-          "ahora": "de ce ai chef și ce ți-a plăcut până acum",
-          "propuesta": "spune-mi de ce ai chef și ce ți-a plăcut până acum",
-          "motivo": "falta el verbo «dime»"
-        },
-        {
-          "es": "Pregunta en la barra. ¿Qué vas a querer?",
-          "ahora": "Întreabă la bar. Ce să fie?",
-          "propuesta": "Întreabă la bar. Ce vrei să iei?",
-          "motivo": "«Ce să fie?» no reproduce la pregunta; suena raro"
-        },
-        {
-          "es": "Para usar la barra hace falta JavaScript, y tu navegador lo tiene apagado.",
-          "ahora": "Ca să folosești barul e nevoie de JavaScript, iar browserul tău îl are oprit.",
-          "propuesta": "Ca să folosești barul e nevoie de JavaScript, iar navigatorul tău îl are oprit.",
-          "motivo": "«browserul» es anglicismo innecesario; se dice «navigatorul»"
-        },
-        {
-          "es": "Esto no es para una IA. Habla ahora con alguien de confianza o llama a emergencias. No tienes que pasarlo en soledad.",
-          "ahora": "Asta nu e pentru un AI. Vorbește acum cu cineva de încredere sau sună la numărul de urgență. Nu trebuie să treci prin asta fără ajutor.",
-          "propuesta": "Asta nu e pentru o AI. Vorbește acum cu cineva de încredere sau sună la urgențe. Nu trebuie să treci prin asta singur.",
-          "motivo": "«un AI» debe ser «o AI»; «numărul de urgență» añade dato"
-        },
-        {
-          "es": "Marchando",
-          "ahora": "Vine imediat",
-          "propuesta": "Pe loc!",
-          "motivo": "«Vine imediat» no es el grito de bar; se pierde el matiz"
-        },
-        {
-          "es": "Hoy te pongo",
-          "ahora": "Azi îți recomand",
-          "propuesta": "Azi îți pun",
-          "motivo": "«recomand» cambia el sentido de «te pongo»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2947,
-      "por_revisar": 29,
-      "sellados": 29,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Que me haga preguntas antes",
-          "ahora": "Låt den ställa frågor först",
-          "propuesta": "Att den ställer frågor först",
-          "motivo": "cambia el sujeto: el original pide que la IA pregunte, no que se lo pidas a ella"
-        },
-        {
-          "es": "Dime qué no tienes claro y qué debería preguntarle a un profesional.",
-          "ahora": "Säg vad du är osäker på och vad jag borde fråga en expert om.",
-          "propuesta": "Säg vad du är osäker på och vad du borde fråga en expert om.",
-          "motivo": "mezcla de trato: «du» y «jag»"
-        },
-        {
-          "es": "Pregunta en la barra y llévate el texto hecho",
-          "ahora": "Fråga vid bardisken och ta med dig texten färdig",
-          "propuesta": "Fråga vid bardisken och få texten färdig",
-          "motivo": "«färdig» suena raro; el original dice «hecho»"
-        },
-        {
-          "es": "Hoy es la número uno de nuestra carta en:",
-          "ahora": "I dag nummer ett på vår meny för:",
-          "propuesta": "I dag är nummer ett på vår meny för:",
-          "motivo": "falta el verbo «är»"
-        },
-        {
-          "es": "Pregunta en la barra: qué IA usar y qué decirle",
-          "ahora": "Fråga vid bardisken: vilken AI och vad du ska säga",
-          "propuesta": "Fråga vid bardisken: vilken AI du ska använda och vad du ska säga",
-          "motivo": "«vilken AI» sin verbo; falta «använda»"
-        },
-        {
-          "es": "De cada una, dime lo mejor, lo peor y para quién es.",
-          "ahora": "För varje alternativ, säg den största fördelen, den största nackdelen och vem det passar.",
-          "propuesta": "För varje alternativ, säg mig den största fördelen, den största nackdelen och vem det passar.",
-          "motivo": "«dime» es «säg mig», no «säg»"
-        },
-        {
-          "es": "Pon los enlaces de donde sacas los datos.",
-          "ahora": "Lägg till länkarna till dina källor.",
-          "propuesta": "Lägg till länkarna till källorna.",
-          "motivo": "«dina källor» añade posesivo que no está en el original"
-        },
-        {
-          "es": "Debajo, explícame las frases que no tengan una traducción exacta.",
-          "ahora": "Förklara nedanför de fraser som saknar exakt översättning.",
-          "propuesta": "Nedanför förklarar du fraserna som inte har någon exakt översättning.",
-          "motivo": "«Förklara nedanför» suena raro; el original dice «Debajo, explícame»"
-        },
-        {
-          "es": "Darle vueltas a un negocio o a un proyecto",
-          "ahora": "Fundera på ett företag eller ett projekt",
-          "propuesta": "Vrida och vända på ett företag eller ett projekt",
-          "motivo": "«Fundera på» no es «darle vueltas»; falta el matiz de dar vueltas a algo"
-        },
-        {
-          "es": "Dime qué señales son para ir al médico cuanto antes.",
-          "ahora": "Säg vilka tecken som betyder att jag ska söka vård så fort som möjligt.",
-          "propuesta": "Berätta vilka tecken som betyder att jag ska söka vård så fort som möjligt.",
-          "motivo": "«Säg vilka tecken» cambia el imperativo; el original dice «Dime»"
-        },
-        {
-          "es": "Prepárame cinco preguntas para llevar a la consulta.",
-          "ahora": "Förbered fem frågor som jag kan ta med till läkarbesöket.",
-          "propuesta": "Förbered fem frågor åt mig som jag kan ta med till läkarbesöket.",
-          "motivo": "«Förbered» no es «Prepárame»; falta el «para mí»"
-        },
-        {
-          "es": "Hazme un plan día a día, con lo que está cerca junto.",
-          "ahora": "Gör en plan dag för dag och lägg ihop det som ligger nära varandra.",
-          "propuesta": "Gör en plan dag för dag, med det som ligger nära tillsammans.",
-          "motivo": "«lägg ihop» no es «con lo que está cerca junto»"
-        },
-        {
-          "es": "Organizarme",
-          "ahora": "Få ordning på min tid",
-          "propuesta": "Organisera mig",
-          "motivo": "«Få ordning på min tid» añade «min tid»; el original solo dice «Organizarme»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 25,
-    "entrada": 39040,
-    "salida": 6595
+    "llamadas": 0,
+    "entrada": 0,
+    "salida": 0
   },
-  "gasto_dolares": 0.01,
-  "avisos": [
-    "Svenska: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 874 (line 1 column 875)"
-  ]
+  "gasto_dolares": 0,
+  "avisos": []
 }
