@@ -82,7 +82,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
   - `REDES_LLAVERO`: permiso de GitHub que solo lee y escribe los secretos de este repositorio. Sirve para guardar las claves renovadas.
 - **Renovación:** la clave de Threads dura 60 días y la de Pinterest, 30. `redes-claves.yml` las renueva cada lunes (`agentes/redes/renovar.mjs`) y apunta solo las fechas en `agentes/registro/redes-claves.json`. Si falla o pasan 20 días sin renovar, el Vigilante avisa como urgente. Sigue funcionando con el freno echado, para no perder la clave.
 - El publicador respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.
-- Cuando empiece a publicar, contarlo en `/como-lo-hacemos/`.
+- Está contado en `/como-lo-hacemos/#videos` (17 dic). Si cambia algo (por ejemplo, que los vídeos salgan sin el «Vale» de Sergio), hay que cambiar ese apartado. Las cuentas que se enlazan al pie de la web están en `src/data/redes.ts`: añadir Pinterest cuando se active.
 
 ## Medir las redes (de Claude, 17 dic 2026)
 `redes-medir.yml` corre cuatro veces al día. `agentes/redes/medir.mjs` lee cada vídeo publicado durante 30 días y `agentes/redes/analisis.mjs` hace las cuentas. Sin IA y solo lectura: no publica ni cambia nada en las redes.

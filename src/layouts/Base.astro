@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { titulosGoogle } from '../data/titulos-google';
+import { redes } from '../data/redes';
 interface Miga { nombre: string; url: string }
 interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string; migas?: Miga[]; datos?: Record<string, unknown> | Record<string, unknown>[] }
 const { titulo: tituloNormal, descripcion, noindex = false, imagen = '/og.png', migas = [], datos } = Astro.props;
@@ -95,6 +96,9 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
         <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
         <li><a href="/legal/privacidad/">Privacidad</a></li>
         <li><a href="/legal/cookies/">Cookies</a></li>
+      </ul>
+      <ul class="pie-redes" translate="no">
+        {redes.map((r) => <li><a href={r.url} target="_blank" rel="me noopener">{r.nombre} ↗</a></li>)}
       </ul>
     </div>
   </footer>

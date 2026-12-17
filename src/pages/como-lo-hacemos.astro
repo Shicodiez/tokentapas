@@ -5,6 +5,7 @@
 // verdad: si cambia cómo trabajan los agentes, hay que cambiar esta página.
 import Base from '../layouts/Base.astro';
 import { titular } from '../lib/titular';
+import { redes } from '../data/redes';
 // Sergio, 9 dic 2026: firma con su nombre completo (sale de la variable TITULAR_NOMBRE de Cloudflare, nunca del código).
 const responsable = titular.nombre;
 const pasos = [
@@ -20,7 +21,7 @@ const pasos = [
   titulo="Quiénes somos y cómo hacemos TokenTapas"
   descripcion="Quién hace TokenTapas, por qué existe y cómo se hace cada página: de dónde salen los datos, qué hace el código, qué escribe la IA y cómo se revisa antes de publicar."
   migas={[{ nombre: 'Cómo lo hacemos', url: '/como-lo-hacemos/' }]}
-  datos={{ '@type': 'AboutPage', name: 'Quiénes somos y cómo hacemos TokenTapas', inLanguage: 'es', about: { '@type': 'Organization', name: 'TokenTapas', url: 'https://tokentapas.com/', ...(responsable ? { founder: { '@type': 'Person', name: responsable } } : {}) } }}
+  datos={{ '@type': 'AboutPage', name: 'Quiénes somos y cómo hacemos TokenTapas', inLanguage: 'es', about: { '@type': 'Organization', name: 'TokenTapas', url: 'https://tokentapas.com/', sameAs: redes.map((r) => r.url), ...(responsable ? { founder: { '@type': 'Person', name: responsable } } : {}) } }}
 >
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
@@ -62,6 +63,14 @@ const pasos = [
       <p data-idioma="completa">Las <a href="/guias/">guías</a> se hacen igual: la IA ayuda a redactar, las fuentes van al final de la página y los puestos los pone el código cada mañana. Como mucho sale una nueva por semana: la escribe un programa con IA que solo puede usar lo que ya tenemos comprobado en la web y la ayuda oficial de Google. Cada dato tiene que llevar detrás la frase de donde sale; si falta, la guía no se publica.</p>
       <p>Usamos programas e IA porque el mundo de la IA cambia cada día: sin ellos no podríamos tener los rankings y las novedades al día. Lo que no dejamos en manos de la IA son los datos: las cifras, los puestos y las fechas.</p>
       <p>Las versiones en otros idiomas las traducimos con ayuda de IA a partir de la española. Un programa comprueba que no falte ningún dato ni enlace, y una segunda IA, que solo busca fallos, lee cada texto.</p>
+    </article>
+
+    <article class="racion ancha" id="videos" data-idioma="completa">
+      <span class="rotulo">Los vídeos</span>
+      <h2>El camarero de las redes también lleva IA</h2>
+      <p>En nuestras redes contamos trucos en vídeos cortos, en español, con un camarero y su clientela de papel recortado. Cada vídeo parte de un truco que ya está publicado en la web. Una IA escribe el guion, un programa descarta los que se saltan nuestras reglas y una segunda lectura con IA, con el truco delante, tumba los que digan algo que no es verdad.</p>
+      <p>Los personajes son inventados, los dibuja el código y hablan con voces artificiales. Y aquí el último paso es a mano: la persona que lleva la web ve cada vídeo y decide si sale o no.</p>
+      <p>Después miramos cuántas visitas, comentarios y «me gusta» tiene cada uno, siempre en totales, para saber qué interesa más.</p>
     </article>
 
     <article class="racion ancha" id="que-no">
