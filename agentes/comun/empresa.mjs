@@ -28,6 +28,11 @@ export function restoEsVariante(resto) {
   return sinFecha !== compacto && (sinFecha === '' || sufijos.test(sinFecha));
 }
 
+// Productos que su compañía ha cerrado aunque sigan en los rankings (Claude, 17 dic 2026).
+// Sora: app y web cerradas el 26 abr 2026 y API el 24 sep 2026. https://help.openai.com/en/articles/20001152
+const CERRADOS = [/^sora\b/i];
+export const estaCerrado = (modelo) => CERRADOS.some((r) => r.test(String(modelo ?? '')));
+
 export function orgsDe(appCfg) {
   return new Set((appCfg?.lmarena_orgs ?? []).map((o) => normalizar(o)));
 }
@@ -37,7 +42,7 @@ export function mejorEmpresaEnCategorias({ categorias, orgs }) {
   for (const [clave, bloque] of Object.entries(categorias ?? {})) {
     for (const fila of bloque?.filas ?? []) {
       if (!orgs.has(normalizar(fila.organizacion ?? ''))) continue;
-      if (!Number.isFinite(Number(fila.posicion))) continue;
+      if (!Number.isFinite(Number(fila.posicion)) || estaCerrado(fila.modelo)) continue;
       const candidato = {
         ...fila,
         categoria: clave,
