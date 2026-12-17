@@ -55,6 +55,7 @@ await prueba('una mentira tumba el guion y se vuelve a escribir', async () => {
   const g = await escribir({ truco: T, r: R, anteriores: [], pedir: p, avisar() {} }); assert.equal(g.nota.vuelta, 2); assert.match(p.vistos[2], /al instante/);
 });
 await prueba('si nada tiene gracia, no hay vídeo', async () => { await assert.rejects(escribir({ truco: T, r: R, anteriores: [], pedir: gemini({ guiones: [B] }, nota({ gracia: 5 }), { guiones: [B] }, nota({ gracia: 5 }), { guiones: [B] }, nota({ gracia: 5 }), { guiones: [B] }, nota({ gracia: 5 })), avisar() {} }), /dado la talla/); });
+await prueba('si no sale guion, queda apuntado el truco', async () => { const c = await casa(); const t = path.join(c.raiz, 't'); await mkdir(t); await assert.rejects(hacerGuion({ raiz: c.raiz, salida: path.join(t, 'guion.json'), pedido: T.titulo, pedir: gemini({ guiones: [] }), avisar() {} })); await fallo({ raiz: c.raiz, carpeta: t, motivo: 'x' }); assert.equal((await c.leer('agentes/registro/videos.json')).fallos[T.titulo], 1); });
 await prueba('la clave de Gemini no sale en los fallos', async () => {
   await assert.rejects(pedirJson('x', { clave: 'SECRETA', espera: 0, pedir: async () => new Response(JSON.stringify({ error: { message: 'mal SECRETA' } }), { status: 429 }) }), (e) => /429/.test(e.message) && !/SECRETA/.test(e.message));
 });

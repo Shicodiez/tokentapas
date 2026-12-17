@@ -168,6 +168,7 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const hoy = hoyMadrid(); const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
   const r = repartir(registro, semilla, voces);
   (avisar ?? console.log)(`Truco: ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
+  await escribirJson(salida, { truco: truco.titulo });   // si no sale ningún guion, que conste de qué truco era
   const g = await escribir({ truco, r, anteriores: registro.hechos, pedir, avisar });
   const quien = { gancho: r.cliente, pulla: 'camarero', repregunta: r.cliente, solucion: 'camarero', reaccion: r.tercero, remate: 'camarero' };
   const guion = {
