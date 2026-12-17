@@ -1,0 +1,122 @@
+Truco: Traduce entre 92 idiomas con Qwen-MT. Salen La de la oficina y La del leopardo; remate, cucarachas.
+Vuelta 1 (gemini-3.6-flash): 4 guiones, 3 cumplen. Fallos: rotulo: es una pregunta o una exclamación, con sus dos signos
+  [0] gracia 7, encaja 8, se entiende 8 · Mi ex me enviaba cartas rarísimas y yo lloraba. / Esas cartas, señora, eran de su abogado.
+  [1] gracia 6, encaja 7, se entiende 3 · A mí el manual de la freidora me pareció un drama. / El drama fue la cocina incendiada.
+  [2] gracia 5, encaja 5, se entiende 7 · Mi prima me manda audios y no pillo nada. / A su prima le falta un hervor.
+Vuelta 2 (gemini-3-flash-preview): 4 guiones, 2 cumplen. Fallos: rotulo: es una pregunta o una exclamación, con sus dos signos; Omite explicar cómo llegar a la demo desde el artículo oficial de Qwen.; La expresión 'respondes igual al revés' confunde la instrucción y parece que hay que escribir al revés.; La reacción habla de audios de WhatsApp, algo que no se resuelve con un traductor de texto.; reaccion: nombra un lugar (chino); reaccion: nombra un lugar (frances)
+  [0] gracia 5, encaja 7, se entiende 8 · Mi nieto solo dice guay y no le entiendo. / A ese le hace falta un buen diccionario.
+  [1] gracia 6, encaja 8, se entiende 8 · Mi cuñado dice que hablando alto se entiende todo el mundo. / A su cuñado deberían ponerle un bozal.
+Vuelta 3 (gemini-3-flash-preview): 4 guiones, 2 cumplen. Fallos: reaccion: nombra un lugar (frances); El remate del diccionario es flojo y la salida sobre el nieto rompe la dinámica de la conversación.; El remate del bozal tiene un punto cómico de bar pero se desconecta completamente de la solución de IA.; gancho: nombra un lugar (chino); gancho: nombra un lugar (sueco); «SUECO?» nombra un lugar
+  [0] gracia 6, encaja 9, se entiende 7 · Mi yerno habla raro y es de aquí. / A ese no lo traduce ni la IA.
+  [1] gracia 7, encaja 10, se entiende 9 · Mi cuñado me echa unas parrafadas de miedo. / Lo de su cuñado no tiene traducción.
+clienta-03: Me ha llegado un correo técnico en tres idiomas y no entiendo nada.
+camarero: Tienes la mirada perdida como un calcetín.
+clienta-03: ¿Quién me ayuda?
+camarero: Pega el mail en la demo de Qwen. Maneja noventa y dos dialectos. Traduces lo recibido y luego pasas tu respuesta.
+clienta-04: Mi cuñado me echa unas parrafadas de miedo.
+camarero: Lo de su cuñado no tiene traducción.
+camarero: Más tapas de IA, en tokentapas.com. {"gracia":7,"encaja":10,"se_entiende":9,"vuelta":3,"modelo":"gemini-3-flash-preview"}
+  (gemini-3.8-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.7-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.8-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.7-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.8-flash: The operation was aborted due to timeout)
+  (gemini-3.7-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.6-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.5-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.8-flash: The operation was aborted due to timeout)
+  (gemini-3.7-flash: The operation was aborted due to timeout)
+  (gemini-3.8-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.7-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.6-flash: The operation was aborted due to timeout)
+  (gemini-3.5-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3-flash-preview: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-2.5-flash: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. W
+  (gemini-3.6-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+  (gemini-3.5-flash: The operation was aborted due to timeout)
+  (gemini-3.6-flash: The operation was aborted due to timeout)
+  (gemini-3.5-flash: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+modelos listos en 2 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+gancho intento 1: 3.36 s en 17 s · 1.00 · 6.9 síl/s · «Me ha llegado un correo técnico en tres idiomas y no entiendo nada.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+pulla intento 1: 2.93 s en 19 s · 1.00 · 5.1 síl/s · «Tienes la mirada perdida como un calcetín»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+repregunta intento 1: 0.78 s en 7 s · 1.00 · 6.4 síl/s · «¿Quién me ayuda?»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+solucion intento 1: 7.87 s en 42 s · 0.93 · 4.8 síl/s · «Pega el mail en la demo de Quen, maneja 92 dialectos, traduzces lo recibido y luego pasas tu respuesta.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+solucion intento 2: 7.66 s en 39 s · 0.93 · 5.0 síl/s · «Pega el mail en la demo de Quen, maneja 92 dialectos, traduces, lo recibido y luego pasas tu respuesta.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+reaccion intento 1: 2.60 s en 16 s · 0.99 · 6.1 síl/s · «Mi cuñado me echa unas parafadas de miedo»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+remate intento 1: 2.68 s en 17 s · 1.00 · 4.5 síl/s · «Lo de su cuñado no tiene traducción.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+cierre intento 1: 3.64 s en 28 s · 1.00 · 3.3 síl/s · «Más tapas de IA en tokentapas .com»
+escena de 25.6 s, 11 planos, remate «cucarachas»
+{"fallos": [], "dur": 25.57, "mb": 21.7, "volumen": -15.8, "cabezas": {"clienta-03": 0, "camarero": 0, "clienta-04": 0}, "subtitulos_rapidos": [], "oido": "Me ha llegado un correo técnico en tres idiomas y no entiendo nada. Tienes la mirada perdida como un calcetín. ¿Quién me ayuda? Pega el mail en la demo de Quen. Maneja 92 dialectos, traduces, lo recibido y luego pasas tu respuesta. Mi cuñado me echa unas parafadas de miedo. Lo de su cuñado no tiene traducción. Más tapas de IA en Tokentapas.com.", "acierto": 0.978}
+  (gemini-3.8-flash: The operation was aborted due to timeout)
+  (gemini-3.7-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.6-flash: The operation was aborted due to timeout)
+  (gemini-3.5-flash: The operation was aborted due to timeout)
+{"modelo":"gemini-3-flash-preview","graves":[],"leves":[],"se_entiende":10,"gracia":9,"resumen":"Divertida animación que presenta Qwen-MT como solución para traducir correos técnicos complejos en 92 idiomas."}
+{"id":"camarero-2026-12-17-traduce-entre-92-idiomas-con-qwen-mt","aprobado":false}
+Hecho: https://raw.githubusercontent.com/Shicodiez/tokentapas/7553b23708677d6e4647536f1077d287c3970c8f/camarero-2026-12-17-traduce-entre-92-idiomas-con-qwen-mt.mp4
+Truco: Edita una foto de Gemini con el editor: borra, cambia el estilo o recorta. Salen El del mullet y El de la obra; remate, apagon.
+Vuelta 1 (gemini-3.5-flash): 4 guiones, 4 cumplen.
+  [0] gracia 6, encaja 9, se entiende 8 · Yo quiero borrar al capataz del andamio. / Para ese hace falta una grúa.
+  [1] gracia 5, encaja 8, se entiende 7 · A ver si cambia mi bocadillo de lomo por chuletón. / Eso no lo arregla el editor.
+  [2] gracia 6, encaja 9, se entiende 9 · Que quiten también los escombros de la obra. / Para los escombros usa la pala.
+  [3] gracia 7, encaja 10, se entiende 8 · Redimensiona la hora del almuerzo a dos horas. / El reloj de fichar no edita.
+Vuelta 2 (gemini-3-flash-preview): 4 guiones, 4 cumplen.
+  [0] gracia 6, encaja 9, se entiende 8 · A mi suegra la borré con tipex. / Aquí solo hace falta el dedo.
+  [1] gracia 5, encaja 9, se entiende 8 · Yo los escombros los quito con la pala. / Pues esta pala no mancha.
+  [2] gracia 4, encaja 8, se entiende 7, MENTIRAS: Arregla tus fotos antiguas o estropeadas · Yo al cuarto oscuro le pongo bombillas. / Tú eres más de fundirlas.
+  [3] gracia 7, encaja 10, se entiende 9 · A mi jefe le ponía un parche. / Con Gemini le pones un loro.
+cliente-05: Quiero subir mi foto motera pero sale mi primo haciendo burlas detrás.
+camarero: Tu familia parece de dibujos animados.
+cliente-05: ¿Lo puedo borrar del mapa?
+camarero: Abre la imagen en Gemini y pide que quite a tu primo. Con el editor puedes borrar objetos o cambiar el formato fácilmente.
+cliente-03: A mi jefe le ponía un parche.
+camarero: Con Gemini le pones un loro.
+camarero: Más tapas de IA, en tokentapas.com. {"gracia":7,"encaja":10,"se_entiende":9,"vuelta":2,"modelo":"gemini-3-flash-preview"}
+  (gemini-3.8-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.7-flash: The operation was aborted due to timeout)
+  (gemini-3.6-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.7-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.5-flash: The operation was aborted due to timeout)
+  (gemini-3.5-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+modelos listos en 2 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+gancho intento 1: 4.16 s en 24 s · 1.00 · 5.8 síl/s · «Quiero subir mi foto motera, pero sale mi primo haciendo burlas detrás.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+pulla intento 1: 2.47 s en 16 s · 1.00 · 6.1 síl/s · «Tu familia parece de dibujos animados.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+repregunta intento 1: 1.30 s en 10 s · 1.00 · 6.1 síl/s · «¡Lo puedo borrar del mapa!»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+solucion intento 1: 7.95 s en 48 s · 1.00 · 5.4 síl/s · «Abre la imagen en Gemini y pide que quite a tu primo. Con el editor puedes borrar objetos o cambiar el formato fácilmente.»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+reaccion intento 1: 1.74 s en 12 s · 1.00 · 5.8 síl/s · «A mi jefe le ponía un parche»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+remate intento 1: 2.15 s en 16 s · 1.00 · 4.7 síl/s · «Con Gemini le pones un loro»
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+cierre intento 1: 3.64 s en 28 s · 1.00 · 3.3 síl/s · «Más tapas de IA en tokentapas .com»
+escena de 25.8 s, 10 planos, remate «apagon»
+{"fallos": [], "dur": 25.8, "mb": 21.9, "volumen": -15.3, "cabezas": {"cliente-05": 0, "camarero": 0, "cliente-03": 0}, "subtitulos_rapidos": [], "oido": "Quiero subir mi foto motera, pero sale mi primo haciendo burlas detrás. Tu familia parece de dibujos animados. ¿Lo puedo borrar del mapa? Abre la imagen en Gemini y pide que quite a tu primo. Con el editor puedes borrar objetos o cambiar el formato fácilmente. A mi jefe le ponía un parche. Con Gemini le pones un loro. Más tapas de IA en Tokentapas.com.", "acierto": 1.0}
+  (gemini-3.8-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.7-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.6-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+  (gemini-3.5-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To moni
+{"modelo":"gemini-3-flash-preview","graves":[],"leves":["La estética de recortes es intencionadamente descuidada, lo cual puede distraer a algunos usuarios."],"se_entiende":7,"gracia":6,"resumen":"Un tutorial humorístico con estilo de animación de recortes sobre el uso del editor de imágenes en Gemini."}
+{"id":"camarero-2026-12-17-edita-una-foto-de-gemini-con-el-editor-b","aprobado":false}
+Hecho: https://raw.githubusercontent.com/Shicodiez/tokentapas/a5b74e77e54808e65248e340e09fbe01b753c730/camarero-2026-12-17-edita-una-foto-de-gemini-con-el-editor-b.mp4
