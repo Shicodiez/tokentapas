@@ -121,7 +121,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **Nada sale sin el Vale:** La cocina apunta `{tipo:"comentario", id, orden:"vale"|"no", texto_respuesta}`. La única excepción es GILDA, que responde solo a quien lo pide, una vez por comentario.
 - **Privacidad:** el repositorio es público. El texto de los comentarios va cifrado (`lib/sobre.mjs`) a la rama `comentarios`, sin historial, y solo lo abren los navegadores donde Sergio tiene La cocina: cada uno crea su llave y deja la parte pública en `control/llaves-cocina.json`. No se guardan nombres de usuario; en el registro, solo códigos.
 - **Permisos que hacen falta:** Bluesky, ninguno nuevo. Instagram: `instagram_manage_comments` y, para GILDA, `instagram_manage_messages` (clave `INSTAGRAM_TOKEN` nueva). Threads: `threads_read_replies` y `threads_manage_replies` (clave `THREADS_TOKEN` nueva). YouTube: `youtube.force-ssl` para contestar (volver a dar el permiso y cambiar `YOUTUBE_REFRESH_TOKEN`). TikTok no se puede: va por Buffer. Lo que falte sale en `falta_permiso`, no como fallo.
-- **Antes de encenderlo:** el texto de Privacidad de más abajo, aprobado por Sergio, y una línea en `/como-lo-hacemos/#videos`.
+- **Encendido el 18 dic 2026:** Sergio aprobó el texto de Privacidad (ya publicado, con GitHub en «Quién más recibe datos») y los permisos; la línea está en `/como-lo-hacemos/#videos`. Falta que Sergio dé los permisos en Meta y YouTube y se cambien las claves; hasta entonces esas redes salen en `falta_permiso`.
 - Pruebas: `node agentes/pruebas/comentarios.mjs`.
 
 **Texto propuesto para Privacidad** (apartado 4, después del primer párrafo; y GitHub, Inc. en «Quién más recibe datos»):
