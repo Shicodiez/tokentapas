@@ -1,5 +1,40 @@
 [
   {
+    "fecha": "2026-12-17",
+    "titulo": "Pide a Mistral Vibe que te conecte un servidor MCP propio",
+    "titulo_google": "Conecta un servidor MCP personalizado a Mistral Vibe",
+    "texto": "El cookbook de Mistral incluye una guía para construir un servidor MCP (con un tres en raya como ejemplo) y conectarlo a Vibe. Así puedes darle a Vibe una herramienta externa que tú controlas.",
+    "para_que_te_sirve": "Imagina que quieres que Vibe consulte datos de una herramienta tuya, como un tablero de tres en raya o cualquier servicio propio. Siguiendo la guía del cookbook, montas ese servidor MCP y lo enlazas a Vibe para que lo use en tus conversaciones.",
+    "categoria": "Conectores",
+    "dificultad": "Avanzado",
+    "ia": "mistral",
+    "enlace": "https://github.com/mistralai/cookbook",
+    "fuentes": [
+      "https://github.com/mistralai/cookbook"
+    ],
+    "pasos": [
+      "Entra en el repositorio del cookbook de Mistral en GitHub y abre la carpeta mistral/lechat_custom_mcp_server.",
+      "Lee el archivo custom-mcp-server.md, que explica cómo construir un servidor MCP propio usando un tres en raya como ejemplo.",
+      "Sigue las instrucciones del documento para montar ese servidor MCP en tu entorno.",
+      "Cuando el servidor esté listo, sigue los pasos del mismo documento para conectarlo a Vibe.",
+      "Comprueba en Vibe que la herramienta conectada responde como se describe en la guía."
+    ],
+    "necesitas": [
+      "Saber programar y manejar un entorno de desarrollo para montar el servidor MCP.",
+      "Tener acceso al repositorio del cookbook en GitHub para leer la guía y el ejemplo.",
+      "La guía usa un tres en raya como ejemplo; tendrás que adaptarla si quieres otra herramienta."
+    ],
+    "ojo_con": [
+      "Los ejemplos de la comunidad y socios no representan la opinión de Mistral."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/mistralai/cookbook",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-16",
     "titulo": "Chatea con DeepSeek-V3 desde su web oficial",
     "texto": "Puedes usar DeepSeek-V3 directamente en el chat de su web oficial, sin instalar nada. Entras, inicias sesión y ya puedes hablar con el modelo.",

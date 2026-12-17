@@ -445,20 +445,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-16T19:14",
+    "ultima": "2026-12-17T06:19",
     "proxima": "2026-12-17T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ya hay un truco publicado hoy; no se añade otro.",
+    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Pide a Mistral Vibe que te conecte un servidor MCP propio».",
     "avisos": [
-      {
-        "fecha": "2026-12-11T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería ejecutar cuadernos con una clave de API y Python, pero el texto no da….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
       {
         "fecha": "2026-12-11T06:12",
         "nivel": "info",
@@ -748,6 +738,16 @@
         "confirmado": false,
         "fuente": null,
         "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:16",
+        "nivel": "info",
+        "texto": "Truco publicado: «Pide a Mistral Vibe que te conecte un servidor MCP propio» (Mistral Vibe, Conectores, Avanzado).",
+        "slug": "mistral",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://github.com/mistralai/cookbook",
+        "cita": "Build a custom MCP server (tic-tac-toe) and connect it to Vibe"
       }
     ]
   },

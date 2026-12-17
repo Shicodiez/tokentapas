@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-16T18:14:02.516Z",
-  "fecha_dia": "2026-12-16",
+  "fecha": "2026-12-17T05:15:52.873Z",
+  "fecha_dia": "2026-12-17",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,7 +11,7 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 3,
+      "items": 1,
       "motivo": null
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "4 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -56,7 +56,7 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 3,
+      "items": 2,
       "motivo": null
     },
     {
@@ -65,8 +65,8 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 1,
+      "motivo": null
     },
     {
       "ia": "gemini",
@@ -178,30 +178,52 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 6,
+  "candidatos": 4,
   "borradores": [
     {
-      "archivo": "2026-12-16-el-uso-de-ia-en-empresas-se-duplica-y-crece-la-brecha-entre.md",
-      "archivo_citas": "2026-12-16-el-uso-de-ia-en-empresas-se-duplica-y-crece-la-brecha-entre.json",
-      "titulo": "El uso de IA en empresas se duplica y crece la brecha entre compañías",
-      "ia": "chatgpt",
-      "nombre": "ChatGPT",
+      "archivo": "2026-12-17-google-marketing-platform-estrena-herramientas-de-gemini-y.md",
+      "archivo_citas": "2026-12-17-google-marketing-platform-estrena-herramientas-de-gemini-y.json",
+      "titulo": "Google Marketing Platform estrena herramientas de Gemini y Commerce Media Suite",
+      "ia": "gemini",
+      "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://openai.com/index/enterprise-ai-in-2027"
+        "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/"
       ],
-      "citas": 3,
+      "citas": 1,
       "cifras_en_citas": true,
       "ayuda_google": null
+    },
+    {
+      "archivo": "2026-12-17-gemini-live-estrena-dos-modelos-para-conversaciones-mas.md",
+      "archivo_citas": "2026-12-17-gemini-live-estrena-dos-modelos-para-conversaciones-mas.json",
+      "titulo": "Gemini Live estrena dos modelos para conversaciones más naturales",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "https://support.google.com/gemini/answer/15274899?hl=en"
+      ],
+      "citas": 6,
+      "cifras_en_citas": true,
+      "ayuda_google": {
+        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
+        "titulo": "Talk naturally with Gemini Live - Android phone & tablet - Gemini Apps Help",
+        "palabras_en_comun": 6,
+        "terminos_en_titulo": 1,
+        "motivo": "1 término(s) específico(s) en el título y 6 en el texto",
+        "palabras": 2567
+      }
     }
   ],
   "actualizaciones": [],
   "descartados": [
     {
-      "ia": "gemini",
-      "titulo": "Meet the new Gemini agent, built to stay steps ahead",
+      "ia": "chatgpt",
+      "titulo": "AI use is accelerating. So is the gap between companies.",
       "origen": "rss",
-      "tipo": "modelo-nuevo",
+      "tipo": "funcion-nueva",
       "motivo": "ya se había usado antes"
     },
     {
@@ -210,172 +232,179 @@
       "origen": "rss",
       "tipo": "funcion-nueva",
       "motivo": "ya se había usado antes"
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "Meet Skydive",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "ya se había usado antes"
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "Preserving human understanding in the age of superintelligence",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "la noticia no encaja en ninguna de las categorías claras"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "The biggest upgrade to Gemini Live yet",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "ya se había usado antes"
     }
   ],
   "trucos": {
-    "publicados": [],
+    "publicados": [
+      {
+        "fecha": "2026-12-17",
+        "titulo": "Pide a Mistral Vibe que te conecte un servidor MCP propio",
+        "texto": "El cookbook de Mistral incluye una guía para construir un servidor MCP (con un tres en raya como ejemplo) y conectarlo a Vibe. Así puedes darle a Vibe una herramienta externa que tú controlas.",
+        "categoria": "Conectores",
+        "dificultad": "Avanzado",
+        "ia": "mistral",
+        "nombre": "Mistral Vibe",
+        "url": "https://github.com/mistralai/cookbook",
+        "cita": "Build a custom MCP server (tic-tac-toe) and connect it to Vibe",
+        "archivo": "data/trucos.json",
+        "indexar": true
+      }
+    ],
     "descartados": [],
     "ideas": {
-      "hacker_news": 0,
-      "paginas": 0,
-      "repos": 0,
-      "ejemplos_hn": []
+      "hacker_news": 11,
+      "paginas": 11,
+      "repos": 9,
+      "ejemplos_hn": [
+        {
+          "ia": "chatgpt",
+          "titulo": "ChatGPT: Chat, Work and Codex now share usage limits",
+          "puntos": 158
+        },
+        {
+          "ia": "chatgpt",
+          "titulo": "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
+          "puntos": 39
+        },
+        {
+          "ia": "claude",
+          "titulo": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "puntos": 530
+        },
+        {
+          "ia": "claude",
+          "titulo": "Disrupting Claude's use in a deceptive recruitment operation for Russia's war",
+          "puntos": 48
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini Titanium",
+          "puntos": 670
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini Agent",
+          "puntos": 634
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini Decision 2",
+          "puntos": 607
+        },
+        {
+          "ia": "deepseek",
+          "titulo": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
+          "puntos": 214
+        }
+      ]
     },
     "build": {
-      "ok": null,
+      "ok": true,
       "error": null
     },
     "avisos": [
-      "Ya hay un truco publicado hoy; no se añade otro."
+      "Truco publicado: «Pide a Mistral Vibe que te conecte un servidor MCP propio»."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Smart Domain Name Generator",
-      "fecha": "2026-12-16"
+      "act": "Essay Writer",
+      "fecha": "2026-12-17"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Generador de dominios cortos",
-      "para_que": "Te propone nombres de dominio cortos y originales para tu empresa o idea.",
-      "act": "Smart Domain Name Generator"
+      "titulo": "Redactor de ensayos persuasivos",
+      "para_que": "Sirve para que una IA investigue un tema, plantee una tesis y te escriba un ensayo que convence e informa.",
+      "act": "Essay Writer"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Generador de dominios cortos»."
+      "Propuesta de truco de la gente: «Redactor de ensayos persuasivos»."
     ],
     "estado": "ok"
   },
   "montajes": {
-    "seleccionado": null,
-    "propuesta": null,
+    "seleccionado": {
+      "hilo_hn": "50854572",
+      "titulo": "Show HN: A logic puzzle game where you guide lasers with mirrors and portals"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
+      "titulo": "Juego de lógica para guiar láseres con espejos y portales",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50854572"
+    },
     "descartados": [],
     "avisos": [
-      "Ya hay un montaje publicado hoy."
+      "Propuesta de montaje: «Juego de lógica para guiar láseres con espejos y portales»."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": null,
-    "propuesta": null,
-    "descartados": [],
+    "seleccionado": {
+      "repo": "https://github.com/ttop32/MouseTooltipTranslator",
+      "nombre": "MouseTooltipTranslator"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
+      "nombre": "MouseTooltipTranslator",
+      "repo": "https://github.com/ttop32/MouseTooltipTranslator"
+    },
+    "descartados": [
+      {
+        "repo": "https://github.com/vinta/pangu.js",
+        "motivo": "no ha pasado la comprobación: nombra un país, región o ciudad"
+      },
+      {
+        "repo": "https://github.com/aeonfun/opendia",
+        "motivo": "El README anima a que una IA use tus sesiones iniciadas, contraseñas guardadas, cookies y monederos del navegador, y menciona bypasses para redes sociales; eso encaja con darle a una IA control y credenciales, y con saltarse normas."
+      },
+      {
+        "repo": "https://github.com/TIGER-AI-Lab/ClawBench",
+        "motivo": "Es un banco de pruebas técnico para desarrolladores: exige Python, Docker o Podman, claves de API de modelos y ejecutar agentes sobre sitios web reales. No es un complemento para el público general."
+      }
+    ],
     "avisos": [
-      "Ya hay un complemento publicado hoy."
+      "Propuesta de complemento: «MouseTooltipTranslator»."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [],
-    "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "mates-y-deberes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ciencia-e-historia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "programar",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-imagenes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "retocar-fotos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-videos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
-        "motivo": "no han cambiado los resultados"
-      }
+    "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
     ],
+    "omitidas": [],
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Generador de dominios cortos».",
-    "Ya hay un montaje publicado hoy.",
-    "Ya hay un complemento publicado hoy.",
-    "Ya hay un truco publicado hoy; no se añade otro."
+    "Propuesta de truco de la gente: «Redactor de ensayos persuasivos».",
+    "Propuesta de montaje: «Juego de lógica para guiar láseres con espejos y portales».",
+    "Propuesta de complemento: «MouseTooltipTranslator».",
+    "Truco publicado: «Pide a Mistral Vibe que te conecte un servidor MCP propio»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-16"
+    "fecha": "2026-12-17"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ya hay un truco publicado hoy; no se añade otro.",
-  "duracion_seg": 21,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Pide a Mistral Vibe que te conecte un servidor MCP propio».",
+  "duracion_seg": 217,
   "estado": "ok"
 }
