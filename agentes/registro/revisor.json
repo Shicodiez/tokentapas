@@ -1,15 +1,27 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-16T18:14:34.490Z",
-  "fecha_dia": "2026-12-16",
+  "fecha": "2026-12-17T05:19:40.530Z",
+  "fecha_dia": "2026-12-17",
   "modo": "programado (tras el Redactor)",
   "revisados": [
     {
-      "archivo": "2026-12-16-el-uso-de-ia-en-empresas-se-duplica-y-crece-la-brecha-entre.md",
-      "titulo": "El uso de IA en empresas se duplica y crece la brecha entre compañías",
-      "ia": "chatgpt",
-      "fuente": "https://openai.com/index/enterprise-ai-in-2027",
+      "archivo": "2026-12-17-gemini-live-estrena-dos-modelos-para-conversaciones-mas.md",
+      "titulo": "Gemini Live estrena dos modelos para conversaciones más naturales",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "estado": "rechazado",
+      "motivos": [
+        "la cita \"Cómo iniciar Gemini Live en Android\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en"
+      ],
+      "instrucciones": null,
+      "segunda_opinion": "no disponible"
+    },
+    {
+      "archivo": "2026-12-17-google-marketing-platform-estrena-herramientas-de-gemini-y.md",
+      "titulo": "Google Marketing Platform estrena herramientas de Gemini y Commerce Media Suite",
+      "ia": "gemini",
+      "fuente": "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/",
       "estado": "aprobado",
       "motivos": [],
       "instrucciones": null,
@@ -17,9 +29,9 @@
     }
   ],
   "aprobados": 1,
-  "rechazados": 0,
-  "guias_revisadas": 0,
-  "guias_aprobadas": 0,
+  "rechazados": 1,
+  "guias_revisadas": 18,
+  "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "tematicas": {
     "estado": "rechazado",
@@ -53,29 +65,45 @@
     "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "aprobado",
+    "estado": "rechazado",
     "saltado": false,
-    "motivos": [],
+    "motivos": [
+      "segunda opinión: La traducción añade instrucciones de uso ('Para qué sirve', 'Cómo se usa') que el original no tiene."
+    ],
     "comprobacion": {
       "licencia": true,
       "original_en_csv": true,
       "sin_descarte": true,
       "sin_repetir": true,
+      "segunda_opinion": "rechaza",
+      "aporta": false
+    }
+  },
+  "montajes": {
+    "estado": "aprobado",
+    "saltado": false,
+    "motivos": [],
+    "comprobacion": {
+      "hilo": true,
+      "mismo_titulo": true,
+      "repo": null,
+      "sin_repetir": true,
       "segunda_opinion": "acepta",
       "aporta": true
     }
   },
-  "montajes": {
-    "estado": "sin-propuesta",
-    "saltado": true,
-    "motivos": [],
-    "comprobacion": null
-  },
   "complementos": {
-    "estado": "sin-propuesta",
-    "saltado": true,
+    "estado": "aprobado",
+    "saltado": false,
     "motivos": [],
-    "comprobacion": null
+    "comprobacion": {
+      "repo": true,
+      "licencia": true,
+      "sin_clave": true,
+      "sin_repetir": true,
+      "segunda_opinion": "acepta",
+      "aporta": true
+    }
   },
   "instrucciones": 0,
   "segunda_opinion": {
@@ -83,7 +111,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Por temática: rechazado. Trucos de la gente: aprobado.",
+  "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 5
+  "duracion_seg": 11
 }

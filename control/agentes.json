@@ -756,60 +756,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-16T19:14",
+    "ultima": "2026-12-17T06:19",
     "proxima": "2026-12-17T07:00",
-    "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Por temática: rechazado. Trucos de la gente: aprobado.",
+    "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-11T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Gemini aprende a transcribir audio real: voces de agente y grabaciones largas».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-11T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Gemini conecta más aplicaciones para que le pases tus tareas».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-11T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Mazda y OpenAI prueban agentes de IA para diseñar coches».",
-        "slug": "chatgpt",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://openai.com/index/mazda-openai-automotive-design-astra",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-11T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «Detector de plagio seco».",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-11T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «Simulador web de cadenas de fuerza en discos de plástico».",
-        "slug": null,
-        "tipo": "montajes",
-        "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50765469",
-        "cita": null
-      },
       {
         "fecha": "2026-12-11T06:13",
         "nivel": "info",
@@ -1042,6 +992,16 @@
       },
       {
         "fecha": "2026-12-16T19:14",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Generador de dominios cortos».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:19",
         "nivel": "ojo",
         "texto": "Revisor: rechazada la propuesta de «Por temática»: remove.bg: falta la cita literal de qué hace la herramienta; lumalabs.ai: falta la cita literal de qué hace la herramienta",
         "slug": null,
@@ -1051,13 +1011,53 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-16T19:14",
+        "fecha": "2026-12-17T06:19",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado «Gemini Live estrena dos modelos para conversaciones más naturales»: la cita \"Cómo iniciar Gemini Live en Android\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:19",
         "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «Generador de dominios cortos».",
+        "texto": "Revisor: aprobado «Google Marketing Platform estrena herramientas de Gemini y Commerce Media Suite».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:19",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el truco de la gente: segunda opinión: La traducción añade instrucciones de uso ('Para qué sirve', 'Cómo se usa') que el original no tiene.",
         "slug": null,
         "tipo": "trucos-gente",
         "confirmado": true,
         "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:19",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Juego de lógica para guiar láseres con espejos y portales».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50854572",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:19",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «MouseTooltipTranslator».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/ttop32/MouseTooltipTranslator",
         "cita": null
       }
     ]
