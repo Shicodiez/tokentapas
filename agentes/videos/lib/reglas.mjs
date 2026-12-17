@@ -6,7 +6,17 @@ import { motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
 
 export const ICONOS = ['arroba', 'pregunta', 'aviso', 'mas', 'almohadilla', 'microfono', 'lupa', 'foto', 'libro', 'reloj', 'sobre', 'bombilla', 'tijeras', 'bocadillo', 'altavoz', 'grafico', 'carpeta', 'lapiz', 'ojo', 'enlace', 'robot', 'movil', 'mundo', 'papel', 'engranaje', 'bandera'];
 export const REMATES = ['jamon', 'botella', 'microfono', 'cucarachas', 'paloma', 'apagon'];
-export const CIERRE = 'Más tapas de IA, en tokentapas.com.';
+// Cómo acaba cada vídeo: el camarero invita al test o a la barra (plan de visitas, fase 1). Se van turnando.
+// «cartel»: la línea de arriba del cartel que baja; debajo va siempre tokentapas.com.
+// En la voz no se dice «IA»: en «qué IA te pega» se oía «que ella te pega». Va escrito en el cartel. «corto» y «largo»: lo mismo, en los textos de las redes.
+const TEST = { pagina: 'que-ia-te-pega', corto: '¿Qué IA te pega?', largo: '¿Y a ti qué IA te pega? Haz el test' };
+const BARRA = { pagina: 'pregunta-en-la-barra', corto: 'Pide lo tuyo:', largo: 'Di qué necesitas y te decimos qué IA usar y qué escribirle' };
+export const INVITACIONES = {
+  'test-1': { ...TEST, frase: '¿Y a ti cuál te pega? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
+  'barra-1': { ...BARRA, frase: '¿Tienes otro lío? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
+  'test-2': { ...TEST, frase: '¿No sabes cuál usar? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
+  'barra-2': { ...BARRA, frase: '¿Y tú qué necesitas? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
+};
 export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
 const LARGO = { gancho: [6, 15], pulla: [3, 11], repregunta: [2, 8], solucion: [11, 25], reaccion: [3, 11], remate: [2, 10] };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
@@ -80,16 +90,17 @@ export function fallosGuion(g, truco, anteriores = []) {
 export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 
 // Los textos de cada red, siempre con la misma forma que los del primer vídeo.
-export function textosRedes(g, truco) {
+export function textosRedes(g, truco, invita = 'test-1') {
+  const { pagina, corto, largo } = INVITACIONES[invita]; const web = `tokentapas.com/${pagina}`; const aqui = `${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com`;
   const ia = nombreIA(truco.ia); const etiqueta = ia ? ` #${ia.replace(/\s/g, '')}` : '';
   const p = `${g.rotulo[0]} ${g.rotulo[1]}`.toLowerCase().replace(/^([¿¡]?)(\p{L})/u, (_, s, l) => s + l.toUpperCase()).replace(/\bia\b/g, 'IA').replace(/\bpdf\b/g, 'PDF');
-  const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.'; const mas = 'Más trucos, y qué IA usar para cada cosa';
+  const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.';
   return {
-    bluesky: `${p} 🍢\n\n${e}\n\nMás tapas de IA en tokentapas.com\n\n${hecho} #IA${etiqueta}`,
-    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\n${mas}: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...(ia ? [ia] : []), 'trucos de IA'] },
-    instagram: `${p} 🍢\n\n${e}\n\n${mas}, en tokentapas.com (enlace en el perfil).\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
-    threads: { texto: `${p} 🍢\n\n${e}\n\nMás tapas de IA en tokentapas.com\n\n${hecho}`, tema: 'Inteligencia artificial' },
-    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${mas}, en tokentapas.com. ${hecho}`, enlace: `https://tokentapas.com/trucos/${slugDe(truco.titulo)}/` },
-    tiktok: `${p} 🍢\n\n${e}\n\n${mas}, en tokentapas.com\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    bluesky: `${p} 🍢\n\n${e}\n\n${corto} ${web}\n\n${hecho} #IA${etiqueta}`,
+    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\n${largo}: https://${web}/\n\nMás trucos de IA: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...(ia ? [ia] : []), 'trucos de IA'] },
+    instagram: `${p} 🍢\n\n${e}\n\n${aqui} (enlace en el perfil).\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    threads: { texto: `${p} 🍢\n\n${e}\n\n${largo}: https://${web}/\n\n${hecho}`, tema: 'Inteligencia artificial' },
+    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${aqui}. ${hecho}`, enlace: `https://tokentapas.com/trucos/${slugDe(truco.titulo)}/` },
+    tiktok: `${p} 🍢\n\n${e}\n\n${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
   };
 }

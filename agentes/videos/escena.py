@@ -87,7 +87,7 @@ def main(guion, carpeta, sal_escena, sal_voz):
     bichos = [dict(tipo=p['tipo'], ini=p['ini'], fin=max(p['fin'], p['ini']+.9), **r.choice([dict(de=1000, a=60), dict(de=100, a=1000)])) for p in r.sample([p for p in planos if p['ini'] > 2], 3)] if g['gag'] != 'cucarachas' else []
     gestos = [dict(quien=CAM, ini=gag['ini']+.31, fin=cie['ini'], abre=1.1, modo='arriba')] if g['gag'] in ('jamon', 'botella', 'microfono') else []
     gestos.append(dict(quien=CAM, ini=cie['fin']+.1, fin=total-.1, abre=.9, modo='arriba'))
-    json.dump(dict(dur=total, semilla=g['semilla'], rotulo=dict(lineas=[x.upper() for x in g['rotulo']], fin=min(2.7, F['gancho']['fin'])), pizarra=[x.upper() for x in g['pizarra']], decorado=g['decorado'], cartel=['Más tapas de IA en', 'tokentapas.com'],
+    json.dump(dict(dur=total, semilla=g['semilla'], rotulo=dict(lineas=[x.upper() for x in g['rotulo']], fin=min(2.7, F['gancho']['fin'])), pizarra=[x.upper() for x in g['pizarra']], decorado=g['decorado'], cartel=g.get('cartel') or ['Más tapas de IA en', 'tokentapas.com'],
         voz=[dict(quien=f['quien'], ini=f['ini'], fin=f['fin'], trozos=f['trozos']) for f in fs], planos=planos, gestos=gestos,
         props=dict(cartones=ca, cartones_fin=sol['fin']+.1, mano=mano, icono=ic, campana=sol['ini']+.5, gag=gag, cartel=cie['ini']+.55, rompe=cie['fin']+.05, micro=micro, bichos=bichos)), open(sal_escena, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     sonido(g, carpeta, fs, total, sal_voz); print(f'escena de {total:.1f} s, {len(planos)} planos, remate «{g["gag"]}»')
