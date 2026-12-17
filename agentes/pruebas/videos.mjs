@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, cp } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { elegirTruco, repartir, escribir, hacerGuion, ESPEJO, PUERTA } from '../videos/guion.mjs';
+import { repartir, escribir, hacerGuion, ESPEJO, PUERTA } from '../videos/guion.mjs';
 import { INVITACIONES, fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
+import { TIPOS, elegirTema, todosLosTemas } from '../videos/lib/temas.mjs';
 import { pedirJson } from '../videos/lib/gemini.mjs';
 import { decidir, guardar, fallo } from '../videos/index.mjs';
 
@@ -19,6 +20,7 @@ const T = trucos.find((t) => t.titulo.startsWith('Pide a Gemini que use una app'
 const B = { gancho: '¡Camarero! Tengo el correo, la agenda y el mapa abiertos y no me aclaro.', pulla: 'Vas de app en app como yo de mesa en mesa.', repregunta: '¿Y no hay un atajo?', solucion: 'Truco de la casa: en Gemini escribes arroba, eliges la app y va él a buscarlo.', reaccion: 'Yo escribo arroba y me traen otra caña.', remate: 'Esa app se llama camarero. Y cobra.',
   rotulo: ['¿SALTAS DE', 'APP EN APP?'], pizarra: ['CONECTORES', 'DE GEMINI'], cartones: [{ texto: 'agenda', palabra: 'app' }, { texto: 'mapa', palabra: 'eliges' }, { texto: 'nada', palabra: 'lavadora' }], coge: true, icono: { id: 'arroba', palabra: 'arroba' },
   titulo: 'El truco de la arroba en Gemini', entradilla: 'En Gemini escribes arroba, eliges la app y va él a buscarlo.', alt: 'Dibujos de papel recortado en un bar. Una clienta se queja de sus apps y el camarero le cuenta el truco de la arroba en Gemini.' };
+const temas = await todosLosTemas(process.cwd(), '2026-12-18'); const TT = temas.find((t) => t.titulo === T.titulo);
 const vacio = { hechos: [], fallos: {} };
 async function casa(extra = {}) {
   const raiz = await mkdtemp(path.join(os.tmpdir(), 'videos-'));
@@ -38,10 +40,34 @@ for (const [n, cambio, re] of [
 ]) await prueba(`tira un guion con ${n}`, () => assert.match(fallosGuion(ordenar({ ...B, ...cambio }), T).join('|'), re));
 await prueba('«ridículo» no es una palabra fea, y «culo» sí', () => { assert.deepEqual(fallosGuion(ordenar({ ...B, remate: 'Qué ridículo.' }), T), []); assert.match(fallosGuion(ordenar({ ...B, remate: 'Mueve el culo.' }), T).join(), /sexo/); });
 await prueba('no repite chistes', () => assert.match(fallosGuion(ordenar(B), T, [{ guion: { reaccion: 'Pues a mí escribo arroba y me traen un café.' } }]).join('|'), /repite un chiste/));
-await prueba('vale cualquier nivel, y nunca uno hecho', () => {
-  const a = elegirTruco(trucos, vacio); assert.notEqual(a.indexar, false);
-  assert.notEqual(elegirTruco(trucos, { hechos: [{ truco: a.titulo, ia: a.ia }], fallos: {} }).titulo, a.titulo);
-  assert.equal(elegirTruco(trucos, { hechos: trucos.map((t) => ({ truco: t.titulo })), fallos: {} }), null);
+await prueba('hay temas de todo el material de la web, con su fuente y su página', async () => {
+  assert.deepEqual([...new Set(temas.map((t) => t.tipo))].sort(), Object.keys(TIPOS).sort());
+  for (const t of temas) { assert(t.fuente.length >= 60 && !/undefined|null|\{|<\w/.test(t.fuente), `${t.titulo}: ${t.fuente.slice(0, 120)}`); assert(/^\/[a-z-]+\//.test(t.pagina)); }
+  for (const [k, v] of Object.entries(TIPOS)) assert(v.rotulo.length <= 16, k);
+  const indice = await readFile('src/lib/escuela.ts', 'utf8');   // cada clase con consejos da algún tema; la tabla «Quién tiene qué» no tiene
+  for (const [, slug] of indice.matchAll(/slug: '([^']+)'/g)) if (slug !== 'quien-tiene-que') assert(temas.some((t) => t.pagina === `/escuela/${slug}/`), slug);
+});
+await prueba('lo que no se enseña a Google y las novedades viejas no van a las redes', async () => {
+  const c = await casa({ 'data/trucos.json': [{ ...T, indexar: false }] }); await mkdir(path.join(c.raiz, 'data/novedades'));
+  const nov = (fecha, extra = '') => `---\ntitulo: "Novedad del ${fecha}"\nfecha: "${fecha}"\nresumen: "Gemini hace algo nuevo y sirve para algo."\nia: "gemini"\n${extra}---\n\nTexto de la novedad.\n`;
+  for (const [f, x] of [['2026-12-17'], ['2026-11-01'], ['2026-12-16', 'indexar: false\n']]) await writeFile(path.join(c.raiz, `data/novedades/${f}-x.md`), nov(f, x));
+  assert.deepEqual((await todosLosTemas(c.raiz, '2026-12-18')).map((t) => t.titulo), ['Novedad del 2026-12-17']);
+});
+await prueba('va alternando el material, sin repetir tema, y lo nuevo entra solo', () => {
+  const r = { hechos: [], fallos: {} }; const n = Math.min(60, temas.length);
+  for (let i = 0; i < n; i++) { const t = elegirTema(temas, r, null, new Map(), '2026-12-18'); assert.notEqual(t.tipo, r.hechos.at(-1)?.tipo, `dos seguidos de ${t.tipo}`); r.hechos.push({ truco: t.titulo, tipo: t.tipo, ia: t.ia, nombra: t.nombra }); }
+  assert.equal(new Set(r.hechos.map((h) => h.truco)).size, n); assert.equal(new Set(r.hechos.slice(0, 21).map((h) => h.tipo)).size, Object.keys(TIPOS).length, 'en tres semanas tiene que salir de todo');
+  const nueva = { tipo: 'novedad', titulo: 'Recién llegada', ia: 'grok', nombra: ['Grok'], fecha: '2026-12-18', fuente: 'x', pagina: '/novedades/x/' };
+  const sinNov = { ...r, hechos: r.hechos.filter((h) => h.tipo !== 'novedad') }; assert.equal(elegirTema([...temas.filter((t) => t.tipo !== 'novedad'), nueva], sinNov, null, new Map(), '2026-12-18').titulo, 'Recién llegada');
+  assert.equal(elegirTema(temas, { hechos: temas.map((t) => ({ truco: t.titulo })), fallos: {} }), null);
+});
+await prueba('una comparativa nombra a las dos, y un consejo general, a ninguna', () => {
+  const c = temas.find((t) => t.pagina === '/guias/chatgpt-o-claude/'); const e = temas.find((t) => t.tipo === 'escuela');
+  const dos = { ...B, solucion: 'Para dibujar el cartel, ChatGPT. Claude no hace fotos, pero te monta la calculadora de las cuentas al lado del chat.', cartones: [{ texto: 'cartel', palabra: 'cartel' }], icono: null };
+  assert.deepEqual(fallosGuion(ordenar(dos), c), []); assert.match(fallosGuion(ordenar(B), c).join('|'), /no dice «ChatGPT»/);
+  const general = { ...B, solucion: 'Dile a tu inteligencia artificial que te pregunte lo que le falte antes de empezar, y deja de inventar.', cartones: [{ texto: 'pregunta', palabra: 'pregunte' }], icono: null };
+  assert.deepEqual(fallosGuion(ordenar(general), e), []); assert.match(fallosGuion(ordenar(B), e).join('|'), /otra marca/);
+  const t = textosRedes(dos, c); assert(t.instagram.includes('#ChatGPT #Claude') && t.youtube.descripcion.includes('https://tokentapas.com/guias/chatgpt-o-claude/')); assert(!/undefined|null/.test(JSON.stringify(textosRedes(general, e))));
 });
 await prueba('el reparto cambia de un vídeo a otro y nunca junta dos voces iguales', () => {
   const r = { hechos: [], fallos: {} };
@@ -74,7 +100,7 @@ await prueba('con el sí, deja la orden de publicar', async () => { const x = aw
 await prueba('con el sí, pero si Gemini no lo ha visto, no se publica', async () => { assert.equal((await hecho({ publicar_solo: true }, { ...BIEN, ojo: { error: '429' } })).d.aprobado, false); });
 await prueba('un fallo se apunta y a la tercera se deja ese truco', async () => {
   const x = await hecho({ publicar_solo: false }, BIEN); const c = await casa(); for (let i = 0; i < 3; i++) await fallo({ raiz: c.raiz, carpeta: x.carpeta, motivo: 'Mal.' });
-  const r = await c.leer('agentes/registro/videos.json'); assert.equal(r.estado, 'fallo'); assert.equal(r.fallos[T.titulo], 3); assert.notEqual(elegirTruco([T], r)?.titulo, T.titulo);
+  const r = await c.leer('agentes/registro/videos.json'); assert.equal(r.estado, 'fallo'); assert.equal(r.fallos[T.titulo], 3); assert.notEqual(elegirTema([TT], r)?.titulo, T.titulo);
 });
 await prueba('los días, el freno y la orden', async () => {
   const c = await casa(); const d = (hoy, evento = 'workflow_run') => decidir({ raiz: c.raiz, evento, hoy }).then((x) => x.cuantos);
@@ -85,8 +111,8 @@ await prueba('los días, el freno y la orden', async () => {
 });
 const LARGO = { ...B, rotulo: ['¿CATORCE LETRA', 'CATORCE LETRA?'], entradilla: 'a'.repeat(170) };   // lo más largo que dejan las reglas
 await prueba('los textos caben en todas las redes, con cualquier invitación y cualquier IA', () => {
-  for (const invita of Object.keys(INVITACIONES)) for (const ia of ['chatgpt', 'claude', 'gemini', 'copilot', 'grok', 'deepseek', 'mistral', 'meta-ai', 'qwen', 'kimi']) {
-    const t = textosRedes(LARGO, { ...T, ia }, invita); const n = [...t.bluesky].length; assert(n <= 300, `bluesky, ${invita}, ${ia}: ${n}`); assert([...t.threads.texto].length <= 490);
+  for (const invita of Object.keys(INVITACIONES)) for (const ia of ['chatgpt', 'claude', 'gemini', 'copilot', 'grok', 'deepseek', 'mistral', 'meta-ai', 'qwen', 'kimi', ['ChatGPT', 'DeepSeek'], ['ChatGPT', 'Meta AI']]) {
+    const t = textosRedes(LARGO, Array.isArray(ia) ? { ...T, nombra: ia } : { ...T, ia }, invita); const n = [...t.bluesky].length; assert(n <= 300, `bluesky, ${invita}, ${ia}: ${n}`); assert([...t.threads.texto].length <= 490);
   }
   assert(/^¿Saltas de app en app\? 🍢/.test(textosRedes(B, T).tiktok));
 });
@@ -116,8 +142,8 @@ await prueba('cola: aprueba solo ese vídeo y respeta el freno', async () => {
 });
 await prueba('un «No» repite el truco con otro guion; con dos, se deja', () => {
   const r = { hechos: [{ id: 'x1', truco: T.titulo }], fallos: {} }; const d = (...l) => decisionesVideos(l);
-  assert.equal(elegirTruco([T], r), null); assert.equal(elegirTruco([T], r, null, d(vale('x1', 'no'))).titulo, T.titulo);
-  r.hechos.push({ id: 'x2', truco: T.titulo }); assert.equal(elegirTruco([T], r, null, d(vale('x1', 'no'))), null); assert.equal(elegirTruco([T], r, null, d(vale('x1', 'no'), vale('x2', 'no'))), null);
+  assert.equal(elegirTema([TT], r), null); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'))).titulo, T.titulo);
+  r.hechos.push({ id: 'x2', truco: T.titulo }); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'))), null); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'), vale('x2', 'no'))), null);
 });
 await prueba('el porqué del «No» llega al guionista', async () => { const p = gemini({ guiones: [B] }, nota()); await escribir({ truco: T, r: R, anteriores: [], pegas: ['Demasiado cuñado'], pedir: p, avisar() {} }); assert.match(p.vistos[0], /Demasiado cuñado/); });
 await prueba('con 10 sin mirar, no hace más', async () => { const c = await casa({ 'agentes/redes/videos.json': Array.from({ length: 10 }, (_, i) => ({ id: `v${i}` })) }); const d = () => decidir({ raiz: c.raiz, evento: 'workflow_run', hoy: '2026-12-18' }); assert.equal((await d()).cuantos, 0); await mkdir(path.join(c.raiz, 'control')); await c.poner('control/decisiones.json', [vale('v1', 'no')]); assert.equal((await d()).cuantos, 1); });

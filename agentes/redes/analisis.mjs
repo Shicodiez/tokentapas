@@ -12,6 +12,7 @@ const MIN_GRUPO = 4;
 const MIN_NORMAL = 5; // vídeos para saber qué es «lo normal» en una red
 const VUELTAS = 4000;
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MATERIAL = { truco: 'Trucos', comparativa: 'Comparativas', guia: 'Guías', novedad: 'Novedades', tarea: '¿Qué IA uso?', privacidad: 'Privacidad', escuela: 'La escuela', tematica: 'Por temática', cuece: 'Lo que se cuece' };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral Vibe', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
 
 const media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
@@ -98,7 +99,7 @@ export function analizar({ publicados, hechos, personajes = [], activas, horario
     const fecha = salidas.map((p) => p.fecha).sort()[0];
     return {
       id, titulo: f.truco ?? id, fecha, hora: franja(fecha.slice(11)), dia: DIAS[new Date(`${fecha.slice(0, 10)}T12:00:00Z`).getUTCDay()],
-      tema: IAS[f.ia] ?? f.ia ?? null, personaje: personajes.find((p) => p.id === f.cliente)?.nombre ?? f.cliente ?? null, segundos: f.dur ?? null,
+      tema: IAS[f.ia] ?? f.ia ?? null, material: MATERIAL[f.tipo ?? 'truco'] ?? f.tipo, personaje: personajes.find((p) => p.id === f.cliente)?.nombre ?? f.cliente ?? null, segundos: f.dur ?? null,
       redes: Object.fromEntries(salidas.map((p) => [p.red, { enlace: p.enlace, ...(ultima(id, p.red) ?? {}) }])),
       vistas: suma(salidas.map((p) => ultima(id, p.red)?.vistas)),
       reacciones: suma(salidas.flatMap((p) => { const u = ultima(id, p.red) ?? {}; return [u.gusta, u.comentarios, u.compartidos, u.guardados]; })),
@@ -121,7 +122,7 @@ export function analizar({ publicados, hechos, personajes = [], activas, horario
       };
     }),
     comparaciones: [
-      por('Hora', (v) => v.hora), por('Día', (v) => v.dia), por('Tema', (v) => v.tema),
+      por('Hora', (v) => v.hora), por('Día', (v) => v.dia), por('Tema', (v) => v.tema), por('Material', (v) => v.material),
       por('Personaje', (v) => v.personaje), por('Duración', (v) => (v.segundos ? tramo(v.segundos) : null)),
     ],
     videos: videos.slice(-40).reverse(),

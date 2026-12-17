@@ -30,7 +30,7 @@ export async function decidir({ raiz, evento, hoy = hoyMadrid() }) {
   if (await existe(path.join(raiz, 'agentes/PARADA'))) return { cuantos: 0, motivo: 'Freno echado.' };
   const orden = await leerJson(path.join(raiz, 'agentes/videos/orden.json'), {});
   if (evento === 'push') return orden.accion === 'hacer' ? { cuantos: Math.min(3, Math.max(1, orden.cuantos ?? 1)), truco: orden.truco ?? '', motivo: 'Orden a mano.' } : { cuantos: 0, motivo: 'Sin orden.' };
-  if (evento === 'workflow_dispatch') return { cuantos: 1, motivo: 'Lanzado a mano.' };
+  if (evento === 'workflow_dispatch') return { cuantos: 1, truco: process.env.VIDEO_TEMA ?? '', motivo: 'Lanzado a mano.' };
   const { dias = [] } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
   const dia = new Date(`${hoy}T12:00:00Z`).getUTCDay() || 7;
   const r = await abrir(raiz);
@@ -51,8 +51,8 @@ export async function guardar({ raiz, carpeta, url }) {
   const malos = Object.entries(REDES).flatMap(([n, c]) => c({ ...v, bytes: Math.round((inf.mb ?? 1) * 1e6) }).map((f) => `${n}: ${f}`));
   if (malos.length) throw new Error(`Los textos no valen. ${malos.join('; ')}`);
   await escribirJson(path.join(raiz, 'agentes/redes/videos.json'), [...lista.filter((x) => x.id !== g.id), v].slice(-30));
-  const { id, fecha, truco, ia, cliente, tercero, gag, decorado, invita, nota } = g;
-  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, ia, cliente, tercero, gag, decorado, invita, nota, aprobado, video: url, dur: inf.dur, ojo: inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])) }];
+  const { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota } = g;
+  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, aprobado, video: url, dur: inf.dur, ojo: inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])) }];
   delete r.fallos[truco];
   await cerrar(raiz, r, 'ok', `Vídeo hecho: «${truco}» (${inf.dur} s). ${aprobado ? 'Se publica solo.' : 'Espera el Vale de Sergio en La cocina.'}`);
   if (aprobado) await escribirJson(path.join(raiz, 'agentes/redes/orden.json'), { accion: 'publicar', video: id });
@@ -61,9 +61,9 @@ export async function guardar({ raiz, carpeta, url }) {
 
 export async function fallo({ raiz, carpeta, motivo }) {
   const r = await abrir(raiz); const g = await leerJson(path.join(carpeta, 'guion.json'), null); const inf = await leerJson(path.join(carpeta, 'informe.json'), null);
-  // Si lo que falla es Gemini (saturado o sin cupo), el truco no tiene la culpa.
+  // Si lo que falla es Gemini (saturado o sin cupo), el tema no tiene la culpa.
   if (g?.truco && !/Gemini no contesta/.test(motivo)) r.fallos[g.truco] = (r.fallos[g.truco] ?? 0) + 1;
-  await cerrar(raiz, r, 'fallo', `${motivo}${g?.truco ? ` Truco: «${g.truco}».` : ''}${inf?.fallos?.length ? ` ${inf.fallos.join('; ')}` : ''}`.slice(0, 900));
+  await cerrar(raiz, r, 'fallo', `${motivo}${g?.truco ? ` Tema: «${g.truco}».` : ''}${inf?.fallos?.length ? ` ${inf.fallos.join('; ')}` : ''}`.slice(0, 900));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

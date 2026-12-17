@@ -8,6 +8,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tema:
+        description: "Título exacto del tema (vacío = el que toque)"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -40,6 +45,8 @@ jobs:
 
       - name: Ver si toca
         id: toca
+        env:
+          VIDEO_TEMA: ${{ inputs.tema }}
         run: node agentes/videos/index.mjs decidir
 
       - name: Preparar Python

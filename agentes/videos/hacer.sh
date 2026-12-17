@@ -12,7 +12,7 @@ mal() { echo "FALLO: $1"; node $A/index.mjs fallo "$T" "$1"; subir "Vídeos: no 
 listo=no
 for i in 1 2 3; do
   node $A/guion.mjs "$T/guion.json" 2>"$T/error.txt"; c=$?; grep -v "^    at\|^$" "$T/error.txt"
-  [ $c = 4 ] && { echo "Sin trucos nuevos."; exit 0; }
+  [ $c = 4 ] && { echo "Sin temas nuevos."; exit 0; }
   [ $c = 0 ] || mal "No ha salido un guion bueno. $(grep -m1 "^Error:" "$T/error.txt" | cut -c1-400)"
   python $A/voces.py "$T/guion.json" "$T/voces" 2>&1 | grep -v "it/s" | tee "$T/voces.txt"; [ "${PIPESTATUS[0]}" = 0 ] && { listo=si; break; }
   echo "Las voces no han salido bien: otro guion."

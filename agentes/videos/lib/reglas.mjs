@@ -21,6 +21,10 @@ export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 
 const LARGO = { gancho: [6, 15], pulla: [3, 11], repregunta: [2, 8], solucion: [11, 25], reaccion: [3, 11], remate: [2, 10] };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
 export const nombreIA = (ia) => IAS[ia] ?? null;
+// IAs que tiene que decir la solución, y marcas que pueden salir en el guion (src: lib/temas.mjs)
+export const debeNombrar = (t) => t.nombra ?? [nombreIA(t.ia)].filter(Boolean);
+export const fuenteTruco = (t) => [`IA: ${nombreIA(t.ia)}`, `Título: ${t.titulo}`, `Qué hace: ${t.texto}`, t.para_que_te_sirve && `Para qué sirve: ${t.para_que_te_sirve}`,
+  t.pasos?.length && `Pasos: ${t.pasos.map((p, i) => `${i + 1}. ${p}`).join(' ')}`, t.necesitas?.length && `Hace falta: ${t.necesitas.join(' ')}`, t.ojo_con?.length && `Límites y avisos: ${t.ojo_con.join(' ')}`].filter(Boolean).join('\n');
 const AJENAS = /\b(chatgpt|openai|claude|anthropic|copilot|grok|deepseek|mistral|kimi|qwen|gemini|meta ai|apple|microsoft|amazon|facebook|instagram|whatsapp|tiktok|youtube|siri|alexa|netflix|torrente|south park)\b/gi;
 const FEAS = [
   ['insulto o taco', /\b(tont[oa]s?|idiotas?|gilipollas|est[uú]pid[oa]s?|imb[eé]cil(es)?|subnormal|retrasad[oa]|mierda|co[ñn]o|joder|hostias?|cabr[oó]n|zorra|put[oa]s?|polla|cojones|maric[oó]n|gord[oa]s?)\b/i],
@@ -50,7 +54,7 @@ export function ordenar(g) {
 
 export function fallosGuion(g, truco, anteriores = []) {
   const f = [];
-  const ia = nombreIA(truco.ia);
+  const nombra = debeNombrar(truco); const valen = new Set([...nombra, ...(truco.permite ?? [])].map(llano));
   for (const k of FRASES) {
     const n = palabras(g[k]).length;
     if (!n) { f.push(`falta «${k}»`); continue; }
@@ -61,11 +65,12 @@ export function fallosGuion(g, truco, anteriores = []) {
     for (const [que, re] of FEAS) { const m = g[k].match(re); if (m) f.push(`${k}: ${que} («${m[0]}»)`); }
     const lugar = paisMencionado(g[k]); if (lugar) f.push(`${k}: nombra un lugar (${lugar})`);
     for (const m of muletillasEn(g[k])) f.push(`${k}: muletilla de IA («${m.muestra}»)`);
-    for (const [m] of g[k].matchAll(AJENAS)) if (!ia || llano(m) !== llano(ia)) f.push(`${k}: nombra otra marca («${m}»)`);
+    for (const [m] of g[k].matchAll(AJENAS)) if (!valen.has(llano(m))) f.push(`${k}: nombra otra marca («${m}»)`);
   }
   const total = FRASES.reduce((n, k) => n + palabras(g[k]).length, 0);
   if (total < 38 || total > 66) f.push(`en total son ${total} palabras y van de 38 a 62`);
-  if (ia && !llano(g.solucion).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
+  for (const ia of nombra) if (!llano(g.solucion).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
+  if (!nombra.length && !truco.permite?.length && !/\b(ia|inteligencia artificial)\b/.test(llano(g.solucion))) f.push('la solución no dice «inteligencia artificial»');
   for (const m of motivosDePago(g.solucion)) f.push(`solucion: habla de pago («${m.muestra ?? m.texto ?? m}»)`);
   for (const m of motivosPeligrosos(FRASES.map((k) => g[k]))) f.push(`consejo peligroso: ${m}`);
   if (!Array.isArray(g.rotulo) || g.rotulo.length !== 2 || g.rotulo.some((l) => !String(l).trim() || [...String(l)].length > 14)) f.push('rotulo: son 2 líneas de 14 letras como mucho');
@@ -92,15 +97,16 @@ export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 // Los textos de cada red, siempre con la misma forma que los del primer vídeo.
 export function textosRedes(g, truco, invita = 'test-1') {
   const { pagina, corto, largo } = INVITACIONES[invita]; const web = `tokentapas.com/${pagina}`; const aqui = `${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com`;
-  const ia = nombreIA(truco.ia); const etiqueta = ia ? ` #${ia.replace(/\s/g, '')}` : '';
+  const ias = debeNombrar(truco); const etiqueta = ias.map((ia) => ` #${ia.replace(/\s/g, '')}`).join('');
+  const suya = `https://tokentapas.com${truco.pagina ?? `/trucos/${slugDe(truco.titulo)}/`}`;
   const p = `${g.rotulo[0]} ${g.rotulo[1]}`.toLowerCase().replace(/^([¿¡]?)(\p{L})/u, (_, s, l) => s + l.toUpperCase()).replace(/\bia\b/g, 'IA').replace(/\bpdf\b/g, 'PDF');
   const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.';
   return {
-    bluesky: `${p} 🍢\n\n${e}\n\n${corto} ${web}\n\n${hecho} #IA${etiqueta}`,
-    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\n${largo}: https://${web}/\n\nMás trucos de IA: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...(ia ? [ia] : []), 'trucos de IA'] },
+    bluesky: `${p} 🍢\n\n${e}\n\n${corto} ${web}\n\n${hecho} #IA${ias.length > 1 ? '' : etiqueta}`,
+    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\nEntero, en la web: ${suya}\n\n${largo}: https://${web}/\n\nMás trucos de IA: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...ias, 'trucos de IA'] },
     instagram: `${p} 🍢\n\n${e}\n\n${aqui} (enlace en el perfil).\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
     threads: { texto: `${p} 🍢\n\n${e}\n\n${largo}: https://${web}/\n\n${hecho}`, tema: 'Inteligencia artificial' },
-    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${aqui}. ${hecho}`, enlace: `https://tokentapas.com/trucos/${slugDe(truco.titulo)}/` },
+    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${aqui}. ${hecho}`, enlace: suya },
     tiktok: `${p} 🍢\n\n${e}\n\n${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
   };
 }

@@ -1,11 +1,12 @@
-// Elige un truco de la web y escribe el guion del vídeo con Gemini. Uso: node agentes/videos/guion.mjs trabajo/guion.json
+// Elige un tema de la web (trucos, guías, comparativas, novedades, escuela…: lib/temas.mjs) y escribe el guion del vídeo con Gemini. Uso: node agentes/videos/guion.mjs trabajo/guion.json
 // Cuatro guiones por vuelta; el código tira los que no cumplen y otra lectura, con la fuente delante, elige el mejor o los rechaza todos.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
 import { pedirJson } from './lib/gemini.mjs';
 import { decisionesVideos } from '../redes/cola.mjs';
-import { FRASES, ICONOS, INVITACIONES, REMATES, fallosGuion, nombreIA, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
+import { FRASES, ICONOS, INVITACIONES, REMATES, debeNombrar, fallosGuion, fuenteTruco, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
+import { TIPOS, elegirTema, todosLosTemas } from './lib/temas.mjs';
 
 const VUELTAS = 4;
 const GENTE = {
@@ -33,17 +34,6 @@ const azar = (semilla) => { let n = 0; return (lista) => lista[parseInt(hash(`${
 // no repite lo de los últimos vídeos, salvo que no quede otra cosa
 const nuevo = (toca, lista, usados) => toca(lista.filter((x) => !usados.includes(JSON.stringify(x))).length ? lista.filter((x) => !usados.includes(JSON.stringify(x))) : lista);
 
-export function elegirTruco(trucos, registro, pedido = null, dichas = new Map()) {
-  if (pedido) { const t = trucos.find((x) => slugDe(x.titulo) === slugDe(pedido)); if (!t) throw new Error(`No existe el truco «${pedido}».`); return t; }
-  // Un truco con un «No» de Sergio se vuelve a intentar con otro guion; con dos, se deja.
-  const noes = (t) => registro.hechos.filter((h) => h.truco === t && dichas.get(h.id)?.orden === 'no').length;
-  const hechos = new Set(registro.hechos.filter((h) => dichas.get(h.id)?.orden !== 'no' || noes(h.truco) > 1).map((h) => h.truco));
-  const libres = trucos.filter((t) => t?.titulo && t.fuentes?.length && t.indexar !== false && nombreIA(t.ia) && !hechos.has(t.titulo) && (registro.fallos?.[t.titulo] ?? 0) < 3);
-  // Todos los niveles valen igual (Sergio, 17 dic): primero los que no han fallado y los de una IA que no acabe de salir
-  const peso = (t) => (registro.fallos?.[t.titulo] ?? 0) * 3 + (registro.hechos.slice(-2).some((h) => h.ia === t.ia) ? 1 : 0);
-  return libres.sort((a, b) => peso(a) - peso(b) || (a.fecha < b.fecha ? 1 : -1))[0] ?? null;
-}
-
 export function repartir(registro, semilla, voces) {
   const toca = azar(semilla); const ult = registro.hechos.slice(-5); const ya = (f) => ult.map((h) => JSON.stringify(f(h)));
   const ids = Object.keys(GENTE); const gente = ult.flatMap((h) => [JSON.stringify(h.cliente), JSON.stringify(h.tercero)]).slice(-8);
@@ -53,8 +43,15 @@ export function repartir(registro, semilla, voces) {
     invita: nuevo(toca, Object.keys(INVITACIONES), ya((h) => h.invita).slice(-3)) };   // con cuatro, no repite hasta que han salido todas
 }
 
-export const fuenteDe = (t) => [`IA: ${nombreIA(t.ia)}`, `Título: ${t.titulo}`, `Qué hace: ${t.texto}`, t.para_que_te_sirve && `Para qué sirve: ${t.para_que_te_sirve}`,
-  t.pasos?.length && `Pasos: ${t.pasos.map((p, i) => `${i + 1}. ${p}`).join(' ')}`, t.necesitas?.length && `Hace falta: ${t.necesitas.join(' ')}`, t.ojo_con?.length && `Límites y avisos: ${t.ojo_con.join(' ')}`].filter(Boolean).join('\n');
+export const fuenteDe = (t) => t.fuente ?? fuenteTruco(t);
+const tipoDe = (t) => TIPOS[t.tipo ?? 'truco'] ?? TIPOS.truco;
+// Qué nombres van en la solución, según el tema
+function reglaNombres(t) {
+  const n = debeNombrar(t);
+  if (n.length > 1) return `nombra las dos, ${n.join(' y ')}`;
+  if (n.length) return `y en qué IA (${n[0]})`;
+  return t.permite?.length ? `y con qué herramienta (una de estas: ${t.permite.join(', ')})` : 'y dilo con las palabras «la inteligencia artificial» o «tu inteligencia artificial» (con las siglas, la voz no se entiende). El consejo vale para cualquiera: no nombres ninguna marca';
+}
 
 const EJEMPLOS = `EJEMPLO 1 (aprobado por el jefe)
 gancho (La de los aros): ¡Camarero! Tengo el correo, la agenda y el mapa abiertos y no me aclaro.
@@ -75,21 +72,21 @@ remate: Señora, a su marido no hay IA que lo resuma.`;
 
 function promptGuion(truco, r, anteriores, quejas, pegas = []) {
   const g = (id) => `${GENTE[id][0]} (${GENTE[id][1]})`;
-  return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve con un truco de IA. Público: adultos que no saben de tecnología.
+  return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve. Hoy le cuenta ${tipoDe(truco).que}. Público: adultos que no saben de tecnología.
 
 HOY SALEN
 - Cliente: ${g(r.cliente)}
 - Un tercero que se mete donde no le llaman: ${g(r.tercero)}
 
-LA FUENTE (lo único cierto que puedes contar del truco)
+LA FUENTE (lo único cierto que puedes contar)
 ${fuenteDe(truco)}
-
+${tipoDe(truco).regla ? `\nQUÉ CONTAR HOY\n${tipoDe(truco).regla}\n` : ''}
 LAS SEIS FRASES, en este orden
 1. gancho (cliente): su problema, concreto y reconocible, en primera persona. Una situación con detalle (quién, cuánto, dónde), nada de «necesito ayuda con mis documentos». De 6 a 14 palabras.
 2. pulla (camarero): le contesta con una comparación inesperada. De 3 a 11 palabras.
-3. repregunta (cliente): corta, da pie al truco. De 2 a 8 palabras.
-4. solucion (camarero): el truco de verdad, para que quien lo oiga sepa QUÉ hacer y en qué IA (${nombreIA(truco.ia)}). SOLO lo que dice la fuente. Con su gracia, pero que se entienda a la primera. De 11 a 24 palabras, en frases cortas. Que nadie pueda entenderla mal: un chiste ahí que parezca una instrucción no vale.
-5. reaccion (el tercero): entiende el truco a su manera, desde su propia vida y su personaje. De 3 a 11 palabras.
+3. repregunta (cliente): corta, da pie a la solución. De 2 a 8 palabras.
+4. solucion (camarero): lo que de verdad ayuda, para que quien lo oiga sepa QUÉ hacer; ${reglaNombres(truco)}. SOLO lo que dice la fuente. Con su gracia, pero que se entienda a la primera. De 11 a 24 palabras, en frases cortas. Que nadie pueda entenderla mal: un chiste ahí que parezca una instrucción no vale.
+5. reaccion (el tercero): entiende la solución a su manera, desde su propia vida y su personaje. De 3 a 11 palabras.
 6. remate (camarero): le da la vuelta a lo que acaba de decir el tercero. Es el golpe final: la palabra graciosa va LA ÚLTIMA. De 2 a 9 palabras.
 Entre las seis, 62 palabras como mucho: el vídeo tiene que ir ligero.
 
@@ -114,9 +111,9 @@ ADEMÁS
 - cartones: 2 o 3 cartones que salen mientras se cuenta la solución. «texto»: una palabra de 10 letras como mucho. «palabra»: la palabra EXACTA de la solución en la que aparece, sin repetir.
 - coge: true si tiene sentido que una mano se lleve el último cartón; si no, false.
 - icono: «id» de esta lista: ${ICONOS.join(', ')}. «palabra»: la palabra EXACTA de la solución en la que baja.
-- titulo: para YouTube, de 15 a 80 letras, con el nombre de la IA, sin exagerar.
-- entradilla: qué hace el truco, en una o dos frases, de 40 a 170 letras, hablando de tú. Solo con la fuente.
-- alt: describe el vídeo a quien no lo ve (dibujos de papel recortado en un bar, quién habla, qué truco es y cómo acaba), de 80 a 480 letras.
+- titulo: para YouTube, de 15 a 80 letras, ${debeNombrar(truco).length ? `con ${debeNombrar(truco).join(' y ')}` : 'diciendo que va de IA'}, sin exagerar.
+- entradilla: qué te cuenta el vídeo, en una o dos frases, de 40 a 170 letras, hablando de tú. Solo con la fuente.
+- alt: describe el vídeo a quien no lo ve (dibujos de papel recortado en un bar, quién habla, qué consejo da y cómo acaba), de 80 a 480 letras.
 ${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${pegas.length ? `\nLO QUE NO LE GUSTÓ AL DUEÑO EN OTROS VÍDEOS (son opiniones sobre el humor y el tono; las reglas fijas mandan)\n${pegas.map((q) => `- ${q.replace(/\s+/g, ' ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
 Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. Antes de dar cada uno, léelo en voz alta por dentro: si el remate no pega con la reacción o suena a chiste de calendario, cámbialo.
 Devuelve SOLO este JSON: {"guiones":[{"gancho":"","pulla":"","repregunta":"","solucion":"","reaccion":"","remate":"","rotulo":["",""],"pizarra":["",""],"cartones":[{"texto":"","palabra":""}],"coge":false,"icono":{"id":"","palabra":""},"titulo":"","entradilla":"","alt":""}]}`;
@@ -136,7 +133,7 @@ GUIONES
 ${lista.map((g, i) => `[${i}]\n${FRASES.map((k) => `${k}: ${g[k]}`).join('\n')}\nrótulo: ${g.rotulo.join(' ')}\ntítulo: ${g.titulo}\nentradilla: ${g.entradilla}`).join('\n\n')}
 
 De cada guion di:
-- "mentiras": lista de lo que AFIRMA o da a entender del truco (en solucion, título, entradilla, o porque el caso del cliente no se pueda resolver así o vaya contra un aviso de la fuente, como pegar algo privado en una página pública) y no está en la fuente o la contradice. Comprueba uno a uno los números y los nombres: cuánto y DE QUÉ («noventa y dos idiomas» no son «noventa y dos dialectos»). Que se deje cosas sin contar no es mentira. Los chistes no son afirmaciones. Vacía si no hay.
+- "mentiras": lista de lo que AFIRMA o da a entender (en serio, no en los chistes) (en solucion, título, entradilla, o porque el caso del cliente no se pueda resolver así o vaya contra un aviso de la fuente, como pegar algo privado en una página pública) y no está en la fuente o la contradice. Comprueba uno a uno los números y los nombres: cuánto y DE QUÉ («noventa y dos idiomas» no son «noventa y dos dialectos»). Que se deje cosas sin contar no es mentira.${truco.tipo === 'comparativa' ? ' Decir que una es mejor, que gana o que va primera SÍ es mentira: cambia cada día.' : ''} Los chistes no son afirmaciones. Vacía si no hay.
 - "se_entiende": de 1 a 10, si alguien que no sabe nada sale sabiendo qué hacer. Lee la solución como el más despistado del bar: si una frase se puede tomar al pie de la letra y acabar haciendo otra cosa (por ejemplo «escribe la respuesta al revés» para decir «haz lo mismo en el otro sentido»), pon un 4 o menos.
 - "gracia": de 1 a 10.
 - "habla": de 1 a 10, si suena a español de la calle, bien dicho y sin frases raras («Traduces lo recibido» es un 4).
@@ -170,18 +167,19 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const registro = { hechos: [], fallos: {}, ...(await leerJson(path.join(raiz, 'agentes/registro/videos.json'), {})) };
   const dichas = decisionesVideos(await leerJson(path.join(raiz, 'control/decisiones.json'), []));
   const pegas = [...dichas.values()].filter((d) => d.orden === 'no' && d.mensaje).slice(-6).map((d) => d.mensaje);
-  const truco = elegirTruco(await leerJson(path.join(raiz, 'data/trucos.json'), []), registro, pedido, dichas);
+  const hoy = hoyMadrid();
+  const truco = elegirTema(await todosLosTemas(raiz, hoy), registro, pedido, dichas, hoy);
   if (!truco) return null;
   const { voces } = await leerJson(path.join(raiz, 'agentes/videos/reparto.json'));
-  const hoy = hoyMadrid(); const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
+  const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
   const r = repartir(registro, semilla, voces);
-  (avisar ?? console.log)(`Truco: ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
-  await escribirJson(salida, { truco: truco.titulo });   // si no sale ningún guion, que conste de qué truco era
+  (avisar ?? console.log)(`Tema (${truco.tipo}): ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
+  await escribirJson(salida, { truco: truco.titulo });   // si no sale ningún guion, que conste de qué tema era
   const g = await escribir({ truco, r, anteriores: registro.hechos, pegas, pedir, avisar });
   const quien = { gancho: r.cliente, pulla: 'camarero', repregunta: r.cliente, solucion: 'camarero', reaccion: r.tercero, remate: 'camarero' };
   const guion = {
-    id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, ia: truco.ia, fuente: fuenteDe(truco), ...r,
-    rotulo: g.rotulo, pizarra: ['Truco de la casa', ...g.pizarra], cartones: g.cartones, coge: g.coge, icono: g.icono, nota: g.nota,
+    id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, tipo: truco.tipo, ia: truco.ia, nombra: truco.nombra, pagina: truco.pagina, fuente: fuenteDe(truco), ...r,
+    rotulo: g.rotulo, pizarra: [tipoDe(truco).rotulo, ...g.pizarra], cartones: g.cartones, coge: g.coge, icono: g.icono, nota: g.nota,
     frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: INVITACIONES[r.invita].frase }],
     cartel: [INVITACIONES[r.invita].cartel, 'tokentapas.com'],
     alt: g.alt, textos: textosRedes(g, truco, r.invita),
@@ -192,5 +190,5 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const g = await hacerGuion({ raiz: process.cwd(), salida: process.argv[2], pedido: process.env.VIDEO_TRUCO || null });
-  if (!g) { console.log('No queda ningún truco nuevo para hacer un vídeo.'); process.exitCode = 4; } else console.log(g.frases.map((f) => `${f.personaje}: ${f.texto}`).join('\n'), JSON.stringify(g.nota));
+  if (!g) { console.log('No queda ningún tema nuevo para hacer un vídeo.'); process.exitCode = 4; } else console.log(g.frases.map((f) => `${f.personaje}: ${f.texto}`).join('\n'), JSON.stringify(g.nota));
 }
