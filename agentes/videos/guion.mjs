@@ -36,8 +36,8 @@ export function elegirTruco(trucos, registro, pedido = null) {
   if (pedido) { const t = trucos.find((x) => slugDe(x.titulo) === slugDe(pedido)); if (!t) throw new Error(`No existe el truco «${pedido}».`); return t; }
   const hechos = new Set(registro.hechos.map((h) => h.truco));
   const libres = trucos.filter((t) => t?.titulo && t.fuentes?.length && t.indexar !== false && nombreIA(t.ia) && !hechos.has(t.titulo) && (registro.fallos?.[t.titulo] ?? 0) < 3);
-  // primero los que se cuentan en una frase; los de programar, si no queda otra cosa
-  const peso = (t) => (t.dificultad === 'Avanzado' || t.categoria === 'GitHub' || t.categoria === 'Agentes' ? 10 : 0) + (registro.fallos?.[t.titulo] ?? 0) * 3 + (registro.hechos.slice(-2).some((h) => h.ia === t.ia) ? 1 : 0);
+  // Todos los niveles valen igual (Sergio, 17 dic): primero los que no han fallado y los de una IA que no acabe de salir
+  const peso = (t) => (registro.fallos?.[t.titulo] ?? 0) * 3 + (registro.hechos.slice(-2).some((h) => h.ia === t.ia) ? 1 : 0);
   return libres.sort((a, b) => peso(a) - peso(b) || (a.fecha < b.fecha ? 1 : -1))[0] ?? null;
 }
 

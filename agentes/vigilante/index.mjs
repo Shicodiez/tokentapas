@@ -436,7 +436,7 @@ async function main() {
     const { publicar_solo: solo } = await leerJson(path.join(RAIZ, 'agentes', 'videos', 'config.json'), {});
     if (videos.estado === 'fallo' && (diasEntre(videos.fecha_dia, hoy) ?? 9) <= 3) {
       avisos.push(aviso('ojo', `El último vídeo del camarero no ha salido (${videos.resumen}).`, 'videos', 'fallo'));
-    } else if ((diasEntre(videos.hechos?.at(-1)?.fecha, hoy) ?? 0) > 6) {
+    } else if ((diasEntre(videos.hechos?.at(-1)?.fecha, hoy) ?? 0) > 2) {
       avisos.push(aviso('ojo', `Lleva desde el ${videos.hechos.at(-1).fecha} sin hacer ningún vídeo del camarero. Puede que no queden trucos nuevos.`, 'videos', 'sin-correr'));
     }
     const redes = await leerJson(path.join(DIR_REGISTRO, 'redes.json'), null);

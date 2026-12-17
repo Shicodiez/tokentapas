@@ -35,8 +35,8 @@ for (const [n, cambio, re] of [
 ]) await prueba(`tira un guion con ${n}`, () => assert.match(fallosGuion(ordenar({ ...B, ...cambio }), T).join('|'), re));
 await prueba('«ridículo» no es una palabra fea, y «culo» sí', () => { assert.deepEqual(fallosGuion(ordenar({ ...B, remate: 'Qué ridículo.' }), T), []); assert.match(fallosGuion(ordenar({ ...B, remate: 'Mueve el culo.' }), T).join(), /sexo/); });
 await prueba('no repite chistes', () => assert.match(fallosGuion(ordenar(B), T, [{ guion: { reaccion: 'Pues a mí escribo arroba y me traen un café.' } }]).join('|'), /repite un chiste/));
-await prueba('elige trucos fáciles antes que los de programar, y nunca uno hecho', () => {
-  const a = elegirTruco(trucos, vacio); assert.notEqual(a.dificultad, 'Avanzado'); assert.notEqual(a.indexar, false);
+await prueba('vale cualquier nivel, y nunca uno hecho', () => {
+  const a = elegirTruco(trucos, vacio); assert.notEqual(a.indexar, false);
   assert.notEqual(elegirTruco(trucos, { hechos: [{ truco: a.titulo, ia: a.ia }], fallos: {} }).titulo, a.titulo);
   assert.equal(elegirTruco(trucos, { hechos: trucos.map((t) => ({ truco: t.titulo })), fallos: {} }), null);
 });
