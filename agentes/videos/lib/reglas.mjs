@@ -1,0 +1,95 @@
+// Lo que tiene que cumplir un guion antes de gastar tiempo en ponerle voz. Todo por código, sin IA.
+import { motivosDePago } from '../../comun/sin-pago.mjs';
+import { paisMencionado } from '../../comun/paises.mjs';
+import { muletillasEn } from '../../comun/estilo.mjs';
+import { motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
+
+export const ICONOS = ['arroba', 'pregunta', 'aviso', 'mas', 'almohadilla', 'microfono', 'lupa', 'foto', 'libro', 'reloj', 'sobre', 'bombilla', 'tijeras', 'bocadillo', 'altavoz', 'grafico', 'carpeta', 'lapiz', 'ojo', 'enlace', 'robot', 'movil', 'mundo', 'papel', 'engranaje', 'bandera'];
+export const REMATES = ['jamon', 'botella', 'microfono', 'cucarachas', 'paloma', 'apagon'];
+export const CIERRE = 'Más tapas de IA, en tokentapas.com.';
+export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
+const LARGO = { gancho: [6, 15], pulla: [3, 11], repregunta: [2, 8], solucion: [11, 25], reaccion: [3, 11], remate: [2, 10] };
+const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
+export const nombreIA = (ia) => IAS[ia] ?? null;
+const AJENAS = /\b(chatgpt|openai|claude|anthropic|copilot|grok|deepseek|mistral|kimi|qwen|gemini|meta ai|apple|microsoft|amazon|facebook|instagram|whatsapp|tiktok|youtube|siri|alexa|netflix|torrente|south park)\b/gi;
+const FEAS = [
+  ['insulto o taco', /\b(tont[oa]s?|idiotas?|gilipollas|est[uú]pid[oa]s?|imb[eé]cil(es)?|subnormal|retrasad[oa]|mierda|co[ñn]o|joder|hostias?|cabr[oó]n|zorra|put[oa]s?|polla|cojones|maric[oó]n|gord[oa]s?)\b/i],
+  ['sexo', /\b(sexo|sexual|er[oó]tic[oa]|porno|tetas?|culo)\b/i],
+  ['política o religión', /\b(pol[ií]tic[oa]s?|partido pol|ministr[oa]|presidente|votar|iglesia|dios|virgen|cura)\b/i],
+  ['salud o muerte', /\b(c[aá]ncer|enfermed\w*|hospital|suicid\w*|muert[oa]s?|funeral|depresi[oó]n|borrach[oa]s?|drogas?)\b/i],
+  ['dinero', /\b(€|euros?|d[oó]lares|gratis|de pago|suscripci[oó]n|suscripciones|cartera)\b/i],
+];
+// \b no entiende las letras con acento («ridículo» parecía «culo»): se busca la palabra entera de verdad
+for (const x of FEAS) x[1] = new RegExp(x[1].source.replace(/\\b\(/g, '(?<![\\p{L}])(').replace(/\)\\b/g, ')(?![\\p{L}])'), 'iu');
+const llano = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const palabras = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean);
+const grupos = (s, n = 4) => { const p = llano(s).split(' '); return new Set(p.slice(0, Math.max(0, p.length - n + 1)).map((_, i) => p.slice(i, i + n).join(' '))); };
+
+// Arregla lo que no merece tirar un guion: cartones o iconos que no casan con lo que se dice.
+export function ordenar(g) {
+  const s = llano(g.solucion).split(' ');
+  const sitio = (p) => s.indexOf(llano(p));
+  const cartones = (Array.isArray(g.cartones) ? g.cartones : [])
+    .map((c) => ({ texto: String(c?.texto ?? '').trim().toUpperCase(), palabra: String(c?.palabra ?? '').trim() }))
+    .filter((c) => c.texto && c.texto.length <= 10 && sitio(c.palabra) >= 0)
+    .sort((a, b) => sitio(a.palabra) - sitio(b.palabra)).slice(0, 3);
+  const icono = ICONOS.includes(g.icono?.id) && sitio(g.icono.palabra) >= 0 ? { id: g.icono.id, palabra: g.icono.palabra } : null;
+  const limpio = Object.fromEntries(FRASES.map((k) => [k, String(g[k] ?? '').replace(/[«»"“”*_]/g, '').replace(/\s+/g, ' ').trim().replace(/[\p{L}\p{N}]$/u, '$&.')]));
+  return { ...g, ...limpio, cartones, icono, coge: g.coge === true && cartones.length > 1 };
+}
+
+export function fallosGuion(g, truco, anteriores = []) {
+  const f = [];
+  const ia = nombreIA(truco.ia);
+  for (const k of FRASES) {
+    const n = palabras(g[k]).length;
+    if (!n) { f.push(`falta «${k}»`); continue; }
+    const [a, b] = LARGO[k];
+    if (n < a || n > b) f.push(`${k}: tiene ${n} palabras y van de ${a} a ${b}`);
+    if (!/[.!?…]$/.test(g[k])) f.push(`${k}: no acaba en punto`);
+    if (/[\d@#/\\()[\]{}<>]|https?:|\p{Extended_Pictographic}/u.test(g[k])) f.push(`${k}: escribe los números y los signos con letras`);
+    for (const [que, re] of FEAS) { const m = g[k].match(re); if (m) f.push(`${k}: ${que} («${m[0]}»)`); }
+    const lugar = paisMencionado(g[k]); if (lugar) f.push(`${k}: nombra un lugar (${lugar})`);
+    for (const m of muletillasEn(g[k])) f.push(`${k}: muletilla de IA («${m.muestra}»)`);
+    for (const [m] of g[k].matchAll(AJENAS)) if (!ia || llano(m) !== llano(ia)) f.push(`${k}: nombra otra marca («${m}»)`);
+  }
+  const total = FRASES.reduce((n, k) => n + palabras(g[k]).length, 0);
+  if (total < 38 || total > 66) f.push(`en total son ${total} palabras y van de 38 a 62`);
+  if (ia && !llano(g.solucion).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
+  for (const m of motivosDePago(g.solucion)) f.push(`solucion: habla de pago («${m.muestra ?? m.texto ?? m}»)`);
+  for (const m of motivosPeligrosos(FRASES.map((k) => g[k]))) f.push(`consejo peligroso: ${m}`);
+  if (!Array.isArray(g.rotulo) || g.rotulo.length !== 2 || g.rotulo.some((l) => !String(l).trim() || [...String(l)].length > 14)) f.push('rotulo: son 2 líneas de 14 letras como mucho');
+  else if (!/^[¿¡]/.test(g.rotulo[0]) || !/[?!]$/.test(g.rotulo[1])) f.push('rotulo: es una pregunta o una exclamación, con sus dos signos');
+  if (!Array.isArray(g.pizarra) || g.pizarra.length !== 2 || g.pizarra.some((l) => !String(l).trim() || [...String(l)].length > 14)) f.push('pizarra: son 2 líneas de 14 letras como mucho');
+  if (!g.cartones?.length && !g.icono) f.push('faltan los cartones o el icono, con palabras que salgan en la solución');
+  const t = String(g.titulo ?? ''); if (t.length < 15 || t.length > 80) f.push('titulo: de 15 a 80 letras');
+  const e = String(g.entradilla ?? ''); if (e.length < 40 || e.length > 170) f.push('entradilla: de 40 a 170 letras');
+  const alt = String(g.alt ?? ''); if (alt.length < 80 || alt.length > 480) f.push('alt: de 80 a 480 letras');
+  for (const x of [t, e, alt, ...(g.rotulo ?? []), ...(g.pizarra ?? []), ...(g.cartones ?? []).map((c) => c.texto)]) {
+    if (paisMencionado(x)) f.push(`«${x.slice(0, 40)}» nombra un lugar`);
+    if (motivosDePago(x).length) f.push(`«${x.slice(0, 40)}» habla de pago`);
+    for (const [que, re] of FEAS) if (re.test(x)) f.push(`«${x.slice(0, 40)}»: ${que}`);
+    if (/[<>]/.test(x)) f.push('no uses los signos < y >');
+  }
+  // que no repita chistes de vídeos anteriores
+  const viejos = anteriores.flatMap((a) => ['gancho', 'pulla', 'reaccion', 'remate'].map((k) => a.guion?.[k] ?? ''));
+  for (const k of ['gancho', 'pulla', 'reaccion', 'remate']) for (const v of viejos) { const b = grupos(v); const r = [...grupos(g[k])].find((x) => b.has(x)); if (r) { f.push(`${k}: repite un chiste de otro vídeo («${r}»)`); break; } }
+  return [...new Set(f)];
+}
+
+export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+
+// Los textos de cada red, siempre con la misma forma que los del primer vídeo.
+export function textosRedes(g, truco) {
+  const ia = nombreIA(truco.ia); const etiqueta = ia ? ` #${ia.replace(/\s/g, '')}` : '';
+  const p = `${g.rotulo[0]} ${g.rotulo[1]}`.toLowerCase().replace(/^([¿¡]?)(\p{L})/u, (_, s, l) => s + l.toUpperCase()).replace(/\bia\b/g, 'IA').replace(/\bpdf\b/g, 'PDF');
+  const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.'; const mas = 'Más trucos, y qué IA usar para cada cosa';
+  return {
+    bluesky: `${p} 🍢\n\n${e}\n\nMás tapas de IA en tokentapas.com\n\n${hecho} #IA${etiqueta}`,
+    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\n${mas}: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...(ia ? [ia] : []), 'trucos de IA'] },
+    instagram: `${p} 🍢\n\n${e}\n\n${mas}, en tokentapas.com (enlace en el perfil).\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    threads: { texto: `${p} 🍢\n\n${e}\n\nMás tapas de IA en tokentapas.com\n\n${hecho}`, tema: 'Inteligencia artificial' },
+    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${mas}, en tokentapas.com. ${hecho}`, enlace: `https://tokentapas.com/trucos/${slugDe(truco.titulo)}/` },
+    tiktok: `${p} 🍢\n\n${e}\n\n${mas}, en tokentapas.com\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+  };
+}

@@ -1,0 +1,88 @@
+{
+  "agente": "videos",
+  "hechos": [
+    {
+      "id": "camarero-b",
+      "fecha": "2026-12-17",
+      "truco": "Pide a Gemini que use una app concreta escribiendo @ en el chat",
+      "ia": "gemini",
+      "cliente": "clienta-02",
+      "tercero": "cliente-01",
+      "gag": "jamon",
+      "decorado": {
+        "espejo": [
+          "NO SE ADMITEN",
+          "QUEJAS"
+        ],
+        "puerta": [
+          "WC",
+          "AVERIADO"
+        ],
+        "tapas": "(de ayer)"
+      },
+      "aprobado": false,
+      "video": "https://raw.githubusercontent.com/Shicodiez/tokentapas/07e0e3848c745fb14ade4229c8e1b952812cbcd9/agentes/redes/videos/camarero-b-v13.mp4",
+      "dur": 24.8,
+      "guion": {
+        "gancho": "¡Camarero! Tengo el correo, la agenda y el mapa abiertos y no me aclaro.",
+        "pulla": "Vas de app en app como yo de mesa en mesa.",
+        "repregunta": "¿Y no hay un atajo?",
+        "solucion": "Truco de la casa: en Gemini escribes arroba, eliges la app y va él a buscarlo.",
+        "reaccion": "Yo escribo arroba y me traen otra caña.",
+        "remate": "Esa app se llama camarero. Y cobra."
+      }
+    },
+    {
+      "id": "camarero-2026-12-17-guarda-una-respuesta-de-chatgpt-en-tu-pr",
+      "fecha": "2026-12-17",
+      "truco": "Guarda una respuesta de ChatGPT en tu proyecto para reutilizarla",
+      "ia": "chatgpt",
+      "cliente": "clienta-05",
+      "tercero": "cliente-04",
+      "gag": "botella",
+      "decorado": {
+        "espejo": [
+          "RECIÉN PINTADO",
+          "(HACE AÑOS)"
+        ],
+        "puerta": [
+          "WC",
+          "PIDA LA LLAVE"
+        ],
+        "tapas": "(no mirar)"
+      },
+      "nota": {
+        "gracia": 7,
+        "encaja": 9,
+        "se_entiende": 9,
+        "vuelta": 2,
+        "modelo": "gemini-3.8-flash"
+      },
+      "aprobado": false,
+      "video": "https://raw.githubusercontent.com/Shicodiez/tokentapas/videos/camarero-2026-12-17-guarda-una-respuesta-de-chatgpt-en-tu-pr.mp4",
+      "dur": 29.93,
+      "ojo": {
+        "modelo": "gemini-3.6-flash",
+        "graves": [],
+        "leves": [],
+        "se_entiende": 10,
+        "gracia": 8,
+        "resumen": "Un cliente se queja de copiar a mano sus esquemas y el camarero le enseña a guardar respuestas de ChatGPT como fuentes dentro de un proyecto."
+      },
+      "guion": {
+        "gancho": "¡Camarero! A las seis entrego el trabajo y vivo copiando a mano mis propios esquemas.",
+        "pulla": "Como los monjes antiguos pero con ojeras.",
+        "repregunta": "¿No se guarda solo?",
+        "solucion": "En ChatGPT, dentro de tu proyecto, abre el menú de la respuesta y elige añadir a las fuentes del proyecto. La usas en chats nuevos.",
+        "reaccion": "Yo guardo las servilletas usadas por si falta papel higiénico.",
+        "remate": "Y luego te extraña el sarpullido.",
+        "cierre": "Más tapas de IA, en tokentapas.com."
+      }
+    }
+  ],
+  "fallos": {},
+  "fecha": "2026-12-17T10:41",
+  "fecha_dia": "2026-12-16",
+  "estado": "ok",
+  "resumen": "Agente montado y probado. Los vídeos se guardan sin publicar hasta el sí de Sergio."
+}

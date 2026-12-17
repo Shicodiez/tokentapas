@@ -83,3 +83,15 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **Renovación:** la clave de Threads dura 60 días y la de Pinterest, 30. `redes-claves.yml` las renueva cada lunes (`agentes/redes/renovar.mjs`) y apunta solo las fechas en `agentes/registro/redes-claves.json`. Si falla o pasan 20 días sin renovar, el Vigilante avisa como urgente. Sigue funcionando con el freno echado, para no perder la clave.
 - El publicador respeta el freno `agentes/PARADA`. Pruebas: `node agentes/pruebas/redes.mjs`.
 - Cuando empiece a publicar, contarlo en `/como-lo-hacemos/`.
+
+## Los vídeos del camarero (de Claude, 17 dic 2026)
+
+`agentes/videos/` hace un vídeo entero dentro de GitHub, sin nadie y sin coste. Lo lanza `videos.yml` al acabar la Cadena los días de `config.json` (lunes, miércoles y viernes), al cambiar `orden.json` (`{"accion": "hacer", "cuantos": 1, "truco": "título exacto o null"}`, máximo 3) o a mano.
+
+1. `guion.mjs`: elige un truco de `data/trucos.json` que no tenga vídeo (los de programar, los últimos), reparte personajes, carteles y remate visual sin repetir los de los últimos vídeos, y pide a Gemini (`GEMINI_API_KEY`, cuota sin coste) cuatro guiones por vuelta. `lib/reglas.mjs` tira por código los que no cumplen (largo, tacos, dinero, lugares, otras marcas, chistes repetidos). Otra lectura, con la fuente delante, tira los que digan algo falso y elige el mejor. Si en cuatro vueltas ninguno llega, no hay vídeo.
+2. `voces.py`: Qwen3-TTS Base 0.6B en el procesador, con las voces sintéticas de `voces/`. Whisper comprueba cada frase (hasta 4 intentos) y da el momento de cada palabra.
+3. `escena.py` y `render.py`: planos, subtítulos, cartones, gestos y dibujo, todo por código. Para ver fotogramas sueltos: `python render.py escena.json voz.wav --ver 1,2,3 hoja.jpg`.
+4. `revisar.py` (formato, duración, volumen, cabezas dentro del cuadro, subtítulos, la voz oída otra vez sobre el vídeo final) y `ojo.mjs` (Gemini ve el vídeo; solo tumba fallos graves).
+5. `index.mjs` lo guarda en la rama `videos` (solo los 12 últimos) y en `agentes/redes/videos.json`.
+
+**Publicar:** con `"publicar_solo": false` el vídeo queda hecho y sin aprobar. Con `true`, si ha pasado todos los controles (también el de Gemini), se aprueba, deja la orden y llama a `redes.yml`. Ese cambio necesita el sí de Sergio. Respeta `agentes/PARADA`. Registro: `agentes/registro/videos.json`. Pruebas: `node agentes/pruebas/videos.mjs`.
