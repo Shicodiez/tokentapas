@@ -7,6 +7,11 @@ on:
     workflows: ["Cadena"]
     types: [completed]
     branches: [main]
+  # Repesca: si al acabar la Cadena no ha salido (Gemini saturado o sin cupo, que se renueva hacia las 9:00 de aquí), se intenta otra vez.
+  # Si el de hoy ya está hecho, no hace nada.
+  schedule:
+    - cron: "25 8 * * *"
+    - cron: "25 11 * * *"
   workflow_dispatch:
     inputs:
       tema:

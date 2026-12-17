@@ -104,10 +104,10 @@ await prueba('un fallo se apunta y a la tercera se deja ese truco', async () => 
 });
 await prueba('los días, el freno y la orden', async () => {
   const c = await casa(); const d = (hoy, evento = 'workflow_run') => decidir({ raiz: c.raiz, evento, hoy }).then((x) => x.cuantos);
-  assert.equal(await d('2026-12-18'), 1); assert.equal(await d('2026-12-19'), 0); assert.equal(await d('2026-12-18', 'push'), 0);
+  assert.equal(await d('2026-12-18'), 1); assert.equal(await d('2026-12-18', 'schedule'), 1); assert.equal(await d('2026-12-19'), 0); assert.equal(await d('2026-12-18', 'push'), 0);
   await c.poner('agentes/registro/videos.json', { hechos: [], estado: 'fallo', fecha_dia: '2026-12-18' }); assert.equal(await d('2026-12-19'), 1); assert.equal(await d('2026-12-20'), 0);
   await c.poner('agentes/videos/orden.json', { accion: 'hacer', cuantos: 9 }); assert.equal(await d('2026-12-19', 'push'), 3);
-  await c.poner('agentes/registro/videos.json', { hechos: [{ fecha: '2026-12-18' }] }); assert.equal(await d('2026-12-18'), 0); await c.poner('agentes/PARADA', ''); assert.equal(await d('2026-12-21', 'push'), 0);
+  await c.poner('agentes/registro/videos.json', { hechos: [{ fecha: '2026-12-18' }] }); assert.equal(await d('2026-12-18'), 0); assert.equal(await d('2026-12-18', 'schedule'), 0); await c.poner('agentes/PARADA', ''); assert.equal(await d('2026-12-21', 'push'), 0);
 });
 const LARGO = { ...B, rotulo: ['¿CATORCE LETRA', 'CATORCE LETRA?'], entradilla: 'a'.repeat(170) };   // lo más largo que dejan las reglas
 await prueba('los textos caben en todas las redes, con cualquier invitación y cualquier IA', () => {
