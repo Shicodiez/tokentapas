@@ -7,13 +7,14 @@ import { motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
 export const ICONOS = ['arroba', 'pregunta', 'aviso', 'mas', 'almohadilla', 'microfono', 'lupa', 'foto', 'libro', 'reloj', 'sobre', 'bombilla', 'tijeras', 'bocadillo', 'altavoz', 'grafico', 'carpeta', 'lapiz', 'ojo', 'enlace', 'robot', 'movil', 'mundo', 'papel', 'engranaje', 'bandera'];
 export const REMATES = ['jamon', 'botella', 'microfono', 'cucarachas', 'paloma', 'apagon'];
 // Cómo acaba cada vídeo: el camarero invita al test o a la barra (plan de visitas, fase 1). Se van turnando.
-// «cartel»: la línea de arriba del cartel que baja; debajo va siempre tokentapas.com. «corto» y «largo»: lo mismo, en los textos de las redes.
+// «cartel»: la línea de arriba del cartel que baja; debajo va siempre tokentapas.com.
+// En la voz no se dice «IA»: en «qué IA te pega» se oía «que ella te pega». Va escrito en el cartel. «corto» y «largo»: lo mismo, en los textos de las redes.
 const TEST = { pagina: 'que-ia-te-pega', corto: '¿Qué IA te pega?', largo: '¿Y a ti qué IA te pega? Haz el test' };
 const BARRA = { pagina: 'pregunta-en-la-barra', corto: 'Pide lo tuyo:', largo: 'Di qué necesitas y te decimos qué IA usar y qué escribirle' };
 export const INVITACIONES = {
-  'test-1': { ...TEST, frase: '¿Y a ti qué IA te pega? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
+  'test-1': { ...TEST, frase: '¿Y a ti cuál te pega? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
   'barra-1': { ...BARRA, frase: '¿Tienes otro lío? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
-  'test-2': { ...TEST, frase: '¿No sabes qué IA te pega? Haz el test en tokentapas.com.', cartel: 'Haz el test en' },
+  'test-2': { ...TEST, frase: '¿No sabes cuál usar? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
   'barra-2': { ...BARRA, frase: '¿Y tú qué necesitas? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
 };
 export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
