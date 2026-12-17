@@ -161,6 +161,15 @@ export async function publicar(sesion, { video, id, textos, alt, ancho, alto, id
   return { id: r.uri, enlace: enlacePublico(r.uri), repetido: false };
 }
 
+// Contesta a un comentario. `hilo` es { root, parent }, cada uno con su uri y su cid.
+export async function responder(sesion, hilo, texto) {
+  if (contarLetras(texto) > MAX_LETRAS) throw new Error(`Bluesky: la respuesta pasa de ${MAX_LETRAS} letras.`);
+  return llamar(sesion.pedir, sesion.servidor, 'com.atproto.repo.createRecord', {
+    token: sesion.token,
+    cuerpo: { repo: sesion.did, collection: 'app.bsky.feed.post', record: { $type: 'app.bsky.feed.post', text: texto, langs: ['es'], facets: facetas(texto), reply: hilo, createdAt: new Date().toISOString() } },
+  });
+}
+
 // Cómo van los vídeos. Es información pública: no hace falta clave. Bluesky no cuenta las visitas.
 export async function medir({ pedir = fetch }, ids) {
   const PUBLICO = 'https://public.api.bsky.app';

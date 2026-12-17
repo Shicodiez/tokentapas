@@ -1,0 +1,74 @@
+name: Comentarios
+
+# Contesta los comentarios que tienen el «Vale» de Sergio y prepara borradores para los demás (agentes/redes/comentarios.mjs).
+# Apagado mientras agentes/redes/comentarios.json diga "activo": false.
+on:
+  schedule:
+    - cron: "27 6-22/2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - control/decisiones.json
+      - control/llaves-cocina.json
+      - agentes/redes/comentarios.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comentarios
+  cancel-in-progress: false
+
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Ver si está encendido
+        id: ver
+        run: if [ "$(jq -r .activo agentes/redes/comentarios.json)" = true ]; then echo "si=1" >> "$GITHUB_OUTPUT"; else echo "Apagado." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Preparar Node
+        if: steps.ver.outputs.si == '1'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Leer y contestar
+        id: leer
+        if: steps.ver.outputs.si == '1'
+        env:
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: node agentes/redes/comentarios.mjs /tmp/comentarios.json | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+      # El sobre va cifrado y a una rama sin historial: cada vez se borra el anterior.
+      - name: Dejar los borradores para La cocina
+        if: always() && steps.leer.outputs.sobre == 'si'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/rama && cd /tmp/rama && git init -q -b comentarios && cp /tmp/comentarios.json .
+          git config user.name "Redes TokenTapas"; git config user.email "redes@tokentapas.com"
+          git add -A; git commit -qm "[CF-Pages-Skip] Comentarios por contestar (cifrados)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:comentarios
+
+      - name: Guardar el registro
+        if: always() && steps.ver.outputs.si == '1'
+        run: |
+          git config user.name "Redes TokenTapas"; git config user.email "redes@tokentapas.com"
+          [ -f agentes/registro/comentarios.json ] && git add agentes/registro/comentarios.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "[CF-Pages-Skip] Comentarios: registro del $(date -u +'%F %H:%M')"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep $((i*3)); done; exit 1

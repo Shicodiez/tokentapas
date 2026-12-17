@@ -133,6 +133,24 @@ export async function publicar(sesion, { video, textos, idioma = 'es', largo = f
   return { id: v.id, enlace: enlacePublico(v.id, largo), repetido: false, aviso };
 }
 
+// Los comentarios. Contestar pide un permiso más que subir vídeos: youtube.force-ssl.
+const sinPermisoYT = (e) => { if (e.status === 403 && /scope|permission/i.test(e.message)) e.permiso = 'youtube.force-ssl'; return e; };
+export async function comentarios(sesion, videoId) {
+  let d;
+  try { d = await leer(sesion, 'commentThreads', { part: 'snippet,replies', videoId, maxResults: 50, textFormat: 'plainText' }); } catch (e) {
+    if (e.status === 403 && /disabled/i.test(e.message)) return []; // comentarios cerrados en ese vídeo
+    throw sinPermisoYT(e);
+  }
+  return (d.items ?? []).map(({ id, snippet: s, replies }) => ({ id, texto: s.topLevelComment.snippet.textOriginal ?? s.topLevelComment.snippet.textDisplay ?? '', fecha: s.topLevelComment.snippet.publishedAt,
+    mio: s.topLevelComment.snippet.authorChannelId?.value === CANAL, contestado: (replies?.comments ?? []).some((r) => r.snippet.authorChannelId?.value === CANAL) }));
+}
+export async function responder(sesion, id, texto) {
+  const url = new URL('comments', API); url.searchParams.set('part', 'snippet');
+  const r = await sesion.pedir(url, { method: 'POST', headers: { Authorization: `Bearer ${sesion.token}`, 'Content-Type': 'application/json; charset=UTF-8' }, body: JSON.stringify({ snippet: { parentId: id, textOriginal: texto } }), signal: limite(60000) });
+  if (!r.ok) throw sinPermisoYT(await fallo('contestar', r));
+  return r.json();
+}
+
 // Cómo van los vídeos: visitas, «me gusta» y comentarios (permiso youtube.readonly, el que ya hay).
 export async function medir(contexto, ids) {
   const sesion = await entrar(contexto);

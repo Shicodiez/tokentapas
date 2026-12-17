@@ -46,14 +46,19 @@ export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '
   return { video: nuevo.id, motivo: `Sale «${nuevo.id}».` };
 }
 
+// «Comenta GILDA»: solo en el texto de Instagram y solo si el envío por privado está encendido (agentes/redes/comentarios.json).
+export const LINEA_GILDA = 'Comenta GILDA y te mandamos el enlace por privado.';
+export const conGilda = (v, encendido) => { const t = v.textos?.instagram; return !encendido || !t || t.includes(LINEA_GILDA) ? v : { ...v, textos: { ...v.textos, instagram: t.replace('\n\nVídeo hecho con ayuda de IA.', `\n\n${LINEA_GILDA}\n\nVídeo hecho con ayuda de IA.`) } }; };
+
 export async function cola({ raiz, ahora = fechaHoraMadrid() }) {
   const [hoy, hora] = ahora.split('T');
   const ruta = (r) => path.join(raiz, r);
   if (await existe(ruta('agentes/PARADA'))) return { video: null, motivo: 'Freno echado.' };
   const videos = await leerJson(ruta('agentes/redes/videos.json'), []);
   const s = siguiente({ videos, hoy, hora, horario: await leerJson(ruta('agentes/redes/horario.json'), null), decisiones: await leerJson(ruta('control/decisiones.json'), []), registro: await leerJson(ruta('agentes/registro/redes.json'), {}), activas: await leerJson(ruta('agentes/redes/activas.json'), []) });
+  const { activo = false, gilda: pedida = false } = await leerJson(ruta('agentes/redes/comentarios.json'), {}); const gilda = activo === true && pedida === true;
   if (s.video) {
-    await escribirJson(ruta('agentes/redes/videos.json'), videos.map((v) => (v.id === s.video ? { ...v, aprobado: true } : v)));
+    await escribirJson(ruta('agentes/redes/videos.json'), videos.map((v) => (v.id === s.video ? conGilda({ ...v, aprobado: true }, gilda) : v)));
     await escribirJson(ruta('agentes/redes/orden.json'), { accion: 'publicar', video: s.video });
   }
   return s;
