@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-17T16:31",
+  "fecha": "2026-12-17T16:35",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "121 textos revisados y dados por buenos, 17 correcciones; quedan 0 sin sello.",
-  "segundos": 58,
+  "resumen": "4 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 16,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 2564,
-      "por_revisar": 11,
-      "sellados": 11,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -19,99 +19,52 @@
     "pt": {
       "nombre": "Português",
       "en_uso": 2564,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Os vídeos que publicamos nas redes também são feitos com ajuda de IA: o roteiro é escrito por uma IA, as vozes são artificiais e os personagens são inventados. Antes de publicar, uma pessoa vê e aprova.",
-          "ahora": "Os vídeos que publicamos nas redes também são feitos com ajuda de IA: o roteiro é escrito por uma IA, as vozes são artificiais e os personagens são inventados. Antes de serem publicados, uma pessoa vê e aprova.",
-          "motivo": "«Os vídeos» no es portugués; además falta el sujeto de «se publicar»"
-        },
-        {
-          "antes": "O TokenTapas tem perfil no Instagram, TikTok, YouTube, Threads e Bluesky. Se você nos segue, comenta, dá “curtida” ou nos manda uma mensagem, vemos seu nome de usuário e o que você tornou público ou nos escreveu. Usamos ",
-          "ahora": "O TokenTapas tem perfil no Instagram, TikTok, YouTube, Threads e o Bluesky. Se você nos segue, comenta, dá “curtida” ou nos manda uma mensagem, vemos seu nome de usuário e o que você deixou público ou nos escreveu. Usamo",
-          "motivo": "«e Bluesky» debe ser «e o Bluesky»; «tornou público» es literal"
-        },
-        {
-          "antes": "As redes também nos dão estatísticas dos vídeos (visitas, “curtidas”, comentários). Olhamos em totais, para saber o que interessa mais.",
-          "ahora": "As redes também nos dão estatísticas dos vídeos (visitas, “curtidas”, comentários). Olhamos os totais, para saber o que interessa mais.",
-          "motivo": "«Olhamos em totais» es literal; falta sujeto"
-        },
-        {
-          "antes": "Cada rede trata ainda seus dados por conta própria, com as próprias regras. Nas estatísticas podemos ser responsáveis junto com a rede (art. {n1} RGPD).",
-          "ahora": "Cada rede trata também seus dados por conta própria, com as próprias regras. Nas estatísticas podemos ser responsáveis junto com a rede (art. {n1} RGPD).",
-          "motivo": "«trata ainda» es literal; mejor «trata também»"
-        },
-        {
-          "antes": "Nas redes, os comentários ficam lá até você apagar ou a gente apagar. As mensagens privadas a gente apaga quando o assunto está resolvido.",
-          "ahora": "Nas redes, os comentários ficam lá até você apagar ou nós apagarmos. As mensagens privadas nós apagamos quando o assunto está resolvido.",
-          "motivo": "«a gente apaga» dos veces suena coloquial repetido; mejor «nós apagamos»"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Die Netzwerke liefern uns außerdem Statistiken zu den Videos (Aufrufe, „Gefällt mir“, Kommentare). Wir schauen sie uns in Summe an, um zu wissen, was am meisten interessiert.",
-          "ahora": "Die Netzwerke liefern uns außerdem Statistiken zu den Videos (Aufrufe, „Gefällt mir“, Kommentare). Wir schauen sie uns insgesamt an, um zu wissen, was am meisten interessiert.",
-          "motivo": "«in Summe» suena literal; en alemán se dice «insgesamt» o «in der Gesamtschau»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "TokenTapas ha un profilo su Instagram, TikTok, YouTube, Threads e Bluesky. Se ci segui, commenti, metti “mi piace” o ci mandi un messaggio, vediamo il tuo nome utente e quello che hai reso pubblico o ci hai scritto. Lo u",
-          "ahora": "TokenTapas ha un profilo su Instagram, TikTok, YouTube, Threads ed Bluesky. Se ci segui, commenti, metti “mi piace” o ci mandi un messaggio, vediamo il tuo nome utente e quello che hai reso pubblico o ci hai scritto. Lo ",
-          "motivo": "«e Bluesky» debe ser «ed»; «tenere d'occhio» cambia el sentido"
-        },
-        {
-          "antes": "I social ricevono i tuoi dati se entri nei nostri profili o ci scrivi tramite loro, e li trattano secondo la propria informativa. I link di questa web non gli mandano niente finché non li clicchi.",
-          "ahora": "I social ricevono i tuoi dati se entri nei nostri profili o ci scrivi tramite loro, e li trattano secondo la propria informativa. I link di questa web non mandano loro niente finché non li clicchi.",
-          "motivo": "«non gli mandano» incorrecto; «clicchi» poco natural"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -121,21 +74,10 @@
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Hukuki dayanak: bize yazarken verdiğin rıza (KVKK m. {n1}.a) ve hesapları yönetmek, hangi videoların işe yaradığını görmek için meşru menfaat (KVKK m. {n2}.f).",
-          "ahora": "Hukuki dayanak: bize yazarken verdiğin rıza (RGPD m. {n1}.a) ve hesapları yönetmek, hangi videoların işe yaradığını görmek için meşru menfaat (RGPD m. {n2}.f).",
-          "motivo": "Cambia la ley citada (RGPD por KVKK) y el artículo"
-        },
-        {
-          "antes": "Her ağ ayrıca senin verilerini kendi kurallarına göre işler. İstatistiklerde ağ ile birlikte sorumlu olabiliriz (KVKK m. {n1}).",
-          "ahora": "Her ağ ayrıca senin verilerini kendi kurallarına göre işler. İstatistiklerde ağ ile birlikte sorumlu olabiliriz (RGPD m. {n1}).",
-          "motivo": "Cambia la ley citada (RGPD por KVKK)"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
@@ -143,82 +85,41 @@
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "{n1}. Als je ons volgt of ons op de sociale media schrijft",
-          "ahora": "{n1}. Als je ons volgt of ons een bericht stuurt op de sociale media",
-          "motivo": "«schrijft» sin objeto; falta «een bericht»"
-        },
-        {
-          "antes": "Elk netwerk verwerkt je gegevens daarnaast op eigen houtje, met zijn eigen regels. Bij de statistieken kunnen we samen met het netwerk verwerkingsverantwoordelijke zijn (art. {n1} AVG).",
-          "ahora": "Elk netwerk verwerkt je gegevens daarnaast zelf, met zijn eigen regels. Bij de statistieken kunnen we samen met het netwerk verwerkingsverantwoordelijk zijn (art. {n1} AVG).",
-          "motivo": "«op eigen houtje» no encaja; falta «verwerkingsverantwoordelijk»"
-        },
-        {
-          "antes": "De sociale media krijgen je gegevens als je onze profielen bezoekt of ons via hen schrijft, en ze verwerken die volgens hun eigen beleid. De links op deze website sturen hun niets tot je erop klikt.",
-          "ahora": "De sociale media krijgen je gegevens als je onze profielen bezoekt of ons via hen schrijft, en ze verwerken die volgens hun eigen beleid. De links op deze website sturen niets naar hen tot je erop klikt.",
-          "motivo": "«sturen hun» incorrecto; «bezoekt» mejor que «entra»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Teksty, projekt, logo, ilustracje i filmy TokenTapas są nasze. Możesz je cytować lub udostępniać, linkując do oryginalnej strony. Nazwy, marki i logotypy firm należą do ich właścicieli. Dane od stron trzecich mają własną",
-          "ahora": "Teksty, projekt, logo, ilustracje i filmy TokenTapas są nasze. Możesz je cytować lub udostępniać, podając link do oryginalnej strony. Nazwy, marki i logotypy firm należą do ich właścicieli. Dane od stron trzecich mają wł",
-          "motivo": "«linkując» suena a calco; mejor «podając link»"
-        },
-        {
-          "antes": "TokenTapas ma profil na Instagramie, TikToku, YouTube, Threads i Bluesky. Jeśli obserwujesz, komentujesz, dajesz „lubię to” lub wysyłasz nam wiadomość, widzimy twoją nazwę użytkownika i to, co udostępniasz publicznie alb",
-          "ahora": "TokenTapas ma profil na Instagramie, TikToku, YouTube, Threads i Bluesky. Jeśli obserwujesz, komentujesz, dajesz „lubię to” lub wysyłasz nam wiadomość, widzimy twoją nazwę użytkownika i to, co udostępniasz publicznie alb",
-          "motivo": "«to, co udostępniasz publicznie albo nam napiszesz» no concuerda; el original dice «lo que hayas hecho público o nos hayas escrito»"
-        },
-        {
-          "antes": "Sieci dają nam też statystyki filmów (wyświetlenia, „lubię to”, komentarze). Patrzymy na nie w sumach, żeby wiedzieć, co interesuje najbardziej.",
-          "ahora": "Sieci dają nam też statystyki filmów (wyświetlenia, „lubię to”, komentarze). Patrzymy na nie zbiorczo, żeby wiedzieć, co interesuje najbardziej.",
-          "motivo": "«w sumach» no es natural; el original dice «en totales»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Baza legală: consimțământul tău când ne scrii (art. {n1}.a RGPD) și interesul legitim de a ne îngriji de profiluri și de a ști ce videoclipuri funcționează (art. {n2}.f RGPD).",
-          "ahora": "Baza legală: consimțământul tău când ne scrii (art. {n1}.a RGPD) și interesul legitim de a ne ocupa de profiluri și de a ști ce videoclipuri funcționează (art. {n2}.f RGPD).",
-          "motivo": "«a ne îngriji de profiluri» es literal e incorrecto; el original dice «atender los perfiles»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 2601,
-      "por_revisar": 11,
-      "sellados": 11,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -227,10 +128,10 @@
     }
   },
   "uso": {
-    "llamadas": 26,
-    "entrada": 35816,
-    "salida": 3381
+    "llamadas": 2,
+    "entrada": 1870,
+    "salida": 12
   },
-  "gasto_dolares": 0.007,
+  "gasto_dolares": 0,
   "avisos": []
 }
