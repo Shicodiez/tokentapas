@@ -1,13 +1,13 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-16T06:40:46.970Z",
-  "fecha_dia": "2026-12-16",
+  "fecha": "2026-12-17T06:40:43.376Z",
+  "fecha_dia": "2026-12-17",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 3,
+    "candidatos": 4,
     "propuestas": 0,
-    "descartes": 21,
+    "descartes": 20,
     "fuentes": [
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
@@ -24,8 +24,8 @@
       "pagina_url": "https://leonardo.ai",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Midjourney",
@@ -34,8 +34,8 @@
       "pagina_url": "https://www.midjourney.com",
       "tema": "imagen",
       "tipo": "rellenar",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "ok": true,
+      "motivo": null
     },
     {
       "nombre": "Luma Dream Machine",
@@ -98,22 +98,22 @@
       "motivo": null
     },
     {
-      "nombre": "Opsh",
-      "titulo": "Opsh",
-      "url": "https://opsh.dev/",
-      "pagina_url": "https://opsh.dev/",
+      "nombre": "Fleetlayer",
+      "titulo": "Fleetlayer",
+      "url": "https://fleetlayer.ai/",
+      "pagina_url": "https://fleetlayer.ai/",
       "tema": "programacion",
       "tipo": "rellenar",
       "ok": false,
       "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
-      "nombre": "GoModel",
-      "titulo": "GoModel",
-      "url": "https://gomodel.enterpilot.io/",
-      "pagina_url": "https://gomodel.enterpilot.io/",
-      "tema": "programacion",
-      "tipo": "rellenar",
+      "nombre": "I'm 80 and built",
+      "titulo": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "pagina_url": "https://wisdomtable.ai/",
+      "tema": null,
+      "tipo": "alta",
       "ok": false,
       "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     }
@@ -122,10 +122,37 @@
   "bajas": [],
   "cambios": [
     {
-      "dominio": "lumalabs.ai",
-      "nombre": "Luma Dream Machine",
-      "nombre_antes": "Luma Dream Machine",
+      "dominio": "leonardo.ai",
+      "nombre": "Leonardo.Ai",
+      "nombre_antes": "Leonardo.Ai",
       "cambio_nombre": null,
+      "antes": "Imágenes y diseños con muchos estilos para elegir.",
+      "despues": "Imágenes y diseños con muchos estilos para elegir.",
+      "fuente": "https://leonardo.ai",
+      "wikidata": "Q124157014"
+    },
+    {
+      "dominio": "midjourney.com",
+      "nombre": "Midjourney",
+      "nombre_antes": "Midjourney",
+      "cambio_nombre": null,
+      "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
+      "despues": "De las más conocidas para imágenes artísticas y muy cuidadas.",
+      "fuente": "https://www.midjourney.com",
+      "wikidata": "Q113070628"
+    },
+    {
+      "dominio": "lumalabs.ai",
+      "nombre": "Luma",
+      "nombre_antes": "Luma Dream Machine",
+      "cambio_nombre": {
+        "de": "Luma Dream Machine",
+        "a": "Luma",
+        "fechas": [
+          "2026-12-16",
+          "2026-12-17"
+        ]
+      },
       "antes": "Convierte una frase o una foto en un vídeo corto.",
       "despues": "Convierte una frase o una foto en un vídeo corto.",
       "fuente": "https://lumalabs.ai",
@@ -147,7 +174,7 @@
       "nombre_antes": "GitHub Copilot",
       "cambio_nombre": null,
       "antes": "Te ayuda a escribir código dentro de tu editor. No es lo mismo que el Copilot de la carta, aunque se llamen igual.",
-      "despues": "Te sugiere código mientras escribes en tu editor para programar más rápido.",
+      "despues": "Te ayuda a escribir código dentro de tu editor.",
       "fuente": "https://github.com/features/copilot",
       "wikidata": "Q107435063"
     },
@@ -163,9 +190,16 @@
     },
     {
       "dominio": "deepl.com",
-      "nombre": "DeepL",
+      "nombre": "DeepL Traductor",
       "nombre_antes": "DeepL",
-      "cambio_nombre": null,
+      "cambio_nombre": {
+        "de": "DeepL",
+        "a": "DeepL Traductor",
+        "fechas": [
+          "2026-12-16",
+          "2026-12-17"
+        ]
+      },
       "antes": "Traductor muy fino para textos y documentos.",
       "despues": "Traductor muy fino para textos y documentos.",
       "fuente": "https://www.deepl.com",
@@ -225,11 +259,6 @@
       "motivo": "el título no habla de IA"
     },
     {
-      "nombre": "A modeling kernel for",
-      "url": "https://commonplace-technologies.github.io/kernel/testbed/",
-      "motivo": "el título no habla de IA"
-    },
-    {
       "nombre": "The King’s Trust and",
       "url": "https://openai.com/index/the-kings-trust-and-openai",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
@@ -283,20 +312,28 @@
       "nombre": "ChatGPT Go, now available",
       "url": "https://openai.com/index/introducing-chatgpt-go",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
+    },
+    {
+      "nombre": "OpenAI and Target team",
+      "url": "https://openai.com/index/target-partnership",
+      "motivo": "es una noticia del blog de una compañía, no una herramienta"
+    },
+    {
+      "nombre": "I'm 80 and built",
+      "url": "https://wisdomtable.ai/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
   "avisos": [
-    "Leonardo.Ai: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Midjourney: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Opsh no está en Wikidata: la revisa Claude a mano.",
-    "GoModel no está en Wikidata: la revisa Claude a mano."
+    "Fleetlayer no está en Wikidata: la revisa Claude a mano.",
+    "1 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
     "escrita": true,
     "archivo": "agentes/borradores/tematicas.json",
     "motivo": null
   },
-  "resumen": "Ha dejado 6 herramientas revisadas en Wikidata, 6 cambios. 4 avisos.",
+  "resumen": "Ha dejado 8 herramientas revisadas en Wikidata, 8 cambios, 1 propuesta para Claude. 2 avisos.",
   "estado": "ok",
-  "duracion_seg": 29
+  "duracion_seg": 10
 }
