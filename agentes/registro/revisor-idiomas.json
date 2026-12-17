@@ -1,137 +1,1134 @@
 {
-  "fecha": "2026-12-17T21:11",
+  "fecha": "2026-12-17T21:48",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 15,
+  "resumen": "2484 textos revisados y dados por buenos, 198 correcciones; quedan 0 sin sello.",
+  "segundos": 112,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3033,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3258,
+      "por_revisar": 225,
+      "sellados": 225,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "Can I take the photo right then?",
+          "ahora": "Can I take the photo right away?",
+          "motivo": "«right then» no es natural; se dice «right away»"
+        },
+        {
+          "antes": "Remove it and attach it again. If it keeps at it, try a screenshot of the same image.",
+          "ahora": "Remove it and attach it again. If it keeps happening, try a screenshot of the same image.",
+          "motivo": "«If it keeps at it» no es idiomático"
+        },
+        {
+          "antes": "No luck, which other AI reads photos?",
+          "ahora": "No luck. Which other AI reads photos?",
+          "motivo": "Falta el signo de interrogación y «which other AI» suena raro"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3033,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3259,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 24,
+      "ejemplos": [
+        {
+          "antes": "Costumam aparecer em inglês. Isto é o que querem dizer e por onde começar com cada uma.",
+          "ahora": "Costumam aparecer em inglês. Isso é o que querem dizer e por onde começar com cada uma.",
+          "motivo": "«Isto» es portugués europeo; en Brasil se usa «Isso»"
+        },
+        {
+          "antes": "Para te responder, o Claude tem na frente tudo o que vocês conversaram e todos os arquivos que você passou. Essa mesa é grande, mas tem um limite. Se com a sua mensagem nova não couber tudo, ele avisa e não envia.",
+          "ahora": "Para responder a você, o Claude tem na frente tudo o que vocês conversaram e todos os arquivos que você passou. Essa mesa é grande, mas tem um limite. Se com a sua mensagem nova não couber tudo, ele avisa e não envia.",
+          "motivo": "«Para te responder» suena literal"
+        },
+        {
+          "antes": "O aviso costuma ser este: “Your message will exceed the length limit for this chat”. Não é defeito nem te bloquearam. É que precisa aliviar.",
+          "ahora": "O aviso costuma ser este: “Your message will exceed the length limit for this chat”. Não é defeito nem te bloquearam. É que precisa reduzir.",
+          "motivo": "«É que precisa aliviar» suena literal"
+        },
+        {
+          "antes": "<1>PDF:</1> até {n1} páginas. Se tiver {n2} ou menos, ele também olha as fotos e os gráficos; se tiver mais, só lê o texto.",
+          "ahora": "<1>PDF:</1> até {n1} páginas. Se tiver {n2} ou menos, também olha as fotos e os gráficos; se tiver mais, só lê o texto.",
+          "motivo": "«ele» sin antecedente claro; el original no dice «ele»"
+        },
+        {
+          "antes": "<1>Word e outros documentos:</1> só lê o texto. As imagens que vêm dentro ele não vê.",
+          "ahora": "<1>Word e outros documentos:</1> só lê o texto. As imagens que estão dentro ele não vê.",
+          "motivo": "«vêm dentro» suena literal; mejor «que estão dentro»"
+        },
+        {
+          "antes": "Este é o índice de um documento longo: [cola o índice]. Quero saber [sua pergunta]. Me diga quais seções você precisa que eu envie e quais posso deixar de fora.",
+          "ahora": "Este é o índice de um documento longo: [cole o índice]. Quero saber [sua pergunta]. Me diga quais seções você precisa que eu envie e quais posso deixar de fora.",
+          "motivo": "«cola o índice» es español; en portugués «cole»"
+        },
+        {
+          "antes": "<1>Um resumo perde detalhes.</1> Se houver datas, valores ou nomes que não podem falhar, copie você mesmo exatamente como estão no chat novo.",
+          "ahora": "<1>Um resumo perde detalhes.</1> Se houver datas, valores ou nomes que não podem falhar, copie você mesmo tal qual no chat novo.",
+          "motivo": "«copie você mesmo exatamente como estão no chat novo» no concuerda con el original"
+        },
+        {
+          "antes": "<1>Um PDF escaneado muito longo é o pior caso.</1> Com mais de {n1} páginas, ele só olha o texto, e num escaneamento o texto é uma foto. Envie em trechos curtos.",
+          "ahora": "<1>Um PDF escaneado muito longo é o pior caso.</1> Com mais de {n1} páginas, ele só olha o texto, e num escaneado o texto é uma foto. Envie em trechos curtos.",
+          "motivo": "«escaneamento» es poco natural; se dice «digitalização» o «escaneamento» no es lo habitual"
+        },
+        {
+          "antes": "<1>A página de status não contabiliza os momentos de muita gente.</1> Pode aparecer tudo em verde e o Claude pedir para você esperar.",
+          "ahora": "<1>A página de status não leva em conta os momentos de muita gente.</1> Pode aparecer tudo em verde e o Claude pedir para você esperar.",
+          "motivo": "«não contabiliza» cambia el sentido; el original dice que no cuenta los ratos de mucha gente"
+        },
+        {
+          "antes": "Um PDF pode ter até {n1}, mas caber depende de quanto texto ele tem e do que já está no chat.",
+          "ahora": "Um PDF pode ter até {n1}, mas se cabe depende de quanto texto ele tem e do que já está no chat.",
+          "motivo": "«caber depende» suena literal; falta concordancia natural"
+        },
+        {
+          "antes": "Sua conexão parece estranha para eles. Costuma ser por causa de uma VPN. Tira ela e reinicia o navegador. E não compartilha sua conta com mais gente.",
+          "ahora": "Sua conexão parece estranha para eles. Costuma ser por causa de uma VPN. Desative-a e reinicie o navegador. E não compartilhe sua conta com mais gente.",
+          "motivo": "«Tira ela» y «não compartilha» mezclan tratos; suena literal"
+        },
+        {
+          "antes": "Você atingiu o comprimento máximo desta conversa",
+          "ahora": "Você atingiu o limite máximo desta conversa",
+          "motivo": "Está en inglés, sin traducir"
+        },
+        {
+          "antes": "Cada conversa tem um limite. Quando você chega nele, não consegue mais escrever, mas o que veio antes ainda dá para ler. Você tem duas saídas.",
+          "ahora": "Cada conversa tem um limite. Quando você atinge esse limite, não consegue mais escrever, mas o que veio antes ainda dá para ler. Você tem duas saídas.",
+          "motivo": "«Quando você chega nele» suena literal"
+        },
+        {
+          "antes": "Pedidos que evitam o engarrafamento",
+          "ahora": "Pedidos que evitam o travamento",
+          "motivo": "«Engarrafamento» no encaja; el original habla de atascos de conversación"
+        },
+        {
+          "antes": "Vou te passar uma tarefa grande. Não faça de uma vez: divida em partes, me diga quais são e comece só pela primeira.",
+          "ahora": "Te passo uma tarefa grande. Não faça de uma vez: divida em partes, me diga quais são e comece só pela primeira.",
+          "motivo": "«Vou te passar» añade matiz; «Não faça» mezcla tratos"
+        },
+        {
+          "antes": "O mais comum é uma extensão do navegador ou dados antigos guardados. Teste no anônimo: se lá funcionar, já está resolvido.",
+          "ahora": "O mais comum é uma extensão do navegador ou dados antigos guardados. Teste na janela anônima: se lá funcionar, já está resolvido.",
+          "motivo": "«no anônimo» no es natural en portugués"
+        },
+        {
+          "antes": "Pede outro código e usa só o último: os anteriores deixam de valer.",
+          "ahora": "Peça outro código e use só o último: os anteriores deixam de valer.",
+          "motivo": "mezcla usted/tú: «Pede» con «deixam»"
+        },
+        {
+          "antes": "Confere se você não bloqueou o endereço noreply@openai.com.",
+          "ahora": "Confira se você não bloqueou o endereço noreply@openai.com.",
+          "motivo": "mezcla usted/tú: «Confere» con «você»"
+        },
+        {
+          "antes": "Tenta por outra rede ou sem VPN.",
+          "ahora": "Tente por outra rede ou sem VPN.",
+          "motivo": "mezcla usted/tú: «Tenta» con «outra»"
+        },
+        {
+          "antes": "Por isso não deixa você entrar se digitar seu e-mail. Clica em “Continuar com Apple” e usa a mesma conta da Apple. Não tem mais mistério.",
+          "ahora": "Por isso não deixa você entrar se digitar seu e-mail. Clique em “Continuar com Apple” e use a mesma conta da Apple. Não tem mais mistério.",
+          "motivo": "mezcla usted/tú: «Clica» con «você»"
+        },
+        {
+          "antes": "Quanto mais claro você contar, menos e-mails de ida e volta. Preenche os colchetes.",
+          "ahora": "Quanto mais claro você contar, menos e-mails de ida e volta. Preencha os colchetes.",
+          "motivo": "mezcla usted/tú: «Preenche» con «você»"
+        },
+        {
+          "antes": "Olá. Não consigo entrar na minha conta do ChatGPT. O e-mail da conta é [e-mail] e sempre entrei com [e-mail e senha, Google, Apple ou Microsoft]. Aparece esta mensagem: [copia a mensagem]. Já tentei no anônimo, sem VPN e",
+          "ahora": "Olá. Não consigo entrar na minha conta do ChatGPT. O e-mail da conta é [e-mail] e sempre entrei com [e-mail e senha, Google, Apple ou Microsoft]. Aparece esta mensagem: [copia a mensagem]. Já tentei na janela anônima, se",
+          "motivo": "«no anônimo» no es natural; se dice «na janela anônima»"
+        },
+        {
+          "antes": "Aqui está inteiro o que o garçom te contou, com os passos e a fonte.",
+          "ahora": "Aqui está tudo o que o garçom te contou, com os passos e a fonte.",
+          "motivo": "«Aqui está inteiro» suena literal; mejor «Aqui está tudo»"
+        },
+        {
+          "antes": "Não deixe o próximo escapar",
+          "ahora": "Não perca o próximo",
+          "motivo": "«Não deixe o próximo escapar» es literal; mejor «Não perca o próximo»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 22,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 10,
+      "ejemplos": [
+        {
+          "antes": "<1>PDF :</1> jusqu’à {n1} pages. S’il en a {n2} ou moins, il regarde aussi les photos et les graphiques ; s’il en a plus, il ne lit que le texte.",
+          "ahora": "<1>PDF :</1> jusqu’à {n1} pages. S’il en a {n2} ou moins, regarde aussi les photos et les graphiques ; s’il en a plus, ne lis que le texte.",
+          "motivo": "«il regarde» no concuerda con el trato de tú; el original habla de «mira»"
+        },
+        {
+          "antes": "<1>Word et autres documents :</1> il ne lit que le texte. Les images qu’ils contiennent, il ne les voit pas.",
+          "ahora": "<1>Word et autres documents :</1> tu ne lis que le texte. Les images qu’ils contiennent, tu ne les vois pas.",
+          "motivo": "«il ne lit que le texte» y «il ne les voit pas» no concuerdan con el trato de tú"
+        },
+        {
+          "antes": "Comment je sais si Claude est tombé ?",
+          "ahora": "Comment je sais si Claude est en panne ?",
+          "motivo": "«est tombé» es literal; en francés se dice «est en panne» o «ne répond plus»"
+        },
+        {
+          "antes": "<1>Vérifie la connexion.</1> Avec peu de réseau, une grande photo reste à moitié.",
+          "ahora": "<1>Vérifie la connexion.</1> Avec peu de réseau, une grande photo reste bloquée à mi-chemin.",
+          "motivo": "«reste à moitié» no se dice; falta el sentido de «se queda a medias»"
+        },
+        {
+          "antes": "<1>Types :</1> accepte la plupart des formats. Si le tien est bizarre, fais une capture d’écran de la photo et envoie la capture.",
+          "ahora": "<1>Types :</1> accepte la plupart des formats. Si le tien est peu courant, fais une capture d’écran de la photo et envoie la capture.",
+          "motivo": "«bizarre» no es natural aquí; el original dice «raro» en el sentido de poco común"
+        },
+        {
+          "antes": "Attends une minute. Si c’est pareil, arrête la réponse et redemande-la. Si ça ne marche toujours pas, ouvre un nouveau chat et colle ta question : les conversations très longues sont ce qui l’encrasse le plus. Et si ça p",
+          "ahora": "Attends une minute. Si c’est pareil, arrête la réponse et redemande-la. Si ça ne marche toujours pas, ouvre un nouveau chat et colle ta question : les conversations très longues sont ce qui le bloque le plus. Et si ça pl",
+          "motivo": "«l’encrasse» no es natural aquí; el original dice «lo atasca»."
+        },
+        {
+          "antes": "La connexion entre ton appareil et eux a été coupée. Enlève le VPN, change de réseau ou essaie avec un autre navigateur.",
+          "ahora": "La connexion entre ton appareil et eux a été coupée. Coupe le VPN, change de réseau ou essaie avec un autre navigateur.",
+          "motivo": "«Enlève le VPN» es poco natural; mejor «Coupe le VPN»."
+        },
+        {
+          "antes": "Sur l’iPhone, il me dit que les cookies sont désactivés",
+          "ahora": "Sur l’iPhone, il me dit que les cookies sont désactivées",
+          "motivo": "«cookies» es femenino en francés: désactivées"
+        },
+        {
+          "antes": "Les astuces des vidéos du serveur, expliquées pas à pas. La dernière sortie est tout en haut.",
+          "ahora": "Les astuces des vidéos du serveur, expliquées pas à pas. La dernière parue est tout en haut.",
+          "motivo": "«La dernière sortie» suena literal; mejor «la dernière parue»"
+        },
+        {
+          "antes": "Tu as ici en entier ce que t’a raconté le serveur, avec ses étapes et sa source.",
+          "ahora": "Tu trouveras ici en entier ce que t’a raconté le serveur, avec ses étapes et sa source.",
+          "motivo": "«Tu as ici en entier» es literal; mejor «Tu trouveras ici»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 17,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 14,
+      "ejemplos": [
+        {
+          "antes": "Unusual activity detected",
+          "ahora": "Ungewöhnliche Aktivität festgestellt",
+          "motivo": "Está en inglés, sin traducir"
+        },
+        {
+          "antes": "<1>Die Dateien, die ChatGPT erstellt, laufen bald ab.</1> Wenn beim Herunterladen „File not found“ erscheint, bitt es, sie noch einmal zu erstellen, und lade sie sofort herunter.",
+          "ahora": "<1>Die Dateien, die ChatGPT erstellt, laufen bald ab.</1> Wenn beim Herunterladen „File not found“ erscheint, bitte es, sie noch einmal zu erstellen, und lade sie sofort herunter.",
+          "motivo": "«bitt es» es incorrecto; debe ser «bitte es»"
+        },
+        {
+          "antes": "<1>Auf dem Arbeitsrechner</1> kümmern sich die Firma um Netzwerk und Erweiterungen. Frag nach, bevor du etwas änderst.",
+          "ahora": "<1>Auf dem Arbeitsrechner</1> kümmert sich die Firma um Netzwerk und Erweiterungen. Frag nach, bevor du etwas änderst.",
+          "motivo": "Concordancia: «die Firma» es singular"
+        },
+        {
+          "antes": "Warum sieht es die Fotos in meinem Word nicht?",
+          "ahora": "Warum sehe ich die Fotos in meinem Word nicht?",
+          "motivo": "«es» sin referente claro; en alemán suena raro"
+        },
+        {
+          "antes": "<1>Nimm das Foto raus und häng es noch mal an.</1> Das empfiehlt Google, wenn es sagt, dass es es nicht analysieren konnte.",
+          "ahora": "<1>Nimm das Foto raus und häng es noch mal an.</1> Das empfiehlt Google, wenn es sagt, dass es das Bild nicht analysieren konnte.",
+          "motivo": "«es es» repetido y poco natural"
+        },
+        {
+          "antes": "<1>PDF:</1> bis zu {n1} Seiten. Hat es {n2} oder weniger, sieht er sich auch Fotos und Grafiken an; hat es mehr, liest er nur den Text.",
+          "ahora": "<1>PDF:</1> bis zu {n1} Seiten. Hat es {n2} oder weniger, schau dir auch Fotos und Grafiken an; hat es mehr, lies nur den Text.",
+          "motivo": "mezcla de trato: «sieht er» (usted) tras «Hat es»"
+        },
+        {
+          "antes": "Ein PDF kann bis zu {n1} haben, aber ob es reinpasst, hängt davon ab, wie viel Text drin ist und was schon im Chat steht.",
+          "ahora": "Ein PDF kann bis zu {n1} Seiten haben, aber ob es reinpasst, hängt davon ab, wie viel Text drin ist und was schon im Chat steht.",
+          "motivo": "«bis zu {n1} haben» sin sustantivo"
+        },
+        {
+          "antes": "Du hast mehr Text gegeben, als auf einmal gelesen werden kann. Entfern Dateien, die nicht nötig sind, teil das Dokument in Stücke oder öffne eine neue Unterhaltung. Wenn es an der Datei liegt, schau auf die Größe: In ein",
+          "ahora": "Du hast mehr Text gegeben, als auf einmal gelesen werden kann. Entferne Dateien, die nicht nötig sind, teil das Dokument in Stücke oder öffne eine neue Unterhaltung. Wenn es an der Datei liegt, schau auf die Größe: In ei",
+          "motivo": "«Entfern» no existe; es «Entferne»"
+        },
+        {
+          "antes": "Was er annimmt",
+          "ahora": "Was sie annimmt",
+          "motivo": "«Was er annimmt»: Claude es «sie»"
+        },
+        {
+          "antes": "Entfern sie und häng sie noch mal an. Wenn es weiter meckert, versuch es mit einem Screenshot desselben Bildes.",
+          "ahora": "Entferne sie und häng sie noch mal an. Wenn es weiter meckert, versuch es mit einem Screenshot desselben Bildes.",
+          "motivo": "«Entfern sie» es incorrecto; imperativo «Entferne sie»"
+        },
+        {
+          "antes": "Versuch, Chrome zu aktualisieren und es in den Einstellungen des Handys als Standardbrowser festzulegen.",
+          "ahora": "Versuch mal, Chrome zu aktualisieren und es in den Einstellungen des Handys als Standardbrowser festzulegen.",
+          "motivo": "«Versuch» sin «mal»/«es» suena raro; falta concordancia con «Chrome»"
+        },
+        {
+          "antes": "In unseren Netzwerken zeigen wir Tricks, Guides und Neuigkeiten in kurzen Videos, auf Spanisch, mit einem Kellner und seiner Kundschaft aus ausgeschnittenem Papier. Jedes Video geht von etwas aus, das schon auf der Webse",
+          "ahora": "In unseren sozialen Netzwerken zeigen wir Tricks, Anleitungen und Neuigkeiten in kurzen Videos, auf Spanisch, mit einem Kellner und seiner Kundschaft aus ausgeschnittenem Papier. Jedes Video geht von etwas aus, das schon",
+          "motivo": "«Guides» es anglicismo innecesario; «Netzwerken» mejor «sozialen Netzwerken»; «kippt die» poco natural"
+        },
+        {
+          "antes": "Meistens gehst du durch die falsche Tür rein. Wenn du das Konto mit dem Google-Button erstellt hast, musst du immer mit diesem Button rein, auch wenn deine E-Mail dieselbe ist. Probier die Buttons von Google, Microsoft u",
+          "ahora": "Meistens liegt es daran, dass du durch die falsche Tür gehst. Wenn du das Konto mit dem Google-Button erstellt hast, musst du immer mit diesem Button rein, auch wenn deine E-Mail dieselbe ist. Probier die Buttons von Goo",
+          "motivo": "«Meistens gehst du durch die falsche Tür rein» suena literal; «der Code das Problem ist» es coloquial pero aceptable; mejor «meistens liegt es daran, dass du du"
+        },
+        {
+          "antes": "Danach schauen wir, wie viele Besuche, Kommentare und „Gefällt mir“ jedes hat, immer in Summe, um zu wissen, was am meisten interessiert. Und einmal im Monat packen wir die letzten in ein langes Video für YouTube.",
+          "ahora": "Danach schauen wir, wie viele Besuche, Kommentare und „Gefällt mir“ jeder hat, immer in Summe, um zu wissen, was am meisten interessiert. Und einmal im Monat packen wir die letzten in ein langes Video für YouTube.",
+          "motivo": "«jedes» concuerda mal con el plural y «die letzten» queda incompleto"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 24,
+      "ejemplos": [
+        {
+          "antes": "<1>PDF:</1> fino a {n1} pagine. Se ne ha {n2} o meno, guarda anche le foto e i grafici; se ne ha di più, legge solo il testo.",
+          "ahora": "<1>PDF:</1> fino a {n1} pagine. Se ne ha {n2} o meno, guarda anche le foto e i grafici; se ne ha di più, leggi solo il testo.",
+          "motivo": "«Se ne ha» no concuerda con el sujeto; además «legge» cambia de persona"
+        },
+        {
+          "antes": "Uploaded file is too large",
+          "ahora": "Il file caricato è troppo grande",
+          "motivo": "texto en inglés sin traducir"
+        },
+        {
+          "antes": "{n1}-hour limit reached",
+          "ahora": "Limite di {n1} ore raggiunto",
+          "motivo": "texto en inglés sin traducir"
+        },
+        {
+          "antes": "Due to unexpected capacity constraints…",
+          "ahora": "A causa di limiti di capacità imprevisti…",
+          "motivo": "texto en inglés sin traducir"
+        },
+        {
+          "antes": "There was an error logging you in",
+          "ahora": "Si è verificato un errore durante l'accesso",
+          "motivo": "texto en inglés sin traducir"
+        },
+        {
+          "antes": "<1>Nella web</1>, cerca una risposta un po' più indietro, apri il menù dei tre puntini che ha sotto e scegli l'opzione per continuare in una chat nuova (“Branch in new chat”). Copia tutto fino a lì. Se scegli una rispost",
+          "ahora": "<1>Nella web</1>, cerca una risposta un po' più indietro, apri il menù dei tre puntini che ha sotto e scegli l'opzione per continuare in una chat nuova (“Branch in new chat”). Copia tutto fino a lì. Se scegli una rispost",
+          "motivo": "«menù» con acento; «una bella indietro» no se dice"
+        },
+        {
+          "antes": "Perché ChatGPT ci mette a rispondere (aiuto di OpenAI)",
+          "ahora": "Perché ChatGPT ci mette tanto a rispondere (aiuto di OpenAI)",
+          "motivo": "«ci mette a rispondere» es literal; en italiano se dice «ci mette a rispondere» solo con complemento, mejor «Perché ChatGPT ci mette tanto a rispondere»"
+        },
+        {
+          "antes": "Claude avvisa che il tuo messaggio non sta nella chat o rifiuta il tuo file. Cosa significa, quanto accetta e come dividere il lavoro perché lo legga tutto.",
+          "ahora": "Claude avvisa che il tuo messaggio non entra nella chat o rifiuta il tuo file. Cosa significa, quanto accetta e come dividere il lavoro perché lo legga tutto.",
+          "motivo": "«non sta nella chat» es literal; «accetta» no concuerda con «quanto»"
+        },
+        {
+          "antes": "<1>Togli quello che avanza.</1> Ha davvero bisogno di tutti e cinque i documenti? Lascia solo quello che serve adesso.",
+          "ahora": "<1>Togli quello che non serve.</1> Ha davvero bisogno di tutti e cinque i documenti? Lascia solo quello che serve adesso.",
+          "motivo": "«Togli quello che avanza» es literal; en italiano se dice «quello che non serve»"
+        },
+        {
+          "antes": "<1>Se è qualcosa che userai tante volte, fai un progetto.</1> Salvi i documenti una volta e li hai in tutte le sue chat. Come si monta, nella <2>lezione sui progetti</2>.",
+          "ahora": "<1>Se è qualcosa che userai tante volte, fai un progetto.</1> Salvi i documenti una volta e li hai in tutte le sue chat. Come si crea, nella <2>lezione sui progetti</2>.",
+          "motivo": "«Come si monta» es literal; en italiano se dice «Come si crea»"
+        },
+        {
+          "antes": "<1>Fallo in una finestra in incognito</1>, possibilmente su un computer. Così escludi le estensioni e i dati vecchi del browser.",
+          "ahora": "<1>Provalo in una finestra in incognito</1>, possibilmente su un computer. Così escludi le estensioni e i dati vecchi del browser.",
+          "motivo": "«Fallo» es español; además «a poder ser» mal traducido"
+        },
+        {
+          "antes": "<1>Guarda <2>status.openai.com</2>.</1> Se c'è un guasto, aspetta e non toccare altro.",
+          "ahora": "<1>Controlla <2>status.openai.com</2>.</1> Se c'è un guasto, aspetta e non toccare altro.",
+          "motivo": "«Guarda» significa mirar, no consultar"
+        },
+        {
+          "antes": "No, per non riuscire a entrare. Sono salvate nel tuo account. Appena entri dalla porta giusta, tornano fuori.",
+          "ahora": "No, non le hai perse perché non riesci a entrare. Sono salvate nel tuo account. Appena entri dalla porta giusta, tornano fuori.",
+          "motivo": "«No, per non riuscire» no se entiende"
+        },
+        {
+          "antes": "ChatGPT resta a pensare o non risponde: come sistemarlo",
+          "ahora": "ChatGPT rimane a pensare o non risponde: come sistemarlo",
+          "motivo": "«resta a pensare» es literal; en italiano se dice «rimane a pensare» o «si blocca»"
+        },
+        {
+          "antes": "ChatGPT resta a pensare e non risponde: cosa fare",
+          "ahora": "ChatGPT rimane a pensare e non risponde: cosa fare",
+          "motivo": "«resta a pensare» literal"
+        },
+        {
+          "antes": "Aspetta un minuto. Se è uguale, ferma la risposta e richiedila. Se neanche così, apri una chat nuova e incolla la tua domanda: le conversazioni troppo lunghe sono quelle che lo impallano di più. E se non va nemmeno in un",
+          "ahora": "Aspetta un minuto. Se non cambia nulla, ferma la risposta e richiedila. Se neanche così funziona, apri una chat nuova e incolla la tua domanda: le conversazioni troppo lunghe sono quelle che lo impallano di più. E se non",
+          "motivo": "«Se è uguale» y «Se neanche così» suenan a traducción literal"
+        },
+        {
+          "antes": "<1>Aspetta tra {n1} e {n2} secondi.</1> A volte va solo lento.",
+          "ahora": "<1>Aspetta tra {n1} e {n2} secondi.</1> A volte è solo lento.",
+          "motivo": "«va solo lento» suena literal; mejor «è solo lento»"
+        },
+        {
+          "antes": "<1>Ferma e ripeti.</1> Premi il pulsante di stop e chiedi che generi di nuovo la risposta.",
+          "ahora": "<1>Ferma e ripeti.</1> Premi il pulsante di stop e chiedi di generare di nuovo la risposta.",
+          "motivo": "«chiedi che generi» es literal; mejor «chiedi di generare»"
+        },
+        {
+          "antes": "<1>Guarda <2>status.openai.com</2>.</1> Se c'è un guasto annunciato, smetti di combattere: tocca aspettare.",
+          "ahora": "<1>Controlla <2>status.openai.com</2>.</1> Se c'è un guasto annunciato, smetti di combattere: tocca aspettare.",
+          "motivo": "«Guarda status.openai.com» no es natural para consultar una web; mejor «Controlla»"
+        },
+        {
+          "antes": "Si è incasinato con quella risposta. Spesso succede solo una volta: chiedi che la generi di nuovo.",
+          "ahora": "Si è incasinato con quella risposta. Spesso succede solo una volta: chiedi di generarla di nuovo.",
+          "motivo": "«chiedi che la generi» es literal; mejor «chiedi di generarla»"
+        },
+        {
+          "antes": "Copia tutto il testo che appare in questa immagine, tale e quale, rispettando gli a capo. Segna con [?] quello che non si legge.",
+          "ahora": "Copia tutto il testo che appare in questa immagine, tale e quale, rispettando le interruzioni di riga. Segna con [?] quello che non si legge.",
+          "motivo": "«gli a capo» suena raro; mejor «gli a capo» → «le interruzioni di riga»"
+        },
+        {
+          "antes": "<1>Per allegare da Google Drive</1> serve avere Google Workspace collegato e la cronologia attiva. Se non vuoi toccare quella roba, scarica la foto e caricala dal telefono.",
+          "ahora": "<1>Per allegare da Google Drive</1> serve avere Google Workspace collegato e la cronologia attiva. Se non vuoi metterci mano, scarica la foto e caricala dal telefono.",
+          "motivo": "«quella roba» es demasiado coloquial y cambia el tono; «toccare eso» → «metterci mano»"
+        },
+        {
+          "antes": "<1>Prima di caricare una foto, guarda cosa si vede sullo sfondo.</1> Targhe, documenti, facce di bambini: ritaglialo. Nella <2>scheda di Gemini</2> ti raccontiamo cosa fa con quello che gli mandi.",
+          "ahora": "<1>Prima di caricare una foto, guarda cosa si vede sullo sfondo.</1> Targhe, documenti, volti di bambini: ritaglialo. Nella <2>scheda di Gemini</2> ti raccontiamo cosa fa con quello che gli mandi.",
+          "motivo": "«facce di bambini» suena literal; mejor «volti di bambini»"
+        },
+        {
+          "antes": "Poi guardiamo quante visite, commenti e “mi piace” ha ciascuno, sempre in totali, per sapere cosa interessa di più. E una volta al mese mettiamo insieme gli ultimi in un video lungo per YouTube.",
+          "ahora": "Poi guardiamo quante visite, commenti e “mi piace” ha ciascuno, sempre in totale, per sapere cosa interessa di più. E una volta al mese mettiamo insieme gli ultimi in un video lungo per YouTube.",
+          "motivo": "«sempre in totali» suena literal; en italiano se dice «sempre in totale»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 18,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 25,
+      "ejemplos": [
+        {
+          "antes": "Unusual activity detected",
+          "ahora": "Terdeteksi aktivitas tidak biasa",
+          "motivo": "Está en inglés"
+        },
+        {
+          "antes": "ChatGPT sedang down atau cuma aku?",
+          "ahora": "Apakah ChatGPT sedang bermasalah atau cuma aku?",
+          "motivo": "«down» en inglés"
+        },
+        {
+          "antes": "Kenapa fotoku di Word tidak terlihat?",
+          "ahora": "Kenapa foto di Word-ku tidak terlihat?",
+          "motivo": "«fotoku» no es «las fotos de mi Word»; falta el posesivo de Word"
+        },
+        {
+          "antes": "Gemini tidak mengizinkan aku mengunggah foto: penyebab dan solusinya",
+          "ahora": "Gemini tidak mengizinkan kamu mengunggah foto: penyebab dan solusinya",
+          "motivo": "mezcla de trato: «aku» en vez de «kamu»"
+        },
+        {
+          "antes": "Apa yang dicoba, dari yang paling gampang sampai yang paling berat",
+          "ahora": "Apa yang dicoba, dari yang paling mudah sampai yang paling berat",
+          "motivo": "«gampang» es coloquial; mejor «mudah»"
+        },
+        {
+          "antes": "<1>Coba di jendela incognito.</1> Di situ ekstensi browser biasanya tidak berjalan. Kalau di incognito lancar, salah satu ekstensilah penyebabnya.",
+          "ahora": "<1>Coba di jendela penyamaran.</1> Di situ ekstensi browser biasanya tidak berjalan. Kalau di jendela penyamaran lancar, salah satu ekstensinya penyebabnya.",
+          "motivo": "«ekstensilah» mal formado; «incognito» mejor «penjelajahan rahasia»"
+        },
+        {
+          "antes": "Hampir selalu karena ekstensi browser yang memblokir sesuatu. Nonaktifkan yang tidak kamu kenal atau masuk lewat incognito.",
+          "ahora": "Hampir selalu karena ekstensi browser yang memblokir sesuatu. Nonaktifkan yang tidak kamu kenal atau masuk lewat jendela penyamaran.",
+          "motivo": "«incognito» en inglés; usar «jendela penyamaran»"
+        },
+        {
+          "antes": "<1>PDF:</1> sampai {n1} halaman. Kalau {n2} halaman atau kurang, dia juga melihat foto dan grafiknya; kalau lebih, dia hanya membaca teksnya.",
+          "ahora": "<1>PDF:</1> sampai {n1} halaman. Kalau {n2} halaman atau kurang, lihat juga foto dan grafiknya; kalau lebih, hanya baca teksnya.",
+          "motivo": "«dia» suena a traducción literal; en indonesio se omite el sujeto"
+        },
+        {
+          "antes": "Banyak orang memakai bersamaan. Coba lagi beberapa menit lagi.",
+          "ahora": "Banyak orang memakai bersamaan. Coba lagi dalam beberapa menit.",
+          "motivo": "«beberapa menit lagi» repetido y poco natural"
+        },
+        {
+          "antes": "Ini indeks sebuah dokumen panjang: [tempel indeksnya]. Aku mau tahu [pertanyaanmu]. Bilang bagian mana yang perlu kamu kirim ke aku dan mana yang bisa dilewati.",
+          "ahora": "Ini indeks sebuah dokumen panjang: [tempel indeksnya]. Aku mau tahu [pertanyaanmu]. Bilang bagian mana yang perlu kamu kirim dan mana yang bisa dilewati.",
+          "motivo": "«Aku mau tahu [pertanyaanmu]» invierte los papeles; el original pide tu pregunta"
+        },
+        {
+          "antes": "<1>Halaman status tidak menghitung saat banyak orang memakainya.</1> Bisa saja semuanya hijau padahal Claude meminta kamu menunggu.",
+          "ahora": "<1>Halaman status tidak menghitung saat banyak orang memakai bersamaan.</1> Bisa saja semuanya hijau padahal Claude meminta kamu menunggu.",
+          "motivo": "«memakainya» ambigu; el original habla de mucha gente a la vez"
+        },
+        {
+          "antes": "Tempel pertanyaan yang sama di AI lain. Di <1>Pilih AI</1> ada mana yang lebih cocok untuk tiap hal.",
+          "ahora": "Tempel pertanyaan yang sama di AI lain. Di <1>AI mana yang cocok untuk…?</1> ada mana yang lebih cocok untuk tiap hal.",
+          "motivo": "«Pilih AI» no traduce «¿Qué IA uso para…?»"
+        },
+        {
+          "antes": "Di beberapa akun, Claude merangkum pesan-pesan lama sendiri supaya ada ruang, jadi hampir tidak pernah kamu lihat. Tetap bisa muncul kalau pesan pertamanya sudah sangat besar.",
+          "ahora": "Di beberapa akun, Claude merangkum pesan-pesan lama sendiri supaya ada ruang, jadi hampir tidak pernah kamu melihatnya. Tetap bisa muncul kalau pesan pertamanya sudah sangat besar.",
+          "motivo": "falta «lo»: «hampir tidak pernah kamu lihat» no concuerda"
+        },
+        {
+          "antes": "<1>Kalau ini sesuatu yang akan sering kamu pakai, buat proyek.</1> Simpan dokumennya sekali dan kamu punya di semua chat-nya. Cara membuatnya ada di <2>kelas proyek</2>.",
+          "ahora": "<1>Kalau ini sesuatu yang akan sering kamu pakai, buat proyek.</1> Simpan dokumennya sekali dan kamu bisa memakainya di semua chat. Cara membuatnya ada di <2>kelas proyek</2>.",
+          "motivo": "«kamu punya di semua chat-nya» suena literal y «chat-nya» con guion"
+        },
+        {
+          "antes": "Saat mendaftar dengan Apple, kamu bisa menyembunyikan alamatmu. Akibatnya, akun ChatGPT-mu tidak atas nama email biasanya, melainkan email karangan yang berakhiran privaterelay.appleid.com.",
+          "ahora": "Saat mendaftar dengan Apple, kamu bisa menyembunyikan alamatmu. Akibatnya, akun ChatGPT-mu tidak atas nama email yang biasa kamu pakai, melainkan email karangan yang berakhiran privaterelay.appleid.com.",
+          "motivo": "«email biasanya» es incorrecto; falta «yang»"
+        },
+        {
+          "antes": "Ruang yang disediakan Gemini untuk file-file kamu sudah habis. Ketuk untuk menghapus percakapan lama yang ada lampirannya.",
+          "ahora": "Ruang yang disediakan Gemini untuk file-file kamu sudah habis. Kamu perlu menghapus percakapan lama yang ada lampirannya.",
+          "motivo": "«Ketuk para borrar» suena a orden y falta el sujeto; el original dice que hay que borrar."
+        },
+        {
+          "antes": "Entah sedang ramai, atau kamu terlalu cepat. Istirahat beberapa menit lalu coba lagi.",
+          "ahora": "Entah sedang ramai, atau kamu terlalu cepat. Jeda beberapa menit lalu coba lagi.",
+          "motivo": "«Istirahat» es descansar uno mismo; aquí es una pausa."
+        },
+        {
+          "antes": "Apa yang perlu diminta setelah akhirnya berhasil diunggah",
+          "ahora": "Apa yang perlu kamu minta setelah akhirnya berhasil diunggah",
+          "motivo": "«Apa yang perlu diminta» no refleja «qué pedirle»; falta el complemento."
+        },
+        {
+          "antes": "<1>Foto berhasil diunggah bukan berarti bisa diedit.</1> Itu dua fungsi berbeda, dan ada gambar yang bisa dia lihat tapi tidak bisa dia sentuh.",
+          "ahora": "<1>Foto berhasil diunggah bukan berarti bisa diedit.</1> Itu dua fungsi berbeda, dan ada gambar yang bisa dia lihat tetapi tidak bisa dia edit.",
+          "motivo": "«tidak bisa dia sentuh» cambia el sentido de «retocar»."
+        },
+        {
+          "antes": "Kamu macet?",
+          "ahora": "Kamu tersangkut?",
+          "motivo": "«Kamu macet?» suena literal; en indonesio se dice «Kamu tersangkut?» o «Kamu buntu?»"
+        },
+        {
+          "antes": "Apa yang dicoba dulu",
+          "ahora": "Apa yang perlu dicoba dulu",
+          "motivo": "Falta «yang» y el verbo; suena telegráfico"
+        },
+        {
+          "antes": "Di Android halaman untuk masuk tidak terbuka",
+          "ahora": "Di Android halaman untuk masuk tidak bisa dibuka",
+          "motivo": "«tidak terbuka» suena literal; falta «untuk masuk» natural"
+        },
+        {
+          "antes": "Apakah kamu macet? <1>ChatGPT terus berpikir dan tidak menjawab: apa yang harus dilakukan</1>",
+          "ahora": "Kamu mentok? <1>ChatGPT terus berpikir dan tidak menjawab: apa yang harus dilakukan</1>",
+          "motivo": "«Apakah kamu macet?» no es natural; «macet» no aplica a personas"
+        },
+        {
+          "antes": "Apakah kamu macet? <1>Tidak bisa masuk ke ChatGPT: cara kembali ke akunmu</1>",
+          "ahora": "Kamu mentok? <1>Tidak bisa masuk ke ChatGPT: cara kembali ke akunmu</1>",
+          "motivo": "«Apakah kamu macet?» no es natural"
+        },
+        {
+          "antes": "Di media sosial kami, kami bagikan trik, panduan, dan kabar baru dalam video pendek, dalam bahasa Spanyol, dengan pelayan bar dan pelanggannya dari kertas guntingan. Setiap video berangkat dari sesuatu yang sudah terbit ",
+          "ahora": "Di media sosial kami, kami bagikan trik, panduan, dan kabar baru dalam video pendek, dalam bahasa Spanyol, dengan pelayan bar dan pelanggannya dari kertas guntingan. Setiap video berangkat dari sesuatu yang sudah terbit ",
+          "motivo": "«kamu» en singular no concuerda con «nos habéis dejado» (plural); además «menjatuhkan» es literal"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 28,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 21,
+      "ejemplos": [
+        {
+          "antes": "Unusual activity detected",
+          "ahora": "Olağandışı etkinlik algılandı",
+          "motivo": "Está en inglés, sin traducir"
+        },
+        {
+          "antes": "<1>ChatGPT’nin oluşturduğu dosyalar çabuk sona erer.</1> İndirirken “File not found” çıkarsa yeniden yapmasını iste ve hemen indir.",
+          "ahora": "<1>ChatGPT’nin oluşturduğu dosyaların süresi çabuk dolar.</1> İndirirken “File not found” çıkarsa yeniden yapmasını iste ve hemen indir.",
+          "motivo": "«caducan» mal traducido; «File not found» es mensaje de la interfaz"
+        },
+        {
+          "antes": "Benziyorlar ama değiller",
+          "ahora": "Benziyorlar ama aynı değiller",
+          "motivo": "«değiller» no encaja; falta el verbo"
+        },
+        {
+          "antes": "Uploaded file is too large",
+          "ahora": "Yüklenen dosya çok büyük",
+          "motivo": "sin traducir"
+        },
+        {
+          "antes": "{n1}-hour limit reached",
+          "ahora": "{n1} saatlik sınıra ulaşıldı",
+          "motivo": "sin traducir"
+        },
+        {
+          "antes": "Due to unexpected capacity constraints…",
+          "ahora": "Beklenmedik kapasite kısıtlamaları nedeniyle…",
+          "motivo": "sin traducir"
+        },
+        {
+          "antes": "There was an error logging you in",
+          "ahora": "Giriş yaparken bir hata oluştu",
+          "motivo": "sin traducir"
+        },
+        {
+          "antes": "<1>Taranmış çok uzun bir PDF en kötü durum.</1> {n1} sayfadan fazlaysa sadece metne bakar, taranmış bir belgede metin de bir fotoğraftır. Kısa parçalar hâlinde yükle.",
+          "ahora": "<1>Taranmış çok uzun bir PDF en kötü senaryodur.</1> {n1} sayfadan fazlaysa sadece metne bakar, taranmış bir belgede metin de bir fotoğraftır. Kısa parçalar hâlinde yükle.",
+          "motivo": "«en kötü durum» suena a traducción literal"
+        },
+        {
+          "antes": "Claude mesajının çok uzun olduğunu söylüyor: nasıl devam edersin",
+          "ahora": "Claude mesajının çok uzun olduğunu söylüyor: nasıl devam edilir",
+          "motivo": "«cómo seguir» es «nasıl devam edilir», no «nasıl devam edersin»"
+        },
+        {
+          "antes": "Bazı hesaplarda Claude eski mesajları kendi kendine özetleyip yer açar, o zaman bunu neredeyse hiç görmezsin. Yine de ilk mesaj zaten kocamansa çıkabilir.",
+          "ahora": "Bazı hesaplarda Claude eski mesajları kendi kendine özetleyip yer açar, o zaman bunu neredeyse hiç görmezsin. Yine de ilk mesaj zaten çok büyükse çıkabilir.",
+          "motivo": "«kocamansa» no existe; es «kocamansa» mal escrito por «kocamansa»/«çok büyükse»"
+        },
+        {
+          "antes": "Bir dakika bekle. Hâlâ aynıysa yanıtı durdur ve yeniden iste. O da olmazsa yeni bir sohbet aç ve sorunu yapıştır: çok uzun sohbetler en çok tıkayan şeydir. Yeni bir sohbette de hata veriyorsa, evinde hiçbir şeye dokunmad",
+          "ahora": "Bir dakika bekle. Hâlâ aynıysa yanıtı durdur ve yeniden iste. O da olmazsa yeni bir sohbet aç ve soruyu yapıştır: çok uzun sohbetler en çok tıkayan şeydir. Yeni bir sohbette de hata veriyorsa, evinde hiçbir şeye dokunmad",
+          "motivo": "«sorunu yapıştır»: se pega la pregunta, no el problema"
+        },
+        {
+          "antes": "Ne denenir: en kolaydan en ağıra",
+          "ahora": "Ne denenir: en kolaydan en zora",
+          "motivo": "«ağıra» no se usa así; se dice «en zor»"
+        },
+        {
+          "antes": "Genelde İngilizce çıkar. Bunlar ne demek istiyor ve her birinde nereden başlamalı, işte burada.",
+          "ahora": "Genelde İngilizce çıkar. Bunlar ne anlama geliyor ve her birinde nereden başlamalı, işte burada.",
+          "motivo": "frase forzada; «ne anlama geliyor» es lo natural"
+        },
+        {
+          "antes": "Dosyayı yüklemek için veri sil",
+          "ahora": "Dosyayı yüklemek için verileri sil",
+          "motivo": "«sil» suena a imperativo de tú; el original es impersonal"
+        },
+        {
+          "antes": "<1>İş ya da okul hesabıyla</1> bazı şeylere yönetici karar verir. Kişisel hesabında çalışıp onda çalışmıyorsa yöneticiye sor.",
+          "ahora": "<1>İş ya da okul hesabıyla</1> bazı şeylere yönetici karar verir. Kişisel hesabında çalışıp o hesapta çalışmıyorsa yöneticiye sor.",
+          "motivo": "«onda» ambiguo; el original dice «en esa»"
+        },
+        {
+          "antes": "Nasıl yapılır:",
+          "ahora": "Nasıl yapıldığını gör",
+          "motivo": "«Nasıl yapılır:» es rótulo, no traducción de «Ver cómo se hace»"
+        },
+        {
+          "antes": "Sosyal medyamızda püf noktaları, rehberleri ve yenilikleri kısa videolarla anlatıyoruz; Türkçe, bir garson ve kâğıttan kesilmiş müşterileriyle. Her video, webde zaten yayınlanmış bir şeyden yola çıkıyor; bazen yorumlarda",
+          "ahora": "Sosyal medyamızda püf noktaları, rehberleri ve yenilikleri kısa videolarla anlatıyoruz; bir garson ve kâğıttan kesilmiş müşterileriyle. Her video, webde zaten yayınlanmış bir şeyden yola çıkıyor; bazen yorumlarda bıraktı",
+          "motivo": "«Türkçe» añade dato que no está en el original"
+        },
+        {
+          "antes": "Apple durumu",
+          "ahora": "Apple örneği",
+          "motivo": "«Apple durumu» no significa «El caso de Apple»"
+        },
+        {
+          "antes": "Bu yüzden e-postanı yazınca seni içeri almıyor. “Continuar con Apple”a bas ve aynı Apple hesabını kullan. Başka bir sır yok.",
+          "ahora": "Bu yüzden e-postanı yazınca seni içeri almıyor. “Apple ile devam et”e bas ve aynı Apple hesabını kullan. Başka bir sır yok.",
+          "motivo": "Botón en español"
+        },
+        {
+          "antes": "Ekrana ne gelirse",
+          "ahora": "Çıkan mesaja göre",
+          "motivo": "«Ekrana ne gelirse» no transmite «según lo que te salga» (según el mensaje que aparezca)"
+        },
+        {
+          "antes": "Checking your browser…, bir o bir bu",
+          "ahora": "Checking your browser…, tekrar tekrar",
+          "motivo": "«bir o bir bu» no existe; se dice «bir o yana bir bu yana» o «tekrar tekrar»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 13,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 15,
+      "ejemplos": [
+        {
+          "antes": "Waarom werkt het wel op de mobiel en niet op de computer?",
+          "ahora": "Waarom werkt het wel op je telefoon en niet op de computer?",
+          "motivo": "«mobiel» como sustantivo suena raro; mejor «telefoon»"
+        },
+        {
+          "antes": "Vat dit gesprek samen om verder te gaan in een ander: doel, genomen beslissingen, exacte gegevens die je moet bewaren en de volgende stap.",
+          "ahora": "Vat dit gesprek samen om verder te gaan in een ander gesprek: doel, genomen beslissingen, exacte gegevens die je moet bewaren en de volgende stap.",
+          "motivo": "«in een ander» incompleto; falta «gesprek»"
+        },
+        {
+          "antes": "<1>Een samenvatting laat details weg.</1> Als er data, bedragen of namen in staan die niet mogen missen, kopieer ze dan zelf precies over in de nieuwe chat.",
+          "ahora": "<1>Een samenvatting laat details weg.</1> Als er datums, bedragen of namen in staan die niet mogen missen, kopieer ze dan zelf precies over in de nieuwe chat.",
+          "motivo": "«data» es plural de datum; aquí «datums»"
+        },
+        {
+          "antes": "Claude meldt dat je bericht niet in de chat past of weigert je bestand. Wat het betekent, hoeveel erin kan en hoe je het werk opknipt zodat het alles leest.",
+          "ahora": "Claude meldt dat je bericht niet in de chat past of weigert je bestand. Wat het betekent, hoeveel erin kan en hoe je het werk opknipt zodat hij alles leest.",
+          "motivo": "«zodat het alles leest»: el sujeto es Claude, no «het»"
+        },
+        {
+          "antes": "De waarschuwing is meestal deze: “Your message will exceed the length limit for this chat”. Het is geen storing en je bent niet geblokkeerd. Je moet gewoon wat lichter maken.",
+          "ahora": "De waarschuwing is meestal deze: “Your message will exceed the length limit for this chat”. Het is geen storing en je bent niet geblokkeerd. Je moet gewoon wat ruimte vrijmaken.",
+          "motivo": "«Je moet gewoon wat lichter maken»: falta objeto y suena literal"
+        },
+        {
+          "antes": "<1>Haal weg wat overbodig is.</1> Heeft hij echt die vijf documenten nodig? Laat alleen staan wat nu van toepassing is.",
+          "ahora": "<1>Haal weg wat overbodig is.</1> Heeft hij echt die vijf documenten nodig? Laat alleen het document staan dat nu aan de beurt is.",
+          "motivo": "«wat nu van toepassing is»: el original dice «el que toca ahora»"
+        },
+        {
+          "antes": "<1>Stop en vraag het opnieuw.</1> Druk op de stopknop en vraag of het antwoord opnieuw gegenereerd wordt.",
+          "ahora": "<1>Stop en vraag het opnieuw.</1> Druk op de stopknop en vraag om de reactie opnieuw te genereren.",
+          "motivo": "«vraag of het antwoord opnieuw gegenereerd wordt» es literal y pasivo; el original pide generar de nuevo"
+        },
+        {
+          "antes": "Of het is druk, of je bent heel snel gegaan. Even een paar minuten pauze en dan opnieuw proberen.",
+          "ahora": "Of het is druk, of je bent heel snel gegaan. Neem een paar minuten pauze en probeer het dan opnieuw.",
+          "motivo": "«vuelve a probar» es imperativo; falta el verbo conjugado"
+        },
+        {
+          "antes": "<1>Om vanuit Google Drive bij te voegen</1> moet Google Workspace gekoppeld zijn en de geschiedenis aan staan. Wil je daar niet aan zitten, download de foto dan en upload hem vanaf je telefoon.",
+          "ahora": "<1>Om vanuit Google Drive bij te voegen</1> moet je Google Workspace gekoppeld hebben en de geschiedenis aan staan. Wil je daar niet aan zitten, download de foto dan en upload hem vanaf je telefoon.",
+          "motivo": "«moet Google Workspace gekoppeld zijn» no refleja «hace falta tener conectado»"
+        },
+        {
+          "antes": "<1>Kijk voordat je een foto uploadt wat er op de achtergrond te zien is.</1> Kentekens, documenten, gezichten van kinderen: snijd dat eraf. In het <2>profiel van Gemini</2> lees je wat er met je uploads gebeurt.",
+          "ahora": "<1>Kijk voordat je een foto uploadt wat er op de achtergrond te zien is.</1> Kentekens, documenten, gezichten van kinderen: snijd dat eraf. In het <2>profiel van Gemini</2> lees je wat er gebeurt met wat je stuurt.",
+          "motivo": "«wat er met je uploads gebeurt» añade «uploads» y no traduce «lo que le mandas»"
+        },
+        {
+          "antes": "Haal het eraf en voeg het opnieuw toe. Blijft het zo, probeer dan een screenshot van dezelfde afbeelding.",
+          "ahora": "Haal het eraf en voeg het opnieuw toe. Als het blijft misgaan, probeer dan een screenshot van dezelfde afbeelding.",
+          "motivo": "«Blijft het zo» no es «si insiste»"
+        },
+        {
+          "antes": "<1>Geef je wachtwoord of de code die je krijgt aan niemand.</1> OpenAI waarschuwt daar zelf voor. Als ze er per bericht om vragen, wees dan wantrouwig.",
+          "ahora": "<1>Geef je wachtwoord of de code die je krijgt aan niemand.</1> OpenAI waarschuwt daar zelf voor. Als ze er per bericht om vragen, wees dan op je hoede.",
+          "motivo": "«wees dan wantrouwig» no es natural"
+        },
+        {
+          "antes": "<1>Is het account van je werk of van je opleiding</1>, dan gaat hun IT'er erover. Vraag het hem eerst voordat je iets verandert.",
+          "ahora": "<1>Is het account van je werk of van je opleiding</1>, dan gaat hun IT-afdeling erover. Vraag het die eerst voordat je iets verandert.",
+          "motivo": "«IT'er» y «hem» suenan raros; mejor «IT-afdeling» y «die»"
+        },
+        {
+          "antes": "Nee, doordat je er niet in komt niet. Ze staan opgeslagen in je account. Zodra je via de goede deur binnenkomt, zijn ze er weer.",
+          "ahora": "Nee, niet doordat je er niet in komt. Ze staan opgeslagen in je account. Zodra je via de goede deur binnenkomt, zijn ze er weer.",
+          "motivo": "«Nee, doordat je er niet in komt niet» es agramatical"
+        },
+        {
+          "antes": "Op onze socials delen we trucs, gidsen en nieuws in korte video’s, in het Spaans, met een ober en zijn klanten van knipselpapier. Elke video begint bij iets dat al op de website staat; soms om een vraag te beantwoorden d",
+          "ahora": "Op onze sociale media delen we trucs, gidsen en nieuws in korte video’s, in het Spaans, met een ober en zijn klanten van uitgeknipt papier. Elke video begint bij iets dat al op de website staat; soms om een vraag te bean",
+          "motivo": "«socials» es anglicismo; «klanten van knipselpapier» suena raro"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 25,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3295,
+      "por_revisar": 225,
+      "sellados": 225,
+      "corregidos": 14,
+      "ejemplos": [
+        {
+          "antes": "<1>Typy:</1> obsługuje większość formatów. Jeśli twój jest dziwny, zrób zrzut ekranu zdjęcia i wrzuć zrzut.",
+          "ahora": "<1>Typy:</1> obsługuje większość formatów. Jeśli twój jest nietypowy, zrób zrzut ekranu zdjęcia i wrzuć zrzut.",
+          "motivo": "«dziwny» no es natural para un formato"
+        },
+        {
+          "antes": "Inne komunikaty, które myli się z tym",
+          "ahora": "Inne komunikaty, które mylą się z tym",
+          "motivo": "concordancia: «komunikaty» plural con «myli się» singular"
+        },
+        {
+          "antes": "Za dużo ludzi naraz. Spróbuj za kilka minut.",
+          "ahora": "Jest dużo ludzi naraz. Spróbuj za kilka minut.",
+          "motivo": "«Za dużo ludzi naraz» no traduce «Hay mucha gente a la vez»"
+        },
+        {
+          "antes": "Nie. Nadal tam jest, żeby ją przeczytać i skopiować, co chcesz.",
+          "ahora": "Nie. Nadal tam jest, możesz ją przeczytać i skopiować, co tylko chcesz.",
+          "motivo": "«żeby ją przeczytać» es literal; «co chcesz» suena raro"
+        },
+        {
+          "antes": "Zablokowało cię?",
+          "ahora": "Zaciął ci się?",
+          "motivo": "«Zablokowało cię?» suena raro; falta el sujeto y el verbo natural"
+        },
+        {
+          "antes": "Unusual activity detected",
+          "ahora": "Wykryto nietypową aktywność",
+          "motivo": "Está en inglés, sin traducir"
+        },
+        {
+          "antes": "Osiągasz maksymalną długość tej rozmowy",
+          "ahora": "Osiągnięto maksymalną długość tej rozmowy",
+          "motivo": "Está en inglés, sin traducir"
+        },
+        {
+          "antes": "OpenAI radzi od {n1} do {n2} sekund. Jeśli zlecono coś długiego, na przykład zbadanie tematu, daj więcej czasu.",
+          "ahora": "OpenAI radzi od {n1} do {n2} sekund. Jeśli zlecisz coś długiego, na przykład zbadanie tematu, daj więcej czasu.",
+          "motivo": "«zlecono» cambia el sujeto; el original habla de ti"
+        },
+        {
+          "antes": "Najczęściej to rozszerzenie przeglądarki albo stare zapisane dane. Spróbuj w trybie incognito: jeśli tam działa, to już wiadomo.",
+          "ahora": "Najczęściej to rozszerzenie przeglądarki albo stare zapisane dane. Spróbuj w trybie incognito: jeśli tam działa, masz odpowiedź.",
+          "motivo": "«to już wiadomo» no traduce «ya lo tienes»"
+        },
+        {
+          "antes": "Zablokowało cię? <1>Claude mówi, że twoja wiadomość jest za długa: jak iść dalej</1>",
+          "ahora": "Zablokowało cię? <1>Claude mówi, że twoja wiadomość jest za długa: jak kontynuować</1>",
+          "motivo": "«jak iść dalej» suena literal; mejor «jak kontynuować»"
+        },
+        {
+          "antes": "<1>Jaka AI do ciebie pasuje?</1> Siedem pytań i mówimy, która idzie z tobą.",
+          "ahora": "<1>Jaka AI do ciebie pasuje?</1> Siedem pytań i mówimy, która jest dla ciebie.",
+          "motivo": "«idzie z tobą» es literal; el original dice «va contigo»"
+        },
+        {
+          "antes": "W naszych social mediach opowiadamy triki, poradniki i nowości w krótkich wideo, po hiszpańsku, z barmanem i jego klientelą z wycinanego papieru. Każde wideo wychodzi od czegoś, co już jest opublikowane na stronie; czase",
+          "ahora": "W naszych social mediach opowiadamy triki, poradniki i nowości w krótkich wideo, po hiszpańsku, z kelnerem i jego klientelą z wycinanego papieru. Każde wideo zaczyna się od czegoś, co już jest opublikowane na stronie; cz",
+          "motivo": "«barmanem» no es «camarero»; «wychodzi od» y «wywala» suenan literales"
+        },
+        {
+          "antes": "Potem patrzymy, ile wyświetleń, komentarzy i „lubię to” ma każde z nich, zawsze w sumach, żeby wiedzieć, co interesuje najbardziej. A raz w miesiącu zbieramy ostatnie w jedno długie wideo na YouTube.",
+          "ahora": "Potem patrzymy, ile wyświetleń, komentarzy i „lubię to” ma każde z nich, zawsze w sumie, żeby wiedzieć, co interesuje najbardziej. A raz w miesiącu zbieramy ostatnie w jedno długie wideo na YouTube.",
+          "motivo": "«w sumach» no se dice; el original es «en totales»"
+        },
+        {
+          "antes": "Inne komunikaty, które mylą się z tym",
+          "ahora": "Inne komunikaty, które można pomylić z tym",
+          "motivo": "«mylą się z tym» suena literal; en polaco se dice «można pomylić z tym»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 33,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 28,
+      "ejemplos": [
+        {
+          "antes": "ChatGPT se gândește prea mult sau nu răspunde: cum se repară",
+          "ahora": "ChatGPT se gândește sau nu răspunde: cum se repară",
+          "motivo": "«se gândește prea mult» añade «prea mult»; el original no lo dice"
+        },
+        {
+          "antes": "Pe ordine",
+          "ahora": "În ordine",
+          "motivo": "«Pe ordine» no es natural; se dice «În ordine»"
+        },
+        {
+          "antes": "<1>Așteaptă între {n1} și {n2} de secunde.</1> Uneori doar merge încet.",
+          "ahora": "<1>Așteaptă între {n1} și {n2} secunde.</1> Uneori doar merge încet.",
+          "motivo": "«{n1} și {n2} de secunde»: con números pequeños no va «de»"
+        },
+        {
+          "antes": "Eroarea pentru orice. Reîncarcă pagina sau deschide un chat nou. Dacă se repetă, verifică pagina de stare.",
+          "ahora": "Eroarea universală. Reîncarcă pagina sau deschide un chat nou. Dacă se repetă, verifică pagina de stare.",
+          "motivo": "«Eroarea pentru orice» es literal; se dice «Eroarea universală»"
+        },
+        {
+          "antes": "Lipește aceeași întrebare în alt AI. În <1>Ce AI folosesc pentru…?</1> ai care merge mai bine pentru fiecare lucru.",
+          "ahora": "Lipește aceeași întrebare în altă AI. În <1>Ce AI folosesc pentru…?</1> ai care merge mai bine pentru fiecare lucru.",
+          "motivo": "«alt AI» es incorrecto; AI es femenino en rumano"
+        },
+        {
+          "antes": "I-ai dat mai mult text decât poate citi dintr-o dată. Scoate fișierele care nu trebuie, împarte documentul în bucăți sau deschide o conversație nouă. Dacă ce nu merge e fișierul, uită-te la mărime: într-un chat admite pâ",
+          "ahora": "I-ai dat mai mult text decât poate citi dintr-o dată. Scoate fișierele care nu sunt necesare, împarte documentul în bucăți sau deschide o conversație nouă. Dacă ce nu merge e fișierul, verifică mărimea: într-un chat admi",
+          "motivo": "«care nu trebuie» cambia el sentido; «uită-te» es literal"
+        },
+        {
+          "antes": "Ca să-ți răspundă, Claude are în față tot ce ați vorbit și toate fișierele pe care i le-ai dat. Masa asta e mare, dar are un capăt. Dacă mesajul tău nou nu mai încape, te anunță și nu-l trimite.",
+          "ahora": "Ca să-ți răspundă, Claude are în față tot ce ați vorbit și toate fișierele pe care i le-ai dat. Masa asta e mare, dar are o limită. Dacă mesajul tău nou nu mai încape, te anunță și nu-l trimite.",
+          "motivo": "«are un capăt» no expresa el tope"
+        },
+        {
+          "antes": "<1>Dacă e ceva ce vei folosi de multe ori, fă un proiect.</1> Salvezi documentele o dată și le ai în toate chat-urile. Cum se montează, în <2>lecția de proiecte</2>.",
+          "ahora": "<1>Dacă e ceva ce vei folosi de multe ori, fă un proiect.</1> Salvezi documentele o dată și le ai în toate chat-urile. Cum se face, în <2>lecția de proiecte</2>.",
+          "motivo": "«Cum se montează» es literal; se dice «Cum se face»"
+        },
+        {
+          "antes": "Mesaje de eroare de la Claude (ajutorul Anthropic)",
+          "ahora": "Mesaje de eroare de la Claude (ajutor Anthropic)",
+          "motivo": "«ayuda de Anthropic» no se traduce como «ajutorul Anthropic»"
+        },
+        {
+          "antes": "Încărcarea fișierelor în Claude (ajutorul Anthropic)",
+          "ahora": "Încărcarea fișierelor în Claude (ajutor Anthropic)",
+          "motivo": "«ayuda de Anthropic» no se traduce como «ajutorul Anthropic»"
+        },
+        {
+          "antes": "Verifică trei lucruri: că ai intrat în cont, că imaginea nu depășește {n1} MB și că nu atașezi mai mult de {n2} fișiere deodată. Dacă toate astea sunt în regulă, deschide o conversație nouă și încarc-o din nou. Când e mu",
+          "ahora": "Verifică trei lucruri: că ai intrat în cont, că imaginea nu depășește {n1} MB și că nu atașezi mai mult de {n2} fișiere deodată. Dacă toate astea sunt în regulă, deschide o conversație nouă și încarcă poza din nou. Când ",
+          "motivo": "«încarс-o» se refiere a conversație, no a imaginea; y «funcționează și el» suena forzado"
+        },
+        {
+          "antes": "<1>Câte:</1> până la {n1} de fișiere în aceeași cerere. Dacă încarci un dosar, se numără fiecare fișier din el.",
+          "ahora": "<1>Câte:</1> până la {n1} fișiere în aceeași cerere. Dacă încarci un dosar, se numără fiecare fișier din el.",
+          "motivo": "«până la {n1} de fișiere»: con «până la» no va «de»"
+        },
+        {
+          "antes": "<1>ZIP:</1> până la {n1} de fișiere și {n2} MB, fără videoclipuri sau audio înăuntru.",
+          "ahora": "<1>ZIP:</1> până la {n1} fișiere și {n2} MB, fără videoclipuri sau audio înăuntru.",
+          "motivo": "«până la {n1} de fișiere»: con «până la» no va «de»"
+        },
+        {
+          "antes": "<1>PDF:</1> până la {n1} pagini. Dacă are {n2} sau mai puțin, se uită și la poze și la grafice; dacă are mai mult, citește doar textul.",
+          "ahora": "<1>PDF:</1> până la {n1} pagini. Dacă are {n2} sau mai puțin, uită-te și la poze și la grafice; dacă are mai mult, citește doar textul.",
+          "motivo": "«se uită» sin sujeto; el original dice «mira» (tú)"
+        },
+        {
+          "antes": "Uploaded file is too large",
+          "ahora": "Fișierul încărcat e prea mare",
+          "motivo": "sin traducir"
+        },
+        {
+          "antes": "{n1}-hour limit reached",
+          "ahora": "Limita de {n1} ore atinsă",
+          "motivo": "sin traducere"
+        },
+        {
+          "antes": "Due to unexpected capacity constraints…",
+          "ahora": "Din cauza unor constrângeri neașteptate de capacitate…",
+          "motivo": "sin traducere"
+        },
+        {
+          "antes": "There was an error logging you in",
+          "ahora": "A apărut o eroare la autentificare",
+          "motivo": "sin traducere"
+        },
+        {
+          "antes": "<1>Un PDF scanat foarte lung e cel mai rău caz.</1> Cu mai mult de {n1} de pagini se uită doar la text, iar într-un scan textul e o poză. Dă-i-l în bucăți scurte.",
+          "ahora": "<1>Un PDF scanat foarte lung e cel mai rău caz.</1> Cu mai mult de {n1} de pagini se uită doar la text, iar într-un scan textul e o poză. Trimite-l în bucăți scurte.",
+          "motivo": "«Dă-i-l» es ambiguo; el original dice «Pásalo»"
+        },
+        {
+          "antes": "Unusual activity detected",
+          "ahora": "S-a detectat o activitate neobișnuită",
+          "motivo": "Está en inglés, sin traducir"
+        },
+        {
+          "antes": "<1>Pe site</1>, caută un răspuns de puțin mai devreme, deschide meniul cu trei puncte de sub el și alege opțiunea de a continua într-un chat nou („Branch in new chat”). Se copiază tot până acolo. Dacă alegi un răspuns fo",
+          "ahora": "<1>Pe site</1>, caută un răspuns de puțin mai devreme, deschide meniul cu trei puncte de sub el și alege opțiunea de a continua într-un chat nou („Branch in new chat”). Se copiază tot până acolo. Dacă alegi un răspuns fo",
+          "motivo": "«foarte de la final» es literal; mejor «foarte spre final»"
+        },
+        {
+          "antes": "<1>Fișierele pe care le creează ChatGPT expiră repede.</1> Dacă la descărcare apare „File not found”, cere-i să o facă din nou și descarcă-l pe loc.",
+          "ahora": "<1>Fișierele pe care le creează ChatGPT expiră repede.</1> Dacă la descărcare apare „File not found”, cere-i să îl facă din nou și descarcă-l pe loc.",
+          "motivo": "«să o facă» no concuerda con «fișierul»"
+        },
+        {
+          "antes": "OpenAI recomandă între {n1} și {n2} de secunde. Dacă i-ai dat ceva lung, cum ar fi să cerceteze o temă, dă-i mai mult timp.",
+          "ahora": "OpenAI recomandă între {n1} și {n2} secunde. Dacă i-ai dat ceva lung, cum ar fi să cerceteze o temă, dă-i mai mult timp.",
+          "motivo": "«de secunde» sobra con «între»"
+        },
+        {
+          "antes": "Cel mai normal e o extensie de browser sau date vechi salvate. Încearcă în incognito: dacă acolo funcționează, ai găsit.",
+          "ahora": "Cel mai probabil e o extensie de browser sau date vechi salvate. Încearcă în incognito: dacă acolo funcționează, ai găsit.",
+          "motivo": "«Cel mai normal» es literal; mejor «Cel mai probabil»"
+        },
+        {
+          "antes": "Nu e chip, ce alt AI citește poze?",
+          "ahora": "Nu e chip, ce altă AI citește poze?",
+          "motivo": "«AI» es femenino: «altă AI»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 11,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3070,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3296,
+      "por_revisar": 226,
+      "sellados": 226,
+      "corregidos": 20,
+      "ejemplos": [
+        {
+          "antes": "Så gör du:",
+          "ahora": "Så fixar du det",
+          "motivo": "«Cómo arreglarlo» no es «Så gör du:»"
+        },
+        {
+          "antes": "Varför ser den inte bilderna i mitt Word-dokument?",
+          "ahora": "Varför ser den inte bilderna i mitt Word?",
+          "motivo": "«Word-dokument» añade un dato que no está en el original"
+        },
+        {
+          "antes": "Hur vet jag om Claude har legat nere?",
+          "ahora": "Hur vet jag om Claude är nere?",
+          "motivo": "«legat nere» cambia el sentido: pregunta si está caído, no si ha estado caído"
+        },
+        {
+          "antes": "Felmeddelanden från Claude (Anthropics hjälp)",
+          "ahora": "Felmeddelanden från Claude (hjälp från Anthropic)",
+          "motivo": "«Anthropics hjälp» suena raro; el original dice «ayuda de Anthropic»"
+        },
+        {
+          "antes": "Ladda upp filer till Claude (Anthropics hjälp)",
+          "ahora": "Ladda upp filer till Claude (hjälp från Anthropic)",
+          "motivo": "«Anthropics hjälp» suena raro; el original dice «ayuda de Anthropic»"
+        },
+        {
+          "antes": "<1>Ladda upp en enda bild.</1> Om det funkar med en var problemet mängden eller någon av de andra.",
+          "ahora": "<1>Ladda upp en enda bild.</1> Om det funkar med en var problemet antalet eller någon av de andra.",
+          "motivo": "«mängden» no concuerda con «problemet»; falta «var»"
+        },
+        {
+          "antes": "<1>Vänta fem minuter</1> och prova igen. Det finns stunder med för många samtidigt.",
+          "ahora": "<1>Vänta fem minuter</1> och prova igen. Ibland är det för många inne samtidigt.",
+          "motivo": "«Det finns stunder med för många samtidigt» suena a traducción literal"
+        },
+        {
+          "antes": "Du går in genom en dörr som kontot inte har. Använd knappen du registrerade dig med.",
+          "ahora": "Du går in genom en dörr som kontot inte har. Använd knappen som du registrerade dig med.",
+          "motivo": "«knappen du registrerade dig med» es literal; falta «som»"
+        },
+        {
+          "antes": "ChatGPT tänker men svarar inte: så fixar du det",
+          "ahora": "ChatGPT tänker eller svarar inte: så fixar du det",
+          "motivo": "«se queda pensando» es «tänker men»; falta «eller»"
+        },
+        {
+          "antes": "ChatGPT tänker men svarar inte: så gör du",
+          "ahora": "ChatGPT tänker och svarar inte: vad du ska göra",
+          "motivo": "«qué hacer» es «vad du ska göra»"
+        },
+        {
+          "antes": "Vänta en minut. Om det är samma sak, stoppa svaret och be om det igen. Om det inte hjälper heller, öppna en ny chatt och klistra in din fråga: väldigt långa konversationer är det som gör det mest trögt. Och om det strula",
+          "ahora": "Vänta en minut. Om det fortsätter likadant, stoppa svaret och be om det igen. Om det inte hjälper heller, öppna en ny chatt och klistra in din fråga: väldigt långa konversationer är det som gör det mest trögt. Och om det",
+          "motivo": "«Si sigue igual» mal traducido; «en tu casa» es «hemma hos dig»"
+        },
+        {
+          "antes": "<1>Kolla <2>status.openai.com</2>.</1> Om det står om ett fel där är det bara att sluta kämpa: det är bara att vänta.",
+          "ahora": "<1>Kolla <2>status.openai.com</2>.</1> Om det står om en störning där är det bara att sluta kämpa: det är bara att vänta.",
+          "motivo": "«avería anunciada» mal traducido; repetición torpe"
+        },
+        {
+          "antes": "Du har fått slut på utrymmet som Gemini reserverar för dina filer. Tryck för att radera gamla konversationer med bilagor.",
+          "ahora": "Du har fått slut på utrymmet som Gemini reserverar för dina filer. Dags att radera gamla konversationer med bilagor.",
+          "motivo": "«Toca borrar» no es «Tryck för att radera»; suena a instrucción de botón"
+        },
+        {
+          "antes": "<1>Med ett konto från jobbet eller skolan</1> är det vissa saker som administratören bestämmer. Om det funkar på ditt personliga konto men inte på det, fråga hen.",
+          "ahora": "<1>Med ett konto från jobbet eller skolan</1> är det vissa saker som administratören bestämmer. Om det funkar på ditt personliga konto men inte på det, fråga administratören.",
+          "motivo": "«pregúntale a él» es «fråga honom/den», no «fråga hen»"
+        },
+        {
+          "antes": "<1>Att bilden laddas upp betyder inte att den redigerar den.</1> Det är två olika funktioner, och det finns bilder den kan titta på men inte retuschera.",
+          "ahora": "<1>Att fotot laddas upp betyder inte att den redigerar det.</1> Det är två olika funktioner, och det finns bilder den kan titta på men inte redigera.",
+          "motivo": "«Que la foto suba» es «att bilden laddas upp», no «att bilden laddas upp betyder inte att den redigerar den» (saknar «foto»); además «retuschera» no es «editar»"
+        },
+        {
+          "antes": "<1>Foton:</1> JPEG, PNG, GIF och WebP, högst {n1} gånger {n2} pixlar.",
+          "ahora": "<1>Foton:</1> JPEG, PNG, GIF och WebP, högst {n1} × {n2} pixlar.",
+          "motivo": "«gånger» no expresa dimensiones de píxeles"
+        },
+        {
+          "antes": "De liknar varandra, men är inte samma",
+          "ahora": "De liknar varandra, men är inte samma sak",
+          "motivo": "falta el verbo que completa la frase"
+        },
+        {
+          "antes": "Sammanfatta den här konversationen så att vi kan fortsätta i en annan: mål, beslut som tagits, exakta uppgifter som måste bevaras och nästa steg.",
+          "ahora": "Sammanfatta den här konversationen så att vi kan fortsätta i en ny: mål, beslut som tagits, exakta uppgifter som måste bevaras och nästa steg.",
+          "motivo": "«i en annan» sin sustantivo"
+        },
+        {
+          "antes": "<1>Statussidan räknar inte med stunderna när många är igång.</1> Allt kan lysa grönt och ändå ber Claude dig vänta.",
+          "ahora": "<1>Statussidan räknar inte med stunderna när det är mycket folk.</1> Allt kan lysa grönt och ändå ber Claude dig vänta.",
+          "motivo": "«när många är igång» no refleja «de mucha gente»"
+        },
+        {
+          "antes": "Har det kört fast? <1>Jag kan inte logga in på ChatGPT: så kommer du tillbaka till ditt konto</1>",
+          "ahora": "Har du kört fast? <1>Jag kan inte logga in på ChatGPT: så kommer du tillbaka till ditt konto</1>",
+          "motivo": "«Har det kört fast?» no concuerda con «Jag»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 283,
+    "entrada": 370722,
+    "salida": 36111
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.077,
   "avisos": []
 }
