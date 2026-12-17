@@ -1,137 +1,1054 @@
 {
-  "fecha": "2026-12-17T17:27",
+  "fecha": "2026-12-17T18:03",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 11,
+  "resumen": "1078 textos revisados y dados por buenos, 83 correcciones; quedan 0 sin sello.",
+  "segundos": 90,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 2569,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 2667,
+      "por_revisar": 98,
+      "sellados": 98,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "My match is Mistral Vibe: I’m a skewer person",
+          "propuesta": "My match is Mistral Vibe: I’m a skewer kind of person",
+          "motivo": "“skewer person” no se dice en inglés; suena a traducción literal"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "My match is Meta AI: I’m a olives person",
+          "propuesta": "My match is Meta AI: I’m an olives kind of person",
+          "motivo": "“a olives person” suena raro; además “olives” en plural no lleva “a”"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "My match is Qwen: I’m a empanada person",
+          "propuesta": "My match is Qwen: I’m an empanada kind of person",
+          "motivo": "“a empanada” es error de artículo; “empanada person” suena a traducción literal"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "My match is Kimi: I’m a stew person",
+          "propuesta": "My match is Kimi: I’m a stew kind of person",
+          "motivo": "“stew person” suena a traducción literal"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 2569,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2667,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 14,
+      "ejemplos": [
+        {
+          "antes": "Pego uma caneta e ponho ordem",
+          "ahora": "Saco uma caneta e ponho ordem",
+          "motivo": "«Pego uma caneta» suena a agarrar; el original es sacar"
+        },
+        {
+          "antes": "O de sempre, que não falha",
+          "ahora": "A de sempre, que não falha",
+          "motivo": "«La de siempre» es femenino; «O de sempre» no concuerda"
+        },
+        {
+          "antes": "Um que eu nunca tenha provado",
+          "ahora": "Uma que eu nunca tenha provado",
+          "motivo": "«Una» es femenino; «Um» no concuerda"
+        },
+        {
+          "antes": "O que passou mais horas no fogo",
+          "ahora": "A que passou mais horas no fogo",
+          "motivo": "«La que» es femenino; «O que» no concuerda"
+        },
+        {
+          "antes": "O que estiver mais à mão, que tô com pressa",
+          "ahora": "A que estiver mais à mão, que tô com pressa",
+          "motivo": "«La que» es femenino; «O que» no concuerda"
+        },
+        {
+          "antes": "Voltar para o anterior",
+          "ahora": "Voltar para a anterior",
+          "motivo": "«La anterior» es femenino; «o anterior» no concuerda"
+        },
+        {
+          "antes": "Está entre os três primeiros do nosso cardápio em algo que você pediu.",
+          "ahora": "Está entre as três primeiras do nosso cardápio em algo que você pediu.",
+          "motivo": "«las tres primeras» es femenino; «os três primeiros» no concuerda"
+        },
+        {
+          "antes": "Você tem ela dentro do X, sem trocar de app.",
+          "ahora": "Você a tem dentro do X, sem trocar de app.",
+          "motivo": "«Você tem ela» suena a traducción literal; lo natural es «Você a tem»"
+        },
+        {
+          "antes": "A omelete serve para o café da manhã, o almoço e o jantar. Você não quer complicar a vida: quer uma que sirva para quase tudo e pronto.",
+          "ahora": "A tortilla serve para o café da manhã, o almoço e o jantar. Você não quer complicar a vida: quer uma que sirva para quase tudo e pronto.",
+          "motivo": "«omelete» cambia el plato original"
+        },
+        {
+          "antes": "Os mexilhões são servidos abertos, igual aos modelos deles. Você gosta de saber o que tem dentro e levar para casa para mexer.",
+          "ahora": "Os mexilhões são servidos abertos, assim como os modelos deles. Você gosta de saber o que tem dentro e levar para casa para mexer.",
+          "motivo": "«igual aos modelos deles» suena literal; mejor «assim como»"
+        },
+        {
+          "antes": "Com os pimentões nunca se sabe: uns ardem e outros não. Você curte a confusão, a última hora e opinar sobre tudo.",
+          "ahora": "Com os pimentões nunca se sabe: uns picam e outros não. Você curte a confusão, a última hora e opinar sobre tudo.",
+          "motivo": "«pimentões» no es lo habitual para pimientos picantes; «ardem» cambia «pican»"
+        },
+        {
+          "antes": "Boa. O que te traz por aqui?",
+          "ahora": "Oi. O que te traz por aqui?",
+          "motivo": "«Boa» no es saludo natural en portugués de Brasil"
+        },
+        {
+          "antes": "Mostra, e deixa fazerem o deles",
+          "ahora": "Mostre, e deixe que façam o deles",
+          "motivo": "«Mostra» suena a orden y no refleja «Enséñalo»; falta el objeto"
+        },
+        {
+          "antes": "Cada resposta dá pontos. Alguns vão para as três IAs que hoje estão melhores em <1>a tarefa que você pede</1>. Outros dependem do que está em <2>a ficha de cada uma</2>: se está dentro do WhatsApp, se conecta com outras ",
+          "ahora": "Cada resposta dá pontos. Alguns vão para as três IAs que hoje estão melhores na <1>tarefa que você pede</1>. Outros dependem do que está na <2>ficha de cada uma</2>: se está dentro do WhatsApp, se conecta com outras ferr",
+          "motivo": "«em <1>a tarefa» y «em <2>a ficha» son agramaticales; falta artículo contraído"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "ChatGPT combina comigo: sou do time da omelete de batata",
+          "propuesta": "ChatGPT combina comigo: sou do time da tortilla",
+          "motivo": "«omelete de batata» no es la tortilla española; el original dice «tortilla»"
+        },
+        {
+          "es": "Me pega Grok: soy de pimientos picantes",
+          "ahora": "Grok combina comigo: sou do time da pimenta",
+          "propuesta": "Grok combina comigo: sou do time dos pimentões",
+          "motivo": "«pimenta» no equivale a «pimientos»; el original habla de pimientos"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Mistral Vibe combina comigo: sou do time do espetinho",
+          "propuesta": "Mistral Vibe tem tudo a ver comigo: sou fã de espetinho",
+          "motivo": "«sou do time do espetinho» no es lo mismo que «soy de brocheta»; además «combina comigo» suena literal"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "Meta AI combina comigo: sou do time da azeitona",
+          "propuesta": "Meta AI tem tudo a ver comigo: sou fã de azeitona",
+          "motivo": "«sou do time da azeitona» suena literal; el original dice «soy de aceitunas»"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Qwen combina comigo: sou do time do pastel",
+          "propuesta": "Qwen tem tudo a ver comigo: sou fã de pastel",
+          "motivo": "«sou do time do pastel» suena literal; el original dice «soy de empanadillas»"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "Kimi combina comigo: sou do time do ensopado",
+          "propuesta": "Kimi tem tudo a ver comigo: sou fã de ensopado",
+          "motivo": "«sou do time do ensopado» suena literal; el original dice «soy de guiso»"
+        },
+        {
+          "es": "¿Qué IA te pega? Haz el test",
+          "ahora": "Qual IA combina com você? Faça o teste",
+          "propuesta": "Qual IA tem tudo a ver com você? Faça o teste",
+          "motivo": "«combina com você» suena literal; el original dice «te pega»"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 4,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Tu passes ta journée où ?",
+          "ahora": "Où passes-tu ta journée ?",
+          "motivo": "Orden poco natural en francés"
+        },
+        {
+          "antes": "On te donne ta journée. Tu fais quoi ?",
+          "ahora": "On te donne un jour de congé. Tu fais quoi ?",
+          "motivo": "«Te dan el día libre» no es «ta journée»"
+        },
+        {
+          "antes": "Qui passe en premier aujourd’hui dans ce que tu as demandé",
+          "ahora": "Qui arrive en tête aujourd’hui dans ce que tu as demandé",
+          "motivo": "«passe en premier» no concuerda con «qui» femenino; y «postes» no es el término"
+        },
+        {
+          "antes": "Les postes sont révisés chaque matin, donc dans un mois, ça peut être une autre qui sort.",
+          "ahora": "Les classements sont révisés chaque matin, donc dans un mois, ce peut être une autre qui arrive en tête.",
+          "motivo": "«postes» no es el término; «ça peut être une autre qui sort» suena literal"
+        },
+        {
+          "antes": "Il te montre d’où il tire ce qu’il dit, et comme ça la discussion est close.",
+          "ahora": "Elle te montre d’où elle tire ce qu’elle dit, et comme ça la discussion est close.",
+          "motivo": "«Il te montre» no concuerda con el sujeto femenino (la IA)"
+        },
+        {
+          "antes": "L’omelette, ça marche pour le petit-déj, le déjeuner et le dîner. Tu veux pas te compliquer la vie : tu veux une IA qui serve à presque tout et puis c’est tout.",
+          "ahora": "L’omelette, ça marche pour le petit-déj, le déjeuner et le dîner. Tu ne veux pas te compliquer la vie : tu veux une IA qui serve à presque tout et puis c’est tout.",
+          "motivo": "«tu veux pas» es registro descuidado; falta «une» antes de «que»"
+        },
+        {
+          "antes": "Les moules se servent ouvertes, comme leurs modèles. Tu aimes savoir ce qu’il y a dedans et l’emporter chez toi pour bidouiller.",
+          "ahora": "Les moules se servent ouvertes, comme leurs modèles. Tu aimes savoir ce qu’il y a dedans et les emporter chez toi pour bidouiller.",
+          "motivo": "«se servent ouvertes»: concordancia dudosa; «l’emporter» sin referente claro"
+        },
+        {
+          "antes": "Avec les piments, on sait jamais : y en a qui piquent et d’autres non. T’aimes le chahut, la dernière minute et donner ton avis sur tout.",
+          "ahora": "Avec les piments, on ne sait jamais : certains piquent et d’autres non. Tu aimes le chahut, la dernière minute et donner ton avis sur tout.",
+          "motivo": "«on sait jamais» y «y en a» sin ne; «T’aimes» coloquial"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Te pega <1/>",
+          "ahora": "Ton IA, c’est <1/>",
+          "propuesta": "Ça te correspond : <1/>",
+          "motivo": "«Ton IA, c’est <1/>» añade «IA» que no está en el original"
+        },
+        {
+          "es": "Y de segundo plato, te pega <1/>.",
+          "ahora": "Et en deuxième choix, ton IA, c’est <1/>.",
+          "propuesta": "Et en second plat, ça te correspond : <1/>.",
+          "motivo": "«ton IA, c’est <1/>» añade «IA»; «deuxième choix» no es «segundo plato»"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Mon IA, c’est Mistral Vibe : je suis plutôt brochettes",
+          "propuesta": "Mon IA, c’est Mistral Vibe : je suis plutôt brochette",
+          "motivo": "«brocheta» en español; en francés es «brochette»"
+        },
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Mon IA, c’est ChatGPT : je suis plutôt omelette aux pommes de terre",
+          "propuesta": "ChatGPT, c’est mon genre : je suis plutôt omelette aux pommes de terre",
+          "motivo": "«Mon IA» no se dice; el original es «Me pega ChatGPT» (me va, me encaja)"
+        },
+        {
+          "es": "Me pega Claude: soy de croquetas",
+          "ahora": "Mon IA, c’est Claude : je suis plutôt croquettes",
+          "propuesta": "Claude, c’est mon genre : je suis plutôt croquettes",
+          "motivo": "«Mon IA» no se dice; el original es «Me pega Claude»"
+        },
+        {
+          "es": "Me pega Copilot: soy de bocadillo",
+          "ahora": "Mon IA, c’est Copilot : je suis plutôt sandwich",
+          "propuesta": "Copilot, c’est mon genre : je suis plutôt sandwich",
+          "motivo": "«Mon IA» no se dice; el original es «Me pega Copilot»"
+        },
+        {
+          "es": "Me pega DeepSeek: soy de mejillones",
+          "ahora": "Mon IA, c’est DeepSeek : je suis plutôt moules",
+          "propuesta": "C’est DeepSeek qui me correspond : je suis plutôt moules",
+          "motivo": "«Mon IA» no traduce «Me pega»; suena raro"
+        },
+        {
+          "es": "Me pega Gemini: soy de tabla variada",
+          "ahora": "Mon IA, c’est Gemini : je suis plutôt planche mixte",
+          "propuesta": "C’est Gemini qui me correspond : je suis plutôt planche mixte",
+          "motivo": "«Mon IA» no traduce «Me pega»"
+        },
+        {
+          "es": "Me pega Grok: soy de pimientos picantes",
+          "ahora": "Mon IA, c’est Grok : je suis plutôt piments",
+          "propuesta": "C’est Grok qui me correspond : je suis plutôt piments",
+          "motivo": "«Mon IA» no traduce «Me pega»; falta «de»"
+        },
+        {
+          "es": "¿Qué IA te pega? Haz el test en un minuto",
+          "ahora": "Quelle IA te va le mieux ? Fais le test en une minute",
+          "propuesta": "Quelle IA te correspond ? Fais le test en une minute",
+          "motivo": "«te va le mieux» cambia el sentido de «te pega»"
+        },
+        {
+          "es": "¿Qué IA te pega?",
+          "ahora": "Quelle IA te va le mieux ?",
+          "propuesta": "Quelle IA te correspond ?",
+          "motivo": "«te va le mieux» cambia el sentido de «te pega»"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 11,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Das Sandwich isst man, ohne vom Tisch aufzustehen. Du hast zu tun, und die Hilfe willst du im Dokument, nicht in einem anderen Fenster.",
+          "ahora": "Das belegte Brötchen isst man, ohne vom Tisch aufzustehen. Du hast zu tun, und die Hilfe willst du im Dokument, nicht in einem anderen Fenster.",
+          "motivo": "«Sandwich» en vez de «bocadillo»; el original dice bocadillo"
+        },
+        {
+          "antes": "Die Muscheln kommen offen auf den Tisch, genau wie ihre Modelle. Du willst wissen, was drin ist, und es mit nach Hause nehmen zum Rumprobieren.",
+          "ahora": "Die Miesmuscheln kommen offen auf den Tisch, genau wie ihre Modelle. Du willst wissen, was drin ist, und es mit nach Hause nehmen zum Rumprobieren.",
+          "motivo": "«Muscheln» en vez de «Miesmuscheln»; el original dice mejillones"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 10,
+      "ejemplos": [
+        {
+          "antes": "La frittata va bene per colazione, pranzo e cena. Non vuoi complicarti la vita: ne vuoi una che serva quasi a tutto e via.",
+          "ahora": "La tortilla va bene per colazione, pranzo e cena. Non vuoi complicarti la vita: ne vuoi una che vada bene quasi per tutto e via.",
+          "motivo": "«frittata» no es tortilla; «serva quasi a tutto» suena literal"
+        },
+        {
+          "antes": "Per fare il test serve JavaScript, e il tuo browser ce l'ha spento.",
+          "ahora": "Per fare il test serve JavaScript, e il tuo browser lo tiene spento.",
+          "motivo": "«ce l'ha spento» es incorrecto; se dice «lo tiene apagado»"
+        },
+        {
+          "antes": "Buongiorno. Cosa ti porta qui?",
+          "ahora": "Buongiorno. Cosa ti porta da queste parti?",
+          "motivo": "«Cosa ti porta qui?» suena literal"
+        },
+        {
+          "antes": "L'ultima e te lo dico. Che tapa prendi?",
+          "ahora": "L'ultima e te lo dico. Che tapa ordini?",
+          "motivo": "«prendi» suena raro para pedir una tapa; mejor «ordini»"
+        },
+        {
+          "antes": "Volevi provare qualcosa di diverso, e questa non la chiede proprio tutti.",
+          "ahora": "Volevi provare qualcosa di diverso, e questa non la chiedono proprio tutti.",
+          "motivo": "concordancia: «non la chiede proprio tutti» → «non la chiedono proprio tutti»"
+        },
+        {
+          "antes": "Il fagottino lo riempi di quello che ti pare. Racconti cosa vuoi, con le tue parole, e aspetti che esca fatto.",
+          "ahora": "L'empanadilla la riempi di quello che ti pare. Racconti cosa vuoi, con le tue parole, e aspetti che esca fatto.",
+          "motivo": "«fagottino» no es empanadilla"
+        },
+        {
+          "antes": "Chi va prima oggi in quello che hai chiesto",
+          "ahora": "Chi è in testa oggi in quello che hai chiesto",
+          "motivo": "«Chi va prima» no se dice; falta concordancia con «quello»"
+        },
+        {
+          "antes": "Il test è un gioco; i posti, no. Escono dalle classifiche pubbliche di LMArena (licenza CC BY {n1}), adattate da TokenTapas: <1>fonti e licenze</1>.",
+          "ahora": "Il test è un gioco; le posizioni, no. Escono dalle classifiche pubbliche di LMArena (licenza CC BY {n1}), adattate da TokenTapas: <1>fonti e licenze</1>.",
+          "motivo": "«i posti» no es el sentido de puestos aquí"
+        },
+        {
+          "antes": "Ogni risposta dà punti. Alcuni vanno alle tre IA che oggi stanno meglio in <1>il compito che chiedi</1>. Altri dipendono da quello che c'è scritto in <2>la scheda di ciascuna</2>: se è dentro WhatsApp, se si collega con ",
+          "ahora": "Ogni risposta dà punti. Alcuni vanno alle tre IA che oggi se la cavano meglio in <1>il compito che chiedi</1>. Altri dipendono da quello che c'è scritto in <2>la scheda di ciascuna</2>: se è dentro WhatsApp, se si colleg",
+          "motivo": "«stanno meglio in il compito» es agramatical; «in la scheda» también"
+        },
+        {
+          "antes": "I posti si rivedono ogni mattina, quindi tra un mese te ne può uscire un'altra.",
+          "ahora": "Le posizioni si rivedono ogni mattina, quindi tra un mese te ne può uscire un'altra.",
+          "motivo": "«i posti» no es el sentido de puestos aquí"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "ChatGPT fa per me: sono un tipo da frittata di patate",
+          "propuesta": "ChatGPT fa per me: sono un tipo da tortilla",
+          "motivo": "«frittata di patate» añade un dato que no está en el original"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Mistral Vibe fa per me: sono un tipo da spiedini",
+          "propuesta": "Mistral Vibe fa per me: sono uno da spiedini",
+          "motivo": "«spiedini» no es el diminutivo de «brocheta»; además «tipo da» suena raro"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "Meta AI fa per me: sono un tipo da olive",
+          "propuesta": "Meta AI fa per me: sono uno da olive",
+          "motivo": "«tipo da» suena raro"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Qwen fa per me: sono un tipo da panzerotti",
+          "propuesta": "Qwen fa per me: sono uno da empanadillas",
+          "motivo": "«panzerotti» no es empanadilla; y «tipo da» suena raro"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "Kimi fa per me: sono un tipo da stufato",
+          "propuesta": "Kimi fa per me: sono uno da stufato",
+          "motivo": "«tipo da» suena raro"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 7,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 10,
+      "ejemplos": [
+        {
+          "antes": "Isi camilan itu sesukamu. Kamu ceritakan apa yang kamu mau, dengan kata-katamu sendiri, lalu tunggu hasilnya jadi.",
+          "ahora": "Camilan itu kamu isi sesukamu. Kamu ceritakan apa yang kamu mau, dengan kata-katamu sendiri, lalu tunggu hasilnya jadi.",
+          "motivo": "«empanadilla» se cambia por «camilan» y se pierde el relleno"
+        },
+        {
+          "antes": "Kamu suka suasana bar yang bagaimana?",
+          "ahora": "Kamu suka dapur bar yang bagaimana?",
+          "motivo": "«Suasana» no es «cocina»; el original pregunta por la cocina"
+        },
+        {
+          "antes": "Terakhir, lalu kubilang. Kamu pesan camilan apa?",
+          "ahora": "Yang terakhir, dan kubilang. Kamu pesan camilan apa?",
+          "motivo": "«luego» no es «lalu»; «La última y te lo digo» es «Yang terakhir, dan kubilang»"
+        },
+        {
+          "antes": "Kalau kamu, yang mana yang cocok? Tujuh pertanyaan di bar, dan keraguanmu hilang.",
+          "ahora": "Kalau kamu, yang mana yang cocok? Tujuh pertanyaan di bar, dan keraguanmu terjawab.",
+          "motivo": "«di bar» suena literal; mejor «di bar» → «di meja bar» o «di bar» es aceptable, pero «keraguanmu hilang» es literal"
+        },
+        {
+          "antes": "Croquet kelihatan gampang, padahal butuh waktu lama. Kamu suka kalau sesuatu ditulis dengan rapi dan tidak ada yang melompati halaman.",
+          "ahora": "Kroket kelihatan gampang, padahal butuh waktu lama. Kamu suka kalau sesuatu ditulis dengan rapi dan tidak ada yang melewatkan halaman.",
+          "motivo": "«melompati halaman» es literal; «nadie se salte páginas» = que nadie se salte partes"
+        },
+        {
+          "antes": "Roti isi dimakan tanpa harus bangkit dari meja. Kamu punya kerjaan, dan bantuannya kamu mau ada di dalam dokumen, bukan di jendela lain.",
+          "ahora": "Roti isi dimakan tanpa harus beranjak dari meja. Kamu punya pekerjaan, dan bantuannya kamu mau ada di dalam dokumen, bukan di jendela lain.",
+          "motivo": "«kerjaan» es forma de chat; «bangkit» suena literal"
+        },
+        {
+          "antes": "Keju, daging asap, dan zaitun di papan yang sama. Kamu punya seribu hal terbuka sekaligus dan mau semuanya saling nyambung.",
+          "ahora": "Keju, daging olahan, dan zaitun di papan yang sama. Kamu punya seribu hal terbuka sekaligus dan mau semuanya saling terhubung.",
+          "motivo": "«daging asap» no es embutido; «nyambung» es forma de chat"
+        },
+        {
+          "antes": "Tujuh pertanyaan di bar dan pelayan bilang AI mana yang cocok buat kamu: ChatGPT, Claude, Gemini, Copilot… Tidak ada jawabanmu yang disimpan.",
+          "ahora": "Tujuh pertanyaan di bar dan pelayan memberi tahu AI mana yang cocok untuk kamu: ChatGPT, Claude, Gemini, Copilot… Tidak ada jawabanmu yang disimpan.",
+          "motivo": "«pelayan bilang» falta «kepada»; «buat kamu» forma de chat"
+        },
+        {
+          "antes": "Tujuh pertanyaan di bar dan aku bilang mana yang cocok buat kamu. Apa pun yang kamu jawab tidak disimpan di mana pun.",
+          "ahora": "Tujuh pertanyaan di bar dan aku bilang mana yang cocok untuk kamu. Apa pun yang kamu jawab tidak disimpan di mana pun.",
+          "motivo": "«buat kamu» forma de chat"
+        },
+        {
+          "antes": "Kamu suka dapur bar yang bagaimana?",
+          "ahora": "Kamu suka masakan bar yang bagaimana?",
+          "motivo": "«Dapur bar» suena literal; mejor «masakan» y orden natural"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Aku cocok dengan Mistral Vibe: aku tim sate",
+          "propuesta": "Aku cocok dengan Mistral Vibe: aku tim pincho",
+          "motivo": "«brocheta» es pincho, no sate; y «soy de» es «aku tim»"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Aku cocok dengan Qwen: aku tim pastel",
+          "propuesta": "Aku cocok dengan Qwen: aku tim empanadilla",
+          "motivo": "«empanadillas» no son pastel"
+        },
+        {
+          "es": "¿Y a ti?",
+          "ahora": "Kalau kamu?",
+          "propuesta": "Bagaimana denganmu?",
+          "motivo": "«¿Y a ti?» es «Kalau kamu?» con «bagaimana»"
+        },
+        {
+          "es": "Y de segundo plato, te pega <1/>.",
+          "ahora": "Pilihan keduamu: <1/>.",
+          "propuesta": "Dan sebagai pilihan kedua, kamu cocok dengan <1/>.",
+          "motivo": "falta «de segundo plato» (sebagai pilihan kedua)"
+        },
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Aku cocok dengan ChatGPT: aku tim omelet kentang",
+          "propuesta": "Aku cocok dengan ChatGPT: aku tim tortilla",
+          "motivo": "«omelet kentang» no es tortilla; tortilla es «tortilla» o «telur dadar»"
+        },
+        {
+          "es": "¿Qué IA te pega? Haz el test en un minuto",
+          "ahora": "AI mana yang cocok buatmu? Ikuti tesnya, cuma semenit",
+          "propuesta": "AI mana yang cocok untukmu? Ikuti tesnya, cuma satu menit",
+          "motivo": "«buatmu» es forma de chat; «semenit» informal"
+        },
+        {
+          "es": "¿Qué IA te pega?",
+          "ahora": "AI mana yang cocok buatmu?",
+          "propuesta": "AI mana yang cocok untukmu?",
+          "motivo": "«buatmu» es forma de chat"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 27,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 10,
+      "ejemplos": [
+        {
+          "antes": "En elinin altındaki, acelem var",
+          "ahora": "Elinin altındaki, acelem var",
+          "motivo": "«En elinin altındaki» es agramatical"
+        },
+        {
+          "antes": "Biraz her şeyden",
+          "ahora": "Her şeyden biraz",
+          "motivo": "«Biraz her şeyden» no suena natural; se dice «Her şeyden biraz»"
+        },
+        {
+          "antes": "X’te, tanımadıklarımla tartışırken",
+          "ahora": "X’te, tanımadıklarla tartışırken",
+          "motivo": "«tanımadıklarımla» no concuerda; el original es impersonal"
+        },
+        {
+          "antes": "Bilgiyi bulur, ona gösteririm",
+          "ahora": "Bilgiyi bulur, onlara gösteririm",
+          "motivo": "«ona gösteririm» no concuerda con el original (se lo enseño a ellos)"
+        },
+        {
+          "antes": "Kalemi çıkarır, düzeni sağlarım",
+          "ahora": "Kalemi çıkarıp düzeni sağlarım",
+          "motivo": "«Kalemi çıkarır» suena a traducción literal; mejor «Kalemi çıkarıp düzen sağlarım»"
+        },
+        {
+          "antes": "Açık olsun: nasıl yapıldığını görmek ve el atmak istiyorum",
+          "ahora": "Açık olsun: nasıl yapıldığını görmek ve işe karışmak istiyorum",
+          "motivo": "«el atmak» no es «meter mano» aquí; se entiende como participar"
+        },
+        {
+          "antes": "Sandviçi masadan kalkmadan yersin. İşin başında, yardımı da belgenin içinde istiyorsun, başka bir pencerede değil.",
+          "ahora": "Sandviçi masadan kalkmadan yersin. İşin var, yardımı da belgenin içinde istiyorsun, başka bir pencerede değil.",
+          "motivo": "«Tienes faena» es «işin var», no «işin başında»"
+        },
+        {
+          "antes": "Barda yedi soru, garson da sana hangi yapay zekânın seninle uyduğunu söyler: ChatGPT, Claude, Gemini, Copilot… Verdiğin cevaplar hiçbir yerde saklanmaz.",
+          "ahora": "Barda yedi soru, garson da sana hangi yapay zekânın sana uygun olduğunu söyler: ChatGPT, Claude, Gemini, Copilot… Verdiğin cevaplar hiçbir yerde saklanmaz.",
+          "motivo": "«va contigo» es «sana uygun», no «seninle uyduğunu»"
+        },
+        {
+          "antes": "Şimdi ciddiye alalım",
+          "ahora": "Şimdi ciddi konuşalım",
+          "motivo": "«Şimdi ciddiye alalım» no es natural; «Şimdi ciddi konuşalım»"
+        },
+        {
+          "antes": "İstediğin şeyde bugün kim birinci",
+          "ahora": "İstediğin şeyde bugün kim birinci sırada",
+          "motivo": "Falta verbo y suena telegráfico; «kim birinci» no concuerda"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "¿Y a ti?",
+          "ahora": "Peki ya sana?",
+          "propuesta": "Peki ya sen?",
+          "motivo": "«Peki ya sana» no es natural; el original pregunta «¿Y a ti?»"
+        },
+        {
+          "es": "Y de segundo plato, te pega <1/>.",
+          "ahora": "İkinci tabakta sana uygun olan: <1/>.",
+          "propuesta": "İkinci olarak sana uygun olan: <1/>.",
+          "motivo": "«İkinci tabakta» suena literal; «y de segundo plato» es «ikinci olarak»"
+        },
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Bana uygun olan ChatGPT: patatesli omlet insanıyım",
+          "propuesta": "Bana uygun olan ChatGPT: tortilla insanıyım",
+          "motivo": "«Me pega» es «bana uygun»; «soy de tortilla» es «tortilla insanıyım», no «patatesli omlet»"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Bana uygun olan Mistral Vibe: şiş insanıyım",
+          "propuesta": "Bana uygun olan Mistral Vibe: şiş kebap insanıyım",
+          "motivo": "«şiş insanıyım» no se dice; «brocheta» es «şiş kebap»"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "Bana uygun olan Meta AI: zeytin insanıyım",
+          "propuesta": "Bana uygun olan Meta AI: zeytin tutkunuyum",
+          "motivo": "«zeytin insanıyım» no se dice; mejor «zeytin tutkunuyum»"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Bana uygun olan Qwen: börek insanıyım",
+          "propuesta": "Bana uygun olan Qwen: küçük börek insanıyım",
+          "motivo": "«börek» no es empanadilla; mejor «empanadilla» o «küçük börek»"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "Bana uygun olan Kimi: güveç insanıyım",
+          "propuesta": "Bana uygun olan Kimi: yahni insanıyım",
+          "motivo": "«güveç» no es guiso; mejor «yahni»"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 9,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 9,
+      "ejemplos": [
+        {
+          "antes": "Ze geven je aan de bar een pil van {n1} pagina’s. Wat doe je?",
+          "ahora": "Ze geven je aan de bar een dik pak van {n1} pagina’s. Wat doe je?",
+          "motivo": "«tocho» es un ladrillo de páginas, no «pil»"
+        },
+        {
+          "antes": "Ze staan naast je te discussiëren. En jij?",
+          "ahora": "Ze staan aan de tafel naast je te discussiëren. En jij?",
+          "motivo": "«en la mesa de al lado» es «aan de tafel naast je», no «naast je»"
+        },
+        {
+          "antes": "Ik zoek het feit op en laat het zien",
+          "ahora": "Ik zoek het feit op en laat het ze zien",
+          "motivo": "«se lo enseño» es mostrárselo a ellos"
+        },
+        {
+          "antes": "Breid je uit met Skills en connectors.",
+          "ahora": "Je breidt het uit met Skills en connectors.",
+          "motivo": "falta el sujeto; «Breid je uit» cambia el sentido"
+        },
+        {
+          "antes": "Woont in Word, Excel en Teams: je hoeft het document niet uit.",
+          "ahora": "Zit in Word, Excel en Teams: je hoeft het document niet uit.",
+          "motivo": "«Woont in» es literal; falta el sujeto"
+        },
+        {
+          "antes": "De tortilla kan bij het ontbijt, de lunch en het avondeten. Je wilt het niet ingewikkeld maken: je wilt er een die bijna overal voor werkt en dan door.",
+          "ahora": "De tortilla kan bij het ontbijt, de lunch en het avondeten. Je wilt het niet ingewikkeld maken: je wilt er een die bijna overal voor werkt en dan door naar iets anders.",
+          "motivo": "«a otra cosa» omitido y «lunch» no es «comida»"
+        },
+        {
+          "antes": "De boterham eet je op zonder van tafel te gaan. Je hebt werk te doen, en de hulp wil je in het document, niet in een ander venster.",
+          "ahora": "De bocadillo eet je op zonder van tafel te gaan. Je hebt werk te doen, en de hulp wil je in het document, niet in een ander venster.",
+          "motivo": "«bocadillo» traducido como «boterham»"
+        },
+        {
+          "antes": "Op een spies is elk stukje anders, maar het zit allemaal aan hetzelfde stokje. Jij houdt ervan om alles met elkaar verbonden te hebben.",
+          "ahora": "Op een spies is elk stukje anders, maar het zit allemaal op hetzelfde stokje. Jij houdt ervan om alles met elkaar verbonden te hebben.",
+          "motivo": "«stokje» no es el palo de una brocheta; «aan» debe ser «op»"
+        },
+        {
+          "antes": "De empanada vul je met wat je maar wilt. Je vertelt wat je wilt, in je eigen woorden, en verwacht dat het klaar is.",
+          "ahora": "De empanadilla vul je met wat je maar wilt. Je vertelt wat je wilt, in je eigen woorden, en verwacht dat het er goed uitkomt.",
+          "motivo": "«empanada» no es «empanadilla»; «verwacht dat het klaar is» es literal"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Bij mij past ChatGPT: ik ben van de aardappelomelet",
+          "propuesta": "Bij mij past ChatGPT: ik ben van de tortilla",
+          "motivo": "«soy de tortilla» es «soy de tortilla», no «van de aardappelomelet»"
+        },
+        {
+          "es": "Me pega Claude: soy de croquetas",
+          "ahora": "Bij mij past Claude: ik ben van de kroketten",
+          "propuesta": "Bij mij past Claude: ik ben van de croquetas",
+          "motivo": "«soy de croquetas» no es «van de kroketten»"
+        },
+        {
+          "es": "Me pega Copilot: soy de bocadillo",
+          "ahora": "Bij mij past Copilot: ik ben van de belegde broodjes",
+          "propuesta": "Bij mij past Copilot: ik ben van de bocadillo",
+          "motivo": "«soy de bocadillo» no es «van de belegde broodjes»"
+        },
+        {
+          "es": "Me pega DeepSeek: soy de mejillones",
+          "ahora": "Bij mij past DeepSeek: ik ben van de mosselen",
+          "propuesta": "Bij mij past DeepSeek: ik ben van de mejillones",
+          "motivo": "«soy de mejillones» no es «van de mosselen»"
+        },
+        {
+          "es": "Me pega Gemini: soy de tabla variada",
+          "ahora": "Bij mij past Gemini: ik ben van de borrelplank",
+          "propuesta": "Bij mij past Gemini: ik ben van de tabla variada",
+          "motivo": "«soy de tabla variada» no es «van de borrelplank»"
+        },
+        {
+          "es": "Me pega Grok: soy de pimientos picantes",
+          "ahora": "Bij mij past Grok: ik ben van de hete pepers",
+          "propuesta": "Bij mij past Grok: ik ben van de pimientos picantes",
+          "motivo": "«soy de pimientos picantes» no es «van de hete pepers»"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "Bij mij past Kimi: ik ben van de stoofpot",
+          "propuesta": "Kimi past bij mij: ik ben van de stoofpot",
+          "motivo": "«Me pega» no es «Bij mij past»; se pierde el sentido de encajar"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Bij mij past Mistral Vibe: ik ben van de spiesjes",
+          "propuesta": "Bij mij past Mistral Vibe: ik ben een spiesjestype",
+          "motivo": "«soy de brocheta» no se traduce como «ik ben van de spiesjes»; suena literal"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "Bij mij past Meta AI: ik ben van de olijven",
+          "propuesta": "Bij mij past Meta AI: ik ben een olijventype",
+          "motivo": "«soy de aceitunas» suena literal"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Bij mij past Qwen: ik ben van de pasteitjes",
+          "propuesta": "Bij mij past Qwen: ik ben een pasteitjestype",
+          "motivo": "«soy de empanadillas» suena literal"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "W czymś, o co prosisz, jest w pierwszej trójce naszej karty.",
+          "ahora": "W czymś, o co pytasz, jest w pierwszej trójce naszej karty.",
+          "motivo": "«o co prosisz» no concuerda; el original es «lo que has pedido»"
+        },
+        {
+          "antes": "Rozszerzasz ją o Skills i konektory.",
+          "ahora": "Rozszerza się o Skills i konektory.",
+          "motivo": "cambia el sujeto: el original es impersonal"
+        },
+        {
+          "antes": "Miejsca są sprawdzane każdego rana, więc za miesiąc może wyjść inna.",
+          "ahora": "Miejsca są sprawdzane każdego ranka, więc za miesiąc może wyjść inna.",
+          "motivo": "«każdego rana» es incorrecto; debe ser «każdego ranka»"
+        },
+        {
+          "antes": "Szukam danych i pokazuję je",
+          "ahora": "Szukam tej informacji i pokazuję ją",
+          "motivo": "«el dato» es singular: «dane» es plural"
+        },
+        {
+          "antes": "Tortilla pasuje na śniadanie, obiad i kolację. Nie chcesz sobie komplikować życia: chcesz taką, która sprawdzi się prawie do wszystkiego, i tyle.",
+          "ahora": "Tortilla pasuje na śniadanie, obiad i kolację. Nie chcesz sobie komplikować życia: chcesz taką, która sprawdzi się prawie do wszystkiego, i po sprawie.",
+          "motivo": "«Tortilla» sin artículo y «i tyle» cambia el matiz"
+        },
+        {
+          "antes": "Z paprykami nigdy nie wiadomo: jedne pieką, inne nie. Lubisz zamęt, ostatnią chwilę i wypowiadanie się o wszystkim.",
+          "ahora": "Z paprykami nigdy nie wiadomo: jedne pieką, inne nie. Lubisz zamieszanie, ostatnią chwilę i wypowiadanie się o wszystkim.",
+          "motivo": "«Lubisz zamęt» suena raro; «opiniar» no existe"
+        },
+        {
+          "antes": "Nauka albo zrozumienie czegoś raz na zawsze",
+          "ahora": "Nauka albo zrozumienie czegoś wreszcie",
+          "motivo": "«raz na zawsze» añade matiz que no está"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "¿Y a ti?",
+          "ahora": "A do ciebie?",
+          "propuesta": "A ty?",
+          "motivo": "«A do ciebie?» no es natural; el original pregunta por ti"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Pasuje do mnie Mistral Vibe: moja przekąska to szaszłyk",
+          "propuesta": "Pasuje do mnie Mistral Vibe: jestem z szaszłyka",
+          "motivo": "«moja przekąska to szaszłyk» no reproduce el juego «soy de brocheta»"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "Pasuje do mnie Meta AI: moja przekąska to oliwki",
+          "propuesta": "Pasuje do mnie Meta AI: jestem z oliwek",
+          "motivo": "«moja przekąska to oliwki» no reproduce «soy de aceitunas»"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Pasuje do mnie Qwen: moja przekąska to pierożki",
+          "propuesta": "Pasuje do mnie Qwen: jestem z pierożków",
+          "motivo": "«moja przekąska to pierożki» no reproduce «soy de empanadillas»"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "Pasuje do mnie Kimi: moja przekąska to gulasz",
+          "propuesta": "Pasuje do mnie Kimi: jestem z gulaszu",
+          "motivo": "«moja przekąska to gulasz» no reproduce «soy de guiso»"
+        },
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Pasuje do mnie ChatGPT: moja przekąska to omlet z ziemniakami",
+          "propuesta": "Pasuje do mnie ChatGPT: jestem z tortilli",
+          "motivo": "«omlet z ziemniakami» no es «tortilla»; se pierde el juego con la tortilla"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Cu ardeii nu se știe niciodată: unii iuți, alții nu. Îți place haosul, ultima oră și să-ți dai cu părerea despre toate.",
+          "ahora": "Cu ardeii nu se știe niciodată: unii sunt iuți, alții nu. Îți place haosul, ultima oră și să-ți dai cu părerea despre toate.",
+          "motivo": "«unii iuți, alții nu» suena telegráfico; falta el verbo"
+        },
+        {
+          "antes": "Cum face cheltuiala ospătarul",
+          "ahora": "Cum face socotelile ospătarul",
+          "motivo": "«cheltuiala» no es «cuentas»; el camarero echa cuentas"
+        },
+        {
+          "antes": "Fiecare răspuns dă puncte. Unele merg la cele trei AI-uri care azi stau cel mai bine la <1>sarcina pe care o ceri</1>. Altele depind de ce scrie în <2>fișa fiecăruia</2>: dacă e în WhatsApp, dacă se conectează cu alte in",
+          "ahora": "Fiecare răspuns dă puncte. Unele merg la cele trei AI care azi stau cel mai bine la <1>sarcina pe care o ceri</1>. Altele depind de ce scrie în <2>fișa fiecăreia</2>: dacă e în WhatsApp, dacă se conectează cu alte instru",
+          "motivo": "«AI-uri» no se usa; es «AI» femenino, y concordancia"
+        },
+        {
+          "antes": "Cea care stă de cele mai multe ore pe foc",
+          "ahora": "Cea care a stat cel mai mult la foc",
+          "motivo": "«Cea care stă de cele mai multe ore pe foc» es literal y poco natural"
+        },
+        {
+          "antes": "Trăiește în Word, Excel și Teams: nu trebuie să ieși din document.",
+          "ahora": "Funcționează în Word, Excel și Teams: nu trebuie să ieși din document.",
+          "motivo": "«Trăiește în Word» es literal; mejor «Funcționează în Word»"
+        },
+        {
+          "antes": "O ai în interiorul X, fără să schimbi aplicația.",
+          "ahora": "O ai în X, fără să schimbi aplicația.",
+          "motivo": "«în interiorul X» es literal; mejor «în X»"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Mi se potrivește ChatGPT: gustarea mea e omleta cu cartofi",
+          "propuesta": "Mi se potrivește ChatGPT: sunt de tortilla",
+          "motivo": "«gustarea mea e omleta» no traduce «soy de tortilla»; «tortilla» es tortilla de patatas"
+        },
+        {
+          "es": "Me pega Claude: soy de croquetas",
+          "ahora": "Mi se potrivește Claude: gustarea mea e crocheta",
+          "propuesta": "Mi se potrivește Claude: sunt de crochete",
+          "motivo": "«gustarea mea e crocheta» no traduce «soy de croquetas»"
+        },
+        {
+          "es": "Me pega Copilot: soy de bocadillo",
+          "ahora": "Mi se potrivește Copilot: gustarea mea e sandvișul",
+          "propuesta": "Mi se potrivește Copilot: sunt de sandviș",
+          "motivo": "«gustarea mea e sandvișul» no traduce «soy de bocadillo»"
+        },
+        {
+          "es": "Me pega DeepSeek: soy de mejillones",
+          "ahora": "Mi se potrivește DeepSeek: gustarea mea e midia",
+          "propuesta": "Mi se potrivește DeepSeek: sunt de midii",
+          "motivo": "«gustarea mea e midia» no traduce «soy de mejillones»"
+        },
+        {
+          "es": "Me pega Gemini: soy de tabla variada",
+          "ahora": "Mi se potrivește Gemini: gustarea mea e platoul mixt",
+          "propuesta": "Mi se potrivește Gemini: sunt de platou mixt",
+          "motivo": "«gustarea mea e platoul mixt» no traduce «soy de tabla variada»"
+        },
+        {
+          "es": "Me pega Grok: soy de pimientos picantes",
+          "ahora": "Mi se potrivește Grok: gustarea mea e ardeiul iute",
+          "propuesta": "Mi se potrivește Grok: sunt de ardei iuți",
+          "motivo": "«gustarea mea e ardeiul iute» no traduce «soy de pimientos picantes»"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Mi se potrivește Qwen: gustarea mea e plăcinta umplută",
+          "propuesta": "Mi se potrivește Qwen: gustarea mea e empanadilla",
+          "motivo": "«plăcinta umplută» no es empanadilla; suena a traducción literal"
+        },
+        {
+          "es": "Y de segundo plato, te pega <1/>.",
+          "ahora": "Iar la felul doi, ți se potrivește <1/>.",
+          "propuesta": "Iar la al doilea fel, ți se potrivește <1/>.",
+          "motivo": "«la felul doi» es literal; en rumano se dice «la al doilea fel»"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 2606,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 2704,
+      "por_revisar": 98,
+      "sellados": 98,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "På en brochetta är varje sak olika, men allt sitter på samma pinne. Du gillar att ha allt ihopkopplat.",
+          "ahora": "På ett grillspett är varje sak olika, men allt sitter på samma pinne. Du gillar att ha allt ihopkopplat.",
+          "motivo": "«brochetta» mal escrito y en español"
+        },
+        {
+          "antes": "Nu allvar",
+          "ahora": "Nu på allvar",
+          "motivo": "Falta preposición: «Nu allvar»"
+        },
+        {
+          "antes": "Sista frågan och sen säger jag det. Vilken tapa beställer du?",
+          "ahora": "Den sista och sen säger jag det. Vilken tapa beställer du?",
+          "motivo": "«La última y te lo digo» no es «Sista frågan»"
+        },
+        {
+          "antes": "Den visar varifrån den tar det den säger, och då slipper ni diskutera.",
+          "ahora": "Den visar varifrån den tar det den säger, och då är diskussionen över.",
+          "motivo": "«se acaba la discusión» cambia el sentido"
+        },
+        {
+          "antes": "På X, och diskuterar med okända",
+          "ahora": "På X, diskuterar med okända",
+          "motivo": "«och» sobra; suena a traducción literal"
+        },
+        {
+          "antes": "Hur gillar du köket på en bar?",
+          "ahora": "Vad tycker du om köket på en bar?",
+          "motivo": "«Hur gillar du» no es natural; «Vad tycker du om»"
+        },
+        {
+          "antes": "Spelar ingen roll, jag har kommit för att äta",
+          "ahora": "Det spelar ingen roll, jag har kommit för att äta",
+          "motivo": "Falta «det»; «Spelar ingen roll» suena incompleto"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "¿Y a ti?",
+          "ahora": "Och din?",
+          "propuesta": "Och du då?",
+          "motivo": "«¿Y a ti?» no es «Och din?»"
+        },
+        {
+          "es": "Te pega <1/>",
+          "ahora": "Din AI är <1/>",
+          "propuesta": "Den passar dig: <1/>",
+          "motivo": "«Te pega» no es «Din AI är»"
+        },
+        {
+          "es": "Y de segundo plato, te pega <1/>.",
+          "ahora": "Och till varmrätt passar <1/> dig.",
+          "propuesta": "Och som andra rätt passar <1/> dig.",
+          "motivo": "«de segundo plato» no es «till varmrätt»; «te pega» mal traducido"
+        },
+        {
+          "es": "Me pega Mistral Vibe: soy de brocheta",
+          "ahora": "Min AI är Mistral Vibe: jag är team grillspett",
+          "propuesta": "Jag är en grillspettstyp: Mistral Vibe passar mig",
+          "motivo": "«brocheta» es español; además «Min AI» no traduce «Me pega»"
+        },
+        {
+          "es": "Me pega Meta AI: soy de aceitunas",
+          "ahora": "Min AI är Meta AI: jag är team oliver",
+          "propuesta": "Jag är en olivtyp: Meta AI passar mig",
+          "motivo": "«Min AI» no traduce «Me pega»"
+        },
+        {
+          "es": "Me pega Qwen: soy de empanadillas",
+          "ahora": "Min AI är Qwen: jag är team piroger",
+          "propuesta": "Jag är en pirogtyp: Qwen passar mig",
+          "motivo": "«Min AI» no traduce «Me pega»"
+        },
+        {
+          "es": "Me pega Kimi: soy de guiso",
+          "ahora": "Min AI är Kimi: jag är team gryta",
+          "propuesta": "Jag är en gryttyp: Kimi passar mig",
+          "motivo": "«Min AI» no traduce «Me pega»"
+        },
+        {
+          "es": "Me pega ChatGPT: soy de tortilla",
+          "ahora": "Min AI är ChatGPT: jag är team potatisomelett",
+          "propuesta": "ChatGPT passar mig: jag är team potatisomelett",
+          "motivo": "«Me pega» no es «Min AI är»; se pierde el matiz"
+        },
+        {
+          "es": "Me pega Claude: soy de croquetas",
+          "ahora": "Min AI är Claude: jag är team kroketter",
+          "propuesta": "Claude passar mig: jag är team kroketter",
+          "motivo": "«Me pega» no es «Min AI är»"
+        },
+        {
+          "es": "Me pega Copilot: soy de bocadillo",
+          "ahora": "Min AI är Copilot: jag är team smörgås",
+          "propuesta": "Copilot passar mig: jag är team smörgås",
+          "motivo": "«Me pega» no es «Min AI är»"
+        },
+        {
+          "es": "Me pega DeepSeek: soy de mejillones",
+          "ahora": "Min AI är DeepSeek: jag är team musslor",
+          "propuesta": "DeepSeek passar mig: jag är team musslor",
+          "motivo": "«Me pega» no es «Min AI är»"
+        },
+        {
+          "es": "Me pega Gemini: soy de tabla variada",
+          "ahora": "Min AI är Gemini: jag är team plockbricka",
+          "propuesta": "Gemini passar mig: jag är team plockbricka",
+          "motivo": "«Me pega» no es «Min AI är»"
+        },
+        {
+          "es": "Me pega Grok: soy de pimientos picantes",
+          "ahora": "Min AI är Grok: jag är team stark paprika",
+          "propuesta": "Grok passar mig: jag är team starka chilis",
+          "motivo": "«Me pega» no es «Min AI är»; «pimientos picantes» son chiles"
+        }
+      ],
       "sin_sello": [],
+      "rechazadas": 10,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 134,
+    "entrada": 137137,
+    "salida": 17617
   },
-  "gasto_dolares": 0,
-  "avisos": []
+  "gasto_dolares": 0.031,
+  "avisos": [
+    "Français: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2374 (line 1 column 2375)",
+    "Nederlands: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1623 (line 1 column 1624)"
+  ]
 }
