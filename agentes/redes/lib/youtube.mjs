@@ -67,7 +67,7 @@ export function comprobar({ textos, bytes }) {
   return fallos;
 }
 
-const enlacePublico = (id) => `https://www.youtube.com/shorts/${id}`;
+const enlacePublico = (id, largo) => (largo ? `https://www.youtube.com/watch?v=${id}` : `https://www.youtube.com/shorts/${id}`);
 
 async function yaPublicado(sesion, titulo) {
   try {
@@ -106,10 +106,10 @@ async function subir(sesion, destino, video, { espera = 2000, intentos = 6 } = {
   throw new Error('YouTube: la subida se ha cortado demasiadas veces.');
 }
 
-export async function publicar(sesion, { video, textos, idioma = 'es' }, opciones) {
+export async function publicar(sesion, { video, textos, idioma = 'es', largo = false }, opciones) {
   const { titulo, descripcion, etiquetas = [] } = textos.youtube;
   const previo = await yaPublicado(sesion, titulo);
-  if (previo) return { id: previo, enlace: enlacePublico(previo), repetido: true };
+  if (previo) return { id: previo, enlace: enlacePublico(previo, largo), repetido: true };
 
   const inicio = await sesion.pedir(SUBIDA, {
     method: 'POST',
@@ -130,7 +130,7 @@ export async function publicar(sesion, { video, textos, idioma = 'es' }, opcione
   if (!destino) throw new Error('YouTube no dice dónde subir el vídeo.');
   const v = await subir(sesion, destino, video, opciones);
   const aviso = v.status?.privacyStatus === 'public' ? null : `YouTube lo ha dejado como «${v.status?.privacyStatus}», no público`;
-  return { id: v.id, enlace: enlacePublico(v.id), repetido: false, aviso };
+  return { id: v.id, enlace: enlacePublico(v.id, largo), repetido: false, aviso };
 }
 
 // Cómo van los vídeos: visitas, «me gusta» y comentarios (permiso youtube.readonly, el que ya hay).

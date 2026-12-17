@@ -7,6 +7,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { leerJson } from '../../comun/util.mjs';
 import { fuenteTruco, nombreIA, slugDe } from './reglas.mjs';
+import { buscar, esUrgente } from '../../../src/lib/barra-buscar.mjs';
+import { ENCARGOS } from '../../../src/lib/barra.mjs';
 
 // peso: cuánto prisa tiene ese material por volver a salir. rotulo: primera línea de la pizarra (16 letras como mucho).
 export const TIPOS = {
@@ -18,6 +20,11 @@ export const TIPOS = {
   privacidad: { peso: 1, rotulo: 'Ojo a tus datos', que: 'qué hace una IA con lo que le escribes y cómo controlarlo', regla: 'Elige UN solo punto, mejor uno que el cliente pueda cambiar. Sin meter miedo. Si nombras un ajuste, dilo de forma que se encuentre.' },
   escuela: { peso: 1, rotulo: 'De la escuela', que: 'un consejo para usar mejor la IA' },
   tematica: { peso: .6, rotulo: 'Herramientas', que: 'una herramienta de IA hecha solo para una cosa', regla: 'Nombra UNA sola herramienta, la que tenga el nombre más fácil de decir en voz alta, y qué hace según la fuente.' },
+  // Las series (17 dic 2026, elegidas por Sergio). No entran en el turno: tienen su día en config.json («series»), y «publico» sale en cuanto hay una pregunta.
+  error: { serie: true, rotulo: 'Así no', que: 'algo que no hay que hacer con una IA', regla: 'Hoy la serie es «No le pidas esto a una IA». El cliente llega DESPUÉS de meter la pata: cuenta en el gancho el estropicio, pequeño y reconocible, que le ha pasado por el error que avisa la fuente. En la solución, el camarero dice qué NO hacer y qué hacer en su lugar. El rótulo es una exclamación de aviso, como ["¡NO LE PIDAS", "ESTO!"].' },
+  cunado: { serie: true, rotulo: 'El cuñado', cliente: 'cliente-02', papel: ['El cuñado', 'hombre joven, uniceja, cadena de oro; cree que lo sabe todo de inteligencia artificial, da lecciones a todo el bar y siempre mete la pata'], que: 'cómo se hace de verdad algo que el cuñado hace fatal', regla: 'Hoy el cliente es EL CUÑADO, un personaje fijo que vuelve cada semana. No trae un problema: trae una lección que nadie le ha pedido. En el gancho presume de cómo usa él la IA, y lo hace justo al revés de lo que aconseja la fuente. La pulla le baja los humos. En la repregunta no se rinde. En la solución el camarero dice cómo se hace de verdad. No aprende nunca. No digas la palabra «cuñado» más de una vez.' },
+  duelo: { serie: true, rotulo: 'Duelo', final: 'duelo', que: 'un duelo entre dos IAs, con un solo asalto', regla: 'Hoy es DUELO: las dos IAs se enfrentan en UN solo asalto, el que dice la fuente. La solución cuenta qué hace cada una en eso, con las dos nombradas y con la misma mala leche para las dos. Prohibido decir cuál es mejor, quién gana o quién va primera: eso lo vota el público en los comentarios. El rótulo enfrenta a las dos o pregunta con cuál te quedas.' },
+  publico: { serie: true, rotulo: 'Tú preguntas', final: 'publico', que: 'la respuesta a una duda que ha dejado el público', regla: 'Esta duda la ha dejado alguien en los comentarios. El cliente llega con ESA duda, contada a su manera y con su personaje. La solución contesta a eso y a nada más. Si la fuente no la contesta del todo, cuenta lo más cercano que sí diga, sin inventar.' },
   cuece: { peso: .6, rotulo: 'Lo que se cuece', que: 'una idea de lo que hace la gente con la IA', regla: 'No digas nombres de proyectos ni de personas: cuenta la idea y cómo pedírsela a la inteligencia artificial.' },
 };
 const DIAS_NOVEDAD = 21, FRESCA = 4;
@@ -40,8 +47,8 @@ const deTruco = (t) => ({ tipo: 'truco', titulo: t.titulo, ia: t.ia, nombra: nom
 function deGuia(g) {
   const textos = (g.bloques ?? []).filter((b) => !b.especial && !b.prompts).flatMap((b) => [
     ...(b.parrafos ?? []), ...(b.tarjetas ?? []).map((x) => `${x.t}: ${x.d}`), ...(b.puntos ?? []), ...(b.preguntas ?? []).map((x) => `${x.p} ${x.r}`)]).map(limpio);
-  const nombra = nombresDe(...(g.comparar ?? [g.ia]));
-  return { tipo: g.comparar ? 'comparativa' : 'guia', titulo: g.titulo, ia: g.ia ?? null, nombra, permite: g.ia === 'meta-ai' ? ['WhatsApp', 'Instagram', 'Facebook'] : [],
+  const nombra = nombresDe(...(g.comparar ?? [g.ia ?? g.atasco]));
+  return { tipo: g.comparar ? 'comparativa' : 'guia', titulo: g.titulo, ia: g.ia ?? g.atasco ?? null, nombra, permite: g.ia === 'meta-ai' ? ['WhatsApp', 'Instagram', 'Facebook'] : [],
     fuente: lineas(`Título: ${g.titulo}`, `En corto: ${limpio(g.respuesta)}`, textos.map((t) => `- ${t}`)), pagina: `/guias/${g.slug}/`, fecha: g.publicado };
 }
 
@@ -64,12 +71,17 @@ async function deNovedades(raiz, hoy) {
   return todas.filter(Boolean);
 }
 
+// Devuelve dos listas: un consejo por tarea y, para la serie «No le pidas esto a una IA», el error típico de cada una.
 async function deTareas(raiz) {
   const { tareas = [] } = await leerJson(path.join(raiz, 'agentes/tareas.json'), {});
   const { consejos } = await import(pathToFileURL(path.join(raiz, 'src/data/consejos.ts')).href).catch(() => ({ consejos: {} }));
   return tareas.filter((t) => consejos[t.slug]).map((t) => { const c = consejos[t.slug];
-    return { tipo: 'tarea', titulo: `Cómo pedirle a la IA: ${t.titulo.charAt(0).toLowerCase()}${t.titulo.slice(1)}`, ia: null, nombra: [], fuente: lineas(`Para: ${t.titulo}. ${t.descripcion}`, c.entrada, `Ejemplo de petición: ${c.pideloAsi}`, c.trucos.map((x) => `- ${limpio(x)}`), `Ojo: ${c.cuidado}`), pagina: `/que-ia-uso/${t.slug}/`, fecha: null }; });
+    return { tipo: 'tarea', titulo: `Cómo pedirle a la IA: ${t.titulo.charAt(0).toLowerCase()}${t.titulo.slice(1)}`, ia: null, nombra: [], fuente: lineas(`Para: ${t.titulo}. ${t.descripcion}`, c.entrada, `Ejemplo de petición: ${c.pideloAsi}`, c.trucos.map((x) => `- ${limpio(x)}`), `Ojo: ${c.cuidado}`), pagina: `/que-ia-uso/${t.slug}/`, fecha: null }; }).concat(tareas.filter((t) => consejos[t.slug]?.cuidado && !DELICADAS.has(t.slug)).map((t) => ({ tipo: 'error', titulo: `No le pidas esto a una IA: ${t.titulo.charAt(0).toLowerCase()}${t.titulo.slice(1)}`, ia: null, nombra: [],
+    fuente: lineas(`El error típico al usar la IA para ${t.titulo.toLowerCase()}: ${limpio(consejos[t.slug].cuidado)}`, `Lo que sí funciona: ${consejos[t.slug].trucos.map(limpio).join(' ')}`), pagina: `/que-ia-uso/${t.slug}/`, fecha: null })));
 }
+
+// Salud y trámites no son para hacer broma con el error de nadie
+const DELICADAS = new Set(['temas-de-salud', 'papeles-y-tramites']);
 
 // De cada clase salen varios temas: los consejos que empiezan con una frase en negrita. Así las clases nuevas entran solas.
 async function deEscuela(raiz) {
@@ -80,15 +92,54 @@ async function deEscuela(raiz) {
     const [, datos = '', pagina = ''] = astro.split(/^---$/m);
     const consejos = [...datos.matchAll(/const (?:trucos|errores)\b[^=]*= \[([\s\S]*?)\n\];/g)].flatMap(([, l]) => [...l.matchAll(/\{ t: '([^']+)', d: '([^']+)' \}/g)].map(([, t, d]) => [t, d]));
     for (const [, li] of pagina.matchAll(/<li>([\s\S]*?)<\/li>/g)) { const m = li.match(/^\s*<strong>([\s\S]*?)<\/strong>([\s\S]*)$/); if (m && !li.includes('{')) consejos.push([sinHtml(m[1]), sinHtml(m[2])]); }
+    const fallos = new Set([...datos.matchAll(/const errores\b[^=]*= \[([\s\S]*?)\n\];/g)].flatMap(([, l]) => [...l.matchAll(/\{ t: '([^']+)'/g)].map(([, t]) => t)));
     for (const [t, d] of consejos) {
       const idea = t.replace(/[.:,]+$/, '');
       if (idea.length < 11 || idea.length > 70 || /^(desde|y|con|sin|en|para la|documentos|instrucciones|ejemplos|a veces|chat|las extensiones|antes de decidirte|no encontrado)\b/i.test(llano(idea)) || d.length < 45 || /\babajo\b|\barriba\b|\bclase\b|\(\s*\)/.test(`${t} ${d}`)) continue;
-      temas.push({ tipo: 'escuela', titulo: `${idea} (La escuela: ${clase})`, ia: null, nombra: [], fuente: lineas(`Clase: ${clase}. ${de}`, `Consejo: ${t} ${d}`), pagina: `/escuela/${slug}/`, fecha: null });
+      temas.push({ tipo: 'escuela', titulo: `${idea} (La escuela: ${clase})`, ia: null, nombra: [], fuente: lineas(`Clase: ${clase}. ${de}`, `Consejo: ${t} ${d}`), pagina: `/escuela/${slug}/`, fecha: null, error: fallos.has(t) });
     }
   }
   // Mezcladas, para que no salgan seguidos todos los de la misma clase
   const turno = new Map(); const orden = temas.map((t) => { const n = turno.get(t.pagina) ?? 0; turno.set(t.pagina, n + 1); return { t, n }; });
   return orden.sort((a, b) => a.n - b.n).map((x) => x.t);
+}
+
+// El cuñado sale de los consejos de la escuela, primero de los errores típicos. `base`: el tema del que sale, para no contar lo mismo dos veces.
+const delCunado = (escuela) => [...escuela].sort((a, b) => Number(b.error) - Number(a.error)).map((t) => ({ ...t, tipo: 'cunado', base: t.titulo, titulo: `El cuñado: ${t.titulo}` }));
+
+// Un duelo por cada diferencia que explica la comparativa: con dos comparativas ya hay para unas cuantas semanas.
+const deDuelo = (g) => (g.comparar ? (g.bloques ?? []).filter((b) => !b.especial).flatMap((b) => b.tarjetas ?? []).map((x) => ({ tipo: 'duelo', titulo: `Duelo: ${nombresDe(...g.comparar).join(' contra ')}. ${x.t}`, ia: null, nombra: nombresDe(...g.comparar),
+  fuente: lineas(`El asalto de hoy: ${limpio(x.t)}. ${limpio(x.d)}`, `Para completar lo que haga falta de la otra: ${limpio(g.respuesta)}`, (g.bloques ?? []).filter((b) => !b.especial).flatMap((b) => [...(b.tarjetas ?? []).filter((y) => y !== x).map((y) => `${y.t}: ${y.d}`), ...(b.puntos ?? [])]).map((y) => `- ${limpio(y)}`)), pagina: `/guias/${g.slug}/`, fecha: g.publicado })) : []);
+
+// Las dudas del público que Sergio apunta en La cocina (control/decisiones.json, tipo "pregunta"). No hay ninguna IA decidiendo:
+// se busca en la web la página que la contesta, por sus palabras, y si no hay ninguna no se hace vídeo.
+const HUECAS = new Set('como cual cuales cuando donde para porque puede puedo puedes poder quiero quieres hacer hace hago tengo tiene usar uso sirve mejor esta este esto eso algo cosa cosas desde hasta sobre entre inteligencia artificial'.split(' '));
+const raices = (t) => new Set(llano(String(t)).toLowerCase().replace(/[^a-z0-9ñ ]+/g, ' ').split(' ').filter((x) => x.length > 3 && !HUECAS.has(x)).map((x) => x.replace(/(es|s)$/, '').slice(0, 7)));
+export function paginaDe(pregunta, temas, claves) {
+  if (esUrgente(pregunta, claves)) return null;
+  const p = raices(pregunta); const marcas = Object.keys(IAS_DICHAS).filter((ia) => IAS_DICHAS[ia].test(pregunta));
+  const candidatos = temas.filter((t) => ['truco', 'guia', 'comparativa', 'tarea', 'escuela', 'privacidad'].includes(t.tipo) && (!marcas.length || !t.nombra.length || marcas.some((m) => t.nombra.includes(nombreIA(m)))));
+  if (marcas.length && /privacidad|mis datos|esp[ií]a|entrena|guarda(n)? lo que|lee(n)? (mis|lo que)|borr\w* (mis|lo que|el historial)/i.test(pregunta)) { const s = temas.find((t) => t.tipo === 'privacidad' && t.ia === marcas[0]); if (s) return s; }
+  // Una palabra que sale en pocos títulos («pódcast») señala mucho mejor que una que sale en todos («crear»)
+  const enTitulos = candidatos.map((t) => raices(t.titulo)); const peso = (x) => (enTitulos.filter((r) => r.has(x)).length <= 3 ? 2 : 1);
+  const nota = (t) => { const r = raices(t.titulo); return [...p].filter((x) => r.has(x)).reduce((n, x) => n + peso(x), 0) + (t.nombra.length ? (marcas.length ? .5 : -.6) : 0); };
+  const [mejor] = candidatos.map((t) => ({ t, n: nota(t) })).sort((a, b) => b.n - a.n);
+  if (mejor?.n >= 1.4) return mejor.t;
+  const encargo = ENCARGOS.find((e) => e.id === buscar(pregunta, claves)[0]);
+  return (encargo && temas.find((t) => t.tipo === 'tarea' && t.pagina === `/que-ia-uso/${encargo.tarea}/`)) || null;
+}
+const IAS_DICHAS = { chatgpt: /chat ?gpt/i, claude: /\bclaude\b/i, gemini: /\bgemini\b/i, copilot: /\bcopilot\b/i, grok: /\bgrok\b/i, deepseek: /deep ?seek/i, mistral: /mistral/i, 'meta-ai': /meta (ai|ia)/i, qwen: /\bqwen\b/i, kimi: /\bkimi\b/i };
+// Nada que señale a una persona: ni @usuarios, ni correos, ni teléfonos, ni enlaces.
+export const preguntaLimpia = (t) => { const x = String(t ?? '').replace(/\s+/g, ' ').trim(); return x.length >= 8 && x.length <= 160 && !/@|https?:|www\.|\d{6,}/i.test(x) ? x : null; };
+export const tituloPregunta = (p) => `Preguntáis: ${p}`;
+async function delPublico(raiz, temas) {
+  const ultima = new Map();
+  for (const d of await lista(raiz, 'control/decisiones.json')) if (d?.tipo === 'pregunta' && d.id) ultima.set(d.id, d);
+  const claves = await leerJson(path.join(raiz, 'src/lib/barra/claves/es.json'), {});
+  return [...ultima.values()].filter((d) => d.orden !== 'quitar').flatMap((d) => {
+    const pregunta = preguntaLimpia(d.pregunta); const t = pregunta && paginaDe(pregunta, temas, claves);
+    return t ? [{ ...t, tipo: 'publico', titulo: tituloPregunta(pregunta), fuente: lineas(`LA DUDA: ${pregunta}`, 'LO QUE DICE NUESTRA WEB:', t.fuente), fecha: String(d.fecha ?? '').slice(0, 10) }] : [];
+  });
 }
 
 const deTematica = (t) => (t.herramientas?.length ? { tipo: 'tematica', titulo: `Herramientas de IA por temática: ${t.nombre}`, ia: null, nombra: [], permite: t.herramientas.map((h) => h.nombre), fuente: lineas(`Tema: ${t.nombre}`, t.herramientas.map((h) => `- ${h.nombre}: ${limpio(h.frase)}`)), pagina: '/tematicas/', fecha: null } : null);
@@ -101,23 +152,31 @@ export async function todosLosTemas(raiz, hoy) {
   const vale = (x) => x?.indexar !== false;   // lo que no se le enseña a Google tampoco va a las redes
   const temas = [
     ...trucos.filter((t) => t?.titulo && t.fuentes?.length && vale(t) && nombreIA(t.ia)).map(deTruco),
-    ...guias.map(deGuia), ...novedades, ...tareas, ...fichas.map(dePrivacidad), ...escuela, ...tematicas.map(deTematica),
+    ...guias.map(deGuia), ...guias.flatMap(deDuelo), ...novedades, ...tareas, ...fichas.map(dePrivacidad), ...escuela, ...delCunado(escuela), ...tematicas.map(deTematica),
     ...gente.filter((x) => vale(x) && x.titulo && x.prompt).map((x) => cuece(x.titulo, x.fecha, `Idea: ${x.titulo}. ${x.para_que}`, `Cómo se usa: ${limpio(x.como_usarlo)}`)),
     ...montajes.filter((x) => vale(x) && x.titulo && x.idea_para_ti).map((x) => cuece(x.titulo, x.fecha, `Lo que ha montado alguien: ${limpio(x.que_es)}`, limpio(x.por_que_mola), `Idea para ti: ${limpio(x.idea_para_ti)}`)),
     ...complementos.filter((x) => vale(x) && x.nombre && x.que_hace).map((x) => cuece(`Complemento: ${x.nombre}`, x.fecha, `Un complemento para ${x.donde}. ${limpio(x.que_hace)}`, limpio(x.para_quien), x.ojo && `Aviso: ${limpio(x.ojo)}`)),
   ].filter(Boolean);
+  temas.push(...(await delPublico(raiz, temas)));
   const vistos = new Set();
   return temas.filter((t) => !vistos.has(t.titulo) && vistos.add(t.titulo));
 }
 
-// Qué toca hoy. Nunca dos seguidos del mismo material si hay otro; una novedad reciente se cuela, porque caduca.
-export function elegirTema(temas, registro, pedido = null, dichas = new Map(), hoy = null) {
+// Qué toca hoy. Si es el día de una serie (config.json), su serie; si no, y hay una duda del público sin contestar, esa. Lo demás, por turnos. Nunca dos seguidos del mismo material si hay otro; una novedad reciente se cuela, porque caduca.
+export function elegirTema(temas, registro, pedido = null, dichas = new Map(), hoy = null, series = {}) {
   if (pedido) { const t = temas.find((x) => slugDe(x.titulo) === slugDe(pedido)); if (!t) throw new Error(`No existe el tema «${pedido}».`); return t; }
   // Un tema con un «No» de Sergio se vuelve a intentar con otro guion; con dos, se deja.
   const noes = (t) => registro.hechos.filter((h) => h.truco === t && dichas.get(h.id)?.orden === 'no').length;
   const hechos = new Set(registro.hechos.filter((h) => dichas.get(h.id)?.orden !== 'no' || noes(h.truco) > 1).map((h) => h.truco));
   const fallos = (t) => registro.fallos?.[t.titulo] ?? 0;
-  const libres = temas.filter((t) => !hechos.has(t.titulo) && fallos(t) < 3);
+  const bases = new Set([...hechos].map((h) => h.replace(/^El cuñado: /, '')));   // el cuñado y la escuela no cuentan lo mismo
+  const todos = temas.filter((t) => !hechos.has(t.titulo) && !bases.has(t.base ?? t.titulo) && fallos(t) < 3);
+  const dia = hoy ? String(new Date(`${hoy}T12:00:00Z`).getUTCDay() || 7) : null;
+  const deSerie = todos.filter((t) => t.tipo === series[dia]);
+  if (deSerie.length) return deSerie.sort((a, b) => fallos(a) - fallos(b))[0];
+  const preguntas = todos.filter((t) => t.tipo === 'publico');
+  if (preguntas.length) return preguntas.sort((a, b) => fallos(a) - fallos(b))[0];
+  const libres = todos.filter((t) => !TIPOS[t.tipo]?.serie);
   const serie = registro.hechos.map((h) => h.tipo ?? 'truco');
   const ultimo = serie.at(-1);
   const turno = (t) => { const i = serie.lastIndexOf(t.tipo); const espera = i < 0 ? Math.max(8, serie.length) : serie.length - 1 - i; return espera * (TIPOS[t.tipo]?.peso ?? 1); };

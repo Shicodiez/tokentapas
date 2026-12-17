@@ -1,0 +1,140 @@
+{
+  "slug": "no-puedo-entrar-en-chatgpt",
+  "ia": null,
+  "atasco": "chatgpt",
+  "publicado": "2026-12-17",
+  "comprobado": "2026-12-17",
+  "titulo": "No puedo entrar en ChatGPT: cómo volver a tu cuenta",
+  "titulo_google": "No puedo entrar en ChatGPT: qué hacer para iniciar sesión",
+  "descripcion": "ChatGPT no te deja iniciar sesión, no llega el código o dice que el método no es correcto. Qué probar en cada caso y cuándo toca escribir a OpenAI.",
+  "respuesta": "Lo más habitual es entrar por la puerta que no es. Si creaste la cuenta con el botón de Google, tienes que entrar siempre con ese botón, aunque tu correo sea el mismo. Prueba los botones de Google, Microsoft y Apple en una ventana de incógnito. Si lo que falla es el código, pide uno nuevo y usa siempre el último.",
+  "bloques": [
+    {
+      "rotulo": "Por orden",
+      "titulo": "Qué probar primero",
+      "pasos": [
+        "**Recuerda cómo te registraste.** Busca en tus correos el mensaje de bienvenida de OpenAI: te dice con qué dirección hiciste la cuenta.",
+        "**Entra por la misma puerta.** Con Google si fue con Google, con Apple si fue con Apple, con Microsoft si fue con Microsoft. Si no te acuerdas, prueba una a una.",
+        "**Hazlo en una ventana de incógnito**, a poder ser en un ordenador. Así descartas las extensiones y los datos viejos del navegador.",
+        "**Apaga la VPN y el bloqueador de anuncios** un momento y recarga.",
+        "**Cambia de red.** De la wifi a los datos del móvil, o al revés.",
+        "**Mira [status.openai.com](https://status.openai.com/).** Si hay una avería, espera y no toques nada más."
+      ]
+    },
+    {
+      "rotulo": "Según lo que te salga",
+      "titulo": "Cada mensaje y su arreglo",
+      "tarjetas": [
+        {
+          "t": "Wrong authentication method",
+          "d": "Entras por una puerta que esa cuenta no tiene. Usa el botón con el que te registraste."
+        },
+        {
+          "t": "This user already exists",
+          "d": "Estás intentando crear una cuenta que ya tienes. No te registres otra vez: inicia sesión."
+        },
+        {
+          "t": "Suspicious login behavior",
+          "d": "Demasiados intentos o una conexión rara. Borra las cookies, quita la VPN y espera hasta una hora antes de probar de nuevo."
+        },
+        {
+          "t": "Checking your browser…, una y otra vez",
+          "d": "La comprobación de seguridad no termina. Quita la VPN y los bloqueadores, y permite las cookies de chatgpt.com y openai.com."
+        },
+        {
+          "t": "Something went wrong",
+          "d": "Espera un minuto y prueba otra vez. En Android puede ser que la tienda de aplicaciones esté sin actualizar: en Google Play, entra en Ajustes y luego en Información."
+        },
+        {
+          "t": "No sale el botón de Google, Apple o Microsoft",
+          "d": "Recarga a fondo o prueba con otro navegador. A veces lo esconde una extensión."
+        }
+      ]
+    },
+    {
+      "rotulo": "El código no llega",
+      "titulo": "Si esperas un correo que no aparece",
+      "puntos": [
+        "Mira en la carpeta de correo no deseado.",
+        "Pide otro código y usa solo el último: los anteriores dejan de valer.",
+        "Comprueba que no tienes bloqueada la dirección noreply@openai.com.",
+        "Prueba desde otra red o sin VPN.",
+        "Un mensaje al móvil no sustituye al correo. Si ya no tienes acceso a ese buzón, solo queda escribir a OpenAI."
+      ]
+    },
+    {
+      "rotulo": "El caso de Apple",
+      "titulo": "Si elegiste «Ocultar mi correo»",
+      "parrafos": [
+        "Al registrarte con Apple puedes esconder tu dirección. Entonces tu cuenta de ChatGPT no está a nombre de tu correo de siempre, sino de uno inventado que acaba en privaterelay.appleid.com.",
+        "Por eso no te deja entrar si escribes tu correo. Pulsa «Continuar con Apple» y usa la misma cuenta de Apple. No hay más misterio."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Si toca escribir a OpenAI",
+      "parrafos": [
+        "Cuanto más claro lo cuentes, menos correos de ida y vuelta. Rellena los corchetes."
+      ],
+      "prompts": [
+        "Hola. No puedo entrar en mi cuenta de ChatGPT. El correo de la cuenta es [correo] y siempre he entrado con [correo y contraseña, Google, Apple o Microsoft]. Me sale este mensaje: [copia el mensaje]. Ya he probado en incógnito, sin VPN y con otra conexión. ¿Qué puedo hacer?",
+        "Hola. Ya no tengo acceso al correo con el que creé mi cuenta de ChatGPT, que era [correo]. ¿Cómo puedo recuperar la cuenta?"
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No le des a nadie tu contraseña ni el código que te llega.** Lo avisa la propia OpenAI. Si te los piden por mensaje, desconfía.",
+        "**No busques «soporte de ChatGPT» y llames al primer teléfono que salga.** Entra en la ayuda desde su web oficial.",
+        "**Dos puertas pueden ser dos cuentas.** Si entras y no están tus chats, quizá has creado otra sin querer. Sal y prueba con el otro botón.",
+        "**Si la cuenta es del trabajo o del centro de estudios**, quien manda es su informático. Pregúntale antes de cambiar nada."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿He perdido mis conversaciones?",
+          "r": "No por no poder entrar. Están guardadas en tu cuenta. En cuanto entres por la puerta buena, vuelven a salir."
+        },
+        {
+          "p": "¿Puedo juntar dos cuentas?",
+          "r": "OpenAI no las une sola. Lo que tengas en una no pasa a la otra."
+        },
+        {
+          "p": "En el iPhone me dice que las cookies están desactivadas",
+          "r": "Entra en Ajustes, Apps, Safari, Avanzado y desactiva «Bloquear todas las cookies». Luego vuelve a ChatGPT."
+        },
+        {
+          "p": "En Android no se abre la página para entrar",
+          "r": "Prueba a actualizar Chrome y ponerlo como navegador predeterminado en los ajustes del móvil."
+        },
+        {
+          "p": "Me dice que mi cuenta está desactivada",
+          "r": "Busca un correo de OpenAI: ahí explican el motivo y cómo reclamar si crees que es un error."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Por qué no puedo entrar en ChatGPT (ayuda de OpenAI)",
+      "url": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt"
+    },
+    {
+      "nombre": "Estado del servicio de OpenAI",
+      "url": "https://status.openai.com/"
+    }
+  ],
+  "tareas": [
+    "dudas-del-dia-a-dia"
+  ],
+  "clases": [
+    "instrucciones-y-memoria",
+    "en-tu-ordenador"
+  ],
+  "trucos": []
+}

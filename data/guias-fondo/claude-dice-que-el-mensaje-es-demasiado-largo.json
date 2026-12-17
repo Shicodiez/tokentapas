@@ -1,0 +1,129 @@
+{
+  "slug": "claude-dice-que-el-mensaje-es-demasiado-largo",
+  "ia": null,
+  "atasco": "claude",
+  "publicado": "2026-12-17",
+  "comprobado": "2026-12-17",
+  "titulo": "Claude dice que tu mensaje es demasiado largo: cómo seguir",
+  "titulo_google": "Claude: mensaje demasiado largo o archivo muy grande, qué hacer",
+  "descripcion": "Claude avisa de que tu mensaje no cabe en el chat o rechaza tu archivo. Qué significa, cuánto admite y cómo partir el trabajo para que lo lea entero.",
+  "respuesta": "Le has dado más texto del que puede leer de una vez. Quita archivos que no hagan falta, parte el documento en trozos o abre una conversación nueva. Si lo que falla es el archivo, mira el tamaño: en un chat admite hasta 20 archivos, y un PDF no puede pasar de 1.000 páginas.",
+  "bloques": [
+    {
+      "rotulo": "Por qué pasa",
+      "titulo": "Claude tiene una mesa, y la mesa se llena",
+      "parrafos": [
+        "Para contestarte, Claude tiene delante todo lo que habéis hablado y todos los archivos que le has pasado. Esa mesa es grande, pero tiene un tope. Si con tu mensaje nuevo no cabe todo, te avisa y no lo envía.",
+        "El aviso suele ser este: «Your message will exceed the length limit for this chat». No es una avería ni te han bloqueado. Es que hay que aligerar.",
+        "En algunas cuentas Claude va resumiendo solo los mensajes viejos para hacer sitio, y entonces casi nunca lo verás. Aun así puede salir si el primer mensaje ya es enorme."
+      ]
+    },
+    {
+      "rotulo": "Por orden",
+      "titulo": "Cómo arreglarlo",
+      "pasos": [
+        "**Quita lo que sobre.** ¿De verdad necesita los cinco documentos? Deja solo el que toca ahora.",
+        "**Parte el documento.** Capítulo a capítulo, o de cincuenta en cincuenta páginas.",
+        "**Pregúntale primero qué partes importan.** Pásale el índice y que te diga cuáles necesita leer.",
+        "**Abre una conversación nueva** y lleva un resumen de la anterior.",
+        "**Si es algo que vas a usar muchas veces, haz un proyecto.** Guardas los documentos una vez y los tienes en todos sus chats. Cómo se monta, en la [clase de proyectos](/escuela/proyectos/)."
+      ]
+    },
+    {
+      "rotulo": "Lo que admite",
+      "titulo": "Los límites de los archivos en Claude",
+      "puntos": [
+        "**En un chat:** hasta 20 archivos, de 500 MB como mucho cada uno.",
+        "**En un proyecto:** 30 MB por archivo.",
+        "**PDF:** hasta 1.000 páginas. Si tiene 100 o menos, mira también las fotos y los gráficos; si tiene más, solo lee el texto.",
+        "**Fotos:** JPEG, PNG, GIF y WebP, de 8.000 por 8.000 píxeles como mucho.",
+        "**Word y otros documentos:** solo lee el texto. Las imágenes que lleven dentro no las ve."
+      ]
+    },
+    {
+      "rotulo": "Se parecen, pero no",
+      "titulo": "Otros avisos que se confunden con este",
+      "tarjetas": [
+        {
+          "t": "Uploaded file is too large",
+          "d": "El archivo es el que no cabe, no la conversación. Parte el PDF en dos."
+        },
+        {
+          "t": "5-hour limit reached",
+          "d": "Has usado mucho Claude en poco rato. Aquí no sirve acortar: el aviso te dice a qué hora puedes seguir."
+        },
+        {
+          "t": "Due to unexpected capacity constraints…",
+          "d": "Hay mucha gente a la vez. Prueba en unos minutos."
+        },
+        {
+          "t": "There was an error logging you in",
+          "d": "No te deja entrar. Quita la VPN, desactiva las extensiones del navegador y borra las cookies."
+        }
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Peticiones para trabajar con textos largos",
+      "prompts": [
+        "Te voy a pasar un documento por partes. Después de cada una, responde solo «recibido» y tres líneas con lo importante. Cuando te diga «fin», haz el resumen completo.",
+        "Este es el índice de un documento largo: [pega el índice]. Quiero saber [tu pregunta]. Dime qué apartados tengo que pasarte y cuáles puedo dejar fuera.",
+        "Resume esta conversación para seguir en otra: objetivo, decisiones tomadas, datos exactos que hay que conservar y siguiente paso."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Un resumen pierde detalles.** Si hay fechas, importes o nombres que no pueden fallar, cópialos tú tal cual en el chat nuevo.",
+        "**Un PDF escaneado muy largo es el peor caso.** Con más de 100 páginas solo mira el texto, y en un escaneo el texto es una foto. Pásalo en trozos cortos.",
+        "**Cuando cites páginas**, usa el número que marca el lector de PDF, no el que está impreso en la hoja.",
+        "**La página de estado no cuenta los ratos de mucha gente.** Puede salir todo en verde y que Claude te pida esperar."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Se borra mi conversación?",
+          "r": "No. Sigue ahí para leerla y copiar lo que quieras."
+        },
+        {
+          "p": "¿Cuántas páginas le puedo pasar de golpe?",
+          "r": "Un PDF puede tener hasta 1.000, pero que quepa depende de cuánto texto lleve y de lo que ya haya en el chat."
+        },
+        {
+          "p": "¿Por qué no ve las fotos de mi Word?",
+          "r": "De esos archivos solo saca el texto. Guarda el documento como PDF, o sube la foto aparte."
+        },
+        {
+          "p": "¿Cómo sé si Claude se ha caído?",
+          "r": "Mira [status.claude.com](https://status.claude.com/)."
+        },
+        {
+          "p": "¿Qué IA va mejor con documentos largos?",
+          "r": "Cambia a menudo. Lo tienes al día en [leer PDF y documentos](/que-ia-uso/leer-pdfs-y-documentos/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Mensajes de error de Claude (ayuda de Anthropic)",
+      "url": "https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages"
+    },
+    {
+      "nombre": "Subir archivos a Claude (ayuda de Anthropic)",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+    }
+  ],
+  "tareas": [
+    "leer-pdfs-y-documentos"
+  ],
+  "clases": [
+    "proyectos"
+  ],
+  "trucos": []
+}

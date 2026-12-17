@@ -78,6 +78,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No hay nada nuevo que guardar."
           else
-            git commit -m "[CF-Pages-Skip] Redes: registro del $(date -u +%F)"
+            # Si ha salido un vídeo, la web se vuelve a montar para que /videos/ lo enseñe; si no, no hace falta.
+            if git diff --cached -U0 agentes/registro/redes.json | grep -q '^+.*"enlace"'; then SALTO=""; else SALTO="[CF-Pages-Skip] "; fi
+            git commit -m "${SALTO}Redes: registro del $(date -u +%F)"
             for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep $((i*3)); done; exit 1
           fi

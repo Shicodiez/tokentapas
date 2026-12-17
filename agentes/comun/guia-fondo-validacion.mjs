@@ -145,6 +145,7 @@ export function validarGuiaFondo(g, { contexto, minPalabras = 500, maxPalabras =
     pedir(Array.isArray(g.comparar) && g.comparar.length === 2 && g.comparar[0] !== g.comparar[1] && g.comparar.every((x) => ctx.ias.has(x)), '«comparar» tiene que llevar dos IAs distintas de la carta');
     pedir(bloques.some((b) => b?.especial === 'cara-a-cara'), 'la comparativa no lleva el bloque «cara-a-cara»');
   }
+  if (g.atasco !== undefined) pedir(ctx.ias.has(g.atasco) && !g.ia && !g.comparar, '«atasco» tiene que ser el slug de una IA de la carta, sin `ia` ni `comparar`');
   for (const t of textos) {
     const pagos = motivosDePago(t);
     pedir(pagos.length === 0, `habla de pago (${pagos[0]?.texto}): ${String(t).slice(0, 70)}`);

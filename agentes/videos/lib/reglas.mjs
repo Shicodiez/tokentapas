@@ -17,6 +17,13 @@ export const INVITACIONES = {
   'test-2': { ...TEST, frase: '¿No sabes cuál usar? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
   'barra-2': { ...BARRA, frase: '¿Y tú qué necesitas? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
 };
+// Finales propios de una serie (17 dic 2026): no entran en el turno, van siempre con su tipo de vídeo (TIPOS en temas.mjs).
+// Con «pagina: null» se enlaza la página de la que sale el vídeo.
+export const FINALES = {
+  ...INVITACIONES,
+  duelo: { pagina: null, corto: 'Los dos, cara a cara:', largo: 'Vota en los comentarios. Y la comparativa entera', frase: '¿Tú con cuál te quedas? Vota en los comentarios.', cartel: '¿Con cuál te quedas?' },
+  publico: { ...BARRA, frase: '¿Tienes otra duda? Déjala en los comentarios.', cartel: 'Deja tu duda' },
+};
 export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
 const LARGO = { gancho: [6, 15], pulla: [3, 11], repregunta: [2, 8], solucion: [11, 25], reaccion: [3, 11], remate: [2, 10] };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
@@ -96,7 +103,7 @@ export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 
 // Los textos de cada red, siempre con la misma forma que los del primer vídeo.
 export function textosRedes(g, truco, invita = 'test-1') {
-  const { pagina, corto, largo } = INVITACIONES[invita]; const web = `tokentapas.com/${pagina}`; const aqui = `${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com`;
+  const { corto, largo, ...final } = FINALES[invita]; const pagina = final.pagina ?? truco.pagina.replace(/^\/|\/$/g, ''); const web = `tokentapas.com/${pagina}`; const aqui = `${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com`;
   const ias = debeNombrar(truco); const etiqueta = ias.map((ia) => ` #${ia.replace(/\s/g, '')}`).join('');
   const suya = `https://tokentapas.com${truco.pagina ?? `/trucos/${slugDe(truco.titulo)}/`}`;
   const p = `${g.rotulo[0]} ${g.rotulo[1]}`.toLowerCase().replace(/^([¿¡]?)(\p{L})/u, (_, s, l) => s + l.toUpperCase()).replace(/\bia\b/g, 'IA').replace(/\bpdf\b/g, 'PDF');

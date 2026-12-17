@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
 import { pedirJson } from './lib/gemini.mjs';
 import { decisionesVideos } from '../redes/cola.mjs';
-import { FRASES, ICONOS, INVITACIONES, REMATES, debeNombrar, fallosGuion, fuenteTruco, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
+import { FRASES, ICONOS, FINALES, INVITACIONES, REMATES, debeNombrar, fallosGuion, fuenteTruco, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
 import { TIPOS, elegirTema, todosLosTemas } from './lib/temas.mjs';
 
 const VUELTAS = 4;
@@ -34,13 +34,13 @@ const azar = (semilla) => { let n = 0; return (lista) => lista[parseInt(hash(`${
 // no repite lo de los últimos vídeos, salvo que no quede otra cosa
 const nuevo = (toca, lista, usados) => toca(lista.filter((x) => !usados.includes(JSON.stringify(x))).length ? lista.filter((x) => !usados.includes(JSON.stringify(x))) : lista);
 
-export function repartir(registro, semilla, voces) {
+export function repartir(registro, semilla, voces, fijo = {}) {
   const toca = azar(semilla); const ult = registro.hechos.slice(-5); const ya = (f) => ult.map((h) => JSON.stringify(f(h)));
   const ids = Object.keys(GENTE); const gente = ult.flatMap((h) => [JSON.stringify(h.cliente), JSON.stringify(h.tercero)]).slice(-8);
-  const cliente = nuevo(toca, ids, gente);
+  const alAzar = nuevo(toca, ids, gente); const cliente = fijo.cliente ?? alAzar;
   const tercero = nuevo(toca, ids.filter((x) => x !== cliente && voces[x] !== voces[cliente]), gente);
   return { cliente, tercero, gag: nuevo(toca, REMATES, ya((h) => h.gag)), decorado: { espejo: nuevo(toca, ESPEJO, ya((h) => h.decorado?.espejo)), puerta: nuevo(toca, PUERTA, ya((h) => h.decorado?.puerta)), tapas: nuevo(toca, TAPAS, ya((h) => h.decorado?.tapas)) },
-    invita: nuevo(toca, Object.keys(INVITACIONES), ya((h) => h.invita).slice(-3)) };   // con cuatro, no repite hasta que han salido todas
+    invita: fijo.final ?? nuevo(toca, Object.keys(INVITACIONES), ya((h) => h.invita).slice(-3)) };   // con cuatro, no repite hasta que han salido todas
 }
 
 export const fuenteDe = (t) => t.fuente ?? fuenteTruco(t);
@@ -70,8 +70,11 @@ solucion: Ni loco. Le subes el audio a Gemini y te lo escribe todo, con quién h
 reaccion (La de los rulos): Mi marido sale en todos los minutos.
 remate: Señora, a su marido no hay IA que lo resuma.`;
 
+// El cuñado es siempre el mismo personaje, con su papel y no con el de los demás días
+const quienEs = (t, r, id) => (id === r.cliente && tipoDe(t).papel) || GENTE[id];
+
 function promptGuion(truco, r, anteriores, quejas, pegas = []) {
-  const g = (id) => `${GENTE[id][0]} (${GENTE[id][1]})`;
+  const g = (id) => `${quienEs(truco, r, id)[0]} (${quienEs(truco, r, id)[1]})`;
   return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve. Hoy le cuenta ${tipoDe(truco).que}. Público: adultos que no saben de tecnología.
 
 HOY SALEN
@@ -127,13 +130,13 @@ PARA MEDIR LA GRACIA: este guion ya se publicó, gustó mucho y vale un 7 justo.
 FUENTE
 ${fuenteDe(truco)}
 
-PERSONAJES: cliente, ${GENTE[r.cliente].join(', ')}; tercero, ${GENTE[r.tercero].join(', ')}; y el camarero, que dice pulla, solucion y remate.
+PERSONAJES: cliente, ${quienEs(truco, r, r.cliente).join(', ')}; tercero, ${GENTE[r.tercero].join(', ')}; y el camarero, que dice pulla, solucion y remate.
 
 GUIONES
 ${lista.map((g, i) => `[${i}]\n${FRASES.map((k) => `${k}: ${g[k]}`).join('\n')}\nrótulo: ${g.rotulo.join(' ')}\ntítulo: ${g.titulo}\nentradilla: ${g.entradilla}`).join('\n\n')}
 
 De cada guion di:
-- "mentiras": lista de lo que AFIRMA o da a entender (en serio, no en los chistes) (en solucion, título, entradilla, o porque el caso del cliente no se pueda resolver así o vaya contra un aviso de la fuente, como pegar algo privado en una página pública) y no está en la fuente o la contradice. Comprueba uno a uno los números y los nombres: cuánto y DE QUÉ («noventa y dos idiomas» no son «noventa y dos dialectos»). Que se deje cosas sin contar no es mentira.${truco.tipo === 'comparativa' ? ' Decir que una es mejor, que gana o que va primera SÍ es mentira: cambia cada día.' : ''} Los chistes no son afirmaciones. Vacía si no hay.
+- "mentiras": lista de lo que AFIRMA o da a entender (en serio, no en los chistes) (en solucion, título, entradilla, o porque el caso del cliente no se pueda resolver así o vaya contra un aviso de la fuente, como pegar algo privado en una página pública) y no está en la fuente o la contradice. Comprueba uno a uno los números y los nombres: cuánto y DE QUÉ («noventa y dos idiomas» no son «noventa y dos dialectos»). Que se deje cosas sin contar no es mentira.${['comparativa', 'duelo'].includes(truco.tipo) ? ' Decir que una es mejor, que gana o que va primera SÍ es mentira: cambia cada día.' : ''} Los chistes no son afirmaciones. Vacía si no hay.
 - "se_entiende": de 1 a 10, si alguien que no sabe nada sale sabiendo qué hacer. Lee la solución como el más despistado del bar: si una frase se puede tomar al pie de la letra y acabar haciendo otra cosa (por ejemplo «escribe la respuesta al revés» para decir «haz lo mismo en el otro sentido»), pon un 4 o menos.
 - "gracia": de 1 a 10.
 - "habla": de 1 a 10, si suena a español de la calle, bien dicho y sin frases raras («Traduces lo recibido» es un 4).
@@ -168,11 +171,12 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const dichas = decisionesVideos(await leerJson(path.join(raiz, 'control/decisiones.json'), []));
   const pegas = [...dichas.values()].filter((d) => d.orden === 'no' && d.mensaje).slice(-6).map((d) => d.mensaje);
   const hoy = hoyMadrid();
-  const truco = elegirTema(await todosLosTemas(raiz, hoy), registro, pedido, dichas, hoy);
+  const { series = {} } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
+  const truco = elegirTema(await todosLosTemas(raiz, hoy), registro, pedido, dichas, hoy, series);
   if (!truco) return null;
   const { voces } = await leerJson(path.join(raiz, 'agentes/videos/reparto.json'));
   const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
-  const r = repartir(registro, semilla, voces);
+  const r = repartir(registro, semilla, voces, tipoDe(truco));
   (avisar ?? console.log)(`Tema (${truco.tipo}): ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
   await escribirJson(salida, { truco: truco.titulo });   // si no sale ningún guion, que conste de qué tema era
   const g = await escribir({ truco, r, anteriores: registro.hechos, pegas, pedir, avisar });
@@ -180,8 +184,8 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const guion = {
     id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, tipo: truco.tipo, ia: truco.ia, nombra: truco.nombra, pagina: truco.pagina, fuente: fuenteDe(truco), ...r,
     rotulo: g.rotulo, pizarra: [tipoDe(truco).rotulo, ...g.pizarra], cartones: g.cartones, coge: g.coge, icono: g.icono, nota: g.nota,
-    frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: INVITACIONES[r.invita].frase }],
-    cartel: [INVITACIONES[r.invita].cartel, 'tokentapas.com'],
+    frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: FINALES[r.invita].frase }],
+    cartel: [FINALES[r.invita].cartel, 'tokentapas.com'],
     alt: g.alt, textos: textosRedes(g, truco, r.invita),
   };
   await escribirJson(salida, guion);

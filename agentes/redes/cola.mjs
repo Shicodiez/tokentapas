@@ -1,5 +1,6 @@
 // La cola de los vídeos con el «Vale» de Sergio, que se da en La cocina (control/decisiones.json, tipo "video").
 // Sale UNO al día, el que lleve más tiempo con su Vale. Si uno se quedó a medias en alguna red, se termina antes.
+// Los vídeos con «redes» (el recopilatorio del mes, solo para YouTube) salen aparte: no le quitan el sitio al del día.
 // La hora cambia cada día (agentes/redes/horario.json) para saber cuál funciona mejor. Si ya ha pasado, sale en cuanto se mire.
 //   node agentes/redes/cola.mjs   -> si toca, aprueba el vídeo en videos.json, deja la orden y escribe publicar=si en GITHUB_OUTPUT
 import { appendFile } from 'node:fs/promises';
@@ -29,15 +30,18 @@ export function horaDe(horario, dia) {
 export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '23:59', horario = null }) {
   const dichas = decisionesVideos(decisiones); const publicados = registro?.publicados ?? [];
   const en = (id) => publicados.filter((p) => p.video === id);
-  const faltan = (id) => activas.filter((r) => !en(id).some((p) => p.red === r));
+  const aparte = new Set(videos.filter((v) => v.redes).map((v) => v.id));
+  const faltan = (id) => activas.filter((r) => (videos.find((v) => v.id === id)?.redes ?? activas).includes(r) && !en(id).some((p) => p.red === r));
   const conVale = videos.filter((v) => dichas.get(v.id)?.orden === 'vale').sort((a, b) => dichas.get(a.id).puesto - dichas.get(b.id).puesto);
   // a medias: empezó a salir hace como mucho 2 días y le falta alguna red
   const medias = conVale.find((v) => en(v.id).length && faltan(v.id).length && en(v.id)[0].fecha.slice(0, 10) >= sumarDias(hoy, -2));
   if (medias) return { video: medias.id, motivo: `«${medias.id}» se quedó a medias: falta ${faltan(medias.id).join(', ')}.` };
-  const nuevo = conVale.find((v) => !en(v.id).length);
-  if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
-  if (publicados.some((p) => p.fecha.startsWith(hoy))) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
   const toca = horaDe(horario, hoy);
+  const largo = hora >= toca && conVale.find((v) => aparte.has(v.id) && !en(v.id).length);
+  if (largo) return { video: largo.id, motivo: `Sale «${largo.id}», solo en ${largo.redes.join(', ')}.` };
+  const nuevo = conVale.find((v) => !aparte.has(v.id) && !en(v.id).length);
+  if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
+  if (publicados.some((p) => p.fecha.startsWith(hoy) && !aparte.has(p.video))) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
   if (hora < toca) return { video: null, motivo: `«${nuevo.id}» sale hoy a partir de las ${toca}.` };
   return { video: nuevo.id, motivo: `Sale «${nuevo.id}».` };
 }

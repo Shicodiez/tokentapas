@@ -1,0 +1,134 @@
+{
+  "slug": "chatgpt-se-queda-pensando",
+  "ia": null,
+  "atasco": "chatgpt",
+  "publicado": "2026-12-17",
+  "comprobado": "2026-12-17",
+  "titulo": "ChatGPT se queda pensando y no contesta: qué hacer",
+  "titulo_google": "ChatGPT se queda pensando o no responde: cómo arreglarlo",
+  "descripcion": "La ruedecita gira y ChatGPT no contesta. Qué probar primero, en qué orden, qué significa cada mensaje de error y cómo no perder tu conversación.",
+  "respuesta": "Espera un minuto. Si sigue igual, para la respuesta y vuelve a pedirla. Si tampoco, abre un chat nuevo y pega tu pregunta: las conversaciones muy largas son de lo que más lo atasca. Y si falla hasta en un chat nuevo, mira si el problema es de ellos en la página de estado de OpenAI antes de tocar nada en tu casa.",
+  "bloques": [
+    {
+      "rotulo": "Por orden",
+      "titulo": "Qué probar, de lo más fácil a lo más pesado",
+      "pasos": [
+        "**Espera entre 30 y 60 segundos.** A veces solo va lento.",
+        "**Para y repite.** Pulsa el botón de parar y pide que genere la respuesta otra vez.",
+        "**Abre un chat nuevo** y pega la misma pregunta. Si ahí contesta, el atasco era de la conversación vieja.",
+        "**Recarga a fondo.** En el ordenador, Ctrl + Mayús + R (en Mac, Cmd + Mayús + R). En el móvil, cierra la app del todo y vuelve a abrirla.",
+        "**Sal de tu cuenta y vuelve a entrar.**",
+        "**Prueba en una ventana de incógnito.** Ahí no suelen funcionar las extensiones del navegador. Si en incógnito va bien, la culpable es una de ellas.",
+        "**Apaga la VPN**, si usas una, y prueba con otra conexión: de la wifi a los datos del móvil, por ejemplo.",
+        "**Mira [status.openai.com](https://status.openai.com/).** Si hay una avería anunciada, deja de pelearte: toca esperar."
+      ]
+    },
+    {
+      "rotulo": "Qué te está diciendo",
+      "titulo": "Los mensajes de error, en palabras normales",
+      "parrafos": [
+        "Suelen salir en inglés. Esto es lo que quieren decir y por dónde empezar con cada uno."
+      ],
+      "tarjetas": [
+        {
+          "t": "Something went wrong",
+          "d": "El error para todo. Recarga la página o abre un chat nuevo. Si se repite, mira la página de estado."
+        },
+        {
+          "t": "A network error occurred",
+          "d": "Se ha cortado la conexión entre tu aparato y ellos. Quita la VPN, cambia de red o prueba con otro navegador."
+        },
+        {
+          "t": "There was an error generating a response",
+          "d": "Se ha liado con esa respuesta. Muchas veces pasa solo una vez: pide que la genere de nuevo."
+        },
+        {
+          "t": "There was a problem preparing your chat",
+          "d": "Casi siempre es una extensión del navegador que bloquea algo. Desactiva las que no conozcas o entra en incógnito."
+        },
+        {
+          "t": "Unusual activity detected",
+          "d": "Tu conexión les parece rara. Suele ser por una VPN. Quítala y reinicia el navegador. Y no compartas tu cuenta con más gente."
+        },
+        {
+          "t": "You’ve reached the maximum length for this conversation",
+          "d": "Esa conversación está llena. No se arregla esperando: hay que seguir en otra."
+        }
+      ]
+    },
+    {
+      "rotulo": "El chat está lleno",
+      "titulo": "Cómo seguir en otro sitio sin perder lo hablado",
+      "parrafos": [
+        "Cada conversación tiene un tope. Cuando llegas, ya no te deja escribir más, pero lo anterior se puede leer. Tienes dos salidas.",
+        "**En la web**, busca una respuesta de un poco antes, abre el menú de los tres puntos que tiene debajo y elige la opción de seguir en un chat nuevo («Branch in new chat»). Se copia todo hasta ahí. Si eliges una respuesta muy del final, se volverá a llenar enseguida: mejor una de bastante antes.",
+        "**Si esa opción no te sale**, abre un chat nuevo y pega tú lo importante: tu último borrador, lo que ya estaba decidido y lo que quieres hacer ahora. Adjunta solo los archivos que hagan falta."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Peticiones que evitan el atasco",
+      "prompts": [
+        "Esta conversación se está haciendo larga. Resúmela en un texto que pueda pegar en un chat nuevo: qué buscamos, qué hemos decidido, qué falta y los datos que no se pueden perder.",
+        "Te paso un encargo grande. No lo hagas de golpe: divídelo en partes, dime cuáles son y empieza solo por la primera.",
+        "Vengo de otro chat que se ha llenado. Aquí tienes el resumen: [pega el resumen]. Dime si te falta algo antes de seguir."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Copia tu pregunta antes de recargar.** Si era larga, pégala en una nota: al recargar puedes perder lo que no se haya enviado.",
+        "**Borrar las cookies te saca de la cuenta.** Antes de hacerlo, asegúrate de que sabes cómo entras: con correo, con Google, con Apple o con Microsoft.",
+        "**Los archivos que crea ChatGPT caducan pronto.** Si al descargar uno sale «File not found», pídele que lo haga otra vez y bájalo en el momento.",
+        "**En el ordenador del trabajo**, la red o las extensiones las lleva la empresa. Pregunta antes de cambiar nada."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Cuánto tengo que esperar?",
+          "r": "OpenAI aconseja entre 30 y 60 segundos. Si le has encargado algo largo, como investigar un tema, dale más margen."
+        },
+        {
+          "p": "¿Se ha caído ChatGPT o soy yo?",
+          "r": "Mira [status.openai.com](https://status.openai.com/). Si ahí todo está en verde, prueba con otro aparato u otra conexión: si en uno va y en otro no, el problema está en el que no va."
+        },
+        {
+          "p": "¿Por qué va bien en el móvil y mal en el ordenador?",
+          "r": "Lo más normal es una extensión del navegador o datos viejos guardados. Pruébalo en incógnito: si ahí funciona, ya lo tienes."
+        },
+        {
+          "p": "¿Pierdo mis chats si borro las cookies?",
+          "r": "No. Los chats están en tu cuenta, no en el navegador. Al volver a entrar siguen ahí."
+        },
+        {
+          "p": "Tengo prisa, ¿qué hago mientras tanto?",
+          "r": "Pega la misma pregunta en otra IA. En [¿Qué IA uso para…?](/que-ia-uso/) tienes cuál va mejor para cada cosa."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Mensajes de error de ChatGPT (ayuda de OpenAI)",
+      "url": "https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages"
+    },
+    {
+      "nombre": "Por qué ChatGPT tarda en contestar (ayuda de OpenAI)",
+      "url": "https://help.openai.com/en/articles/9047779-why-is-my-chatgpt-taking-so-long-to-respond"
+    }
+  ],
+  "tareas": [
+    "dudas-del-dia-a-dia",
+    "escribir-correos-cartas-cv"
+  ],
+  "clases": [
+    "el-prompt-perfecto",
+    "proyectos"
+  ],
+  "trucos": []
+}

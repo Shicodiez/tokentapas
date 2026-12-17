@@ -52,7 +52,7 @@ async function probarRedes(nombres, contexto) {
 async function publicarVideo(v, activas, registro, contexto, opciones, ensayo) {
   if (!ensayo && v.aprobado !== true) throw new Error(`El vídeo «${v.id}» no está aprobado.`);
   const hechas = registro.publicados.filter((p) => p.video === v.id).map((p) => p.red);
-  const faltan = activas.filter((n) => !hechas.includes(n));
+  const faltan = activas.filter((n) => (v.redes ?? activas).includes(n) && !hechas.includes(n));
   if (!faltan.length) return { estado: 'ok', resumen: `«${v.id}» ya está en todas las redes.` };
 
   const video = await bajarVideo(v.archivo, contexto.pedir);

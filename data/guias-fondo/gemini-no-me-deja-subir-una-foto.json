@@ -1,0 +1,124 @@
+{
+  "slug": "gemini-no-me-deja-subir-una-foto",
+  "ia": null,
+  "atasco": "gemini",
+  "publicado": "2026-12-17",
+  "comprobado": "2026-12-17",
+  "titulo": "Gemini no me deja subir una foto: por qué pasa y cómo arreglarlo",
+  "titulo_google": "Gemini no me deja subir fotos: causas y soluciones",
+  "descripcion": "Gemini rechaza tu foto, no la carga o dice que no puede analizarla. Los límites de tamaño y de número, qué mirar en tu cuenta y qué probar paso a paso.",
+  "respuesta": "Comprueba tres cosas: que has iniciado sesión, que la imagen no pasa de 100 MB y que no adjuntas más de 10 archivos a la vez. Si todo eso está bien, abre una conversación nueva y vuelve a subirla. Cuando hay mucha gente usándolo, esperar cinco minutos también funciona.",
+  "bloques": [
+    {
+      "rotulo": "Por orden",
+      "titulo": "Qué probar, paso a paso",
+      "pasos": [
+        "**Inicia sesión.** Sin entrar en tu cuenta de Google no se pueden adjuntar archivos.",
+        "**Quita la foto y adjúntala otra vez.** Es lo que aconseja Google cuando dice que no ha podido analizarla.",
+        "**Empieza una conversación nueva** y súbela ahí.",
+        "**Sube una sola foto.** Si con una va, el problema era la cantidad o alguna de las otras.",
+        "**Comprueba la conexión.** Con poca cobertura, una foto grande se queda a medias.",
+        "**Cierra la app y vuelve a abrirla**, o recarga la página en el ordenador.",
+        "**Espera cinco minutos** y prueba otra vez. Hay ratos con demasiada gente a la vez."
+      ]
+    },
+    {
+      "rotulo": "Lo que admite",
+      "titulo": "Los límites de Gemini con los archivos",
+      "puntos": [
+        "**Cuántos:** hasta 10 archivos en la misma petición. Si subes una carpeta, cuenta cada archivo que lleva dentro.",
+        "**Tamaño:** hasta 100 MB por imagen o documento. Los vídeos pueden llegar a 2 GB.",
+        "**Tipos:** admite la mayoría de los formatos. Si el tuyo es raro, haz una captura de pantalla de la foto y sube la captura.",
+        "**ZIP:** hasta 10 archivos y 100 MB, sin vídeos ni audios dentro."
+      ]
+    },
+    {
+      "rotulo": "Qué te está diciendo",
+      "titulo": "Los mensajes más comunes",
+      "tarjetas": [
+        {
+          "t": "Elimina datos para subir el archivo",
+          "d": "Te has quedado sin el espacio que Gemini reserva para tus archivos. Toca borrar conversaciones viejas que lleven adjuntos."
+        },
+        {
+          "t": "Has alcanzado el límite de conversaciones que incluyen archivos",
+          "d": "Has usado muchos adjuntos en poco tiempo. Espera un rato o sigue en un chat que no lleve archivos."
+        },
+        {
+          "t": "Ha habido demasiadas solicitudes en un breve periodo de tiempo",
+          "d": "O hay mucha gente, o has ido muy deprisa. Unos minutos de pausa y vuelve a probar."
+        },
+        {
+          "t": "Un número entre paréntesis, como (5) o (13)",
+          "d": "Un fallo suyo al procesar lo que has pedido. Repite la petición; si sigue, conversación nueva y sin adjunto."
+        }
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Qué pedirle cuando por fin sube",
+      "prompts": [
+        "Describe lo que ves en esta foto antes de contestarme. Si hay algo que no distingues bien, dímelo en vez de suponerlo.",
+        "Copia todo el texto que aparece en esta imagen, tal cual, respetando los saltos de línea. Marca con [?] lo que no se lea.",
+        "Te voy a pasar varias fotos del mismo sitio, una a una. No contestes hasta que te diga «ya está»."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Con una cuenta del trabajo o del centro de estudios** hay cosas que decide el administrador. Si en tu cuenta personal funciona y en esa no, pregúntale a él.",
+        "**Para adjuntar desde Google Drive** hace falta tener conectado Google Workspace y el historial activado. Si no quieres tocar eso, descarga la foto y súbela desde el móvil.",
+        "**Antes de subir una foto, mira qué se ve al fondo.** Matrículas, documentos, caras de niños: recórtalo. En la [ficha de Gemini](/ia/gemini/) te contamos qué hace con lo que le mandas.",
+        "**Que la foto suba no quiere decir que la edite.** Son dos funciones distintas y hay imágenes que puede mirar, pero no retocar."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Dónde está el botón para subir la foto?",
+          "r": "Al lado del cuadro donde escribes, en «Añadir archivos». Dentro eliges Fotos, Cámara, Archivos o Drive."
+        },
+        {
+          "p": "¿Puedo hacer la foto en el momento?",
+          "r": "Sí, desde el móvil: «Añadir archivos» y luego «Cámara»."
+        },
+        {
+          "p": "Dice que no puede analizar el archivo",
+          "r": "Quítalo y adjúntalo otra vez. Si insiste, prueba con una captura de pantalla de la misma imagen."
+        },
+        {
+          "p": "¿Y si lo que quiero es editar la foto?",
+          "r": "Mira nuestro truco para [editar una foto con Gemini](/trucos/edita-una-foto-de-gemini-con-el-editor-borra-cambia-el-estilo-o-recorta/)."
+        },
+        {
+          "p": "No hay manera, ¿qué otra IA lee fotos?",
+          "r": "Varias. En [entender fotos y capturas](/que-ia-uso/entender-fotos-y-capturas/) tienes cuál va mejor hoy."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Adjuntar y analizar archivos en Gemini (ayuda de Google)",
+      "url": "https://support.google.com/gemini/answer/14903178?hl=es"
+    },
+    {
+      "nombre": "Códigos de error en Gemini (ayuda de Google)",
+      "url": "https://support.google.com/gemini/answer/18647528?hl=es"
+    }
+  ],
+  "tareas": [
+    "entender-fotos-y-capturas",
+    "retocar-fotos"
+  ],
+  "clases": [
+    "imagenes-voz-y-video"
+  ],
+  "trucos": [
+    "edita-una-foto-de-gemini-con-el-editor-borra-cambia-el-estilo-o-recorta"
+  ]
+}

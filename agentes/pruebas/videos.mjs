@@ -4,11 +4,12 @@ import { mkdtemp, mkdir, writeFile, readFile, cp } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { repartir, escribir, hacerGuion, ESPEJO, PUERTA } from '../videos/guion.mjs';
-import { INVITACIONES, fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
-import { TIPOS, elegirTema, todosLosTemas } from '../videos/lib/temas.mjs';
+import { FINALES, INVITACIONES, fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
+import { TIPOS, elegirTema, paginaDe, preguntaLimpia, todosLosTemas } from '../videos/lib/temas.mjs';
 import { pedirJson } from '../videos/lib/gemini.mjs';
 import { decidir, guardar, fallo } from '../videos/index.mjs';
 
+import { elegir, guardar as recopilar } from '../videos/recopilar.mjs';
 import { facetas } from '../redes/lib/bluesky.mjs';
 import { siguiente, cola, decisionesVideos } from '../redes/cola.mjs';
 
@@ -41,7 +42,7 @@ for (const [n, cambio, re] of [
 await prueba('«ridículo» no es una palabra fea, y «culo» sí', () => { assert.deepEqual(fallosGuion(ordenar({ ...B, remate: 'Qué ridículo.' }), T), []); assert.match(fallosGuion(ordenar({ ...B, remate: 'Mueve el culo.' }), T).join(), /sexo/); });
 await prueba('no repite chistes', () => assert.match(fallosGuion(ordenar(B), T, [{ guion: { reaccion: 'Pues a mí escribo arroba y me traen un café.' } }]).join('|'), /repite un chiste/));
 await prueba('hay temas de todo el material de la web, con su fuente y su página', async () => {
-  assert.deepEqual([...new Set(temas.map((t) => t.tipo))].sort(), Object.keys(TIPOS).sort());
+  assert.deepEqual([...new Set(temas.map((t) => t.tipo)), 'publico'].sort(), Object.keys(TIPOS).sort());
   for (const t of temas) { assert(t.fuente.length >= 60 && !/undefined|null|\{|<\w/.test(t.fuente), `${t.titulo}: ${t.fuente.slice(0, 120)}`); assert(/^\/[a-z-]+\//.test(t.pagina)); }
   for (const [k, v] of Object.entries(TIPOS)) assert(v.rotulo.length <= 16, k);
   const indice = await readFile('src/lib/escuela.ts', 'utf8');   // cada clase con consejos da algún tema; la tabla «Quién tiene qué» no tiene
@@ -54,9 +55,9 @@ await prueba('lo que no se enseña a Google y las novedades viejas no van a las 
   assert.deepEqual((await todosLosTemas(c.raiz, '2026-12-18')).map((t) => t.titulo), ['Novedad del 2026-12-17']);
 });
 await prueba('va alternando el material, sin repetir tema, y lo nuevo entra solo', () => {
-  const r = { hechos: [], fallos: {} }; const n = Math.min(60, temas.length);
+  const r = { hechos: [], fallos: {} }; const n = 60;
   for (let i = 0; i < n; i++) { const t = elegirTema(temas, r, null, new Map(), '2026-12-18'); assert.notEqual(t.tipo, r.hechos.at(-1)?.tipo, `dos seguidos de ${t.tipo}`); r.hechos.push({ truco: t.titulo, tipo: t.tipo, ia: t.ia, nombra: t.nombra }); }
-  assert.equal(new Set(r.hechos.map((h) => h.truco)).size, n); assert.equal(new Set(r.hechos.slice(0, 21).map((h) => h.tipo)).size, Object.keys(TIPOS).length, 'en tres semanas tiene que salir de todo');
+  assert.equal(new Set(r.hechos.map((h) => h.truco)).size, n); assert.equal(new Set(r.hechos.slice(0, 21).map((h) => h.tipo)).size, Object.values(TIPOS).filter((x) => !x.serie).length, 'en tres semanas tiene que salir de todo');
   const nueva = { tipo: 'novedad', titulo: 'Recién llegada', ia: 'grok', nombra: ['Grok'], fecha: '2026-12-18', fuente: 'x', pagina: '/novedades/x/' };
   const sinNov = { ...r, hechos: r.hechos.filter((h) => h.tipo !== 'novedad') }; assert.equal(elegirTema([...temas.filter((t) => t.tipo !== 'novedad'), nueva], sinNov, null, new Map(), '2026-12-18').titulo, 'Recién llegada');
   assert.equal(elegirTema(temas, { hechos: temas.map((t) => ({ truco: t.titulo })), fallos: {} }), null);
@@ -109,6 +110,7 @@ await prueba('los días, el freno y la orden', async () => {
   await c.poner('agentes/videos/orden.json', { accion: 'hacer', cuantos: 9 }); assert.equal(await d('2026-12-19', 'push'), 3);
   await c.poner('agentes/registro/videos.json', { hechos: [{ fecha: '2026-12-18' }] }); assert.equal(await d('2026-12-18'), 0); assert.equal(await d('2026-12-18', 'schedule'), 0); await c.poner('agentes/PARADA', ''); assert.equal(await d('2026-12-21', 'push'), 0);
 });
+const LARGO2 = { ...B, rotulo: ['¿CATORCE LETRA', 'CATORCE LETRA?'], entradilla: 'a'.repeat(170) };
 const LARGO = { ...B, rotulo: ['¿CATORCE LETRA', 'CATORCE LETRA?'], entradilla: 'a'.repeat(170) };   // lo más largo que dejan las reglas
 await prueba('los textos caben en todas las redes, con cualquier invitación y cualquier IA', () => {
   for (const invita of Object.keys(INVITACIONES)) for (const ia of ['chatgpt', 'claude', 'gemini', 'copilot', 'grok', 'deepseek', 'mistral', 'meta-ai', 'qwen', 'kimi', ['ChatGPT', 'DeepSeek'], ['ChatGPT', 'Meta AI']]) {
@@ -128,6 +130,35 @@ await prueba('la invitación del guion es la misma en la voz, el cartel, los tex
   const x = await hecho({ publicar_solo: false }, BIEN); const g = JSON.parse(await readFile(path.join(x.carpeta, 'guion.json'), 'utf8')); const v = INVITACIONES[g.invita];
   assert.equal(g.frases.at(-1).texto, v.frase); assert.deepEqual(g.cartel, [v.cartel, 'tokentapas.com']); assert(g.textos.bluesky.includes(v.pagina)); assert.equal((await x.leer('agentes/registro/videos.json')).hechos[0].invita, g.invita);
 });
+const SERIES = { 1: 'error', 3: 'cunado', 5: 'duelo' };
+await prueba('cada serie sale su día, y los demás días no', () => {
+  const que = (hoy, r = vacio) => elegirTema(temas, r, null, new Map(), hoy, SERIES); assert.deepEqual(['2026-12-21', '2026-12-23', '2026-12-25'].map((d) => que(d).tipo), ['error', 'cunado', 'duelo']);
+  for (const d of ['2026-12-22', '2026-12-24', '2026-12-26', '2026-12-27']) assert(!TIPOS[que(d).tipo].serie, d);
+  const gastados = { hechos: temas.filter((t) => t.tipo === 'duelo').map((t) => ({ truco: t.titulo, tipo: 'duelo' })), fallos: {} }; assert.notEqual(que('2026-12-25', gastados).tipo, 'duelo');
+});
+await prueba('el cuñado y la escuela no cuentan lo mismo dos veces', () => {
+  const c = temas.find((t) => t.tipo === 'cunado'); const e = temas.find((t) => t.titulo === c.base); assert.equal(elegirTema([e], { hechos: [{ truco: c.titulo }], fallos: {} }), null); assert.equal(elegirTema([c], { hechos: [{ truco: e.titulo }], fallos: {} }, null, new Map(), '2026-12-23', SERIES), null);
+});
+await prueba('el cuñado es siempre el mismo, y el duelo pide el voto', async () => {
+  for (let i = 0; i < 5; i++) { const x = repartir(vacio, i, voces, TIPOS.cunado); assert.equal(x.cliente, 'cliente-02'); assert.notEqual(x.tercero, 'cliente-02'); assert.notEqual(voces[x.tercero], voces[x.cliente]); assert(INVITACIONES[x.invita]); }
+  assert.equal(repartir(vacio, 1, voces, TIPOS.duelo).invita, 'duelo'); const p = gemini({ guiones: [B] }, nota()); await escribir({ truco: { ...TT, tipo: 'cunado' }, r: { cliente: 'cliente-02', tercero: 'cliente-01' }, anteriores: [], pedir: p, avisar() {} }); assert(/EL CUÑADO/.test(p.vistos[0]) && !/El del chándal/.test(p.vistos[0] + p.vistos[1]));
+});
+await prueba('los duelos nombran a las dos y sus textos caben y llevan a la comparativa', () => {
+  for (const d of temas.filter((t) => t.tipo === 'duelo')) { assert.equal(d.nombra.length, 2); const t = textosRedes(LARGO2, d, 'duelo'); assert([...t.bluesky].length <= 300, `${[...t.bluesky].length}`); assert(t.youtube.descripcion.includes(`https://tokentapas.com${d.pagina}`) && /Vota en los comentarios/.test(t.instagram) && !/undefined|null|\/\/guias/.test(JSON.stringify(t).replaceAll('https://', ''))); }
+  for (const [k, v] of Object.entries(FINALES)) assert(v.cartel.length <= 22, k);
+});
+await prueba('una duda del público busca su página; lo raro, lo personal y lo urgente, fuera', async () => {
+  const claves = JSON.parse(await readFile('src/lib/barra/claves/es.json', 'utf8')); const va = (p) => paginaDe(p, temas, claves)?.pagina;
+  assert.equal(va('¿Gemini me deja subir una foto?'), '/guias/gemini-no-me-deja-subir-una-foto/'); assert.equal(va('¿Cuál es mejor, ChatGPT o Claude?'), '/guias/chatgpt-o-claude/'); assert.equal(va('¿ChatGPT guarda lo que le escribo?'), '/ia/chatgpt/'); assert.equal(va('¿Qué IA me hace un cartel para la fiesta?'), '/que-ia-uso/crear-imagenes/');
+  assert.equal(va('quiero morirme'), undefined); assert.equal(va('zzz qqq'), undefined);
+  for (const x of ['corto', '¿@pepe, me ayudas con esto?', 'llámame al 600123123', 'mira https://x.com/a']) assert.equal(preguntaLimpia(x), null, x);
+});
+await prueba('la duda del público pasa delante, menos el día de una serie, y se puede quitar', async () => {
+  const c = await casa({ 'data/trucos.json': trucos }); for (const d of ['control', 'src/lib/barra/claves']) await mkdir(path.join(c.raiz, d), { recursive: true }); await cp('src/lib/barra/claves/es.json', path.join(c.raiz, 'src/lib/barra/claves/es.json'));
+  const d = { tipo: 'pregunta', id: 'p1', pregunta: '¿Cómo edito una foto en Gemini con el editor?', fecha: '2026-12-18T10:00' }; await c.poner('control/decisiones.json', [d]);
+  const l = await todosLosTemas(c.raiz, '2026-12-22'); const t = elegirTema(l, vacio, null, new Map(), '2026-12-22', SERIES); assert.equal(t.tipo, 'publico'); assert.match(t.fuente, /^LA DUDA: ¿Cómo edito/); assert.match(t.pagina, /edita-una-foto/);
+  await c.poner('control/decisiones.json', [d, { ...d, orden: 'quitar' }]); assert(!(await todosLosTemas(c.raiz, '2026-12-22')).some((x) => x.tipo === 'publico'));
+});
 const V = ['a', 'b', 'c'].map((id) => ({ id, aprobado: false })); const vale = (id, orden = 'vale', mensaje) => ({ tipo: 'video', id, orden, mensaje }); const RR = ['bluesky', 'youtube'];
 const sale = (decisiones, publicados = []) => siguiente({ videos: V, decisiones, registro: { publicados }, activas: RR, hoy: '2026-12-18' }).video;
 const pub = (video, fecha, redes = RR) => redes.map((red) => ({ video, red, fecha: `${fecha}T07:00` }));
@@ -135,6 +166,18 @@ await prueba('cola: sin Vale no sale nada; una decisión de otra cosa no cuenta'
 await prueba('cola: sale por orden de Vale, uno al día', () => { assert.equal(sale([vale('b'), vale('a')]), 'b'); assert.equal(sale([vale('b'), vale('a')], pub('b', '2026-12-18')), null); assert.equal(sale([vale('b'), vale('a')], pub('b', '2026-12-17')), 'a'); assert.equal(sale([vale('b')], pub('b', '2026-12-10')), null); });
 await prueba('cola: manda lo último que diga Sergio', () => { assert.equal(sale([vale('a'), vale('a', 'no')]), null); assert.equal(sale([vale('a'), vale('a', 'esperar')]), null); assert.equal(sale([vale('a', 'no'), vale('a')]), 'a'); });
 await prueba('cola: lo que quedó a medias se termina aunque ya haya salido hoy', () => { assert.equal(sale([vale('a')], pub('a', '2026-12-18', ['bluesky'])), 'a'); assert.equal(sale([vale('a')], pub('a', '2026-12-10', ['bluesky'])), null); });
+await prueba('cola: el recopilatorio sale aparte, solo en su red, y no le quita el sitio al del día', () => {
+  const vs = [...V, { id: 'largo', redes: ['youtube'] }]; const q = (decisiones, publicados = []) => siguiente({ videos: vs, decisiones, registro: { publicados }, activas: RR, hoy: '2026-12-18' }).video;
+  assert.equal(q([vale('a'), vale('largo')], pub('a', '2026-12-18')), 'largo'); assert.equal(q([vale('a'), vale('largo')], pub('largo', '2026-12-18', ['youtube'])), 'a'); assert.equal(q([vale('largo')], pub('largo', '2026-12-18', ['youtube'])), null); assert.equal(q([vale('a')]), 'a');
+});
+await prueba('recopilatorio: junta los más vistos que estén guardados, una vez, y espera el Vale', async () => {
+  const ids = Array.from({ length: 12 }, (_, i) => `v${i}`); const c = await casa({ 'agentes/redes/videos.json': [] }); await mkdir(path.join(c.raiz, 'control')); const dir = path.join(c.raiz, 'rama'); await mkdir(dir);
+  await c.poner('agentes/registro/redes.json', { publicados: ids.map((video, i) => ({ video, red: 'youtube', fecha: `2026-12-${String(18 + i).padStart(2, '0')}T09:00` })) }); await c.poner('agentes/registro/videos.json', { hechos: ids.map((id) => ({ id, truco: `Truco ${id}` })) }); await c.poner('control/redes.json', { videos: ids.map((id, i) => ({ id, vistas: i })) });
+  for (const id of ids) { await writeFile(path.join(dir, `${id}.mp4`), ''); await writeFile(path.join(dir, `${id}.json`), JSON.stringify({ guion: { rotulo: ['A', 'B'] }, escena: { dur: 25, props: { cartel: 21 } } })); }
+  const l = await elegir({ raiz: c.raiz, carpeta: dir, hoy: '2027-01-02' }); assert.deepEqual(l.videos.map((v) => v.id), ids.slice(2)); l.videos.forEach((v, i) => { v.inicio = 3 + i * 22; }); l.dur = 230;
+  const v = await recopilar({ raiz: c.raiz, lista: l, url: URL }); assert.equal(v.aprobado, false); assert.deepEqual(v.redes, ['youtube']); assert.match(v.textos.youtube.descripcion, /\n0:00 Truco v2\n0:25 Truco v3\n/);
+  assert.equal((await elegir({ raiz: c.raiz, carpeta: dir, hoy: '2027-01-03' })).videos, undefined); assert.match((await elegir({ raiz: c.raiz, carpeta: dir, hoy: '2027-02-02' })).motivo, /hacen falta/);
+});
 await prueba('cola: aprueba solo ese vídeo y respeta el freno', async () => {
   const c = await casa({ 'agentes/redes/videos.json': V, 'agentes/redes/activas.json': RR }); await mkdir(path.join(c.raiz, 'control')); await c.poner('control/decisiones.json', [vale('b')]);
   await c.poner('agentes/PARADA', ''); assert.equal((await cola({ raiz: c.raiz })).video, null); await (await import('node:fs/promises')).rm(path.join(c.raiz, 'agentes/PARADA'));

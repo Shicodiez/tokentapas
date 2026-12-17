@@ -1,0 +1,70 @@
+name: Recopilatorio
+
+# El día 2 de cada mes junta los vídeos más vistos en uno largo y apaisado, solo para YouTube (agentes/videos/recopilar.mjs).
+# Solo código: no usa Gemini. No publica: deja el vídeo esperando el «Vale» de Sergio en La cocina. El día 3 repite por si falló.
+on:
+  schedule:
+    - cron: "40 9 2,3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recopilatorio
+  cancel-in-progress: false
+
+jobs:
+  recopilatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Elegir los vídeos
+        id: elegir
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git clone -q --depth 1 -b videos "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/videos
+          set +e; node agentes/videos/recopilar.mjs elegir /tmp/videos /tmp/lista.json | tee -a "$GITHUB_STEP_SUMMARY"; c=${PIPESTATUS[0]}
+          [ $c = 4 ] && exit 0; [ $c = 0 ] || exit $c
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+
+      - name: Montarlo
+        if: steps.elegir.outputs.hay == 'si'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-dejavu-core
+          mkdir -p ~/.fonts && cp agentes/videos/fuentes/*.ttf ~/.fonts/ && fc-cache -f
+          pip install -q cairocffi
+          python3 agentes/videos/recopilar.py /tmp/videos /tmp/lista.json /tmp/recopilatorio.mp4 /tmp/hoja.jpg | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Va a su propia rama, que solo guarda el último: así el repositorio no engorda.
+      - name: Guardarlo
+        if: steps.elegir.outputs.hay == 'si'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -e
+          ID=$(node -p "JSON.parse(require('fs').readFileSync('/tmp/lista.json')).id")
+          mkdir /tmp/rama && cd /tmp/rama && git init -q -b recopilatorios
+          git config user.name "Videos TokenTapas"; git config user.email "videos@tokentapas.com"
+          cp /tmp/recopilatorio.mp4 "$ID.mp4"; cp /tmp/hoja.jpg "$ID.jpg"; cp /tmp/lista.json "$ID.json"
+          git add -A; git commit -qm "[CF-Pages-Skip] Recopilatorio del mes"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:recopilatorios
+          cd "$GITHUB_WORKSPACE"
+          node agentes/videos/recopilar.mjs guardar /tmp/lista.json "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/recopilatorios/$ID.mp4"
+          git config user.name "Videos TokenTapas"; git config user.email "videos@tokentapas.com"
+          git add agentes/redes/videos.json agentes/registro/recopilatorios.json
+          git commit -qm "[CF-Pages-Skip] Vídeos: $ID"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep $((i*3)); done; exit 1

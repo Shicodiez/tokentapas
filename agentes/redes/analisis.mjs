@@ -12,7 +12,7 @@ const MIN_GRUPO = 4;
 const MIN_NORMAL = 5; // vídeos para saber qué es «lo normal» en una red
 const VUELTAS = 4000;
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const MATERIAL = { truco: 'Trucos', comparativa: 'Comparativas', guia: 'Guías', novedad: 'Novedades', tarea: '¿Qué IA uso?', privacidad: 'Privacidad', escuela: 'La escuela', tematica: 'Por temática', cuece: 'Lo que se cuece' };
+const MATERIAL = { truco: 'Trucos', comparativa: 'Comparativas', guia: 'Guías', novedad: 'Novedades', tarea: '¿Qué IA uso?', privacidad: 'Privacidad', escuela: 'La escuela', tematica: 'Por temática', cuece: 'Lo que se cuece', error: 'No le pidas esto', cunado: 'El cuñado', duelo: 'Duelos', publico: 'Dudas del público', recopilatorio: 'Recopilatorios' };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral Vibe', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
 
 const media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
@@ -106,9 +106,11 @@ export function analizar({ publicados, hechos, personajes = [], activas, horario
     };
   }).sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-  const notas = indices(videos, medidas, activas);
+  // El recopilatorio es otra cosa (largo y solo en YouTube): se enseña, pero no se compara con los demás.
+  const cortos = videos.filter((v) => v.material !== MATERIAL.recopilatorio);
+  const notas = indices(cortos, medidas, activas);
   for (const v of videos) v.veces = notas.has(v.id) ? Math.round(Math.exp(notas.get(v.id)) * 100) / 100 : null;
-  const por = (que, grupo) => comparar(que, videos.map((v) => ({ grupo: grupo(v), nota: notas.get(v.id) })));
+  const por = (que, grupo) => comparar(que, cortos.map((v) => ({ grupo: grupo(v), nota: notas.get(v.id) })));
 
   return {
     actualizado: medido.fecha,

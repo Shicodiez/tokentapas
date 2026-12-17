@@ -1,0 +1,67 @@
+---
+// «¿Vienes de un vídeo?» (17 dic 2026): la dirección que va en el perfil de Instagram, TikTok y las demás redes.
+// Quien llega de un vídeo encuentra arriba del todo el truco que acaba de ver. La lista sale sola: src/lib/videos.ts.
+// Lleva noindex: es un atajo para quien ya nos conoce, no una página para el buscador.
+import Base from '../../layouts/Base.astro';
+import { redes } from '../../data/redes';
+import { fecha } from '../../lib/data';
+import { videosPublicados } from '../../lib/videos';
+const [ultimo, ...resto] = videosPublicados;
+const anteriores = resto.slice(0, 40);
+---
+<Base noindex titulo="¿Vienes de un vídeo? Aquí está el truco" descripcion="Los trucos de los vídeos del camarero, explicados paso a paso. El último que ha salido está arriba del todo.">
+  <header class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">Pasa, pasa</p>
+      <h1>¿Vienes de un vídeo?</h1>
+      <p class="intro">Aquí tienes entero lo que te ha contado el camarero, con sus pasos y su fuente.</p>
+    </div>
+  </header>
+  <div class="led" aria-hidden="true"></div>
+  <div class="envoltorio bloque-portada fin-pagina de-video">
+    {ultimo && (
+      <section data-idioma="completa" aria-labelledby="t-ultimo">
+        <h2 id="t-ultimo">El último vídeo</h2>
+        <a class="placa p1 ultimo" href={ultimo.pagina}>
+          <span class="tarea-nombre">{ultimo.titulo}</span>
+          <span class="tarea-desc">Ver cómo se hace</span>
+        </a>
+      </section>
+    )}
+    <section aria-labelledby="t-mas">
+      <h2 id="t-mas">¿Y tú qué necesitas?</h2>
+      <ul class="atajos">
+        <li><a class="boton" href="/pregunta-en-la-barra/"><span>Pregunta en la barra</span></a> Di qué quieres hacer y te damos el texto para pedírselo a la IA.</li>
+        <li><a class="boton secundario" href="/que-ia-te-pega/">¿Qué IA te pega?</a> Siete preguntas y te decimos cuál va contigo.</li>
+      </ul>
+    </section>
+    {anteriores.length > 0 && (
+      <section data-idioma="con-hijos" aria-labelledby="t-antes">
+        <h2 id="t-antes" data-idioma="completa">Los anteriores</h2>
+        <ul class="tareas-lista">
+          {anteriores.map((v, i) => (
+            <li data-idioma="completa"><a class={`placa p${(i + 2) % 4} tarea-placa`} href={v.pagina}>
+              <span class="tarea-nombre">{v.titulo}</span>
+              <span class="tarea-desc">{fecha(v.fecha.slice(0, 10))}</span>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section aria-labelledby="t-redes">
+      <h2 id="t-redes">Que no se te escape el siguiente</h2>
+      <p>Sale un vídeo casi cada día. Síguenos donde más te guste:</p>
+      <ul class="sigue" translate="no">{redes.map((r) => <li><a class="boton secundario" href={r.url} target="_blank" rel="me noopener">{r.nombre}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .de-video { display: grid; gap: 34px; }
+  .de-video h2 { margin: 0 0 14px; }
+  .ultimo { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; text-decoration: none; }
+  .ultimo .tarea-nombre { font-size: clamp(1.35rem, 5vw, 1.9rem); line-height: 1.2; }
+  .atajos, .sigue { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .atajos li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .sigue { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+</style>

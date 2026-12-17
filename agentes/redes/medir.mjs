@@ -99,9 +99,10 @@ export async function medir({ raiz, claves = {}, pedir = fetch, ahora = new Date
   await guardarMedidas(fichero, m);
 
   const { hechos = [] } = await leerJson(ruta('agentes/registro/videos.json'), {});
+  const { hechos: largos = [] } = await leerJson(ruta('agentes/registro/recopilatorios.json'), {});
   const personajes = await leerJson(ruta('agentes/videos/piezas/personajes.json'), []);
   const horario = await leerJson(ruta('agentes/redes/horario.json'), null);
-  await escribirJson(ruta('control/redes.json'), analizar({ publicados, hechos, personajes, activas, horario, medido: m }));
+  await escribirJson(ruta('control/redes.json'), analizar({ publicados, hechos: [...hechos, ...largos], personajes, activas, horario, medido: m }));
   return { estado, resumen };
 }
 
