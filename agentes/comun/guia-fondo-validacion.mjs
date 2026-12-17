@@ -141,6 +141,10 @@ export function validarGuiaFondo(g, { contexto, minPalabras = 500, maxPalabras =
     /^\d{4}-\d{2}-\d{2}$/.test(String(g.publicado ?? '')) && /^\d{4}-\d{2}-\d{2}$/.test(String(g.comprobado ?? '')),
     'fechas mal escritas',
   );
+  if (g.comparar !== undefined) {
+    pedir(Array.isArray(g.comparar) && g.comparar.length === 2 && g.comparar[0] !== g.comparar[1] && g.comparar.every((x) => ctx.ias.has(x)), '«comparar» tiene que llevar dos IAs distintas de la carta');
+    pedir(bloques.some((b) => b?.especial === 'cara-a-cara'), 'la comparativa no lleva el bloque «cara-a-cara»');
+  }
   for (const t of textos) {
     const pagos = motivosDePago(t);
     pedir(pagos.length === 0, `habla de pago (${pagos[0]?.texto}): ${String(t).slice(0, 70)}`);

@@ -475,7 +475,8 @@ Respuesta larga a una pregunta que la gente busca en Google. Sale en `/guias/<sl
 | `descripcion` | De 70 a 160 letras |
 | `respuesta` | La respuesta entera en 2-4 frases. Va arriba del todo |
 | `bloques` | En orden. Cada uno: `rotulo`, `titulo`, `oliva` (opcional) y uno o varios de: `parrafos`, `puntos`, `pasos`, `prompts`, `tarjetas` (`t`, `d`), `preguntas` (`p`, `r`) |
-| `bloques[].especial` | Datos que pone el código: `puestos` (los de su `ia`), `tabla-tareas`, `mas-primeras`. Los puestos NUNCA se escriben en el texto: cambian cada día |
+| `comparar` | Solo en las comparativas (17 dic 2026): las dos IAs, `["chatgpt", "gemini"]`, con `ia: null`. Salen en «Cara a cara» del índice y enlazadas desde las dos fichas. El `slug` es `<una>-o-<otra>` y su dirección en cada idioma va en `src/idiomas/rutas/` |
+| `bloques[].especial` | Datos que pone el código: `puestos` (los de su `ia`), `tabla-tareas`, `mas-primeras`, `cara-a-cara` (marcador y tabla de las dos IAs de `comparar`). Los puestos NUNCA se escriben en el texto: cambian cada día |
 | `fuentes` | `nombre` y `url`. Todo dato de una IA sale de una de ellas, a ser posible su ayuda oficial |
 | `tareas`, `clases`, `trucos` | Slugs para «Sigue por aquí» |
 

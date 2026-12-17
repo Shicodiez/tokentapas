@@ -5,14 +5,20 @@ import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { autorArticulo } from '../../lib/titular';
-import { guiasFondo, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
+import { guiasFondo, comparativas, caraACara, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
 import { tareas, resultadoDe, ordenarFilas, puestosDe, iaPorSlug, fecha } from '../../lib/data';
 export function getStaticPaths() {
   return guiasFondo.map((g) => ({ params: { slug: g.slug }, props: { g } }));
 }
 const { g } = Astro.props as { g: GuiaFondo };
 const ia = g.ia ? iaPorSlug(g.ia) : undefined;
-const otras = guiasFondo.filter((x) => x.slug !== g.slug).slice(0, 5);
+const duelo = g.comparar ? { ias: g.comparar.map((s) => iaPorSlug(s)!), ...caraACara(g.comparar) } : null;
+const grupos = duelo ? [
+  { id: 'a', ia: duelo.ias[0], filas: duelo.ganaA }, { id: 'b', ia: duelo.ias[1], filas: duelo.ganaB },
+  { id: 'empate', ia: null, filas: duelo.empate }, { id: 'fuera', ia: null, filas: duelo.fuera },
+].filter((x) => x.filas.length) : [];
+// En una comparativa, primero las otras comparativas.
+const otras = [...(duelo ? comparativas : []), ...guiasFondo].filter((x, i, l) => x.slug !== g.slug && l.indexOf(x) === i).slice(0, 5);
 const puestos = g.ia ? puestosDe(g.ia).sort((a, b) => a.f.posicion - b.f.posicion).slice(0, 6) : [];
 // Primera de nuestra carta en cada tarea (si empatan, salen las dos).
 const primeras = tareas.map((t) => {
@@ -24,7 +30,7 @@ const fechaDatos = primeras.map((x) => x.fecha).filter(Boolean).sort().at(-1);
 const cuenta = new Map<string, number>();
 for (const x of primeras) for (const f of x.ganan) cuenta.set(f.slug, (cuenta.get(f.slug) ?? 0) + 1);
 const masPrimeras = [...cuenta].sort((a, b) => b[1] - a[1]).map(([slug, n]) => ({ ia: iaPorSlug(slug)!, n })).filter((x) => x.ia);
-const bloques = g.bloques.filter((b) => (b.especial === 'puestos' ? puestos.length : b.especial ? primeras.length : true));
+const bloques = g.bloques.filter((b) => (b.especial === 'cara-a-cara' ? duelo?.total : b.especial === 'puestos' ? puestos.length : b.especial ? primeras.length : true));
 const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <Base titulo={g.titulo_google} descripcion={g.descripcion} migas={[{ nombre: 'Guías', url: '/guias/' }, { nombre: g.titulo, url: `/guias/${g.slug}/` }]} datos={{ '@type': 'Article', headline: g.titulo, description: g.descripcion, datePublished: g.publicado, ...(g.comprobado !== g.publicado ? { dateModified: g.comprobado } : {}), inLanguage: 'es', image: new URL(`/guias/${g.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: url }}>
@@ -39,6 +45,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
         <p class="intro">{g.respuesta}</p>
         <AvisoIA texto="Escrita con ayuda de IA a partir de las fuentes que tienes al final." />
         {ia && <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a> <a class="boton secundario" href={`/ia/${ia.slug}/`}>Ver la ficha</a></p>}
+        {duelo && <p class="botones">{duelo.ias.map((x, i) => <a class:list={['boton', { secundario: i }]} href={x.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{x.nombre}</span></span></a>)}</p>}
       </div>
     </header>
     <div class="led" aria-hidden="true"></div>
@@ -57,6 +64,26 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
                 </a></li>
               ))}</ul>
               <p class="fuente">Puesto de su mejor modelo en los rankings públicos de LMArena (licencia CC BY 4.0). LMArena suele puntuar la versión de cada modelo que más «piensa». Datos adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>. <a href="/que-ia-uso/">Ver todas las tareas</a></p>
+            </>
+          )}
+          {b.especial === 'cara-a-cara' && duelo && (
+            <>
+              <ul class="marcador">
+                {duelo.ias.map((x, i) => <li><a href={`/ia/${x.slug}/`} translate="no">{x.nombre}</a><strong>{(i ? duelo.ganaB : duelo.ganaA).length}</strong></li>)}
+                <li><span>Empates</span><strong>{duelo.empate.length}</strong></li>
+              </ul>
+              <table class="cada-cosa duelo">
+                <thead><tr><th scope="col">Lo que quieres hacer</th>{duelo.ias.map((x) => <th scope="col" translate="no">{x.nombre}</th>)}</tr></thead>
+                {grupos.map((gr) => (
+                  <tbody>
+                    <tr class="grupo"><th colspan="3" scope="rowgroup">{gr.ia ? <>Va delante <span translate="no">{gr.ia.nombre}</span></> : gr.id === 'empate' ? 'Empatan' : 'Aquí solo sale una'}</th></tr>
+                    {gr.filas.map((x) => (
+                      <tr><th scope="row"><a href={`/que-ia-uso/${x.t.slug}/`}>{x.t.titulo}</a></th>{[x.a, x.b].map((f, i) => <td class:list={{ gana: gr.id === 'ab'[i] }}>{f ? <>{f.posicion}.º</> : '—'}</td>)}</tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+              <p class="fuente">Es el puesto en la lista mundial del modelo mejor votado de cada una, que no siempre es el que te abre la app. Datos públicos de LMArena (licencia CC BY 4.0) adaptados por TokenTapas.{duelo.fecha && <> Datos del {fecha(duelo.fecha)}.</>} <a href="/fuentes/">Fuentes y licencias</a>.</p>
             </>
           )}
           {b.especial === 'tabla-tareas' && (
@@ -111,6 +138,17 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
   .cada-cosa tbody th { font-weight: 400; }
   .cada-cosa td { font-weight: 700; }
   .cada-cosa tbody a { display: inline-block; padding: 3px 0; }
+  .duelo { table-layout: fixed; }
+  .duelo thead th + th { width: clamp(78px, 14vw, 150px); padding-left: 4px; padding-right: 4px; }
+  .duelo th { overflow-wrap: break-word; hyphens: auto; }
+  .duelo td, .duelo thead th + th { text-align: center; white-space: nowrap; }
+  .duelo td { font-weight: 400; padding-top: 14px; }
+  .duelo td.gana { font-weight: 700; color: var(--ambar); }
+  .duelo .grupo th { padding-top: 22px; font-weight: 700; }
+  .marcador { list-style: none !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 !important; margin: 16px 0; }
+  .marcador li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px !important; margin: 0; border: 1px solid var(--linea); border-radius: 12px; text-align: center; min-width: 0; font-size: clamp(.82rem, 3.6vw, 1rem); }
+  .marcador li::before { display: none !important; }
+  .marcador strong { font-size: 2rem; line-height: 1; color: var(--ambar); }
   .para-copiar { display: grid; gap: 12px; }
   .para-copiar blockquote { margin: 0; padding: .8em 1em; border-left: 4px solid var(--ambar, #e0a040); background: rgba(255,255,255,.05); border-radius: 6px; font-style: italic; }
 </style>
