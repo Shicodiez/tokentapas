@@ -31,7 +31,7 @@ await prueba('La cocina bloque 5: existe la copia con la hoja del mes y la tarje
   assert.match(html, /id="hoja-mes"/);
   assert.match(html, /id:"guionista", nombre:"Guionista"/);
   assert.match(html, /AGENTES\.length \+ " agentes"/); // el recuento sale de la lista, no está escrito a mano
-  for (const id of ['traductor', 'revisor-idiomas', 'videos', 'redes', 'medidor']) assert.ok(html.includes(`{id:"${id}"`), `falta ${id}`);
+  for (const id of ['traductor', 'revisor-idiomas', 'videos', 'redes', 'medidor', 'comentarios']) assert.ok(html.includes(`{id:"${id}"`), `falta ${id}`);
   assert.match(html, /Se pararán los " \+ AGENTES\.length/);
   assert.match(html, /control\/mensual\.json/);
   assert.match(html, /function pintarMensual\(\)/);
