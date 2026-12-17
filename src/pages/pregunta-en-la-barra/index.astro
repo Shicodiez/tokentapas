@@ -1,0 +1,186 @@
+---
+// «Pregunta en la barra» (plan de 10.000 visitas, fase 1, 17 dic 2026).
+// Encargos y textos: src/lib/barra.mjs. Qué encargo es: src/lib/barra-buscar.mjs + src/lib/barra/claves/<idioma>.json.
+// Todo pasa en el navegador: lo que se escribe no se guarda ni se envía. /pregunta-en-la-barra/#<encargo> abre ese encargo.
+import Base from '../../layouts/Base.astro';
+import Compartir from '../../components/Compartir.astro';
+import { consejos } from '../../data/consejos';
+import { iaPorSlug, tareas, resultadoDe, ordenarFilas } from '../../lib/data';
+import { ENCARGOS, EXTRAS } from '../../lib/barra.mjs';
+const orden = (t: string) => ordenarFilas(resultadoDe(t)?.ranking ?? []).filter((f) => iaPorSlug(f.slug)).slice(0, 3).map((f) => iaPorSlug(f.slug)!);
+const lista = ENCARGOS.map((e) => ({ ...e, t: tareas.find((x) => x.slug === e.tarea)!, ias: orden(e.tarea), ojo: consejos[e.tarea]?.cuidado })).filter((e) => e.t && e.ias.length);
+const extras = Object.entries(EXTRAS as Record<string, { casilla: string; linea: string }>);
+const ejemplos = ['Escribir un correo a mi casero', 'Entender los agujeros negros', 'Un cartel para la fiesta del barrio', 'Resumir un PDF de 80 páginas'];
+---
+<Base titulo="Pregunta en la barra: qué IA usar y qué decirle" descripcion="Di qué quieres hacer y te damos la IA que va mejor hoy y el texto listo para copiar y pegar. Lo que escribes no sale de tu navegador." migas={[{ nombre: 'Pregunta en la barra', url: '/pregunta-en-la-barra/' }]}>
+  <section class="facetas barra-ia">
+    <div class="envoltorio">
+      <div class="barra-pide">
+        <img class="barra-camarero" src="/camarero-test.webp" alt="" width="560" height="600" />
+        <div class="barra-charla">
+          <h1 class="test-bocadillo">Pregunta en la barra. ¿Qué vas a querer?</h1>
+          <p class="intro">Di qué quieres hacer. Te digo qué IA va mejor hoy y te doy el texto para pedírselo.</p>
+          <p class="aviso" data-sin-js>Para usar la barra hace falta JavaScript, y tu navegador lo tiene apagado.</p>
+          <form data-form hidden>
+            <label for="barra-texto">Cuéntamelo con tus palabras</label>
+            <textarea id="barra-texto" rows="2" maxlength="600" placeholder="Quiero escribir un correo a mi casero para que arregle la caldera"></textarea>
+            <button type="submit" class="boton">Pedir</button>
+          </form>
+          <div class="barra-ejemplos" data-ejemplos hidden>
+            <p>Por ejemplo:</p>
+            <ul>{ejemplos.map((x) => <li><button type="button" data-ejemplo>{x}</button></li>)}</ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="barra-aviso" data-urgente role="alert" hidden>Esto no es para una IA. Habla ahora con alguien de confianza o llama a emergencias. No tienes que pasarlo en soledad.</p>
+      <p class="barra-aviso" data-nada role="status" hidden>No lo he pillado del todo. ¿A cuál de estas se parece más?</p>
+
+      <div class="barra-servicio" data-servicio hidden>
+        <div class="barra-quien">
+          <p class="antetitulo">Marchando</p>
+          {lista.map((e) => (
+            <div data-encargo={e.id} hidden>
+              <h2 tabindex="-1" data-nombre>{e.nombre}</h2>
+              <p class="barra-ia-nombre"><span class="barra-hoy">Hoy te pongo</span> <a class="brillo mano" translate="no" href={`/ia/${e.ias[0].slug}/`}>{e.ias[0].nombre}</a></p>
+              {/* El texto y el enlace van sueltos a propósito: así el nombre de la tarea usa su traducción de siempre */}
+              <p><span>Hoy es la número uno de nuestra carta en:</span> <a href={`/que-ia-uso/${e.tarea}/`}>{e.t.titulo}</a></p>
+              {e.ias.length > 1 && <p>También van bien: <span translate="no">{e.ias.slice(1).map((i, n) => <>{n > 0 && ' · '}<a data-abre href={i.web} rel="noopener nofollow" target="_blank">{i.nombre}</a></>)}</span></p>}
+              <div hidden>
+                <p data-hueco>{e.hueco}</p>
+                {e.lineas.map((l) => <p data-linea>{l}</p>)}
+                <a data-web href={e.ias[0].web} rel="noopener nofollow" translate="no">{e.ias[0].nombre}</a>
+              </div>
+              {e.t.aviso && <p class="barra-ojo"><strong>Importante:</strong> {e.t.aviso}</p>}
+              {e.ojo && <p class="barra-ojo"><strong>Ojo:</strong> {e.ojo}</p>}
+            </div>
+          ))}
+          <div data-otros hidden>
+            <p class="barra-otros-t">¿No era eso? Quizá querías:</p>
+            <ul class="barra-otros"></ul>
+          </div>
+        </div>
+        <div class="comanda-ia">
+          <h3><label for="barra-comanda">Tu texto, listo para copiar</label></h3>
+          <p class="comanda-nota">Puedes cambiar lo que quieras antes de llevártelo. Rellena lo que va entre corchetes.</p>
+          <textarea id="barra-comanda" rows="8" spellcheck="false" data-comanda></textarea>
+          <fieldset>
+            <legend>¿Le ponemos algo más?</legend>
+            {extras.map(([id, x]) => <label data-extra={id}><input type="checkbox" value={id} /> <span>{x.casilla}</span><span data-linea-extra hidden>{x.linea}</span></label>)}
+          </fieldset>
+          <div class="botones">
+            <a class="boton" data-abrir data-abre href="https://chatgpt.com" rel="noopener nofollow" target="_blank">Copiar y abrir <span data-abrir-nombre translate="no">ChatGPT</span></a>
+            <button type="button" class="boton secundario" data-copiar data-ok="¡Copiado! Ahora, pégalo" data-error="No se ha podido copiar" aria-live="polite">Solo copiar</button>
+          </div>
+          <p hidden data-frase-inicio>Necesito ayuda con esto:</p>
+        </div>
+      </div>
+
+      <section class="barra-lista" aria-labelledby="t-lista">
+        <h2 id="t-lista">Todo lo que puedes pedir</h2>
+        <ul>
+          {lista.map((e) => <li><a data-elige={e.id} href={`#${e.id}`}>{e.nombre}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio lectura bloque-portada fin-pagina">
+    <h2>Cómo funciona</h2>
+    <p>Aquí no contesta ninguna IA. Esta página busca palabras en lo que escribes, adivina qué quieres hacer y te prepara el texto. Todo pasa en tu navegador: lo que escribes no se guarda ni se nos envía. Solo sale de aquí cuando tú lo copias y lo pegas en la IA que elijas.</p>
+    <p>La IA que te pongo es la que hoy va mejor en esa tarea, según los rankings públicos de LMArena y Epoch AI (licencia CC BY 4.0), adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>. Se revisan cada mañana, así que otro día te puede salir otra.</p>
+    <p>¿Quieres aprender a escribirlos tú? Está en <a href="/escuela/el-prompt-perfecto/">La escuela</a>. Y si prefieres una para todo, haz <a href="/que-ia-te-pega/">el test del camarero</a>.</p>
+    <Compartir />
+  </section>
+
+  <script>
+    import { buscar, esUrgente } from '../../lib/barra-buscar.mjs';
+    const $ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = document) => en.querySelector<T>(s)!;
+    const $$ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = document) => [...en.querySelectorAll<T>(s)];
+    // Las palabras de cada idioma van en un archivo aparte y solo se baja el que hace falta
+    const archivos = import.meta.glob<Record<string, string>>('../../lib/barra/claves/*.json', { import: 'default' });
+    const bajar = (c: string) => (archivos[`../../lib/barra/claves/${c}.json`]?.() ?? Promise.resolve({})).catch(() => ({} as Record<string, string>));
+    const idioma = document.documentElement.lang.split('-')[0];
+    const propias = bajar(idioma);
+    const EXTRAS_DE: Record<string, string[]> = JSON.parse($('#barra-extras').textContent!);
+
+    const form = $<HTMLFormElement>('[data-form]'), caja = $<HTMLTextAreaElement>('#barra-texto'), comanda = $<HTMLTextAreaElement>('[data-comanda]');
+    const servicio = $('[data-servicio]'), nada = $('[data-nada]'), urgente = $('[data-urgente]'), ejemplos = $('[data-ejemplos]');
+    const encargos = $$('[data-encargo]'), casillas = $$('[data-extra]'), otros = $('[data-otros]');
+    const nombreDe = (id: string) => $('[data-nombre]', encargos.find((e) => e.dataset.encargo === id)).textContent!;
+    let actual: HTMLElement | null = null, pedido = '';
+
+    function escribir() {
+      if (!actual) return;
+      const inicio = `${$('[data-frase-inicio]').textContent} ${pedido || `[${$('[data-hueco]', actual).textContent}]`}`;
+      const lineas = $$('[data-linea]', actual).map((l) => `- ${l.textContent}`);
+      const mas = casillas.filter((c) => !c.hidden && $<HTMLInputElement>('input', c).checked).map((c) => `- ${$('[data-linea-extra]', c).textContent}`);
+      comanda.value = `${inicio}\n\n${[...lineas, ...mas].join('\n')}`;
+      comanda.style.height = 'auto'; comanda.style.height = `${comanda.scrollHeight + 4}px`;
+    }
+    function servir(id: string, parecidos: string[] = []) {
+      actual = encargos.find((e) => e.dataset.encargo === id) ?? null;
+      if (!actual) return;
+      encargos.forEach((e) => { e.hidden = e !== actual; });
+      casillas.forEach((c) => {
+        const x = EXTRAS_DE[id].find((k) => k.replace('*', '') === c.dataset.extra);
+        c.hidden = !x; $<HTMLInputElement>('input', c).checked = !!x?.endsWith('*');
+      });
+      const web = $<HTMLAnchorElement>('[data-web]', actual), abrir = $<HTMLAnchorElement>('[data-abrir]');
+      abrir.href = web.href; $('[data-abrir-nombre]').textContent = web.textContent;
+      $('ul', otros).replaceChildren(...parecidos.map((p) => {
+        const li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.textContent = nombreDe(p);
+        b.addEventListener('click', () => servir(p, [id, ...parecidos.filter((q) => q !== p)].slice(0, 3)));
+        li.append(b); return li;
+      }));
+      otros.hidden = !parecidos.length;
+      nada.hidden = urgente.hidden = ejemplos.hidden = true; servicio.hidden = false;
+      escribir();
+      history.replaceState(null, '', `#${id}`); // solo el encargo: nunca lo que has escrito
+      $('[data-nombre]', actual).focus({ preventScroll: true });
+      servicio.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    async function pedir() {
+      pedido = caja.value.trim().replace(/\s+/g, ' ');
+      if (!pedido) { caja.focus(); return; }
+      const claves = await propias;
+      const avisar = (cual: HTMLElement) => { servicio.hidden = nada.hidden = urgente.hidden = true; cual.hidden = false; cual.scrollIntoView({ block: 'center' }); };
+      let otras: Record<string, string> = {};
+      let ids = buscar(pedido, claves);
+      if (esUrgente(pedido, claves)) return avisar(urgente);
+      // ¿Lo ha escrito en otro idioma? Se prueba con el inglés y el español
+      for (const c of ['en', 'es']) {
+        if (ids.length || c === idioma) continue;
+        otras = await bajar(c);
+        if (esUrgente(pedido, otras)) return avisar(urgente);
+        ids = buscar(pedido, otras);
+      }
+      ids = ids.filter((id) => EXTRAS_DE[id]);
+      if (!ids.length && pedido.split(' ').length > 2) ids = ['otra-cosa']; // no encaja en nada de la lista: texto que vale para todo
+      if (!ids.length) return avisar(nada);
+      servir(ids[0], ids.slice(1, 4));
+    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); pedir(); });
+    caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); pedir(); } });
+    $$('[data-ejemplo]').forEach((b) => b.addEventListener('click', () => { caja.value = b.textContent!; pedir(); }));
+    $$('[data-elige]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); pedido = caja.value.trim().replace(/\s+/g, ' '); servir(a.dataset.elige!); }));
+    casillas.forEach((c) => $('input', c).addEventListener('change', escribir));
+
+    const bCop = $<HTMLButtonElement>('[data-copiar]'), normal = bCop.textContent; let reloj: ReturnType<typeof setTimeout>;
+    async function copiar() {
+      let bien = true;
+      try { await navigator.clipboard.writeText(comanda.value); } catch { comanda.select(); bien = document.execCommand('copy'); }
+      bCop.textContent = bien ? bCop.dataset.ok! : bCop.dataset.error!;
+      clearTimeout(reloj); reloj = setTimeout(() => { bCop.textContent = normal; }, 3000);
+    }
+    bCop.addEventListener('click', copiar);
+    $$('[data-abre]').forEach((a) => a.addEventListener('click', () => { copiar(); })); // copia y deja que el enlace se abra
+
+    $('[data-sin-js]').hidden = true; form.hidden = false; ejemplos.hidden = false;
+    const deEnlace = () => { const id = decodeURIComponent(location.hash.slice(1)); if (EXTRAS_DE[id] && id !== actual?.dataset.encargo) servir(id); };
+    window.addEventListener('hashchange', deEnlace); deEnlace();
+  </script>
+  <script type="application/json" id="barra-extras" set:html={JSON.stringify(Object.fromEntries(lista.map((e) => [e.id, e.extras])))} />
+</Base>

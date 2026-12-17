@@ -14,6 +14,7 @@ const filas = tareas.map((t) => ({ t, r: resultadoDe(t.slug) }));
       <h1>¿Qué IA uso para…?</h1>
       <p class="intro">Elige lo que quieres hacer y te contamos qué IA va mejor. Los datos salen de rankings públicos y se revisan cada mañana.</p>
       {tablaGuia && <p data-idioma="completa">¿Lo quieres todo junto? Mira la tabla de <a class="enlace-fuerte" href={`/guias/${tablaGuia.slug}/`}>{tablaGuia.titulo}</a></p>}
+      <p data-idioma="completa"><a class="enlace-fuerte" href="/pregunta-en-la-barra/">Pregunta en la barra y llévate el texto hecho</a></p>
       <p data-idioma="completa"><a class="enlace-fuerte" href="/que-ia-te-pega/">¿Qué IA te pega? Haz el test</a></p>
       {hayUnMes && <p data-idioma="completa"><a class="enlace-fuerte" href="/quien-sube-y-quien-baja/">Quién sube y quién baja este mes</a></p>}
     </div>

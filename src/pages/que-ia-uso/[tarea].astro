@@ -10,6 +10,7 @@ import Relacionado from '../../components/Relacionado.astro';
 import Movimientos from '../../components/Movimientos.astro';
 import { deTarea } from '../../lib/relacionados';
 import { consejos } from '../../data/consejos';
+import { ENCARGOS } from '../../lib/barra.mjs';
 import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, puntoSaber, type Tarea, type Fuente } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -36,6 +37,7 @@ const fuera = fueraDeCarta(t, r?.ranking ?? []);
 const idx = tareas.findIndex((x) => x.slug === t.slug);
 const otras = Array.from({ length: Math.min(6, tareas.length - 1) }, (_, i) => tareas[(idx + 1 + i) % tareas.length]);
 const consejo = consejos[t.slug];
+const encargo = ENCARGOS.find((e) => e.tarea === t.slug);
 const origen = fuentes[0];
 const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
 ---
@@ -81,6 +83,7 @@ const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
           <div class="pidelo">
             <p class="pidelo-titulo">Pídeselo así</p>
             <blockquote>{consejo.pideloAsi}</blockquote>
+            {encargo && <p class="pidelo-barra" data-idioma="completa"><a class="enlace-fuerte" href={`/pregunta-en-la-barra/#${encargo.id}`}>Hazte el tuyo en la barra</a></p>}
           </div>
           <h3>Tres trucos</h3>
           <ul>{consejo.trucos.map((x) => <li>{x}</li>)}</ul>
@@ -148,5 +151,6 @@ const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
   .pidelo { margin: 1em 0; }
   .pidelo-titulo { font-weight: 700; margin-bottom: .3em; }
   .pidelo blockquote { margin: 0; padding: .8em 1em; border-left: 4px solid var(--ambar, #e0a040); background: rgba(255,255,255,.05); border-radius: 6px; font-style: italic; }
+  .pidelo-barra { margin: .8em 0 0; }
   .consejo-ojo { margin-top: .8em; }
 </style>

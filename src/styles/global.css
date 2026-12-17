@@ -537,3 +537,56 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
   [data-pregunta]:not([hidden]) .test-bocadillo{animation:test-habla .28s ease-out}
   @keyframes test-habla{from{transform:scale(.94) rotate(-1deg);opacity:.3}}
 }
+
+/* Pregunta en la barra (17 dic 2026) */
+.barra-ia{padding:26px 0 56px}
+.barra-ia [hidden]{display:none!important}
+.barra-pide{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;align-items:start}
+.barra-camarero{width:100%;height:auto;display:block}
+.barra-charla .intro{max-width:none;margin:0 0 16px;color:#D9C8B2;font-size:1.1rem}
+.barra-ia form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:stretch}
+.barra-ia form label{grid-column:1/-1;font-weight:700}
+.barra-ia textarea{width:100%;font:inherit;color:var(--barra);background:var(--crema);border:2px solid transparent;border-radius:14px;padding:12px 16px;resize:vertical}
+.barra-ia textarea::placeholder{color:#6E5F50;opacity:1}
+.barra-ia .boton{font:inherit;font-weight:700;cursor:pointer}
+.barra-ia form .boton{border:0;border-radius:14px;padding:0 28px;font-size:1.15rem;justify-content:center}
+.barra-ejemplos{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-top:14px}
+.barra-ejemplos p{margin:0;color:var(--gris)}
+.barra-ejemplos ul,.barra-otros,.barra-lista ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.barra-ejemplos button,.barra-otros button,.barra-lista a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid rgba(255,180,94,.35);background:var(--mesa);color:var(--crema);font:700 .95rem/1.25 var(--texto);text-align:start;cursor:pointer}
+.barra-ejemplos button:hover,.barra-otros button:hover,.barra-lista a:hover{border-color:var(--ambar);color:var(--ambar-claro)}
+.barra-aviso{margin:24px 0 0;padding:16px 22px;border-radius:14px;background:var(--crema);color:var(--barra);font-weight:700;font-size:1.15rem}
+.barra-servicio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px 44px;align-items:start;margin-top:36px;scroll-margin-top:16px}
+.barra-quien h2{margin:0 0 10px;font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.barra-quien h2:focus{outline:none}
+.barra-ia-nombre{margin:0 0 10px;line-height:1.1}
+.barra-hoy{display:block;color:#D9C8B2;margin-bottom:4px}
+.barra-ia-nombre a{font-size:clamp(2.4rem,5vw,3.4rem);color:var(--ambar);text-decoration:none}
+.barra-ojo{font-size:.95rem;color:#D9C8B2}
+.barra-otros-t{margin:20px 0 8px;font-weight:700}
+.comanda-ia{background:var(--crema);color:var(--barra);border-radius:6px;padding:22px clamp(16px,2.6vw,28px) 24px;box-shadow:0 24px 44px rgba(0,0,0,.5)}
+.comanda-ia h3{margin:0 0 4px;font-size:1.35rem}
+.comanda-nota{margin:0 0 12px;font-size:.95rem;color:#5A4A3B}
+.comanda-ia textarea{background:#FFFBF3;border-color:#CDBBA0;border-radius:8px;font-size:1rem;line-height:1.5;min-height:190px;max-height:70vh}
+.comanda-ia fieldset{border:0;margin:14px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.comanda-ia legend{padding:0;margin-bottom:4px;font-weight:700}
+.comanda-ia fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.comanda-ia input{width:20px;height:20px;margin:0;accent-color:var(--terracota)}
+.comanda-ia .botones{margin:0}
+.comanda-ia .boton{display:inline-block;box-shadow:none;padding:11px 22px;line-height:1.45;text-align:center}
+.comanda-ia .boton.secundario{border-color:var(--barra);color:var(--barra)}
+.comanda-ia .boton.secundario:hover{background:var(--barra);color:var(--crema)}
+.comanda-ia :focus-visible{outline-color:var(--terracota)}
+.barra-lista{margin-top:44px}
+.barra-lista h2{margin:0 0 14px;font-size:1.5rem}
+@media (max-width:760px){
+  .barra-ia{padding:14px 0 40px}
+  .barra-pide{grid-template-columns:minmax(0,1fr)}
+  .barra-camarero{width:112px;margin:0 0 -6px 8px}
+  .barra-charla .test-bocadillo{padding:14px 18px;margin-bottom:12px}
+  .barra-charla .intro{font-size:1rem;margin-bottom:12px}
+  .barra-ia form{grid-template-columns:minmax(0,1fr)}
+  .barra-ia form .boton{min-height:52px}
+  .barra-servicio{grid-template-columns:minmax(0,1fr);margin-top:26px}
+  .comanda-ia .boton{width:100%}
+}

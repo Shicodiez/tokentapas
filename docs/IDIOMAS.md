@@ -63,3 +63,4 @@ Si se sube una página nueva de golpe, sus versiones traducidas no salen (o sale
 Una línea en `src/idiomas/lista.json` y subirla. El Traductor pone las direcciones y los textos, y el idioma sale solo en la web cuando su portada está entera.
 - `codigo`: el de la dirección (`fr`). `html`: el de la página (`pt-BR`). `og`: `fr_FR`. `nombre`: en su idioma. `en_espanol`: para la IA. `notas`: tono y manías del idioma.
 - `"latino": false` si no usa nuestro alfabeto (direcciones en inglés e imagen de compartir general). `"dir": "rtl"` si se escribe de derecha a izquierda.
+- «Pregunta en la barra» busca palabras en lo que escribe la gente. Cada idioma lleva las suyas en `src/lib/barra/claves/<código>.json` (las escribe Claude; el formato está en `src/lib/barra-buscar.mjs`) y unas frases de prueba en `agentes/pruebas/datos/barra-frases.json`. Control: `node agentes/pruebas/barra.mjs`. Si faltan, la página prueba con el inglés y el español.
