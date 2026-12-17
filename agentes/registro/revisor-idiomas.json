@@ -1,724 +1,688 @@
 {
-  "fecha": "2026-12-17T20:13",
+  "fecha": "2026-12-17T20:18",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "1352 textos revisados y dados por buenos, 113 correcciones; quedan 0 sin sello.",
-  "segundos": 101,
+  "resumen": "341 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 43,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 3033,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 2,
-      "ejemplos": [
+      "por_revisar": 30,
+      "sellados": 30,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "<1>You spend all day up to your neck in contracts and reports:</1> compare the <2>reading PDFs and documents</2> row, since that’s where you’ll get the most out of it.",
-          "ahora": "<1>You spend all day up to your neck in contracts and reports:</1> compare the <2>reading PDFs and documents</2> row, since that’s where you have the most at stake.",
-          "motivo": "«te vas a jugar» mal traducido; se pierde el sentido de arriesgar"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDFs with charts: check the length",
+          "propuesta": "PDFs with charts: check the size",
+          "motivo": "«tamaño» no es «length»; se refiere al tamaño del archivo"
         },
         {
-          "antes": "<1>Deep search:</1> they have a mode that reads lots of websites and hands you a report. In both it's called Deep Research.",
-          "ahora": "<1>Thorough search:</1> they have a mode that reads lots of websites and hands you a report. In both it's called Deep Research.",
-          "motivo": "«Buscar a fondo» no es «Deep search»; el original dice búsqueda a fondo, no el nombre del modo"
+          "es": "<1>Proyectos:</1> un cajón para cada tema, con tus documentos y tus instrucciones. Se montan igual en las dos: <2>clase de proyectos</2>.",
+          "ahora": "<1>Projects:</1> a drawer for each topic, with your documents and your instructions. They're set up the same way in both: <2>the projects class</2>.",
+          "propuesta": "<1>Projects:</1> a drawer for each topic, with your documents and your instructions. They're set up the same way in both: <2>the projects guide</2>.",
+          "motivo": "«clase de proyectos» suena a traducción literal; es la lección o guía"
+        },
+        {
+          "es": "<1>Imágenes:</1> las dos las crean y retocan tus fotos. Aquí sí hay diferencia de nota: mira <2>crear imágenes</2> y <3>retocar fotos</3>.",
+          "ahora": "<1>Images:</1> both create them and retouch your photos. Here there is a difference in ranking: see <2>creating images</2> and <3>retouching photos</3>.",
+          "propuesta": "<1>Images:</1> both create them and retouch your photos. Here there is a difference in score: see <2>creating images</2> and <3>retouching photos</3>.",
+          "motivo": "«diferencia de nota» no es «ranking»; se pierde el dato"
+        },
+        {
+          "es": "<1>Encargos que se repiten:</1> les pides algo para cada lunes y lo hacen solas. Se explica en <2>la clase de agentes y tareas</2>.",
+          "ahora": "<1>Repeating jobs:</1> you ask for something every Monday and they do it on their own. It's explained in <2>the class on agents and tasks</2>.",
+          "propuesta": "<1>Repeating jobs:</1> you ask for something every Monday and they do it on their own. It's explained in <2>the lesson on agents and tasks</2>.",
+          "motivo": "«la clase de agentes y tareas» suena a traducción literal; es la lección"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 3033,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 5,
-      "ejemplos": [
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "ChatGPT e Gemini, cara a cara em {n1} tarefas com dados que se atualizam todo dia, e o que uma faz e a outra não. Escolhe em dois minutos.",
-          "ahora": "ChatGPT e Gemini, cara a cara em {n1} tarefas com dados que se atualizam todos os dias, e o que uma faz e a outra não. Escolha em dois minutos.",
-          "motivo": "«Escolhe» es trato de tú (tu), no de você; además «todo dia» es coloquial"
+          "es": "Pega la misma petición en las dos, sin cambiar una coma.",
+          "ahora": "Cole o mesmo pedido nas duas, sem mudar uma vírgula.",
+          "propuesta": "Cole a mesma solicitação nas duas, sem mudar uma vírgula.",
+          "motivo": "«pedido» en portugués es encargo; aquí es «solicitação»"
         },
         {
-          "antes": "<1>Projetos:</1> uma gaveta para cada assunto, com seus documentos e suas instruções. Se montam igual nas duas: <2>aula de projetos</2>.",
-          "ahora": "<1>Projetos:</1> uma gaveta para cada assunto, com seus documentos e suas instruções. Montam-se igual nas duas: <2>classe de projetos</2>.",
-          "motivo": "«Se montam» suena literal; además «aula de projetos» no es «clase de proyectos»"
+          "es": "Es el puesto en la lista mundial del modelo mejor votado de cada una, que no siempre es el que te abre la app. Datos públicos de LMArena (licencia CC BY {n1}) adaptados por TokenTapas. Datos del {d1}. <1>Fuentes y licencias</1>.",
+          "ahora": "É a posição na lista mundial do modelo mais votado de cada uma, que nem sempre é o que o app abre para você. Dados públicos do LMArena (licença CC BY {n1}) adaptados pelo TokenTapas. Dados de {d1}. <1>Fontes e licenças</1>.",
+          "propuesta": "É a posição na lista mundial do modelo mais votado de cada uma, que nem sempre é o que abre o app para você. Dados públicos do LMArena (licença CC BY {n1}) adaptados pelo TokenTapas. Dados de {d1}. <1>Fontes e licenças</1>.",
+          "motivo": "«el que te abre la app»: se pierde el sujeto y suena raro"
         },
         {
-          "antes": "<1>Programa:</1> olhe duas filas, <2>programar</2> e <3>criar um site ou um app</3>. São trabalhos diferentes e cada um tem sua lista.",
-          "ahora": "<1>Programas:</1> olhe duas filas, <2>programar</2> e <3>criar um site ou um app</3>. São trabalhos diferentes e cada um tem sua lista.",
-          "motivo": "«Programa» no es «Programas»; «duas filas» mal concordado"
+          "es": "Las dos tienen app para Mac y para Windows. Claude tiene además una para Linux, todavía en pruebas.",
+          "ahora": "As duas têm app para Mac e para Windows. O Claude tem também um para Linux, ainda em testes.",
+          "propuesta": "As duas têm app para Mac e para Windows. O Claude tem também uma para Linux, ainda em testes.",
+          "motivo": "«app» es femenino en portugués: «uma»"
         },
         {
-          "antes": "<1>As duas têm limites de uso.</1> Se você trabalha com arquivos grandes, vai notar antes. Elas avisam quando chega a hora.",
-          "ahora": "<1>As duas têm limites de uso.</1> Se você trabalha com arquivos grandes, vai notar antes. Elas avisam quando você chega ao limite.",
-          "motivo": "«quando chega a hora» no corresponde a «al llegar»"
+          "es": "En esto, tablas",
+          "ahora": "Aqui dá empate",
+          "propuesta": "Nisto, empate",
+          "motivo": "«En esto, tablas» no es «Aqui dá empate»; cambia el sentido"
         },
         {
-          "antes": "Me monta um cardápio de jantar para cinco dias com o que eu tenho na geladeira: [seus ingredientes]. Nada que leve mais de {n1} minutos. No final, a lista de compras com o que faltar.",
-          "ahora": "Monta pra mim um cardápio de jantar para cinco dias com o que eu tenho na geladeira: [seus ingredientes]. Nada que leve mais de {n1} minutos. No final, a lista de compras com o que faltar.",
-          "motivo": "«Me monta» y «Me explica» son usted; el resto del texto es de tú"
+          "es": "<1>Proyectos:</1> un cajón para cada tema, con tus documentos y tus instrucciones. Se montan igual en las dos: <2>clase de proyectos</2>.",
+          "ahora": "<1>Projetos:</1> uma gaveta para cada assunto, com seus documentos e suas instruções. São montados do mesmo jeito nas duas: <2>aula de projetos</2>.",
+          "propuesta": "<1>Projetos:</1> uma gaveta para cada assunto, com seus documentos e suas instruções. São montados do mesmo jeito nas duas: <2>lição de projetos</2>.",
+          "motivo": "«clase de proyectos» es «aula de projetos»; aquí es «lição»"
+        },
+        {
+          "es": "Depende de para qué la quieras, y la tabla de abajo te lo dice tarea por tarea. Si ya vives en Gmail, en el calendario de Google y en un móvil Android, o quieres hacer vídeos, Gemini te lo pone más fácil. Si buscas hablar con ella desde el ordenador o una app para Windows, mira ChatGPT. Para lo demás, quédate con la que vaya delante en lo que más haces.",
+          "ahora": "Depende do que você quer fazer, e a tabela abaixo diz tarefa por tarefa. Se você já vive no Gmail, na agenda do Google e num celular Android, ou quer fazer vídeos, o Gemini facilita mais. Se quer conversar com ela pelo computador ou procura um app para Windows, olhe o ChatGPT. Para o resto, fique com a que estiver na frente no que você mais faz.",
+          "propuesta": "Depende do que você quer fazer, e a tabela abaixo diz tarefa por tarefa. Se você já vive no Gmail, na agenda do Google e num celular Android, ou quer fazer vídeos, o Gemini deixa isso mais fácil. Se quer conversar com ela pelo computador ou procura um app para Windows, olhe o ChatGPT. Para o resto, fique com a que estiver na frente no que você mais faz.",
+          "motivo": "«o Gemini facilita mais» suena a traducción literal"
+        },
+        {
+          "es": "Empatan",
+          "ahora": "Empate",
+          "propuesta": "Empatam",
+          "motivo": "«Empatan» es «Empatam»"
+        },
+        {
+          "es": "ChatGPT tiene app para Mac y para Windows. La de Gemini es solo para Mac; en Windows se usa desde el navegador.",
+          "ahora": "O ChatGPT tem app para Mac e para Windows. O do Gemini é só para Mac; no Windows, você usa pelo navegador.",
+          "propuesta": "O ChatGPT tem app para Mac e para Windows. A do Gemini é só para Mac; no Windows, você usa pelo navegador.",
+          "motivo": "«O do Gemini» no concuerda con «app» (feminino)"
+        },
+        {
+          "es": "<1>Estudias:</1> mira las filas de <2>mates</2> y de <3>ciencia e historia</3>, y pídele que te pregunte la lección.",
+          "ahora": "<1>Você estuda:</1> olhe as linhas de <2>matemática</2> e de <3>ciência e história</3>, e peça para ela fazer perguntas sobre a matéria.",
+          "propuesta": "<1>Você estuda:</1> olhe as linhas de <2>matemática</2> e de <3>ciência e história</3>, e peça para ela te fazer perguntas sobre a matéria.",
+          "motivo": "«pídele que te pregunte la lección» no es «fazer perguntas sobre a matéria»"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 7,
-      "ejemplos": [
+      "por_revisar": 31,
+      "sellados": 31,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "<1>Images :</1> les deux les créent et retouchent tes photos. Là, il y a bien une différence de note : regarde <2>créer des images</2> et <3>retoucher des photos</3>.",
-          "ahora": "<1>Images :</1> les deux en créent et retouchent tes photos. Là, il y a bien une différence de note : regarde <2>créer des images</2> et <3>retoucher des photos</3>.",
-          "motivo": "«les deux les créent» es incorrecto; falta el verbo para las fotos"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF avec graphiques : regarde la longueur",
+          "propuesta": "PDF avec graphiques : regarde la taille",
+          "motivo": "«longueur» no es «tamaño»"
         },
         {
-          "antes": "<1>Tu fais des affiches et des photos pour un commerce :</1> ouvre la ligne images du tableau et reste sur celle qui mène.",
-          "ahora": "<1>Tu fais des affiches et des photos pour un commerce :</1> ouvre la ligne images du tableau et prends celle qui arrive en tête.",
-          "motivo": "«reste sur celle qui mène» no tiene sentido; el original dice quedarse con la que vaya delante"
+          "es": "En esto, tablas",
+          "ahora": "Là, match nul",
+          "propuesta": "Là, égalité",
+          "motivo": "«match nul» no es «tablas»"
         },
         {
-          "antes": "Ici, c’est seulement la position dans le classement mondial du modèle le mieux voté de chacune, qui n’est pas toujours celui qui t’ouvre l’appli. Données publiques de LMArena (licence CC BY {n1}) adaptées par TokenTapas.",
-          "ahora": "C’est seulement la position dans le classement mondial du modèle le mieux voté de chacune, qui n’est pas toujours celui qui t’ouvre l’appli. Données publiques de LMArena (licence CC BY {n1}) adaptées par TokenTapas. Donn",
-          "motivo": "«Ici, c’est seulement la position» no refleja el original y suena raro"
+          "es": "El marcador cuenta en cuántas tareas va delante cada una hoy. Se rehace solo cada mañana, así que puede cambiar de una semana a otra. Toca una tarea para ver la lista entera.",
+          "ahora": "Le score compte sur combien de tâches chacune mène aujourd’hui. Il se refait tout seul chaque matin, donc il peut changer d’une semaine à l’autre. Touche une tâche pour voir la liste complète.",
+          "propuesta": "Le score indique dans combien de tâches chacune est en tête aujourd’hui. Il se refait tout seul chaque matin, donc il peut changer d’une semaine à l’autre. Touche une tâche pour voir la liste complète.",
+          "motivo": "«compte sur combien de tâches chacune mène» es literal e incomprensible; el original dice en cuántas tareas va delante cada una."
         },
         {
-          "antes": "<1>Dans Gemini, une partie des chats est lue par des personnes</1> et ceux-là sont conservés jusqu’à {n1} ans, même si tu les supprimes. Ne raconte rien que tu ne veuilles pas voir lu par quelqu’un.",
-          "ahora": "<1>Dans Gemini, une partie des chats est lue par des personnes</1> et ces chats sont conservés jusqu’à {n1} ans, même si tu les supprimes. Ne raconte rien que tu ne veuilles pas que quelqu’un lise.",
-          "motivo": "«ceux-là» ambiguo; «voir lu» poco natural"
-        },
-        {
-          "antes": "Les deux savent faire. Le poste du jour est dans le tableau, sur la ligne « Créer des images », et la liste complète dans <1>Quelle IA utiliser pour créer des images ?</1>.",
-          "ahora": "Les deux savent faire. Le classement du jour est dans le tableau, sur la ligne «Créer des images», et la liste complète dans <1>Quelle IA utiliser pour créer des images ?</1>.",
-          "motivo": "espacio tras ««» y «poste» no es «puesto» de ranking"
-        },
-        {
-          "antes": "Ça dépend de ce que tu veux en faire, et le tableau ci-dessous te le dit tâche par tâche. Si tu vis déjà dans Gmail, dans l’agenda de Google et sur un mobile Android, ou si tu veux faire des vidéos, Gemini te facilite la",
-          "ahora": "Ça dépend de ce que tu veux en faire, et le tableau ci-dessous te le dit tâche par tâche. Si tu vis déjà dans Gmail, dans l’agenda de Google et sur un mobile Android, ou si tu veux faire des vidéos, Gemini te facilite la",
-          "motivo": "«reste sur celle qui mène» no es natural"
-        },
-        {
-          "antes": "Avec lequel je reste",
-          "ahora": "Lequel je choisis",
-          "motivo": "«Avec lequel je reste» no es natural; el original es una pregunta de elección"
+          "es": "<1>Un {o1} y un {o2} se parecen mucho.</1> Fíjate en las filas donde una va muy por detrás, que ahí sí se nota.",
+          "ahora": "<1>Une {o1} et une {o2} place, c’est presque pareil.</1> Regarde les lignes où l’une est très loin derrière, c’est là que ça se voit.",
+          "propuesta": "<1>Une {o1} et une {o2} place se ressemblent beaucoup.</1> Regarde les lignes où l’une est très loin derrière, c’est là que ça se voit.",
+          "motivo": "«Une {o1} et une {o2} place» no tiene sentido; el original habla de un puesto y otro."
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 12,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 9,
-      "ejemplos": [
+      "por_revisar": 30,
+      "sellados": 30,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Der Punktestand zeigt, bei wie vielen Aufgaben heute welche vorne liegt. Er wird jeden Morgen neu berechnet, kann also von Woche zu Woche anders aussehen. Tippe auf eine Aufgabe, um die ganze Liste zu sehen.",
-          "ahora": "Der Punktestand zeigt, bei wie vielen Aufgaben heute die eine oder die andere vorne liegt. Er wird jeden Morgen neu berechnet, kann also von Woche zu Woche anders aussehen. Tippe auf eine Aufgabe, um die ganze Liste zu s",
-          "motivo": "«welche» sin antecedente claro; el original dice «cada una»"
+          "es": "Escribe un mensaje para decirle a mi vecino que la música se oye por la noche. Educado, corto y sin sonar a comunidad de propietarios.",
+          "ahora": "Schreib meinem Nachbarn eine Nachricht, dass man die Musik nachts hört. Höflich, kurz und ohne nach Hausverwaltung zu klingen.",
+          "propuesta": "Schreib deinem Nachbarn eine Nachricht, dass man die Musik nachts hört. Höflich, kurz und ohne wie die Hausverwaltung zu klingen.",
+          "motivo": "«nach Hausverwaltung zu klingen» suena literal; además falta el artículo"
         },
         {
-          "antes": "Schau, bei welcher du weniger korrigieren müsstest. Die ist deine, egal was die Tabelle sagt.",
-          "ahora": "Schau, bei welcher du weniger korrigieren müsstest. Die ist deine, egal was das Ergebnis sagt.",
-          "motivo": "«Tabelle» no es «marcador» (resultado)"
+          "es": "<1>Un {o1} y un {o2} se parecen mucho.</1> Fíjate en las filas donde una va muy por detrás, que ahí sí se nota.",
+          "ahora": "<1>Platz {o1} und Platz {o2} liegen eng beieinander.</1> Achte auf die Zeilen, in denen eine weit hinterherhängt, da merkt man es.",
+          "propuesta": "<1>Ein {o1} und ein {o2} liegen eng beieinander.</1> Achte auf die Zeilen, in denen eine weit hinterherhängt, da merkt man es.",
+          "motivo": "«Platz {o1} und Platz {o2}» no concuerda con «liegen eng beieinander»; el original habla de dos puestos que se parecen"
         },
         {
-          "antes": "Mit wem bleibe ich",
-          "ahora": "Welche nehme ich",
-          "motivo": "«Mit wem» suena a persona; el original es «cuál» (herramienta)"
+          "es": "Es el puesto en la lista mundial del modelo mejor votado de cada una, que no siempre es el que te abre la app. Datos públicos de LMArena (licencia CC BY {n1}) adaptados por TokenTapas. Datos del {d1}. <1>Fuentes y licencias</1>.",
+          "ahora": "Das ist der Platz des am besten bewerteten Modells jeder KI in der weltweiten Liste. Es ist nicht immer das, das dir die App öffnet. Öffentliche Daten von LMArena (Lizenz CC BY {n1}), angepasst von TokenTapas. Daten vom {d1}. <1>Quellen und Lizenzen</1>.",
+          "propuesta": "Das ist der Platz des am besten bewerteten Modells jeder KI in der weltweiten Liste. Es ist nicht immer das Modell, das dir die App öffnet. Öffentliche Daten von LMArena (Lizenz CC BY {n1}), angepasst von TokenTapas. Daten vom {d1}. <1>Quellen und Lizenzen</1>.",
+          "motivo": "«das, das» suena torpe; falta concordancia con «Modell»"
         },
         {
-          "antes": "<1>Beide haben Nutzungslimits.</1> Wenn du mit großen Dateien arbeitest, merkst du sie früher. Sie sagen dir Bescheid, wenn du sie erreichst.",
-          "ahora": "<1>Beide haben Nutzungslimits.</1> Wenn du mit großen Dateien arbeitest, merkst du sie früher. Sie sagen dir Bescheid, sobald du sie erreichst.",
-          "motivo": "«wenn du sie erreichst» no es natural; el original dice «al llegar»"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF mit Grafiken: achte auf die Länge",
+          "propuesta": "PDF mit Grafiken: achte auf die Größe",
+          "motivo": "«tamaño» es tamaño, no Länge"
         },
         {
-          "antes": "<1>Bei Gemini lesen Menschen einen Teil der Chats</1>, und die werden bis zu {n1} Jahre gespeichert, auch wenn du sie löschst. Erzähl nichts, was niemand lesen soll.",
-          "ahora": "<1>Bei Gemini lesen Menschen einen Teil der Chats</1>, und die werden bis zu {n1} Jahre gespeichert, auch wenn du sie löschst. Erzähl nichts, was du nicht willst, dass es jemand liest.",
-          "motivo": "«niemand lesen soll» cambia el sentido: el original dice «que no quieras que lea nadie»"
+          "es": "<1>Vídeos:</1> ninguna de las dos genera hoy vídeos como los de una cámara a partir de una frase. Si los necesitas, abre <2>¿Qué IA uso para crear vídeos?</2>.",
+          "ahora": "<1>Videos:</1> Keine der beiden macht heute aus einem Satz Videos wie mit der Kamera gefilmt. Wenn du welche brauchst, öffne <2>Welche KI nehme ich zum Erstellen von Videos?</2>.",
+          "propuesta": "<1>Videos:</1> Keine der beiden erzeugt heute aus einem Satz Videos wie eine Kamera. Wenn du welche brauchst, öffne <2>Welche KI nehme ich zum Erstellen von Videos?</2>.",
+          "motivo": "«wie mit der Kamera gefilmt» ist unklar und weicht ab"
         },
         {
-          "antes": "ChatGPT und Claude im direkten Vergleich bei {n1} Aufgaben mit Daten, die täglich aktualisiert werden. Wer macht Bilder, wer liest deine PDFs besser und mit wem bleibst du.",
-          "ahora": "ChatGPT und Claude im direkten Vergleich bei {n1} Aufgaben mit Daten, die täglich aktualisiert werden. Wer macht Bilder, wer liest deine PDFs besser und für wen du dich entscheiden solltest.",
-          "motivo": "«mit wem bleibst du» es literal e incompleto; falta el sentido de «con cuál quedarte»"
-        },
-        {
-          "antes": "Diese Plätze kommen aus öffentlichen Stimmen und werden jeden Morgen von selbst aktualisiert. Wir wählen sie nicht aus. Wir sagen das, weil diese Seite mit Hilfe von Claude geschrieben wurde, das eine der beiden ist, die",
-          "ahora": "Diese Plätze kommen aus öffentlichen Stimmen und werden jeden Morgen von selbst aktualisiert. Wir wählen sie nicht aus. Wir sagen das, weil diese Seite mit Hilfe von Claude geschrieben wurde, eines der beiden Modelle, di",
-          "motivo": "«das eine der beiden ist» suena raro; mejor «eines der beiden»"
-        },
-        {
-          "antes": "Claude erlaubt bis zu {n1} Dateien pro Chat. Bei PDFs mit bis zu {n2} Seiten schaut es auch auf Fotos und Grafiken; wenn sie länger sind, nur auf den Text.",
-          "ahora": "Claude erlaubt bis zu {n1} Dateien pro Chat. Bei PDFs mit bis zu {n2} Seiten berücksichtigt es auch Fotos und Grafiken; wenn sie länger sind, nur den Text.",
-          "motivo": "«schaut es auch auf» es literal; en alemán se dice «berücksichtigt»"
-        },
-        {
-          "antes": "Claude hat die Artefakte: Du bittest um eine kleine Website, ein Dokument oder einen Rechner, und er erscheint neben dem Chat, bereit zum Anfassen und Teilen.",
-          "ahora": "Claude hat die Artefakte: Du bittest um eine kleine Website, ein Dokument oder einen Rechner, und es erscheint neben dem Chat, bereit zum Anfassen und Teilen.",
-          "motivo": "«er erscheint» no concuerda con «Website/Dokument/Rechner»; mejor «es erscheint»"
+          "es": "El marcador cuenta en cuántas tareas va delante cada una hoy. Se rehace solo cada mañana, así que puede cambiar de una semana a otra. Toca una tarea para ver la lista entera.",
+          "ahora": "Der Punktestand zählt, bei wie vielen Aufgaben heute welche vorn liegt. Er wird jeden Morgen neu berechnet, kann also von Woche zu Woche anders aussehen. Tippe auf eine Aufgabe, um die ganze Liste zu sehen.",
+          "propuesta": "Der Punktestand zählt, bei wie vielen Aufgaben heute welche KI vorn liegt. Er wird jeden Morgen neu berechnet, kann also von Woche zu Woche anders aussehen. Tippe auf eine Aufgabe, um die ganze Liste zu sehen.",
+          "motivo": "«welche vorn liegt» bezieht sich auf «Aufgaben», falsch"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 11,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 10,
-      "ejemplos": [
+      "por_revisar": 40,
+      "sellados": 40,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "<1>Fai cartelli e foto per un'attività:</1> apri la riga delle immagini della tabella e resta con quella che va in vantaggio.",
-          "ahora": "<1>Fai cartelli e foto per un'attività:</1> apri la riga delle immagini della tabella e scegli quella che viene prima.",
-          "motivo": "«resta con quella che va in vantaggio» no se entiende; el original dice «quédate con la que vaya delante» (la primera de la fila)"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF con grafici: guarda la lunghezza",
+          "propuesta": "PDF con grafici: guarda la dimensione",
+          "motivo": "«tamaño» es tamaño, no longitud"
         },
         {
-          "antes": "Gli descrivi una scena e la disegna, oppure gli carichi una foto e la ritocca. Claude non fa foto né illustrazioni; il suo sono diagrammi e grafici dentro la chat.",
-          "ahora": "Gli descrivi una scena e la disegna, oppure gli carichi una foto e la ritocca. Claude non fa foto né illustrazioni; quello che fa sono diagrammi e grafici dentro la chat.",
-          "motivo": "«il suo sono» no concuerda; además «lo suyo» = lo que hace"
+          "es": "En esto, tablas",
+          "ahora": "Qui è pareggio",
+          "propuesta": "Qui è parità",
+          "motivo": "«tablas» es empate, no pareggio"
         },
         {
-          "antes": "In questo, tabella",
-          "ahora": "In questo, tabelle",
-          "motivo": "«tablas» en plural"
+          "es": "<1>Proyectos:</1> un cajón para cada tema, con tus documentos y tus instrucciones. Se montan igual en las dos: <2>clase de proyectos</2>.",
+          "ahora": "<1>Progetti:</1> un cassetto per ogni tema, con i tuoi documenti e le tue istruzioni. Si creano allo stesso modo in entrambe: <2>la lezione sui progetti</2>.",
+          "propuesta": "<1>Progetti:</1> un cassetto per ogni tema, con i tuoi documenti e le tue istruzioni. Si creano allo stesso modo in entrambe: <2>lezione sui progetti</2>.",
+          "motivo": "«clase de proyectos» es la lección, no «la lezione»"
         },
         {
-          "antes": "Di chi sono?",
-          "ahora": "Di chi è ciascuna?",
-          "motivo": "omite «cada una»"
+          "es": "Depende de para qué la quieras, y la tabla de abajo te lo dice tarea por tarea. Si ya vives en Gmail, en el calendario de Google y en un móvil Android, o quieres hacer vídeos, Gemini te lo pone más fácil. Si buscas hablar con ella desde el ordenador o una app para Windows, mira ChatGPT. Para lo demás, quédate con la que vaya delante en lo que más haces.",
+          "ahora": "Dipende da cosa ci devi fare, e la tabella qui sotto te lo dice attività per attività. Se vivi già in Gmail, nel calendario di Google e su un telefono Android, o vuoi fare video, con Gemini è tutto più facile. Se vuoi parlarci dal computer o cerchi un'app per Windows, guarda ChatGPT. Per il resto, scegli quella in vantaggio in quello che fai di più.",
+          "propuesta": "Dipende da cosa ci vuoi fare, e la tabella qui sotto te lo dice attività per attività. Se vivi già in Gmail, nel calendario di Google e su un telefono Android, o vuoi fare video, con Gemini è tutto più facile. Se vuoi parlarci dal computer o cerchi un'app per Windows, guarda ChatGPT. Per il resto, scegli quella in vantaggio in quello che fai di più.",
+          "motivo": "«ci devi fare» suena raro; el original dice «para qué la quieras»"
         },
         {
-          "antes": "Con quale resto",
-          "ahora": "Quale scelgo",
-          "motivo": "«Con quale resto» no significa elegir una"
+          "es": "El marcador cuenta en cuántas tareas va delante cada una hoy. Se rehace solo cada mañana, así que puede cambiar de una semana a otra. Toca una tarea para ver la lista entera.",
+          "ahora": "Il punteggio conta in quante attività è in vantaggio ciascuna oggi. Si rifà da solo ogni mattina, quindi può cambiare da una settimana all'altra. Tocca un'attività per vedere la lista intera.",
+          "propuesta": "Il punteggio conta in quante attività è in vantaggio ognuna oggi. Si rifà da solo ogni mattina, quindi può cambiare da una settimana all'altra. Tocca un'attività per vedere la lista intera.",
+          "motivo": "«in quante attività» no concuerda; «ciascuna» suena forzado"
         },
         {
-          "antes": "<1>Guarda l'impostazione della privacy il primo giorno.</1> In ChatGPT: Settings → Data Controls → “Improve the model for everyone”. In Claude: Settings → Privacy. Con l'impostazione disattivata, le nuove chat non vengon",
-          "ahora": "<1>Controlla l'impostazione della privacy il primo giorno.</1> In ChatGPT: Settings → Data Controls → “Improve the model for everyone”. In Claude: Settings → Privacy. Con l'impostazione disattivata, le nuove chat non ven",
-          "motivo": "«Guarda l'impostazione» es literal"
+          "es": "<1>Imágenes:</1> las dos las crean y retocan tus fotos. Aquí sí hay diferencia de nota: mira <2>crear imágenes</2> y <3>retocar fotos</3>.",
+          "ahora": "<1>Immagini:</1> tutte e due le creano e ritoccano le tue foto. Qui sì che c'è differenza di voto: guarda <2>creare immagini</2> e <3>ritoccare foto</3>.",
+          "propuesta": "<1>Immagini:</1> entrambe creano e ritoccano le tue foto. Qui sì che c'è differenza di voto: guarda <2>creare immagini</2> e <3>ritoccare foto</3>.",
+          "motivo": "«tutte e due le creano e ritoccano le tue foto» es ambiguo y suena a calco"
         },
         {
-          "antes": "<1>Per qualcosa di delicato, usa una chat che non resta.</1> ChatGPT ha le chat temporanee e Claude le chat in incognito.",
-          "ahora": "<1>Per qualcosa di delicato, usa una chat che non venga salvata.</1> ChatGPT ha le chat temporanee e Claude le chat in incognito.",
-          "motivo": "«una chat che non resta» es literal"
+          "es": "<1>Encargos que se repiten:</1> les pides algo para cada lunes y lo hacen solas. Se explica en <2>la clase de agentes y tareas</2>.",
+          "ahora": "<1>Incarichi che si ripetono:</1> chiedi qualcosa per ogni lunedì e lo fanno da sole. Si spiega ne <2>la lezione su agenti e attività</2>.",
+          "propuesta": "<1>Incarichi che si ripetono:</1> chiedi qualcosa per ogni lunedì e lo fanno da sole. Si spiega nella <2>lezione su agenti e attività</2>.",
+          "motivo": "«ne la lezione» no existe; debe ser «nella»"
         },
         {
-          "antes": "<1>Tutte e due hanno limiti di utilizzo.</1> Se lavori con file grandi, li noterai prima. Ti avvisano quando ci arrivi.",
-          "ahora": "<1>Tutte e due hanno limiti di utilizzo.</1> Se lavori con file grandi, li noterai prima. Ti avvisano quando li raggiungi.",
-          "motivo": "«li noterai prima» y «quando ci arrivi» poco naturales"
+          "es": "<1>Haces carteles y fotos para un negocio:</1> abre la fila de imágenes de la tabla y quédate con la que vaya delante.",
+          "ahora": "<1>Fai locandine e foto per un'attività:</1> apri la riga delle immagini della tabella e scegli quella in vantaggio.",
+          "propuesta": "<1>Fai locandine e foto per un negozio:</1> apri la riga delle immagini della tabella e scegli quella in vantaggio.",
+          "motivo": "«attività» para un negocio es ambiguo; el original dice «negocio»"
         },
         {
-          "antes": "<1>Tutte e due possono imparare dalle tue chat.</1> In ChatGPT si disattiva in Settings → Data Controls, in “Improve the model for everyone”. In Gemini si gestisce dalla cronologia.",
-          "ahora": "<1>Tutte e due possono imparare dalle tue chat.</1> In ChatGPT si disattiva in Impostazioni → Controlli dei dati, in “Improve the model for everyone”. In Gemini si gestisce dalla cronologia.",
-          "motivo": "«Settings → Data Controls» está en inglés; el original también, pero en italiano se traduce la interfaz"
+          "es": "<1>Solo quieres que te ayude con cosas sueltas:</1> cualquiera de las dos te vale. Elige la que ya tengas instalada.",
+          "ahora": "<1>Vuoi solo una mano con cose sparse:</1> va bene una qualsiasi delle due. Scegli quella che hai già installata.",
+          "propuesta": "<1>Vuoi solo una mano con cose qua e là:</1> va bene una qualsiasi delle due. Scegli quella che hai già installata.",
+          "motivo": "«cose sparse» no es natural; el original dice «cosas sueltas»"
         },
         {
-          "antes": "<1>Un {o1} e un {o2} si assomigliano molto.</1> Guarda le righe dove una va molto indietro, che lì si nota.",
-          "ahora": "<1>Un {o1} e un {o2} si assomigliano molto.</1> Guarda le righe dove una va molto indietro: lì sì che si nota.",
-          "motivo": "«che lì si nota» es literal; falta el «sí»"
+          "es": "Mira cuál tendrías que corregir menos. Esa es la tuya, diga lo que diga el marcador.",
+          "ahora": "Guarda quale dovresti correggere di meno. Quella è la tua, qualunque cosa dica il punteggio.",
+          "propuesta": "Vedi quale dovresti correggere meno. Quella è la tua, qualunque cosa dica il punteggio.",
+          "motivo": "«Guarda quale dovresti correggere di meno» suena a calco"
+        },
+        {
+          "es": "<1>Las dos pueden aprender de tus chats.</1> En ChatGPT se apaga en Settings → Data Controls, en «Improve the model for everyone». En Gemini se controla desde su historial.",
+          "ahora": "<1>Tutte e due possono imparare dalle tue chat.</1> In ChatGPT si disattiva in Settings → Data Controls, in “Improve the model for everyone”. In Gemini si gestisce dalla cronologia.",
+          "propuesta": "<1>Tutte e due possono imparare dalle tue chat.</1> In ChatGPT si spegne in Settings → Data Controls, in “Improve the model for everyone”. In Gemini si controlla dalla cronologia.",
+          "motivo": "«si disattiva» y «si gestisce» no concuerdan con el original (se apaga / se controla)"
+        },
+        {
+          "es": "<1>En Gemini, una parte de los chats la leen personas</1> y esos se guardan hasta {n1} años, aunque los borres. No le cuentes nada que no quieras que lea nadie.",
+          "ahora": "<1>In Gemini, una parte delle chat la leggono delle persone</1> e quelle si conservano fino a {n1} anni, anche se le cancelli. Non raccontare niente che non vorresti far leggere a qualcuno.",
+          "propuesta": "<1>In Gemini, una parte delle chat la leggono delle persone</1> e quelle si conservano fino a {n1} anni, anche se le cancelli. Non raccontare niente che non vorresti far leggere a nessuno.",
+          "motivo": "«fino a {n1} anni» correcto, pero «non vorresti far leggere a qualcuno» cambia el matiz"
+        },
+        {
+          "es": "Sí, y mucha gente lo hace: una para el día a día y la otra para lo que esa hace peor. No hay que elegir para siempre.",
+          "ahora": "Sì, e molta gente lo fa: una per tutti i giorni e l'altra per quello che la prima fa peggio. Non bisogna scegliere per sempre.",
+          "propuesta": "Sì, e molta gente lo fa: una per tutti i giorni e l'altra per quello che quella fa peggio. Non bisogna scegliere per sempre.",
+          "motivo": "«la prima» añade un dato que el original no dice"
+        },
+        {
+          "es": "Cambia según el tema y según la semana. Para datos que importen, pídele que busque en internet y que te ponga los enlaces, sea la que sea.",
+          "ahora": "Cambia a seconda del tema e della settimana. Per i dati che contano, chiedile di cercare su internet e di metterti i link, qualunque sia.",
+          "propuesta": "Cambia a seconda del tema e della settimana. Per i dati che contano, chiedile di cercare su internet e di metterti i link, qualunque sia quella che usi.",
+          "motivo": "«qualunque sia» queda suelto; el original dice «sea la que sea»"
+        },
+        {
+          "es": "¿Dudas entre dos? <1>ChatGPT o Claude: ¿cuál es mejor?</1>",
+          "ahora": "Indecisione tra due? <1>ChatGPT o Claude: qual è meglio?</1>",
+          "propuesta": "Sei indeciso tra due? <1>ChatGPT o Claude: qual è meglio?</1>",
+          "motivo": "«Indecisione tra due?» no es una pregunta natural en italiano"
+        },
+        {
+          "es": "¿Dudas entre dos? <1>ChatGPT o Gemini: ¿cuál es mejor?</1>",
+          "ahora": "Indecisione tra due? <1>ChatGPT o Gemini: qual è meglio?</1>",
+          "propuesta": "Sei indeciso tra due? <1>ChatGPT o Gemini: qual è meglio?</1>",
+          "motivo": "«Indecisione tra due?» no es una pregunta natural en italiano"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 16,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 12,
-      "ejemplos": [
+      "por_revisar": 20,
+      "sellados": 20,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Bisa, dan banyak orang melakukannya: satu untuk sehari-hari, yang lain untuk hal yang lebih lemah di AI pertama. Tidak perlu memilih selamanya.",
-          "ahora": "Bisa, dan banyak orang melakukannya: satu untuk sehari-hari, yang lain untuk hal yang lebih lemah di AI itu. Tidak perlu memilih selamanya.",
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF dengan grafik: lihat panjangnya",
+          "propuesta": "PDF dengan grafik: lihat ukurannya",
+          "motivo": "«tamaño» es tamaño, no longitud"
+        },
+        {
+          "es": "En esto, tablas",
+          "ahora": "Di sini hasilnya seri",
+          "propuesta": "Di sini hasilnya imbang",
+          "motivo": "«tablas» significa empate, no «seri»"
+        },
+        {
+          "es": "Hazme una calculadora sencilla para repartir la cuenta de una cena entre varios, con propina. Que se vea bien en el móvil.",
+          "ahora": "Buatkan kalkulator sederhana untuk membagi tagihan makan malam di antara beberapa orang, termasuk tip. Pastikan tampil bagus di ponsel.",
+          "propuesta": "Buat kalkulator sederhana untuk membagi tagihan makan malam di antara beberapa orang, termasuk tip. Pastikan tampil bagus di ponsel.",
+          "motivo": "«Buatkan» es forma de chat; usar «Buat»"
+        },
+        {
+          "es": "Depende de para qué la quieras, y la tabla de abajo te lo dice tarea por tarea. Si ya vives en Gmail, en el calendario de Google y en un móvil Android, o quieres hacer vídeos, Gemini te lo pone más fácil. Si buscas hablar con ella desde el ordenador o una app para Windows, mira ChatGPT. Para lo demás, quédate con la que vaya delante en lo que más haces.",
+          "ahora": "Tergantung untuk apa kamu memakainya, dan tabel di bawah menjelaskannya tugas demi tugas. Kalau hidupmu sudah di Gmail, kalender Google, dan ponsel Android, atau ingin membuat video, Gemini lebih memudahkanmu. Kalau kamu ingin berbicara dengannya dari komputer atau mencari aplikasi untuk Windows, lihat ChatGPT. Untuk sisanya, pilih yang unggul di hal yang paling sering kamu lakukan.",
+          "propuesta": "Tergantung untuk apa kamu memakainya, dan tabel di bawah menjelaskannya tugas demi tugas. Kalau hidupmu sudah di Gmail, kalender Google, dan ponsel Android, atau ingin membuat video, Gemini lebih memudahkanmu. Kalau kamu ingin berbicara dengannya dari komputer atau sebuah aplikasi untuk Windows, lihat ChatGPT. Untuk sisanya, pilih yang unggul di hal yang paling sering kamu lakukan.",
+          "motivo": "«mencari aplikasi» añade «mencari»; el original dice «una app»"
+        },
+        {
+          "es": "<1>Tienes un Android y todo en Google:</1> empieza por Gemini. Ya está en casa.",
+          "ahora": "<1>Kamu punya Android dan semuanya di Google:</1> mulai dari Gemini. Di situ memang rumahnya.",
+          "propuesta": "<1>Kamu punya Android dan semuanya di Google:</1> mulai dari Gemini. Sudah ada di rumah.",
+          "motivo": "«Di situ memang rumahnya» no corresponde a «Ya está en casa»"
+        },
+        {
+          "es": "Sí, y mucha gente lo hace: una para el día a día y la otra para lo que esa hace peor. No hay que elegir para siempre.",
+          "ahora": "Bisa, dan banyak orang melakukannya: satu untuk sehari-hari, yang lain untuk hal yang kurang dikuasai AI pertama. Tidak perlu memilih selamanya.",
+          "propuesta": "Bisa, dan banyak orang melakukannya: satu untuk sehari-hari, yang lain untuk hal yang kurang dikuasai yang pertama. Tidak perlu memilih selamanya.",
           "motivo": "«AI pertama» añade un dato que no está en el original"
-        },
-        {
-          "antes": "Berubah tergantung topik dan minggunya. Untuk data yang penting, minta AI itu mencari di internet dan menyertakan tautannya, apa pun pilihannya.",
-          "ahora": "Berubah tergantung topik dan minggunya. Untuk data yang penting, minta AI itu mencari di internet dan menyertakan tautannya, AI mana pun yang kamu pakai.",
-          "motivo": "«apa pun pilihannya» no corresponde a «sea la que sea»"
-        },
-        {
-          "antes": "Bingung pilih dua? <1>ChatGPT atau Claude: mana yang lebih bagus?</1>",
-          "ahora": "Bingung memilih di antara keduanya? <1>ChatGPT atau Claude: mana yang lebih bagus?</1>",
-          "motivo": "«Bingung pilih dua?» suena a traducción literal"
-        },
-        {
-          "antes": "Bingung pilih dua? <1>ChatGPT atau Gemini: mana yang lebih bagus?</1>",
-          "ahora": "Bingung memilih di antara keduanya? <1>ChatGPT atau Gemini: mana yang lebih bagus?</1>",
-          "motivo": "«Bingung pilih dua?» suena a traducción literal"
-        },
-        {
-          "antes": "Bedanya yang paling besar cuma satu: ChatGPT bisa membuat foto dan ilustrasi, Claude tidak. Kalau kamu bikin poster, logo, atau retouch, jawabannya sudah jelas. Untuk menulis, belajar, ngoding, atau membaca dokumen panja",
-          "ahora": "Bedanya yang paling besar cuma satu: ChatGPT bisa membuat foto dan ilustrasi, Claude tidak. Kalau kamu membuat poster, logo, atau menyunting foto, jawabannya sudah jelas. Untuk menulis, belajar, memprogram, atau membaca ",
-          "motivo": "«retouch» y «ngoding» en inglés/chat"
-        },
-        {
-          "antes": "Kamu jelaskan sebuah adegan dan dia menggambarnya, atau kamu unggah foto dan dia meretouch-nya. Claude tidak membuat foto atau ilustrasi; bidangnya diagram dan grafik di dalam chat.",
-          "ahora": "Kamu jelaskan sebuah adegan dan dia menggambarnya, atau kamu unggah foto dan dia menyuntingnya. Claude tidak membuat foto atau ilustrasi; bidangnya diagram dan grafik di dalam chat.",
-          "motivo": "«meretouch-nya» no es indonesio"
-        },
-        {
-          "antes": "<1>Gambar:</1> keduanya membuat dan menyunting fotomu. Di sini memang ada beda nilai: lihat <2>membuat gambar</2> dan <3>menyunting foto</3>.",
-          "ahora": "<1>Gambar:</1> keduanya membuat dan menyunting fotomu. Di sini memang ada perbedaan nilai: lihat <2>membuat gambar</2> dan <3>menyunting foto</3>.",
-          "motivo": "«beda nilai» es literal; mejor «perbedaan nilai»"
-        },
-        {
-          "antes": "<1>Kamu membuat poster dan foto untuk usaha:</1> buka baris gambar di tabel dan pilih yang unggul.",
-          "ahora": "<1>Kamu membuat poster dan foto untuk usaha:</1> buka baris gambar di tabel dan pilih yang paling depan.",
-          "motivo": "«yang unggul» no refleja «la que vaya delante»"
-        },
-        {
-          "antes": "<1>Kamu belajar:</1> lihat baris <2>matematika</2> dan <3>sains serta sejarah</3>, lalu minta AI itu mengujimu pelajaran tersebut.",
-          "ahora": "<1>Kamu belajar:</1> lihat baris <2>matematika</2> dan <3>sains serta sejarah</3>, lalu minta ia mengujimu pelajaran tersebut.",
-          "motivo": "Añade «AI itu», que no está en el original"
-        },
-        {
-          "antes": "Paling mudah, minta ringkasan hal penting dari yang pertama lalu tempel ke yang kedua. Dengan begitu kamu mulai tanpa dari nol.",
-          "ahora": "Paling mudah, minta ringkasan hal penting dari yang pertama lalu tempel ke yang kedua. Dengan begitu kamu mulai tanpa harus dari awal.",
-          "motivo": "«tanpa dari nol» suena literal"
-        },
-        {
-          "antes": "ChatGPT dan Gemini, adu langsung dalam {n1} tugas dengan data yang diperbarui setiap hari, plus apa yang bisa dilakukan yang satu dan tidak bisa dilakukan yang lain. Pilih dalam dua menit.",
-          "ahora": "ChatGPT dan Gemini, berhadapan langsung dalam {n1} tugas dengan data yang diperbarui setiap hari, dan apa yang bisa dilakukan yang satu dan tidak bisa dilakukan yang lain. Pilih dalam dua menit.",
-          "motivo": "«adu langsung» y «plus» poco naturales"
-        },
-        {
-          "antes": "Tergantung untuk apa kamu memakainya, dan tabel di bawah menjelaskannya tugas demi tugas. Kalau kamu sudah hidup di Gmail, kalender Google, dan ponsel Android, atau ingin membuat video, Gemini lebih memudahkan. Kalau kam",
-          "ahora": "Tergantung untuk apa kamu memakainya, dan tabel di bawah menjelaskannya tugas demi tugas. Kalau kamu sudah hidup di Gmail, kalender Google, dan ponsel Android, atau ingin membuat video, Gemini membuatnya lebih mudah. Kal",
-          "motivo": "«lebih memudahkan» y «mencari teman bicara» cambian el sentido"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 11,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 15,
-      "ejemplos": [
+      "por_revisar": 38,
+      "sellados": 38,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Skorboard",
-          "ahora": "Skor tablosu",
-          "motivo": "«Skorboard» es anglicismo; en turco se dice «Skor tablosu»"
+          "es": "Tus cosas de Google: Gemini",
+          "ahora": "Google’daki işlerin: Gemini",
+          "propuesta": "Google’daki senin şeylerin: Gemini",
+          "motivo": "«Google’daki işlerin» no significa «tus cosas de Google»"
         },
         {
-          "antes": "Burada yalnızca her birinin dünya listesindeki en çok oy alan modelinin sırası var; bu her zaman uygulamayı açtığında karşına çıkan model olmayabilir. LMArena'nın (CC BY {n1} lisansı) herkese açık verileri, TokenTapas ta",
-          "ahora": "Burada yalnızca her birinin dünya listesindeki en çok oy alan modelinin sırası var; bu her zaman uygulamayı açtığında karşına çıkan model olmayabilir. LMArena'nın (CC BY {n1} lisansı) herkese açık verileri, TokenTapas ta",
-          "motivo": "«Datos del {d1}» se traduce como «Veriler: {d1}», que cambia el sentido"
+          "es": "<1>Un {o1} y un {o2} se parecen mucho.</1> Fíjate en las filas donde una va muy por detrás, que ahí sí se nota.",
+          "ahora": "<1>{o1} ile {o2} sıra birbirine çok yakındır.</1> Birinin çok geride kaldığı satırlara bak, asıl fark orada belli olur.",
+          "propuesta": "<1>{o1} ile {o2} birbirine çok benzer.</1> Birinin çok geride kaldığı satırlara bak, asıl fark orada belli olur.",
+          "motivo": "«sıra birbirine çok yakındır» no dice «se parecen mucho»"
         },
         {
-          "antes": "Claude yardım: görsel oluşturuyor mu?",
-          "ahora": "Claude yardımı: görsel oluşturuyor mu?",
-          "motivo": "«Claude yardım» suena a «ayuda de Claude»; falta «de»"
+          "es": "Las dos saben. El puesto de hoy está en la tabla, en la fila «Crear imágenes», y la lista completa en <1>¿Qué IA uso para crear imágenes?</1>.",
+          "ahora": "İkisi de yapabiliyor. Bugünkü sıra tabloda, “Görsel oluştur” satırında; tam liste ise <1>Görsel oluşturmak için hangi yapay zekâyı kullanayım?</1> sayfasında.",
+          "propuesta": "İkisi de biliyor. Bugünkü sıra tabloda, “Görsel oluştur” satırında; tam liste ise <1>Görsel oluşturmak için hangi yapay zekâyı kullanayım?</1> sayfasında.",
+          "motivo": "«yapabiliyor» no traduce «saben»"
         },
         {
-          "antes": "Claude yardım: dosya yükleme",
-          "ahora": "Claude yardımı: dosya yükleme",
-          "motivo": "«Claude yardım» suena a «ayuda de Claude»; falta «de»"
+          "es": "La diferencia grande es una: ChatGPT crea fotos e ilustraciones y Claude no. Si haces carteles, logos o retoques, ya tienes respuesta. Para escribir, estudiar, programar o leer documentos largos depende de la tarea, y la tabla de abajo te dice cuál va delante hoy en cada cosa.",
+          "ahora": "Aradaki büyük fark şu: ChatGPT fotoğraf ve illüstrasyon üretiyor, Claude üretmiyor. Afiş, logo ya da rötuş yapıyorsan cevabın hazır. Yazmak, ders çalışmak, kod yazmak ya da uzun belgeler okumak içinse işe göre değişir; aşağıdaki tablo bugün her konuda hangisinin önde olduğunu söylüyor.",
+          "propuesta": "Aradaki büyük fark şu: ChatGPT fotoğraf ve çizim üretiyor, Claude üretmiyor. Afiş, logo ya da rötuş yapıyorsan cevabın hazır. Yazmak, ders çalışmak, kod yazmak ya da uzun belgeler okumak içinse işe göre değişir; aşağıdaki tablo bugün her konuda hangisinin önde olduğunu söylüyor.",
+          "motivo": "«illüstrasyon» no es natural; «çizim»"
         },
         {
-          "antes": "Claude yardım: artefaktlar nedir",
-          "ahora": "Claude yardımı: artefaktlar nedir",
-          "motivo": "«Claude yardım» suena a «ayuda de Claude»; falta «de»"
+          "es": "Estos puestos salen de votos públicos y se ponen al día solos cada mañana. No los elegimos nosotros. Lo decimos porque esta página está escrita con ayuda de Claude, que es una de las dos que se comparan.",
+          "ahora": "Bu sıralamalar herkese açık oylardan çıkıyor ve her sabah kendiliğinden güncelleniyor. Onları biz seçmiyoruz. Bunu söylüyoruz çünkü bu sayfa, karşılaştırılan ikiliden biri olan Claude'un yardımıyla yazıldı.",
+          "propuesta": "Bu sıralamalar herkese açık oylardan çıkıyor ve her sabah kendiliğinden güncelleniyor. Bunları biz seçmiyoruz. Bunu söylüyoruz çünkü bu sayfa, karşılaştırılan ikiliden biri olan Claude'un yardımıyla yazıldı.",
+          "motivo": "«Onları biz seçmiyoruz» suena a traducción literal; «Bunları biz seçmiyoruz»"
         },
         {
-          "antes": "Claude yardım: ses modu",
-          "ahora": "Claude yardımı: ses modu",
-          "motivo": "«Claude yardım» suena a «ayuda de Claude»; falta «de»"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "Grafikli PDF: uzunluğuna bak",
+          "propuesta": "Grafikli PDF: boyutuna bak",
+          "motivo": "«tamaño» es tamaño, no longitud"
         },
         {
-          "antes": "Claude yardım: bilgisayar uygulaması",
-          "ahora": "Claude yardımı: bilgisayar uygulaması",
-          "motivo": "«Claude yardım» suena a «ayuda de Claude»; falta «de»"
+          "es": "Cosas para enseñar: Claude",
+          "ahora": "Başkalarına gösterilecek şeyler: Claude",
+          "propuesta": "Gösterilecek şeyler: Claude",
+          "motivo": "«Cosas para enseñar» es cosas para mostrar, no para enseñar a otros"
         },
         {
-          "antes": "Google’daki işlerin: Gemini",
-          "ahora": "Google’daki şeylerin: Gemini",
-          "motivo": "«Google’daki işlerin» no refleja «tus cosas de Google»"
+          "es": "<1>Escribes:</1> prueba las dos con un texto tuyo. El tono es cosa de gustos y ahí ningún ranking te conoce.",
+          "ahora": "<1>Yazı yazıyorsun:</1> ikisini de kendi metninle dene. Üslup zevk meselesi ve orada hiçbir sıralama seni tanımaz.",
+          "propuesta": "<1>Yazı yazıyorsun:</1> ikisini de kendi metninle dene. Üslup zevk meselesi ve orada hiçbir sıralama bunu bilemez.",
+          "motivo": "«hiçbir sıralama seni tanımaz» es literal; no se dice así"
         },
         {
-          "antes": "Gmail’deki e-postaları özetliyor, takvimine randevu ekliyor, Android’de alarm bile kuruyor. ChatGPT de Gmail’e ve Drive’a bağlanıyor ama hesabı bağlaman gerekiyor ve hangi hesabın olduğuna bağlı.",
-          "ahora": "Gmail’deki e-postaları özetliyor, takvimine randevu ekliyor, Android’de alarm bile kuruyor. ChatGPT de Gmail’e ve Drive’a bağlanıyor ama hesabı bağlaman gerekiyor ve hangi hesaba sahip olduğuna bağlı.",
-          "motivo": "«hangi hesabın olduğuna bağlı» ambiguo; el original dice según la cuenta que tengas"
+          "es": "ChatGPT y Gemini, cara a cara en {n1} tareas con datos que se actualizan cada día, y lo que hace una y la otra no. Elige en dos minutos.",
+          "ahora": "ChatGPT ve Gemini, her gün güncellenen verilerle {n1} görevde karşı karşıya. Birinin yapıp ötekinin yapmadıkları da burada. İki dakikada seç.",
+          "propuesta": "ChatGPT ve Gemini, her gün güncellenen verilerle {n1} görevde karşı karşıya. Birinin yapıp ötekinin yapmadıkları da var. İki dakikada seç.",
+          "motivo": "«Birinin yapıp ötekinin yapmadıkları da burada» añade «da burada»; el original no lo dice"
         },
         {
-          "antes": "<1>Tekrarlanan işler:</1> her pazartesi için bir şey istiyorsun, kendi kendine yapıyorlar. <2>Ajanlar ve görevler dersi</2>nde anlatılıyor.",
-          "ahora": "<1>Tekrarlanan işler:</1> her pazartesi için bir şey istiyorsun, kendi kendilerine yapıyorlar. <2>Ajanlar ve görevler dersi</2>nde anlatılıyor.",
-          "motivo": "«kendi kendine yapıyorlar» suena raro; «Ajanlar ve görevler dersi»nde mal formado"
-        },
-        {
-          "antes": "<1>Bir işletme için afiş ve fotoğraf yapıyorsun:</1> tablodaki görseller satırını aç, önde gidenle kal.",
-          "ahora": "<1>Bir işletme için afiş ve fotoğraf yapıyorsun:</1> tablodaki görseller satırını aç, hangisi öndeyse onu seç.",
-          "motivo": "«önde gidenle kal» literal e incomprensible"
-        },
-        {
-          "antes": "İkisini beş dakikada nasıl denerim",
-          "ahora": "İkisini beş dakikada nasıl denersin",
-          "motivo": "El original es un título, no una pregunta"
-        },
-        {
-          "antes": "Bugün yapman gereken bir şey düşün: bir e-posta, haftalık menü, bir faturayı anlamak.",
-          "ahora": "Bugün yapman gereken bir şey düşün: bir e-posta, haftalık menü, bir mektubu anlamak.",
-          "motivo": "«bir faturayı anlamak» no es «una carta»"
-        },
-        {
-          "antes": "Uzun bir belgeyle tekrarla: özet iste ve iki bilgiyi aslında kontrol et.",
-          "ahora": "Uzun bir belgeyle tekrarla: özet iste ve iki bilgiyi orijinalinde kontrol et.",
-          "motivo": "«en el original» es «orijinalinde», no «aslında»"
-        },
-        {
-          "antes": "<1>İlk gün gizlilik ayarına bak.</1> ChatGPT'de: Settings → Data Controls → “Improve the model for everyone”. Claude'da: Settings → Privacy. Bu kapalıyken yeni sohbetler eğitim için kullanılmaz.",
-          "ahora": "<1>İlk gün gizlilik ayarına bak.</1> ChatGPT'de: Settings → Data Controls → “Improve the model for everyone”. Claude'da: Settings → Privacy. Bu ayar kapalıyken yeni sohbetler eğitim için kullanılmaz.",
-          "motivo": "«Con él apagado» se refiere al ajuste; «bu kapalıyken» ambiguo"
+          "es": "Depende de para qué la quieras, y la tabla de abajo te lo dice tarea por tarea. Si ya vives en Gmail, en el calendario de Google y en un móvil Android, o quieres hacer vídeos, Gemini te lo pone más fácil. Si buscas hablar con ella desde el ordenador o una app para Windows, mira ChatGPT. Para lo demás, quédate con la que vaya delante en lo que más haces.",
+          "ahora": "Neye kullanacağına bağlı; aşağıdaki tablo görev görev söylüyor. Zaten Gmail, Google Takvim ve Android telefon kullanıyorsan ya da video yapmak istiyorsan Gemini işini kolaylaştırır. Bilgisayardan konuşmak istiyorsan ya da Windows için bir uygulama arıyorsan ChatGPT’ye bak. Gerisi için, en çok yaptığın işte hangisi öndeyse onu seç.",
+          "propuesta": "Neye kullanacağına bağlı; aşağıdaki tablo görev görev söylüyor. Zaten Gmail, Google Takvim ve Android telefon kullanıyorsan ya da video yapmak istiyorsan Gemini işini kolaylaştırır. Bilgisayardan konuşmak istiyorsan ya da Windows için bir uygulama arıyorsan ChatGPT’ye bak. Bunun dışında, en çok yaptığın işte hangisi öndeyse onu seç.",
+          "motivo": "«Windows için bir uygulama»: el original dice «una app para Windows», correcto; pero «Gerisi için» suena literal"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 9,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 20,
-      "ejemplos": [
+      "por_revisar": 29,
+      "sellados": 29,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Gemini-hulp: afbeeldingen maken en bewerken",
-          "ahora": "Hulp van Gemini: afbeeldingen maken en bewerken",
-          "motivo": "«Gemini-hulp» no es lo mismo que «Ayuda de Gemini»; además, el resto usa «Hulp van Gemini»"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "Pdf met grafieken: let op de lengte",
+          "propuesta": "Pdf met grafieken: let op de grootte",
+          "motivo": "«tamaño» es tamaño, no lengte"
         },
         {
-          "antes": "Gemini-hulp: gekoppelde apps",
-          "ahora": "Hulp van Gemini: gekoppelde apps",
-          "motivo": "«Gemini-hulp» no es lo mismo que «Ayuda de Gemini»; además, el resto usa «Hulp van Gemini»"
+          "es": "En esto, tablas",
+          "ahora": "Hier is het gelijkspel",
+          "propuesta": "Hierin staan ze gelijk",
+          "motivo": "«En esto, tablas» no es «gelijkspel»"
         },
         {
-          "antes": "Gemini-hulp: Gemini Live",
-          "ahora": "Hulp van Gemini: Gemini Live",
-          "motivo": "«Gemini-hulp» no es lo mismo que «Ayuda de Gemini»; además, el resto usa «Hulp van Gemini»"
+          "es": "Escribe un mensaje para decirle a mi vecino que la música se oye por la noche. Educado, corto y sin sonar a comunidad de propietarios.",
+          "ahora": "Schrijf een berichtje aan mijn buurman om te zeggen dat de muziek 's nachts te horen is. Beleefd, kort en zonder te klinken als een vereniging van eigenaren.",
+          "propuesta": "Schrijf een berichtje aan mijn buurman om te zeggen dat de muziek 's nachts te horen is. Vriendelijk, kort en zonder te klinken als een VvE.",
+          "motivo": "«Beleefd» no es la palabra; y «vereniging van eigenaren» suena a traducción literal"
         },
         {
-          "antes": "Gemini-hulp: app voor Mac",
-          "ahora": "Hulp van Gemini: app voor Mac",
-          "motivo": "«Gemini-hulp» no es lo mismo que «Ayuda de Gemini»; además, el resto usa «Hulp van Gemini»"
+          "es": "<1>Un {o1} y un {o2} se parecen mucho.</1> Fíjate en las filas donde una va muy por detrás, que ahí sí se nota.",
+          "ahora": "<1>Een {o1} en een {o2} plaats schelen weinig.</1> Let op de rijen waar de ene ver achterloopt, daar merk je het wel.",
+          "propuesta": "<1>Een {o1} en een {o2} lijken veel op elkaar.</1> Let op de rijen waar de ene ver achterloopt, daar merk je het wel.",
+          "motivo": "«schelen weinig» no concuerda con el original y «plaats» sobra"
         },
         {
-          "antes": "Gemini-hulp: privacy",
-          "ahora": "Hulp van Gemini: privacy",
-          "motivo": "«Gemini-hulp» no es lo mismo que «Ayuda de Gemini»; además, el resto usa «Hulp van Gemini»"
-        },
-        {
-          "antes": "Claude Help: maakt het afbeeldingen?",
-          "ahora": "Hulp van Claude: maakt het afbeeldingen?",
-          "motivo": "«Claude Help» en inglés; el original dice «Ayuda de Claude»"
-        },
-        {
-          "antes": "Claude Help: bestanden uploaden",
-          "ahora": "Hulp van Claude: bestanden uploaden",
-          "motivo": "«Claude Help» en inglés"
-        },
-        {
-          "antes": "Claude Help: wat zijn artifacts",
-          "ahora": "Hulp van Claude: wat zijn artifacts",
-          "motivo": "«Claude Help» en inglés"
-        },
-        {
-          "antes": "Claude Help: spraakmodus",
-          "ahora": "Hulp van Claude: spraakmodus",
-          "motivo": "«Claude Help» en inglés"
-        },
-        {
-          "antes": "Claude Help: desktopapp",
-          "ahora": "Hulp van Claude: desktopapp",
-          "motivo": "«Claude Help» en inglés"
-        },
-        {
-          "antes": "<1>Projecten:</1> een la voor elk onderwerp, met je documenten en je instructies. Ze werken hetzelfde bij beide: <2>les over projecten</2>.",
-          "ahora": "<1>Projecten:</1> een lade voor elk onderwerp, met je documenten en je instructies. Ze werken hetzelfde bij beide: <2>les over projecten</2>.",
-          "motivo": "«een la» no existe; «cajón» es «lade»"
-        },
-        {
-          "antes": "Met welke blijf ik zitten",
-          "ahora": "Met welke ga ik verder",
-          "motivo": "«blijf ik zitten» no es «me quedo»"
-        },
-        {
-          "antes": "<1>Je schrijft:</1> probeer ze allebei met een tekst van jezelf. Toon is een kwestie van smaak en daar kent geen enkele ranking jou.",
-          "ahora": "<1>Je schrijft:</1> probeer ze allebei met een tekst van jezelf. Toon is een kwestie van smaak en daar zegt geen enkele ranglijst iets over jou.",
-          "motivo": "«ranking» en «kent jou» suenan raro"
-        },
-        {
-          "antes": "Maak een simpele rekenmachine om de rekening van een etentje met z’n allen te verdelen, met fooi. Dat het er goed uitziet op de mobiel.",
-          "ahora": "Maak een simpele rekenmachine om de rekening van een etentje met z’n allen te verdelen, met fooi. Zorg dat het er goed uitziet op je telefoon.",
-          "motivo": "«Dat het er goed uitziet» es incorrecto; «mobiel» mejor «telefoon»"
-        },
-        {
-          "antes": "<1>Beide hebben gebruikslimieten.</1> Werk je met grote bestanden, dan merk je dat eerder. Ze waarschuwen je als je eraan zit.",
-          "ahora": "<1>Beide hebben gebruikslimieten.</1> Werk je met grote bestanden, dan merk je dat eerder. Ze waarschuwen je zodra je ze bereikt.",
-          "motivo": "«als je eraan zit» no es «al llegar»"
-        },
-        {
-          "antes": "ChatGPT en Claude, kop aan kop in {n1} taken met data die elke dag worden bijgewerkt. Wie maakt afbeeldingen, wie leest je pdf's beter en met welke blijf je zitten.",
-          "ahora": "ChatGPT en Claude, kop aan kop in {n1} taken met data die elke dag worden bijgewerkt. Wie maakt afbeeldingen, wie leest je pdf's beter en welke kun je het beste kiezen.",
-          "motivo": "«met welke blijf je zitten» no significa «con cuál quedarte»"
-        },
-        {
-          "antes": "Claude heeft de artefacten: je vraagt om een kleine website, een document of een rekenmachine en hij verschijnt naast de chat, klaar om aan te raken en te delen.",
-          "ahora": "Claude heeft de Artefacten: je vraagt om een kleine website, een document of een rekenmachine en hij verschijnt naast de chat, klaar om te gebruiken en te delen.",
-          "motivo": "«aan te raken» es literal; «artefacten» mejor con mayúscula"
-        },
-        {
-          "antes": "Gemini maakt video’s van een paar seconden vanuit een zin of vanuit je foto’s, al niet in elk account. ChatGPT maakt vandaag geen video’s: OpenAI sloot Sora, hun generator, in {n1}.",
-          "ahora": "Gemini maakt video’s van een paar seconden vanuit een zin of vanuit je foto’s, maar niet in elk account. ChatGPT maakt vandaag geen video’s: OpenAI sloot Sora, zijn generator, in {n1}.",
-          "motivo": "«al niet» suena raro; «hun» para OpenAI"
-        },
-        {
-          "antes": "<1>Afbeeldingen:</1> beide maken ze en bewerken ze je foto’s. Hier is er wel een verschil in cijfer: kijk bij <2>afbeeldingen maken</2> en <3>foto’s bewerken</3>.",
-          "ahora": "<1>Afbeeldingen:</1> beide maken en bewerken je foto’s. Hier is er wel een verschil in beoordeling: kijk bij <2>afbeeldingen maken</2> en <3>foto’s bewerken</3>.",
-          "motivo": "«cijfer» no es «nota» aquí; «ze» ambiguo"
-        },
-        {
-          "antes": "<1>Je studeert:</1> kijk naar de rijen van <2>wiskunde</2> en van <3>science en geschiedenis</3>, en vraag of hij je overhoort.",
-          "ahora": "<1>Je studeert:</1> kijk naar de rijen van <2>wiskunde</2> en van <3>wetenschap en geschiedenis</3>, en vraag of hij je overhoort.",
-          "motivo": "«science» en inglés"
+          "es": "Cara a cara",
+          "ahora": "Zij aan zij",
+          "propuesta": "Oog in oog",
+          "motivo": "«Zij aan zij» no es la expresión; es «face to face» o «oog in oog»"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3069,
-      "por_revisar": 122,
-      "sellados": 122,
-      "corregidos": 14,
-      "ejemplos": [
+      "en_uso": 3070,
+      "por_revisar": 38,
+      "sellados": 38,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Z kim zostać",
-          "ahora": "Na co się zdecydować",
-          "motivo": "«Z kim zostać» no corresponde a «con cuál me quedo»"
+          "es": "Lo que hace una y la otra no",
+          "ahora": "Co robi jedna, a czego druga nie",
+          "propuesta": "Co robi jedna, a czego nie robi druga",
+          "motivo": "«a czego» no concuerda con «co robi»; suena literal"
         },
         {
-          "antes": "<1>Spędzasz dzień między umowami i raportami:</1> porównaj wiersz <2>czytanie PDF i dokumentów</2>, bo tam najbardziej się narażasz.",
-          "ahora": "<1>Spędzasz dzień między umowami i raportami:</1> porównaj wiersz <2>czytanie PDF i dokumentów</2>, bo tam najbardziej się liczy.",
-          "motivo": "«się narażasz» cambia el sentido de «te vas a jugar»"
+          "es": "Gemini crea vídeos de unos segundos desde una frase o desde tus fotos, aunque no en todas las cuentas. ChatGPT hoy no hace vídeos: OpenAI cerró Sora, su generador, en {n1}.",
+          "ahora": "Gemini tworzy kilkusekundowe wideo z jednego zdania albo z twoich zdjęć, choć nie na wszystkich kontach. ChatGPT dziś nie robi wideo: OpenAI zamknęło Sorę, swój generator, w {n1} roku.",
+          "propuesta": "Gemini tworzy kilkusekundowe wideo z jednego zdania albo z twoich zdjęć, choć nie na wszystkich kontach. ChatGPT dziś nie robi wideo: OpenAI zamknęło Sorę, swój generator, w {n1}.",
+          "motivo": "«w {n1} roku» añade «roku» que no está en el original"
         },
         {
-          "antes": "Ten tekst napisałem lub napisałam sama: [wklej swój tekst]. Napisz inny o [temat] w moim tonie. Najpierw powiedz w trzech linijkach, jak piszę.",
-          "ahora": "Ten tekst jest mój: [wklej swój tekst]. Napisz inny o [temat] w moim tonie. Najpierw powiedz w trzech linijkach, jak piszę.",
-          "motivo": "«napisałem lub napisałam sama» marca género y no es natural"
+          "es": "<1>Tienes un Android y todo en Google:</1> empieza por Gemini. Ya está en casa.",
+          "ahora": "<1>Masz Androida i wszystko w Google:</1> zacznij od Gemini. Tam jest już u siebie.",
+          "propuesta": "<1>Masz Androida i wszystko w Google:</1> zacznij od Gemini. Już jest u ciebie.",
+          "motivo": "«Tam jest już u siebie» no dice lo mismo que «Ya está en casa»"
         },
         {
-          "antes": "ChatGPT czy Claude: co lepsze?",
-          "ahora": "ChatGPT czy Claude: który lepszy?",
-          "motivo": "«co lepsze» zamiast «który lepszy»"
+          "es": "Mira cuál tendrías que corregir menos. Esa es la tuya, diga lo que diga el marcador.",
+          "ahora": "Sprawdź, w której trzeba by mniej poprawiać. Ta jest twoja, cokolwiek mówi wynik.",
+          "propuesta": "Sprawdź, w której byłoby najmniej do poprawiania. Ta jest twoja, cokolwiek mówi wynik.",
+          "motivo": "«w której trzeba by mniej poprawiać» suena literal y forzado"
         },
         {
-          "antes": "Claude ma artefakty: prosisz o małą stronę, dokument albo kalkulator i pojawia się obok czatu, gotowy do klikania i udostępniania.",
-          "ahora": "Claude ma artefakty: prosisz o małą stronę, dokument albo kalkulator i pojawia się obok czatu, gotowe do klikania i udostępniania.",
-          "motivo": "«gotowy» nie zgadza się z «stronę»"
+          "es": "Explícame [tema] como si tuviera {n1} años. Luego hazme tres preguntas para ver si lo he pillado y espera mis respuestas.",
+          "ahora": "Wyjaśnij mi [temat] tak, jakbym miał {n1} lat. Potem zadaj mi trzy pytania, żeby sprawdzić, czy rozumiem, i poczekaj na moje odpowiedzi.",
+          "propuesta": "Wyjaśnij mi [temat] tak, jakby ktoś miał {n1} lat. Potem zadaj mi trzy pytania, żeby sprawdzić, czy rozumiem, i poczekaj na moje odpowiedzi.",
+          "motivo": "«jakbym miał» obliga a género masculino"
         },
         {
-          "antes": "Obie mają aplikację na Maca i Windowsa. Claude ma dodatkowo wersję na Linux, jeszcze w testach.",
-          "ahora": "Obie mają aplikację na Maca i Windowsa. Claude ma dodatkowo aplikację na Linux, jeszcze w testach.",
-          "motivo": "«wersję na Linux» zamiast «aplikację na Linux»"
+          "es": "Escribe un mensaje para decirle a mi vecino que la música se oye por la noche. Educado, corto y sin sonar a comunidad de propietarios.",
+          "ahora": "Napisz wiadomość do sąsiada, że w nocy słychać muzykę. Uprzejmie, krótko i bez tonu wspólnoty mieszkaniowej.",
+          "propuesta": "Napisz wiadomość do sąsiada, żeby nie puszczał muzyki w nocy. Uprzejmie, krótko i bez brzmienia wspólnoty mieszkaniowej.",
+          "motivo": "«słychać muzykę» omite que es el vecino quien la pone; «bez tonu» suena literal"
         },
         {
-          "antes": "Jeśli używasz Gmaila i Androida, zerknij przed decyzją: <1>ChatGPT czy Gemini</1>.",
-          "ahora": "Jeśli używasz Gmaila i Androida, zerknij, zanim zdecydujesz: <1>ChatGPT czy Gemini</1>.",
-          "motivo": "«zerknij przed decyzją» brzmi nienaturalnie"
+          "es": "¿Cuál va mejor para hacer fotos e imágenes?",
+          "ahora": "Która lepiej robi zdjęcia i obrazy?",
+          "propuesta": "Która AI lepiej nadaje się do robienia zdjęć i obrazów?",
+          "motivo": "«Która lepiej robi zdjęcia» no es natural; falta «do»"
         },
         {
-          "antes": "Wynik liczy, w ilu zadaniach każda z nich dziś prowadzi. Odświeża się sam co rano, więc może się zmieniać z tygodnia na tydzień. Dotknij zadania, żeby zobaczyć całą listę.",
-          "ahora": "Wynik pokazuje, w ilu zadaniach każda z nich dziś prowadzi. Odświeża się sam co rano, więc może się zmieniać z tygodnia na tydzień. Dotknij zadania, żeby zobaczyć całą listę.",
-          "motivo": "«Wynik liczy» brzmi jak kalka; «Dotknij» ok"
+          "es": "Cara a cara",
+          "ahora": "Pojedynek",
+          "propuesta": "Twarzą w twarz",
+          "motivo": "«Pojedynek» cambia el sentido de «Cara a cara»"
         },
         {
-          "antes": "Podsumowuje maile z Gmaila, tworzy wpisy w twoim kalendarzu, a na Androidzie nawet ustawia budziki. ChatGPT też łączy się z Gmailem i Drive, ale trzeba połączyć konto i zależy to od tego, które masz.",
-          "ahora": "Podsumowuje maile z Gmaila, tworzy wpisy w twoim kalendarzu, a na Androidzie nawet ustawia budziki. ChatGPT też łączy się z Gmailem i Drive, ale trzeba połączyć konto i zależy to od tego, jakie masz.",
-          "motivo": "«zależy to od tego, które masz»: «które» no concuerda con «konto»"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF z wykresami: sprawdź długość",
+          "propuesta": "PDF z wykresami: sprawdź rozmiar",
+          "motivo": "«tamaño» es tamaño, no longitud"
         },
         {
-          "antes": "Głos ChatGPT działa w sieci i na telefonie. Głos Gemini, Gemini Live, jest w aplikacji na telefon i w Chrome; w sieci Gemini go nie znajdziesz.",
-          "ahora": "Głos ChatGPT działa w przeglądarce i na telefonie. Głos Gemini, Gemini Live, jest w aplikacji na telefonie i w Chrome; w wersji przeglądarkowej Gemini go nie znajdziesz.",
-          "motivo": "«w aplikacji na telefon»: falta «ie»; «w sieci Gemini» ambiguo"
+          "es": "<1>Vídeos:</1> ninguna de las dos genera hoy vídeos como los de una cámara a partir de una frase. Si los necesitas, abre <2>¿Qué IA uso para crear vídeos?</2>.",
+          "ahora": "<1>Wideo:</1> żadna z nich nie robi dziś z jednego zdania wideo jak z kamery. Jeśli go potrzebujesz, otwórz <2>Jaka AI do tworzenia wideo?</2>.",
+          "propuesta": "<1>Wideo:</1> żadna z nich nie generuje dziś wideo jak z kamery na podstawie jednego zdania. Jeśli go potrzebujesz, otwórz <2>Jaka AI do tworzenia wideo?</2>.",
+          "motivo": "«wideo jak z kamery» suena literal; el original dice «como los de una cámara»"
         },
         {
-          "antes": "<1>Robisz plakaty i zdjęcia dla firmy:</1> otwórz wiersz obrazów w tabeli i zostań przy tej, która prowadzi.",
-          "ahora": "<1>Robisz plakaty i zdjęcia dla firmy:</1> otwórz wiersz obrazów w tabeli i zostań przy tej, która jest pierwsza.",
-          "motivo": "«zostań przy tej, która prowadzi» no se entiende; el original dice quedarse con la que va delante"
+          "es": "Busca un texto que hayas escrito tú y que te guste: un correo, una carta, una entrada de blog.",
+          "ahora": "Znajdź tekst, który jest twój i który ci się podoba: mail, list, wpis na blogu.",
+          "propuesta": "Znajdź tekst, który sam napisałeś i który ci się podoba: mail, list, wpis na blogu.",
+          "motivo": "«que hayas escrito tú» se pierde; «que es tuyo» no es lo mismo"
         },
         {
-          "antes": "<1>Chcesz tylko pomocy w luźnych sprawach:</1> każda z dwóch się nada. Wybierz tę, którą już masz zainstalowaną.",
-          "ahora": "<1>Chcesz tylko pomocy z drobnymi sprawami:</1> każda z dwóch się nada. Wybierz tę, którą już masz zainstalowaną.",
-          "motivo": "«w luźnych sprawach» suena literal; «z drobnymi sprawami»"
+          "es": "Este texto lo he escrito yo: [pega tu texto]. Escribe otro sobre [tema] con mi mismo tono. Antes, dime en tres líneas cómo escribo.",
+          "ahora": "To mój własny tekst: [wklej swój tekst]. Napisz inny o [temat] w moim tonie. Najpierw powiedz w trzech linijkach, jak piszę.",
+          "propuesta": "To mój własny tekst: [wklej swój tekst]. Napisz inny o [temat] tym samym tonem co ja. Najpierw powiedz w trzech linijkach, jak piszę.",
+          "motivo": "«w moim tonie» no es «con mi mismo tono»; falta «tym samym»"
         },
         {
-          "antes": "Pomyśl o czymś, co masz dziś zrobić: mail, menu na tydzień, zrozumienie jakiegoś pisma.",
-          "ahora": "Pomyśl o czymś, co masz dziś zrobić: mail, menu na tydzień, zrozumieć jakieś pismo.",
-          "motivo": "«zrozumienie jakiegoś pisma» poco natural; mejor «zrozumieć jakieś pismo»"
+          "es": "<1>Las dos tienen límites de uso.</1> Si trabajas con archivos grandes, los notarás antes. Te avisan al llegar.",
+          "ahora": "<1>Obie mają limity użycia.</1> Jeśli pracujesz z dużymi plikami, zauważysz je szybciej. Dadzą ci znać, gdy do nich dojdziesz.",
+          "propuesta": "<1>Obie mają limity użycia.</1> Jeśli pracujesz z dużymi plikami, zauważysz je szybciej. Ostrzegą cię, gdy do nich dojdziesz.",
+          "motivo": "«al llegar» es cuando alcanzas el límite, no «gdy do nich dojdziesz»"
         },
         {
-          "antes": "Przygotuj mi menu na kolację na pięć dni z tego, co mam w lodówce: [twoje składniki]. Nic, co zajmuje więcej niż {n1} minut. Na końcu lista zakupów z tym, czego brakuje.",
-          "ahora": "Przygotuj mi menu na kolację na pięć dni z tego, co mam w lodówce: [twoje składniki]. Żadne danie nie może zająć więcej niż {n1} minut. Na końcu lista zakupów z tym, czego brakuje.",
-          "motivo": "«Nic, co zajmuje więcej niż {n1} minut»: el original pide que nada tarde más; mejor «Żadne danie nie może zająć więcej niż {n1} minut»"
+          "es": "Depende de para qué la quieras, y la tabla de abajo te lo dice tarea por tarea. Si ya vives en Gmail, en el calendario de Google y en un móvil Android, o quieres hacer vídeos, Gemini te lo pone más fácil. Si buscas hablar con ella desde el ordenador o una app para Windows, mira ChatGPT. Para lo demás, quédate con la que vaya delante en lo que más haces.",
+          "ahora": "To zależy, do czego jej potrzebujesz, a tabela poniżej mówi ci to zadanie po zadaniu. Jeśli żyjesz już w Gmailu, w Kalendarzu Google i na telefonie z Androidem albo chcesz robić wideo, z Gemini będzie ci łatwiej. Jeśli chcesz rozmawiać z nią na komputerze albo szukasz aplikacji na Windows, sprawdź ChatGPT. W pozostałych sprawach wybierz tę, która prowadzi w tym, co robisz najczęściej.",
+          "propuesta": "To zależy, do czego jej potrzebujesz, a tabela poniżej mówi ci to zadanie po zadaniu. Jeśli żyjesz już w Gmailu, w Kalendarzu Google i na telefonie z Androidem albo chcesz robić wideo, z Gemini będzie ci łatwiej. Jeśli chcesz rozmawiać z nią na komputerze albo potrzebujesz aplikacji na Windows, sprawdź ChatGPT. W pozostałych sprawach wybierz tę, która prowadzi w tym, co robisz najczęściej.",
+          "motivo": "«szukasz aplikacji na Windows» añade «szukasz»; el original dice «una app para Windows»"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 24,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 12,
-      "ejemplos": [
+      "por_revisar": 20,
+      "sellados": 20,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Să vorbești de la computer: ChatGPT",
-          "ahora": "Să vorbești de la calculator: ChatGPT",
-          "motivo": "«computer» es inglés; en rumano, «calculator»"
+          "es": "Le describes una escena y la dibuja, o le subes una foto y la retoca. Claude no hace fotos ni ilustraciones; lo suyo son diagramas y gráficos dentro del chat.",
+          "ahora": "Îi descrii o scenă și o desenează, sau îi încarci o poză și o retușează. Claude nu face poze și ilustrații; punctul lui forte sunt diagramele și graficele din chat.",
+          "propuesta": "Îi descrii o scenă și o desenează, sau îi încarci o poză și o retușează. Claude nu face poze sau ilustrații; punctul lui forte sunt diagramele și graficele din chat.",
+          "motivo": "«punctul lui forte» es incorrecto; además «poze și ilustrații» cambia el sentido"
         },
         {
-          "antes": "<1>Lucrezi pe Windows și îți place să vorbești cu computerul:</1> începe cu ChatGPT.",
-          "ahora": "<1>Lucrezi pe Windows și îți place să vorbești cu calculatorul:</1> începe cu ChatGPT.",
-          "motivo": "«computer» es inglés; en rumano, «calculator»"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF cu grafice: uită-te la lungime",
+          "propuesta": "PDF cu grafice: uită-te la dimensiune",
+          "motivo": "«lungime» no es «tamaño»"
         },
         {
-          "antes": "<1>Înveți:</1> uită-te la rândurile de <2>mate</2> și de <3>știință și istorie</3> și cere-i să te întrebe lecția.",
-          "ahora": "<1>Înveți:</1> uită-te la rândurile de <2>matematică</2> și de <3>știință și istorie</3> și cere-i să te întrebe lecția.",
-          "motivo": "«mate» es español; en rumano, «matematică»"
+          "es": "Claude tiene los artefactos: le pides una web pequeña, un documento o una calculadora y aparece al lado del chat, lista para tocarla y compartirla.",
+          "ahora": "Claude are artefactele: îi ceri un site mic, un document sau un calculator și apare lângă chat, gata de încercat și de distribuit.",
+          "propuesta": "Claude are artefactele: îi ceri un site mic, un document sau un calculator și apare lângă chat, gata să-l atingi și să-l distribui.",
+          "motivo": "«gata de încercat» no es «lista para tocarla»"
         },
         {
-          "antes": "Vezi la care ar trebui să corectezi mai puțin. Aia e a ta, orice ar zice scorul.",
-          "ahora": "Vezi la care ar trebui să corectezi mai puțin. Aceea e a ta, orice ar zice scorul.",
-          "motivo": "«Aia» es demasiado coloquial; mejor «Aceea»"
+          "es": "En esto, tablas",
+          "ahora": "Aici e egalitate",
+          "propuesta": "Aici, egalitate",
+          "motivo": "«Aici e egalitate» no traduce «En esto, tablas»"
         },
         {
-          "antes": "<1>Amândouă pot învăța din chat-urile tale.</1> În ChatGPT se oprește din Settings → Data Controls, la „Improve the model for everyone”. În Gemini se controlează din istoricul ei.",
-          "ahora": "<1>Ambele pot învăța din chat-urile tale.</1> În ChatGPT se oprește din Settings → Data Controls, la „Improve the model for everyone”. În Gemini se controlează din istoricul ei.",
-          "motivo": "«Amândouă» no concuerda con «chat-urile» (neutro)"
+          "es": "<1>Vídeos:</1> ninguna de las dos genera hoy vídeos como los de una cámara a partir de una frase. Si los necesitas, abre <2>¿Qué IA uso para crear vídeos?</2>.",
+          "ahora": "<1>Videoclipuri:</1> niciuna nu face azi, dintr-o frază, videoclipuri ca filmate cu camera. Dacă ai nevoie, deschide <2>Ce AI folosesc pentru a crea videoclipuri?</2>.",
+          "propuesta": "<1>Videouri:</1> niciuna nu generează azi, dintr-o frază, videouri ca cele filmate cu o cameră. Dacă ai nevoie, deschide <2>Ce AI folosesc pentru a crea videouri?</2>.",
+          "motivo": "«Videoclipuri» no es «Vídeos»; «ca filmate cu camera» suena literal"
         },
         {
-          "antes": "Amândouă inventează date din când în când și o fac cu multă încredere. Verifică ce e important.",
-          "ahora": "Ambele inventează date din când în când și o fac cu multă încredere. Verifică ce e important.",
-          "motivo": "«Amândouă» no concuerda con sujeto neutro/plural mixt"
+          "es": "Con cuál me quedo",
+          "ahora": "Pe care o aleg",
+          "propuesta": "Pe care mă opresc",
+          "motivo": "«Pe care o aleg» no es «Con cuál me quedo»"
         },
         {
-          "antes": "Pot să le folosesc pe amândouă în același timp?",
-          "ahora": "Pot să le folosesc pe ambele în același timp?",
-          "motivo": "«pe amândouă» no concuerda con «le» (neutro)"
+          "es": "Depende de para qué la quieras, y la tabla de abajo te lo dice tarea por tarea. Si ya vives en Gmail, en el calendario de Google y en un móvil Android, o quieres hacer vídeos, Gemini te lo pone más fácil. Si buscas hablar con ella desde el ordenador o una app para Windows, mira ChatGPT. Para lo demás, quédate con la que vaya delante en lo que más haces.",
+          "ahora": "Depinde pentru ce o vrei, iar tabelul de mai jos îți spune sarcină cu sarcină. Dacă trăiești deja în Gmail, în calendarul Google și pe un telefon Android sau vrei să faci videoclipuri, cu Gemini îți e mai ușor. Dacă vrei să vorbești cu ea de la calculator sau cauți o aplicație pentru Windows, uită-te la ChatGPT. Pentru rest, rămâi cu cea care e în față la ce faci cel mai mult.",
+          "propuesta": "Depinde pentru ce o vrei, iar tabelul de mai jos îți spune sarcină cu sarcină. Dacă deja folosești Gmail, calendarul Google și un telefon Android sau vrei să faci videouri, cu Gemini îți e mai ușor. Dacă vrei să vorbești cu ea de la calculator sau cauți o aplicație pentru Windows, uită-te la ChatGPT. Pentru restul, rămâi cu cea care e în față la ce faci cel mai mult.",
+          "motivo": "«trăiești deja în Gmail» suena literal; «Pentru rest» es incorrecto"
         },
         {
-          "antes": "Te întrebi între două? <1>ChatGPT sau Claude: care e mai bun?</1>",
-          "ahora": "Ești în dilemă între două? <1>ChatGPT sau Claude: care e mai bun?</1>",
-          "motivo": "«Te întrebi între două» suena literal; el original es «¿Dudas entre dos?»"
-        },
-        {
-          "antes": "Te întrebi între două? <1>ChatGPT sau Gemini: care e mai bun?</1>",
-          "ahora": "Ești în dilemă între două? <1>ChatGPT sau Gemini: care e mai bun?</1>",
-          "motivo": "«Te întrebi între două» suena literal; el original es «¿Dudas entre dos?»"
-        },
-        {
-          "antes": "<1>Te ocupi de rețelele unui business:</1> ChatGPT, pentru că o să ai nevoie de imagini.",
-          "ahora": "<1>Te ocupi de rețelele sociale ale unei afaceri:</1> ChatGPT, pentru că o să ai nevoie de imagini.",
-          "motivo": "«business» en inglés; «rețelele» sin «sociale»"
-        },
-        {
-          "antes": "Citește răspunsurile cu voce tare. Cea care sună mai mult a tine câștigă.",
-          "ahora": "Citește răspunsurile cu voce tare. Cea care sună mai mult ca tine câștigă.",
-          "motivo": "«sună mai mult a tine» es literal"
-        },
-        {
-          "antes": "<1>Amândouă au limite de utilizare.</1> Dacă lucrezi cu fișiere mari, le vei simți mai repede. Te anunță când ajungi acolo.",
-          "ahora": "<1>Amândouă au limite de utilizare.</1> Dacă lucrezi cu fișiere mari, le vei observa mai repede. Te anunță când le atingi.",
-          "motivo": "«le vei simți» y «când ajungi acolo» se aleargă del original"
+          "es": "Sí, y mucha gente lo hace: una para el día a día y la otra para lo que esa hace peor. No hay que elegir para siempre.",
+          "ahora": "Da, și multă lume o face: una pentru zi de zi și cealaltă pentru ce face prima mai prost. Nu trebuie să alegi pentru totdeauna.",
+          "propuesta": "Da, și multă lume o face: una pentru zi de zi și cealaltă pentru ce face aceea mai prost. Nu trebuie să alegi pentru totdeauna.",
+          "motivo": "«ce face prima mai prost» es ambiguo y no dice «lo que esa hace peor»"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 12,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 3070,
-      "por_revisar": 123,
-      "sellados": 123,
-      "corregidos": 7,
-      "ejemplos": [
+      "por_revisar": 32,
+      "sellados": 32,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Gemini skapar videor på några sekunder från en mening eller från dina foton, dock inte i alla konton. ChatGPT gör inga videor idag: OpenAI stängde Sora, deras generator, i {n1}.",
-          "ahora": "Gemini skapar videor på några sekunder från en mening eller från dina foton, dock inte i alla konton. ChatGPT gör inga videor idag: OpenAI stängde Sora, sin generator, i {n1}.",
-          "motivo": "«deras generator» no concuerda con OpenAI (singular)"
+          "es": "<1>Tienes un Android y todo en Google:</1> empieza por Gemini. Ya está en casa.",
+          "ahora": "<1>Du har en Android och allt i Google:</1> börja med Gemini. Den är redan hemma där.",
+          "propuesta": "<1>Du har en Android och allt i Google:</1> börja med Gemini. Den finns redan där.",
+          "motivo": "«hemma där» suena raro; el original dice «ya está en casa»"
         },
         {
-          "antes": "Sammanfattar mejl från Gmail, skapar möten i din kalender och, i Android, sätter till och med alarm. ChatGPT kopplas också till Gmail och Drive, men du måste länka kontot och det beror på vilket du har.",
-          "ahora": "Sammanfattar mejl från Gmail, skapar möten i din kalender och, i Android, sätter till och med alarm. ChatGPT kopplas också till Gmail och Drive, men du måste länka kontot och det beror på vilket konto du har.",
-          "motivo": "«vilket du har» concuerda mal con «kontot»"
+          "es": "<1>Haces carteles y fotos para un negocio:</1> abre la fila de imágenes de la tabla y quédate con la que vaya delante.",
+          "ahora": "<1>Du gör affischer och foton till ett företag:</1> öppna bildraden i tabellen och välj den som ligger före.",
+          "propuesta": "<1>Du gör affischer och foton till ett företag:</1> öppna bildraden i tabellen och håll dig till den som ligger först.",
+          "motivo": "«välj den som ligger före» es literal; el original dice «quédate con la que vaya delante»"
         },
         {
-          "antes": "<1>Du gör affischer och foton till ett företag:</1> öppna bildraden i tabellen och håll dig till den som ligger före.",
-          "ahora": "<1>Du gör affischer och foton till ett företag:</1> öppna bildraden i tabellen och välj den som står först.",
-          "motivo": "«håll dig till den som ligger före» es literal e incomprensible"
+          "es": "<1>Estudias:</1> mira las filas de <2>mates</2> y de <3>ciencia e historia</3>, y pídele que te pregunte la lección.",
+          "ahora": "<1>Du pluggar:</1> titta på raderna för <2>matte</2> och <3>naturvetenskap och historia</3>, och be den att förhöra dig på läxan.",
+          "propuesta": "<1>Du pluggar:</1> titta på raderna för <2>matte</2> och <3>naturvetenskap och historia</3>, och be den att förhöra dig på lektionen.",
+          "motivo": "«läxan» no es «la lección»; «förhöra dig på» es correcto, pero «lektionen» es más fiel"
         },
         {
-          "antes": "Den stora skillnaden är en: ChatGPT skapar foton och illustrationer och Claude gör det inte. Om du gör affischer, loggor eller retuscher har du redan svaret. För att skriva, plugga, programmera eller läsa långa dokument ",
-          "ahora": "Den stora skillnaden är en sak: ChatGPT skapar foton och illustrationer och Claude gör det inte. Om du gör affischer, loggor eller retuscher har du redan svaret. För att skriva, plugga, programmera eller läsa långa dokum",
-          "motivo": "«en» suena raro; «en sak»"
+          "es": "<1>Un {o1} y un {o2} se parecen mucho.</1> Fíjate en las filas donde una va muy por detrás, que ahí sí se nota.",
+          "ahora": "<1>En {o1} och en {o2} plats skiljer inte mycket.</1> Titta på raderna där en ligger långt efter, för där märks det.",
+          "propuesta": "<1>En {o1} och en {o2} plats liknar varandra mycket.</1> Titta på raderna där en ligger långt efter, för där märks det.",
+          "motivo": "«skiljer inte mycket» cambia el sentido: el original dice que se parecen mucho"
         },
         {
-          "antes": "Claude har artefakterna: du ber om en liten webbplats, ett dokument eller en kalkylator och den dyker upp bredvid chatten, redo att pilla på och dela.",
-          "ahora": "Claude har artefakterna: du ber om en liten webbplats, ett dokument eller en kalkylator och den dyker upp bredvid chatten, redo att använda och dela.",
-          "motivo": "«pilla på» för talspråkligt; «använda»"
+          "es": "Cara a cara",
+          "ahora": "Sida vid sida",
+          "propuesta": "Ansikte mot ansikte",
+          "motivo": "«Cara a cara» es «ansikte mot ansikte», no «sida vid sida»"
         },
         {
-          "antes": "<1>Du tillbringar dagen med kontrakt och rapporter:</1> jämför raden <2>läsa PDF och dokument</2>, för det är där det mesta står på spel.",
-          "ahora": "<1>Du tillbringar dagen med kontrakt och rapporter:</1> jämför raden <2>läsa PDF och dokument</2>, för det är där du har mest att förlora.",
-          "motivo": "«där det mesta står på spel» cambia el sentido de «donde más te vas a jugar»"
+          "es": "PDF con gráficos: mira el tamaño",
+          "ahora": "PDF med diagram: kolla längden",
+          "propuesta": "PDF med diagram: kolla storleken",
+          "motivo": "«tamaño» es tamaño, no longitud"
         },
         {
-          "antes": "Jag skickar ett dokument. Säg de fem viktigaste sakerna, på vilken sida var och en står och vilken del du tyckte var otydligast.",
-          "ahora": "Jag skickar ett dokument. Säg de fem sakerna jag behöver veta, på vilken sida var och en står och vilken del du tyckte var otydligast.",
-          "motivo": "«de fem viktigaste sakerna» añade «viktigaste»; el original dice «las cinco cosas»"
+          "es": "En esto, tablas",
+          "ahora": "Här är det oavgjort",
+          "propuesta": "Här är det jämnt",
+          "motivo": "«tablas» significa empate, no «oavgjort»"
+        },
+        {
+          "es": "Gemini crea vídeos de unos segundos desde una frase o desde tus fotos, aunque no en todas las cuentas. ChatGPT hoy no hace vídeos: OpenAI cerró Sora, su generador, en {n1}.",
+          "ahora": "Gemini skapar videor på några sekunder från en mening eller från dina foton, dock inte i alla konton. ChatGPT gör inga videor i dag: OpenAI stängde Sora, sin generator, {n1}.",
+          "propuesta": "Gemini skapar videor på några sekunder från en mening eller från dina foton, dock inte i alla konton. ChatGPT gör inga videor i dag: OpenAI stängde Sora, sin generator, i {n1}.",
+          "motivo": "«unos segundos» es unos segundos, no «några sekunder»; falta preposición ante la fecha"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 9,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 151,
-    "entrada": 200735,
-    "salida": 20504
+    "llamadas": 20,
+    "entrada": 42368,
+    "salida": 7968
   },
-  "gasto_dolares": 0.042,
+  "gasto_dolares": 0.011,
   "avisos": []
 }
