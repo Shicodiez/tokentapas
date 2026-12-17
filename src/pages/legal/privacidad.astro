@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { redes } from '../../data/redes';
 import { titular, anunciosActivos, ACTUALIZADO_LEGAL } from '../../lib/titular';
 const correo = titular.email;
 ---
@@ -34,9 +35,18 @@ const correo = titular.email;
       <li>Base legal: tu consentimiento al escribirnos (art. 6.1.a RGPD).</li>
     </ul>
 
+    <h3 id="redes">4. Si nos sigues o nos escribes en las redes</h3>
+    <p>TokenTapas tiene perfil en Instagram, TikTok, YouTube, Threads y Bluesky. Si nos sigues, comentas, das a «me gusta» o nos mandas un mensaje, vemos tu nombre de usuario y lo que hayas hecho público o nos hayas escrito. Lo usamos solo para contestarte y cuidar la conversación. No lo copiamos a ninguna lista ni lo usamos para enviarte publicidad.</p>
+    <p>Las redes también nos dan estadísticas de los vídeos (visitas, «me gusta», comentarios). Las miramos en totales, para saber qué interesa más.</p>
+    <ul>
+      <li>Base legal: tu consentimiento al escribirnos (art. 6.1.a RGPD) e interés legítimo en atender los perfiles y saber qué vídeos funcionan (art. 6.1.f RGPD).</li>
+      <li>Cada red trata además tus datos por su cuenta, con sus propias normas. En las estadísticas podemos ser responsables junto con la red (art. 26 RGPD).</li>
+      <li>Política de privacidad de cada red: <span translate="no">{redes.map((r, i) => <>{i > 0 && ' · '}<a href={r.privacidad} rel="noopener">{r.nombre}</a></>)}</span></li>
+    </ul>
+
     {anunciosActivos ? (
       <>
-        <h3>4. Publicidad</h3>
+        <h3>5. Publicidad</h3>
         <p>La web muestra anuncios de <strong>Google AdSense</strong> (Google Ireland Limited). Google y sus socios solo usan cookies o identificadores para anuncios si das tu consentimiento en el aviso de cookies. Si no lo das, los anuncios no se personalizan. Puedes cambiar tu decisión cuando quieras desde el enlace «Configurar cookies».</p>
         <ul>
           <li>Base legal: tu consentimiento (art. 6.1.a RGPD).</li>
@@ -45,7 +55,7 @@ const correo = titular.email;
       </>
     ) : (
       <>
-        <h3>4. Publicidad</h3>
+        <h3>5. Publicidad</h3>
         <p>Ahora mismo la web <strong>no muestra anuncios</strong>. Si en el futuro los muestra, te pediremos antes tu consentimiento y lo explicaremos aquí.</p>
       </>
     )}
@@ -56,10 +66,12 @@ const correo = titular.email;
       {anunciosActivos && <li><strong>Google</strong>, para los anuncios, solo si das tu consentimiento.</li>}
     </ul>
     <p>Estas empresas pueden tratar datos fuera de la Unión Europea, por ejemplo en EE. UU. Lo hacen con las garantías que exige el RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
+    <p>Las redes sociales reciben tus datos si entras en nuestros perfiles o nos escribes por ellas, y los tratan según su propia política. Los enlaces de esta web no les mandan nada hasta que los pulsas.</p>
     <p>No vendemos ni cedemos datos a nadie más, salvo obligación legal.</p>
 
     <h2>Cuánto tiempo</h2>
     <p>Solo el necesario para cada fin: los datos técnicos los gestiona Cloudflare durante poco tiempo y por seguridad; los correos, hasta resolver tu consulta.</p>
+    <p>En las redes, los comentarios siguen ahí hasta que los borres tú o los borremos nosotros. Los mensajes privados los borramos cuando el asunto está resuelto.</p>
 
     <h2>Tus derechos</h2>
     <p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo, llevártelos (portabilidad) y retirar tu consentimiento, escribiendo {correo ? <a href={`mailto:${correo}`} translate="no">{correo}</a> : 'al correo de contacto'}. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
