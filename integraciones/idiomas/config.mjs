@@ -9,7 +9,10 @@ export const ORIGEN = { codigo: 'es', nombre: 'Español' };
 // Textos que la web necesita aunque no salgan en ninguna página española.
 export const SUELTOS = ['Idiomas', '¿Qué IA uso?', 'La carta', 'La escuela', 'Trucos de la casa', 'Por temática', 'Novedades', 'Lo que se cuece', 'Lo legal', 'La IA, en raciones pequeñas.',
   // Botones de compartir (src/components/Compartir.astro): aquí para que el Revisor les ponga sello ANTES de salir en las páginas
-  '¿A quién le vendría bien esto?', 'Compartir', 'Copiar enlace', '¡Enlace copiado!', 'No se ha podido copiar'];
+  '¿A quién le vendría bien esto?', 'Compartir', 'Copiar enlace', '¡Enlace copiado!', 'No se ha podido copiar',
+  // Textos de una página que aún no ha salido: se suben aquí primero para que, al publicarla, ya estén traducidos y con sello en todos los idiomas.
+  // Cuando la página esté en la web, el archivo se deja en [].
+  ...JSON.parse(fs.readFileSync(new URL('./adelantos.json', import.meta.url), 'utf8'))];
 
 const ordinalEn = (n) => { const d = n % 100; return n + (d > 10 && d < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'); };
 const ORDINAL = {
