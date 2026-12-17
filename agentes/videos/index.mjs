@@ -6,6 +6,7 @@ import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerJson, escribirJson, existe, hoyMadrid, fechaHoraMadrid, sumarDias } from '../comun/util.mjs';
+import { decisionesVideos } from '../redes/cola.mjs';
 import { comprobar as bluesky } from '../redes/lib/bluesky.mjs';
 import { comprobar as youtube } from '../redes/lib/youtube.mjs';
 import { comprobar as instagram } from '../redes/lib/instagram.mjs';
@@ -16,6 +17,14 @@ const REDES = { bluesky, youtube, instagram, threads, pinterest, tiktok };
 const REGISTRO = 'agentes/registro/videos.json';
 const abrir = async (raiz) => ({ agente: 'videos', hechos: [], fallos: {}, ...(await leerJson(path.join(raiz, REGISTRO), {})) });
 const cerrar = (raiz, r, estado, resumen) => escribirJson(path.join(raiz, REGISTRO), Object.assign(r, { fecha: fechaHoraMadrid(), fecha_dia: hoyMadrid(), estado, resumen }));
+
+const MAX_ESPERA = 10;
+// Vídeos que Sergio todavía no ha mirado, y los que tienen su Vale y no han salido: su archivo no se puede borrar.
+export async function sinAcabar(raiz) {
+  const d = decisionesVideos(await leerJson(path.join(raiz, 'control/decisiones.json'), []));
+  const fuera = new Set((await leerJson(path.join(raiz, 'agentes/registro/redes.json'), {})).publicados?.map((p) => p.video) ?? []);
+  return (await leerJson(path.join(raiz, 'agentes/redes/videos.json'), [])).map((v) => v.id).filter((id) => !fuera.has(id) && d.get(id)?.orden !== 'no');
+}
 
 export async function decidir({ raiz, evento, hoy = hoyMadrid() }) {
   if (await existe(path.join(raiz, 'agentes/PARADA'))) return { cuantos: 0, motivo: 'Freno echado.' };
@@ -28,6 +37,7 @@ export async function decidir({ raiz, evento, hoy = hoyMadrid() }) {
   const repesca = r.estado === 'fallo' && r.fecha_dia === sumarDias(hoy, -1);   // ayer tocaba y no salió
   if (!dias.includes(dia) && !repesca) return { cuantos: 0, motivo: 'Hoy no toca vídeo.' };
   if (r.hechos.some((h) => h.fecha === hoy)) return { cuantos: 0, motivo: 'El de hoy ya está hecho.' };
+  if ((await sinAcabar(raiz)).length >= MAX_ESPERA) return { cuantos: 0, motivo: `Ya hay ${MAX_ESPERA} vídeos esperando en La cocina.` };
   return { cuantos: 1, motivo: 'Toca vídeo.' };
 }
 
@@ -44,7 +54,7 @@ export async function guardar({ raiz, carpeta, url }) {
   const { id, fecha, truco, ia, cliente, tercero, gag, decorado, nota } = g;
   r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, ia, cliente, tercero, gag, decorado, nota, aprobado, video: url, dur: inf.dur, ojo: inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])) }];
   delete r.fallos[truco];
-  await cerrar(raiz, r, 'ok', `Vídeo hecho: «${truco}» (${inf.dur} s). ${aprobado ? 'Se publica solo.' : 'Guardado, sin publicar: espera el sí de Sergio.'}`);
+  await cerrar(raiz, r, 'ok', `Vídeo hecho: «${truco}» (${inf.dur} s). ${aprobado ? 'Se publica solo.' : 'Espera el Vale de Sergio en La cocina.'}`);
   if (aprobado) await escribirJson(path.join(raiz, 'agentes/redes/orden.json'), { accion: 'publicar', video: id });
   return { id, aprobado };
 }
@@ -60,6 +70,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [que, carpeta, dato] = process.argv.slice(2); const raiz = process.cwd(); const salida = (o) => (process.env.GITHUB_OUTPUT ? appendFile(process.env.GITHUB_OUTPUT, Object.entries(o).map(([k, v]) => `${k}=${v}\n`).join('')) : null);
   if (que === 'decidir') { const d = await decidir({ raiz, evento: process.env.GITHUB_EVENT_NAME }); console.log(d.motivo); await salida({ cuantos: d.cuantos, truco: d.truco ?? '' }); }
   else if (que === 'guardar') { const d = await guardar({ raiz, carpeta, url: dato }); console.log(JSON.stringify(d)); if (d.aprobado) await salida({ publicar: 'si' }); }
+  else if (que === 'pendientes') console.log((await sinAcabar(raiz)).join('\n'));
   else if (que === 'fallo') await fallo({ raiz, carpeta, motivo: dato });
-  else throw new Error('Uso: decidir | guardar | fallo');
+  else throw new Error('Uso: decidir | guardar | pendientes | fallo');
 }

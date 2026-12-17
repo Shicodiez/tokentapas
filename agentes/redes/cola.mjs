@@ -1,0 +1,49 @@
+// La cola de los vídeos con el «Vale» de Sergio, que se da en La cocina (control/decisiones.json, tipo "video").
+// Sale UNO al día, el que lleve más tiempo con su Vale. Si uno se quedó a medias en alguna red, se termina antes.
+//   node agentes/redes/cola.mjs   -> si toca, aprueba el vídeo en videos.json, deja la orden y escribe publicar=si en GITHUB_OUTPUT
+import { appendFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { existe, leerJson, escribirJson, hoyMadrid, sumarDias } from '../comun/util.mjs';
+
+// Última palabra de Sergio sobre cada vídeo: Map(id -> { orden: 'vale' | 'no', fecha, mensaje, puesto })
+export function decisionesVideos(decisiones) {
+  const m = new Map();
+  (Array.isArray(decisiones) ? decisiones : []).forEach((d, puesto) => {
+    if (d?.tipo !== 'video' || typeof d.id !== 'string') return;
+    if (d.orden === 'vale' || d.orden === 'no') m.set(d.id, { orden: d.orden, fecha: d.fecha ?? '', mensaje: String(d.mensaje ?? '').trim().slice(0, 300), puesto });
+    else if (d.orden === 'esperar') m.delete(d.id);
+  });
+  return m;
+}
+
+export function siguiente({ videos, decisiones, registro, activas, hoy }) {
+  const dichas = decisionesVideos(decisiones); const publicados = registro?.publicados ?? [];
+  const en = (id) => publicados.filter((p) => p.video === id);
+  const faltan = (id) => activas.filter((r) => !en(id).some((p) => p.red === r));
+  const conVale = videos.filter((v) => dichas.get(v.id)?.orden === 'vale').sort((a, b) => dichas.get(a.id).puesto - dichas.get(b.id).puesto);
+  // a medias: empezó a salir hace como mucho 2 días y le falta alguna red
+  const medias = conVale.find((v) => en(v.id).length && faltan(v.id).length && en(v.id)[0].fecha.slice(0, 10) >= sumarDias(hoy, -2));
+  if (medias) return { video: medias.id, motivo: `«${medias.id}» se quedó a medias: falta ${faltan(medias.id).join(', ')}.` };
+  const nuevo = conVale.find((v) => !en(v.id).length);
+  if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
+  if (publicados.some((p) => p.fecha.startsWith(hoy))) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
+  return { video: nuevo.id, motivo: `Sale «${nuevo.id}».` };
+}
+
+export async function cola({ raiz, hoy = hoyMadrid() }) {
+  const ruta = (r) => path.join(raiz, r);
+  if (await existe(ruta('agentes/PARADA'))) return { video: null, motivo: 'Freno echado.' };
+  const videos = await leerJson(ruta('agentes/redes/videos.json'), []);
+  const s = siguiente({ videos, hoy, decisiones: await leerJson(ruta('control/decisiones.json'), []), registro: await leerJson(ruta('agentes/registro/redes.json'), {}), activas: await leerJson(ruta('agentes/redes/activas.json'), []) });
+  if (s.video) {
+    await escribirJson(ruta('agentes/redes/videos.json'), videos.map((v) => (v.id === s.video ? { ...v, aprobado: true } : v)));
+    await escribirJson(ruta('agentes/redes/orden.json'), { accion: 'publicar', video: s.video });
+  }
+  return s;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const s = await cola({ raiz: process.cwd() }); console.log(s.motivo);
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `publicar=${s.video ? 'si' : 'no'}\n`);
+}

@@ -25,13 +25,14 @@ if [ $r = 0 ]; then
   ffmpeg -v error -y -i "$T/video.mp4" -vf scale=540:-2 -c:v libx264 -preset fast -crf 30 -c:a aac -b:a 96k "$T/pequeno.mp4"
   node $A/ojo.mjs "$T/pequeno.mp4" "$T/guion.json" "$T/informe.json"; r=$?
 fi
-# Los vídeos van a la rama «videos», que solo guarda los últimos: así el repositorio no engorda.
+PEND=$(node $A/index.mjs pendientes); [ -n "$PEND" ] || PEND=ninguno
+# Los vídeos van a la rama «videos», que solo guarda los 12 últimos y los que no han salido: así el repositorio no engorda.
 ID=$(node -p "JSON.parse(require('fs').readFileSync('$T/guion.json')).id"); V=$(mktemp -d /tmp/rama-XXXX)
 if ! git clone -q --depth 1 -b videos "$REPO" "$V" 2>/dev/null; then git init -q -b videos "$V"; fi
 [ $r = 3 ] && ID="NO-VALE-$ID"
 cp "$T/video.mp4" "$V/$ID.mp4"; cp "$T/hoja.jpg" "$V/$ID.jpg"; node -e "const f=require('fs'),j=(x)=>{try{return JSON.parse(f.readFileSync('$T/'+x))}catch{return null}};f.writeFileSync('$V/$ID.json',JSON.stringify({guion:j('guion.json'),informe:j('informe.json'),escena:j('escena.json'),voces:j('voces/voces.json')},null,1))"
 ( cd "$V"; git config user.name "Videos TokenTapas"; git config user.email "videos@tokentapas.com"
-  ls *.json | sed 's/^NO-VALE-//' | sort | head -n -12 | sed 's/\.json$//' | while read -r x; do rm -f "$x".* "NO-VALE-$x".*; done
+  ls *.json | sed 's/^NO-VALE-//' | sort | head -n -12 | sed 's/\.json$//' | grep -vxF "$PEND" | while read -r x; do rm -f "$x".* "NO-VALE-$x".*; done
   git checkout -q --orphan limpia; git add -A; git commit -qm "[CF-Pages-Skip] Últimos vídeos"; git push -qf "$REPO" HEAD:videos ) || mal "No se ha podido guardar el vídeo."
 [ $r = 3 ] && mal "El vídeo no ha pasado los controles."
 URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/videos/$ID.mp4"

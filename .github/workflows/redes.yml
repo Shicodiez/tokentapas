@@ -1,12 +1,18 @@
 name: Redes
 
-# Se lanza al cambiar agentes/redes/orden.json en main, o a mano.
+# Publica cuando cambia agentes/redes/orden.json, a mano, o cuando hay un vídeo con el «Vale» de Sergio:
+# al pulsarlo en La cocina (control/decisiones.json) y cada día al acabar la Cadena. Sale uno al día (agentes/redes/cola.mjs).
 on:
+  workflow_run:
+    workflows: ["Cadena"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - agentes/redes/orden.json
+      - control/decisiones.json
 
 permissions:
   contents: write
@@ -30,7 +36,22 @@ jobs:
         with:
           node-version: "22"
 
+      # Si lo que ha cambiado es la orden, se cumple tal cual. Si no, se mira la cola de los vídeos con Vale.
+      - name: Mirar la cola
+        id: cola
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          if [ "$EVENTO" = workflow_dispatch ]; then echo "publicar=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENTO" = push ]; then
+            git fetch -q --depth 1 origin "$ANTES" "$GITHUB_SHA"
+            if git diff --name-only "$ANTES" "$GITHUB_SHA" | grep -qx agentes/redes/orden.json; then echo "publicar=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          node agentes/redes/cola.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Cumplir la orden
+        if: steps.cola.outputs.publicar == 'si'
         env:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -44,14 +65,15 @@ jobs:
         shell: bash
 
       - name: Guardar el registro
-        if: always()
+        if: always() && steps.cola.outputs.publicar == 'si'
         run: |
           git config user.name "Redes TokenTapas"
           git config user.email "redes@tokentapas.com"
           if [ -f agentes/registro/redes.json ]; then git add agentes/registro/redes.json; fi
+          git add agentes/redes/videos.json agentes/redes/orden.json
           if git diff --cached --quiet; then
             echo "No hay nada nuevo que guardar."
           else
-            git commit -m "Redes: registro del $(date -u +%F)"
-            git push || (git pull --rebase && git push)
+            git commit -m "[CF-Pages-Skip] Redes: registro del $(date -u +%F)"
+            for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep $((i*3)); done; exit 1
           fi

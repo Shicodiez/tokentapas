@@ -8,6 +8,8 @@ import { fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
 import { pedirJson } from '../videos/lib/gemini.mjs';
 import { decidir, guardar, fallo } from '../videos/index.mjs';
 
+import { siguiente, cola, decisionesVideos } from '../redes/cola.mjs';
+
 let mal = 0;
 const prueba = async (n, f) => { try { await f(); console.log(`OK   ${n}`); } catch (e) { mal++; console.log(`FALLO ${n}: ${e.message}`); } };
 const trucos = JSON.parse(await readFile('data/trucos.json', 'utf8'));
@@ -81,4 +83,23 @@ await prueba('los días, el freno y la orden', async () => {
   await c.poner('agentes/registro/videos.json', { hechos: [{ fecha: '2026-12-18' }] }); assert.equal(await d('2026-12-18'), 0); await c.poner('agentes/PARADA', ''); assert.equal(await d('2026-12-21', 'push'), 0);
 });
 await prueba('los textos caben en todas las redes', () => { const t = textosRedes({ ...B, entradilla: 'a'.repeat(170) }, T); assert([...t.bluesky].length <= 300, `bluesky ${[...t.bluesky].length}`); assert(/^¿Saltas de app en app\? 🍢/.test(t.tiktok)); });
+const V = ['a', 'b', 'c'].map((id) => ({ id, aprobado: false })); const vale = (id, orden = 'vale', mensaje) => ({ tipo: 'video', id, orden, mensaje }); const RR = ['bluesky', 'youtube'];
+const sale = (decisiones, publicados = []) => siguiente({ videos: V, decisiones, registro: { publicados }, activas: RR, hoy: '2026-12-18' }).video;
+const pub = (video, fecha, redes = RR) => redes.map((red) => ({ video, red, fecha: `${fecha}T07:00` }));
+await prueba('cola: sin Vale no sale nada; una decisión de otra cosa no cuenta', () => { assert.equal(sale([]), null); assert.equal(sale([{ tipo: 'propuesta', id: 'a', decision: 'si' }, vale('inventado')]), null); });
+await prueba('cola: sale por orden de Vale, uno al día', () => { assert.equal(sale([vale('b'), vale('a')]), 'b'); assert.equal(sale([vale('b'), vale('a')], pub('b', '2026-12-18')), null); assert.equal(sale([vale('b'), vale('a')], pub('b', '2026-12-17')), 'a'); assert.equal(sale([vale('b')], pub('b', '2026-12-10')), null); });
+await prueba('cola: manda lo último que diga Sergio', () => { assert.equal(sale([vale('a'), vale('a', 'no')]), null); assert.equal(sale([vale('a'), vale('a', 'esperar')]), null); assert.equal(sale([vale('a', 'no'), vale('a')]), 'a'); });
+await prueba('cola: lo que quedó a medias se termina aunque ya haya salido hoy', () => { assert.equal(sale([vale('a')], pub('a', '2026-12-18', ['bluesky'])), 'a'); assert.equal(sale([vale('a')], pub('a', '2026-12-10', ['bluesky'])), null); });
+await prueba('cola: aprueba solo ese vídeo y respeta el freno', async () => {
+  const c = await casa({ 'agentes/redes/videos.json': V, 'agentes/redes/activas.json': RR }); await mkdir(path.join(c.raiz, 'control')); await c.poner('control/decisiones.json', [vale('b')]);
+  await c.poner('agentes/PARADA', ''); assert.equal((await cola({ raiz: c.raiz })).video, null); await (await import('node:fs/promises')).rm(path.join(c.raiz, 'agentes/PARADA'));
+  await cola({ raiz: c.raiz }); assert.deepEqual((await c.leer('agentes/redes/videos.json')).map((v) => v.aprobado), [false, true, false]); assert.deepEqual(await c.leer('agentes/redes/orden.json'), { accion: 'publicar', video: 'b' });
+});
+await prueba('un «No» repite el truco con otro guion; con dos, se deja', () => {
+  const r = { hechos: [{ id: 'x1', truco: T.titulo }], fallos: {} }; const d = (...l) => decisionesVideos(l);
+  assert.equal(elegirTruco([T], r), null); assert.equal(elegirTruco([T], r, null, d(vale('x1', 'no'))).titulo, T.titulo);
+  r.hechos.push({ id: 'x2', truco: T.titulo }); assert.equal(elegirTruco([T], r, null, d(vale('x1', 'no'))), null); assert.equal(elegirTruco([T], r, null, d(vale('x1', 'no'), vale('x2', 'no'))), null);
+});
+await prueba('el porqué del «No» llega al guionista', async () => { const p = gemini({ guiones: [B] }, nota()); await escribir({ truco: T, r: R, anteriores: [], pegas: ['Demasiado cuñado'], pedir: p, avisar() {} }); assert.match(p.vistos[0], /Demasiado cuñado/); });
+await prueba('con 10 sin mirar, no hace más', async () => { const c = await casa({ 'agentes/redes/videos.json': Array.from({ length: 10 }, (_, i) => ({ id: `v${i}` })) }); const d = () => decidir({ raiz: c.raiz, evento: 'workflow_run', hoy: '2026-12-18' }); assert.equal((await d()).cuantos, 0); await mkdir(path.join(c.raiz, 'control')); await c.poner('control/decisiones.json', [vale('v1', 'no')]); assert.equal((await d()).cuantos, 1); });
 console.log(mal ? `${mal} fallos` : 'Todo bien'); process.exitCode = mal ? 1 : 0;

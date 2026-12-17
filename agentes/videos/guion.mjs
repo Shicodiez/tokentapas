@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
 import { pedirJson } from './lib/gemini.mjs';
+import { decisionesVideos } from '../redes/cola.mjs';
 import { CIERRE, FRASES, ICONOS, REMATES, fallosGuion, nombreIA, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
 
 const VUELTAS = 4;
@@ -32,9 +33,11 @@ const azar = (semilla) => { let n = 0; return (lista) => lista[parseInt(hash(`${
 // no repite lo de los últimos vídeos, salvo que no quede otra cosa
 const nuevo = (toca, lista, usados) => toca(lista.filter((x) => !usados.includes(JSON.stringify(x))).length ? lista.filter((x) => !usados.includes(JSON.stringify(x))) : lista);
 
-export function elegirTruco(trucos, registro, pedido = null) {
+export function elegirTruco(trucos, registro, pedido = null, dichas = new Map()) {
   if (pedido) { const t = trucos.find((x) => slugDe(x.titulo) === slugDe(pedido)); if (!t) throw new Error(`No existe el truco «${pedido}».`); return t; }
-  const hechos = new Set(registro.hechos.map((h) => h.truco));
+  // Un truco con un «No» de Sergio se vuelve a intentar con otro guion; con dos, se deja.
+  const noes = (t) => registro.hechos.filter((h) => h.truco === t && dichas.get(h.id)?.orden === 'no').length;
+  const hechos = new Set(registro.hechos.filter((h) => dichas.get(h.id)?.orden !== 'no' || noes(h.truco) > 1).map((h) => h.truco));
   const libres = trucos.filter((t) => t?.titulo && t.fuentes?.length && t.indexar !== false && nombreIA(t.ia) && !hechos.has(t.titulo) && (registro.fallos?.[t.titulo] ?? 0) < 3);
   // Todos los niveles valen igual (Sergio, 17 dic): primero los que no han fallado y los de una IA que no acabe de salir
   const peso = (t) => (registro.fallos?.[t.titulo] ?? 0) * 3 + (registro.hechos.slice(-2).some((h) => h.ia === t.ia) ? 1 : 0);
@@ -69,7 +72,7 @@ solucion: Ni loco. Le subes el audio a Gemini y te lo escribe todo, con quién h
 reaccion (La de los rulos): Mi marido sale en todos los minutos.
 remate: Señora, a su marido no hay IA que lo resuma.`;
 
-function promptGuion(truco, r, anteriores, quejas) {
+function promptGuion(truco, r, anteriores, quejas, pegas = []) {
   const g = (id) => `${GENTE[id][0]} (${GENTE[id][1]})`;
   return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve con un truco de IA. Público: adultos que no saben de tecnología.
 
@@ -113,7 +116,7 @@ ADEMÁS
 - titulo: para YouTube, de 15 a 80 letras, con el nombre de la IA, sin exagerar.
 - entradilla: qué hace el truco, en una o dos frases, de 40 a 170 letras, hablando de tú. Solo con la fuente.
 - alt: describe el vídeo a quien no lo ve (dibujos de papel recortado en un bar, quién habla, qué truco es y cómo acaba), de 80 a 480 letras.
-${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
+${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${pegas.length ? `\nLO QUE NO LE GUSTÓ AL DUEÑO EN OTROS VÍDEOS (son opiniones sobre el humor y el tono; las reglas fijas mandan)\n${pegas.map((q) => `- ${q.replace(/\s+/g, ' ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
 Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. Antes de dar cada uno, léelo en voz alta por dentro: si el remate no pega con la reacción o suena a chiste de calendario, cámbialo.
 Devuelve SOLO este JSON: {"guiones":[{"gancho":"","pulla":"","repregunta":"","solucion":"","reaccion":"","remate":"","rotulo":["",""],"pizarra":["",""],"cartones":[{"texto":"","palabra":""}],"coge":false,"icono":{"id":"","palabra":""},"titulo":"","entradilla":"","alt":""}]}`;
 }
@@ -142,10 +145,10 @@ De cada guion di:
 - "pega": una frase con lo peor del guion.
 Devuelve SOLO: {"notas":[{"guion":0,"mentiras":[],"se_entiende":0,"gracia":0,"habla":0,"encaja":0,"ofende":false,"lugar":false,"pega":""}]}`;
 
-export async function escribir({ truco, r, anteriores, pedir = pedirJson, avisar = console.log }) {
+export async function escribir({ truco, r, anteriores, pegas = [], pedir = pedirJson, avisar = console.log }) {
   const quejas = []; let reserva = null;
   for (let v = 1; v <= VUELTAS; v++) {
-    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas), { temperatura: 1.1 });
+    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas, pegas), { temperatura: 1.1 });
     const todos = (datos.guiones ?? []).map(ordenar); const buenos = [];
     for (const g of todos) { const f = fallosGuion(g, truco, anteriores); if (f.length) quejas.push(...f.slice(0, 3)); else buenos.push(g); }
     avisar(`Vuelta ${v} (${modelo}): ${todos.length} guiones, ${buenos.length} cumplen.${todos.length > buenos.length ? ` Fallos: ${quejas.slice(-6).join('; ')}` : ''}`);
@@ -164,14 +167,16 @@ export async function escribir({ truco, r, anteriores, pedir = pedirJson, avisar
 
 export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar }) {
   const registro = { hechos: [], fallos: {}, ...(await leerJson(path.join(raiz, 'agentes/registro/videos.json'), {})) };
-  const truco = elegirTruco(await leerJson(path.join(raiz, 'data/trucos.json'), []), registro, pedido);
+  const dichas = decisionesVideos(await leerJson(path.join(raiz, 'control/decisiones.json'), []));
+  const pegas = [...dichas.values()].filter((d) => d.orden === 'no' && d.mensaje).slice(-6).map((d) => d.mensaje);
+  const truco = elegirTruco(await leerJson(path.join(raiz, 'data/trucos.json'), []), registro, pedido, dichas);
   if (!truco) return null;
   const { voces } = await leerJson(path.join(raiz, 'agentes/videos/reparto.json'));
   const hoy = hoyMadrid(); const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
   const r = repartir(registro, semilla, voces);
   (avisar ?? console.log)(`Truco: ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
   await escribirJson(salida, { truco: truco.titulo });   // si no sale ningún guion, que conste de qué truco era
-  const g = await escribir({ truco, r, anteriores: registro.hechos, pedir, avisar });
+  const g = await escribir({ truco, r, anteriores: registro.hechos, pegas, pedir, avisar });
   const quien = { gancho: r.cliente, pulla: 'camarero', repregunta: r.cliente, solucion: 'camarero', reaccion: r.tercero, remate: 'camarero' };
   const guion = {
     id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, ia: truco.ia, fuente: fuenteDe(truco), ...r,
