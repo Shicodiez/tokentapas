@@ -4,6 +4,7 @@ Deja un WAV por frase y voces.json, con el momento exacto de cada palabra.
 """
 import difflib, hashlib, json, os, random, re, sys, time, unicodedata
 import numpy as np, soundfile as sf
+from scipy.signal import resample_poly
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MODELO = 'Qwen/Qwen3-TTS-12Hz-0.6B-Base'
 INTENTOS, BIEN, ACEPTABLE, PAUSA = 4, .93, .86, .15
@@ -78,14 +79,14 @@ def main(guion, salida):
     for f in g['frases']:
         voz = rep['voces'][f['personaje']]; dicho = hablado(f['texto'])
         if voz not in moldes: moldes[voz] = tts.create_voice_clone_prompt(ref_audio=os.path.join(AQUI, 'voces', voz+'.wav'), ref_text=rep['frase_referencia'], x_vector_only_mode=False)
-        semilla = int(hashlib.sha256(f"{voz}|{dicho}".encode()).hexdigest()[:8], 16) % 900000; mejor = None; ns = silabas(dicho) if False else sum(silabas(p) for p in dicho.split())
+        semilla = int(hashlib.sha256(f"{voz}|{dicho}".encode()).hexdigest()[:8], 16) % 900000; mejor = None; ns = sum(silabas(p) for p in dicho.split())
         for n in range(INTENTOS):
             s = semilla+n*7919; torch.manual_seed(s); random.seed(s); np.random.seed(s); t0 = time.time()
             # tope de largo: si el modelo se embala y no para, se corta y se repite
             ws, sr = tts.generate_voice_clone(text=dicho, language='Spanish', voice_clone_prompt=moldes[voz], non_streaming_mode=False, do_sample=True, max_new_tokens=int(12.5*(ns*.33+4)))
-            x = np.asarray(ws[0], np.float32).reshape(-1); x = nivelar(acortar_pausas(recortar(x, sr), sr)); dur = len(x)/sr; ruta = os.path.join(salida, f['id']+'.wav')
+            x = np.asarray(ws[0], np.float32).reshape(-1); x = nivelar(acortar_pausas(recortar(x, sr), sr)); assert sr == 24000; dur = len(x)/sr; ruta = os.path.join(salida, f['id']+'.wav')
             sf.write(ruta+'.tmp.wav', x, sr, subtype='PCM_16')
-            seg, _ = oido.transcribe(ruta+'.tmp.wav', language='es', beam_size=5, word_timestamps=True, condition_on_previous_text=False, temperature=0., initial_prompt='tokentapas, Gemini, ChatGPT, arroba')
+            seg, _ = oido.transcribe(resample_poly(x, 2, 3).astype(np.float32), language='es', beam_size=5, word_timestamps=True, condition_on_previous_text=False, temperature=0., initial_prompt='tokentapas, Gemini, ChatGPT, arroba')
             oidas = [(w.word.strip(), w.start, w.end) for q in seg for w in (q.words or [])]; txt = ' '.join(o[0] for o in oidas)
             ac = parecido([f['texto'], dicho], txt); ritmo = ns/dur; nota = ac-(.08 if ritmo < 3.4 or ritmo > 9.5 else 0)
             print(f"{f['id']} intento {n+1}: {dur:.2f} s en {time.time()-t0:.0f} s · {ac:.2f} · {ritmo:.1f} síl/s · «{txt}»", flush=True)
