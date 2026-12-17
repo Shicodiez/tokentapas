@@ -5,7 +5,7 @@
 import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leerJson, escribirJson, existe, hoyMadrid, fechaHoraMadrid } from '../comun/util.mjs';
+import { leerJson, escribirJson, existe, hoyMadrid, fechaHoraMadrid, sumarDias } from '../comun/util.mjs';
 import { comprobar as bluesky } from '../redes/lib/bluesky.mjs';
 import { comprobar as youtube } from '../redes/lib/youtube.mjs';
 import { comprobar as instagram } from '../redes/lib/instagram.mjs';
@@ -24,8 +24,10 @@ export async function decidir({ raiz, evento, hoy = hoyMadrid() }) {
   if (evento === 'workflow_dispatch') return { cuantos: 1, motivo: 'Lanzado a mano.' };
   const { dias = [] } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
   const dia = new Date(`${hoy}T12:00:00Z`).getUTCDay() || 7;
-  if (!dias.includes(dia)) return { cuantos: 0, motivo: 'Hoy no toca vídeo.' };
-  if ((await abrir(raiz)).hechos.some((h) => h.fecha === hoy)) return { cuantos: 0, motivo: 'El de hoy ya está hecho.' };
+  const r = await abrir(raiz);
+  const repesca = r.estado === 'fallo' && r.fecha_dia === sumarDias(hoy, -1);   // ayer tocaba y no salió
+  if (!dias.includes(dia) && !repesca) return { cuantos: 0, motivo: 'Hoy no toca vídeo.' };
+  if (r.hechos.some((h) => h.fecha === hoy)) return { cuantos: 0, motivo: 'El de hoy ya está hecho.' };
   return { cuantos: 1, motivo: 'Toca vídeo.' };
 }
 
@@ -49,7 +51,8 @@ export async function guardar({ raiz, carpeta, url }) {
 
 export async function fallo({ raiz, carpeta, motivo }) {
   const r = await abrir(raiz); const g = await leerJson(path.join(carpeta, 'guion.json'), null); const inf = await leerJson(path.join(carpeta, 'informe.json'), null);
-  if (g?.truco) r.fallos[g.truco] = (r.fallos[g.truco] ?? 0) + 1;
+  // Si lo que falla es Gemini (saturado o sin cupo), el truco no tiene la culpa.
+  if (g?.truco && !/Gemini no contesta/.test(motivo)) r.fallos[g.truco] = (r.fallos[g.truco] ?? 0) + 1;
   await cerrar(raiz, r, 'fallo', `${motivo}${g?.truco ? ` Truco: «${g.truco}».` : ''}${inf?.fallos?.length ? ` ${inf.fallos.join('; ')}` : ''}`.slice(0, 900));
 }
 

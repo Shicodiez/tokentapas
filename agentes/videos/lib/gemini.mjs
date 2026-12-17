@@ -1,14 +1,16 @@
 // Llamadas a Gemini con la clave gratis (secreto GEMINI_API_KEY). La clave nunca sale en los mensajes.
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-export const MODELOS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-flash-latest'];
+export const MODELOS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
+const sinCupo = new Set();   // cada modelo tiene su cupo gratis del día: si se acaba, no se insiste con él
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Devuelve el JSON que escribe el modelo. Si uno está saturado o sin cuota, espera y prueba con el siguiente.
-export async function pedirJson(partes, { clave = process.env.GEMINI_API_KEY?.trim(), temperatura = 1, pedir = fetch, espera = 20000 } = {}) {
+export async function pedirJson(partes, { clave = process.env.GEMINI_API_KEY?.trim(), temperatura = 1, pedir = fetch, espera = 60000 } = {}) {
   if (!clave) throw new Error('Falta el secreto GEMINI_API_KEY en GitHub.');
   const fallos = [];
-  for (let vuelta = 0; vuelta < 2; vuelta++) {
+  for (let vuelta = 0; vuelta < 4; vuelta++) {
     for (const modelo of MODELOS) {
+      if (sinCupo.has(modelo)) continue;
       try {
         const r = await pedir(`${BASE}${modelo}:generateContent`, {
           method: 'POST',
@@ -17,9 +19,10 @@ export async function pedirJson(partes, { clave = process.env.GEMINI_API_KEY?.tr
             contents: [{ role: 'user', parts: typeof partes === 'string' ? [{ text: partes }] : partes }],
             generationConfig: { temperature: temperatura, responseMimeType: 'application/json' },
           }),
-          signal: AbortSignal.timeout(180000),
+          signal: AbortSignal.timeout(120000),
         });
         const d = await r.json().catch(() => ({}));
+        if (r.status === 429 && /quota/i.test(d.error?.message ?? '')) sinCupo.add(modelo);
         if (!r.ok) throw new Error(`${r.status} ${d.error?.message ?? ''}`);
         const texto = (d.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('').trim();
         return { modelo, datos: JSON.parse(texto.replace(/^```(?:json)?\s*/i, '').replace(/```$/, '')) };
@@ -28,7 +31,8 @@ export async function pedirJson(partes, { clave = process.env.GEMINI_API_KEY?.tr
         fallos.push(`${modelo}: ${e.message}`.replaceAll(clave, '***').slice(0, 160));
       }
     }
-    if (vuelta === 0) await dormir(espera);
+    if (sinCupo.size === MODELOS.length) break;
+    if (vuelta < 3) await dormir(espera * (vuelta + 1));
   }
   throw new Error(`Gemini no contesta bien. ${fallos.slice(-4).join(' | ')}`);
 }
