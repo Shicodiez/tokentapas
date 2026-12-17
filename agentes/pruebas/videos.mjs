@@ -1,4 +1,5 @@
 // Pruebas de los vídeos automáticos, sin internet: guion, reparto, textos, permisos para publicar.
+import { slugDe } from '../videos/lib/reglas.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, cp } from 'node:fs/promises';
 import os from 'node:os';
@@ -123,12 +124,12 @@ await prueba('cada vídeo invita al test o a la barra, y salen los cuatro finale
   for (let i = 0; i < 9; i++) assert.equal(new Set(r.hechos.slice(i, i + 4).map((h) => h.invita)).size, 4);
   for (const [id, v] of Object.entries(INVITACIONES)) {
     assert(v.frase.endsWith('tokentapas.com.') && v.cartel.length <= 22, id); await readFile(`src/pages/${v.pagina}/index.astro`);
-    const t = textosRedes(B, T, id); assert.deepEqual(facetas(t.bluesky).slice(0, 1).map((x) => x.features[0].uri), [`https://tokentapas.com/${v.pagina}`]); assert(t.youtube.descripcion.includes(`https://tokentapas.com/${v.pagina}/`) && t.threads.texto.includes(`https://tokentapas.com/${v.pagina}/`));
+    const t = textosRedes(B, T, id); const ruta = `/trucos/${slugDe(T.titulo)}/`; assert.deepEqual(facetas(t.bluesky).map((x) => x.features[0].uri).filter(Boolean), [`https://tokentapas.com${ruta}`]); for (const r of ['instagram', 'tiktok']) assert(t[r].includes(`tokentapas.com${ruta}`) && !/perfil/.test(t[r]), r); assert(t.youtube.descripcion.includes(`https://tokentapas.com/${v.pagina}/`) && t.threads.texto.includes(`https://tokentapas.com/${v.pagina}/`));
   }
 });
 await prueba('la invitación del guion es la misma en la voz, el cartel, los textos y el registro', async () => {
   const x = await hecho({ publicar_solo: false }, BIEN); const g = JSON.parse(await readFile(path.join(x.carpeta, 'guion.json'), 'utf8')); const v = INVITACIONES[g.invita];
-  assert.equal(g.frases.at(-1).texto, v.frase); assert.deepEqual(g.cartel, [v.cartel, 'tokentapas.com']); assert(g.textos.bluesky.includes(v.pagina)); assert.equal((await x.leer('agentes/registro/videos.json')).hechos[0].invita, g.invita);
+  assert.equal(g.frases.at(-1).texto, v.frase); assert.deepEqual(g.cartel, [v.cartel, 'tokentapas.com']); assert(g.textos.youtube.descripcion.includes(v.pagina) && g.textos.bluesky.includes(g.pagina ?? 'tokentapas.com/')); assert.equal((await x.leer('agentes/registro/videos.json')).hechos[0].invita, g.invita);
 });
 const SERIES = { 1: 'error', 3: 'cunado', 5: 'duelo' };
 await prueba('cada serie sale su día, y los demás días no', () => {

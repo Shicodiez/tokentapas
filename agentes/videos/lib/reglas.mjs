@@ -102,18 +102,26 @@ export function fallosGuion(g, truco, anteriores = []) {
 export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 
 // Los textos de cada red, siempre con la misma forma que los del primer vídeo.
+// Cada red lleva debajo el enlace a la página de ESE vídeo (Sergio, 17 dic 2026: «mejor en la explicación de cada vídeo que en el perfil»).
+// En Instagram y TikTok no se puede pulsar, pero se ve y se puede copiar.
 export function textosRedes(g, truco, invita = 'test-1') {
-  const { corto, largo, ...final } = FINALES[invita]; const pagina = final.pagina ?? truco.pagina.replace(/^\/|\/$/g, ''); const web = `tokentapas.com/${pagina}`; const aqui = `${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com`;
+  const { corto, largo, ...final } = FINALES[invita]; const pagina = final.pagina ?? truco.pagina.replace(/^\/|\/$/g, ''); const web = `tokentapas.com/${pagina}`;
   const ias = debeNombrar(truco); const etiqueta = ias.map((ia) => ` #${ia.replace(/\s/g, '')}`).join('');
-  const suya = `https://tokentapas.com${truco.pagina ?? `/trucos/${slugDe(truco.titulo)}/`}`;
+  const ruta = truco.pagina ?? `/trucos/${slugDe(truco.titulo)}/`; const suya = `https://tokentapas.com${ruta}`; const suyaCorta = `tokentapas.com${ruta}`;
+  const mismo = `${web}/` === suyaCorta || web === suyaCorta;   // el duelo y las dudas invitan a la misma página
+  const aqui = mismo ? (final.frase ? `\n\n${final.frase}` : '') : `\n\n${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com.`;
   const p = `${g.rotulo[0]} ${g.rotulo[1]}`.toLowerCase().replace(/^([¿¡]?)(\p{L})/u, (_, s, l) => s + l.toUpperCase()).replace(/\bia\b/g, 'IA').replace(/\bpdf\b/g, 'PDF');
   const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.';
+  const entero = `Entero, paso a paso: ${suyaCorta}`;
+  // Bluesky no deja pasar de 300 letras: si no cabe, se acorta la entradilla, nunca el enlace
+  const sky = (x) => `${p} 🍢\n\n${x}\n\n${entero}\n\n${hecho} #IA${ias.length > 1 ? '' : etiqueta}`;
+  let ex = e; while ([...sky(ex)].length > 300 && ex.length > 20) { const corte = ex.lastIndexOf(' ', ex.length - 3); ex = `${ex.slice(0, corte > 10 ? corte : ex.length - 12).replace(/[,;:.…]+$/, '')}…`; }
   return {
-    bluesky: `${p} 🍢\n\n${e}\n\n${corto} ${web}\n\n${hecho} #IA${ias.length > 1 ? '' : etiqueta}`,
-    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\nEntero, en la web: ${suya}\n\n${largo}: https://${web}/\n\nMás trucos de IA: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...ias, 'trucos de IA'] },
-    instagram: `${p} 🍢\n\n${e}\n\n${aqui} (enlace en el perfil).\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
-    threads: { texto: `${p} 🍢\n\n${e}\n\n${largo}: https://${web}/\n\n${hecho}`, tema: 'Inteligencia artificial' },
-    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${aqui}. ${hecho}`, enlace: suya },
-    tiktok: `${p} 🍢\n\n${e}\n\n${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    bluesky: sky(ex),
+    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\nEntero, en la web: ${suya}${mismo ? `\n\n${final.frase ?? ''}`.trimEnd() : `\n\n${largo}: https://${web}/`}\n\nMás trucos de IA: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...ias, 'trucos de IA'] },
+    instagram: `${p} 🍢\n\n${e}\n\n${entero}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    threads: { texto: `${p} 🍢\n\n${e}\n\nEntero, paso a paso: ${suya}${mismo ? '' : `\n\n${largo}: https://${web}/`}\n\n${hecho}`, tema: 'Inteligencia artificial' },
+    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${entero}. ${hecho}`, enlace: suya },
+    tiktok: `${p} 🍢\n\n${e}\n\n${entero}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
   };
 }
