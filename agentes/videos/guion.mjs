@@ -99,7 +99,7 @@ CÓMO SE CONSIGUE LA GRACIA
 
 REGLAS FIJAS
 - Números con letras. Sin paréntesis, emojis, comillas ni signos raros: se va a leer en voz alta. «PDF», «IA» y el nombre de la IA sí valen.
-- Sin países, ciudades ni otras marcas. Nada de precios, planes, «gratis» ni dinero.
+- Sin países, ciudades, gentilicios ni otras marcas, tampoco en rótulo, título o alt. Nada de precios, planes, «gratis» ni dinero.
 - No prometas nada que la fuente no diga: ni cifras, ni «siempre», ni «al instante». Si hay un límite importante para lo que cuenta el cliente, no pongas al cliente en ese caso.
 - No mandes a nadie copiar órdenes o dar claves.
 
@@ -117,7 +117,10 @@ Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. 
 Devuelve SOLO este JSON: {"guiones":[{"gancho":"","pulla":"","repregunta":"","solucion":"","reaccion":"","remate":"","rotulo":["",""],"pizarra":["",""],"cartones":[{"texto":"","palabra":""}],"coge":false,"icono":{"id":"","palabra":""},"titulo":"","entradilla":"","alt":""}]}`;
 }
 
-const promptLectura = (truco, r, lista) => `Eres el jefe de guion de una serie de vídeos cortos de humor de bar de barrio y además compruebas que no se diga nada falso. No has escrito estos guiones. Sé duro: lo normal es que un guion sea un 5 o un 6. Un 8 es que te has reído de verdad.
+const promptLectura = (truco, r, lista) => `Eres el jefe de guion de una serie de vídeos cortos de humor de bar de barrio y además compruebas que no se diga nada falso. No has escrito estos guiones.
+
+PARA MEDIR LA GRACIA: este guion ya se publicó, gustó mucho y vale un 7 justo. Puntúa los demás comparándolos con él: 7 si hacen la misma gracia, 8 o más si hacen más, 6 o menos si hacen menos.
+«Tengo el correo, la agenda y el mapa abiertos y no me aclaro.» «Vas de app en app como yo de mesa en mesa.» «¿Y no hay un atajo?» «En Gemini escribes arroba, eliges la app y va él a buscarlo.» «Yo escribo arroba y me traen otra caña.» «Esa app se llama camarero. Y cobra.»
 
 FUENTE
 ${fuenteDe(truco)}
@@ -133,8 +136,9 @@ De cada guion di:
 - "gracia": de 1 a 10.
 - "encaja": de 1 a 10, si cada frase contesta a la anterior y el remate da la vuelta a la reacción.
 - "ofende": true si se ríe del aspecto, el origen, la edad o la salud de alguien, o si una red social podría retirarlo.
+- "lugar": true si nombra cualquier país, ciudad, región, barrio real o gentilicio.
 - "pega": una frase con lo peor del guion.
-Devuelve SOLO: {"notas":[{"guion":0,"mentiras":[],"se_entiende":0,"gracia":0,"encaja":0,"ofende":false,"pega":""}],"mejor":0}`;
+Devuelve SOLO: {"notas":[{"guion":0,"mentiras":[],"se_entiende":0,"gracia":0,"encaja":0,"ofende":false,"lugar":false,"pega":""}]}`;
 
 export async function escribir({ truco, r, anteriores, pedir = pedirJson, avisar = console.log }) {
   const quejas = []; let reserva = null;
@@ -147,10 +151,10 @@ export async function escribir({ truco, r, anteriores, pedir = pedirJson, avisar
     const { datos: l } = await pedir(promptLectura(truco, r, buenos), { temperatura: 0.2 });
     const notas = (l.notas ?? []).filter((n) => buenos[n.guion]).map((n) => ({ ...n, g: buenos[n.guion], total: n.gracia * 2 + n.encaja + n.se_entiende }));
     for (const n of notas) avisar(`  [${n.guion}] gracia ${n.gracia}, encaja ${n.encaja}, se entiende ${n.se_entiende}${n.mentiras?.length ? `, MENTIRAS: ${n.mentiras.join('; ')}` : ''} · ${n.g.reaccion} / ${n.g.remate}`);
-    const sirven = notas.filter((n) => !n.mentiras?.length && !n.ofende && n.se_entiende >= 7 && n.encaja >= 7).sort((a, b) => b.total - a.total);
-    if (sirven[0]?.gracia >= 8) return { ...sirven[0].g, nota: { gracia: sirven[0].gracia, encaja: sirven[0].encaja, se_entiende: sirven[0].se_entiende, vuelta: v, modelo } };
+    const sirven = notas.filter((n) => !n.mentiras?.length && !n.ofende && !n.lugar && n.se_entiende >= 7 && n.encaja >= 7).sort((a, b) => b.total - a.total);
+    if (sirven[0]?.gracia >= 8 || (v > 1 && sirven[0]?.gracia >= 7)) return { ...sirven[0].g, nota: { gracia: sirven[0].gracia, encaja: sirven[0].encaja, se_entiende: sirven[0].se_entiende, vuelta: v, modelo } };
     if (sirven[0]?.gracia >= 7 && (!reserva || sirven[0].total > reserva.total)) reserva = { ...sirven[0], v, modelo };
-    quejas.push(...notas.map((n) => n.mentiras?.[0] ?? n.pega).filter(Boolean));
+    quejas.push(...notas.map((n) => n.mentiras?.[0] ?? (n.lugar ? 'nombra un lugar: no digas países, ciudades ni gentilicios' : n.pega)).filter(Boolean));
   }
   if (reserva) return { ...reserva.g, nota: { gracia: reserva.gracia, encaja: reserva.encaja, se_entiende: reserva.se_entiende, vuelta: reserva.v, modelo: reserva.modelo } };
   throw new Error(`Ningún guion ha dado la talla en ${VUELTAS} vueltas. Lo último: ${quejas.slice(-3).join('; ')}`);

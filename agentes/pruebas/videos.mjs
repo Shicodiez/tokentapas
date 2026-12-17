@@ -33,6 +33,7 @@ for (const [n, cambio, re] of [
   ['dinero', { remate: 'Eso son veinte euros.' }, /dinero/], ['taco', { remate: 'No seas gilipollas.' }, /insulto/], ['un país', { reaccion: 'En Francia no pasa eso.' }, /lugar/], ['otra marca', { reaccion: 'Yo se lo pido a Siri.' }, /otra marca/],
   ['cifras', { pulla: 'Como yo con 40 mesas.' }, /con letras/], ['rótulo largo', { rotulo: ['¿NO TE ACLARAS CON', 'TANTA APP?'] }, /rotulo/], ['sin nombrar la IA', { solucion: 'Truco de la casa: escribes arroba, eliges la app y va él solo a buscarlo.' }, /no dice «Gemini»/], ['demasiado largo', { gancho: `${'palabra '.repeat(22)}.` }, /palabras/],
 ]) await prueba(`tira un guion con ${n}`, () => assert.match(fallosGuion(ordenar({ ...B, ...cambio }), T).join('|'), re));
+await prueba('«ridículo» no es una palabra fea, y «culo» sí', () => { assert.deepEqual(fallosGuion(ordenar({ ...B, remate: 'Qué ridículo.' }), T), []); assert.match(fallosGuion(ordenar({ ...B, remate: 'Mueve el culo.' }), T).join(), /sexo/); });
 await prueba('no repite chistes', () => assert.match(fallosGuion(ordenar(B), T, [{ guion: { reaccion: 'Pues a mí escribo arroba y me traen un café.' } }]).join('|'), /repite un chiste/));
 await prueba('elige trucos fáciles antes que los de programar, y nunca uno hecho', () => {
   const a = elegirTruco(trucos, vacio); assert.notEqual(a.dificultad, 'Avanzado'); assert.notEqual(a.indexar, false);

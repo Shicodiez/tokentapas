@@ -75,6 +75,7 @@ jobs:
         run: |
           git config user.name "Videos TokenTapas"
           git config user.email "videos@tokentapas.com"
+          set +e   # si uno falla, se sigue con el siguiente
           malos=0
           for i in $(seq 1 ${{ steps.toca.outputs.cuantos }}); do agentes/videos/hacer.sh "$RAMA" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" registro-videos.txt; [ "${PIPESTATUS[0]}" = 0 ] || malos=1; done
           exit $malos

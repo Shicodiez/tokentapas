@@ -24,6 +24,7 @@ export async function pedirJson(partes, { clave = process.env.GEMINI_API_KEY?.tr
         const texto = (d.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('').trim();
         return { modelo, datos: JSON.parse(texto.replace(/^```(?:json)?\s*/i, '').replace(/```$/, '')) };
       } catch (e) {
+        console.error(`  (${modelo}: ${e.message})`.replaceAll(clave, '***').slice(0, 200));
         fallos.push(`${modelo}: ${e.message}`.replaceAll(clave, '***').slice(0, 160));
       }
     }

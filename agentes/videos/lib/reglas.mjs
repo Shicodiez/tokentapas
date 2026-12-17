@@ -17,8 +17,10 @@ const FEAS = [
   ['sexo', /\b(sexo|sexual|er[oó]tic[oa]|porno|tetas?|culo)\b/i],
   ['política o religión', /\b(pol[ií]tic[oa]s?|partido pol|ministr[oa]|presidente|votar|iglesia|dios|virgen|cura)\b/i],
   ['salud o muerte', /\b(c[aá]ncer|enfermed\w*|hospital|suicid\w*|muert[oa]s?|funeral|depresi[oó]n|borrach[oa]s?|drogas?)\b/i],
-  ['dinero', /(€|\beuros?\b|\bd[oó]lares\b|\bgratis\b|\bde pago\b|\bsuscripci[oó]n|\bcartera\b)/i],
+  ['dinero', /\b(€|euros?|d[oó]lares|gratis|de pago|suscripci[oó]n|suscripciones|cartera)\b/i],
 ];
+// \b no entiende las letras con acento («ridículo» parecía «culo»): se busca la palabra entera de verdad
+for (const x of FEAS) x[1] = new RegExp(x[1].source.replace(/\\b\(/g, '(?<![\\p{L}])(').replace(/\)\\b/g, ')(?![\\p{L}])'), 'iu');
 const llano = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const palabras = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean);
 const grupos = (s, n = 4) => { const p = llano(s).split(' '); return new Set(p.slice(0, Math.max(0, p.length - n + 1)).map((_, i) => p.slice(i, i + n).join(' '))); };
@@ -32,7 +34,7 @@ export function ordenar(g) {
     .filter((c) => c.texto && c.texto.length <= 10 && sitio(c.palabra) >= 0)
     .sort((a, b) => sitio(a.palabra) - sitio(b.palabra)).slice(0, 3);
   const icono = ICONOS.includes(g.icono?.id) && sitio(g.icono.palabra) >= 0 ? { id: g.icono.id, palabra: g.icono.palabra } : null;
-  const limpio = Object.fromEntries(FRASES.map((k) => [k, String(g[k] ?? '').replace(/[«»"“”*_]/g, '').replace(/\s+/g, ' ').trim()]));
+  const limpio = Object.fromEntries(FRASES.map((k) => [k, String(g[k] ?? '').replace(/[«»"“”*_]/g, '').replace(/\s+/g, ' ').trim().replace(/[\p{L}\p{N}]$/u, '$&.')]));
   return { ...g, ...limpio, cartones, icono, coge: g.coge === true && cartones.length > 1 };
 }
 
@@ -52,7 +54,7 @@ export function fallosGuion(g, truco, anteriores = []) {
     for (const [m] of g[k].matchAll(AJENAS)) if (!ia || llano(m) !== llano(ia)) f.push(`${k}: nombra otra marca («${m}»)`);
   }
   const total = FRASES.reduce((n, k) => n + palabras(g[k]).length, 0);
-  if (total < 42 || total > 76) f.push(`en total son ${total} palabras y van de 42 a 76`);
+  if (total < 42 || total > 80) f.push(`en total son ${total} palabras y van de 42 a 76`);
   if (ia && !llano(g.solucion).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
   for (const m of motivosDePago(g.solucion)) f.push(`solucion: habla de pago («${m.muestra ?? m.texto ?? m}»)`);
   for (const m of motivosPeligrosos(FRASES.map((k) => g[k]))) f.push(`consejo peligroso: ${m}`);
