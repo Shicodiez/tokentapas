@@ -323,7 +323,7 @@ def rotulos(im, f):
     R = ESC['rotulo']
     if t < R['fin']:
         hay = True; e = 1+.5*max(0, 1-(t*12//1)/2) if t < .17 else 1; k = int(t*12)
-        for i, l in enumerate(R['lineas']): linea([(l, '#ffd21f', 0)], 205+i*138, min(124, 1560/len(l))*e, -.045+(.012 if k % 2 else 0), borde=16, b2='#d3221a')
+        for i, l in enumerate(R['lineas']): linea([(l, '#ffd21f', 0)], 205+i*138*e, min(124, 1560/len(l))*e, -.045+(.012 if k % 2 else 0), borde=16, b2='#d3221a')
     p = next((p for p in PAL if p['trozo'][0] <= t < p['trozo'][1]+.1), None)
     if p:
         hay = True; act = max((q['i'] for q in PAL if q['trozo'] == p['trozo'] and q['ini'] <= t+.03), default=0); ws = p['todas']
