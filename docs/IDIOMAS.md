@@ -56,6 +56,9 @@ La traducción tiene que llevar exactamente las mismas marcas (en el orden que p
 | Ojo | Watch out | Atenção |
 | por confirmar | to be confirmed | a confirmar |
 
+## Publicar una página nueva sin que se esconda de Google
+Si se sube una página nueva de golpe, sus versiones traducidas no salen (o salen con `noindex`) hasta que pasan el Traductor y el Revisor. Para evitarlo: (1) compilar en local y copiar los textos nuevos de `pendientes-idiomas/en.json` a `integraciones/idiomas/adelantos.json`; (2) subir solo ese archivo y las direcciones nuevas (`src/idiomas/rutas/`); (3) cuando el workflow «Traductor» acabe, repasar las traducciones y corregirlas en `src/idiomas/<código>.json`; (4) subir la página y dejar `adelantos.json` en `[]`. Las páginas que solo sirven para compartir (`/que-ia-te-pega/<ia>/`) llevan `noindex` siempre.
+
 ## Añadir un idioma
 Una línea en `src/idiomas/lista.json` y subirla. El Traductor pone las direcciones y los textos, y el idioma sale solo en la web cuando su portada está entera.
 - `codigo`: el de la dirección (`fr`). `html`: el de la página (`pt-BR`). `og`: `fr_FR`. `nombre`: en su idioma. `en_espanol`: para la IA. `notas`: tono y manías del idioma.

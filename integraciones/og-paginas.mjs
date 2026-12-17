@@ -11,6 +11,7 @@ import { pizarraOg } from '../src/lib/pizarra-og.mjs';
 
 const SECCIONES = {
   'que-ia-uso': ['TokenTapas · ¿Qué IA uso?', 'otra'],
+  'que-ia-te-pega': ['TokenTapas · ¿Qué IA te pega?', 'otra'],
   ia: ['TokenTapas · La carta', 'modelo-nuevo'],
   ias: ['TokenTapas · La carta', 'modelo-nuevo'],
   escuela: ['TokenTapas · La escuela', 'funcion-nueva'],
@@ -59,7 +60,10 @@ export default function ogPaginas() {
           const seccion = origen.split('/')[0];
           let [etiqueta, dibujo] = SECCIONES[seccion] ?? ['TokenTapas', 'otra'];
           if (idioma) etiqueta = ['TokenTapas', tr(etiqueta.replace('TokenTapas · ', ''))].filter(Boolean).join(' · ');
-          const png = await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, dibujoSvg: dibujos[dibujo] });
+          // Tarjetas del test: el camarero con la tapa de esa IA y «¿Y a ti?»
+          const delTest = seccion === 'que-ia-te-pega' && (origen.split('/')[1] ?? 'claude');
+          const extra = delTest ? { dibujoPng: fs.readFileSync(path.join(process.cwd(), 'src/lib/test-ia', `${delTest}.png`)), destacado: origen.includes('/') ? (idioma ? tr('¿Y a ti?') : '¿Y a ti?') : null } : { dibujoSvg: dibujos[dibujo] };
+          const png = await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, ...extra });
           fs.writeFileSync(path.join(path.dirname(archivo), 'og.png'), png);
           if (idioma && /^novedades\/./.test(origen)) await sharp(png).resize(480).webp({ quality: 72 }).toFile(path.join(path.dirname(archivo), 'miniatura.webp')); // lista de Novedades
           const nueva = new URL(`/${rel}/og.png`, meta[1]).href;

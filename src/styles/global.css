@@ -101,6 +101,7 @@ a:hover{text-decoration-thickness:2px;color:var(--ambar-claro)}
 .franja-tareas a:hover{background:var(--ambar-claro);color:var(--barra)}
 .franja-tareas a.todas{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 2px var(--ambar)}
 .franja-tareas a.todas:hover{background:transparent;color:var(--ambar-claro)}
+.franja-tareas a.al-test{background:var(--oliva-claro)}.franja-tareas a.al-test:hover{background:#C4D57A}
 @media (max-width:760px){.franja{padding:16px 0 18px}.franja-fila{gap:12px}.franja h1,.franja-tareas{flex-basis:100%}.franja h1{font-size:1.5rem}.franja-tareas h2{font-size:1.05rem;margin-bottom:8px}.franja-tareas a{padding:0 12px;font-size:.95rem}}
 
 /* Trucos de la casa (justo debajo de la franja) */
@@ -489,3 +490,50 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .compartir-frase{font-family:var(--mano);font-weight:700;font-size:1.35rem;line-height:1.3;color:var(--ambar-claro);margin:0 0 12px}
 .compartir .boton{font:inherit;font-weight:700;cursor:pointer}
 .compartir .boton[hidden]{display:none}
+
+/* Test «¿Qué IA te pega?» (17 dic 2026) */
+.test-ia{padding:26px 0 56px}
+.test-ia [hidden]{display:none!important}
+.test-cabeza h1{margin:0 0 8px;font-size:clamp(2.1rem,5vw,3.2rem)}
+.test-cabeza .intro{max-width:none;margin:0 0 14px;color:#D9C8B2;font-size:1.1rem}
+.test-barra{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:8px 40px;align-items:start}
+.test-camarero{width:100%;height:auto;display:block}
+.test-cuenta{margin:0 0 8px;font-weight:700;color:var(--ambar-claro);font-size:.95rem}
+.test-bocadillo{position:relative;margin:0 0 14px;padding:17px 24px;border-radius:18px;background:var(--crema);color:var(--barra);font-size:clamp(1.35rem,2.8vw,1.9rem);line-height:1.15;text-wrap:balance}
+.test-bocadillo::before{content:"";position:absolute;inset-inline-start:-18px;top:34px;border:10px solid transparent;border-inline-end-color:var(--crema);border-inline-start-width:0;border-inline-end-width:20px}
+.test-bocadillo:focus,.test-texto h2:focus{outline:none}
+.test-opciones{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.test-opciones button{width:100%;min-height:52px;padding:10px 20px;text-align:start;font:700 1.08rem/1.3 var(--texto);color:var(--crema);background:var(--mesa);border:2px solid rgba(255,180,94,.35);border-radius:14px;cursor:pointer}
+.test-opciones button:hover{border-color:var(--ambar);color:var(--ambar-claro)}
+.test-opciones button:active{background:var(--ambar);color:var(--barra)}
+.test-atras{margin-top:14px;min-height:44px;padding:0;background:none;border:0;color:var(--ambar);font:400 1rem/1.3 var(--texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.test-resultado{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.test-tarjeta img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 50px rgba(255,138,42,.3),0 24px 44px rgba(0,0,0,.55)}
+.test-texto h1{font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 14px}
+.test-texto h2{font-size:clamp(2rem,4.6vw,3rem);margin:0 0 14px}
+.test-texto h2 .mano{color:var(--ambar);letter-spacing:0}
+.test-motivos{margin:0 0 16px;padding:0;list-style:none}
+.test-motivos li{position:relative;padding:4px 0 4px 26px}
+.test-motivos li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:13px;height:7px;border:solid var(--oliva-claro);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.test-segunda,.test-reto{color:#D9C8B2}
+.test-compartir{margin-top:28px}
+.test-primeras{margin-top:28px}
+@media (max-width:760px){
+  .test-ia{padding:18px 0 40px}
+  .test-cabeza .antetitulo{display:none}
+  .test-cabeza .intro{font-size:1rem;margin-bottom:12px}
+  .test-barra{grid-template-columns:minmax(0,1fr)}
+  .test-camarero{width:128px;margin:0 0 -6px 8px}
+  .test-cuenta{position:absolute;margin:0}
+  .test-turno{position:relative}
+  .test-turno .test-cuenta{inset-inline-end:0;top:-40px}
+  .test-bocadillo{padding:16px 18px;margin-bottom:14px}
+  .test-bocadillo::before{inset-inline-start:56px;top:-16px;border:10px solid transparent;border-bottom-color:var(--crema);border-top-width:0;border-bottom-width:18px}
+  .test-opciones button{min-height:52px;padding:10px 16px;font-size:1rem}
+  .test-resultado{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .test-opciones button{transition:border-color .15s,color .15s}
+  [data-pregunta]:not([hidden]) .test-bocadillo{animation:test-habla .28s ease-out}
+  @keyframes test-habla{from{transform:scale(.94) rotate(-1deg);opacity:.3}}
+}

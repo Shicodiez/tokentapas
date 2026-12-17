@@ -1,0 +1,28 @@
+---
+// Lo que ve quien abre un resultado compartido del test: la tarjeta y la invitación a hacer el suyo.
+// noindex a propósito: son diez páginas casi iguales y solo sirven para compartir. La tarjeta la dibuja integraciones/og-paginas.mjs.
+import Base from '../../layouts/Base.astro';
+import { ias } from '../../lib/data';
+import { RESULTADOS } from '../../lib/test-ia.mjs';
+const resultados = RESULTADOS as Record<string, { titulo: string; dice: string }>;
+export const getStaticPaths = () => ias.filter((i) => (RESULTADOS as any)[i.slug]).map((ia) => ({ params: { ia: ia.slug }, props: { ia } }));
+const { ia } = Astro.props;
+const { titulo, dice } = resultados[ia.slug];
+---
+<Base titulo={titulo} descripcion="¿Y a ti, cuál te pega? Siete preguntas en la barra y sales de dudas." noindex>
+  <section class="facetas test-ia">
+    <div class="envoltorio">
+      <div class="test-resultado">
+        <div class="test-tarjeta"><img src={`/que-ia-te-pega/${ia.slug}/og.png`} alt="" width="1200" height="630" /></div>
+        <div class="test-texto">
+          <p class="antetitulo">El test del camarero</p>
+          <h1>{titulo}</h1>
+          <p>{dice}</p>
+          <p class="test-reto">¿Y a ti? Son siete preguntas y se tarda un minuto.</p>
+          <p class="botones"><a class="boton" href="/que-ia-te-pega/">Hacer el test</a> <a class="boton secundario" href={`/ia/${ia.slug}/`}>Ver la ficha</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+</Base>

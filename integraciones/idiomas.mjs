@@ -107,7 +107,7 @@ export default function idiomas() {
               if (!idioma.secciones[sec]) throw new Error(`Idiomas: falta la sección «${sec}» en ${idioma.codigo} (src/idiomas/rutas/${idioma.codigo}.json)`);
               let ultimo = resto.length ? idioma.paginas[clave] : '';
               if (resto.length && !ultimo) {
-                if (sec === 'ia') ultimo = resto[0];
+                if (sec === 'ia' || sec === 'que-ia-te-pega') ultimo = resto[0]; // el nombre de la IA no se traduce
                 else { // trucos y novedades: dirección sacada de su título traducido (sin «Cómo se hace:»)
                   const h1 = p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
                   const ini = h1.index + h1[0].indexOf('>') + 1;

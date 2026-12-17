@@ -1,0 +1,155 @@
+---
+// El test «¿Qué IA te pega?» (plan de 10.000 visitas, fase 1, 17 dic 2026).
+// Preguntas, motivos y puntos: src/lib/test-ia.mjs. Las cuentas se hacen en el navegador y no se guarda ni se envía nada.
+// Cada resultado enseña la tarjeta de su página (/que-ia-te-pega/<ia>/og.png), que es la que se comparte.
+import Base from '../../layouts/Base.astro';
+import { ias, tareas, resultadoDe, ordenarFilas } from '../../lib/data';
+import { PREGUNTAS, RASGOS, RESULTADOS, pesos } from '../../lib/test-ia.mjs';
+const resultados = RESULTADOS as Record<string, { titulo: string; dice: string }>;
+const conResultado = ias.filter((i) => resultados[i.slug]);
+const motivosDe = (s: string) => Object.entries(RASGOS as unknown as Record<string, Record<string, string>>).filter(([, q]) => q[s]).map(([r, q]) => ({ clave: `${r}:${s}`, texto: q[s] }));
+const pedidas = new Set(PREGUNTAS.flatMap((p) => p.opciones.flatMap((o) => Object.keys((o as any).tareas ?? {}))));
+const filas = tareas.filter((t) => pedidas.has(t.slug)).map((t) => ({ t, r: ordenarFilas(resultadoDe(t.slug)?.ranking ?? []) })).filter((x) => x.r.length);
+const datos = { pesos, slugs: conResultado.map((i) => i.slug), orden: Object.fromEntries(filas.map(({ t, r }) => [t.slug, r.map((f) => f.slug)])) };
+---
+<Base titulo="¿Qué IA te pega? Haz el test en un minuto" descripcion="Siete preguntas de barra y el camarero te dice qué IA va contigo: ChatGPT, Claude, Gemini, Copilot… No se guarda nada de lo que contestas." migas={[{ nombre: '¿Qué IA te pega?', url: '/que-ia-te-pega/' }]}>
+  <section class="facetas test-ia">
+    <div class="envoltorio">
+      <header class="test-cabeza" data-intro>
+        <p class="antetitulo">El test del camarero</p>
+        <h1>¿Qué IA te pega?</h1>
+        <p class="intro">Siete preguntas de barra y te digo cuál es la tuya. Lo que contestes no se guarda en ningún sitio.</p>
+      </header>
+      <p class="aviso" data-sin-js>Para hacer el test hace falta JavaScript, y tu navegador lo tiene apagado.</p>
+
+      <div class="test-barra" data-preguntas hidden>
+        <img class="test-camarero" src="/camarero-test.webp" alt="" width="560" height="600" />
+        <div class="test-turno">
+          {PREGUNTAS.map((p, i) => (
+            <div data-pregunta hidden>
+              <p class="test-cuenta">Pregunta {i + 1} de {PREGUNTAS.length}</p>
+              <h2 class="test-bocadillo" tabindex="-1">{p.texto}</h2>
+              <ul class="test-opciones">
+                {p.opciones.map((o) => <li><button type="button" data-opcion>{o.texto}</button></li>)}
+              </ul>
+            </div>
+          ))}
+          <button type="button" class="test-atras" data-atras hidden>Volver a la anterior</button>
+        </div>
+      </div>
+
+      <div data-resultado data-ok="¿Y a ti?" hidden>
+        {conResultado.map((ia) => (
+          <article class="test-resultado" data-ia={ia.slug} data-nombre={ia.nombre} hidden>
+            <div class="test-tarjeta"><img src={`/que-ia-te-pega/${ia.slug}/og.png`} alt={resultados[ia.slug].titulo} width="1200" height="630" loading="lazy" /></div>
+            <div class="test-texto">
+              <p class="antetitulo">Marchando tu resultado</p>
+              <h2 tabindex="-1">Te pega <span class="brillo mano" translate="no">{ia.nombre}</span></h2>
+              <p>{resultados[ia.slug].dice}</p>
+              <ul class="test-motivos">
+                <li data-motivo="tareas" hidden>Está entre las tres primeras de nuestra carta en algo de lo que has pedido.</li>
+                {motivosDe(ia.slug).map((m) => <li data-motivo={m.clave} hidden>{m.texto}</li>)}
+              </ul>
+              <p class="test-segunda">Y de segundo plato, te pega <a data-segunda translate="no" href="/ias/">{ia.nombre}</a>.</p>
+              <p><a class="enlace-fuerte" data-ficha href={`/ia/${ia.slug}/`}>Ver la ficha</a></p>
+              <a data-enlace href={`/que-ia-te-pega/${ia.slug}/`} hidden translate="no">{ia.nombre}</a>
+            </div>
+          </article>
+        ))}
+        <aside class="compartir test-compartir">
+          <p class="compartir-frase">Enséñalo, y que hagan el suyo</p>
+          <div class="botones">
+            <a class="boton" data-wa href="https://wa.me/" target="_blank" rel="noopener nofollow" translate="no">WhatsApp</a>
+            <button type="button" class="boton secundario" data-compartir hidden>Compartir</button>
+            <button type="button" class="boton secundario" data-copiar data-ok="¡Enlace copiado!" data-error="No se ha podido copiar" aria-live="polite" hidden>Copiar enlace</button>
+            <a class="boton secundario" data-tarjeta href="/que-ia-te-pega/" download="tokentapas.png">Guardar la tarjeta</a>
+          </div>
+        </aside>
+        <section class="racion test-primeras" data-primeras aria-labelledby="t-primeras">
+          <span class="rotulo">Ahora en serio</span>
+          <h2 id="t-primeras">Quién va primera hoy en lo que has pedido</h2>
+          <ul class="puestos">
+            {filas.map(({ t, r }) => (
+              <li data-tarea={t.slug} hidden><a href={`/que-ia-uso/${t.slug}/`}>
+                <span class="p-tarea">{t.titulo}</span>
+                <span class="p-num" translate="no">{r.filter((f) => f.posicion === r[0].posicion).map((f) => f.nombre).join(', ')}</span>
+              </a></li>
+            ))}
+          </ul>
+          <p class="fuente">El test es un juego; los puestos, no. Salen de los rankings públicos de LMArena (licencia CC BY 4.0), adaptados por TokenTapas: <a href="/fuentes/">fuentes y licencias</a>.</p>
+        </section>
+        <p><button type="button" class="test-atras" data-repetir>Repetir el test</button></p>
+      </div>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+
+  <section class="envoltorio lectura bloque-portada fin-pagina">
+    <h2>Cómo echa las cuentas el camarero</h2>
+    <p>Cada respuesta da puntos. Unos van a las tres IAs que hoy quedan mejor en <a href="/que-ia-uso/">la tarea que pides</a>. Otros dependen de lo que pone en <a href="/ias/">la ficha de cada una</a>: si está dentro de WhatsApp, si se conecta con otras herramientas o si la puedes usar en tu ordenador. Gana la que más suma.</p>
+    <p>Los puestos se revisan cada mañana, así que dentro de un mes te puede salir otra.</p>
+  </section>
+
+  <script type="application/json" id="test-datos" set:html={JSON.stringify(datos)} />
+  <script>
+    import { puntuar } from '../../lib/test-ia-cuentas.mjs';
+    const $ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = document) => en.querySelector<T>(s)!;
+    const $$ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = document) => [...en.querySelectorAll<T>(s)];
+    const datos = JSON.parse($('#test-datos').textContent!);
+    const barra = $('[data-preguntas]'), caja = $('[data-resultado]'), atras = $('[data-atras]');
+    const preguntas = $$('[data-pregunta]'), articulos = $$('article[data-ia]'), lista = $('[data-primeras] ul');
+    let elegidas: number[] = [], compartido = { texto: '', url: '', imagen: '' };
+
+    function pregunta(n: number, foco = true) {
+      preguntas.forEach((p, i) => { p.hidden = i !== n; });
+      atras.hidden = n === 0;
+      barra.hidden = false; caja.hidden = true; $('[data-intro]').hidden = false;
+      if (!foco) return;
+      $('h2', preguntas[n]).focus({ preventScroll: true });
+      if (barra.getBoundingClientRect().top < 0) barra.scrollIntoView({ block: 'start' });
+    }
+    function resultado() {
+      const r = puntuar(elegidas, datos.orden, datos.pesos, datos.slugs), [una, dos] = r.puesto;
+      const art = articulos.find((a) => a.dataset.ia === una)!, otra = articulos.find((a) => a.dataset.ia === dos)!;
+      articulos.forEach((a) => { a.hidden = a !== art; });
+      const tres = r.tareas.some((t: string) => { const i = (datos.orden[t] ?? []).indexOf(una); return i >= 0 && i < 3; });
+      $$('[data-motivo]', art).forEach((m) => { m.hidden = m.dataset.motivo === 'tareas' ? !tres : !r.rasgos.includes(m.dataset.motivo!); });
+      const seg = $<HTMLAnchorElement>('[data-segunda]', art);
+      seg.textContent = otra.dataset.nombre!; seg.href = $<HTMLAnchorElement>('[data-ficha]', otra).href;
+      $$('li', lista).forEach((l) => { l.hidden = true; });
+      const pedidas = r.tareas.filter((t: string) => datos.orden[t]).slice(0, 4);
+      pedidas.forEach((t: string) => { const l = $(`[data-tarea="${t}"]`, lista); l.hidden = false; lista.append(l); });
+      $('[data-primeras]').hidden = !pedidas.length;
+      const img = $<HTMLImageElement>('.test-tarjeta img', art), url = $<HTMLAnchorElement>('[data-enlace]', art).href;
+      compartido = { texto: `${img.alt}. ${caja.dataset.ok}`, url, imagen: img.src };
+      $<HTMLAnchorElement>('[data-wa]').href = `https://wa.me/?text=${encodeURIComponent(`${compartido.texto} ${url}`)}`;
+      $<HTMLAnchorElement>('[data-tarjeta]').href = img.src;
+      barra.hidden = true; caja.hidden = false; $('[data-intro]').hidden = true;
+      $('h2', art).focus({ preventScroll: true });
+      $('.test-ia').scrollIntoView({ block: 'start' });
+    }
+    preguntas.forEach((p, n) => $$('[data-opcion]', p).forEach((b, i) => b.addEventListener('click', () => {
+      elegidas = [...elegidas.slice(0, n), i];
+      if (n + 1 < preguntas.length) pregunta(n + 1); else resultado();
+    })));
+    atras.addEventListener('click', () => { elegidas.pop(); pregunta(elegidas.length); });
+    $('[data-repetir]').addEventListener('click', () => { elegidas = []; pregunta(0); $('.test-ia').scrollIntoView({ block: 'start' }); });
+
+    const bComp = $<HTMLButtonElement>('[data-compartir]');
+    if (typeof navigator.share === 'function') {
+      bComp.hidden = false;
+      bComp.addEventListener('click', () => { navigator.share({ text: compartido.texto, url: compartido.url }).catch(() => {}); });
+    }
+    const bCop = $<HTMLButtonElement>('[data-copiar]');
+    if (navigator.clipboard) {
+      const normal = bCop.textContent; let reloj: ReturnType<typeof setTimeout>;
+      bCop.hidden = false;
+      bCop.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(compartido.url); bCop.textContent = bCop.dataset.ok!; } catch { bCop.textContent = bCop.dataset.error!; }
+        clearTimeout(reloj); reloj = setTimeout(() => { bCop.textContent = normal; }, 2500);
+      });
+    }
+    $('[data-sin-js]').hidden = true;
+    pregunta(0, false);
+  </script>
+</Base>
