@@ -81,17 +81,18 @@ LA FUENTE (lo único cierto que puedes contar del truco)
 ${fuenteDe(truco)}
 
 LAS SEIS FRASES, en este orden
-1. gancho (cliente): su problema, concreto y reconocible, en primera persona. Una situación con detalle (quién, cuánto, dónde), nada de «necesito ayuda con mis documentos». De 6 a 17 palabras.
-2. pulla (camarero): le contesta con una comparación inesperada. De 3 a 12 palabras.
-3. repregunta (cliente): corta, da pie al truco. De 2 a 9 palabras.
-4. solucion (camarero): el truco de verdad, para que quien lo oiga sepa QUÉ hacer y en qué IA (${nombreIA(truco.ia)}). SOLO lo que dice la fuente. Con su gracia, pero que se entienda a la primera. De 12 a 28 palabras, en frases cortas.
-5. reaccion (el tercero): entiende el truco a su manera, desde su propia vida y su personaje. De 3 a 12 palabras.
-6. remate (camarero): le da la vuelta a lo que acaba de decir el tercero. Es el golpe final: la palabra graciosa va LA ÚLTIMA. De 2 a 11 palabras.
+1. gancho (cliente): su problema, concreto y reconocible, en primera persona. Una situación con detalle (quién, cuánto, dónde), nada de «necesito ayuda con mis documentos». De 6 a 14 palabras.
+2. pulla (camarero): le contesta con una comparación inesperada. De 3 a 11 palabras.
+3. repregunta (cliente): corta, da pie al truco. De 2 a 8 palabras.
+4. solucion (camarero): el truco de verdad, para que quien lo oiga sepa QUÉ hacer y en qué IA (${nombreIA(truco.ia)}). SOLO lo que dice la fuente. Con su gracia, pero que se entienda a la primera. De 11 a 24 palabras, en frases cortas. Que nadie pueda entenderla mal: un chiste ahí que parezca una instrucción no vale.
+5. reaccion (el tercero): entiende el truco a su manera, desde su propia vida y su personaje. De 3 a 11 palabras.
+6. remate (camarero): le da la vuelta a lo que acaba de decir el tercero. Es el golpe final: la palabra graciosa va LA ÚLTIMA. De 2 a 9 palabras.
+Entre las seis, 62 palabras como mucho: el vídeo tiene que ir ligero.
 
 ${EJEMPLOS}
 
 CÓMO SE CONSIGUE LA GRACIA
-- Se habla como se habla en un bar: frases cortas, sin explicar el chiste, sin «¡qué maravilla!» ni tono de anuncio.
+- Se habla como se habla en un bar: frases cortas, palabras de la calle («no me entero», nunca «debo contestar»), sin explicar el chiste, sin «¡qué maravilla!» ni tono de anuncio.
 - Cada chiste sale de algo concreto: un cuñado, una comunidad de vecinos, una suegra, una tortilla fría, una boda, un grupo de la familia, el jefe, el ascensor roto. Busca algo que NO sea lo primero que se te ocurre.
 - Prohibido el chiste de pagar, de la cuenta, de la propina, de la cartera y de «otra caña»: ya están hechos.
 - Comparar con el bar vale una vez por guion, no en todas las frases.
@@ -132,7 +133,7 @@ ${lista.map((g, i) => `[${i}]\n${FRASES.map((k) => `${k}: ${g[k]}`).join('\n')}\
 
 De cada guion di:
 - "mentiras": lista de lo que AFIRMA o da a entender del truco (en solucion, título, entradilla, o porque el caso del cliente no se pueda resolver así) y no está en la fuente o la contradice. Que se deje cosas sin contar no es mentira. Los chistes no son afirmaciones. Vacía si no hay.
-- "se_entiende": de 1 a 10, si alguien que no sabe nada sale sabiendo qué hacer.
+- "se_entiende": de 1 a 10, si alguien que no sabe nada sale sabiendo qué hacer. Lee la solución como el más despistado del bar: si una frase se puede tomar al pie de la letra y acabar haciendo otra cosa (por ejemplo «escribe la respuesta al revés» para decir «haz lo mismo en el otro sentido»), pon un 4 o menos.
 - "gracia": de 1 a 10.
 - "encaja": de 1 a 10, si cada frase contesta a la anterior y el remate da la vuelta a la reacción.
 - "ofende": true si se ríe del aspecto, el origen, la edad o la salud de alguien, o si una red social podría retirarlo.

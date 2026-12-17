@@ -6,13 +6,14 @@ import numpy as np, soundfile as sf
 from scipy.signal import butter, lfilter, resample_poly, sosfilt
 from voces import llano, silabas
 SR = 48000; M = (540, 1009); CAM = 'camarero'
-FLOJAS = set('a al y e o u el la los las lo un una de del en con por para que qué se te me le su tu mi no si sin como cuando es'.split())
+FLOJAS = set('a al y e o u el la los las lo un una de del en con por para que qué se te me le su tu mi no si sin como cuando es 1'.split())
 
 def trocear(ps):
     """subtítulos de pocas palabras: corta en las comas y los puntos, y nunca deja un «de» o un «la» colgando al final"""
     tr, act = [], []
     for i, p in enumerate(ps):
-        if act and (len(' '.join(q[0] for q in act+[p])) > 16 or len(act) >= 4):
+        suelta = all(' '.join(llano(q[0])) in FLOJAS for q in act)   # un «en» o un «para» solos esperan a la palabra siguiente
+        if act and (len(' '.join(q[0] for q in act+[p])) > (21 if suelta else 16) or len(act) >= 4):
             lleva = []
             while len(act) > 1 and ' '.join(llano(act[-1][0])) in FLOJAS: lleva.insert(0, act.pop())
             tr.append(act); act = lleva

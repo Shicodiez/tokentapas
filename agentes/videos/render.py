@@ -351,6 +351,6 @@ if sys.argv[3] == '--ver':
     n = 6; ims += [np.zeros_like(ims[0])]*(-len(ims) % n); cv2.imwrite(sys.argv[5], np.vstack([np.hstack(ims[i:i+n]) for i in range(0, len(ims), n)]))
 else:
     N = round(ESC['dur']*FPS)
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', sys.argv[2], '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'fast', '-crf', '23', '-maxrate', '8M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sys.argv[3]], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', sys.argv[2], '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'fast', '-crf', '24', '-maxrate', '6500k', '-bufsize', '10M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sys.argv[3]], stdin=subprocess.PIPE)
     for f in range(N): ff.stdin.write(cuadro(f).tobytes())
     ff.stdin.close(); json.dump({k: round(v) for k, v in FUERA.items()}, open(sys.argv[3]+'.cabezas.json', 'w')); sys.exit(ff.wait())

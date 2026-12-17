@@ -8,7 +8,7 @@ export const ICONOS = ['arroba', 'pregunta', 'aviso', 'mas', 'almohadilla', 'mic
 export const REMATES = ['jamon', 'botella', 'microfono', 'cucarachas', 'paloma', 'apagon'];
 export const CIERRE = 'Más tapas de IA, en tokentapas.com.';
 export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
-const LARGO = { gancho: [6, 17], pulla: [3, 12], repregunta: [2, 9], solucion: [12, 28], reaccion: [3, 12], remate: [2, 11] };
+const LARGO = { gancho: [6, 15], pulla: [3, 11], repregunta: [2, 8], solucion: [11, 25], reaccion: [3, 11], remate: [2, 10] };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
 export const nombreIA = (ia) => IAS[ia] ?? null;
 const AJENAS = /\b(chatgpt|openai|claude|anthropic|copilot|grok|deepseek|mistral|kimi|qwen|gemini|meta ai|apple|microsoft|amazon|facebook|instagram|whatsapp|tiktok|youtube|siri|alexa|netflix|torrente|south park)\b/gi;
@@ -54,7 +54,7 @@ export function fallosGuion(g, truco, anteriores = []) {
     for (const [m] of g[k].matchAll(AJENAS)) if (!ia || llano(m) !== llano(ia)) f.push(`${k}: nombra otra marca («${m}»)`);
   }
   const total = FRASES.reduce((n, k) => n + palabras(g[k]).length, 0);
-  if (total < 42 || total > 80) f.push(`en total son ${total} palabras y van de 42 a 76`);
+  if (total < 38 || total > 66) f.push(`en total son ${total} palabras y van de 38 a 62`);
   if (ia && !llano(g.solucion).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
   for (const m of motivosDePago(g.solucion)) f.push(`solucion: habla de pago («${m.muestra ?? m.texto ?? m}»)`);
   for (const m of motivosPeligrosos(FRASES.map((k) => g[k]))) f.push(`consejo peligroso: ${m}`);
