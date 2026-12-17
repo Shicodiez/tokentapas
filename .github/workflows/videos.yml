@@ -1,0 +1,94 @@
+name: Vídeos
+
+# Hace los vídeos del camarero, de principio a fin y sin nadie. Arranca al acabar la Cadena los días de
+# agentes/videos/config.json, al cambiar agentes/videos/orden.json o a mano. Solo publica si config.json dice publicar_solo.
+on:
+  workflow_run:
+    workflows: ["Cadena"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main, videos-auto]
+    paths:
+      - agentes/videos/orden.json
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      RAMA: ${{ github.event_name == 'workflow_run' && 'main' || github.ref_name }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref_name }}
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ver si toca
+        id: toca
+        run: node agentes/videos/index.mjs decidir
+
+      - name: Preparar Python
+        if: steps.toca.outputs.cuantos != '0'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agentes/videos/requirements.txt
+
+      - name: Guardar los modelos de voz entre pasadas
+        if: steps.toca.outputs.cuantos != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voces-qwen06-whisper-small-v1
+
+      - name: Instalar lo que hace falta
+        if: steps.toca.outputs.cuantos != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg libcairo2 fonts-dejavu-core
+          mkdir -p ~/.fonts && cp agentes/videos/fuentes/*.ttf ~/.fonts/ && fc-cache -f
+          pip install -q -r agentes/videos/requirements.txt
+
+      - name: Hacer el vídeo
+        id: hacer
+        if: steps.toca.outputs.cuantos != '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          VIDEO_TRUCO: ${{ steps.toca.outputs.truco }}
+        shell: bash
+        run: |
+          git config user.name "Videos TokenTapas"
+          git config user.email "videos@tokentapas.com"
+          malos=0
+          for i in $(seq 1 ${{ steps.toca.outputs.cuantos }}); do agentes/videos/hacer.sh "$RAMA" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" registro-videos.txt; [ "${PIPESTATUS[0]}" = 0 ] || malos=1; done
+          exit $malos
+
+      - name: Guardar lo que ha pasado
+        if: always() && steps.toca.outputs.cuantos != '0' && github.ref_name == 'videos-auto'
+        run: |
+          D=$(mktemp -d); cp registro-videos.txt "$D"/ || true; cd "$D"; git init -q -b videos-registro
+          git config user.name "Videos TokenTapas"; git config user.email "videos@tokentapas.com"
+          git add -A; git commit -qm "[CF-Pages-Skip] Registro"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" videos-registro
+
+      # Un push hecho desde aquí no despierta a redes.yml: hay que llamarlo.
+      - name: Publicar en todas las redes
+        if: steps.hacer.outputs.publicar == 'si' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run redes.yml --ref main

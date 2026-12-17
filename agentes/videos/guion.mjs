@@ -1,0 +1,182 @@
+// Elige un truco de la web y escribe el guion del vídeo con Gemini. Uso: node agentes/videos/guion.mjs trabajo/guion.json
+// Cuatro guiones por vuelta; el código tira los que no cumplen y otra lectura, con la fuente delante, elige el mejor o los rechaza todos.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
+import { pedirJson } from './lib/gemini.mjs';
+import { CIERRE, FRASES, ICONOS, REMATES, fallosGuion, nombreIA, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
+
+const VUELTAS = 4;
+const GENTE = {
+  'cliente-01': ['El del periódico', 'hombre, jubilado, no levanta la vista del periódico, seco como un palo'],
+  'cliente-02': ['El del chándal', 'hombre joven, uniceja, cadena de oro, se cree muy listo'],
+  'cliente-03': ['El de la obra', 'hombre, chaleco naranja, práctico, siempre con prisa y con hambre'],
+  'cliente-04': ['El de la camiseta de tirantes', 'hombre, barrigón, todo le parece una tontería moderna'],
+  'cliente-05': ['El del mullet', 'hombre, chupa de cuero, anclado en otra época, presume de todo'],
+  'cliente-06': ['El abuelo de la boina', 'hombre mayor, bigote blanco, lo arregla todo a su manera desde hace sesenta años'],
+  'cliente-07': ['El de la oficina', 'hombre, corbata y gomina, agobiado por su jefe y por las reuniones'],
+  'cliente-08': ['El motero', 'hombre, barba, gafas de sol, pinta de duro y más blando que el pan de molde'],
+  'clienta-01': ['La de los rulos', 'mujer mayor, en bata, se entera de la vida de todo el edificio'],
+  'clienta-02': ['La de los aros', 'mujer joven, chándal rosa, chicle, sin paciencia ninguna'],
+  'clienta-03': ['La de la oficina', 'mujer, bolso caro, lleva el trabajo de tres personas'],
+  'clienta-04': ['La del leopardo', 'mujer, permanente rubia, dramática, todo le pasa a ella'],
+  'clienta-05': ['La del gorro de lana', 'mujer joven, estudiante, lo deja todo para la última noche'],
+  'clienta-06': ['La del puesto de la plaza', 'mujer, delantal, grita aunque estés a un palmo'],
+  'clienta-07': ['La peluquera', 'mujer, pelo rojo, sabe los secretos de todo el barrio'],
+};
+export const ESPEJO = [['NO SE ADMITEN', 'QUEJAS'], ['HOY NO,', 'MAÑANA TAMPOCO'], ['EL JEFE', 'NO ESTÁ'], ['PROHIBIDO', 'CANTAR BIEN'], ['SONRÍA,', 'O NO'], ['RECIÉN PINTADO', '(HACE AÑOS)'], ['COCINA', 'CERRADA (CREO)'], ['NO TOCAR', 'EL JAMÓN'], ['SE LIMPIA', 'LOS MARTES'], ['CUIDADO:', 'CAMARERO SUELTO'], ['LA TORTILLA', 'ES DE ALGUIEN'], ['SI TIENE PRISA,', 'HABER VENIDO AYER']];
+export const PUERTA = [['WC', 'AVERIADO'], ['WC', 'OCUPADO'], ['WC', 'SIN PAPEL'], ['PUERTA', 'ATASCADA'], ['EMPUJE', 'O TIRE'], ['SALIDA', '(CREO)'], ['WC', 'PIDA LA LLAVE'], ['NO', 'APOYARSE'], ['CERRADO', 'POR DENTRO']];
+export const TAPAS = ['(de ayer)', '(quedan dos)', '(casi todas)', '(no mirar)', '(según el día)', '(las de siempre)', '(a veces)', '(recalentadas)'];
+
+const azar = (semilla) => { let n = 0; return (lista) => lista[parseInt(hash(`${semilla}|${n++}`, 8), 16) % lista.length]; };
+// no repite lo de los últimos vídeos, salvo que no quede otra cosa
+const nuevo = (toca, lista, usados) => toca(lista.filter((x) => !usados.includes(JSON.stringify(x))).length ? lista.filter((x) => !usados.includes(JSON.stringify(x))) : lista);
+
+export function elegirTruco(trucos, registro, pedido = null) {
+  if (pedido) { const t = trucos.find((x) => slugDe(x.titulo) === slugDe(pedido)); if (!t) throw new Error(`No existe el truco «${pedido}».`); return t; }
+  const hechos = new Set(registro.hechos.map((h) => h.truco));
+  const libres = trucos.filter((t) => t?.titulo && t.fuentes?.length && t.indexar !== false && nombreIA(t.ia) && !hechos.has(t.titulo) && (registro.fallos?.[t.titulo] ?? 0) < 3);
+  // primero los que se cuentan en una frase; los de programar, si no queda otra cosa
+  const peso = (t) => (t.dificultad === 'Avanzado' || t.categoria === 'GitHub' || t.categoria === 'Agentes' ? 10 : 0) + (registro.fallos?.[t.titulo] ?? 0) * 3 + (registro.hechos.slice(-2).some((h) => h.ia === t.ia) ? 1 : 0);
+  return libres.sort((a, b) => peso(a) - peso(b) || (a.fecha < b.fecha ? 1 : -1))[0] ?? null;
+}
+
+export function repartir(registro, semilla, voces) {
+  const toca = azar(semilla); const ult = registro.hechos.slice(-5); const ya = (f) => ult.map((h) => JSON.stringify(f(h)));
+  const ids = Object.keys(GENTE); const gente = ult.flatMap((h) => [JSON.stringify(h.cliente), JSON.stringify(h.tercero)]).slice(-8);
+  const cliente = nuevo(toca, ids, gente);
+  const tercero = nuevo(toca, ids.filter((x) => x !== cliente && voces[x] !== voces[cliente]), gente);
+  return { cliente, tercero, gag: nuevo(toca, REMATES, ya((h) => h.gag)), decorado: { espejo: nuevo(toca, ESPEJO, ya((h) => h.decorado?.espejo)), puerta: nuevo(toca, PUERTA, ya((h) => h.decorado?.puerta)), tapas: nuevo(toca, TAPAS, ya((h) => h.decorado?.tapas)) } };
+}
+
+export const fuenteDe = (t) => [`IA: ${nombreIA(t.ia)}`, `Título: ${t.titulo}`, `Qué hace: ${t.texto}`, t.para_que_te_sirve && `Para qué sirve: ${t.para_que_te_sirve}`,
+  t.pasos?.length && `Pasos: ${t.pasos.map((p, i) => `${i + 1}. ${p}`).join(' ')}`, t.necesitas?.length && `Hace falta: ${t.necesitas.join(' ')}`, t.ojo_con?.length && `Límites y avisos: ${t.ojo_con.join(' ')}`].filter(Boolean).join('\n');
+
+const EJEMPLOS = `EJEMPLO 1 (aprobado por el jefe)
+gancho (La de los aros): ¡Camarero! Tengo el correo, la agenda y el mapa abiertos y no me aclaro.
+pulla: Vas de app en app como yo de mesa en mesa.
+repregunta: ¿Y no hay un atajo?
+solucion: Truco de la casa: en Gemini escribes arroba, eliges la app y va él a buscarlo.
+reaccion (El del periódico): Yo escribo arroba y me traen otra caña.
+remate: Esa app se llama camarero. Y cobra.
+Por qué funciona: la pulla compara el problema con el bar; el tercero entiende el truco al revés, a su manera; el remate le da la vuelta a LO QUE ÉL HA DICHO en cinco palabras.
+
+EJEMPLO 2 (el tono, con más mala leche)
+gancho (El de la oficina): ¡Camarero! Dos horas de reunión grabadas y no sé ni quién hablaba.
+pulla: Como la comunión de mi sobrino.
+repregunta: ¿Y me la trago entera?
+solucion: Ni loco. Le subes el audio a Gemini y te lo escribe todo, con quién habla y en qué minuto.
+reaccion (La de los rulos): Mi marido sale en todos los minutos.
+remate: Señora, a su marido no hay IA que lo resuma.`;
+
+function promptGuion(truco, r, anteriores, quejas) {
+  const g = (id) => `${GENTE[id][0]} (${GENTE[id][1]})`;
+  return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve con un truco de IA. Público: adultos que no saben de tecnología.
+
+HOY SALEN
+- Cliente: ${g(r.cliente)}
+- Un tercero que se mete donde no le llaman: ${g(r.tercero)}
+
+LA FUENTE (lo único cierto que puedes contar del truco)
+${fuenteDe(truco)}
+
+LAS SEIS FRASES, en este orden
+1. gancho (cliente): su problema, concreto y reconocible, en primera persona. Una situación con detalle (quién, cuánto, dónde), nada de «necesito ayuda con mis documentos». De 6 a 17 palabras.
+2. pulla (camarero): le contesta con una comparación inesperada. De 3 a 12 palabras.
+3. repregunta (cliente): corta, da pie al truco. De 2 a 9 palabras.
+4. solucion (camarero): el truco de verdad, para que quien lo oiga sepa QUÉ hacer y en qué IA (${nombreIA(truco.ia)}). SOLO lo que dice la fuente. Con su gracia, pero que se entienda a la primera. De 12 a 28 palabras, en frases cortas.
+5. reaccion (el tercero): entiende el truco a su manera, desde su propia vida y su personaje. De 3 a 12 palabras.
+6. remate (camarero): le da la vuelta a lo que acaba de decir el tercero. Es el golpe final: la palabra graciosa va LA ÚLTIMA. De 2 a 11 palabras.
+
+${EJEMPLOS}
+
+CÓMO SE CONSIGUE LA GRACIA
+- Se habla como se habla en un bar: frases cortas, sin explicar el chiste, sin «¡qué maravilla!» ni tono de anuncio.
+- Cada chiste sale de algo concreto: un cuñado, una comunidad de vecinos, una suegra, una tortilla fría, una boda, un grupo de la familia, el jefe, el ascensor roto. Busca algo que NO sea lo primero que se te ocurre.
+- Prohibido el chiste de pagar, de la cuenta, de la propina, de la cartera y de «otra caña»: ya están hechos.
+- Comparar con el bar vale una vez por guion, no en todas las frases.
+- El camarero se ríe de la situación, nunca del aspecto, el origen, la edad ni la salud de nadie. Sin tacos, insultos, sexo, política, religión, alcoholismo ni muertos.
+
+REGLAS FIJAS
+- Números con letras. Sin paréntesis, emojis, comillas ni signos raros: se va a leer en voz alta. «PDF», «IA» y el nombre de la IA sí valen.
+- Sin países, ciudades ni otras marcas. Nada de precios, planes, «gratis» ni dinero.
+- No prometas nada que la fuente no diga: ni cifras, ni «siempre», ni «al instante». Si hay un límite importante para lo que cuenta el cliente, no pongas al cliente en ese caso.
+- No mandes a nadie copiar órdenes o dar claves.
+
+ADEMÁS
+- rotulo: la pregunta del vídeo en DOS líneas de 14 letras como mucho cada una, contando espacios y signos. Ejemplo: ["¿SALTAS DE", "APP EN APP?"]
+- pizarra: el tema en DOS líneas de 14 letras como mucho. Ejemplo: ["CONECTORES", "DE GEMINI"]
+- cartones: 2 o 3 cartones que salen mientras se cuenta la solución. «texto»: una palabra de 10 letras como mucho. «palabra»: la palabra EXACTA de la solución en la que aparece, sin repetir.
+- coge: true si tiene sentido que una mano se lleve el último cartón; si no, false.
+- icono: «id» de esta lista: ${ICONOS.join(', ')}. «palabra»: la palabra EXACTA de la solución en la que baja.
+- titulo: para YouTube, de 15 a 80 letras, con el nombre de la IA, sin exagerar.
+- entradilla: qué hace el truco, en una o dos frases, de 40 a 170 letras, hablando de tú. Solo con la fuente.
+- alt: describe el vídeo a quien no lo ve (dibujos de papel recortado en un bar, quién habla, qué truco es y cómo acaba), de 80 a 480 letras.
+${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
+Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. Antes de dar cada uno, léelo en voz alta por dentro: si el remate no pega con la reacción o suena a chiste de calendario, cámbialo.
+Devuelve SOLO este JSON: {"guiones":[{"gancho":"","pulla":"","repregunta":"","solucion":"","reaccion":"","remate":"","rotulo":["",""],"pizarra":["",""],"cartones":[{"texto":"","palabra":""}],"coge":false,"icono":{"id":"","palabra":""},"titulo":"","entradilla":"","alt":""}]}`;
+}
+
+const promptLectura = (truco, r, lista) => `Eres el jefe de guion de una serie de vídeos cortos de humor de bar de barrio y además compruebas que no se diga nada falso. No has escrito estos guiones. Sé duro: lo normal es que un guion sea un 5 o un 6. Un 8 es que te has reído de verdad.
+
+FUENTE
+${fuenteDe(truco)}
+
+PERSONAJES: cliente, ${GENTE[r.cliente].join(', ')}; tercero, ${GENTE[r.tercero].join(', ')}; y el camarero, que dice pulla, solucion y remate.
+
+GUIONES
+${lista.map((g, i) => `[${i}]\n${FRASES.map((k) => `${k}: ${g[k]}`).join('\n')}\nrótulo: ${g.rotulo.join(' ')}\ntítulo: ${g.titulo}\nentradilla: ${g.entradilla}`).join('\n\n')}
+
+De cada guion di:
+- "mentiras": lista de lo que AFIRMA o da a entender del truco (en solucion, título, entradilla, o porque el caso del cliente no se pueda resolver así) y no está en la fuente o la contradice. Que se deje cosas sin contar no es mentira. Los chistes no son afirmaciones. Vacía si no hay.
+- "se_entiende": de 1 a 10, si alguien que no sabe nada sale sabiendo qué hacer.
+- "gracia": de 1 a 10.
+- "encaja": de 1 a 10, si cada frase contesta a la anterior y el remate da la vuelta a la reacción.
+- "ofende": true si se ríe del aspecto, el origen, la edad o la salud de alguien, o si una red social podría retirarlo.
+- "pega": una frase con lo peor del guion.
+Devuelve SOLO: {"notas":[{"guion":0,"mentiras":[],"se_entiende":0,"gracia":0,"encaja":0,"ofende":false,"pega":""}],"mejor":0}`;
+
+export async function escribir({ truco, r, anteriores, pedir = pedirJson, avisar = console.log }) {
+  const quejas = []; let reserva = null;
+  for (let v = 1; v <= VUELTAS; v++) {
+    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas), { temperatura: 1.1 });
+    const todos = (datos.guiones ?? []).map(ordenar); const buenos = [];
+    for (const g of todos) { const f = fallosGuion(g, truco, anteriores); if (f.length) quejas.push(...f.slice(0, 3)); else buenos.push(g); }
+    avisar(`Vuelta ${v} (${modelo}): ${todos.length} guiones, ${buenos.length} cumplen.${todos.length > buenos.length ? ` Fallos: ${quejas.slice(-6).join('; ')}` : ''}`);
+    if (!buenos.length) continue;
+    const { datos: l } = await pedir(promptLectura(truco, r, buenos), { temperatura: 0.2 });
+    const notas = (l.notas ?? []).filter((n) => buenos[n.guion]).map((n) => ({ ...n, g: buenos[n.guion], total: n.gracia * 2 + n.encaja + n.se_entiende }));
+    for (const n of notas) avisar(`  [${n.guion}] gracia ${n.gracia}, encaja ${n.encaja}, se entiende ${n.se_entiende}${n.mentiras?.length ? `, MENTIRAS: ${n.mentiras.join('; ')}` : ''} · ${n.g.reaccion} / ${n.g.remate}`);
+    const sirven = notas.filter((n) => !n.mentiras?.length && !n.ofende && n.se_entiende >= 7 && n.encaja >= 7).sort((a, b) => b.total - a.total);
+    if (sirven[0]?.gracia >= 8) return { ...sirven[0].g, nota: { gracia: sirven[0].gracia, encaja: sirven[0].encaja, se_entiende: sirven[0].se_entiende, vuelta: v, modelo } };
+    if (sirven[0]?.gracia >= 7 && (!reserva || sirven[0].total > reserva.total)) reserva = { ...sirven[0], v, modelo };
+    quejas.push(...notas.map((n) => n.mentiras?.[0] ?? n.pega).filter(Boolean));
+  }
+  if (reserva) return { ...reserva.g, nota: { gracia: reserva.gracia, encaja: reserva.encaja, se_entiende: reserva.se_entiende, vuelta: reserva.v, modelo: reserva.modelo } };
+  throw new Error(`Ningún guion ha dado la talla en ${VUELTAS} vueltas. Lo último: ${quejas.slice(-3).join('; ')}`);
+}
+
+export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar }) {
+  const registro = { hechos: [], fallos: {}, ...(await leerJson(path.join(raiz, 'agentes/registro/videos.json'), {})) };
+  const truco = elegirTruco(await leerJson(path.join(raiz, 'data/trucos.json'), []), registro, pedido);
+  if (!truco) return null;
+  const { voces } = await leerJson(path.join(raiz, 'agentes/videos/reparto.json'));
+  const hoy = hoyMadrid(); const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
+  const r = repartir(registro, semilla, voces);
+  (avisar ?? console.log)(`Truco: ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
+  const g = await escribir({ truco, r, anteriores: registro.hechos, pedir, avisar });
+  const quien = { gancho: r.cliente, pulla: 'camarero', repregunta: r.cliente, solucion: 'camarero', reaccion: r.tercero, remate: 'camarero' };
+  const guion = {
+    id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, ia: truco.ia, fuente: fuenteDe(truco), ...r,
+    rotulo: g.rotulo, pizarra: ['Truco de la casa', ...g.pizarra], cartones: g.cartones, coge: g.coge, icono: g.icono, nota: g.nota,
+    frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: CIERRE }],
+    alt: g.alt, textos: textosRedes(g, truco),
+  };
+  await escribirJson(salida, guion);
+  return guion;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const g = await hacerGuion({ raiz: process.cwd(), salida: process.argv[2], pedido: process.env.VIDEO_TRUCO || null });
+  if (!g) { console.log('No queda ningún truco nuevo para hacer un vídeo.'); process.exitCode = 4; } else console.log(g.frases.map((f) => `${f.personaje}: ${f.texto}`).join('\n'), JSON.stringify(g.nota));
+}

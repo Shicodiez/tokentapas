@@ -1,0 +1,62 @@
+// Lleva las cuentas de los vídeos del camarero.
+//   node agentes/videos/index.mjs decidir            -> escribe cuantos=N en GITHUB_OUTPUT
+//   node agentes/videos/index.mjs guardar <carpeta> <url del vídeo>
+//   node agentes/videos/index.mjs fallo <carpeta> <motivo>
+import { appendFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { leerJson, escribirJson, existe, hoyMadrid, fechaHoraMadrid } from '../comun/util.mjs';
+import { comprobar as bluesky } from '../redes/lib/bluesky.mjs';
+import { comprobar as youtube } from '../redes/lib/youtube.mjs';
+import { comprobar as instagram } from '../redes/lib/instagram.mjs';
+import { comprobar as threads } from '../redes/lib/threads.mjs';
+import { comprobar as pinterest } from '../redes/lib/pinterest.mjs';
+import { comprobar as tiktok } from '../redes/lib/tiktok.mjs';
+const REDES = { bluesky, youtube, instagram, threads, pinterest, tiktok };
+const REGISTRO = 'agentes/registro/videos.json';
+const abrir = async (raiz) => ({ agente: 'videos', hechos: [], fallos: {}, ...(await leerJson(path.join(raiz, REGISTRO), {})) });
+const cerrar = (raiz, r, estado, resumen) => escribirJson(path.join(raiz, REGISTRO), Object.assign(r, { fecha: fechaHoraMadrid(), fecha_dia: hoyMadrid(), estado, resumen }));
+
+export async function decidir({ raiz, evento, hoy = hoyMadrid() }) {
+  if (await existe(path.join(raiz, 'agentes/PARADA'))) return { cuantos: 0, motivo: 'Freno echado.' };
+  const orden = await leerJson(path.join(raiz, 'agentes/videos/orden.json'), {});
+  if (evento === 'push') return orden.accion === 'hacer' ? { cuantos: Math.min(3, Math.max(1, orden.cuantos ?? 1)), truco: orden.truco ?? '', motivo: 'Orden a mano.' } : { cuantos: 0, motivo: 'Sin orden.' };
+  if (evento === 'workflow_dispatch') return { cuantos: 1, motivo: 'Lanzado a mano.' };
+  const { dias = [] } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
+  const dia = new Date(`${hoy}T12:00:00Z`).getUTCDay() || 7;
+  if (!dias.includes(dia)) return { cuantos: 0, motivo: 'Hoy no toca vídeo.' };
+  if ((await abrir(raiz)).hechos.some((h) => h.fecha === hoy)) return { cuantos: 0, motivo: 'El de hoy ya está hecho.' };
+  return { cuantos: 1, motivo: 'Toca vídeo.' };
+}
+
+export async function guardar({ raiz, carpeta, url }) {
+  const g = await leerJson(path.join(carpeta, 'guion.json')); const inf = await leerJson(path.join(carpeta, 'informe.json'), {});
+  const { publicar_solo: solo = false } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
+  const r = await abrir(raiz); const lista = await leerJson(path.join(raiz, 'agentes/redes/videos.json'), []);
+  // Solo se aprueba sin Sergio si él lo ha activado y todos los controles, también el de Gemini, han dicho que sí.
+  const aprobado = solo === true && inf.bien === true && Boolean(inf.ojo) && !inf.ojo.error;
+  const v = { id: g.id, aprobado, truco: g.truco, archivo: url, ancho: 1080, alto: 1920, idioma: 'es', alt: g.alt, textos: g.textos };
+  const malos = Object.entries(REDES).flatMap(([n, c]) => c({ ...v, bytes: Math.round((inf.mb ?? 1) * 1e6) }).map((f) => `${n}: ${f}`));
+  if (malos.length) throw new Error(`Los textos no valen. ${malos.join('; ')}`);
+  await escribirJson(path.join(raiz, 'agentes/redes/videos.json'), [...lista.filter((x) => x.id !== g.id), v].slice(-30));
+  const { id, fecha, truco, ia, cliente, tercero, gag, decorado, nota } = g;
+  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, ia, cliente, tercero, gag, decorado, nota, aprobado, video: url, dur: inf.dur, ojo: inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])) }];
+  delete r.fallos[truco];
+  await cerrar(raiz, r, 'ok', `Vídeo hecho: «${truco}» (${inf.dur} s). ${aprobado ? 'Se publica solo.' : 'Guardado, sin publicar: espera el sí de Sergio.'}`);
+  if (aprobado) await escribirJson(path.join(raiz, 'agentes/redes/orden.json'), { accion: 'publicar', video: id });
+  return { id, aprobado };
+}
+
+export async function fallo({ raiz, carpeta, motivo }) {
+  const r = await abrir(raiz); const g = await leerJson(path.join(carpeta, 'guion.json'), null); const inf = await leerJson(path.join(carpeta, 'informe.json'), null);
+  if (g?.truco) r.fallos[g.truco] = (r.fallos[g.truco] ?? 0) + 1;
+  await cerrar(raiz, r, 'fallo', `${motivo}${g?.truco ? ` Truco: «${g.truco}».` : ''}${inf?.fallos?.length ? ` ${inf.fallos.join('; ')}` : ''}`.slice(0, 900));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [que, carpeta, dato] = process.argv.slice(2); const raiz = process.cwd(); const salida = (o) => (process.env.GITHUB_OUTPUT ? appendFile(process.env.GITHUB_OUTPUT, Object.entries(o).map(([k, v]) => `${k}=${v}\n`).join('')) : null);
+  if (que === 'decidir') { const d = await decidir({ raiz, evento: process.env.GITHUB_EVENT_NAME }); console.log(d.motivo); await salida({ cuantos: d.cuantos, truco: d.truco ?? '' }); }
+  else if (que === 'guardar') { const d = await guardar({ raiz, carpeta, url: dato }); console.log(JSON.stringify(d)); if (d.aprobado) await salida({ publicar: 'si' }); }
+  else if (que === 'fallo') await fallo({ raiz, carpeta, motivo: dato });
+  else throw new Error('Uso: decidir | guardar | fallo');
+}

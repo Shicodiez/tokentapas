@@ -88,7 +88,7 @@ def main(guion, salida):
             sf.write(ruta+'.tmp.wav', x, sr, subtype='PCM_16')
             seg, _ = oido.transcribe(resample_poly(x, 2, 3).astype(np.float32), language='es', beam_size=5, word_timestamps=True, condition_on_previous_text=False, temperature=0., initial_prompt='tokentapas, Gemini, ChatGPT, arroba')
             oidas = [(w.word.strip(), w.start, w.end) for q in seg for w in (q.words or [])]; txt = ' '.join(o[0] for o in oidas)
-            ac = parecido([f['texto'], dicho], txt); ritmo = ns/dur; nota = ac-(.08 if ritmo < 3.4 or ritmo > 9.5 else 0)
+            ac = parecido([f['texto'], dicho], txt); ritmo = ns/dur; nota = ac-(.08 if ritmo < 3 or ritmo > 9.5 else 0)
             print(f"{f['id']} intento {n+1}: {dur:.2f} s en {time.time()-t0:.0f} s · {ac:.2f} · {ritmo:.1f} síl/s · «{txt}»", flush=True)
             if mejor is None or nota > mejor['nota']:
                 os.replace(ruta+'.tmp.wav', ruta); mejor = dict(id=f['id'], archivo=f['id']+'.wav', dur=round(dur, 3), nota=round(nota, 3), acierto=round(ac, 3), oido=txt, intento=n+1, palabras=tiempos(f['texto'], oidas, dur))
