@@ -2,6 +2,7 @@
 import { autorArticulo } from '../../lib/titular';
 import Base from '../../layouts/Base.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Compartir from '../../components/Compartir.astro';
 import { novedades, iaPorSlug, fecha } from '../../lib/data';
 export function getStaticPaths() {
   return novedades.map((n) => ({ params: { slug: n.slug }, props: { n } }));
@@ -28,6 +29,7 @@ const { Content } = n;
       <AvisoIA />
       <img class="imagen-novedad" src={`/novedades/${n.slug}/imagen.png`} alt="" width="1200" height="630" />
       <Content />
+      <Compartir />
       {n.fuentes.length > 0 && (
         <section class="racion fuentes-novedad" aria-labelledby="t-fuentes">
           <span class="rotulo">De dónde sale</span>

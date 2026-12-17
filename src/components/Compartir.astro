@@ -1,0 +1,38 @@
+---
+// «Pásalo»: botones para compartir la página (plan de 10.000 visitas, fase 1, 17 dic 2026).
+// Sin programas de terceros ni cookies: no sale nada de la web hasta que alguien pulsa.
+//  - WhatsApp: un enlace normal. El título y la dirección de cada idioma los pone integraciones/idiomas.mjs (busca data-wa).
+//  - Compartir: el menú del propio móvil u ordenador. Solo se enseña si el navegador lo tiene.
+//  - Copiar enlace: para todo lo demás.
+// Las palabras de este recuadro no cuentan para decidir si una pieza es corta (palabras() en integraciones/idiomas.mjs).
+---
+<aside class="compartir">
+  <p class="compartir-frase">¿A quién le vendría bien esto?</p>
+  <div class="botones">
+    <a class="boton" data-wa href="https://wa.me/" target="_blank" rel="noopener nofollow" translate="no">WhatsApp</a>
+    <button type="button" class="boton secundario" data-compartir hidden>Compartir</button>
+    <button type="button" class="boton secundario" data-copiar-enlace data-ok="¡Enlace copiado!" data-error="No se ha podido copiar" aria-live="polite" hidden>Copiar enlace</button>
+  </div>
+</aside>
+
+<script>
+  const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
+  const titulo = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content ?? document.title;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-compartir]')) {
+    if (typeof navigator.share !== 'function') continue;
+    b.hidden = false;
+    b.addEventListener('click', () => { navigator.share({ title: titulo, url }).catch(() => {}); }); // si lo cierra sin enviar, no pasa nada
+  }
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copiar-enlace]')) {
+    if (!navigator.clipboard) continue;
+    const normal = b.textContent;
+    let reloj: ReturnType<typeof setTimeout>;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); b.textContent = b.dataset.ok!; }
+      catch { b.textContent = b.dataset.error!; }
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { b.textContent = normal; }, 2500);
+    });
+  }
+</script>

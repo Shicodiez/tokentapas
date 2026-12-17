@@ -482,3 +482,10 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .movimientos.quieto{color:var(--gris)}
 .relacionado-grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 28px}
 .relacionado h3{font-size:1.1rem;margin:0 0 4px}
+
+/* «Pásalo»: botones de compartir (src/components/Compartir.astro) */
+.compartir{grid-column:1/-1;margin:26px 0;padding:18px clamp(18px,3vw,28px) 20px;border:2px dashed rgba(255,180,94,.4);border-radius:18px}
+.raciones > .compartir{margin:0}
+.compartir-frase{font-family:var(--mano);font-weight:700;font-size:1.35rem;line-height:1.3;color:var(--ambar-claro);margin:0 0 12px}
+.compartir .boton{font:inherit;font-weight:700;cursor:pointer}
+.compartir .boton[hidden]{display:none}

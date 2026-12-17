@@ -23,7 +23,7 @@ import { esPatron, porPatron, textosDePatrones } from '../src/idiomas/patrones.m
 export const sello = (es, tr) => crypto.createHash('sha1').update(`${es}\0${tr}`).digest('hex').slice(0, 12);
 const CORTA = 200;
 const SOLO_ORIGINAL = new Set(['/lo-que-se-cuece/']);
-const palabras = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<section class="racion ancha relacionado"[\s\S]*?<\/section>/g, ' ').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const palabras = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<section class="racion ancha relacionado"[\s\S]*?<\/section>|<aside class="compartir"[\s\S]*?<\/aside>/g, ' ').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 // Para og-paginas: de qué página española sale cada traducida. «en/ai/claude» → { origen: 'ia/claude', idioma }
 export const paginasTraducidas = new Map();
@@ -191,7 +191,15 @@ export default function idiomas() {
           const v = Object.fromEntries(Object.entries(versiones.get(ruta)).filter(([c]) => !p.oculta[c])); // solo las que Google puede ver
           return Object.keys(v).length < 2 ? [] : [...Object.entries(v), ['x-default', v.en ?? Object.values(v)[0]]].map(([c, r]) => [c, sitio + r]);
         };
+        // Enlace de WhatsApp de Compartir.astro: «título + dirección» de esta página en este idioma
+        const deAtributo = (t) => t.replace(/&quot;|&#34;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        const whatsapp = (html) => {
+          const [, tit] = html.match(/<meta property="og:title" content="([^"]*)"/), [, dir] = html.match(/<link rel="canonical" href="([^"]*)"/);
+          return `https://wa.me/?text=${encodeURIComponent(`${deAtributo(tit)} ${dir}`)}`;
+        };
         const vestir = (html, p, codigo, etiqueta) => html
+          .replaceAll('href="https://wa.me/"', () => `href="${whatsapp(html)}"`)
+          .replace(/<meta name="robots" content="max-image-preview:large"\/?>/, (m) => (p.oculta[codigo] ? '' : m))
           .replace(/<div data-idiomas[^>]*><\/div>/, () => selector(p.ruta, codigo, etiqueta))
           .replace('</head>', () => `${p.oculta[codigo] && !p.noindex ? '<meta name="robots" content="noindex" />' : ''}${p.oculta[codigo] ? '' : alternas(p.ruta).map(([c, u]) => `<link rel="alternate" hreflang="${c}" href="${u}" />`).join('')}</head>`)
           .replace(/ data-idioma="[^"]*"/g, '');

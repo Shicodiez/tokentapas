@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import Movimientos from '../../components/Movimientos.astro';
 import { deTarea } from '../../lib/relacionados';
@@ -116,6 +117,7 @@ const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
     )}
 
     <div class="raciones raciones-sigue">
+      <Compartir />
       <Relacionado {...deTarea(t.slug)} />
       <article class="racion ancha">
         <span class="rotulo">De dónde sale la tabla</span>

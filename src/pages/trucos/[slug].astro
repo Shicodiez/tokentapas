@@ -2,6 +2,7 @@
 import { autorArticulo } from '../../lib/titular';
 import Base from '../../layouts/Base.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deTruco, otrosTrucos } from '../../lib/relacionados';
 import { trucos, iaPorSlug, fecha } from '../../lib/data';
@@ -73,6 +74,7 @@ const otros = otrosTrucos(t);
           ))}
         </section>
       )}
+      <Compartir />
       <section class="racion ancha" aria-labelledby="t-fuentes">
         <span class="rotulo">De dónde sale</span>
         <h2 id="t-fuentes">Fuente oficial</h2>

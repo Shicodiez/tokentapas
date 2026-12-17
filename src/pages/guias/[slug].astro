@@ -2,6 +2,7 @@
 // Página de una guía a fondo. El texto sale de data/guias-fondo/<slug>.json; los puestos y la tabla los pone el código.
 import Base from '../../layouts/Base.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { autorArticulo } from '../../lib/titular';
 import { guiasFondo, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
@@ -84,6 +85,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
           {b.preguntas?.map((x) => <><h3>{x.p}</h3><p set:html={rico(x.r)} /></>)}
         </section>
       ))}
+      <Compartir />
       <Relacionado {...relacionadoDe(g)} />
       <section class="racion ancha" aria-labelledby="t-fuentes">
         <span class="rotulo">De dónde sale</span>

@@ -42,7 +42,8 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <title>{titulo}</title>
   <meta name="description" content={descripcion} />
   <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex" />}
+  {/* max-image-preview:large: deja que Google enseñe la imagen en grande (hace falta para Discover) */}
+  <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
   <meta property="og:type" content={esArticulo ? 'article' : 'website'} />
   <meta property="og:site_name" content="TokenTapas" />
   <meta property="og:locale" content="es_ES" />
@@ -50,6 +51,8 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <meta property="og:description" content={descripcion} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#15110E" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
