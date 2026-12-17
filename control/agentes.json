@@ -55,9 +55,9 @@
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-16T18:38",
+    "ultima": "2026-12-17T06:13",
     "proxima": "2026-12-17T06:25",
-    "resumen": "LMArena publicada, Epoch no publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
       {
         "fecha": "2026-12-01T09:09",
@@ -392,16 +392,6 @@
       {
         "fecha": "2026-12-16T18:36",
         "nivel": "info",
-        "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
-        "slug": "grok",
-        "tipo": "modelo",
-        "confirmado": false,
-        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T18:36",
-        "nivel": "info",
         "texto": "LMArena cambió 3 de 4746 filas mientras se comprobaba; se publica la descarga nueva.",
         "slug": null,
         "tipo": "fuente",
@@ -417,6 +407,26 @@
         "tipo": "fuente",
         "confirmado": false,
         "fuente": "https://epoch.ai/data",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:11",
+        "nivel": "info",
+        "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "grok",
+        "tipo": "modelo",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-17T06:11",
+        "nivel": "info",
+        "texto": "LMArena cambió 3 de 4751 filas mientras se comprobaba; se publica la descarga nueva.",
+        "slug": null,
+        "tipo": "fuente",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "cita": null
       }
     ]
