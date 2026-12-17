@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-17T16:51",
+  "fecha": "2026-12-17T17:26",
   "fecha_dia": "2026-12-17",
   "estado": "ok",
-  "resumen": "11 textos revisados y dados por buenos, 2 correcciones; quedan 0 sin sello.",
-  "segundos": 40,
+  "resumen": "55 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 20,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 2564,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2569,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,32 +18,38 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 2564,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2569,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "¿A quién le vendría bien esto?",
+          "ahora": "Para quem isso seria útil?",
+          "propuesta": "A quem isso seria útil?",
+          "motivo": "falta «a» en «a quem» y «seria» suena raro; mejor «A quem isso seria útil?»"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -52,9 +58,9 @@
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -63,26 +69,27 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 1,
-      "ejemplos": [
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "TokenTapas adalah proyek pribadi. Dikelola oleh satu orang dengan bantuan program otomatis dan AI, dan dia bertanggung jawab atas apa yang dipublikasikan. Data kontaknya ada di <1>pemberitahuan hukum</1>.",
-          "ahora": "TokenTapas adalah proyek pribadi. Proyek ini dikelola oleh satu orang dengan bantuan program otomatis dan AI, dan orang itu bertanggung jawab atas apa yang dipublikasikan. Data kontaknya ada di <1>pemberitahuan hukum</1>",
-          "motivo": "«pemberitahuan hukum» es literal; en Indonesia se dice «pemberitahuan resmi» o «aviso legal» se traduce como «pemberitahuan hukum» pero suena raro; además «Dike"
+          "es": "¿A quién le vendría bien esto?",
+          "ahora": "Siapa yang bakal terbantu dengan ini?",
+          "propuesta": "Siapa yang akan terbantu dengan ini?",
+          "motivo": "«bakal» es forma coloquial de chat; el original es neutro"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -91,21 +98,20 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -114,9 +120,9 @@
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -125,27 +131,21 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 2601,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "TokenTapas är ett personligt projekt. Det drivs av en enda person med hjälp av automatiska program och artificiell intelligens, och den svarar för det som publiceras. Kontaktuppgifterna finns i <1>juridisk information</1",
-          "ahora": "TokenTapas är ett personligt projekt. Det drivs av en enda person med hjälp av automatiska program och AI, och hen ansvarar för det som publiceras. Kontaktuppgifterna finns i <1>juridisk information</1>.",
-          "motivo": "«den svarar» concuerda con «person» (en) en vez de con «projekt» (ett); además «artificiell intelligens» debería ser «AI»"
-        }
-      ],
+      "en_uso": 2606,
+      "por_revisar": 5,
+      "sellados": 5,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 19,
-    "entrada": 13284,
-    "salida": 547
+    "llamadas": 11,
+    "entrada": 9364,
+    "salida": 146
   },
-  "gasto_dolares": 0.002,
+  "gasto_dolares": 0.001,
   "avisos": []
 }
