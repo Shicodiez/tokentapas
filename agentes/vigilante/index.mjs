@@ -430,6 +430,19 @@ async function main() {
     }
   }
 
+  // Vídeos del camarero (17 dic 2026): corren después de esta pasada, así que aquí se mira cómo fue la última.
+  const videos = await leerJson(path.join(DIR_REGISTRO, 'videos.json'), null);
+  if (!parada && videos?.fecha_dia) {
+    const { publicar_solo: solo } = await leerJson(path.join(RAIZ, 'agentes', 'videos', 'config.json'), {});
+    if (videos.estado === 'fallo' && (diasEntre(videos.fecha_dia, hoy) ?? 9) <= 3) {
+      avisos.push(aviso('ojo', `El último vídeo del camarero no ha salido (${videos.resumen}).`, 'videos', 'fallo'));
+    } else if ((diasEntre(videos.hechos?.at(-1)?.fecha, hoy) ?? 0) > 6) {
+      avisos.push(aviso('ojo', `Lleva desde el ${videos.hechos.at(-1).fecha} sin hacer ningún vídeo del camarero. Puede que no queden trucos nuevos.`, 'videos', 'sin-correr'));
+    }
+    const redes = await leerJson(path.join(DIR_REGISTRO, 'redes.json'), null);
+    if (solo && redes?.estado === 'error') avisos.push(aviso('urgente', `El último vídeo no ha salido en todas las redes: ${redes.resumen}`, 'redes', 'fallo'));
+  }
+
   // Traductor (15 dic 2026): lo publicado tiene que salir en todos los idiomas.
   const traductor = await leerJson(path.join(DIR_REGISTRO, 'traductor.json'), null);
   if (!parada && traductor?.fecha_dia) {
