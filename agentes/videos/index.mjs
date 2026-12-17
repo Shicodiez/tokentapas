@@ -51,8 +51,8 @@ export async function guardar({ raiz, carpeta, url }) {
   const malos = Object.entries(REDES).flatMap(([n, c]) => c({ ...v, bytes: Math.round((inf.mb ?? 1) * 1e6) }).map((f) => `${n}: ${f}`));
   if (malos.length) throw new Error(`Los textos no valen. ${malos.join('; ')}`);
   await escribirJson(path.join(raiz, 'agentes/redes/videos.json'), [...lista.filter((x) => x.id !== g.id), v].slice(-30));
-  const { id, fecha, truco, ia, cliente, tercero, gag, decorado, nota } = g;
-  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, ia, cliente, tercero, gag, decorado, nota, aprobado, video: url, dur: inf.dur, ojo: inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])) }];
+  const { id, fecha, truco, ia, cliente, tercero, gag, decorado, invita, nota } = g;
+  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, ia, cliente, tercero, gag, decorado, invita, nota, aprobado, video: url, dur: inf.dur, ojo: inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])) }];
   delete r.fallos[truco];
   await cerrar(raiz, r, 'ok', `Vídeo hecho: «${truco}» (${inf.dur} s). ${aprobado ? 'Se publica solo.' : 'Espera el Vale de Sergio en La cocina.'}`);
   if (aprobado) await escribirJson(path.join(raiz, 'agentes/redes/orden.json'), { accion: 'publicar', video: id });

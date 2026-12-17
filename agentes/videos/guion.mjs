@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
 import { pedirJson } from './lib/gemini.mjs';
 import { decisionesVideos } from '../redes/cola.mjs';
-import { CIERRE, FRASES, ICONOS, REMATES, fallosGuion, nombreIA, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
+import { FRASES, ICONOS, INVITACIONES, REMATES, fallosGuion, nombreIA, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
 
 const VUELTAS = 4;
 const GENTE = {
@@ -49,7 +49,8 @@ export function repartir(registro, semilla, voces) {
   const ids = Object.keys(GENTE); const gente = ult.flatMap((h) => [JSON.stringify(h.cliente), JSON.stringify(h.tercero)]).slice(-8);
   const cliente = nuevo(toca, ids, gente);
   const tercero = nuevo(toca, ids.filter((x) => x !== cliente && voces[x] !== voces[cliente]), gente);
-  return { cliente, tercero, gag: nuevo(toca, REMATES, ya((h) => h.gag)), decorado: { espejo: nuevo(toca, ESPEJO, ya((h) => h.decorado?.espejo)), puerta: nuevo(toca, PUERTA, ya((h) => h.decorado?.puerta)), tapas: nuevo(toca, TAPAS, ya((h) => h.decorado?.tapas)) } };
+  return { cliente, tercero, gag: nuevo(toca, REMATES, ya((h) => h.gag)), decorado: { espejo: nuevo(toca, ESPEJO, ya((h) => h.decorado?.espejo)), puerta: nuevo(toca, PUERTA, ya((h) => h.decorado?.puerta)), tapas: nuevo(toca, TAPAS, ya((h) => h.decorado?.tapas)) },
+    invita: nuevo(toca, Object.keys(INVITACIONES), ya((h) => h.invita).slice(-3)) };   // con cuatro, no repite hasta que han salido todas
 }
 
 export const fuenteDe = (t) => [`IA: ${nombreIA(t.ia)}`, `Título: ${t.titulo}`, `Qué hace: ${t.texto}`, t.para_que_te_sirve && `Para qué sirve: ${t.para_que_te_sirve}`,
@@ -181,8 +182,9 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const guion = {
     id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, ia: truco.ia, fuente: fuenteDe(truco), ...r,
     rotulo: g.rotulo, pizarra: ['Truco de la casa', ...g.pizarra], cartones: g.cartones, coge: g.coge, icono: g.icono, nota: g.nota,
-    frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: CIERRE }],
-    alt: g.alt, textos: textosRedes(g, truco),
+    frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: INVITACIONES[r.invita].frase }],
+    cartel: [INVITACIONES[r.invita].cartel, 'tokentapas.com'],
+    alt: g.alt, textos: textosRedes(g, truco, r.invita),
   };
   await escribirJson(salida, guion);
   return guion;

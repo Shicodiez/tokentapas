@@ -4,10 +4,11 @@ import { mkdtemp, mkdir, writeFile, readFile, cp } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { elegirTruco, repartir, escribir, hacerGuion, ESPEJO, PUERTA } from '../videos/guion.mjs';
-import { fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
+import { INVITACIONES, fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
 import { pedirJson } from '../videos/lib/gemini.mjs';
 import { decidir, guardar, fallo } from '../videos/index.mjs';
 
+import { facetas } from '../redes/lib/bluesky.mjs';
 import { siguiente, cola, decisionesVideos } from '../redes/cola.mjs';
 
 let mal = 0;
@@ -82,7 +83,25 @@ await prueba('los días, el freno y la orden', async () => {
   await c.poner('agentes/videos/orden.json', { accion: 'hacer', cuantos: 9 }); assert.equal(await d('2026-12-19', 'push'), 3);
   await c.poner('agentes/registro/videos.json', { hechos: [{ fecha: '2026-12-18' }] }); assert.equal(await d('2026-12-18'), 0); await c.poner('agentes/PARADA', ''); assert.equal(await d('2026-12-21', 'push'), 0);
 });
-await prueba('los textos caben en todas las redes', () => { const t = textosRedes({ ...B, entradilla: 'a'.repeat(170) }, T); assert([...t.bluesky].length <= 300, `bluesky ${[...t.bluesky].length}`); assert(/^¿Saltas de app en app\? 🍢/.test(t.tiktok)); });
+const LARGO = { ...B, rotulo: ['¿CATORCE LETRA', 'CATORCE LETRA?'], entradilla: 'a'.repeat(170) };   // lo más largo que dejan las reglas
+await prueba('los textos caben en todas las redes, con cualquier invitación y cualquier IA', () => {
+  for (const invita of Object.keys(INVITACIONES)) for (const ia of ['chatgpt', 'claude', 'gemini', 'copilot', 'grok', 'deepseek', 'mistral', 'meta-ai', 'qwen', 'kimi']) {
+    const t = textosRedes(LARGO, { ...T, ia }, invita); const n = [...t.bluesky].length; assert(n <= 300, `bluesky, ${invita}, ${ia}: ${n}`); assert([...t.threads.texto].length <= 490);
+  }
+  assert(/^¿Saltas de app en app\? 🍢/.test(textosRedes(B, T).tiktok));
+});
+await prueba('cada vídeo invita al test o a la barra, y salen los cuatro finales antes de repetir', async () => {
+  const r = { hechos: [], fallos: {} }; for (let i = 0; i < 12; i++) r.hechos.push(repartir(r, i, voces));
+  for (let i = 0; i < 9; i++) assert.equal(new Set(r.hechos.slice(i, i + 4).map((h) => h.invita)).size, 4);
+  for (const [id, v] of Object.entries(INVITACIONES)) {
+    assert(v.frase.endsWith('tokentapas.com.') && v.cartel.length <= 22, id); await readFile(`src/pages/${v.pagina}/index.astro`);
+    const t = textosRedes(B, T, id); assert.deepEqual(facetas(t.bluesky).slice(0, 1).map((x) => x.features[0].uri), [`https://tokentapas.com/${v.pagina}`]); assert(t.youtube.descripcion.includes(`https://tokentapas.com/${v.pagina}/`) && t.threads.texto.includes(`https://tokentapas.com/${v.pagina}/`));
+  }
+});
+await prueba('la invitación del guion es la misma en la voz, el cartel, los textos y el registro', async () => {
+  const x = await hecho({ publicar_solo: false }, BIEN); const g = JSON.parse(await readFile(path.join(x.carpeta, 'guion.json'), 'utf8')); const v = INVITACIONES[g.invita];
+  assert.equal(g.frases.at(-1).texto, v.frase); assert.deepEqual(g.cartel, [v.cartel, 'tokentapas.com']); assert(g.textos.bluesky.includes(v.pagina)); assert.equal((await x.leer('agentes/registro/videos.json')).hechos[0].invita, g.invita);
+});
 const V = ['a', 'b', 'c'].map((id) => ({ id, aprobado: false })); const vale = (id, orden = 'vale', mensaje) => ({ tipo: 'video', id, orden, mensaje }); const RR = ['bluesky', 'youtube'];
 const sale = (decisiones, publicados = []) => siguiente({ videos: V, decisiones, registro: { publicados }, activas: RR, hoy: '2026-12-18' }).video;
 const pub = (video, fecha, redes = RR) => redes.map((red) => ({ video, red, fecha: `${fecha}T07:00` }));
