@@ -1,33 +1,26 @@
 {
-  "fecha": "2026-12-18T11:25",
+  "fecha": "2026-12-18T11:26",
   "fecha_dia": "2026-12-18",
   "estado": "ok",
-  "resumen": "418 textos revisados y dados por buenos, 15 correcciones; quedan 0 sin sello.",
-  "segundos": 44,
+  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 15,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 3363,
-      "por_revisar": 38,
-      "sellados": 38,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "ChatGPT, Claude, Gemini, Copilot, and six more: what you can use for free in each AI, what the limits are, and whether it has a paid plan. Checked in their official help.",
-          "ahora": "ChatGPT, Claude, Gemini, Copilot, and six more: what you can use for free in each AI, what the limits are, and whether it has a paid plan. Checked against their official help.",
-          "motivo": "«Checked in their official help» suena a traducción literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 3363,
-      "por_revisar": 38,
-      "sellados": 38,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -37,20 +30,19 @@
     "fr": {
       "nombre": "Français",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -60,8 +52,8 @@
     "it": {
       "nombre": "Italiano",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -71,106 +63,41 @@
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
-      "corregidos": 11,
-      "ejemplos": [
-        {
-          "antes": "ChatGPT gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "ChatGPT gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Claude gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Claude gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Copilot gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Copilot gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "DeepSeek gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "DeepSeek gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Gemini gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Gemini gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Grok gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Grok gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Kimi gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Kimi gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Meta AI gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Meta AI gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Mistral Vibe gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Mistral Vibe gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "Qwen gratis: apa yang kamu dapat, batasannya, dan untuk apa",
-          "ahora": "Qwen gratis: apa yang kamu dapat, batasannya, dan untuk apa gunanya",
-          "motivo": "«para qué» sin verbo; falta «sirve»"
-        },
-        {
-          "antes": "“Punya paket berbayar” hanya berarti paket itu ada. Untuk tahu mana yang lebih cocok untuk tiap keperluan, lihat <1>Pilih AI</1>",
-          "ahora": "“Punya paket berbayar” hanya berarti paket itu ada. Untuk tahu mana yang lebih cocok untuk tiap keperluan, lihat <1>AI mana yang cocok untuk apa?</1>",
-          "motivo": "El enlace dice «Pilih AI», no «¿Qué IA uso?»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 13,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Gratis AI: wat je van elke krijgt",
-          "ahora": "Gratis AI: wat je van elke AI krijgt",
-          "motivo": "Falta «AI» tras «elke»; frase incompleta."
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -180,44 +107,31 @@
     "ro": {
       "nombre": "Română",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "<1>✎</1> Date verificate manual în ajutorul oficial al fiecărui AI. Limitele se schimbă des: ce-ți spune aplicația are ultimul cuvânt. <2>Cum facem</2>",
-          "ahora": "<1>✎</1> Date verificate manual în ajutorul oficial al fiecărei AI. Limitele se schimbă des: ce-ți spune aplicația are ultimul cuvânt. <2>Cum facem</2>",
-          "motivo": "«fiecărui AI» incorrecto; AI es femenino"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 3400,
-      "por_revisar": 38,
-      "sellados": 38,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Kontrollerat {d1} i <1>deras officiella information</1>. <2>Läs mer</2>",
-          "ahora": "Kontrollerat {d1} i <1>deras officiella information</1>. <2>Se dess profil</2>",
-          "motivo": "«Ver su ficha» es «Se dess profil», no «Läs mer»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 41,
-    "entrada": 51850,
-    "salida": 2893
+    "llamadas": 0,
+    "entrada": 0,
+    "salida": 0
   },
-  "gasto_dolares": 0.01,
+  "gasto_dolares": 0,
   "avisos": []
 }
