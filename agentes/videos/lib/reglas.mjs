@@ -38,7 +38,8 @@ const FEAS = [
   ['sexo', /\b(sexo|sexual|er[oó]tic[oa]|porno|tetas?|culo)\b/i],
   ['política o religión', /\b(pol[ií]tic[oa]s?|partido pol|ministr[oa]|presidente|votar|iglesia|dios|virgen|cura)\b/i],
   ['salud o muerte', /\b(c[aá]ncer|enfermed\w*|hospital|suicid\w*|muert[oa]s?|funeral|depresi[oó]n|borrach[oa]s?|drogas?)\b/i],
-  ['dinero', /\b(€|euros?|d[oó]lares|gratis|de pago|suscripci[oó]n|suscripciones|cartera)\b/i],
+  // «gratis», «de pago» y «suscripción» ya se pueden decir (regla del 18 dic 2026); cifras y monedas, no.
+  ['dinero', /\b(€|euros?|d[oó]lares|cartera|precios?)\b/i],
 ];
 // \b no entiende las letras con acento («ridículo» parecía «culo»): se busca la palabra entera de verdad
 for (const x of FEAS) x[1] = new RegExp(x[1].source.replace(/\\b\(/g, '(?<![\\p{L}])(').replace(/\)\\b/g, ')(?![\\p{L}])'), 'iu');

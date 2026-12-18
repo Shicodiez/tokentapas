@@ -9,6 +9,9 @@ import { generarGuias } from '../redactor/lib/guias.mjs';
 import { entradaDeResultado, hayCambio, ultimaEntrada } from '../archivista/lib/tareas.mjs';
 import { avisosDeCamposDePago } from '../vigilante/lib/datos.mjs';
 import { leerJson } from '../comun/util.mjs';
+import { avisosPlanGratis, IAS_PLAN_GRATIS } from '../vigilante/lib/plan-gratis.mjs';
+import { motivosDePago } from '../comun/sin-pago.mjs';
+import { readFileSync } from 'node:fs';
 
 const TEMP = path.join(process.env.TEMP ?? process.env.TMP ?? '.', 'tokentapas-sin-pago');
 const resultados = [];
@@ -229,6 +232,33 @@ await prueba('Vigilante: avisa si quedan pagando o modelos.pago en data/', async
   assert.match(avisos[0].texto, /pagando/);
   assert.match(avisos[0].texto, /modelos\.pago/);
   assert.deepEqual(avisosDeCamposDePago({ ranking: [] }, 'data/resultados/x.json'), []);
+});
+
+// Regla nueva del 18 dic 2026: plan gratis y sus límites, sí; precios, no.
+await prueba('plan gratis: el archivo real tiene las 10 IAs, con fuente y sin precios', async () => {
+  const datos = JSON.parse(readFileSync(new URL('../../data/plan-gratis.json', import.meta.url), 'utf8'));
+  for (const slug of IAS_PLAN_GRATIS) {
+    const p = datos.ias[slug];
+    assert.ok(p, `falta ${slug}`);
+    assert.match(p.fuente, /^https:\/\//, `${slug} sin fuente`);
+    assert.match(p.comprobado, /^\d{4}-\d{2}-\d{2}$/, `${slug} sin fecha`);
+    assert.ok([true, false, null].includes(p.tiene_pago), `${slug}: tiene_pago raro`);
+    for (const t of p.limites) assert.deepEqual(motivosDePago(t), [], `${slug}: «${t}»`);
+  }
+  assert.deepEqual(avisosPlanGratis(datos, datos.ias.chatgpt.comprobado), []);
+});
+
+await prueba('plan gratis: el Vigilante avisa de precios, de datos viejos y de huecos', async () => {
+  const base = { gratis: true, tiene_pago: true, fuente: 'https://example.com', comprobado: '2026-12-18', limites: ['Tiene un límite diario.'] };
+  const ias = Object.fromEntries(IAS_PLAN_GRATIS.map((s) => [s, { ...base }]));
+  ias.chatgpt = { ...base, limites: ['Con ChatGPT Plus tienes más.'] };
+  ias.claude = { ...base, comprobado: '2026-10-01' };
+  delete ias.kimi;
+  const avisos = avisosPlanGratis({ ias }, '2026-12-18');
+  assert.ok(avisos.some((a) => a.nivel === 'urgente' && /chatgpt/.test(a.texto)), 'precio con nombre de plan');
+  assert.ok(avisos.some((a) => /claude \(2026-10-01\)/.test(a.texto)), 'dato viejo');
+  assert.ok(avisos.some((a) => /kimi: falta/.test(a.texto)), 'hueco');
+  assert.equal(avisosPlanGratis(null, '2026-12-18')[0].nivel, 'urgente');
 });
 
 const fallos = resultados.filter((r) => !r.ok);

@@ -188,7 +188,9 @@ await prueba('Despensero: mismo sitio en dominios de empresa, distinto en plataf
 
 await prueba('Despensero: una frase que habla de dinero o planes se rechaza', async () => {
   assert.ok(validarFrase('Se puede usar gratis y tiene un plan Pro.').length > 0);
-  assert.ok(validarCitaWeb('The free plan includes credits', { texto: 'The free plan includes credits' }).length > 0);
+  // 18 dic 2026: «free plan» ya pasa; un precio, no.
+  assert.ok(validarCitaWeb('The plan costs $20 per month', { texto: 'The plan costs $20 per month' }).length > 0);
+  assert.equal(validarCitaWeb('The free plan includes credits', { texto: 'The free plan includes credits' }).some((e) => /dinero|planes/i.test(e)), false);
 });
 
 await prueba('Despensero: rechazo de un chat general y de una suite', async () => {
@@ -311,11 +313,12 @@ await prueba('Despensero: cambiosEntre detecta altas, bajas y cambios sin precio
 // PARTE 2 — Trucos de la gente
 // ---------------------------------------------------------------------------
 
-await prueba('Trucos de la gente: una traducción que habla de gratis se rechaza', async () => {
+// 18 dic 2026: «gratis» ya vale; lo que se rechaza es un precio o un plan con nombre.
+await prueba('Trucos de la gente: una traducción que habla de precios se rechaza', async () => {
   const malo = {
     ...TRUCO_BUENO,
-    titulo: 'Pide un plan gratis para tu proyecto',
-    para_que: 'Sirve para conseguir un plan gratis sin pagar nada.',
+    titulo: 'Pide un descuento en el plan Pro',
+    para_que: 'Sirve para que el plan Pro te cueste 10 € menos.',
   };
   const r = validarTraduccion({ salida: malo, original: TRUCO_BUENO.original, hoy: HOY });
   assert.equal(r.ok, false);

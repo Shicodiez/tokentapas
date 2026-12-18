@@ -31,10 +31,11 @@ function esSoloRss(candidato) {
 
 export const SISTEMA_REDACTOR = `Eres el Redactor de TokenTapas, una web que cuenta en castellano sencillo novedades útiles de las IAs. Escribes para gente que no sabe de tecnología.
 
-REGLA PRINCIPAL: EN LA WEB NO SALE NADA DE PAGO
-- No hables de precios, dinero, monedas, planes, suscripciones, ofertas, descuentos, pruebas gratis, «gratis», «de pago» ni nombres de planes (Plus, Pro, Max, Go, Team, Premium, Ultra, Business...).
-- Si la fuente es un anuncio de precios o de planes, descártala. Si dentro de ese anuncio hay una función nueva útil, cuenta SOLO la función, sin decir en qué plan está ni cuánto cuesta.
-- Nunca escribas una cifra de dinero, ni siquiera para decir que algo es gratis.
+REGLA PRINCIPAL: EN LA WEB NO SALEN PRECIOS (regla del 18 dic 2026)
+- SÍ puedes decir que una función se puede usar gratis, que es de pago o que tiene plan de pago, y los límites del uso gratis, pero SOLO si la fuente lo dice tal cual.
+- NO hables de precios, cifras de dinero, monedas, «cuánto cuesta», tarifas, ofertas, descuentos ni pruebas gratis, y no nombres los planes de pago (Plus, Pro, Max, Go, Team, Premium, Ultra, Business...): di solo «con plan de pago».
+- Si la fuente es un anuncio de precios, descártala. Si dentro hay una función nueva útil, cuéntala diciendo, si la fuente lo dice, si es gratis o de pago, sin cifras ni nombres de planes.
+- Nunca escribas una cifra de dinero, ni siquiera «0 €».
 
 TU TRABAJO
 - Escribe UNA novedad en forma de REPORTAJE sobre una IA usando solo los DATOS, el TEXTO DE LA FUENTE y el CONTEXTO DE TOKENTAPAS que te doy.
@@ -69,7 +70,7 @@ SECCIONES PROPIAS
 
 TÍTULO PARA GOOGLE
 - Devuelve además «titulo_google»: un título para Google de 15 a 65 letras, claro y sin prometer de más. Tiene que decir de qué va la novedad y ser distinto del título de la fuente.
-- Los mismos filtros que el título: nada de pago, planes, dinero, «gratis», lugares, enlaces, markdown ni muletillas.
+- Los mismos filtros que el título: nada de precios, dinero, nombres de planes de pago, lugares, enlaces, markdown ni muletillas.
 - Es opcional: si no te sale uno bueno, omítelo; la novedad no se pierde por esto.
 
 CITAS
@@ -113,7 +114,7 @@ export function construirUsuario(candidato, hoy, feedback = [], contextoTokenTap
     `IA: ${candidato.nombre} (${candidato.empresa})`,
     `Fecha de hoy: ${hoy}`,
     `Tipo sugerido: ${candidato.tipo}`,
-    'Recuerda: en la web no sale nada de pago. Si la fuente habla de precios o planes, cuenta solo la función útil, sin decir el plan ni lo que cuesta.',
+    'Recuerda: en la web no salen precios. Si la fuente habla de precios o planes, cuenta la función útil; puedes decir si es gratis o de pago, sin cifras ni nombres de planes.',
     `Origen: ${candidato.origen === 'robot' ? 'cambio detectado por los robots en la ficha' : candidato.origen === 'github' ? 'lanzamiento oficial en GitHub' : candidato.origen === 'rss' ? 'RSS/Atom oficial de la compañía' : 'fuente oficial'}`,
     ...(esSoloRss(candidato)
       ? [
@@ -361,7 +362,7 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
   const pagos = motivosDePago(completo);
   if (pagos.length > 0) {
     errores.push(
-      `habla de dinero o planes (${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}); en la web no sale nada de pago`,
+      `habla de dinero o planes (${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}); en la web no salen precios ni nombres de planes de pago`,
     );
   }
   const peligros = motivosPeligrosos(completo);

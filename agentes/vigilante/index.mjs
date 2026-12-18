@@ -18,6 +18,7 @@ import { motivosDePago } from '../comun/sin-pago.mjs';
 import { motivosPeligrosos } from '../comun/piezas-peligrosas.mjs';
 import { crearContextoGuias, validarGuiaFondo } from '../comun/guia-fondo-validacion.mjs';
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
+import { avisosPlanGratis } from './lib/plan-gratis.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
 import { contarCalidadSemana } from '../comun/calidad-archivo.mjs';
 
@@ -340,19 +341,25 @@ async function main() {
     }
   }
 
-  // Filtro «sin pago» (decisión del 4 dic 2026): si algún dato que va a la web
-  // habla de dinero, planes, ofertas o «gratis», se avisa y se para el repaso.
+  // Filtro «sin precios» (regla del 18 dic 2026, antes «sin pago» del 4 dic):
+  // si algún dato que va a la web habla de precios, cifras de dinero, ofertas o
+  // nombres de planes de pago, se avisa y se para el repaso. «Gratis» y «de pago» ya valen.
   for (const texto of await textosDeWeb()) {
     const pagos = motivosDePago(texto.valor);
     if (pagos.length === 0) continue;
     avisos.push(
       aviso(
         'urgente',
-        `${texto.origen} (${texto.campo}): habla de pago («${pagos[0].texto}»). Hay que quitarlo antes de publicar.`,
+        `${texto.origen} (${texto.campo}): habla de precios o de un plan de pago con nombre («${pagos[0].texto}»). Hay que quitarlo antes de publicar.`,
         'vigilante',
         'pago',
       ),
     );
+  }
+
+  // Plan gratis de cada IA (18 dic 2026): que no hable de precios y que no se quede viejo.
+  for (const a of avisosPlanGratis(await leerJson(path.join(RAIZ, 'data', 'plan-gratis.json'), null), hoy)) {
+    avisos.push(aviso(a.nivel, a.texto, a.agente, a.tipo));
   }
 
   // Campos viejos de la transición de pago (pagando, modelos.pago, precios…)

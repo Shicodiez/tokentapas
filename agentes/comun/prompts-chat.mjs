@@ -184,7 +184,7 @@ TU TRABAJO
 
 REGLAS
 - Nada de nombres de países, regiones, continentes ni ciudades.
-- Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
+- Nada de precios, cifras de dinero, ofertas, descuentos, pruebas gratis ni nombres de planes de pago (Plus, Pro, Max, Go…). SÍ puedes decir que algo se puede usar gratis o que es de pago, y los límites del uso gratis, pero solo si la fuente lo dice (regla del 18 dic 2026).
 - Castellano de calle, claro y corto.
 - Conserva los huecos entre corchetes tal cual (por ejemplo [tema]).
 - El título no puede copiar el nombre original palabra por palabra si es muy largo.

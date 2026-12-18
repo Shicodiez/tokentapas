@@ -602,7 +602,7 @@ export async function revisarFuentesYTexto({
   const pagos = motivosDePago(formato.completo);
   if (pagos.length > 0) {
     errores.push(
-      `habla de dinero o planes (${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}); en la web no sale nada de pago`,
+      `habla de dinero o planes (${pagos.slice(0, 3).map((p) => `«${p.texto}»`).join(', ')}); en la web no salen precios ni nombres de planes de pago`,
     );
   }
 

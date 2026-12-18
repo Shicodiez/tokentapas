@@ -37,7 +37,7 @@ TU TRABAJO
 - Si el DOSSIER no contesta a la pregunta principal de «buscan», o no da para una guía honrada y útil, responde {"descartar": true, "motivo": "explicación breve"}.
 - En las dudas rápidas, pregunta solo lo que el DOSSIER contesta. Si la respuesta la deduces tú, cambia la pregunta.
 - Nada de países, regiones, continentes ni ciudades.
-- Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
+- Nada de precios, cifras de dinero, ofertas, descuentos, pruebas gratis ni nombres de planes de pago (Plus, Pro, Max, Go…). SÍ puedes decir que algo se puede usar gratis o que es de pago, y los límites del uso gratis, pero solo si la fuente lo dice (regla del 18 dic 2026).
 - Nada de muletillas de IA ni frases hechas (prohibido empezar con «Además,», «En resumen», «Se trata de», etc.). Escribe con tus palabras; NO copies ninguna frase literal del DOSSIER, ni siquiera una secuencia de 8 palabras seguidas (aunque cambies solo una palabra), ni listas de nombres de servicios o herramientas: reescribe todo desde cero como si se lo contaras a un amigo. Si el DOSSIER enumera varios servicios, herramientas o funciones, NO los enumeres todos: di «varias herramientas» y como mucho nombra dos. Las únicas citas literales del DOSSIER van en el campo "respaldo", nunca en el texto de la guía.
 - Nada de puestos, posiciones ni nombres de modelos en el texto (cambian cada día). No menciones rankings ni números de puesto. Si el tema lleva bloque de puestos, incluye un bloque con "especial": "puestos" y déjalo sin nombres ni números de puesto: el código ya pone los puestos y el modelo que toque.
 - No nombres modelos ni versiones concretas. Habla de la IA por su nombre normal.

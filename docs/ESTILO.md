@@ -14,7 +14,7 @@ antes de descartar la pieza.
 - Un ejemplo concreto vale más que una explicación general.
 - Si algo no se sabe y la fuente es completa, se dice: «la compañía no lo ha contado».
   Con un extracto RSS sin ayuda oficial no se afirma que la compañía no lo haya contado: se enlaza al anuncio oficial.
-- Las reglas de siempre siguen: sin nada de pago, sin lugares y sin cifras inventadas.
+- Las reglas de siempre siguen: sin precios (sí «gratis» y «de pago», desde el 18 dic 2026), sin lugares y sin cifras inventadas.
 
 ## Prohibidas (muletillas de IA)
 

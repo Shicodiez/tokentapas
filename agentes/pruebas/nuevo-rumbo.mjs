@@ -48,18 +48,20 @@ async function escribir(ruta, valor) {
   await writeFile(ruta, `${JSON.stringify(valor, null, 2)}\n`, 'utf8');
 }
 
-await prueba('filtro sin pago: detecta dinero y planes, sin falsos positivos', async () => {
+// Regla nueva del 18 dic 2026: «gratis», sus límites y «tiene plan de pago»
+// SÍ pasan; cifras, precios, ofertas y nombres de planes de pago, NO.
+await prueba('filtro sin precios: deja gratis y «de pago», tira cifras, precios y nombres de planes', async () => {
   for (const texto of [
     'Cuesta 20 USD al mes.',
-    'Es gratis y sin límites.',
     'Tiene un plan Pro para equipos.',
     'ChatGPT Plus incluye más.',
-    'Solo con suscripción.',
     'Pagando el año entero cuesta menos.',
-    'En alta calidad se paga.',
     '20 €/mes',
-    'Free tier available.',
     'Mira ofertas de trabajo. Busca candidatos para una oferta.',
+    'Mira su página de precios.',
+    'Prueba gratis durante 7 días.',
+    'Con SuperGrok tienes más.',
+    'Hay un descuento para estudiantes.',
   ]) {
     assert.equal(hablaDePago(texto), true, `debería marcar «${texto}»`);
   }
@@ -69,6 +71,13 @@ await prueba('filtro sin pago: detecta dinero y planes, sin falsos positivos', a
     'Plan de estudios para aprender.',
     'La oferta de empleo está abierta.',
     'Crea imágenes a partir de texto.',
+    'Es gratis y sin límites.',
+    'Tiene plan gratis, con límites, y plan de pago.',
+    'Solo con suscripción.',
+    'En alta calidad se paga.',
+    'Free tier available.',
+    'En el plan gratuito puedes hacer 10 investigaciones al mes.',
+    '¿Cuánto tarda en responder?',
   ]) {
     assert.equal(hablaDePago(texto), false, `no debería marcar «${texto}»`);
     assert.deepEqual(motivosDePago(texto), []);

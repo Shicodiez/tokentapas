@@ -40,7 +40,7 @@ La traducción tiene que llevar exactamente las mismas marcas (en el orden que p
 - Nunca sale una página a medias. Si falta algo en un recuadro marcado con `data-idioma="completa"`, se quita el recuadro; si falta fuera, esa página no existe en ese idioma y los enlaces van a la española.
 - `data-idioma="con-hijos"`: se quita si se han quitado todos los recuadros de dentro. `data-idioma="imprescindible"`: en ese caso no sale la página.
 - `translate="no"`: nombres de IAs, modelos, citas obligatorias y datos del titular.
-- Siguen valiendo las reglas de la web: nada de países, nada de pago, nombres de IAs y de botones sin traducir, tono de bar.
+- Siguen valiendo las reglas de la web: nada de países, nada de precios ni nombres de planes de pago (sí «gratis» y «de pago», 18 dic 2026), nombres de IAs y de botones sin traducir, tono de bar.
 
 ## Glosario
 | Español | Inglés | Portugués (de Brasil) |

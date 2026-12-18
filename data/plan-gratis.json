@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "nota": "Plan gratis de cada IA (regla de Sergio del 18 dic 2026). Solo lo toca Claude, dato a dato desde la ayuda oficial. Nunca cifras de dinero, precios ni nombres de planes de pago. tiene_pago: true (tiene plan de pago), false (no tiene) o null (por confirmar). Si un límite no está publicado, se dice así.",
+  "ias": {
+    "chatgpt": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "Puedes chatear por texto sin un tope fijo de mensajes, aunque tiene frenos contra el abuso.",
+        "Subir archivos, crear imágenes, hablar por voz y analizar datos tienen su propio límite; la app te avisa al llegar y te dice cuándo vuelve.",
+        "Tienes 512 MB para guardar archivos en tu biblioteca.",
+        "Puedes usar los GPTs que ya existen, pero no crear GPTs nuevos.",
+        "En algunos sitios puede enseñarte anuncios."
+      ],
+      "fuente": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+      "fuente_nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "comprobado": "2026-12-18"
+    },
+    "claude": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "Tienes un límite de uso por sesión que se renueva cada cinco horas.",
+        "Cuántos mensajes caben depende de la demanda de cada momento, y lo largo que puede ser un chat también.",
+        "Claude te avisa cuando llegas al límite."
+      ],
+      "fuente": "https://support.claude.com/en/articles/8602283-about-free-claude-usage",
+      "fuente_nombre": "Ayuda de Claude: uso gratis de Claude",
+      "comprobado": "2026-12-18"
+    },
+    "gemini": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "Sin plan tienes los «límites estándar»: se miden por lo que gasta cada petición, se renuevan cada cinco horas y además hay un tope semanal.",
+        "Puede leer de una vez unos 32.000 tokens (más o menos, un documento largo).",
+        "Incluye crear imágenes y música, Canvas, Deep Research y resúmenes en audio; Deep Research puede no estar disponible cuando hay mucha demanda.",
+        "Crear vídeos no entra en el uso sin plan."
+      ],
+      "fuente": "https://support.google.com/gemini/answer/16275805?hl=en",
+      "fuente_nombre": "Ayuda de Gemini: límites de las apps de Gemini",
+      "comprobado": "2026-12-18"
+    },
+    "copilot": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "Puedes usarlo sin iniciar sesión para chatear y buscar en internet.",
+        "Con una cuenta personal tienes además historial, creación de imágenes, chats más largos y voz.",
+        "Microsoft no publica un número fijo de mensajes para el uso gratis."
+      ],
+      "fuente": "https://support.microsoft.com/topic/understanding-the-different-microsoft-copilot-experiences-cfff4791-694a-4d90-9c9c-1eb3fb28e842",
+      "fuente_nombre": "Ayuda de Microsoft: las distintas versiones de Copilot",
+      "comprobado": "2026-12-18"
+    },
+    "grok": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "El chat y la voz tienen su propio límite de uso gratis, que se renueva por su cuenta.",
+        "xAI no publica cuántos mensajes entran."
+      ],
+      "fuente": "https://docs.grok.com/grok/faq",
+      "fuente_nombre": "Ayuda de Grok: preguntas frecuentes",
+      "comprobado": "2026-12-18"
+    },
+    "deepseek": {
+      "gratis": true,
+      "tiene_pago": false,
+      "limites": [
+        "El chat de la web y la app oficial son de uso libre.",
+        "DeepSeek no publica límites de mensajes para el chat."
+      ],
+      "fuente": "https://www.deepseek.com/en/",
+      "fuente_nombre": "Web oficial de DeepSeek",
+      "comprobado": "2026-12-18"
+    },
+    "mistral": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "Puedes chatear y usar casi todas sus funciones, con topes diarios.",
+        "Buscar en internet, abrir enlaces y Canvas tienen un máximo al día.",
+        "Crear imágenes, subir documentos y ejecutar código tienen un máximo al día y piden iniciar sesión.",
+        "Mistral no publica las cifras exactas y avisa de que pueden cambiar."
+      ],
+      "fuente": "https://help.mistral.ai/en/articles/316384-what-are-the-features-and-limitations-of-le-chat-free",
+      "fuente_nombre": "Ayuda de Mistral: funciones y límites del uso gratis",
+      "comprobado": "2026-12-18"
+    },
+    "meta-ai": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "El uso diario es libre; las funciones más pesadas, como crear y editar imágenes y vídeos con los modelos avanzados, tienen un límite gratis diario.",
+        "Cuando llegas al límite, se renueva pasado un tiempo; Meta no dice cuánto.",
+        "Su plan de pago está en pruebas y no llega a todas partes."
+      ],
+      "fuente": "https://www.meta.com/en-us/help/artificial-intelligence/1831790234178989/",
+      "fuente_nombre": "Ayuda de Meta: uso de la IA",
+      "comprobado": "2026-12-18"
+    },
+    "qwen": {
+      "gratis": true,
+      "tiene_pago": null,
+      "limites": [
+        "La app oficial es gratis.",
+        "Los límites del uso gratis están por confirmar: Qwen no los publica en su ayuda."
+      ],
+      "fuente": "https://apps.apple.com/app/id6743778442",
+      "fuente_nombre": "Ficha oficial de la app de Qwen en la App Store (Alibaba Cloud)",
+      "comprobado": "2026-12-18"
+    },
+    "kimi": {
+      "gratis": true,
+      "tiene_pago": true,
+      "limites": [
+        "Tiene un plan gratis entre sus planes.",
+        "Las funciones de agente, Deep Research y presentaciones gastan de una misma bolsa de créditos.",
+        "Los límites exactos del plan gratis están por confirmar: Kimi no los detalla en su ayuda."
+      ],
+      "fuente": "https://www.kimi.com/help/membership/membership-overview",
+      "fuente_nombre": "Ayuda de Kimi: planes",
+      "comprobado": "2026-12-18"
+    }
+  }
+}

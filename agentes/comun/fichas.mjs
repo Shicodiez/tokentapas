@@ -17,8 +17,16 @@ const PLAN_SUELTO = /\bplan(?:es)?\b/i;
 const FRASE_PLAN =
   /(?:\b(?:en|con|para|de|del|desde)\s+)?(?:\b(?:la\s+tabla\s+de|todos\s+los|todas\s+las|cada|el|la|los|las|sus|tu|tus)\s+)?\bplan(?:es)?\b(?:\s+(?:de|para)\s+(?:persona|personas|empresa|empresas|usuario|usuarios|particulares))?/gi;
 
+// Desde el 18 dic 2026 la web SÍ dice qué IAs tienen plan gratis y sus
+// límites, pero solo desde data/plan-gratis.json (comprobado a mano por
+// Claude en la ayuda oficial). Lo que diga de gratis o de pago un texto de la
+// ficha sacado por un agente no está comprobado, así que aquí se sigue quitando.
+const GRATIS_O_PAGO =
+  /\b(?:gratis|gratuit[oa]s?|free|freemium|de\s+pago|pagando|pagar|paga|pagan|pago|pagos|paid|paywall|suscripci[oó]n|suscripciones|subscription)\b/i;
+
 function hayPago(texto) {
-  return motivosDePago(texto).length > 0 || PLAN_SUELTO.test(String(texto ?? ''));
+  const t = String(texto ?? '');
+  return motivosDePago(t).length > 0 || PLAN_SUELTO.test(t) || GRATIS_O_PAGO.test(t);
 }
 
 function escaparRe(texto) {

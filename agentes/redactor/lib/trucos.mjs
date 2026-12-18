@@ -647,8 +647,8 @@ TU TRABAJO
 - El título y el texto deben explicar lo mismo que respalda la cita, sin adornos.
 - El titular del truco tiene que decir qué consigues y nombrar la IA (por ejemplo, «Pide a Gemini…», «Chatea con DeepSeek…» o «Pide a Claude…»). No vale un título que no diga la IA.
 - Extensión: entre 220 y 350 palabras en total, contando el texto, «para qué te sirve», los pasos, «necesitas» y los avisos. Si te queda por debajo de 180 palabras, el truco no vale: amplía con detalles que estén de verdad en el TEXTO OFICIAL, sin inventar ni rellenar.
-- «titulo_google»: un título para Google de 15 a 65 letras, claro y sin prometer de más. Nada de precios, planes, dinero, lugares ni enlaces. Si no te sale uno bueno, no lo inventes.
-- Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes. Si el truco solo se entiende hablando de eso, descártalo.
+- «titulo_google»: un título para Google de 15 a 65 letras, claro y sin prometer de más. Nada de precios, nombres de planes de pago, dinero, lugares ni enlaces. Si no te sale uno bueno, no lo inventes.
+- Nada de precios, cifras de dinero, ofertas, descuentos, pruebas gratis ni nombres de planes de pago (Plus, Pro, Max, Go…). SÍ puedes decir que el truco funciona en el uso gratis o que necesita plan de pago, solo si la fuente lo dice (regla del 18 dic 2026). Si el truco solo se entiende hablando de precios, descártalo.
 - Si la página no da pasos suficientes para que alguien con el nivel que marcas lo pueda hacer, descarta el truco. Es mejor no publicar que dar un truco sin «cómo se hace».
 
 CITA
@@ -663,7 +663,7 @@ PASOS Y LO QUE NECESITAS
 - Se puede poner UN ejemplo de lo que escribir en el chat, marcado con «Por ejemplo:», siempre que encaje con lo que dice la página.
 - Nada de numerar los pasos ni de poner viñetas: la web ya los numera.
 - «necesitas»: de 0 a 4 frases cortas con requisitos o avisos que salgan en la página: tener la sesión iniciada, una opción que hay que tener activada, límites de tamaño, qué hacer si da error…
-- Ni los pasos ni lo que necesitas pueden hablar de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
+- Ni los pasos ni lo que necesitas pueden hablar de precios, cifras de dinero, ofertas ni nombres de planes de pago. Sí pueden decir «funciona gratis» o «necesita plan de pago» si la fuente lo dice.
 - Ningún paso ni requisito puede nombrar un país, una región, un continente ni una ciudad. Si algo solo está en algunos sitios, di «no está igual en todas partes».
 - Toda cifra y todo dominio que pongas en los pasos o en lo que necesitas tiene que salir en el TEXTO OFICIAL (o ser el dominio de la propia página oficial). Nada de enlaces con http.
 - No copies trozos de la página en los pasos: escríbelos con tus palabras.

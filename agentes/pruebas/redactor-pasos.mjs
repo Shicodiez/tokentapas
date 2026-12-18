@@ -266,9 +266,10 @@ await prueba('Se rechaza un paso copiado de la página', async () => {
   assert.ok((validado.errores ?? []).some((e) => /copia un trozo/i.test(e)), (validado.errores ?? []).join('; '));
 });
 
-await prueba('Se rechaza un paso con «gratis» y otro con un plan', async () => {
+// 18 dic 2026: «gratis» ya vale; se rechaza un precio y un plan con nombre.
+await prueba('Se rechaza un paso con un precio y otro con un plan', async () => {
   const gratis = clonar(BUENA);
-  gratis.pasos[0] = 'Entra en gemini.google.com y usa el gráfico gratis.';
+  gratis.pasos[0] = 'Entra en gemini.google.com y paga 20 € para usar el gráfico.';
   const uno = validarPropuesta({ salida: gratis, ...contexto });
   assert.equal(uno.ok, false);
   assert.ok((uno.errores ?? []).some((e) => /dinero o planes/i.test(e)), (uno.errores ?? []).join('; '));

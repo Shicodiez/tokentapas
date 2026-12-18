@@ -1,5 +1,5 @@
 // Título para Google (bloque 5, 16 dic 2026): 15-65 letras, sin promesas,
-// sin pago, sin lugares, sin enlaces y con el mismo estilo que el título.
+// sin precios (regla del 18 dic 2026), sin lugares, sin enlaces y con el mismo estilo que el título.
 // Es opcional: si la IA no da uno válido en dos intentos, la pieza sigue sin él.
 
 import { motivosDePago } from './sin-pago.mjs';

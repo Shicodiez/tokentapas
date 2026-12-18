@@ -35,7 +35,7 @@ TU TRABAJO
 
 REGLAS
 - Nada de países, regiones, continentes ni ciudades.
-- Nada de precios, dinero, planes, suscripciones, ofertas, «gratis» ni nombres de planes.
+- Nada de precios, cifras de dinero, ofertas, descuentos, pruebas gratis ni nombres de planes de pago (Plus, Pro, Max, Go…). SÍ puedes decir que algo se puede usar gratis o que es de pago, y los límites del uso gratis, pero solo si la fuente lo dice (regla del 18 dic 2026).
 - Nada de promesas de ganar dinero ni beneficios garantizados.
 - Nada de enlaces dentro de los textos.
 - Si es de cripto, apuestas, contenido adulto, salud, abogacía, dinero, vigilancia, spam, saltarse normas, imitar personas reales o hacking, descártalo.

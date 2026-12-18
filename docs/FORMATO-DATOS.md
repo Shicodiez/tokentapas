@@ -6,12 +6,12 @@ Si un archivo no cumple este formato, la web no se publica (el build falla): el 
 ## Reglas de oro
 1. **Nunca inventar datos.** Si no se ha podido comprobar algo, se deja `null` o la lista vacía. La web muestra «comprobando…».
 2. **Todo dato lleva fecha y fuente** (`actualizado` = `AAAA-MM-DD`, `fuente` = URL oficial).
-3. **Nada de pago (decisión de Sergio, 4 dic 2026).** En la web no aparece ningún precio, moneda, plan, suscripción, oferta, descuento, prueba gratis, la palabra «gratis» ni nombres de planes (Plus, Pro, Max, Go, Team, Premium, Ultra, Business…). Tampoco se enlazan páginas de precios. Todo texto que vaya a la web pasa por el filtro común `agentes/comun/sin-pago.mjs`.
+3. **Sin precios (decisión de Sergio, 18 dic 2026; sustituye a «nada de pago» del 4 dic).** La web SÍ dice qué IAs tienen plan gratis, con sus límites, y si tienen plan de pago, pero nunca cuánto cuesta. Prohibido: cifras de dinero, monedas, precios, «cuánto cuesta», tarifas, ofertas, descuentos, pruebas gratis, enlaces a páginas de precios y nombres de planes de pago (Plus, Pro, Max, Go, Team, Premium, Ultra, Business, SuperGrok…): se dice solo «tiene plan de pago». Todo texto que vaya a la web pasa por el filtro común `agentes/comun/sin-pago.mjs`. Lo que se dice del plan gratis de cada IA sale SOLO de `data/plan-gratis.json` (ver abajo); los textos de las fichas que escriben los agentes siguen sin poder hablar de gratis ni de pago (`agentes/comun/fichas.mjs`).
 4. Textos en castellano, lenguaje sencillo. Si hace falta un término técnico, se explica en pocas palabras. Nada se descarta solo por ser técnico o avanzado: se cuenta para todos los niveles y se marca el nivel.
 5. No tocar `slug` ni `orden` (los decide Sergio).
 
-## 0. Filtro «sin pago»
-`agentes/comun/sin-pago.mjs` detecta dinero y planes en un texto. Lo usan el Redactor, el Revisor, el Despensero, el Publicador y el Vigilante.
+## 0. Filtro «sin precios»
+`agentes/comun/sin-pago.mjs` detecta precios, dinero, ofertas y nombres de planes de pago en un texto («gratis», «de pago» y los límites ya pasan desde el 18 dic 2026). Lo usan el Redactor, el Revisor, el Despensero, el Publicador y el Vigilante.
 - Detecta: cifras con moneda (`20 €`, `20 USD`), símbolos (`€`, `$`, `£`), palabras (`precio`, `cuesta`, `gratis`, `free`, `pago`, `suscripción`, `oferta`, `descuento`…), planes con nombre (`plan Pro`, `planes Plus`, `ChatGPT Plus`) y ofertas.
 - No marca falsos positivos como «programa», «problema», «profesional» ni «plan de estudios».
 - Si un texto incumple el filtro, el Revisor lo rechaza y el Vigilante avisa con nivel urgente.
@@ -550,3 +550,20 @@ Lo escribe Claude; el Guionista solo lee los temas `pendiente` y, en ejecución 
 - `agentes/registro/guionista-respaldo-<slug>.json`: el `respaldo` que devuelve la IA (afirmación + cita literal del dossier), la segunda opinión, las fuentes y el parecido máximo. **No va dentro de la guía**.
 - `data/guias-fondo/<slug>.json` sigue el formato de «Guías a fondo»; el Guionista usa la misma validación que `node agentes/pruebas/guias-fondo.mjs` (`agentes/comun/guia-fondo-validacion.mjs`) más sus controles propios (650-950 palabras, respaldo, cifras, menús, sin puestos/nombres de modelos, parecido y copias).
 - `fallos` (número, lo pone el agente): veces que el tema no ha pasado los controles. Cuantos más, más atrás en la cola.
+
+
+## Plan gratis de cada IA (`data/plan-gratis.json`, 18 dic 2026)
+Solo lo toca Claude, dato a dato desde la ayuda oficial de cada IA. Lo enseña la ficha (`src/pages/ia/[slug].astro`, recuadro «Lo que da gratis») a través de `planGratisDe()` de `src/lib/data.ts`, que hace fallar la compilación si un texto habla de precios, nombra un plan de pago o un lugar.
+```json
+{ "ias": { "chatgpt": {
+  "gratis": true,
+  "tiene_pago": true,            // true, false o null (= por confirmar)
+  "limites": ["Frase corta en lenguaje sencillo.", "…"],
+  "fuente": "https://help.openai.com/…",
+  "fuente_nombre": "Ayuda de OpenAI: …",
+  "comprobado": "2026-12-18"
+} } }
+```
+- Si la ayuda oficial no da cifras, se dice tal cual («no publica cuántos mensajes…») o «por confirmar». Nunca cifras sacadas de prensa o blogs.
+- El Vigilante (`agentes/vigilante/lib/plan-gratis.mjs`) avisa si falta una IA, si un texto habla de precios o si un dato lleva más de 35 días sin comprobar. Al volver a comprobarlo, Claude cambia `comprobado`.
+- Prueba: `node agentes/pruebas/sin-pago-transicion.mjs`.
