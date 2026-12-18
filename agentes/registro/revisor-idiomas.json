@@ -1,81 +1,120 @@
 {
-  "fecha": "2026-12-18T11:30",
+  "fecha": "2026-12-18T12:18",
   "fecha_dia": "2026-12-18",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 11,
+  "resumen": "33 textos revisados y dados por buenos, 8 correcciones; quedan 0 sin sello.",
+  "segundos": 46,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3342,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3343,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "SpaceXSI doesn't publish how many messages you get.",
+          "ahora": "SpaceXSI doesn't publish how many messages come in.",
+          "motivo": "«entran» no es «you get»; añade un dato que no está"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3342,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 3343,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "A SpaceXSI não publica quantas mensagens cabem.",
+          "ahora": "A SpaceXSI não publica quantas mensagens chegam.",
+          "motivo": "«entran» es «chegam», no «cabem»"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Puedes pedir ver, corregir o borrar tus datos, u oponerte a cómo los usa: privacy@qwen.com",
+          "ahora": "Você pode pedir para ver, corrigir ou apagar seus dados, ou se opor ao uso deles: privacy@qwen.com",
+          "propuesta": "Você pode pedir para ver, corrigir ou apagar seus dados, ou se opor à forma como eles são usados: privacy@qwen.com",
+          "motivo": "«se opor ao uso deles» suena literal; mejor «oportunidade de se opor»"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "SpaceXSI ne publie pas le nombre de messages autorisés.",
+          "ahora": "SpaceXSI ne publie pas combien de messages entrent.",
+          "motivo": "«autorisés» añade un dato que no está en el original"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "SpaceXSI non pubblica quanti messaggi sono consentiti.",
+          "ahora": "SpaceXSI non pubblica quanti messaggi entrano.",
+          "motivo": "«entran» no es «sono consentiti»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Kamu bisa minta lihat, perbaiki, atau hapus datamu, atau menolak cara dia memakainya: privacy@qwen.com",
+          "ahora": "Kamu bisa meminta untuk melihat, memperbaiki, atau menghapus datamu, atau menolak cara dia memakainya: privacy@qwen.com",
+          "motivo": "«minta lihat» suena a chat; falta «untuk»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -84,31 +123,44 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "SpaceXSI publiceert niet hoeveel berichten erin passen.",
+          "ahora": "SpaceXSI publiceert niet hoeveel berichten er binnenkomen.",
+          "motivo": "«entran» no es «erin passen»; añade dato distinto"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "SpaceXSI nie podaje, ile wiadomości się mieści.",
+          "ahora": "SpaceXSI nie podaje, ile wiadomości przychodzi.",
+          "motivo": "«entran» es «llegan», no «się mieszczą»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -117,21 +169,27 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3379,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3380,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "SpaceXSI publicerar inte hur många meddelanden som ryms.",
+          "ahora": "SpaceXSI publicerar inte hur många meddelanden som kommer in.",
+          "motivo": "«entran» es «kommer in», no «ryms»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 32,
+    "entrada": 18304,
+    "salida": 993
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.003,
   "avisos": []
 }
