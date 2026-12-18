@@ -1,95 +1,96 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-17T05:19:40.530Z",
-  "fecha_dia": "2026-12-17",
+  "fecha": "2026-12-18T05:17:21.538Z",
+  "fecha_dia": "2026-12-18",
   "modo": "programado (tras el Redactor)",
   "revisados": [
     {
-      "archivo": "2026-12-17-gemini-live-estrena-dos-modelos-para-conversaciones-mas.md",
-      "titulo": "Gemini Live estrena dos modelos para conversaciones más naturales",
+      "archivo": "2026-12-18-google-ayuda-a-las-ciudades-a-coordinar-los-semaforos-para.md",
+      "titulo": "Google ayuda a las ciudades a coordinar los semáforos para reducir emisiones",
       "ia": "gemini",
-      "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-      "estado": "rechazado",
-      "motivos": [
-        "la cita \"Cómo iniciar Gemini Live en Android\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en"
-      ],
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/",
+      "estado": "aprobado",
+      "motivos": [],
       "instrucciones": null,
-      "segunda_opinion": "no disponible"
+      "segunda_opinion": "acepta"
     },
     {
-      "archivo": "2026-12-17-google-marketing-platform-estrena-herramientas-de-gemini-y.md",
-      "titulo": "Google Marketing Platform estrena herramientas de Gemini y Commerce Media Suite",
+      "archivo": "2026-12-18-google-play-estrena-play-shorts-ask-play-y-herramientas.md",
+      "titulo": "Google Play estrena Play Shorts, Ask Play y herramientas para creadores",
       "ia": "gemini",
-      "fuente": "https://blog.google/products/marketingplatform/360/google-marketing-platform-drop-december-2026/",
+      "fuente": "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
       "estado": "aprobado",
       "motivos": [],
       "instrucciones": null,
       "segunda_opinion": "acepta"
     }
   ],
-  "aprobados": 1,
-  "rechazados": 1,
-  "guias_revisadas": 18,
-  "guias_aprobadas": 18,
+  "aprobados": 2,
+  "rechazados": 0,
+  "guias_revisadas": 1,
+  "guias_aprobadas": 1,
   "guias_rechazadas": 0,
   "tematicas": {
-    "estado": "rechazado",
+    "estado": "parcial",
     "saltado": false,
     "motivos": [
-      "remove.bg: falta la cita literal de qué hace la herramienta",
-      "lumalabs.ai: falta la cita literal de qué hace la herramienta",
-      "udio.com: falta la cita literal de qué hace la herramienta",
-      "github.com: falta la cita literal de qué hace la herramienta",
-      "lovable.dev: falta la cita literal de qué hace la herramienta",
-      "deepl.com: falta la cita literal de qué hace la herramienta"
+      "github.com: la herramienta está revisada a mano; solo se puede poner al día comprobado"
     ],
     "comprobacion": {
       "citas_comprobadas": 0,
-      "fichas_wikidata": 0,
+      "fichas_wikidata": 7,
       "aprobadas_sergio": 0,
       "altas": 0,
       "bajas": 0,
-      "cambios": 6,
+      "cambios": 8,
       "actualizaciones": 0,
       "max_altas_dia": 3,
-      "aprobadas": 0,
-      "rechazadas": 6
+      "aprobadas": 7,
+      "rechazadas": 1
     },
     "aprobadas": {
       "altas": [],
       "bajas": [],
-      "cambios": [],
+      "cambios": [
+        "leonardo.ai",
+        "midjourney.com",
+        "remove.bg",
+        "lumalabs.ai",
+        "udio.com",
+        "lovable.dev",
+        "deepl.com"
+      ],
       "actualizaciones": []
     },
     "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "rechazado",
+    "estado": "aprobado",
     "saltado": false,
-    "motivos": [
-      "segunda opinión: La traducción añade instrucciones de uso ('Para qué sirve', 'Cómo se usa') que el original no tiene."
-    ],
+    "motivos": [],
     "comprobacion": {
       "licencia": true,
       "original_en_csv": true,
       "sin_descarte": true,
       "sin_repetir": true,
-      "segunda_opinion": "rechaza",
-      "aporta": false
+      "segunda_opinion": "acepta",
+      "aporta": true
     }
   },
   "montajes": {
-    "estado": "aprobado",
+    "estado": "rechazado",
     "saltado": false,
-    "motivos": [],
+    "motivos": [
+      "segunda opinión: La idea final pide a la IA que dé instrucciones paso a paso para ejecutar en el ordenador sin revisarlas, lo que roza la norma de seguridad; además la ficha solo repite el título y el README."
+    ],
     "comprobacion": {
       "hilo": true,
       "mismo_titulo": true,
-      "repo": null,
+      "repo": "ok",
       "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
+      "segunda_opinion": "rechaza",
+      "aporta": false
     }
   },
   "complementos": {
@@ -102,16 +103,16 @@
       "sin_clave": true,
       "sin_repetir": true,
       "segunda_opinion": "acepta",
-      "aporta": true
+      "aporta": false
     }
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 1,
+    "disponibles": 2,
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+  "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 1 aprobadas y 0 rechazadas. Por temática: parcial. Trucos de la gente: aprobado. Lo que monta la gente: rechazado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 11
+  "duracion_seg": 9
 }

@@ -2,60 +2,63 @@
   "agente": "revisor",
   "version": 2,
   "archivo": "tematicas.json",
-  "hash": "c3d013592453431a8907d388cbd3176b69d00f11a52a5842cccb617f1ac95ff2",
-  "revisado": "2026-12-17T05:19:42.886Z",
-  "fecha_dia": "2026-12-17",
-  "estado": "rechazado",
+  "hash": "47c9f4fb97f93456bf4e1e749ae28445611d72d691de0a0ae874ff66f8a8860b",
+  "revisado": "2026-12-18T05:17:24.301Z",
+  "fecha_dia": "2026-12-18",
+  "estado": "parcial",
   "motivos": [
-    "remove.bg: falta la cita literal de qué hace la herramienta",
-    "lumalabs.ai: falta la cita literal de qué hace la herramienta",
-    "udio.com: falta la cita literal de qué hace la herramienta",
-    "github.com: falta la cita literal de qué hace la herramienta",
-    "lovable.dev: falta la cita literal de qué hace la herramienta",
-    "deepl.com: falta la cita literal de qué hace la herramienta"
+    "github.com: la herramienta está revisada a mano; solo se puede poner al día comprobado"
   ],
   "comprobacion": {
     "citas_comprobadas": 0,
-    "fichas_wikidata": 0,
+    "fichas_wikidata": 7,
     "aprobadas_sergio": 0,
     "altas": 0,
     "bajas": 0,
-    "cambios": 6,
+    "cambios": 8,
     "actualizaciones": 0,
     "max_altas_dia": 3,
-    "aprobadas": 0,
-    "rechazadas": 6
+    "aprobadas": 7,
+    "rechazadas": 1
   },
   "veredictos": {
     "altas": [],
     "bajas": [],
     "cambios": [
       {
+        "dominio": "leonardo.ai",
+        "tema_anterior": "imagen",
+        "tema": "imagen",
+        "estado": "aprobado",
+        "motivos": []
+      },
+      {
+        "dominio": "midjourney.com",
+        "tema_anterior": "imagen",
+        "tema": "imagen",
+        "estado": "aprobado",
+        "motivos": []
+      },
+      {
         "dominio": "remove.bg",
         "tema_anterior": "otras",
         "tema": "imagen",
-        "estado": "rechazado",
-        "motivos": [
-          "falta la cita literal de qué hace la herramienta"
-        ]
+        "estado": "aprobado",
+        "motivos": []
       },
       {
         "dominio": "lumalabs.ai",
         "tema_anterior": "video",
         "tema": "video",
-        "estado": "rechazado",
-        "motivos": [
-          "falta la cita literal de qué hace la herramienta"
-        ]
+        "estado": "aprobado",
+        "motivos": []
       },
       {
         "dominio": "udio.com",
         "tema_anterior": "musica",
         "tema": "musica",
-        "estado": "rechazado",
-        "motivos": [
-          "falta la cita literal de qué hace la herramienta"
-        ]
+        "estado": "aprobado",
+        "motivos": []
       },
       {
         "dominio": "github.com",
@@ -63,26 +66,22 @@
         "tema": "programacion",
         "estado": "rechazado",
         "motivos": [
-          "falta la cita literal de qué hace la herramienta"
+          "la herramienta está revisada a mano; solo se puede poner al día comprobado"
         ]
       },
       {
         "dominio": "lovable.dev",
         "tema_anterior": "programacion",
         "tema": "programacion",
-        "estado": "rechazado",
-        "motivos": [
-          "falta la cita literal de qué hace la herramienta"
-        ]
+        "estado": "aprobado",
+        "motivos": []
       },
       {
         "dominio": "deepl.com",
         "tema_anterior": "otras",
         "tema": "otras",
-        "estado": "rechazado",
-        "motivos": [
-          "falta la cita literal de qué hace la herramienta"
-        ]
+        "estado": "aprobado",
+        "motivos": []
       }
     ],
     "actualizaciones": []
@@ -90,7 +89,15 @@
   "aprobadas": {
     "altas": [],
     "bajas": [],
-    "cambios": [],
+    "cambios": [
+      "leonardo.ai",
+      "midjourney.com",
+      "remove.bg",
+      "lumalabs.ai",
+      "udio.com",
+      "lovable.dev",
+      "deepl.com"
+    ],
     "actualizaciones": []
   },
   "altas_rechazadas_fechas": [],

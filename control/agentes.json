@@ -756,70 +756,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-17T06:19",
-    "proxima": "2026-12-17T07:00",
-    "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Por temática: rechazado. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+    "ultima": "2026-12-18T06:17",
+    "proxima": "2026-12-18T07:00",
+    "resumen": "Ha revisado 2 borradores: 2 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 2 consultas. Guías: 1 aprobadas y 0 rechazadas. Por temática: parcial. Trucos de la gente: aprobado. Lo que monta la gente: rechazado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-11T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el complemento «Kibitz».",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/kibitzsh/kibitz",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-11T09:43",
-        "nivel": "info",
-        "texto": "Revisor: aprobada la propuesta de «Por temática» (2 herramientas aprobadas y 0 rechazadas; 2 altas, 0 cambios, 0 bajas, 0 fechas al día).",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-12T06:13",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «Tu novelista de cabecera».",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-12T06:14",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado «Search Live responde con imágenes a tus preguntas habladas»: la cita \"Se puede hablar sin escribir y recibir respuesta hablada\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en; la cita \"Ejemplos de uso: ideas para un regalo o planificar un evento\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-12T06:14",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «Fleetlayer: coordina muchos agentes de IA repartidos por varias máquinas».",
-        "slug": null,
-        "tipo": "montajes",
-        "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50675831",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-12T06:14",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el complemento «Void».",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/voideditor/void",
-        "cita": null
-      },
       {
         "fecha": "2026-12-13T06:12",
         "nivel": "info",
@@ -1058,6 +998,66 @@
         "tipo": "complementos",
         "confirmado": true,
         "fuente": "https://github.com/ttop32/MouseTooltipTranslator",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-18T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Google ayuda a las ciudades a coordinar los semáforos para reducir emisiones».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-18T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Google Play estrena Play Shorts, Ask Play y herramientas para creadores».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-18T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobada en parte la propuesta de «Por temática» (7 herramientas aprobadas y 1 rechazada). Lo rechazado se queda como estaba.",
+        "slug": null,
+        "tipo": "tematicas",
+        "confirmado": true,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-18T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Dibujante de arte ASCII».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-18T06:17",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el montaje: segunda opinión: La idea final pide a la IA que dé instrucciones paso a paso para ejecutar en el ordenador sin revisarlas, lo que roza la norma de seguridad; además la ficha solo repite el título y el README.",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50914919",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-18T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «owlr».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/JJordan0C/owlr-ai",
         "cita": null
       }
     ]
