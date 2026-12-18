@@ -164,7 +164,9 @@ export function puntoSaber(p: string): string | null {
   }
   return `Memoria de ${miles} mil tokens`;
 }
-// Palabras de pago: si un texto escrito por los agentes aún las trae (guía antigua), no se publica.
+// Palabras de pago: si un texto escrito por los AGENTES aún las trae (guía antigua), no se publica.
+// Desde el 18 dic 2026 la web sí dice qué IAs tienen plan gratis y sus límites, y que tienen plan de pago,
+// pero solo desde data/plan-gratis.json (comprobado a mano por Claude): ver planGratisDe(). Lo de los agentes sigue igual de estricto.
 export const hablaDePago = (t?: string | null) => !!t && /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i.test(t);
 // Web genérica para todo el planeta (Sergio, 4 dic 2026): ningún país, región, continente, ciudad ni gentilicio fuera de las páginas legales.
 // Red de seguridad para los textos que escriben los agentes (su filtro solo mira nombres de países). Arreglo de Claude, 7 dic 2026.
@@ -330,3 +332,19 @@ export const masUsadas: { cita: string; modelos: { nombre: string; empresa: stri
   const modelos = [...suma.values()].sort((a, b) => b.tokens - a.tokens).slice(0, 5);
   return modelos.length ? { cita: d.cita, modelos } : null;
 })();
+
+// Plan gratis de cada IA (regla de Sergio del 18 dic 2026): qué da gratis, con qué límites, y si tiene plan de pago,
+// SIN decir cuánto cuesta. Lo escribe solo Claude, dato a dato desde la ayuda oficial (data/plan-gratis.json).
+// Red de seguridad: si un texto trae cifras de dinero, precios, ofertas o nombres de planes de pago, la compilación falla.
+import planGratisData from '../../data/plan-gratis.json';
+export type PlanGratis = { gratis: boolean; tiene_pago: boolean | null; limites: string[]; fuente: string; fuente_nombre: string; comprobado: string };
+const PRECIO = /[€$£¥₹]|\b(USD|EUR|d[oó]lar(es)?|euros?|precios?|cuesta|cuestan|coste|tarifa|oferta|descuento|rebaja|prueba gratis)\b|\b(plus|pro|max|premium|ultra|supergrok|business|enterprise|go)\b/i;
+export function planGratisDe(slug: string): PlanGratis | null {
+  const p = (planGratisData as any).ias?.[slug] as PlanGratis | undefined;
+  if (!p || !Array.isArray(p.limites) || !p.fuente || !p.comprobado) return null;
+  for (const t of p.limites) {
+    if (PRECIO.test(t)) throw new Error(`data/plan-gratis.json (${slug}): «${t}» habla de precios o nombra un plan de pago.`);
+    if (hablaDeLugar(t)) throw new Error(`data/plan-gratis.json (${slug}): «${t}» nombra un lugar.`);
+  }
+  return p;
+}
