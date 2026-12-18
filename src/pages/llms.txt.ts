@@ -19,6 +19,7 @@ ${guiasFondo.map((g) => l(`/guias/${g.slug}/`, g.titulo, g.descripcion)).join('\
 
 ## Las 10 IAs de la carta
 ${ias.map((i) => l(`/ia/${i.slug}/`, i.nombre)).join('\n')}
+${l('/ia-gratis/', 'IA gratis', 'Qué da gratis cada una de las 10, con qué límites y si tiene plan de pago (sin precios)')}
 
 ## La escuela: aprender a usarlas
 ${leccionesListas.map((c) => l(`/escuela/${c.slug}/`, c.titulo, c.descripcion)).join('\n')}

@@ -13,6 +13,7 @@ const SECCIONES = {
   'que-ia-uso': ['TokenTapas · ¿Qué IA uso?', 'otra'],
   'que-ia-te-pega': ['TokenTapas · ¿Qué IA te pega?', 'otra'],
   'pregunta-en-la-barra': ['TokenTapas · Pregunta en la barra', 'funcion-nueva'],
+  'ia-gratis': ['TokenTapas · IA gratis', 'otra'],
   ia: ['TokenTapas · La carta', 'modelo-nuevo'],
   ias: ['TokenTapas · La carta', 'modelo-nuevo'],
   escuela: ['TokenTapas · La escuela', 'funcion-nueva'],

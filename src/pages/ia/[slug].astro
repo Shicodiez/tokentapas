@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { ia } = Astro.props as { ia: IA };
 const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
 const antes = ia.antes_se_llamaba ? ` (antes ${ia.antes_se_llamaba})` : '';
-const desc = `Qué puede hacer ${ia.nombre}${antes}, qué IA lleva dentro y para qué tareas va mejor según rankings públicos.`;
+const desc = `${ia.nombre}${antes} gratis: qué puedes usar sin pagar y con qué límites, qué IA lleva dentro y para qué tareas va mejor.`;
 // Sin precios (18 dic 2026, cambia «sin nada de pago» del 4 dic): se dice si tiene plan gratis, sus límites y si tiene plan de pago, nunca cuánto cuesta.
 // Eso sale solo de data/plan-gratis.json (planGratisDe). Los textos de los agentes siguen sin poder hablar de pago.
 const mejor = mejorModelo(ia);
@@ -32,7 +32,7 @@ const duelos = comparativasDe(ia.slug);
 const atascos = atascosDe(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 ---
-<Base titulo={`${ia.nombre}: qué puede hacer y qué IA hay detrás`} descripcion={desc} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
+<Base titulo={`${ia.nombre} gratis: qué da, sus límites y para qué sirve`} descripcion={desc} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio ficha-top">
@@ -73,7 +73,7 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
           <h2 id="t-gratis">{plan.gratis ? 'Lo que da gratis' : 'Sin plan gratis'}</h2>
           <ul>{plan.limites.map((x) => <li>{x}</li>)}</ul>
           <p>{plan.tiene_pago === true ? 'También tiene plan de pago, con más uso.' : plan.tiene_pago === false ? 'No tiene plan de pago para el chat.' : 'Si tiene plan de pago: por confirmar.'} Aquí no hablamos de precios: si te interesa, míralo en su web.</p>
-          <p class="fuente">Comprobado el {fecha(plan.comprobado)} en <a href={plan.fuente} rel="noopener nofollow">su información oficial</a>. Los límites cambian a menudo: lo que te diga la app manda.</p>
+          <p class="fuente">Comprobado el {fecha(plan.comprobado)} en <a href={plan.fuente} rel="noopener nofollow">su información oficial</a>. Los límites cambian a menudo: lo que te diga la app manda. <a href="/ia-gratis/">Compara lo que da gratis cada IA</a></p>
         </section>
       )}
 
