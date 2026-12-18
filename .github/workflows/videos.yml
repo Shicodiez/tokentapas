@@ -2,6 +2,7 @@ name: Vídeos
 
 # Hace los vídeos del camarero, de principio a fin y sin nadie. Arranca al acabar la Cadena los días de
 # agentes/videos/config.json, al cambiar agentes/videos/orden.json o a mano. Solo publica si config.json dice publicar_solo.
+# Con la orden «rehacer» (la deja La cocina) rehace los vídeos que Sergio ha pedido con su guion, sin Gemini (agentes/videos/editar.mjs).
 on:
   workflow_run:
     workflows: ["Cadena"]
@@ -83,6 +84,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           VIDEO_TRUCO: ${{ steps.toca.outputs.truco }}
+          VIDEO_REHACER: ${{ steps.toca.outputs.rehacer }}
         shell: bash
         run: |
           git config user.name "Videos TokenTapas"

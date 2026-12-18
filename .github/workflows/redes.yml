@@ -46,6 +46,11 @@ jobs:
         with:
           node-version: "22"
 
+      # Antes que nada, los textos que Sergio haya cambiado en La cocina (agentes/videos/editar.mjs), si pasan los filtros de siempre.
+      - name: Textos de La cocina
+        id: textos
+        run: node agentes/videos/editar.mjs textos | tee -a "$GITHUB_STEP_SUMMARY"
+
       # Si lo que ha cambiado es la orden, se cumple tal cual. Si no, se mira la cola de los vídeos con Vale.
       - name: Mirar la cola
         id: cola
@@ -76,11 +81,12 @@ jobs:
         shell: bash
 
       - name: Guardar el registro
-        if: always() && steps.cola.outputs.publicar == 'si'
+        if: always() && (steps.cola.outputs.publicar == 'si' || steps.textos.outputs.cambios == 'si')
         run: |
           git config user.name "Redes TokenTapas"
           git config user.email "redes@tokentapas.com"
           if [ -f agentes/registro/redes.json ]; then git add agentes/registro/redes.json; fi
+          if [ -f agentes/registro/textos.json ]; then git add agentes/registro/textos.json; fi
           git add agentes/redes/videos.json agentes/redes/orden.json
           if git diff --cached --quiet; then
             echo "No hay nada nuevo que guardar."
