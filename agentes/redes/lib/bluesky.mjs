@@ -22,7 +22,7 @@ export function facetas(texto) {
     const byteStart = bytes(texto.slice(0, inicio));
     salida.push({ index: { byteStart, byteEnd: byteStart + bytes(trozo) }, features: [feature] });
   };
-  for (const m of texto.matchAll(/(?<![\w@/.])(?:https:\/\/)?tokentapas\.com(?:\/[\w\-/#]*)?/g)) {
+  for (const m of texto.matchAll(/(?<![\w@/.])(?:https:\/\/)?tokentapas\.com(?:\/[\w\-/#]*(?:\?[\w=&-]*)?)?/g)) {
     const uri = m[0].startsWith('https://') ? m[0] : `https://${m[0]}`;
     apuntar(m.index, m[0], { $type: 'app.bsky.richtext.facet#link', uri });
   }

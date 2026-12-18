@@ -105,6 +105,9 @@ export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 // Los textos de cada red, siempre con la misma forma que los del primer vídeo.
 // Cada red lleva debajo el enlace a la página de ESE vídeo (Sergio, 17 dic 2026: «mejor en la explicación de cada vídeo que en el perfil»).
 // En Instagram y TikTok no se puede pulsar, pero se ve y se puede copiar.
+// Donde el enlace SÍ se pulsa (YouTube, Bluesky, Threads, Pinterest) lleva «?de=<red>» para saber qué red trae gente (Sergio, 18 dic 2026).
+// En Instagram y TikTok se escribe a mano: va limpio, sin marca. La etiqueta canonical de la web hace que Google no vea páginas repetidas.
+export const conMarca = (url, red) => `${url}${url.includes('?') ? '&' : '?'}de=${red}`;
 export function textosRedes(g, truco, invita = 'test-1') {
   const { corto, largo, ...final } = FINALES[invita]; const pagina = final.pagina ?? truco.pagina.replace(/^\/|\/$/g, ''); const web = `tokentapas.com/${pagina}`;
   const ias = debeNombrar(truco); const etiqueta = ias.map((ia) => ` #${ia.replace(/\s/g, '')}`).join('');
@@ -115,14 +118,14 @@ export function textosRedes(g, truco, invita = 'test-1') {
   const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.';
   const entero = `Entero, paso a paso: ${suyaCorta}`;
   // Bluesky no deja pasar de 300 letras: si no cabe, se acorta la entradilla, nunca el enlace
-  const sky = (x) => `${p} 🍢\n\n${x}\n\n${entero}\n\n${hecho} #IA${ias.length > 1 ? '' : etiqueta}`;
+  const sky = (x) => `${p} 🍢\n\n${x}\n\nEntero, paso a paso: ${conMarca(suyaCorta, 'bluesky')}\n\n${hecho} #IA${ias.length > 1 ? '' : etiqueta}`;
   let ex = e; while ([...sky(ex)].length > 300 && ex.length > 20) { const corte = ex.lastIndexOf(' ', ex.length - 3); ex = `${ex.slice(0, corte > 10 ? corte : ex.length - 12).replace(/[,;:.…]+$/, '')}…`; }
   return {
     bluesky: sky(ex),
-    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\nEntero, en la web: ${suya}${mismo ? `\n\n${final.frase ?? ''}`.trimEnd() : `\n\n${largo}: https://${web}/`}\n\nMás trucos de IA: https://tokentapas.com\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...ias, 'trucos de IA'] },
+    youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\nEntero, en la web: ${conMarca(suya, 'youtube')}${mismo ? `\n\n${final.frase ?? ''}`.trimEnd() : `\n\n${largo}: ${conMarca(`https://${web}/`, 'youtube')}`}\n\nMás trucos de IA: ${conMarca('https://tokentapas.com/', 'youtube')}\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...ias, 'trucos de IA'] },
     instagram: `${p} 🍢\n\n${e}\n\n${entero}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
-    threads: { texto: `${p} 🍢\n\n${e}\n\nEntero, paso a paso: ${suya}${mismo ? '' : `\n\n${largo}: https://${web}/`}\n\n${hecho}`, tema: 'Inteligencia artificial' },
-    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${entero}. ${hecho}`, enlace: suya },
+    threads: { texto: `${p} 🍢\n\n${e}\n\nEntero, paso a paso: ${conMarca(suya, 'threads')}${mismo ? '' : `\n\n${largo}: ${conMarca(`https://${web}/`, 'threads')}`}\n\n${hecho}`, tema: 'Inteligencia artificial' },
+    pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${entero}. ${hecho}`, enlace: conMarca(suya, 'pinterest') },
     tiktok: `${p} 🍢\n\n${e}\n\n${entero}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
   };
 }

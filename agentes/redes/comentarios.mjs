@@ -16,7 +16,7 @@ import { cerrar } from './lib/sobre.mjs';
 const REGISTRO = 'agentes/registro/comentarios.json';
 const MAX_PENDIENTES = 40, MAX_PRIVADOS = 60;   // por pasada
 export const idDe = (red, id) => hash(`${red}|${id}`, 20);
-export const mensajeGilda = (pagina) => `¡Marchando! Aquí lo tienes entero, paso a paso: https://tokentapas.com${pagina ?? '/videos/'}\n\nEste mensaje es automático. Si necesitas algo más, escríbelo aquí y lo leemos.`;
+export const mensajeGilda = (pagina) => `¡Marchando! Aquí lo tienes entero, paso a paso: https://tokentapas.com${pagina ?? '/videos/'}?de=instagram\n\nEste mensaje es automático. Si necesitas algo más, escríbelo aquí y lo leemos.`;
 
 // Lo último que ha dicho Sergio de cada comentario
 export function decisiones(lista) {

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { aplicarTextos, fallosTextos, fallosFrases, mezclar, prepararRehacer, claveDe } from '../videos/editar.mjs';
 import { decidir, guardar, falloRehacer } from '../videos/index.mjs';
 import { textosRedes } from '../videos/lib/reglas.mjs';
+import { correccionesDe, escribir } from '../videos/guion.mjs';
 
 let mal = 0;
 const prueba = async (n, f) => { try { await f(); console.log(`OK   ${n}`); } catch (e) { mal++; console.log(`FALLO ${n}: ${e.message}`); } };
@@ -127,6 +128,16 @@ await prueba('si el vídeo rehecho no pasa los controles, el original se queda y
   await falloRehacer({ raiz: c.raiz, carpeta, motivo: 'El vídeo no ha pasado los controles.' });
   const reg = await c.leer('agentes/registro/videos.json'); assert.equal(reg.rehechos[ID].estado, 'fallo'); assert.match(reg.rehechos[ID].fallos.join('|'), /dura 36/); assert.equal(reg.estado, 'ok'); assert.deepEqual(reg.fallos, {});
   assert.equal((await c.leer('agentes/redes/videos.json'))[0].archivo, URL_V);
+});
+await prueba('el guionista ve cómo corrige Sergio', async () => {
+  const c = await casa({ 'control/decisiones.json': [rehacer(nuevas)] });
+  const { guion } = await prepararRehacer({ raiz: c.raiz, pedir: pedirViejo() });
+  const carpeta = await mkdtemp(path.join(os.tmpdir(), 'trabajo-')); await writeFile(path.join(carpeta, 'guion.json'), JSON.stringify(guion)); await writeFile(path.join(carpeta, 'informe.json'), JSON.stringify({ bien: true, dur: 25, mb: 9 }));
+  await guardar({ raiz: c.raiz, carpeta, url: URL_V.replace('.mp4', '-r1.mp4') });
+  const h = (await c.leer('agentes/registro/videos.json')).hechos; assert.equal(h[0].original.remate, B.remate);
+  assert.deepEqual(correccionesDe(h), [{ frase: 'remate', antes: B.remate, despues: nuevas.remate }]);
+  const p = async (prompt) => { p.visto = prompt; throw new Error('basta'); }; await escribir({ truco: T, r: { cliente: 'cliente-01', tercero: 'clienta-01' }, anteriores: h, pedir: p, avisar() {} }).catch(() => {});
+  assert.match(p.visto, /ASÍ CORRIGE EL DUEÑO[\s\S]*no se jubila/);
 });
 await prueba('hacer.sh se puede leer', () => execFileSync('bash', ['-n', 'agentes/videos/hacer.sh']));
 

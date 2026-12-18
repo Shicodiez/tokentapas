@@ -124,7 +124,7 @@ await prueba('cada vídeo invita al test o a la barra, y salen los cuatro finale
   for (let i = 0; i < 9; i++) assert.equal(new Set(r.hechos.slice(i, i + 4).map((h) => h.invita)).size, 4);
   for (const [id, v] of Object.entries(INVITACIONES)) {
     assert(v.frase.endsWith('tokentapas.com.') && v.cartel.length <= 22, id); await readFile(`src/pages/${v.pagina}/index.astro`);
-    const t = textosRedes(B, T, id); const ruta = `/trucos/${slugDe(T.titulo)}/`; assert.deepEqual(facetas(t.bluesky).map((x) => x.features[0].uri).filter(Boolean), [`https://tokentapas.com${ruta}`]); for (const r of ['instagram', 'tiktok']) assert(t[r].includes(`tokentapas.com${ruta}`) && !/perfil/.test(t[r]), r); assert(t.youtube.descripcion.includes(`https://tokentapas.com/${v.pagina}/`) && t.threads.texto.includes(`https://tokentapas.com/${v.pagina}/`));
+    const t = textosRedes(B, T, id); const ruta = `/trucos/${slugDe(T.titulo)}/`; assert.deepEqual(facetas(t.bluesky).map((x) => x.features[0].uri).filter(Boolean), [`https://tokentapas.com${ruta}?de=bluesky`]); for (const r of ['instagram', 'tiktok']) assert(t[r].includes(`tokentapas.com${ruta}`) && !/perfil|\?de=/.test(t[r]), r); assert(t.youtube.descripcion.includes('?de=youtube') && t.threads.texto.includes('?de=threads') && t.pinterest.enlace.endsWith('?de=pinterest')); assert(t.youtube.descripcion.includes(`https://tokentapas.com/${v.pagina}/`) && t.threads.texto.includes(`https://tokentapas.com/${v.pagina}/`));
   }
 });
 await prueba('la invitación del guion es la misma en la voz, el cartel, los textos y el registro', async () => {

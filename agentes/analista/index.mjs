@@ -377,6 +377,7 @@ async function main() {
       : null,
     paginas: cf?.actual.paginas ?? [],
     referentes: cf?.actual.referentes ?? [],
+    por_red: cf?.actual.por_red ?? [],
     seo: seo
       ? {
           ok: seo.ok,
@@ -436,6 +437,7 @@ async function main() {
       : null,
     paginas: cf?.actual.paginas ?? [],
     referentes: cf?.actual.referentes ?? [],
+    por_red: cf?.actual.por_red ?? [],
     seo: seo
       ? {
           ok: seo.ok,

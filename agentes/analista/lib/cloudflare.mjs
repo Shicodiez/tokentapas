@@ -117,11 +117,23 @@ function hostLimpio(host) {
   return h || 'directo';
 }
 
+// De qué red llega cada visita: por la marca «?de=<red>» del enlace (si Cloudflare la guarda) o por la web de la que viene.
+// Instagram y TikTok casi nunca dicen de dónde vienen (el enlace se escribe a mano): esas visitas cuentan como «directo».
+const REDES_HOST = [[/(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'], [/(^|\.)bsky\.app$/, 'bluesky'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)threads\.(net|com)$/, 'threads'], [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)pinterest\.[a-z.]+$|^pin\.it$/, 'pinterest']];
+const REDES = new Set(REDES_HOST.map(([, r]) => r));
+export function redDe(fila) {
+  const de = /[?&]de=([a-z]+)/.exec(String(fila?.dimensions?.requestPath ?? ''))?.[1];
+  if (de && REDES.has(de)) return de;
+  const h = limpiarHost(fila?.dimensions?.refererHost);
+  return REDES_HOST.find(([re]) => re.test(h))?.[1] ?? null;
+}
+
 export function agregar(filas) {
   const total = { visitas: 0 };
   const dias = new Map();
   const paginas = new Map();
   const referentes = new Map();
+  const redes = new Map();
 
   for (const fila of filas ?? []) {
     const n = Number(fila?.count ?? 0);
@@ -133,6 +145,7 @@ export function agregar(filas) {
     paginas.set(ruta, (paginas.get(ruta) ?? 0) + n);
     const origen = hostLimpio(fila?.dimensions?.refererHost);
     referentes.set(origen, (referentes.get(origen) ?? 0) + n);
+    const red = redDe(fila); if (red) redes.set(red, (redes.get(red) ?? 0) + n);
   }
 
   const ordenar = (mapa, limite) =>
@@ -145,6 +158,7 @@ export function agregar(filas) {
     por_dia: [...dias.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([fecha, visitas]) => ({ fecha, visitas })),
     paginas: ordenar(paginas, 10).map(([ruta, visitas]) => ({ ruta, visitas })),
     referentes: ordenar(referentes, 10).map(([origen, visitas]) => ({ origen, visitas })),
+    por_red: ordenar(redes, 10).map(([red, visitas]) => ({ red, visitas })),
     filas: Array.isArray(filas) ? filas.length : 0,
     truncado: Array.isArray(filas) && filas.length >= 10000,
   };

@@ -73,7 +73,13 @@ remate: Señora, a su marido no hay IA que lo resuma.`;
 // El cuñado es siempre el mismo personaje, con su papel y no con el de los demás días
 const quienEs = (t, r, id) => (id === r.cliente && tipoDe(t).papel) || GENTE[id];
 
-function promptGuion(truco, r, anteriores, quejas, pegas = []) {
+// Lo que Sergio cambió a mano en La cocina antes de rehacer un vídeo: qué puso Gemini y cómo lo dejó él (las 8 frases más recientes)
+export function correccionesDe(hechos = []) {
+  return hechos.filter((h) => h.original && h.guion).flatMap((h) => ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate']
+    .filter((k) => h.original[k] && h.guion[k] && h.original[k] !== h.guion[k]).map((k) => ({ frase: k, antes: h.original[k], despues: h.guion[k] }))).slice(-8);
+}
+
+function promptGuion(truco, r, anteriores, quejas, pegas = [], correcciones = []) {
   const g = (id) => `${quienEs(truco, r, id)[0]} (${quienEs(truco, r, id)[1]})`;
   return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve. Hoy le cuenta ${tipoDe(truco).que}. Público: adultos que no saben de tecnología.
 
@@ -117,7 +123,7 @@ ADEMÁS
 - titulo: para YouTube, de 15 a 80 letras, ${debeNombrar(truco).length ? `con ${debeNombrar(truco).join(' y ')}` : 'diciendo que va de IA'}, sin exagerar.
 - entradilla: qué te cuenta el vídeo, en una o dos frases, de 40 a 170 letras, hablando de tú. Solo con la fuente.
 - alt: describe el vídeo a quien no lo ve (dibujos de papel recortado en un bar, quién habla, qué consejo da y cómo acaba), de 80 a 480 letras.
-${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${pegas.length ? `\nLO QUE NO LE GUSTÓ AL DUEÑO EN OTROS VÍDEOS (son opiniones sobre el humor y el tono; las reglas fijas mandan)\n${pegas.map((q) => `- ${q.replace(/\s+/g, ' ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
+${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${correcciones.length ? `\nASÍ CORRIGE EL DUEÑO LOS GUIONES (lo que se escribió y cómo lo dejó él: fíjate en su gusto, no copies las frases)\n${correcciones.map((c) => `- ${c.frase}: «${c.antes}» → «${c.despues}»`).join('\n')}\n` : ''}${pegas.length ? `\nLO QUE NO LE GUSTÓ AL DUEÑO EN OTROS VÍDEOS (son opiniones sobre el humor y el tono; las reglas fijas mandan)\n${pegas.map((q) => `- ${q.replace(/\s+/g, ' ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
 Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. Antes de dar cada uno, léelo en voz alta por dentro: si el remate no pega con la reacción o suena a chiste de calendario, cámbialo.
 Devuelve SOLO este JSON: {"guiones":[{"gancho":"","pulla":"","repregunta":"","solucion":"","reaccion":"","remate":"","rotulo":["",""],"pizarra":["",""],"cartones":[{"texto":"","palabra":""}],"coge":false,"icono":{"id":"","palabra":""},"titulo":"","entradilla":"","alt":""}]}`;
 }
@@ -147,9 +153,10 @@ De cada guion di:
 Devuelve SOLO: {"notas":[{"guion":0,"mentiras":[],"se_entiende":0,"gracia":0,"habla":0,"encaja":0,"ofende":false,"lugar":false,"pega":""}]}`;
 
 export async function escribir({ truco, r, anteriores, pegas = [], pedir = pedirJson, avisar = console.log }) {
+  const correcciones = correccionesDe(anteriores);
   const quejas = []; let reserva = null;
   for (let v = 1; v <= VUELTAS; v++) {
-    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas, pegas), { temperatura: 1.1 });
+    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas, pegas, correcciones), { temperatura: 1.1 });
     const todos = (datos.guiones ?? []).map(ordenar); const buenos = [];
     for (const g of todos) { const f = fallosGuion(g, truco, anteriores); if (f.length) quejas.push(...f.slice(0, 3)); else buenos.push(g); }
     avisar(`Vuelta ${v} (${modelo}): ${todos.length} guiones, ${buenos.length} cumplen.${todos.length > buenos.length ? ` Fallos: ${quejas.slice(-6).join('; ')}` : ''}`);
