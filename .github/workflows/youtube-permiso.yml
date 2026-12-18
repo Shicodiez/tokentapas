@@ -1,0 +1,32 @@
+name: YouTube permiso
+
+# Cambia el permiso de YouTube (YOUTUBE_REFRESH_TOKEN) por uno nuevo. Se lanza a mano con el código que sale
+# detrás de «code=» al autorizar en Google (enlace en docs/AGENTES.md). No escribe ninguna clave en el registro.
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código de Google (lo que sale detrás de code=)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  permiso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ocultar el código en el registro
+        run: echo "::add-mask::${{ github.event.inputs.codigo }}"
+      - name: Cambiar el código por el permiso y guardarlo
+        env:
+          YOUTUBE_CODE: ${{ github.event.inputs.codigo }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          REDES_LLAVERO: ${{ secrets.REDES_LLAVERO }}
+        run: node agentes/redes/youtube-permiso.mjs
