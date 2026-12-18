@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-18T14:11",
+  "fecha": "2026-12-18T17:10",
   "fecha_dia": "2026-12-18",
   "estado": "ok",
-  "resumen": "11 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 22,
+  "resumen": "44 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
+  "segundos": 46,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3344,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3348,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,9 +18,9 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3344,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3348,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -29,9 +29,9 @@
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -40,9 +40,9 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -51,9 +51,9 @@
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -62,20 +62,26 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Qwen AI (Qwen Studio): apa itu dan untuk apa",
+          "ahora": "Qwen AI (Qwen Studio): apa itu dan untuk apa kegunaannya",
+          "motivo": "«para qué sirve» es «untuk apa kegunaannya», no solo «untuk apa»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -84,21 +90,20 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -107,31 +112,45 @@
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Meta AI: ce este și cum se folosește în WhatsApp",
+          "ahora": "Meta AI (Meta IA): ce este și cum se folosește în WhatsApp",
+          "motivo": "falta «(Meta IA)» del original"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3385,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Gemini med rösten: prata med den utan att skriva, med Gemini Live",
+          "ahora": "Gemini med röst: prata med den utan att skriva, med Gemini Live",
+          "motivo": "«Gemini med rösten» no es natural; «habla con él» es «prata med den»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 12,
-    "entrada": 11112,
-    "salida": 209
+    "llamadas": 17,
+    "entrada": 12539,
+    "salida": 458
   },
   "gasto_dolares": 0.002,
   "avisos": []
