@@ -307,6 +307,9 @@ def pelicula(im, f, plano):
         x0, y0 = r.randint(0, W), r.randint(0, H); col = r.choice(((20, 22, 24), (215, 232, 235))); cv2.ellipse(im, (x0, y0), (r.randint(2, 7), r.randint(2, 5)), r.randint(0, 180), 0, 360, col, -1, cv2.LINE_AA)
     if r.random() < .07: cv2.ellipse(im, (r.randint(100, 900), r.randint(100, 1200)), (r.randint(30, 80), r.randint(15, 40)), r.randint(0, 180), 0, 150, (25, 28, 30), 2, cv2.LINE_AA)
     return im
+# Título: dentro del recorte 3:4 (y 240-1680) que enseñan Instagram, TikTok y YouTube en la cuadrícula del perfil.
+# Antes iba a 205 y salía cortado por arriba (Sergio, 18 dic 2026).
+TITULO_Y = 370
 def rotulos(im, f):
     """subtítulos y título: encima de la película, para que se lean siempre"""
     t = f/FPS; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); hay = False
@@ -323,7 +326,7 @@ def rotulos(im, f):
     R = ESC['rotulo']
     if t < R['fin']:
         hay = True; e = 1+.5*max(0, 1-(t*12//1)/2) if t < .17 else 1; k = int(t*12)
-        for i, l in enumerate(R['lineas']): linea([(l, '#ffd21f', 0)], 205+i*138*e, min(124, 1560/len(l))*e, -.045+(.012 if k % 2 else 0), borde=16, b2='#d3221a')
+        for i, l in enumerate(R['lineas']): linea([(l, '#ffd21f', 0)], TITULO_Y+i*138*e, min(124, 1560/len(l))*e, -.045+(.012 if k % 2 else 0), borde=16, b2='#d3221a')
     p = next((p for p in PAL if p['trozo'][0] <= t < p['trozo'][1]+.1), None)
     if p:
         hay = True; act = max((q['i'] for q in PAL if q['trozo'] == p['trozo'] and q['ini'] <= t+.03), default=0); ws = p['todas']
@@ -331,7 +334,7 @@ def rotulos(im, f):
         partes = [(w.upper() if 'tokentapas' not in w else w, '#ff5a36' if i == act else '#fff2b0', 12 if i == act else 0) for i, w in enumerate(ws)]
         c.set_font_size(tam); an = sum(c.text_extents(q[0])[4] for q in partes)+tam*.24*(len(ws)-1); tam = min(tam, tam*850/an); linea(partes, 1545, tam, borde=tam*.2)
     if not hay: return im
-    a = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4); y0, y1 = (90, 480), (1420, 1660)
+    a = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4); y0, y1 = (TITULO_Y-170, TITULO_Y+420), (1420, 1660)
     for u, v in (y0, y1):
         q = a[u:v]; al = cv2.cvtColor(255-q[..., 3], cv2.COLOR_GRAY2BGR); im[u:v] = cv2.add(cv2.multiply(im[u:v], al, scale=1/255), q[..., :3])
     return im
