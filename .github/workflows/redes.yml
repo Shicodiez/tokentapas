@@ -11,7 +11,13 @@ on:
     workflows: ["Cadena"]
     types: [completed]
     branches: [main]
+  # El despertador de Cloudflare lo lanza a las 9:00, 15:00 y 21:00 con origen=despertador: entonces mira la cola, como una pasada con horario.
   workflow_dispatch:
+    inputs:
+      origen:
+        description: "No tocar: solo para el despertador"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -46,8 +52,9 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
           ANTES: ${{ github.event.before }}
+          ORIGEN: ${{ github.event.inputs.origen }}
         run: |
-          if [ "$EVENTO" = workflow_dispatch ]; then echo "publicar=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENTO" = workflow_dispatch ] && [ "$ORIGEN" != despertador ]; then echo "publicar=si" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$EVENTO" = push ]; then
             git fetch -q --depth 1 origin "$ANTES" "$GITHUB_SHA"
             if git diff --name-only "$ANTES" "$GITHUB_SHA" | grep -qx agentes/redes/orden.json; then echo "publicar=si" >> "$GITHUB_OUTPUT"; exit 0; fi

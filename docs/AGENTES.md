@@ -34,6 +34,7 @@ GitHub a veces no lanza sus ejecuciones programadas. Para no depender de eso, Se
 
 - Explorador: 06:10 y 07:10.
 - Despensero: 07:40 y 08:40.
+- Redes (salida del vídeo del día): 09:01, 15:01 y 21:01. `redes.yml` mira la cola y solo sale si ya es la hora del día (`agentes/redes/horario.json`); si a su hora no sale, sale en la siguiente (desde 18 dic 2026).
 
 Una ejecución con `origen = "despertador"` se trata **exactamente igual que una pasada de `schedule`**: respeta la hora, no repite la pasada del día y deja las marcas con `modo: "programado"`. Un lanzamiento manual de verdad (botón «Run workflow», `origen` vacío) sigue funcionando como siempre.
 
