@@ -1,0 +1,31 @@
+name: Pinterest demo
+
+# Solo para la grabación que pide Pinterest para el acceso «Standard» (18 dic 2026).
+# Se lanza a mano con el código que sale detrás de «code=» tras autorizar la app.
+# Crea un Pin de imagen en el sandbox de Pinterest (solo lo ve la cuenta). No guarda ninguna clave.
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código de Pinterest (lo que sale detrás de code=)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ocultar el código en el registro
+        run: echo "::add-mask::${{ github.event.inputs.codigo }}"
+      - name: Autorizar y crear el Pin en Pinterest
+        env:
+          PINTEREST_DEMO_CODE: ${{ github.event.inputs.codigo }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+        run: node agentes/redes/pinterest-demo.mjs
