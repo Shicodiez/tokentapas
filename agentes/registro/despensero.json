@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-17T06:40:43.376Z",
-  "fecha_dia": "2026-12-17",
+  "fecha": "2026-12-18T06:40:46.951Z",
+  "fecha_dia": "2026-12-18",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 4,
@@ -18,94 +18,14 @@
   },
   "comprobaciones": [
     {
-      "nombre": "Leonardo.Ai",
-      "titulo": "Leonardo.Ai",
-      "url": "https://leonardo.ai",
-      "pagina_url": "https://leonardo.ai",
-      "tema": "imagen",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "Midjourney",
-      "titulo": "Midjourney",
-      "url": "https://www.midjourney.com",
-      "pagina_url": "https://www.midjourney.com",
-      "tema": "imagen",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "Luma Dream Machine",
-      "titulo": "Luma Dream Machine",
-      "url": "https://lumalabs.ai",
-      "pagina_url": "https://lumalabs.ai",
-      "tema": "video",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "Udio",
-      "titulo": "Udio",
-      "url": "https://www.udio.com",
-      "pagina_url": "https://www.udio.com",
-      "tema": "musica",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "GitHub Copilot",
-      "titulo": "GitHub Copilot",
-      "url": "https://github.com/features/copilot",
-      "pagina_url": "https://github.com/features/copilot",
-      "tema": "programacion",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "Lovable",
-      "titulo": "Lovable",
-      "url": "https://lovable.dev",
-      "pagina_url": "https://lovable.dev",
-      "tema": "programacion",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "DeepL",
-      "titulo": "DeepL",
-      "url": "https://www.deepl.com",
-      "pagina_url": "https://www.deepl.com",
-      "tema": "otras",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "remove.bg",
-      "titulo": "remove.bg",
-      "url": "https://www.remove.bg",
-      "pagina_url": "https://www.remove.bg",
-      "tema": "otras",
-      "tipo": "rellenar",
-      "ok": true,
-      "motivo": null
-    },
-    {
-      "nombre": "Fleetlayer",
-      "titulo": "Fleetlayer",
-      "url": "https://fleetlayer.ai/",
-      "pagina_url": "https://fleetlayer.ai/",
-      "tema": "programacion",
-      "tipo": "rellenar",
+      "nombre": "We built an ML",
+      "titulo": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench",
+      "url": "https://www.impulselabs.ai/",
+      "pagina_url": "https://www.impulselabs.ai/",
+      "tema": null,
+      "tipo": "alta",
       "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "I'm 80 and built",
@@ -115,109 +35,39 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+    },
+    {
+      "nombre": "I left AI agents",
+      "titulo": "Show HN: I left AI agents running for 15 days to build a video codec",
+      "url": "https://cribbinsb.github.io/nanocodec/",
+      "pagina_url": "https://cribbinsb.github.io/nanocodec/",
+      "tema": null,
+      "tipo": "alta",
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+    },
+    {
+      "nombre": "AI Era: an open",
+      "titulo": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+      "url": "https://eraofai.org/",
+      "pagina_url": "https://eraofai.org/",
+      "tema": null,
+      "tipo": "alta",
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     }
   ],
   "altas": [],
   "bajas": [],
-  "cambios": [
-    {
-      "dominio": "leonardo.ai",
-      "nombre": "Leonardo.Ai",
-      "nombre_antes": "Leonardo.Ai",
-      "cambio_nombre": null,
-      "antes": "Imágenes y diseños con muchos estilos para elegir.",
-      "despues": "Imágenes y diseños con muchos estilos para elegir.",
-      "fuente": "https://leonardo.ai",
-      "wikidata": "Q124157014"
-    },
-    {
-      "dominio": "midjourney.com",
-      "nombre": "Midjourney",
-      "nombre_antes": "Midjourney",
-      "cambio_nombre": null,
-      "antes": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "despues": "De las más conocidas para imágenes artísticas y muy cuidadas.",
-      "fuente": "https://www.midjourney.com",
-      "wikidata": "Q113070628"
-    },
-    {
-      "dominio": "lumalabs.ai",
-      "nombre": "Luma",
-      "nombre_antes": "Luma Dream Machine",
-      "cambio_nombre": {
-        "de": "Luma Dream Machine",
-        "a": "Luma",
-        "fechas": [
-          "2026-12-16",
-          "2026-12-17"
-        ]
-      },
-      "antes": "Convierte una frase o una foto en un vídeo corto.",
-      "despues": "Convierte una frase o una foto en un vídeo corto.",
-      "fuente": "https://lumalabs.ai",
-      "wikidata": "Q133140937"
-    },
-    {
-      "dominio": "udio.com",
-      "nombre": "Udio",
-      "nombre_antes": "Udio",
-      "cambio_nombre": null,
-      "antes": "Otra para hacer canciones completas con IA.",
-      "despues": "Otra para hacer canciones completas con IA.",
-      "fuente": "https://www.udio.com",
-      "wikidata": "Q125475915"
-    },
-    {
-      "dominio": "github.com",
-      "nombre": "GitHub Copilot",
-      "nombre_antes": "GitHub Copilot",
-      "cambio_nombre": null,
-      "antes": "Te ayuda a escribir código dentro de tu editor. No es lo mismo que el Copilot de la carta, aunque se llamen igual.",
-      "despues": "Te ayuda a escribir código dentro de tu editor.",
-      "fuente": "https://github.com/features/copilot",
-      "wikidata": "Q107435063"
-    },
-    {
-      "dominio": "lovable.dev",
-      "nombre": "Lovable",
-      "nombre_antes": "Lovable",
-      "cambio_nombre": null,
-      "antes": "Le explicas la web o app que quieres y te la monta, sin saber programar.",
-      "despues": "Le explicas la web o app que quieres y te la monta, sin saber programar.",
-      "fuente": "https://lovable.dev",
-      "wikidata": "Q135998012"
-    },
-    {
-      "dominio": "deepl.com",
-      "nombre": "DeepL Traductor",
-      "nombre_antes": "DeepL",
-      "cambio_nombre": {
-        "de": "DeepL",
-        "a": "DeepL Traductor",
-        "fechas": [
-          "2026-12-16",
-          "2026-12-17"
-        ]
-      },
-      "antes": "Traductor muy fino para textos y documentos.",
-      "despues": "Traductor muy fino para textos y documentos.",
-      "fuente": "https://www.deepl.com",
-      "wikidata": "Q43968444"
-    },
-    {
-      "dominio": "remove.bg",
-      "nombre": "remove.bg",
-      "nombre_antes": "remove.bg",
-      "cambio_nombre": null,
-      "antes": "Quita el fondo de una foto en segundos.",
-      "despues": "Quita el fondo de una foto en segundos.",
-      "fuente": "https://www.remove.bg",
-      "wikidata": "Q116256302"
-    }
-  ],
+  "cambios": [],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "Whiteboard (YC W26)",
+      "url": "https://whiteboard.build/",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "Grad",
       "url": "https://github.com/gradiated/grad",
@@ -251,11 +101,6 @@
     {
       "nombre": "NearAuth",
       "url": "https://nearauth.ai/continuous-authentication",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "The Sticker Kitchen",
-      "url": "https://thestickerkitchen.com",
       "motivo": "el título no habla de IA"
     },
     {
@@ -317,23 +162,21 @@
       "nombre": "OpenAI and Target team",
       "url": "https://openai.com/index/target-partnership",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
-    },
-    {
-      "nombre": "I'm 80 and built",
-      "url": "https://wisdomtable.ai/",
-      "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
   "avisos": [
-    "Fleetlayer no está en Wikidata: la revisa Claude a mano.",
+    "We built an ML: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "I'm 80 and built: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "I left AI agents: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "AI Era: an open: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
     "1 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
-    "escrita": true,
-    "archivo": "agentes/borradores/tematicas.json",
-    "motivo": null
+    "escrita": false,
+    "archivo": null,
+    "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 8 herramientas revisadas en Wikidata, 8 cambios, 1 propuesta para Claude. 2 avisos.",
+  "resumen": "Ha dejado 1 propuesta para Claude. 5 avisos.",
   "estado": "ok",
-  "duracion_seg": 10
+  "duracion_seg": 42
 }
