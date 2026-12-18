@@ -4,7 +4,10 @@
 // (la imagen para compartir del truco), visible solo para la cuenta tokentapas.
 // La clave que sale de la autorización se usa en el momento y NO se guarda en ningún sitio.
 // Se lanza a mano desde GitHub: workflow «Pinterest demo», con el código que sale detrás de «code=».
-import { APP_ID, VUELTA, TABLERO } from './lib/pinterest.mjs';
+import { APP_ID, VUELTA } from './lib/pinterest.mjs';
+
+// En el sandbox no se puede repetir el nombre del tablero de verdad («Trucos de IA»).
+const TABLERO = 'Trucos de IA - pruebas';
 
 const BASE = 'https://api-sandbox.pinterest.com/v5';
 const PIN = {
