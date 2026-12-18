@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob:; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>La cocina · TokenTapas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='9' r='6' fill='%237A8F3A'/><rect x='15' y='3' width='2' height='27' fill='%23C9A27A'/><circle cx='16' cy='22' r='5' fill='%23B4552D'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{
+  --fondo:#15110E; --fondo2:#1B1410; --tabla:#241A14; --borde:#3A2B21;
+  --crema:#F5E9D8; --gris:#B8A894; --ambar:#FFB45E; --cobre:#E0823A;
+  --terracota:#B4552D; --oliva:#7A8F3A; --oliva2:#A9BB5C; --rojo:#E0604A;
+  --titulo:"Bricolage Grotesque",system-ui,sans-serif;
+  --mano:"Kalam","Comic Sans MS",cursive;
+  --texto:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--crema);font:17px/1.5 var(--texto)}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:var(--ambar)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px;border-radius:4px}
+.envoltorio{max-width:1180px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums}
+.led{height:3px;background:var(--ambar);box-shadow:0 0 12px 2px rgba(255,180,94,.55),0 0 30px 6px rgba(255,180,94,.18);border-radius:3px}
+
+/* Cinta y cabecera */
+.cinta{background:var(--terracota);color:#FFF4E6;font-size:.88rem;text-align:center;padding:5px 12px}
+.cab{background:
+  linear-gradient(135deg,rgba(255,255,255,.03) 25%,transparent 25%) 0 0/34px 34px,
+  linear-gradient(225deg,rgba(0,0,0,.18) 25%,transparent 25%) 0 0/34px 34px,var(--fondo2)}
+.cab .envoltorio{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca h1{font-family:var(--titulo);font-weight:800;font-size:2.2rem;letter-spacing:-.01em}
+.marca h1 span{color:var(--ambar);text-shadow:0 0 14px rgba(255,180,94,.5)}
+.marca small{display:block;font-size:.88rem;color:var(--gris)}
+.cab-der{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--gris)}
+.pastilla{border:1px solid var(--borde);background:var(--tabla);color:var(--crema);border-radius:99px;padding:7px 14px;min-height:40px}
+.pastilla:hover{border-color:var(--ambar)}
+.pastilla.llave-ok{border-color:var(--oliva);color:var(--oliva2)}
+
+.estado-datos{margin:14px 0 0;font-size:.9rem;color:var(--gris)}
+.estado-datos.error{color:var(--rojo);font-weight:700}
+
+/* Freno */
+.freno{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--tabla);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-top:18px}
+.freno p{margin:0;font-size:.95rem}
+.freno.parado{border-color:var(--rojo);background:#2A1512}
+.btn{border:2px solid var(--crema);background:transparent;color:var(--crema);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.btn:hover:not(:disabled){background:rgba(245,233,216,.08)}
+.btn.emergencia{background:var(--rojo);border-color:var(--rojo);color:#1B0E0A}
+.btn.arrancar,.btn.si{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.btn.no{border-color:var(--rojo);color:var(--rojo)}
+.btn.peq{padding:5px 10px;min-height:36px;font-size:.9rem}
+
+/* Resumen */
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 8px}
+.dato{background:var(--tabla);border:1px solid var(--borde);border-radius:12px;padding:14px 16px}
+.dato .eti{color:var(--gris);font-size:.9rem}
+.dato .valor{font-family:var(--mano);font-size:2.3rem;font-weight:700;line-height:1.1;margin-top:2px;color:var(--ambar)}
+.dato .pie{font-size:.85rem;color:var(--gris)}
+.dato.urgente{border-color:var(--rojo);box-shadow:inset 4px 0 0 var(--rojo)}
+.dato.bien{box-shadow:inset 4px 0 0 var(--oliva)}
+
+.seccion{margin:34px 0}
+.seccion > header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.seccion h2{font-family:var(--titulo);font-weight:800;font-size:1.7rem}
+.seccion .expl{color:var(--gris);font-size:.95rem}
+.seccion > .led{margin-bottom:16px;opacity:.85}
+
+/* Comandas = propuestas */
+.barra-comandas{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;align-items:start}
+.comanda{position:relative;background:#FFF8EC;color:#2A1E15;padding:18px 18px 26px;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.comanda:nth-child(odd){transform:rotate(-.4deg)}
+.comanda:nth-child(even){transform:rotate(.35deg)}
+.comanda .cabeza{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:#6B5B4B;border-bottom:1px dashed #CFC6AC;padding-bottom:6px;margin-bottom:10px}
+.comanda .quien{font-weight:700;color:#2A1E15}
+.comanda h3{font-family:var(--mano);font-size:1.4rem;font-weight:700;margin-bottom:8px}
+.comanda .bloque{margin:8px 0;font-size:.95rem}
+.comanda .bloque b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#6B5B4B}
+.comanda ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+.comanda .btn{border-color:#2A1E15;color:#2A1E15}
+.comanda .btn.si{color:#fff;border-color:var(--oliva)}
+.comanda .btn.no{border-color:#B4332A;color:#B4332A}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.comentario{width:100%;margin-top:8px;font-size:.95rem;padding:8px;border:1px solid #CFC6AC;border-radius:6px;min-height:60px;display:none;background:#fff;color:#2A1E15}
+.comentario.visible{display:block}
+.comanda .dicho-gente{background:#EFE4C8;border-left:4px solid #B4552C;padding:10px 12px;border-radius:6px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.comanda .acciones.varias{flex-wrap:wrap}
+.duda{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.duda input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;min-height:46px;border-radius:10px;border:1px solid #CFC6AC;background:#FFF8EC;color:#2A1E15}
+.sello{display:inline-block;margin-top:12px;transform:rotate(-6deg);font-family:var(--mano);font-weight:700;font-size:1.7rem;padding:0 14px;border:3px solid;border-radius:8px}
+.comanda.decidida{opacity:.75}
+.sello.si{color:#4E6B2A}
+.sello.no{color:#B4332A}
+.video .pantalla{display:block;width:100%;max-width:270px;aspect-ratio:9/16;margin:10px auto;border-radius:10px;background:#15110E;color:#F5E9D8;border:0;font-weight:700}
+.video button.pantalla:hover{background:#2E2119}
+.video.decidida button.pantalla{aspect-ratio:auto;min-height:44px;margin-left:0}
+.video details{margin:8px 0;font-size:.95rem}
+.video summary{cursor:pointer;font-weight:700;padding:4px 0}
+.video .textored{white-space:pre-wrap;background:#F1E7D2;border-radius:8px;padding:10px;margin-top:6px;font-size:.9rem}
+.video .editar{margin:10px 0 4px}
+.video .editar label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#6B5B4B;font-weight:700;margin-bottom:3px}
+.video .editar textarea,.video .editar input{width:100%;font:inherit;font-size:.92rem;padding:8px;border:1px solid #CFC6AC;border-radius:6px;background:#fff;color:#2A1E15}
+.video .editar textarea{min-height:64px;resize:vertical}
+.video .editar textarea.largo{min-height:150px}
+.video .editar.cambiado textarea,.video .editar.cambiado input{border-color:#B4552C;background:#FFFDF6}
+.video .cuenta{font-size:.8rem;color:#6B5B4B;margin-top:2px}
+.video .cuenta.mal{color:#B4332A;font-weight:700}
+.video .fijo{font-size:.9rem;color:#6B5B4B;font-style:italic}
+.video .estado-edicion{margin:10px 0 0;padding:8px 10px;border-radius:6px;font-size:.9rem;background:#EFE4C8}
+.video .estado-edicion.mal{background:#F6D9D4;color:#7A1F17}
+.video .estado-edicion.bien{background:#DDE8CC;color:#2F4718}
+.video .estado-edicion ul{margin:4px 0 0}
+.video a,[data-com] a{color:#8A3A18}
+.vacio{background:var(--tabla);border:1px dashed var(--borde);border-radius:12px;padding:22px;text-align:center;color:var(--gris)}
+
+/* Cocineros */
+.cocineros{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cocinero{background:var(--tabla);border:1px solid var(--borde);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cocinero .fila{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cocinero h3{font-family:var(--titulo);font-weight:600;font-size:1.15rem}
+.cocinero .que{color:var(--gris);font-size:.88rem}
+.cocinero .ultimo{font-size:.93rem}
+.cocinero .cuando{font-size:.82rem;color:var(--gris)}
+.cocinero .proxima{font-size:.88rem;font-weight:700;color:var(--ambar);margin-top:auto;padding-top:6px}
+.estado{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.estado.ok{background:rgba(122,143,58,.22);color:var(--oliva2)}
+.estado.fallo{background:rgba(224,96,74,.2);color:#FF9C88}
+.estado.atencion{background:rgba(255,180,94,.18);color:var(--ambar)}
+.estado.pausado,.estado.nuevo{background:rgba(184,168,148,.15);color:var(--gris)}
+
+/* Comedor */
+.comedor{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+@media (max-width:900px){.comedor{grid-template-columns:1fr}}
+.caja{background:var(--tabla);border:1px solid var(--borde);border-radius:12px;padding:14px 16px}
+.caja h3{font-size:1rem;margin-bottom:10px}
+.barras{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:20px}
+.barras .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.barras .barra{width:100%;max-width:44px;background:linear-gradient(var(--ambar),var(--cobre));border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.barras .barra span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--gris)}
+.barras .dia{font-size:.75rem;color:var(--gris)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--borde);font-size:.93rem;word-break:break-word}
+.lista li:last-child{border-bottom:0}
+.nota-caja{color:var(--gris);font-size:.9rem}
+
+/* Redes */
+.redes-cajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+@media (max-width:560px){.redes-cajas{grid-template-columns:1fr 1fr;gap:10px}.redes-cajas .caja{padding:12px}}
+.redes-cajas .caja{min-width:0}
+.redes-cajas .lista li{word-break:normal;flex-wrap:wrap}
+.redes-cajas .lista strong{margin-left:auto}
+.redes-cajas strong{text-align:right}
+.redes-cajas small{display:block;font-weight:400;font-size:.75rem;color:var(--gris);white-space:nowrap}
+.redes-cajas .grande{font-family:var(--mano);font-size:2rem;font-weight:700;line-height:1.1;color:var(--ambar)}
+.redes-cajas .grande.sin{font-family:var(--texto);font-size:.95rem;font-weight:400;color:var(--gris);line-height:1.4}
+.redes-sub{font-family:var(--titulo);font-weight:600;font-size:1.2rem;margin:24px 0 4px}
+.compara + .vacio{margin-top:14px}
+.redes-nota{color:var(--gris);font-size:.9rem;margin:0 0 12px}
+.compara{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.compara .caja{border-left:6px solid var(--borde)}
+.compara .caja.claro{border-left-color:var(--oliva)}
+.compara .caja.parece{border-left-color:var(--ambar)}
+.compara .dicho{margin:0 0 8px;font-size:.93rem}
+.compara .lista strong{white-space:nowrap;font-weight:400;color:var(--gris)}
+.compara .lista strong.num b{color:var(--crema)}
+.tabla-redes{overflow-x:auto;background:var(--tabla);border:1px solid var(--borde);border-radius:12px}
+.tabla-redes table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tabla-redes th,.tabla-redes td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--borde);white-space:nowrap}
+.tabla-redes th{color:var(--gris);font-weight:400;font-size:.85rem}
+.tabla-redes th:first-child,.tabla-redes td:first-child{text-align:left;white-space:normal;min-width:210px}
+.tabla-redes tr:last-child td{border-bottom:0}
+.tabla-redes small{display:block;color:var(--gris)}
+.tabla-redes a{text-decoration:none}
+
+/* Hoja del mes */
+.hoja-mensual{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hoja-mensual .caja h3{margin-bottom:8px}
+.frases-mes{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.frases-mes li{background:var(--tabla);border:1px solid var(--borde);border-left:6px solid var(--ambar);border-radius:8px;padding:10px 14px}
+.hoja-mensual .lista li span{color:var(--crema)}
+.cab-mes{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.cab-mes strong{font-family:var(--mano);font-size:1.6rem;color:var(--ambar)}
+.hoja-mensual .sub{font-size:.85rem;color:var(--gris);margin:10px 0 4px;font-weight:700}
+
+/* Chivato */
+.avisos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.avisos li{background:var(--tabla);border:1px solid var(--borde);border-left:6px solid var(--gris);border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.avisos li.urgente{border-left-color:var(--rojo)}
+.avisos li.ojo{border-left-color:var(--ambar)}
+.avisos li.info{border-left-color:var(--oliva)}
+.avisos li > span:not(.hora){min-width:0;overflow-wrap:anywhere}
+.avisos .hora{font-size:.82rem;color:var(--gris);min-width:120px}
+.avisos .quien{font-size:.8rem;color:var(--gris)}
+.avisos a{font-size:.85rem}
+
+.historial{list-style:none;margin:0;padding:0}
+.historial li{padding:8px 0;border-bottom:1px solid var(--borde);font-size:.93rem;display:flex;gap:10px;flex-wrap:wrap}
+.historial .hora{color:var(--gris);font-size:.85rem;min-width:120px}
+
+/* Llave */
+dialog{background:var(--fondo2);color:var(--crema);border:1px solid var(--ambar);border-radius:14px;max-width:560px;width:calc(100% - 30px);padding:20px 22px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-family:var(--titulo);font-weight:800;font-size:1.4rem;margin-bottom:8px}
+dialog ol{padding-left:20px;font-size:.93rem}
+dialog input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--borde);background:var(--tabla);color:var(--crema);margin:6px 0 12px}
+dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.msg-llave{font-size:.9rem;min-height:1.4em}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--crema);color:var(--fondo);padding:10px 18px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;font-weight:700}
+.toast.visible{opacity:1}
+.pie-cocina{text-align:center;color:var(--gris);font-size:.85rem;padding:30px 0 40px}
+</style>
+</head>
+<body>
+
+<div class="cinta">Solo para ti · Los datos se leen de tu GitHub · No sale en los buscadores</div>
+<header class="cab">
+  <div class="envoltorio">
+    <div class="marca">
+      <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="16" y="2" width="2" height="37" rx="1" fill="#C9A27A"/><ellipse cx="17" cy="9" rx="7" ry="6" fill="#7A8F3A"/><path d="M9 18 q8 -5 16 0 q-8 5 -16 0z" fill="#A9BB5C"/><ellipse cx="17" cy="27" rx="6" ry="5.5" fill="#B4552D"/></svg>
+      <div>
+        <h1>La <span>cocina</span></h1>
+        <small>Tu mesa de control de TokenTapas</small>
+      </div>
+    </div>
+    <div class="cab-der">
+      <span id="hora-actual" class="num"></span>
+      <button class="pastilla" id="btn-actualizar">↻ Actualizar</button>
+      <button class="pastilla" id="btn-llave">🔑 Llave</button>
+      <a class="pastilla" href="https://tokentapas.com/" target="_blank" rel="noopener" style="text-decoration:none">Ver la web ↗</a>
+    </div>
+  </div>
+  <div class="led"></div>
+</header>
+
+<main class="envoltorio">
+  <p class="estado-datos" id="estado-datos" role="status">Cargando los datos de GitHub…</p>
+
+  <div class="freno" id="freno">
+    <p id="freno-texto">Comprobando el freno…</p>
+    <span id="freno-botones"></span>
+  </div>
+
+  <section class="resumen" aria-label="Resumen">
+    <div class="dato" id="d-pendientes"><div class="eti">Propuestas esperando tu decisión</div><div class="valor num" id="r-pendientes">–</div><div class="pie">Las escribe el Analista cada lunes</div></div>
+    <div class="dato" id="d-videos"><div class="eti">Vídeos esperando tu «Vale»</div><div class="valor num" id="r-videos">–</div><div class="pie" id="r-videos-pie"></div></div>
+    <div class="dato bien" id="d-agentes"><div class="eti">Agentes trabajando bien</div><div class="valor num" id="r-agentes">–</div><div class="pie" id="r-agentes-pie"></div></div>
+    <div class="dato"><div class="eti">Visitas de la última semana</div><div class="valor num" id="r-visitas">–</div><div class="pie" id="r-visitas-pie"></div></div>
+    <div class="dato" id="d-avisos"><div class="eti">Avisos urgentes del Vigilante</div><div class="valor num" id="r-avisos">–</div><div class="pie" id="r-avisos-pie"></div></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Vídeos</h2><span class="expl">Los hace el agente, uno al día. Con tu «Vale» salen en todas las redes, uno al día y por orden. <span id="hora-salida"></span></span></header>
+    <div class="led"></div>
+    <div class="barra-comandas" id="lista-videos"></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Comentarios</h2><span class="expl" id="comentarios-expl">Lo que escribe la gente en los vídeos y qué le contestaría el camarero. Nada sale sin tu «Vale».</span></header>
+    <div class="led"></div>
+    <div class="barra-comandas" id="lista-comentarios"></div>
+    <h3 class="redes-sub">Una duda para el camarero</h3>
+    <p class="redes-nota">Escribe una pregunta que hayas visto en cualquier red, sin el nombre de nadie. El próximo vídeo, menos lunes, miércoles y viernes, la contesta si hay una página de la web que sirva.</p>
+    <form class="duda" id="form-duda"><input id="inp-duda" type="text" maxlength="160" autocomplete="off" aria-label="Pregunta del público" placeholder="¿Cómo paso un audio a texto?"><button class="btn si" id="btn-duda">Que la conteste</button></form>
+    <ul class="historial" id="lista-dudas"></ul>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Las redes</h2><span class="expl" id="redes-expl">Cómo van los vídeos publicados.</span></header>
+    <div class="led"></div>
+    <div id="panel-redes"></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Comandas pendientes</h2><span class="expl">Cada comanda es una mejora que te propone el Analista. Lee el porqué y decide tú.</span></header>
+    <div class="led"></div>
+    <div class="barra-comandas" id="lista-comandas"></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Platos nuevos para «Por temática»</h2><span class="expl">Herramientas que Claude ha revisado a mano. Solo entran en la web las que tengan tu «Vale».</span></header>
+    <div class="led"></div>
+    <div class="barra-comandas" id="lista-tematicas"></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Los cocineros</h2><span class="expl">Tus <span id="cuantos-cocineros">agentes</span> trabajan solos, cada uno a su hora. Aquí solo ves qué han hecho.</span></header>
+    <div class="led"></div>
+    <div class="cocineros" id="lista-cocineros"></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>El comedor</h2><span class="expl" id="comedor-expl">Quién entra en la web, de dónde viene y qué mira.</span></header>
+    <div class="led"></div>
+    <div class="comedor">
+      <div class="caja"><h3>Visitas por día</h3><div class="barras" id="barras"></div></div>
+      <div class="caja"><h3>De dónde vienen</h3><ul class="lista" id="origen"></ul></div>
+      <div class="caja"><h3>Las páginas más vistas</h3><ul class="lista" id="paginas"></ul></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>La hoja del mes</h2><span class="expl">El mes anterior completo, tal como lo escribe el Analista en su primera pasada del mes a partir del día 4.</span></header>
+    <div class="led"></div>
+    <div id="hoja-mes"></div>
+  </section>
+
+  <section class="seccion">
+    <header><h2>El chivato</h2><span class="expl" id="chivato-expl">Avisos del Vigilante y de los agentes.</span></header>
+    <div class="led"></div>
+    <ul class="avisos" id="lista-avisos"></ul>
+  </section>
+
+  <section class="seccion">
+    <header><h2>Lo que has decidido</h2><span class="expl">Tus decisiones y el freno, de lo más nuevo a lo más antiguo.</span></header>
+    <div class="led"></div>
+    <ul class="historial" id="historial"></ul>
+  </section>
+</main>
+
+<footer class="pie-cocina">La cocina de TokenTapas · <a href="https://github.com/Shicodiez/tokentapas/actions" target="_blank" rel="noopener">Ver los agentes en GitHub Actions ↗</a></footer>
+
+<dialog id="dlg-llave" aria-labelledby="dlg-titulo">
+  <h2 id="dlg-titulo">La llave de GitHub</h2>
+  <p style="font-size:.93rem;margin-top:0">Sin llave, el panel solo enseña los datos. Con llave, también funcionan el freno y los botones «Vale / No». La llave se guarda <strong>solo en este navegador de tu ordenador</strong>; no se sube a ningún sitio.</p>
+  <ol>
+    <li>Entra en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → crear token (fine-grained)</a>.</li>
+    <li>Nombre: <code>cocina-tokentapas</code>. Caducidad: la que quieras (por ejemplo, 1 año).</li>
+    <li>«Repository access» → «Only select repositories» → <code>tokentapas</code>.</li>
+    <li>«Permissions» → «Contents» → <strong>Read and write</strong>. Nada más.</li>
+    <li>Crea el token, cópialo y pégalo aquí abajo.</li>
+  </ol>
+  <label for="inp-llave">Token</label>
+  <input id="inp-llave" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+  <p class="msg-llave" id="msg-llave" role="status"></p>
+  <div class="fila">
+    <button class="btn peq" id="llave-borrar">Quitar la llave</button>
+    <button class="btn peq" id="llave-cerrar">Cerrar</button>
+    <button class="btn peq si" id="llave-guardar">Guardar y probar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ===== Ajustes ===== */
+const REPO = "Shicodiez/tokentapas";
+const RAMA = "main";
+const API = "https://api.github.com/repos/" + REPO + "/contents/";
+const CLAVE_LLAVE = "cocina-tokentapas-llave";
+
+/* Los agentes, en el orden en que trabajan. Si se añade uno, va aquí: el recuento sale solo de esta lista. */
+const AGENTES = [
+  {id:"explorador", nombre:"Explorador", que:"Recoge los rankings públicos y las novedades oficiales de las 10 IAs. Solo utilidades."},
+  {id:"verificador", nombre:"Verificador", que:"Comprueba los rankings, las licencias y los modelos; solo pasa a la web lo confirmado."},
+  {id:"archivista", nombre:"Archivista", que:"Guarda el historial de posiciones y notas de cada tarea cuando algo cambia."},
+  {id:"redactor", nombre:"Redactor", que:"Escribe las novedades y la tapa del día. Solo utilidades."},
+  {id:"revisor", nombre:"Revisor", que:"Lee las novedades antes de publicarlas y rechaza las que fallan."},
+  {id:"publicador", nombre:"Publicador", que:"Publica las novedades aprobadas (máximo 3 al día) y la tapa del día."},
+  {id:"guionista", nombre:"Guionista", que:"Escribe una guía a fondo cada semana a partir del dossier de la casa y la ayuda oficial, y solo la publica si pasa todos los controles."},
+  {id:"traductor", nombre:"Traductor", que:"Pone en los otros idiomas todo lo que se publica en la web."},
+  {id:"revisor-idiomas", nombre:"Revisor de idiomas", que:"Lee todo lo traducido; lo que no pasa su revisión no se le enseña a Google."},
+  {id:"vigilante", nombre:"Vigilante", que:"Revisa a todos los agentes y avisa si algo falla."},
+  {id:"despensero", nombre:"Despensero", que:"Rellena y mantiene «Por temática»: busca herramientas nuevas, comprueba su web oficial y deja la propuesta al Revisor."},
+  {id:"analista", nombre:"Analista", que:"Cada lunes mira las visitas y el SEO, y te propone mejoras. No cambia nada solo."},
+  {id:"videos", nombre:"Vídeos", que:"Hace cada día un vídeo del camarero y lo deja esperando tu «Vale»."},
+  {id:"redes", nombre:"Redes", que:"Publica en todas las redes los vídeos con tu «Vale», uno al día."},
+  {id:"medidor", nombre:"Medidor", que:"Lee las visitas, los «me gusta» y los comentarios de cada vídeo publicado."},
+  {id:"comentarios", nombre:"Comentarios", que:"Prepara respuestas para los comentarios y contesta solo las que tienen tu «Vale». No usa IA."}
+];
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nombreDe = id => (AGENTES.find(a => a.id === id) || {}).nombre || (id === "sistema" ? "Sistema" : id || "");
+function fmt(iso){
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d)) return esc(iso);
+  return d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}) + " · " + d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+}
+function fmtDia(fecha){
+  const d = new Date(fecha + "T12:00");
+  return isNaN(d) ? esc(fecha) : d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric"});
+}
+/* Hora de Madrid sin zona, igual que la escriben los agentes */
+function ahoraMadrid(){
+  const p = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+  return p.replace(" ","T");
+}
+let toastT;
+function aviso(t){ const el=$("#toast"); el.textContent=t; el.classList.add("visible"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("visible"),3200); }
+function hash(t){ let h=5381; for (const c of String(t)) h=((h<<5)+h+c.charCodeAt(0))>>>0; return h.toString(36); }
+function b64(texto){ const bytes=new TextEncoder().encode(texto); let s=""; bytes.forEach(b=>s+=String.fromCharCode(b)); return btoa(s); }
+function deB64(b){ const s=atob(b.replace(/\n/g,"")); return new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))); }
+
+/* ===== Llave (solo en este navegador) ===== */
+function leerLlave(){ try { return localStorage.getItem(CLAVE_LLAVE) || ""; } catch { return ""; } }
+function guardarLlave(v){ try { v ? localStorage.setItem(CLAVE_LLAVE, v) : localStorage.removeItem(CLAVE_LLAVE); return true; } catch { return false; } }
+let llave = leerLlave();
+let llaveValida = false;
+
+function cabeceras(extra){
+  const h = {"Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", ...extra};
+  if (llave) h.Authorization = "Bearer " + llave;
+  return h;
+}
+
+/* Lee un archivo del repositorio. Devuelve {existe, texto, sha}. */
+async function leerArchivo(ruta, rama = RAMA){
+  const r = await fetch(API + ruta + "?ref=" + rama + "&t=" + Date.now(), {headers:cabeceras(), cache:"no-store"});
+  if (r.status === 404) return {existe:false, texto:null, sha:null};
+  if (!r.ok){
+    if (!llave && (r.status === 403 || r.status === 429)){
+      /* Sin llave GitHub deja 60 lecturas por hora: probamos la copia pública */
+      const c = await fetch("https://raw.githubusercontent.com/" + REPO + "/" + rama + "/" + ruta + "?t=" + Date.now(), {cache:"no-store"});
+      if (c.status === 404) return {existe:false, texto:null, sha:null};
+      if (c.ok) return {existe:true, texto:await c.text(), sha:null};
+    }
+    const e = new Error("GitHub ha respondido " + r.status + " al leer " + ruta);
+    e.status = r.status; throw e;
+  }
+  const j = await r.json();
+  const texto = j.content ? deB64(j.content) : (j.download_url ? await (await fetch(j.download_url,{cache:"no-store"})).text() : "");
+  return {existe:true, texto, sha:j.sha};
+}
+async function leerJson(ruta, porDefecto, rama){
+  const a = await leerArchivo(ruta, rama);
+  if (!a.existe) return {datos:porDefecto, sha:null, existe:false};
+  try { return {datos:JSON.parse(a.texto), sha:a.sha, existe:true}; }
+  catch { throw new Error("El archivo " + ruta + " no se puede leer (JSON roto)."); }
+}
+
+/* Escribe un archivo. Si alguien lo ha cambiado a la vez (un agente), lo vuelve a intentar una vez. */
+async function escribirArchivo(ruta, crear, mensaje, intento=0){
+  if (!llave) throw new Error("Hace falta la llave de GitHub.");
+  const actual = await leerArchivo(ruta);
+  const texto = await crear(actual.existe ? actual.texto : null);
+  const cuerpo = {message:mensaje, content:b64(texto), branch:RAMA};
+  if (actual.sha) cuerpo.sha = actual.sha;
+  const r = await fetch(API + ruta, {method:"PUT", headers:cabeceras({"Content-Type":"application/json"}), body:JSON.stringify(cuerpo)});
+  if ((r.status === 409 || r.status === 422) && intento === 0) return escribirArchivo(ruta, crear, mensaje, 1);
+  if (!r.ok) throw new Error("GitHub no ha dejado guardar (" + r.status + ").");
+}
+async function borrarArchivo(ruta, mensaje){
+  if (!llave) throw new Error("Hace falta la llave de GitHub.");
+  const actual = await leerArchivo(ruta);
+  if (!actual.existe) return;
+  const r = await fetch(API + ruta, {method:"DELETE", headers:cabeceras({"Content-Type":"application/json"}), body:JSON.stringify({message:mensaje, sha:actual.sha, branch:RAMA})});
+  if (!r.ok) throw new Error("GitHub no ha dejado borrar (" + r.status + ").");
+}
+
+/* Apunta una decisión o una orden en control/decisiones.json */
+async function apuntar(entrada, mensaje){
+  await escribirArchivo("control/decisiones.json", texto => {
+    let lista = [];
+    try { const v = JSON.parse(texto || "[]"); if (Array.isArray(v)) lista = v; } catch {}
+    lista.push(...(Array.isArray(entrada) ? entrada : [entrada]));
+    return JSON.stringify(lista.slice(-300), null, 2) + "\n";
+  }, mensaje);
+}
+
+/* ===== Comentarios: van cifrados, porque el repositorio es público =====
+   Este navegador tiene su propia llave para abrirlos. La parte secreta se queda aquí y no se puede sacar; a GitHub solo va la pública. */
+const ALG = {name:"RSA-OAEP", modulusLength:2048, publicExponent:new Uint8Array([1,0,1]), hash:"SHA-256"};
+function almacen(modo, hacer){
+  return new Promise((bien, mal) => {
+    const a = indexedDB.open("cocina-tokentapas", 1);
+    a.onupgradeneeded = () => a.result.createObjectStore("llaves");
+    a.onerror = () => mal(a.error);
+    a.onsuccess = () => { const t = a.result.transaction("llaves", modo), p = hacer(t.objectStore("llaves")); t.oncomplete = () => { a.result.close(); bien(p.result); }; t.onerror = () => { a.result.close(); mal(t.error); }; };
+  });
+}
+let sobreLlave = null;
+async function llaveSobre(){
+  if (sobreLlave) return sobreLlave;
+  sobreLlave = await almacen("readonly", s => s.get("sobre")) || null;
+  if (!sobreLlave){
+    const par = await crypto.subtle.generateKey(ALG, false, ["encrypt","decrypt"]);
+    const nueva = {id:[...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(16).padStart(2,"0")).join(""), secreta:par.privateKey, publica:await crypto.subtle.exportKey("jwk", par.publicKey)};
+    await almacen("readwrite", s => s.put(nueva, "sobre")); sobreLlave = nueva;
+  }
+  return sobreLlave;
+}
+const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function abrirComentarios(){
+  datos.comentarios = []; datos.sobreAviso = "";
+  if (!datos.confComentarios || datos.confComentarios.activo !== true || !llave) return;
+  try {
+    const mia = await llaveSobre(), lista = (await leerJson("control/llaves-cocina.json", [])).datos;
+    if (!lista.some(l => l.id === mia.id)){
+      if (llaveValida) await escribirArchivo("control/llaves-cocina.json", texto => { let l = []; try { l = JSON.parse(texto || "[]"); } catch {} return JSON.stringify([...l.filter(x => x.id !== mia.id), {id:mia.id, fecha:ahoraMadrid(), clave:mia.publica}].slice(-4), null, 1) + "\n"; }, "[CF-Pages-Skip] Cocina: llave de este navegador para los comentarios");
+      datos.sobreAviso = "Este navegador acaba de presentarse. Los comentarios salen aquí en unos minutos."; return;
+    }
+    const s = (await leerJson("comentarios.json", null, "comentarios")).datos; if (!s) return;
+    if (!s.para || !s.para[mia.id]){ datos.sobreAviso = "Los comentarios llegan a este navegador en la próxima pasada, en dos horas como mucho."; return; }
+    const aes = await crypto.subtle.importKey("raw", await crypto.subtle.decrypt({name:"RSA-OAEP"}, mia.secreta, bytes(s.para[mia.id])), "AES-GCM", false, ["decrypt"]);
+    const l = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:bytes(s.iv)}, aes, bytes(s.datos))));
+    datos.comentarios = Array.isArray(l) ? l : [];
+  } catch (e){ datos.sobreAviso = "No se han podido abrir los comentarios en este navegador (" + (e.message || e.name) + ")."; }
+}
+
+/* ===== Estado ===== */
+const datos = {regTextos:{}, control:[], vigilante:null, analista:null, mensual:null, decisiones:[], parado:false, leido:null, paraSergio:null, videos:[], fichas:[], salidos:[], redes:[], ordenRedes:null, regVideos:null, medidas:null, horario:null, comentarios:[], regComentarios:null, confComentarios:null, sobreAviso:""};
+let confirmando = false;
+let ocupado = false;
+
+async function cargar(){
+  $("#estado-datos").className = "estado-datos";
+  $("#estado-datos").textContent = "Leyendo los datos de GitHub…";
+  try {
+    const [control, vigilante, analista, mensual, decisiones, parada, paraSergio, videos, fichas, salidos, redes, medidas, horario, confCom, regCom, regTextos] = await Promise.all([
+      leerJson("control/agentes.json", []),
+      leerJson("control/vigilante.json", null),
+      leerJson("control/analista.json", null),
+      leerJson("control/mensual.json", null),
+      leerJson("control/decisiones.json", []),
+      leerArchivo("agentes/PARADA"),
+      leerJson("control/tematicas-para-sergio.json", null),
+      leerJson("agentes/redes/videos.json", []),
+      leerJson("agentes/registro/videos.json", {}),
+      leerJson("agentes/registro/redes.json", {}),
+      leerJson("agentes/redes/activas.json", []),
+      leerJson("control/redes.json", null),
+      leerJson("agentes/redes/horario.json", null),
+      leerJson("agentes/redes/comentarios.json", null),
+      leerJson("agentes/registro/comentarios.json", null),
+      leerJson("agentes/registro/textos.json", {})
+    ]);
+    const lista = x => Array.isArray(x) ? x : [];
+    datos.videos = lista(videos.datos); datos.fichas = lista(fichas.datos && fichas.datos.hechos);
+    datos.salidos = lista(salidos.datos && salidos.datos.publicados); datos.ordenRedes = salidos.datos || null; datos.regVideos = fichas.datos || null; datos.redes = lista(redes.datos);
+    datos.confComentarios = confCom.datos; datos.regComentarios = regCom.datos; datos.regTextos = regTextos.datos || {};
+    await abrirComentarios();
+    datos.medidas = medidas.datos; datos.horario = horario.datos;
+    datos.paraSergio = paraSergio.datos;
+    datos.control = Array.isArray(control.datos) ? control.datos : [];
+    datos.vigilante = vigilante.datos;
+    datos.analista = analista.datos;
+    datos.mensual = mensual.datos;
+    datos.decisiones = Array.isArray(decisiones.datos) ? decisiones.datos : [];
+    datos.parado = parada.existe;
+    datos.leido = new Date();
+    $("#estado-datos").textContent = "Datos de GitHub leídos a las " + datos.leido.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}) + (llave ? (llaveValida ? " · Llave puesta: los botones funcionan." : " · Llave puesta.") : " · Sin llave: puedes mirarlo todo, pero los botones no funcionan (pulsa «🔑 Llave»).");
+  } catch (e){
+    $("#estado-datos").className = "estado-datos error";
+    $("#estado-datos").textContent = (e.status === 401 ? "La llave no vale o ha caducado. Cámbiala en «🔑 Llave». " : "No se han podido leer los datos: ") + e.message;
+  }
+  pintarTodo();
+}
+
+/* ===== Pintar ===== */
+function propuestas(){
+  const a = datos.analista;
+  if (!a || !Array.isArray(a.propuestas)) return [];
+  return a.propuestas.map(p => {
+    const id = "analista-" + (a.fecha || "") + "-" + hash(p.titulo || "");
+    const dec = [...datos.decisiones].reverse().find(d => d.tipo === "propuesta" && d.id === id);
+    return {...p, id, fecha:a.fecha, decision:dec ? dec.decision : null};
+  });
+}
+
+const TEMAS = {imagen:"Imagen", video:"Vídeo", musica:"Música", voz:"Voz y audio", programacion:"Programación", presentaciones:"Presentaciones y documentos", busqueda:"Búsqueda e investigación", otras:"Para una cosa concreta"};
+function dominioDe(url){ try { return new URL(String(url).trim()).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } }
+function decisionTematica(dom){
+  const d = [...datos.decisiones].reverse().find(x => x && x.tipo === "tematica" && String(x.dominio||"").toLowerCase().replace(/^www\./,"") === dom);
+  if (!d) return null;
+  const o = String(d.orden ?? d.decision ?? "").toLowerCase();
+  return (o === "vale" || o === "si" || o === "sí") ? "vale" : (o === "no" ? "no" : null);
+}
+function tematicas(){
+  const a = datos.paraSergio;
+  if (!a || !Array.isArray(a.herramientas)) return [];
+  return a.herramientas.filter(h => h && typeof h === "object").map(h => {
+    const dominio = dominioDe(h.url);
+    return {...h, dominio, decision: dominio ? decisionTematica(dominio) : null};
+  }).filter(h => h.dominio);
+}
+
+/* Vídeos: "mirar" (sin decidir), "cola" (con Vale, sin salir), "medias", "fuera" (ya publicado) o "no" */
+const NOMBRE_RED = {bluesky:"Bluesky", youtube:"YouTube", instagram:"Instagram", threads:"Threads", pinterest:"Pinterest", tiktok:"TikTok"};
+const FRASES_VIDEO = [["gancho","Cliente"],["pulla","Camarero"],["repregunta","Cliente"],["solucion","Camarero"],["reaccion","Otro cliente"],["remate","Camarero"]];
+function listaVideos(){
+  const dichas = {};
+  datos.decisiones.forEach((d, i) => { if (d && d.tipo === "video" && d.id) dichas[d.id] = d.orden === "esperar" ? null : {...d, puesto:i}; });
+  return datos.videos.filter(v => v && v.id).map(v => {
+    const d = dichas[v.id] || null, salidas = datos.salidos.filter(p => p.video === v.id);
+    const faltan = datos.redes.filter(n => (Array.isArray(v.redes) ? v.redes : datos.redes).includes(n) && !salidas.some(p => p.red === n));
+    const estado = salidas.length ? (faltan.length ? "medias" : "fuera") : d && d.orden === "vale" ? "cola" : d && d.orden === "no" ? "no" : "mirar";
+    return {...v, estado, salidas, faltan, puesto:d ? d.puesto : 0, mensaje:d && d.mensaje || "", ficha:datos.fichas.find(f => f.id === v.id) || {}};
+  });
+}
+function enlaceBueno(u){ return /^https:\/\//.test(String(u)) ? u : "#"; }
+
+/* Los tres de las redes no están en control/agentes.json: su ficha sale de sus propios registros. */
+const DIA = 86400000;
+function diasDesde(iso){ const t = Date.parse(String(iso || "").slice(0, 16) + "Z"), a = Date.parse(ahoraMadrid().slice(0, 16) + "Z"); return isNaN(t) ? Infinity : (a - t) / DIA; }
+function filaVideos(){
+  const r = datos.regVideos; if (!r || !r.fecha) return null;
+  const n = listaVideos().filter(v => v.estado === "mirar" || v.estado === "cola").length;
+  const dormido = r.estado === "ok" && n < 10 && diasDesde(r.fecha) > 2;
+  const h = [...datos.fichas].pop();
+  return {estado:r.estado === "ok" ? (dormido ? "Sin noticias" : "ok") : "fallo", ultima:r.fecha,
+    resumen:r.estado === "ok" ? (h ? "Último vídeo: «" + h.truco + "»." : "") + (dormido ? " Lleva más de 2 días sin hacer ninguno: puede que no queden trucos nuevos." : "") : r.resumen,
+    cuando:n >= 10 ? "cuando mires alguno de los 10 que esperan" : "mañana, al acabar la Cadena (hacia las 06:30)"};
+}
+function filaRedes(){
+  const r = datos.ordenRedes; if (!r || !r.fecha) return null;
+  const u = [...datos.salidos].sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))).pop();
+  const mal = r.estado === "error", v = u && datos.videos.find(x => x.id === u.video);
+  const ahora = ahoraMadrid(), hoy = ahora.slice(0, 10), manana = new Date(Date.parse(hoy + "T00:00:00Z") + DIA).toISOString().slice(0, 10);
+  const enCola = listaVideos().some(x => x.estado === "cola"), yaHoy = datos.salidos.some(p => String(p.fecha).startsWith(hoy)), toca = horaDelDia(yaHoy ? manana : hoy);
+  return {estado:mal ? "fallo" : "ok", ultima:mal || !u ? r.fecha : u.fecha,
+    resumen:mal ? r.resumen : u ? "Último publicado: «" + (v ? v.truco : u.video) + "», en " + datos.salidos.filter(p => p.video === u.video).length + " redes." : "Todavía no ha publicado ninguno.",
+    cuando:!enCola || !toca ? "cuando haya un vídeo con tu «Vale»" : (yaHoy ? "mañana" : "hoy") + " a partir de las " + toca};
+}
+function filaMedidor(){
+  const m = datos.medidas; if (!m || !m.actualizado || !Array.isArray(m.redes)) return null;
+  const mal = m.redes.filter(r => r.fallo).map(r => NOMBRE_RED[r.red] || r.red), dormido = diasDesde(m.actualizado) > 1;
+  return {estado:mal.length ? "fallo" : dormido ? "Sin noticias" : "ok", ultima:m.actualizado,
+    resumen:mal.length ? "No ha podido leer: " + mal.join(", ") + "." : "Ha mirado " + m.redes.length + " redes." + (dormido ? " Lleva más de un día sin medir." : ""),
+    cuando:"cuatro veces al día"};
+}
+function filaComentarios(){
+  if (datos.confComentarios && datos.confComentarios.activo !== true) return {estado:"Apagado", ultima:null, resumen:"Está hecho, pero apagado hasta que apruebes el texto de Privacidad y pongas los permisos.", cuando:"cuando se encienda"};
+  const r = datos.regComentarios; if (!r || !r.fecha) return null;
+  return {estado:r.estado === "error" ? "fallo" : diasDesde(r.fecha) > 1 ? "Sin noticias" : "ok", ultima:r.fecha, resumen:r.resumen, cuando:"cada dos horas, de día"};
+}
+function filaDe(id){
+  if (id === "comentarios") return filaComentarios();
+  if (id === "videos") return filaVideos();
+  if (id === "redes") return filaRedes();
+  if (id === "medidor") return filaMedidor();
+  return datos.control.find(x => x && x.id === id) || null;
+}
+
+function pintarResumen(){
+  const vids = listaVideos(), mirar = vids.filter(v => v.estado === "mirar").length, enCola = vids.filter(v => v.estado === "cola").length;
+  $("#r-videos").textContent = mirar;
+  $("#d-videos").classList.toggle("urgente", mirar > 0);
+  $("#r-videos-pie").textContent = mirar >= 10 ? "Hay 10: el agente para hasta que mires alguno" : enCola ? enCola + " con Vale, en la cola" : "Ninguno en la cola";
+  const pend = propuestas().filter(p => !p.decision).length;
+  $("#r-pendientes").textContent = pend;
+  $("#d-pendientes").classList.toggle("urgente", pend > 0);
+
+  const filas = AGENTES.map(a => filaDe(a.id));
+  const bien = filas.filter(f => f && f.estado === "ok").length;
+  const fallos = filas.filter(f => f && f.estado === "fallo").length;
+  const sinCorrer = filas.filter(f => !f).length;
+  const mirar2 = filas.length - bien - fallos - sinCorrer;
+  $("#r-agentes").textContent = bien + " de " + AGENTES.length;
+  $("#d-agentes").classList.toggle("urgente", fallos > 0);
+  $("#r-agentes-pie").textContent = [fallos ? fallos + " con fallo" : "Ninguno con fallo", mirar2 ? mirar2 + " que mirar" : "", sinCorrer ? sinCorrer + " sin estrenar" : ""].filter(Boolean).join(" · ");
+
+  const v = datos.analista && datos.analista.visitas;
+  if (v && typeof v.total === "number"){
+    $("#r-visitas").textContent = v.total;
+    const dif = v.diferencia || 0;
+    $("#r-visitas-pie").textContent = dif === 0 ? "Igual que la semana anterior" : (dif > 0 ? dif + " más que la semana anterior" : (-dif) + " menos que la semana anterior");
+  } else {
+    $("#r-visitas").textContent = "–";
+    $("#r-visitas-pie").textContent = datos.analista && datos.analista.aviso ? datos.analista.aviso : "Llegarán el lunes con el Analista";
+  }
+
+  const vg = datos.vigilante;
+  const urg = vg && Array.isArray(vg.avisos) ? vg.avisos.filter(a => a.nivel === "urgente").length : 0;
+  $("#r-avisos").textContent = vg ? urg : "–";
+  $("#d-avisos").classList.toggle("urgente", urg > 0);
+  $("#r-avisos-pie").textContent = vg ? (vg.resumen || "") + (vg.actualizado ? " (" + fmt(vg.actualizado) + ")" : "") : "El Vigilante aún no ha trabajado";
+}
+
+function pintarComandas(){
+  const cont = $("#lista-comandas");
+  const lista = propuestas();
+  if (!lista.length){
+    const motivo = !datos.analista ? "El Analista todavía no ha trabajado. Lo hace cada lunes a las 10:00." : (datos.analista.aviso || "Esta semana el Analista no te propone nada.");
+    cont.innerHTML = '<div class="vacio">' + esc(motivo) + '</div>'; return;
+  }
+  const sinLlave = !llave;
+  cont.innerHTML = lista.map(p => `
+    <article class="comanda${p.decision?" decidida":""}" data-id="${esc(p.id)}">
+      <div class="cabeza"><span class="quien">Analista</span><span class="num">Semana del ${esc(p.fecha || "")}</span></div>
+      <h3>${esc(p.titulo)}</h3>
+      <div class="bloque"><b>Por qué</b>${esc(p.porque)}</div>
+      ${Array.isArray(p.datos_usados) && p.datos_usados.length ? `<div class="bloque"><b>En qué se apoya</b><ul>${p.datos_usados.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>` : ""}
+      ${p.decision ? `<div class="sello ${p.decision==="si"?"si":"no"}">${p.decision==="si"?"¡Marchando!":"Devuelta"}</div>` : `
+      <div class="acciones">
+        <button class="btn si" data-accion="si" ${sinLlave?"disabled":""}>✔ Vale, hazlo</button>
+        <button class="btn no" data-accion="no" ${sinLlave?"disabled":""}>✘ No</button>
+        <button class="btn peq" data-accion="nota" ${sinLlave?"disabled":""}>💬 Decirle algo</button>
+      </div>
+      <textarea class="comentario" aria-label="Mensaje sobre esta propuesta" placeholder="Ej.: Vale, pero solo en la ficha de Claude."></textarea>`}
+    </article>`).join("");
+}
+
+/* Las redes: lo que deja agentes/redes/medir.mjs en control/redes.json */
+function horaDelDia(fecha){
+  const h = datos.horario; if (!h || !Array.isArray(h.horas) || !h.horas.length) return null;
+  const n = Math.round((Date.parse(fecha + "T00:00:00Z") - Date.parse(h.desde + "T00:00:00Z")) / 86400000);
+  return isNaN(n) ? null : h.horas[((n % h.horas.length) + h.horas.length) % h.horas.length];
+}
+/* Cuánta gente llega a la web desde cada red (lo cuenta el Analista cada lunes, con las visitas de Cloudflare).
+   En Instagram y TikTok el enlace se escribe a mano y casi nunca se sabe de dónde viene: esa gente cuenta como «directo». */
+function webDesdeRedes(){
+  const a = datos.analista, l = a && Array.isArray(a.por_red) ? a.por_red : null;
+  if (!l) return `<h3 class="redes-sub">Gente que llega a la web desde las redes</h3><p class="redes-nota">Lo cuenta el Analista el lunes que viene por primera vez.</p>`;
+  const per = a.periodo ? " (del " + fmtDia(a.periodo.desde) + " al " + fmtDia(a.periodo.hasta) + ")" : "";
+  return `<h3 class="redes-sub">Gente que llega a la web desde las redes${esc(per)}</h3>
+    <p class="redes-nota">Solo se sabe en YouTube, Bluesky, Threads y Pinterest, donde el enlace se pulsa. En Instagram y TikTok se escribe a mano y casi nunca se sabe.</p>
+    ${l.length ? `<ul class="lista">${l.map(x => `<li><span>${esc(NOMBRE_RED[x.red] || x.red)}</span><strong class="num">${Number(x.visitas).toLocaleString("es-ES")}</strong></li>`).join("")}</ul>` : '<div class="vacio">Esa semana no llegó nadie desde las redes.</div>'}`;
+}
+function pintarRedes(){
+  const ahora = ahoraMadrid(), hoy = ahora.slice(0, 10), manana = new Date(Date.parse(hoy + "T00:00:00Z") + 86400000).toISOString().slice(0, 10);
+  const yaHoy = datos.salidos.some(p => String(p.fecha).startsWith(hoy)), toca = horaDelDia(hoy);
+  $("#hora-salida").textContent = !toca ? "" : yaHoy ? "Hoy ya ha salido uno; mañana toca a las " + horaDelDia(manana) + "." : ahora.slice(11) < toca ? "Hoy toca a las " + toca + "." : "Hoy tocaba a las " + toca + ": si das el Vale ahora, sale en unos minutos.";
+  const cont = $("#panel-redes"), m = datos.medidas;
+  if (!m || !Array.isArray(m.redes)){ cont.innerHTML = '<div class="vacio">Todavía no hay medidas de las redes.</div>'; return; }
+  const num = n => typeof n === "number" ? n.toLocaleString("es-ES") : "–";
+  $("#redes-expl").textContent = "Cómo van los vídeos publicados. Se mira cuatro veces al día; la última, " + fmt(m.actualizado) + ".";
+  const cajas = m.redes.map(r => {
+    const sinVistas = r.fallo ? "No se ha podido leer" : r.falta_permiso ? "Visitas: falta un permiso" : r.red === "bluesky" ? "Bluesky no cuenta las visitas" : "Visitas: aún sin datos";
+    const dif = r.seguidores_antes && typeof r.seguidores === "number" ? r.seguidores - r.seguidores_antes.cuantos : null;
+    return `<div class="caja"><h3>${esc(NOMBRE_RED[r.red] || r.red)}</h3>
+      ${typeof r.vistas === "number" ? `<div class="grande num">${num(r.vistas)}</div><div class="nota-caja">${r.vistas === 1 ? "visita" : "visitas"} en ${r.videos} ${r.videos === 1 ? "vídeo" : "vídeos"}</div>` : `<div class="grande sin">${sinVistas}</div>`}
+      <ul class="lista"><li><span>Me gusta</span><strong class="num">${num(r.gusta)}</strong></li><li><span>Comentarios</span><strong class="num">${num(r.comentarios)}</strong></li>
+      <li><span>Seguidores</span><strong class="num">${num(r.seguidores)}${dif === null ? "" : `<small>${dif >= 0 ? "+" : ""}${num(dif)} en 7 días</small>`}</strong></li></ul></div>`;
+  }).join("");
+  const todas = m.comparaciones || [], faltan = todas.filter(c => c.veredicto === "faltan").map(c => c.que.toLowerCase());
+  const espera = faltan.length ? `<div class="vacio">Aún no se puede saber por ${esc(faltan.join(", ").replace(/, ([^,]+)$/, " ni por $1"))}. Hacen falta al menos 8 vídeos con tres días de vida, 4 de cada clase.</div>` : "";
+  const comparadas = todas.filter(c => c.veredicto !== "faltan").map(c => `<div class="caja ${esc(c.veredicto)}"><h3>${esc(c.que)}</h3><p class="dicho">${esc(c.texto)}</p>
+      <ul class="lista">${c.grupos.slice(0, 6).map(g => `<li><span>${esc(g.nombre)}</span><strong class="num">${g.veces === null ? "" : `<b>${num(g.veces)}</b> · `}${g.videos} ${g.videos === 1 ? "vídeo" : "vídeos"}</strong></li>`).join("")}</ul></div>`).join("");
+  const orden = m.redes.map(r => r.red);
+  const celda = x => !x ? "–" : typeof x.vistas === "number" ? num(x.vistas) : typeof x.gusta === "number" ? num(x.gusta) + " ♥" : "–";
+  const filas = (m.videos || []).slice(0, 14).map(v => `<tr><td>${esc(v.titulo)}<small>${fmt(v.fecha)}</small></td>${orden.map(n => { const x = v.redes[n]; return `<td class="num">${x ? `<a href="${esc(enlaceBueno(x.enlace))}" target="_blank" rel="noopener noreferrer" title="Abrir en ${esc(NOMBRE_RED[n] || n)}">${celda(x)}</a>` : "–"}</td>`; }).join("")}<td class="num">${num(v.vistas)}</td><td class="num">${v.veces === null ? "–" : num(v.veces)}</td></tr>`).join("");
+  cont.innerHTML = `<div class="redes-cajas">${cajas}</div>
+    ${webDesdeRedes()}
+    <h3 class="redes-sub">¿Qué funciona mejor?</h3>
+    <p class="redes-nota">1 es lo normal en nuestras redes; 2, el doble. Cada vídeo se mira a los tres días de salir. Solo se da un ganador cuando no parece suerte.</p>
+    ${comparadas ? `<div class="compara">${comparadas}</div>` : ""}${espera}
+    <h3 class="redes-sub">Vídeo a vídeo</h3>
+    <p class="redes-nota">Visitas en cada red. Con ♥ son «me gusta», porque ahí no se saben las visitas.</p>
+    ${filas ? `<div class="tabla-redes"><table><thead><tr><th>Vídeo</th>${orden.map(n => `<th>${esc(NOMBRE_RED[n] || n)}</th>`).join("")}<th>Visitas</th><th>Frente a lo normal</th></tr></thead><tbody>${filas}</tbody></table></div>` : '<div class="vacio">Todavía no hay vídeos publicados.</div>'}`;
+}
+
+const CLASES = {pregunta:"Una pregunta", sinpagina:"Pregunta sin página en la web", voto:"Un voto", gracias:"Un cumplido", risa:"Se ríe", queja:"Una queja", otro:"Comentario", urgente:"Importante: puede estar pasándolo mal", insulto:"Un insulto: mejor no contestar", publicidad:"Parece publicidad: mejor no contestar"};
+const MAX_RESPUESTA = 290;
+let firmaComentarios = null;
+function porContestar(){
+  const dichos = new Set(datos.decisiones.filter(d => d && d.tipo === "comentario" && (d.orden === "vale" || d.orden === "no")).map(d => d.id));
+  return datos.comentarios.filter(c => c && c.id && !dichos.has(c.id));
+}
+function pintarComentarios(){
+  const cont = $("#lista-comentarios"), lista = porContestar(), apagado = !datos.confComentarios || datos.confComentarios.activo !== true;
+  const firma = JSON.stringify([!!llave, apagado, datos.sobreAviso, lista.map(c => [c.id, c.borrador])]);
+  if (firma !== firmaComentarios){   /* así no se borra lo que estés escribiendo */
+    firmaComentarios = firma; const dis = llave ? "" : "disabled";
+    cont.innerHTML = apagado ? '<div class="vacio">Apagado. El agente está listo y espera a que apruebes el texto de Privacidad.</div>'
+      : !llave ? '<div class="vacio">Pon la llave para ver los comentarios: van cifrados.</div>'
+      : !lista.length ? `<div class="vacio">${esc(datos.sobreAviso || "No hay comentarios por contestar.")}</div>`
+      : lista.map(c => `
+    <article class="comanda" data-com="${esc(c.id)}">
+      <div class="cabeza"><span class="quien">${esc(NOMBRE_RED[c.red] || c.red)} · ${esc(CLASES[c.clase] || "Comentario")}</span><span class="num">${fmt(c.fecha)}</span></div>
+      <div class="dicho-gente">${esc(c.texto) || "(solo una imagen o un emoji)"}</div>
+      <div class="bloque"><b>En el vídeo</b>${esc(c.titulo)} · <a href="${esc(enlaceBueno(c.enlace))}" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div>
+      <div class="bloque"><b>Qué le contesta el camarero</b></div>
+      <textarea class="comentario visible" maxlength="${MAX_RESPUESTA}" aria-label="Respuesta" placeholder="Escribe aquí la respuesta, o pulsa «No contestar».">${esc(c.borrador || "")}</textarea>
+      <div class="acciones varias"><button class="btn si" data-resp="vale" ${dis}>✔ Contestar esto</button><button class="btn no" data-resp="no" ${dis}>✘ No contestar</button>${c.texto.includes("?") ? `<button class="btn" data-resp="video">🎬 Pasarla a vídeo</button>` : ""}</div>
+    </article>`).join("");
+  }
+  const dudas = new Map(); datos.decisiones.forEach(d => { if (d && d.tipo === "pregunta" && d.id) dudas.set(d.id, d); });
+  const l = [...dudas.values()].filter(d => d.orden !== "quitar").slice(-8).reverse();
+  $("#btn-duda").disabled = !llave || ocupado;
+  $("#lista-dudas").innerHTML = l.map(d => { const hecha = datos.fichas.some(f => f.truco === "Preguntáis: " + d.pregunta);
+    return `<li><span class="hora num">${fmt(d.fecha)}</span><span>${esc(d.pregunta)} <strong>${hecha ? "Ya tiene vídeo" : "En espera"}</strong>${hecha ? "" : ` <button class="btn peq" data-quitar="${esc(d.id)}" ${llave ? "" : "disabled"}>Quitar</button>`}</span></li>`; }).join("");
+}
+
+let firmaVideos = null;
+/* ===== Cambiar los textos y el guion antes del Vale (idea de Sergio, 18 dic 2026) =====
+   Textos: se guardan como decisión {tipo:"textos"}; el agente de Redes los pone tal cual si pasan los filtros de siempre.
+   Guion: decisión {tipo:"rehacer"} y orden «rehacer» al agente de Vídeos, que lo rehace con ESE guion, sin Gemini. */
+const LARGO_FRASE = {gancho:[6,15], pulla:[3,11], repregunta:[2,8], solucion:[11,25], reaccion:[3,11], remate:[2,10]};
+const CAMPOS_RED = {bluesky:[["bluesky","Bluesky",300]], youtube:[["youtube.titulo","YouTube · título",100],["youtube.descripcion","YouTube · descripción",5000]], instagram:[["instagram","Instagram",2200]], threads:[["threads.texto","Threads",500]], tiktok:[["tiktok","TikTok",2200]], pinterest:[["pinterest.titulo","Pinterest · título",100],["pinterest.descripcion","Pinterest · descripción",800]]};
+const borradores = {};   /* lo que estás escribiendo, para no perderlo cuando La cocina se pone al día sola */
+function valorDe(o, campo){ return String(campo.split(".").reduce((x, k) => x && x[k], o) ?? ""); }
+function letras(t){ try { return [...new Intl.Segmenter("es", {granularity:"grapheme"}).segment(String(t))].length; } catch { return [...String(t)].length; } }
+function palabrasDe(t){ return String(t).trim().split(/\s+/).filter(Boolean).length; }
+function camposRedes(){ return datos.redes.flatMap(r => CAMPOS_RED[r] || []); }
+function problemasTexto(campo, texto, max){
+  const m = [], cuerpo = !/titulo$/.test(campo);
+  if (!texto.trim()) m.push("está vacío");
+  if (letras(texto) > max) m.push("pasa de " + max + " letras");
+  if (cuerpo && texto.trim() && !/hecho con ayuda de IA/i.test(texto)) m.push("falta «Vídeo hecho con ayuda de IA.»");
+  if (cuerpo && texto.trim() && !/tokentapas\.com/i.test(texto)) m.push("falta el enlace a tokentapas.com");
+  if (/[<>]/.test(texto)) m.push("quita los signos < y >");
+  if (/[$€£¥]|\d\s*(euros?|d[oó]lares?)(?![\p{L}])|(?<![\p{L}])(precios?|cuesta|cuestan|tarifas?|descuentos?)(?![\p{L}])/iu.test(texto)) m.push("no se pueden poner precios");
+  if (/^(instagram|tiktok)$/.test(campo.split(".")[0]) && (texto.match(/#[\p{L}\p{N}_]+/gu) || []).length > 5) m.push("más de 5 etiquetas #");
+  return m;
+}
+function problemasFrase(k, texto){
+  const n = palabrasDe(texto), [a, b] = LARGO_FRASE[k], m = [];
+  if (!n) m.push("está vacía"); else if (n < a || n > b) m.push("van de " + a + " a " + b + " palabras");
+  if (/[\d@#/\\()[\]{}<>]|https?:/.test(texto)) m.push("los números y los signos, con letras");
+  if (/[$€£¥]|(?<![\p{L}])(euros?|d[oó]lares|precios?|cartera)(?![\p{L}])/iu.test(texto)) m.push("nada de dinero");
+  return m;
+}
+function ultimaDecision(tipo, id){ return [...datos.decisiones].reverse().find(d => d && d.tipo === tipo && d.id === id) || null; }
+/* En qué punto está lo que has pedido: null (nada), {espera:true} o la respuesta del agente */
+function estadoTextos(id){ const d = ultimaDecision("textos", id); if (!d) return null; const r = (datos.regTextos || {})[id]; return r && r.pedido === d.fecha ? {...r, d} : {espera:true, d}; }
+function estadoRehacer(id){ const d = ultimaDecision("rehacer", id); if (!d) return null; const r = ((datos.regVideos || {}).rehechos || {})[id]; return r && r.pedido === d.fecha ? {...r, d} : {espera:true, d}; }
+function cajaEstado(e, que){
+  if (!e) return "";
+  if (e.espera) return que === "textos"
+    ? `<div class="estado-edicion">Textos guardados (${esc(fmt(e.d.fecha))}). Se ponen en un par de minutos, si pasan los filtros.</div>`
+    : `<div class="estado-edicion">🎬 Rehaciéndose con tu guion desde ${esc(fmt(e.d.fecha))}. Tarda unos 20-30 minutos; luego vuelve aquí para tu «Vale».</div>`;
+  if (e.estado === "ok") return que === "textos"
+    ? `<div class="estado-edicion bien">✔ Tus textos ya están puestos (${esc(fmt(e.fecha))}). Salen así en las redes.</div>`
+    : `<div class="estado-edicion bien">✔ Rehecho con tu guion (${esc(fmt(e.fecha))}${e.dur ? ", " + Math.round(e.dur) + " s" : ""}). Míralo y, si te gusta, dale el «Vale».</div>`;
+  return `<div class="estado-edicion mal">✘ ${que === "textos" ? "Tus textos no se han puesto: siguen los de antes." : "No se ha podido rehacer: el vídeo de antes sigue igual."} Qué falla:<ul>${(e.fallos || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>Cámbialo y vuelve a probar.</div>`;
+}
+function cajasDe(art, que){ return [...art.querySelectorAll(que === "textos" ? "[data-campo]" : "[data-frase]")]; }
+function cambiosTextos(art, v){
+  const c = {}, mal = [];
+  cajasDe(art, "textos").forEach(el => {
+    const campo = el.dataset.campo, max = +el.dataset.max, val = el.value.replace(/\r\n/g, "\n");
+    if (val.trim() === valorDe(v.textos, campo).trim()) return;
+    const [red, sub] = campo.split(".");
+    if (sub) c[red] = {...(c[red] || {}), [sub]:val}; else c[red] = val;
+    problemasTexto(campo, val, max).forEach(m => mal.push(el.dataset.nombre + ": " + m));
+  });
+  return {cambios:c, hay:Object.keys(c).length > 0, mal};
+}
+function cambiosGuion(art, v){
+  const g = v.ficha.guion || {}, f = {}, mal = []; let hay = false, total = 0;
+  cajasDe(art, "guion").forEach(el => {
+    const k = el.dataset.frase, val = el.value.replace(/\s+/g, " ").trim();
+    f[k] = val; total += palabrasDe(val);
+    if (val !== String(g[k] || "").trim()) hay = true;
+    problemasFrase(k, val).forEach(m => mal.push(el.dataset.nombre + ": " + m));
+  });
+  if (cajasDe(art, "guion").length && (total < 38 || total > 66)) mal.push("Entre las seis frases hay " + total + " palabras, y van de 38 a 62");
+  return {frases:f, hay, mal, total};
+}
+/* Pone al día contadores, colores y botones de una tarjeta mientras escribes */
+function revisarTarjeta(art){
+  const v = listaVideos().find(x => x.id === art.dataset.video); if (!v) return;
+  cajasDe(art, "textos").forEach(el => {
+    const p = problemasTexto(el.dataset.campo, el.value, +el.dataset.max);
+    el.closest(".editar").classList.toggle("cambiado", el.value.trim() !== valorDe(v.textos, el.dataset.campo).trim());
+    const c = el.closest(".editar").querySelector(".cuenta"); c.textContent = letras(el.value) + " de " + el.dataset.max + " letras" + (p.length ? " · " + p.join(" · ") : ""); c.classList.toggle("mal", p.length > 0);
+  });
+  cajasDe(art, "guion").forEach(el => {
+    const p = problemasFrase(el.dataset.frase, el.value), [a, b] = LARGO_FRASE[el.dataset.frase];
+    el.closest(".editar").classList.toggle("cambiado", el.value.replace(/\s+/g, " ").trim() !== String((v.ficha.guion || {})[el.dataset.frase] || "").trim());
+    const c = el.closest(".editar").querySelector(".cuenta"); c.textContent = palabrasDe(el.value) + " palabras (de " + a + " a " + b + ")" + (p.length ? " · " + p.join(" · ") : ""); c.classList.toggle("mal", p.length > 0);
+  });
+  const t = cambiosTextos(art, v), g = cambiosGuion(art, v), bt = art.querySelector('[data-vid="textos"]'), bg = art.querySelector('[data-vid="rehacer"]'), tot = art.querySelector(".total-guion");
+  if (bt) bt.disabled = !llave || ocupado || !t.hay || t.mal.length > 0;
+  if (bg) bg.disabled = !llave || ocupado || !g.hay || g.mal.length > 0 || !!(estadoRehacer(v.id) || {}).espera;
+  if (tot){ tot.textContent = "Entre las seis: " + g.total + " palabras (de 38 a 62)."; tot.classList.toggle("mal", g.total < 38 || g.total > 66); }
+}
+function guardarBorrador(el){ const art = el.closest(".comanda"); borradores[art.dataset.video + "|" + (el.dataset.campo ? "t|" + el.dataset.campo : "g|" + el.dataset.frase)] = el.value; }
+function olvidarBorradores(id, grupo){ Object.keys(borradores).forEach(k => { if (k.startsWith(id + "|" + grupo + "|")) delete borradores[k]; }); }
+function pintarEditores(v){
+  const g = v.ficha.guion || {}, et = estadoTextos(v.id), eg = estadoRehacer(v.id);
+  /* Cuando el agente ya ha contestado que sí, lo escrito ya está puesto: los borradores sobran */
+  if (et && et.estado === "ok") olvidarBorradores(v.id, "t");
+  if (eg && eg.estado === "ok") olvidarBorradores(v.id, "g");
+  const bor = (grupo, campo, de) => { const k = v.id + "|" + grupo + "|" + campo; return k in borradores ? borradores[k] : de; };
+  const enMarcha = eg && eg.espera, abrir = e => e && !e.espera && e.estado !== "ok" ? " open" : "";
+  const guion = FRASES_VIDEO.some(([k]) => g[k]) ? `<details${abrir(eg)}><summary>Lo que dicen (puedes cambiarlo)</summary>
+      ${FRASES_VIDEO.map(([k, q]) => `<div class="editar"><label for="f-${esc(v.id)}-${k}">${q}</label><textarea id="f-${esc(v.id)}-${k}" data-frase="${k}" data-nombre="${q}" ${enMarcha ? "disabled" : ""}>${esc(bor("g", k, g[k] || ""))}</textarea><div class="cuenta"></div></div>`).join("")}
+      ${g.cierre ? `<div class="fijo">Y al final el camarero dice siempre: «${esc(g.cierre)}»</div>` : ""}
+      <div class="cuenta total-guion"></div>
+      <div class="acciones"><button class="btn peq" data-vid="rehacer" disabled>🎬 Rehacer con este guion</button></div>
+      <div class="bloque">Se rehacen las voces y el dibujo con tus frases exactas, sin Gemini (no gasta el cupo del día). Si no pasa los controles, aquí te dice qué falla.</div>
+      ${cajaEstado(eg, "rehacer")}</details>` : "";
+  const textos = `<details${abrir(et)}><summary>Lo que se escribe en las redes (puedes cambiarlo)</summary>
+      ${camposRedes().map(([campo, nombre, max]) => `<div class="editar"><label for="t-${esc(v.id)}-${campo}">${nombre}</label>${/titulo$/.test(campo) ? `<input id="t-${esc(v.id)}-${campo}" data-campo="${campo}" data-max="${max}" data-nombre="${nombre}" value="${esc(bor("t", campo, valorDe(v.textos, campo)))}">` : `<textarea class="largo" id="t-${esc(v.id)}-${campo}" data-campo="${campo}" data-max="${max}" data-nombre="${nombre}">${esc(bor("t", campo, valorDe(v.textos, campo)))}</textarea>`}<div class="cuenta"></div></div>`).join("")}
+      <div class="acciones"><button class="btn peq" data-vid="textos" disabled>💾 Guardar los textos</button></div>
+      <div class="bloque">Salen tal cual, después de los filtros de siempre: sin precios, con «Vídeo hecho con ayuda de IA.» y con el enlace a tokentapas.com.</div>
+      ${cajaEstado(et, "textos")}</details>`;
+  return guion + textos;
+}
+
+function pintarVideos(){
+  const cont = $("#lista-videos"), todos = listaVideos();
+  const de = e => todos.filter(v => v.estado === e);
+  const cola = de("cola").sort((a, b) => a.puesto - b.puesto);
+  const lista = [...de("mirar"), ...de("medias"), ...cola, ...de("fuera").slice(-3).reverse(), ...de("no").slice(-2).reverse()];
+  /* Solo se vuelve a pintar si algo ha cambiado: así no se corta el vídeo que estés viendo */
+  const firma = JSON.stringify([!!llave, datos.redes, lista.map(v => [v.id, v.estado, v.archivo, v.salidas.length, cola.indexOf(v), v.estado === "mirar" ? [JSON.stringify(v.textos), estadoTextos(v.id), estadoRehacer(v.id), v.ficha.guion] : 0])]);
+  if (firma === firmaVideos) return;
+  cont.querySelectorAll("video").forEach(v => { URL.revokeObjectURL(v.src); });
+  firmaVideos = firma;
+  if (!lista.length){ cont.innerHTML = '<div class="vacio">Todavía no hay vídeos. El agente hace uno al día.</div>'; return; }
+  const sinLlave = !llave;
+  cont.innerHTML = lista.map(v => {
+    const g = v.ficha.guion || {}, t = v.textos || {}, puesto = cola.indexOf(v) + 1;
+    const pie = v.estado === "fuera" || v.estado === "medias"
+      ? `<div class="sello si">${v.estado === "fuera" ? "¡Publicado!" : "A medias"}</div><div class="bloque">${v.salidas.map(p => `<a href="${esc(enlaceBueno(p.enlace))}" target="_blank" rel="noopener noreferrer">${esc(NOMBRE_RED[p.red] || p.red)} ↗</a>`).join(" · ")}${v.faltan.length ? `<br>Falta: ${esc(v.faltan.map(n => NOMBRE_RED[n] || n).join(", "))}` : ""}</div>`
+      : v.estado === "cola" ? `<div class="sello si">¡Marchando!</div><div class="bloque">Puesto ${puesto} de la cola.</div><div class="acciones"><button class="btn peq" data-vid="esperar" ${sinLlave?"disabled":""}>Sacarlo de la cola</button></div>`
+      : v.estado === "no" ? `<div class="sello no">Devuelto</div>${v.mensaje ? `<div class="bloque">«${esc(v.mensaje)}»</div>` : ""}<div class="acciones"><button class="btn peq" data-vid="esperar" ${sinLlave?"disabled":""}>Me lo he pensado mejor</button></div>`
+      : estadoRehacer(v.id) && estadoRehacer(v.id).espera ? `<div class="bloque">El «Vale» y el «No» vuelven cuando esté rehecho.</div>`
+      : `<div class="acciones">
+          <button class="btn si" data-vid="vale" ${sinLlave?"disabled":""}>✔ Vale, publícalo</button>
+          <button class="btn no" data-vid="no" ${sinLlave?"disabled":""}>✘ No</button>
+        </div>
+        <textarea class="comentario" aria-label="Por qué no te gusta este vídeo" placeholder="¿Qué no te gusta? Ej.: el chiste final no se entiende. (Si quieres, déjalo vacío y pulsa otra vez «No».)"></textarea>`;
+    return `
+    <article class="comanda video${v.estado === "mirar" ? "" : " decidida"}" data-video="${esc(v.id)}">
+      <div class="cabeza"><span class="quien">${v.largo ? "Recopilatorio, solo para YouTube" : "El camarero"}</span><span class="num">${esc(v.ficha.fecha || "")}${v.ficha.dur ? " · " + Math.round(v.ficha.dur) + " s" : ""}</span></div>
+      <h3>${esc(v.truco || (t.youtube && t.youtube.titulo) || v.id)}</h3>
+      <button class="pantalla" data-vid="ver">▶ Ver el vídeo</button>
+      ${v.estado === "mirar" && !sinLlave ? pintarEditores(v) : `${FRASES_VIDEO.some(([k]) => g[k]) ? `<details><summary>Lo que dicen</summary>${FRASES_VIDEO.filter(([k]) => g[k]).map(([k, q]) => `<div class="bloque"><b>${q}</b>${esc(g[k])}</div>`).join("")}</details>` : ""}
+      <details><summary>Lo que se escribe en las redes</summary>
+        <div class="textored">${esc(t.instagram || t.youtube && t.youtube.descripcion || "")}</div>
+        <div class="bloque"><b>Título en YouTube</b>${esc(t.youtube && t.youtube.titulo || "")}</div>
+        ${v.largo ? "" : `<div class="bloque">En las demás redes va casi igual, adaptado a cada una.</div>`}</details>`}
+      ${pie}
+    </article>`;
+  }).join("");
+  cont.querySelectorAll(".comanda").forEach(revisarTarjeta);
+}
+
+function pintarTematicas(){
+  const cont = $("#lista-tematicas");
+  const lista = tematicas();
+  if (!lista.length){ cont.innerHTML = '<div class="vacio">No hay herramientas nuevas esperando. Claude las añade cuando revisa las propuestas del Despensero.</div>'; return; }
+  const ordenada = [...lista.filter(h => !h.decision), ...lista.filter(h => h.decision)];
+  const sinLlave = !llave;
+  cont.innerHTML = ordenada.map(h => `
+    <article class="comanda${h.decision?" decidida":""}" data-dominio="${esc(h.dominio)}">
+      <div class="cabeza"><span class="quien">Claude</span><span class="num">${esc(TEMAS[h.tema] || h.tema || "")}</span></div>
+      <h3>${esc(h.nombre)}</h3>
+      <div class="bloque"><b>Lo que pondrá en la web</b>${esc(h.frase)}</div>
+      ${h.nota_claude ? `<div class="bloque"><b>Lo que opina Claude</b>${esc(h.nota_claude)}</div>` : ""}
+      <div class="bloque"><b>Su web</b><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.dominio)} ↗</a></div>
+      ${h.decision ? `<div class="sello ${h.decision==="vale"?"si":"no"}">${h.decision==="vale"?"¡Al menú!":"Fuera"}</div>` : `
+      <div class="acciones">
+        <button class="btn si" data-tem="vale" ${sinLlave?"disabled":""}>✔ Vale, a la web</button>
+        <button class="btn no" data-tem="no" ${sinLlave?"disabled":""}>✘ No</button>
+      </div>`}
+    </article>`).join("");
+}
+
+function pintarCocineros(){
+  $("#cuantos-cocineros").textContent = AGENTES.length + " agentes";
+  $("#lista-cocineros").innerHTML = AGENTES.map(a => {
+    const f = filaDe(a.id);
+    let estado = "nuevo", textoEstado = "Sin estrenar";
+    if (datos.parado){ estado = "pausado"; textoEstado = "Parado"; }
+    else if (f && f.estado === "ok"){ estado = "ok"; textoEstado = "Bien"; }
+    else if (f && f.estado === "fallo"){ estado = "fallo"; textoEstado = "Ha fallado"; }
+    else if (f){ estado = "atencion"; textoEstado = f.estado === "ojo" ? "Que mirar" : f.estado; }
+    return `
+    <article class="cocinero">
+      <div class="fila"><h3>${esc(a.nombre)}</h3><span class="estado ${estado}">${esc(textoEstado)}</span></div>
+      <div class="que">${esc(a.que)}</div>
+      <div class="ultimo">${f ? esc(f.resumen || "") : "Todavía no ha hecho su primera pasada."}</div>
+      <div class="cuando num">Última vez: ${f ? fmt(f.ultima) : "nunca"}</div>
+      <div class="proxima num">${datos.parado ? "Parado con el freno de emergencia" : (f && f.cuando ? "Próxima vez: " + esc(f.cuando) : f && f.proxima ? "Próxima vez: " + (diasDesde(f.proxima) > 0 && diasDesde(f.proxima) < 1 ? "en la siguiente pasada, sobre las " + esc(String(f.proxima).slice(11, 16)) : fmt(f.proxima)) : a.id === "traductor" || a.id === "revisor-idiomas" ? "Próxima vez: en cada Cadena y cada vez que cambie la web" : (a.id === "analista" ? "Próxima vez: el lunes a las 10:00" : (a.id === "guionista" ? "Próxima vez: el miércoles tras el Publicador" : "Próxima vez: mañana tras el Explorador (06:10)")))}</div>
+    </article>`;
+  }).join("");
+}
+
+function pintarComedor(){
+  const a = datos.analista;
+  const v = a && a.visitas;
+  if (a && a.periodo) $("#comedor-expl").textContent = "Semana del " + a.periodo.desde + " al " + a.periodo.hasta + " (datos de Cloudflare, los trae el Analista cada lunes).";
+  if (!v || !Array.isArray(v.por_dia) || !v.por_dia.length){
+    const msg = '<p class="nota-caja">' + esc(a && a.aviso ? a.aviso : "Aún no hay datos. El Analista los trae el lunes.") + '</p>';
+    $("#barras").innerHTML = msg; $("#origen").innerHTML = ""; $("#paginas").innerHTML = ""; return;
+  }
+  const max = Math.max(...v.por_dia.map(x => x.visitas || 0), 1);
+  $("#barras").innerHTML = v.por_dia.map(x => `<div class="col"><div class="barra" style="height:${Math.round((x.visitas||0)/max*100)}%"><span class="num">${esc(x.visitas)}</span></div><div class="dia">${fmtDia(x.fecha)}</div></div>`).join("");
+  const ref = Array.isArray(a.referentes) ? a.referentes : [];
+  $("#origen").innerHTML = ref.length ? ref.map(r => `<li><span>${esc(r.origen || "Directas")}</span><strong class="num">${esc(r.visitas)}</strong></li>`).join("") : '<li><span class="nota-caja">Sin datos</span></li>';
+  const pag = Array.isArray(a.paginas) ? a.paginas : [];
+  $("#paginas").innerHTML = pag.length ? pag.map(p => `<li><span>${esc(p.ruta)}</span><strong class="num">${esc(p.visitas)}</strong></li>`).join("") : '<li><span class="nota-caja">Sin datos</span></li>';
+}
+
+function pintarMensual(){
+  const cont = $("#hoja-mes");
+  const doc = datos.mensual;
+  const meses = doc && Array.isArray(doc.meses) ? doc.meses : [];
+  if (!meses.length){
+    cont.innerHTML = '<div class="vacio">Todavía no hay hoja mensual. El Analista la escribe en su primera pasada de cada mes.</div>';
+    return;
+  }
+  const hoja = meses[meses.length - 1];
+  const v = hoja.visitas;
+  const sc = hoja.search_console || { estado: "sin-datos", por_idioma: null, paginas: null, busquedas: null };
+  const num = n => typeof n === "number" ? n.toLocaleString("es-ES") : "–";
+  const lista = (items, render, vacio) => Array.isArray(items) && items.length ? `<ul class="lista">${items.map(render).join("")}</ul>` : `<p class="nota-caja">${esc(vacio)}</p>`;
+  const visitasHtml = v
+    ? `<div class="bloque"><b>Visitas totales:</b> <strong class="num">${num(v.total)}</strong></div>
+       <p class="nota-caja">Mes anterior: ${num(v.anterior)} · ${v.diferencia === null || v.diferencia === undefined ? "sin comparación" : (v.diferencia >= 0 ? "+" : "") + num(v.diferencia) + (v.porcentaje === null || v.porcentaje === undefined ? "" : " (" + String(v.porcentaje).replace(".", ",") + " %)")}</p>`
+    : '<p class="nota-caja">Sin datos de visitas este mes.</p>';
+  const idiomas = sc.estado === "ok" && sc.por_idioma && typeof sc.por_idioma === "object"
+    ? lista(Object.entries(sc.por_idioma).filter(([, x]) => x && (x.clics || x.impresiones)), ([codigo, x]) => `<li><span>${esc(codigo === "es" ? "Español (sin carpeta)" : codigo)}</span><strong class="num">${num(x.clics)} clics · ${num(x.impresiones)} impr.</strong></li>`, "Sin clics ni impresiones")
+    : `<p class="nota-caja">Sin datos de Google (${esc(sc.estado || "sin-datos")}).</p>`;
+  const paginasGoogle = sc.estado === "ok"
+    ? lista(sc.paginas, p => `<li><span>${esc(p.ruta || p.url)}</span><strong class="num">${num(p.impresiones)} impr. · ${num(p.clics)} clics</strong></li>`, "Sin páginas con impresiones")
+    : '<p class="nota-caja">Sin datos de Google este mes.</p>';
+  const busquedasGoogle = sc.estado === "ok"
+    ? lista(sc.busquedas, b => `<li><span>${esc(b.consulta)}</span><strong class="num">${num(b.impresiones)} impr. · ${num(b.clics)} clics</strong></li>`, "Sin búsquedas con impresiones")
+    : '<p class="nota-caja">Sin datos de Google este mes.</p>';
+  const guiasHtml = lista(hoja.guias_publicadas, g => `<li><span>${esc(g.titulo || g.slug)}</span><strong class="num">${esc(g.publicado || "")}</strong></li>`, "No se publicó ninguna guía este mes.");
+  const ideasHtml = Array.isArray(hoja.ideas_guias)
+    ? lista(hoja.ideas_guias, i => `<li><span>${esc(i.busqueda)}</span><strong class="num">${num(i.impresiones)} impr. · ${num(i.clics)} clics</strong></li>`, "No hay ideas nuevas con los datos de Google.")
+    : '<p class="nota-caja">Sin datos de Google este mes.</p>';
+
+  cont.innerHTML = `
+    <div class="cab-mes"><strong>${esc(hoja.mes || "")}</strong><span class="nota-caja">${hoja.periodo ? `Del ${esc(hoja.periodo.desde)} al ${esc(hoja.periodo.hasta)}` : ""}${hoja.generado ? " · escrito el " + fmt(hoja.generado) : ""}</span></div>
+    <ul class="frases-mes">${(hoja.frases || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <div class="hoja-mensual">
+      <div class="caja"><h3>Visitas</h3>${visitasHtml}</div>
+      <div class="caja"><h3>Las 10 páginas más vistas</h3>${lista(hoja.paginas, p => `<li><span>${esc(p.ruta)}</span><strong class="num">${num(p.visitas)}</strong></li>`, "Sin datos de visitas")}</div>
+      <div class="caja"><h3>De dónde vienen</h3>${lista(hoja.origenes, o => `<li><span>${esc(o.origen || "Directas")}</span><strong class="num">${num(o.visitas)}</strong></li>`, "Sin datos de visitas")}</div>
+      <div class="caja"><h3>Google por idioma</h3>${idiomas}</div>
+      <div class="caja"><h3>Google: 10 páginas con más impresiones</h3>${paginasGoogle}</div>
+      <div class="caja"><h3>Google: 20 búsquedas con más impresiones</h3>${busquedasGoogle}</div>
+      <div class="caja"><h3>Guías publicadas</h3>${guiasHtml}</div>
+      <div class="caja"><h3>Ideas para guías</h3>${ideasHtml}</div>
+    </div>`;
+}
+
+function pintarAvisos(){
+  const lista = [];
+  const vg = datos.vigilante;
+  if (vg && Array.isArray(vg.avisos)){
+    vg.avisos.forEach(a => lista.push({fecha:vg.actualizado, nivel:a.nivel === "urgente" ? "urgente" : "info", texto:a.texto, quien:"Vigilante · " + nombreDe(a.agente)}));
+    $("#chivato-expl").textContent = "Última revisión del Vigilante: " + fmt(vg.actualizado) + ". " + (vg.resumen || "");
+  }
+  /* Avisos que dejan los propios agentes (cambios de nombre, claves…). Los del Vigilante ya salen arriba. */
+  datos.control.forEach(f => {
+    if (!f || f.id === "vigilante" || !Array.isArray(f.avisos)) return;
+    f.avisos.forEach(a => lista.push({fecha:a.fecha, nivel:a.nivel === "grave" ? "urgente" : (a.nivel === "ojo" ? "ojo" : "info"), texto:a.texto, quien:nombreDe(f.id) + (a.slug ? " · " + a.slug : ""), fuente:a.fuente}));
+  });
+  lista.sort((a,b) => (a.nivel === "urgente" ? 0 : 1) - (b.nivel === "urgente" ? 0 : 1) || String(b.fecha||"").localeCompare(String(a.fecha||"")));
+  $("#lista-avisos").innerHTML = lista.length ? lista.slice(0,40).map(a => `<li class="${a.nivel}"><span class="hora num">${fmt(a.fecha)}</span><span>${esc(a.texto)} <span class="quien">— ${esc(a.quien)}</span>${a.fuente && /^https:\/\//.test(a.fuente) ? ` <a href="${esc(a.fuente)}" target="_blank" rel="noopener noreferrer">fuente ↗</a>` : ""}</span></li>`).join("")
+    : '<li class="info"><span>Todo tranquilo. Sin avisos.</span></li>';
+}
+
+function pintarHistorial(){
+  const l = [...datos.decisiones].sort((a,b) => String(b.fecha||"").localeCompare(String(a.fecha||"")));
+  $("#historial").innerHTML = l.length ? l.slice(0,50).map(h => `<li><span class="hora num">${fmt(h.fecha)}</span><span>${esc(h.texto)}</span></li>`).join("")
+    : '<li><span class="nota-caja">Todavía no has decidido nada.</span></li>';
+}
+
+function pintarFreno(){
+  const f=$("#freno"), t=$("#freno-texto"), b=$("#freno-botones");
+  const dis = (!llave || ocupado) ? "disabled" : "";
+  f.classList.toggle("parado", datos.parado);
+  if (datos.parado){
+    t.innerHTML = "<strong>Todos los agentes están parados.</strong> No hacen nada hasta que los vuelvas a arrancar. La web sigue funcionando, pero no se actualiza.";
+    b.innerHTML = `<button class="btn arrancar" data-freno="arrancar" ${dis}>▶ Volver a arrancar</button>`;
+  } else if (confirmando){
+    t.innerHTML = "<strong>¿Seguro?</strong> Se pararán los " + AGENTES.length + " agentes desde su próxima pasada. La web seguirá funcionando, pero no se actualizará.";
+    b.innerHTML = `<button class="btn emergencia" data-freno="parar" ${dis}>Sí, parar todo</button> <button class="btn" data-freno="cancelar">Cancelar</button>`;
+  } else {
+    t.textContent = "Todos los agentes trabajan solos, cada uno a su hora. Si algo se tuerce, puedes pararlos a todos de golpe." + (llave ? "" : " (Para usar el freno hace falta la llave.)");
+    b.innerHTML = `<button class="btn emergencia" data-freno="pedir" ${dis}>■ Parar todo</button>`;
+  }
+}
+
+function pintarTodo(){ pintarFreno(); pintarResumen(); pintarVideos(); pintarComentarios(); pintarRedes(); pintarComandas(); pintarTematicas(); pintarCocineros(); pintarComedor(); pintarMensual(); pintarAvisos(); pintarHistorial(); pintarBotonLlave(); }
+
+/* ===== Acciones ===== */
+$("#lista-comandas").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-accion]"); if (!b || ocupado) return;
+  const art = b.closest(".comanda"); const p = propuestas().find(x => x.id === art.dataset.id); if (!p) return;
+  const nota = art.querySelector(".comentario");
+  if (b.dataset.accion === "nota"){ nota.classList.toggle("visible"); if (nota.classList.contains("visible")) nota.focus(); return; }
+  const mensaje = nota.value.trim().slice(0, 500);
+  const decision = b.dataset.accion;
+  ocupado = true; art.querySelectorAll("button").forEach(x => x.disabled = true);
+  try {
+    await apuntar({tipo:"propuesta", id:p.id, agente:"analista", titulo:p.titulo, decision, mensaje, fecha:ahoraMadrid(),
+      texto:(decision === "si" ? "Le dijiste «Vale» al Analista: " : "Le dijiste «No» al Analista: ") + p.titulo + (mensaje ? ". Tu mensaje: «" + mensaje + "»" : "")},
+      "Cocina: decisión sobre «" + p.titulo.slice(0,60) + "»");
+    aviso(decision === "si" ? "Apuntado: «Vale»." : "Apuntado: «No».");
+  } catch (err){ aviso("No se ha podido guardar: " + err.message); }
+  ocupado = false;
+  await cargar();
+});
+
+$("#lista-videos").addEventListener("input", e => {
+  const el = e.target.closest("[data-campo],[data-frase]"); if (!el) return;
+  guardarBorrador(el); revisarTarjeta(el.closest(".comanda"));
+});
+
+$("#lista-videos").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-vid]"); if (!b) return;
+  const art = b.closest(".comanda"); const v = listaVideos().find(x => x.id === art.dataset.video); if (!v) return;
+  const que = b.dataset.vid;
+  if (que === "ver"){
+    b.disabled = true; b.textContent = v.largo ? "Cargando… (unos 70 MB)" : "Cargando… (unos 20 MB)";
+    try {
+      if (!String(v.archivo).startsWith("https://raw.githubusercontent.com/" + REPO + "/")) throw new Error("el vídeo no está en tu repositorio");
+      const r = await fetch(v.archivo, {cache:"no-store"}); if (!r.ok) throw new Error("GitHub ha respondido " + r.status);
+      const el = document.createElement("video");
+      el.className = "pantalla"; el.controls = true; el.playsInline = true; el.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type:"video/mp4"}));
+      b.replaceWith(el); el.play().catch(() => {});
+    } catch (err){ b.disabled = false; b.textContent = "▶ Probar otra vez"; aviso("No se ha podido cargar el vídeo: " + err.message); }
+    return;
+  }
+  if (ocupado) return;
+  const titulo0 = v.truco || v.id;
+  if (que === "textos"){
+    const t = cambiosTextos(art, v);
+    if (!t.hay){ aviso("No has cambiado nada."); return; }
+    if (t.mal.length){ aviso("Antes arregla esto: " + t.mal[0]); return; }
+    ocupado = true; art.querySelectorAll("button").forEach(x => x.disabled = true);
+    try {
+      await apuntar({tipo:"textos", id:v.id, textos:t.cambios, fecha:ahoraMadrid(), texto:"Cambiaste los textos de las redes del vídeo «" + titulo0 + "» (" + Object.keys(t.cambios).map(n => NOMBRE_RED[n] || n).join(", ") + ")."},
+        "[CF-Pages-Skip] Cocina: textos nuevos del vídeo " + v.id.slice(0, 60));
+      aviso("Guardado. Se ponen en un par de minutos, si pasan los filtros.");
+    } catch (err){ aviso("No se ha podido guardar: " + err.message); }
+    ocupado = false; firmaVideos = null;
+    await cargar(); return;
+  }
+  if (que === "rehacer"){
+    const g = cambiosGuion(art, v);
+    if (!g.hay){ aviso("No has cambiado el guion."); return; }
+    if (g.mal.length){ aviso("Antes arregla esto: " + g.mal[0]); return; }
+    if (!b.dataset.seguro){ b.dataset.seguro = "1"; b.textContent = "¿Seguro? Tarda unos 20-30 minutos"; setTimeout(() => { if (b.isConnected && !b.disabled){ delete b.dataset.seguro; b.textContent = "🎬 Rehacer con este guion"; } }, 6000); return; }
+    ocupado = true; art.querySelectorAll("button").forEach(x => x.disabled = true);
+    const ahora = ahoraMadrid();
+    try {
+      await apuntar({tipo:"rehacer", id:v.id, frases:g.frases, fecha:ahora, texto:"Pediste rehacer el vídeo «" + titulo0 + "» con tu guion."},
+        "[CF-Pages-Skip] Cocina: rehacer el vídeo " + v.id.slice(0, 60) + " con el guion de Sergio");
+      /* La orden despierta al agente de Vídeos; el guion lo coge de control/decisiones.json */
+      await escribirArchivo("agentes/videos/orden.json", () => JSON.stringify({accion:"rehacer", video:v.id, fecha:ahora}, null, 1) + "\n", "[CF-Pages-Skip] Cocina: orden de rehacer un vídeo");
+      aviso("Pedido. En unos 20-30 minutos lo tienes aquí, rehecho.");
+    } catch (err){ aviso("No se ha podido pedir: " + err.message); }
+    ocupado = false; firmaVideos = null;
+    await cargar(); return;
+  }
+  const nota = art.querySelector(".comentario");
+  /* Si has cambiado el guion y no lo has rehecho, el Vale se lo llevaría el vídeo de antes */
+  if (que === "vale" && v.estado === "mirar" && cambiosGuion(art, v).hay){ aviso("Has cambiado el guion: pulsa «Rehacer con este guion» o deja las frases como estaban."); return; }
+  const tPend = que === "vale" && v.estado === "mirar" ? cambiosTextos(art, v) : {hay:false, mal:[]};
+  if (tPend.mal.length){ aviso("Los textos que has cambiado tienen un fallo: " + tPend.mal[0]); return; }
+  /* Dos toques: publicar en las redes no tiene vuelta atrás, y el «No» deja escribir por qué */
+
+  if (que === "vale" && !b.dataset.seguro){ b.dataset.seguro = "1"; b.textContent = Array.isArray(v.redes) ? "¿Seguro? Sale en " + v.redes.map(n => NOMBRE_RED[n] || n).join(", ") : "¿Seguro? Sale en " + datos.redes.length + " redes"; setTimeout(() => { if (b.isConnected && !b.disabled){ delete b.dataset.seguro; b.textContent = "✔ Vale, publícalo"; } }, 6000); return; }
+  if (que === "no" && !nota.classList.contains("visible")){ nota.classList.add("visible"); nota.focus(); b.textContent = "✘ No, devolver"; return; }
+  const mensaje = que === "no" ? nota.value.trim().slice(0, 300) : "";
+  const titulo = v.truco || v.id;
+  ocupado = true; art.querySelectorAll("button").forEach(x => x.disabled = true);
+  try {
+    /* Los textos cambiados y sin guardar van con el Vale, en la misma vez: así salen ya con ellos */
+    const fecha = ahoraMadrid();
+    await apuntar([...(tPend.hay ? [{tipo:"textos", id:v.id, textos:tPend.cambios, fecha, texto:"Cambiaste los textos de las redes del vídeo «" + titulo + "»."}] : []),
+      {tipo:"video", id:v.id, orden:que, mensaje, fecha,
+      texto:(que === "vale" ? "Diste el Vale al vídeo «" : que === "no" ? "Devolviste el vídeo «" : "Dejaste en espera el vídeo «") + titulo + "»." + (mensaje ? " Tu mensaje: «" + mensaje + "»" : "")}],
+      "[CF-Pages-Skip] Cocina: " + (que === "vale" ? "Vale" : que === "no" ? "No" : "En espera") + " al vídeo " + v.id.slice(0, 60));
+    aviso(que === "vale" ? "Apuntado: «Vale». Sale solo, uno al día y a su hora." : que === "no" ? "Apuntado: «No». El agente lo hará de otra manera." : "Vuelve a estar en espera.");
+  } catch (err){ aviso("No se ha podido guardar: " + err.message); firmaVideos = null; }
+  ocupado = false;
+  await cargar();
+});
+
+$("#lista-comentarios").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-resp]"); if (!b || ocupado) return;
+  const art = b.closest(".comanda"), c = porContestar().find(x => x.id === art.dataset.com); if (!c) return;
+  const que = b.dataset.resp, texto = art.querySelector("textarea").value.trim();
+  if (que === "video"){ const i = $("#inp-duda"); i.value = c.texto.replace(/@\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 160); i.scrollIntoView({block:"center"}); i.focus(); aviso("Quita lo que sea personal y pulsa «Que la conteste»."); return; }
+  if (que === "vale" && texto.length < 2){ aviso("Escribe antes la respuesta."); return; }
+  if (que === "vale" && /[<>]/.test(texto)){ aviso("Quita los signos < y >."); return; }
+  /* Dos toques: lo que sale a la red lo ve todo el mundo */
+  if (que === "vale" && !b.dataset.seguro){ b.dataset.seguro = "1"; b.textContent = "¿Seguro? Se publica"; setTimeout(() => { if (b.isConnected && !b.disabled){ delete b.dataset.seguro; b.textContent = "✔ Contestar esto"; } }, 6000); return; }
+  ocupado = true; art.querySelectorAll("button").forEach(x => x.disabled = true);
+  try {
+    /* Aquí nunca se apunta lo que ha dicho la persona, solo nuestra respuesta */
+    await apuntar({tipo:"comentario", id:c.id, orden:que, ...(que === "vale" ? {texto_respuesta:texto} : {}), fecha:ahoraMadrid(),
+      texto:que === "vale" ? "Contestaste un comentario en " + (NOMBRE_RED[c.red] || c.red) + ": «" + texto + "»" : "Dejaste un comentario de " + (NOMBRE_RED[c.red] || c.red) + " sin contestar."},
+      "[CF-Pages-Skip] Cocina: " + (que === "vale" ? "Vale" : "No") + " a un comentario");
+    aviso(que === "vale" ? "Apuntado. Sale en unos minutos." : "Apuntado: no se contesta.");
+  } catch (err){ aviso("No se ha podido guardar: " + err.message); firmaComentarios = null; }
+  ocupado = false;
+  await cargar();
+});
+
+async function apuntarDuda(entrada, mensaje, dicho){
+  if (ocupado) return false;
+  ocupado = true; let bien = false;
+  try { await apuntar(entrada, mensaje); aviso(dicho); bien = true; } catch (err){ aviso("No se ha podido guardar: " + err.message); }
+  ocupado = false;
+  await cargar();
+  return bien;
+}
+$("#form-duda").addEventListener("submit", async e => {
+  e.preventDefault();
+  const i = $("#inp-duda"), p = i.value.replace(/\s+/g, " ").trim();
+  if (p.length < 8){ aviso("Escribe la pregunta entera."); return; }
+  if (/@|https?:|www\.|\d{6,}/i.test(p)){ aviso("Quita nombres de usuario, enlaces, correos y teléfonos."); return; }
+  if (await apuntarDuda({tipo:"pregunta", id:"p-" + hash(p + ahoraMadrid()), pregunta:p, fecha:ahoraMadrid(), texto:"Le pasaste una duda al camarero: «" + p + "»"}, "[CF-Pages-Skip] Cocina: duda del público", "Apuntada para un próximo vídeo.")) i.value = "";
+});
+$("#lista-dudas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-quitar]"); if (!b) return;
+  const d = datos.decisiones.find(x => x && x.tipo === "pregunta" && x.id === b.dataset.quitar); if (!d) return;
+  apuntarDuda({tipo:"pregunta", id:d.id, orden:"quitar", pregunta:d.pregunta, fecha:ahoraMadrid(), texto:"Quitaste la duda: «" + d.pregunta + "»"}, "[CF-Pages-Skip] Cocina: quitar una duda", "Quitada.");
+});
+
+$("#lista-tematicas").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-tem]"); if (!b || ocupado) return;
+  const art = b.closest(".comanda"); const h = tematicas().find(x => x.dominio === art.dataset.dominio); if (!h) return;
+  const orden = b.dataset.tem === "vale" ? "vale" : "no";
+  const tema = TEMAS[h.tema] || h.tema || "";
+  ocupado = true; art.querySelectorAll("button").forEach(x => x.disabled = true);
+  try {
+    await apuntar({tipo:"tematica", orden, dominio:h.dominio, fecha:ahoraMadrid(),
+      texto:(orden === "vale" ? "Diste el Vale a " : "Dijiste No a ") + h.nombre + " (" + tema + ") para «Por temática»."},
+      "Cocina: " + (orden === "vale" ? "Vale" : "No") + " a " + String(h.nombre).slice(0,60) + " (Por temática)");
+    aviso(orden === "vale" ? "Apuntado: «Vale». Entrará en la próxima pasada del Despensero." : "Apuntado: «No».");
+  } catch (err){ aviso("No se ha podido guardar: " + err.message); }
+  ocupado = false;
+  await cargar();
+});
+
+$("#freno").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-freno]"); if (!b || ocupado) return;
+  const a = b.dataset.freno;
+  if (a === "pedir"){ confirmando = true; pintarFreno(); return; }
+  if (a === "cancelar"){ confirmando = false; pintarFreno(); return; }
+  ocupado = true; pintarFreno();
+  try {
+    if (a === "parar"){
+      await escribirArchivo("agentes/PARADA", () => "Freno de emergencia echado desde La cocina el " + ahoraMadrid() + ".\nMientras exista este archivo, ningún agente trabaja.\n", "Cocina: freno de emergencia (parar todo)");
+      await apuntar({tipo:"freno", orden:"parar_todo", fecha:ahoraMadrid(), texto:"Paraste a todos los agentes con el freno de emergencia."}, "Cocina: apuntar freno");
+      aviso("Freno echado. Los agentes no trabajarán.");
+    } else {
+      await borrarArchivo("agentes/PARADA", "Cocina: quitar el freno (arrancar todo)");
+      await apuntar({tipo:"freno", orden:"arrancar_todo", fecha:ahoraMadrid(), texto:"Volviste a arrancar a todos los agentes."}, "Cocina: apuntar arranque");
+      aviso("Freno quitado. Los agentes vuelven a su horario.");
+    }
+  } catch (err){ aviso("No se ha podido: " + err.message); }
+  confirmando = false; ocupado = false;
+  await cargar();
+});
+
+/* ===== Llave ===== */
+function pintarBotonLlave(){
+  const b = $("#btn-llave");
+  b.textContent = llave ? "🔑 Llave puesta" : "🔑 Poner llave";
+  b.classList.toggle("llave-ok", !!llave && llaveValida);
+}
+async function probarLlave(){
+  if (!llave){ llaveValida = false; return {ok:false, msg:"No hay llave."}; }
+  const r = await fetch("https://api.github.com/repos/" + REPO, {headers:cabeceras(), cache:"no-store"});
+  if (r.status === 401) { llaveValida = false; return {ok:false, msg:"GitHub dice que la llave no vale o ha caducado."}; }
+  if (!r.ok) { llaveValida = false; return {ok:false, msg:"GitHub ha respondido " + r.status + "."}; }
+  const j = await r.json();
+  llaveValida = !!(j.permissions && j.permissions.push);
+  return llaveValida ? {ok:true, msg:"Llave correcta: puede leer y escribir en tokentapas."} : {ok:false, msg:"La llave funciona, pero no tiene permiso para escribir. Revisa «Contents: Read and write»."};
+}
+$("#btn-llave").addEventListener("click", () => { $("#inp-llave").value = ""; $("#msg-llave").textContent = llave ? "Ya hay una llave guardada. Puedes cambiarla o quitarla." : ""; $("#dlg-llave").showModal(); });
+$("#llave-cerrar").addEventListener("click", () => $("#dlg-llave").close());
+$("#llave-borrar").addEventListener("click", () => { llave = ""; llaveValida = false; guardarLlave(""); $("#msg-llave").textContent = "Llave quitada de este navegador."; cargar(); });
+$("#llave-guardar").addEventListener("click", async () => {
+  const v = $("#inp-llave").value.trim();
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){ $("#msg-llave").textContent = "Eso no parece un token de GitHub (empieza por github_pat_)."; return; }
+  llave = v; $("#msg-llave").textContent = "Probando…";
+  const res = await probarLlave();
+  $("#msg-llave").textContent = res.msg;
+  if (res.ok){
+    if (!guardarLlave(v)) $("#msg-llave").textContent += " Ojo: este navegador no deja guardarla; tendrás que ponerla cada vez.";
+    $("#inp-llave").value = "";
+    setTimeout(() => $("#dlg-llave").close(), 1200);
+  } else { llave = leerLlave(); }
+  cargar();
+});
+
+$("#btn-actualizar").addEventListener("click", cargar);
+function reloj(){ $("#hora-actual").textContent = new Date().toLocaleString("es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}); }
+reloj(); setInterval(reloj, 30000);
+setInterval(() => { if (!document.hidden && !ocupado) cargar(); }, 5 * 60 * 1000);
+
+(async () => { if (llave) await probarLlave(); await cargar(); })();
+</script>
+</body>
+</html>

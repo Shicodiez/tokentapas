@@ -1,0 +1,41 @@
+name: Cocina
+
+# Sube La cocina (cocina/index.html) a cocina.tokentapas.com cada vez que cambia (Sergio, 18 dic 2026).
+# Proyecto de Cloudflare Pages «cocina-tokentapas»; la contraseña sigue siendo el secreto CLAVE de ese proyecto, no está aquí.
+# Necesita el secreto CLOUDFLARE_COCINA_TOKEN (permiso «Cloudflare Pages: Editar») y CF_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+    paths:
+      - cocina/index.html
+      - cocina/online/**
+      - .github/workflows/cocina.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cocina
+  cancel-in-progress: true
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Montar La cocina
+        working-directory: cocina/online
+        run: python3 montar.py
+      - name: Subirla a Cloudflare
+        working-directory: cocina/online
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_COCINA_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Falta el secreto CLOUDFLARE_COCINA_TOKEN: La cocina NO se ha subido." >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          npx --yes wrangler@3 pages deploy sitio --project-name=cocina-tokentapas --branch=main --commit-dirty=true | tee -a "$GITHUB_STEP_SUMMARY"
