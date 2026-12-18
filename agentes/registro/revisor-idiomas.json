@@ -1,21 +1,88 @@
 {
-  "fecha": "2026-12-18T06:33",
+  "fecha": "2026-12-18T11:03",
   "fecha_dia": "2026-12-18",
   "estado": "ok",
-  "resumen": "308 textos revisados y dados por buenos, 28 correcciones; quedan 0 sin sello.",
-  "segundos": 77,
+  "resumen": "407 textos revisados y dados por buenos, 18 correcciones; quedan 0 sin sello.",
+  "segundos": 59,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3289,
-      "por_revisar": 28,
-      "sellados": 28,
+      "en_uso": 3326,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "You can chat by text with no fixed message cap, though there are brakes against abuse.",
+          "ahora": "You can chat by text with no fixed message cap, though there are limits to prevent abuse.",
+          "motivo": "«brakes against abuse» suena literal; en inglés se dice «limits to prevent abuse»"
+        },
+        {
+          "antes": "Checked on {d1} in <1>its official info</1>. Limits change often: whatever the app tells you goes.",
+          "ahora": "Checked on {d1} in <1>its official info</1>. Limits change often: whatever the app tells you is what counts.",
+          "motivo": "«whatever the app tells you goes» no es natural"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "pt": {
+      "nombre": "Português",
+      "en_uso": 3326,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Os limites exatos do plano grátis estão por confirmar: a Kimi não detalha isso na ajuda deles.",
+          "ahora": "Os limites exatos do plano grátis estão por confirmar: a Kimi não detalha isso na ajuda dela.",
+          "motivo": "«a Kimi» no concuerda; Kimi es marca, sin artículo"
+        },
+        {
+          "antes": "Sem plano você tem os “limites padrão”: são medidos pelo que cada pedido gasta, renovam a cada cinco horas e ainda tem um teto semanal.",
+          "ahora": "Sem plano você tem os “limites padrão”: são medidos pelo que cada pedido gasta, renovam a cada cinco horas e ainda têm um teto semanal.",
+          "motivo": "Concordancia: «os limites… renovam… e ainda têm»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "fr": {
+      "nombre": "Français",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Ça inclut la création d’images et de musique, Canvas, Deep Research et les résumés audio ; Deep Research peut ne pas être dispo quand il y a beaucoup de demande.",
+          "ahora": "Ça inclut la création d’images et de musique, Canvas, Deep Research et les résumés audio ; Deep Research peut ne pas être disponible quand il y a beaucoup de demande.",
+          "motivo": "«dispo» es coloquial y no corresponde al registro; el original dice «disponible»"
+        },
+        {
+          "antes": "xAI ne publie pas combien de messages rentrent.",
+          "ahora": "xAI ne publie pas le nombre de messages autorisés.",
+          "motivo": "«combien de messages rentrent» es literal; no se dice así en francés"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "<1>Heads up:</1> It installs hooks in your agents and runs their commands in a visible terminal; check the setup before turning it on.",
-          "ahora": "<1>Heads up:</1> Install hooks in your agents and run their commands in a visible terminal; check the setup before turning it on.",
-          "motivo": "«It installs hooks» cambia el sujeto: el original te pide a ti instalarlos"
+          "antes": "Sein Bezahlplan ist in der Testphase und nicht überall verfügbar.",
+          "ahora": "Der Bezahlplan ist in der Testphase und nicht überall verfügbar.",
+          "motivo": "«Sein» no concuerda con el sujeto"
         }
       ],
       "propuestas": [],
@@ -23,52 +90,45 @@
       "rechazadas": 4,
       "quedan": 0
     },
-    "pt": {
-      "nombre": "Português",
-      "en_uso": 3289,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 1,
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Se você mora em uma cidade com trânsito pesado, a iniciativa Green Light aponta para semáforos mais bem coordenados e deslocamentos mais fluidos. Isso se traduz em menos paradas e arranques desnecessários, que são justam",
-          "ahora": "Se você mora em uma cidade com trânsito pesado, a iniciativa Green Light aponta para semáforos mais bem coordenados e deslocamentos mais fluidos. Isso se traduz em menos paradas e arranques desnecessários, que são justam",
-          "motivo": "«se geram» suena a español; mejor «são geradas»"
+          "antes": "Caricare file, creare immagini, parlare a voce e analizzare dati hanno il loro limite; l'app ti avvisa quando arrivi e ti dice quando torna disponibile.",
+          "ahora": "Caricare file, creare immagini, parlare a voce e analizzare dati hanno il loro limite; l'app ti avvisa quando lo raggiungi e ti dice quando torna disponibile.",
+          "motivo": "«quando arrivi» y «torna disponibile» poco naturales"
+        },
+        {
+          "antes": "xAI non pubblica quanti messaggi entrano.",
+          "ahora": "xAI non pubblica quanti messaggi sono consentiti.",
+          "motivo": "«quanti messaggi entrano» suena literal"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
+      "rechazadas": 12,
       "quedan": 0
     },
-    "fr": {
-      "nombre": "Français",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 3,
-      "quedan": 0
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
       "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Es ist eine Neuerung für alle, besonders interessant aber für die, die in Städten den Verkehr steuern oder sich um die Luftverschmutzung in der Stadt sorgen. Du musst dich nicht mit Technik auskennen, um die Idee zu vers",
-          "ahora": "Es ist eine Neuerung für alle, besonders aber für die, die in Städten den Verkehr steuern oder sich um die Luftverschmutzung in der Stadt Sorgen machen. Du musst dich nicht mit Technik auskennen, um die Idee zu verstehen",
-          "motivo": "«sich um ... sorgen» es incorrecto; además «interessant aber» suena a calco"
+          "antes": "Kamu bisa memakainya tanpa masuk untuk chat dan mencari di internet.",
+          "ahora": "Kamu bisa memakainya tanpa masuk untuk mengobrol dan mencari di internet.",
+          "motivo": "«iniciar sesión» es «masuk»; «chat» como verbo suena raro"
         },
         {
-          "antes": "Google Play hat {n1} mit drei neuen Bereichen abgeschlossen: Play Shorts, Ask Play und Tools für Entwickler. Das Unternehmen fasst das in einem Rückblickvideo mit den Neuerungen des Jahres zusammen. Die Änderungen sollen",
-          "ahora": "Google Play hat {n1} mit drei neuen Bereichen abgeschlossen: Play Shorts, Ask Play und Tools für Entwickler. Das Unternehmen fasst das in einem Rückblickvideo mit den Neuerungen des Jahres zusammen. Die Änderungen sollen",
-          "motivo": "«besser aufbauen» es calco de «construir mejor»; falta concordancia con «die Änderungen»"
+          "antes": "Tanpa paket kamu dapat “batas standar”: dihitung dari pemakaian tiap permintaan, diperbarui setiap lima jam, dan ada juga batas mingguan.",
+          "ahora": "Tanpa paket kamu dapat “batas standar”: dihitung dari seberapa banyak yang dihabiskan tiap permintaan, diperbarui setiap lima jam, dan ada juga batas mingguan.",
+          "motivo": "«lo que gasta cada petición» se pierde: «pemakaian» no indica gasto"
         }
       ],
       "propuestas": [],
@@ -76,159 +136,17 @@
       "rechazadas": 5,
       "quedan": 0
     },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Trasforma qualsiasi oggetto gli dici in un disegno fatto di caratteri ASCII.",
-          "ahora": "Trasforma qualsiasi oggetto che gli dici in un disegno fatto di caratteri ASCII.",
-          "motivo": "«gli dici» sin preposición; suena literal"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 12,
-      "ejemplos": [
-        {
-          "antes": "Google Play menutup {n1} dengan tiga hal baru: Play Shorts, Ask Play, dan alat untuk pengembang. Perusahaan merangkumnya dalam video kilas balik berisi kabar baru tahun ini. Perubahan ini dirancang untuk menjangkau lebih",
-          "ahora": "Google Play telah menutup {n1} dengan tiga bidang baru: Play Shorts, Ask Play, dan alat untuk pengembang. Perusahaan merangkumnya dalam video kilas balik berisi kabar terbaru tahun ini. Perubahan ini dirancang untuk menj",
-          "motivo": "«menutup {n1}» y «kabar baru» suenan literal; «tiga hal baru» no es «tres frentes»"
-        },
-        {
-          "antes": "Play Shorts dan Ask Play adalah dua fitur bernama sendiri yang muncul di ringkasan. Yang pertama mengarah ke cara baru menjangkau pengguna di dalam toko; yang kedua, ke cara berbeda mencari atau bertanya soal aplikasi da",
-          "ahora": "Play Shorts dan Ask Play adalah dua fitur dengan nama sendiri yang muncul di ringkasan. Yang pertama menawarkan cara baru menjangkau pengguna di dalam toko; yang kedua, cara berbeda mencari atau bertanya soal aplikasi da",
-          "motivo": "«bernama sendiri» es literal; «mengarah ke» no es «apunta a»"
-        },
-        {
-          "antes": "Alat untuk pengembang melengkapi trio kabar baru ini. Google membingkainya dalam gagasan membangun dan bertumbuh: utilitas yang dirancang untuk mereka yang menerbitkan dan mengelola aplikasi di toko. Ulasan resminya meny",
-          "ahora": "Alat untuk pengembang melengkapi trio kabar terbaru ini. Google memasukkannya dalam gagasan membangun dan tumbuh: utilitas yang dirancang untuk mereka yang menerbitkan dan mengelola aplikasi di toko. Ulasan resminya meny",
-          "motivo": "«kabar baru» no es «novedades»; «membingkainya» y «bertumbuh» suenan literal"
-        },
-        {
-          "antes": "Pengumuman itu tidak masuk ke detail teknis maupun contoh penggunaan. Ia hanya menyebutkan fitur-fiturnya dan mengarahkan ke video ulasan untuk melihat pembaruan pentingnya. Siapa pun yang ingin memahami cakupan masing-m",
-          "ahora": "Pengumuman itu tidak masuk ke detail teknis maupun contoh penggunaan. Ia hanya menyebutkan fitur-fiturnya dan mengarahkan ke video kilas balik untuk melihat pembaruan pentingnya. Siapa pun yang ingin memahami jangkauan m",
-          "motivo": "«video ulasan» no es «vídeo de repaso»; «cakupan» no es «alcance»"
-        },
-        {
-          "antes": "Kalau kamu memakai Google Play untuk menemukan aplikasi, Play Shorts dan Ask Play membuka cara baru menemukan konten di dalam toko. Misalnya, alih-alih menyelam ke daftar, kamu bisa menemukan video pendek atau bertanya l",
-          "ahora": "Kalau kamu memakai Google Play untuk menemukan aplikasi, Play Shorts dan Ask Play membuka cara baru menemukan konten di dalam toko. Misalnya, alih-alih menelusuri daftar, kamu bisa menemukan video pendek atau bertanya la",
-          "motivo": "«menyelam ke daftar» es literal; «diarahkan untuk» no es «apuntan a»"
-        },
-        {
-          "antes": "Ini untuk semua orang yang memakai Google Play setiap hari dan ingin menemukan aplikasi dengan cara lain. Juga menarik bagi pengembang yang menerbitkan di toko dan mencari alat baru. Tidak perlu jadi orang teknis untuk m",
-          "ahora": "Ini untuk semua orang yang memakai Google Play setiap hari dan ingin menemukan aplikasi dengan cara lain. Juga menarik bagi pengembang yang menerbitkan di toko dan mencari alat baru. Tidak perlu jadi orang teknis untuk m",
-          "motivo": "«detail halusnya» es literal; «video ulasan» no es «vídeo de repaso»"
-        },
-        {
-          "antes": "Mengubah objek apa pun yang kamu sebutkan menjadi gambar yang dibuat dari karakter ASCII.",
-          "ahora": "Ubah objek apa pun yang kamu sebutkan menjadi gambar yang dibuat dari karakter ASCII.",
-          "motivo": "«Mengubah» no concuerda con el imperativo del original"
-        },
-        {
-          "antes": "Memutar ulang secara langsung perubahan yang dibuat Claude Code, Codex, atau Gemini CLI pada kode kamu dan mengelompokkan suntingan per permintaan.",
-          "ahora": "Menampilkan secara langsung perubahan yang dibuat Claude Code, Codex, atau Gemini CLI pada kode kamu dan mengelompokkan suntingan per permintaan.",
-          "motivo": "«Memutar ulang» es reproducir de nuevo, no en directo"
-        },
-        {
-          "antes": "Google telah menerbitkan video dari seri “Ask a Scientist” yang menjelaskan bagaimana inisiatif Green Light membantu kota-kota mengoordinasikan lampu lalu lintas. Tujuannya adalah mengurangi emisi yang dihasilkan lalu li",
-          "ahora": "Google telah menerbitkan video dari seri “Ask a Scientist” yang menjelaskan bagaimana inisiatif Green Light membantu kota-kota mengoordinasikan lampu lalu lintas. Tujuannya adalah mengurangi emisi yang dihasilkan lalu li",
-          "motivo": "«melaju» no es «arrancar»; «tanpa perlu» suena literal"
-        },
-        {
-          "antes": "Pengumuman ini hadir dalam seri “Ask a Scientist”, di mana para peneliti Google menjelaskan dalam video proyek-proyek yang sedang berjalan. Dalam hal ini, fokusnya ada pada lalu lintas perkotaan dan bagaimana teknologi d",
-          "ahora": "Video ini hadir dalam seri “Ask a Scientist”, di mana para peneliti Google menjelaskan dalam video proyek-proyek yang sedang berjalan. Dalam hal ini, fokusnya ada pada lalu lintas perkotaan dan bagaimana teknologi dapat ",
-          "motivo": "«Pengumuman» no es «anuncio» de la serie; «orang yang menjelaskan» omite el matiz"
-        },
-        {
-          "antes": "Usulan ini sejalan dengan kekhawatiran kota-kota yang semakin besar: menata lalu lintas tanpa harus membangun proyek atau mengganti semua lampu lalu lintas. Mengoordinasikan waktu persimpangan adalah salah satu tuas yang",
-          "ahora": "Usulan ini sejalan dengan kekhawatiran kota-kota yang semakin besar: menata lalu lintas tanpa harus melakukan pekerjaan konstruksi atau mengganti semua lampu lalu lintas. Mengoordinasikan waktu persimpangan adalah salah ",
-          "motivo": "«membangun proyek» no es «levantar obras»; «tuas» es literal"
-        },
-        {
-          "antes": "Jika kamu tinggal di kota dengan lalu lintas padat, inisiatif Green Light mengarah pada lampu lalu lintas yang lebih terkoordinasi dan perjalanan yang lebih lancar. Itu berarti lebih sedikit berhenti dan melaju tanpa per",
-          "ahora": "Jika kamu tinggal di kota dengan lalu lintas padat, inisiatif Green Light mengarah pada lampu lalu lintas yang lebih terkoordinasi dan perjalanan yang lebih lancar. Itu berarti lebih sedikit berhenti dan mulai berjalan t",
-          "motivo": "«berhenti dan melaju» no es «paradas y arranques»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 4,
-      "quedan": 0
-    },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Google, şehirlerin trafik ışıklarını koordine etmesine yardımcı olarak emisyonları azaltıyor",
-          "ahora": "Google, emisyonları azaltmak için şehirlerin trafik ışıklarını koordine etmesine yardımcı oluyor",
-          "motivo": "«azaltıyor» cambia el sentido: ayuda a coordinar, no reduce directamente"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Het is nieuws voor iedereen, al is het extra interessant voor wie het verkeer in steden regelt of zich zorgen maakt over stadsvervuiling. Je hoeft geen verstand van technologie te hebben om het idee te snappen: beter afg",
-          "ahora": "Het is nieuws voor iedereen, al is het extra interessant voor wie het verkeer in steden regelt of zich zorgen maakt over stadsvervuiling. Je hoeft geen verstand van technologie te hebben om het idee te snappen: beter afg",
-          "motivo": "«Beweeg je je» es una construcción forzada; mejor «Als je je dagelijks door de stad verplaatst»"
-        },
-        {
-          "antes": "Google Research legt in een video uit hoe hun initiatief Green Light steden helpt verkeerslichten te synchroniseren en zo uitstoot te verlagen.",
-          "ahora": "Google Research legt in een video uit hoe zijn initiatief Green Light steden helpt verkeerslichten te synchroniseren en zo uitstoot te verlagen.",
-          "motivo": "«su iniciativa» → «zijn initiatief» (concordancia con Google Research)"
-        },
-        {
-          "antes": "Google heeft een video gepubliceerd uit hun serie “Ask a Scientist” waarin ze uitleggen hoe hun initiatief Green Light steden helpt verkeerslichten op elkaar af te stemmen. Het doel is de uitstoot te verlagen die ontstaa",
-          "ahora": "Google heeft een video gepubliceerd uit zijn serie “Ask a Scientist” waarin ze uitleggen hoe hun initiatief Green Light steden helpt verkeerslichten op elkaar af te stemmen. Het doel is de uitstoot te verlagen die ontsta",
-          "motivo": "«hun serie» con Google; mejor «zijn serie»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "pl": {
-      "nombre": "Polski",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Google Play zamyka {n1} z Play Shorts, Ask Play i nowymi narzędziami dla deweloperów. W ogłoszeniu wideo podsumowuje nowości roku.",
-          "ahora": "Google Play zamyka {n1} z Play Shorts, Ask Play i nowymi narzędziami dla deweloperów. W ogłoszeniu podsumowano w wideo nowości roku.",
-          "motivo": "«W ogłoszeniu wideo» no es natural; el original dice que el anuncio repasa las novedades en un vídeo"
-        },
-        {
-          "antes": "Pomysł wpisuje się w rosnące zmartwienie miast: uporządkować ruch bez robót i wymiany wszystkich sygnalizacji. Koordynacja czasów na skrzyżowaniach to jedna z dźwigni, którą Google Research stawia na stół w tej inicjatyw",
-          "ahora": "Pomysł wpisuje się w rosnące zmartwienie miast: uporządkować ruch bez robót i wymiany wszystkich sygnalizacji. Koordynacja czasów na skrzyżowaniach to jedna z dźwigni, które Google Research stawia na stół w tej inicjatyw",
-          "motivo": "«dźwigni, którą» debe concordar con «dźwignia»; «zrobić różnicę» es calco"
+          "antes": "Kaç mesaj sığacağı o anki talebe bağlı, bir sohbetin ne kadar uzun olabileceği de.",
+          "ahora": "Kaç mesaj sığacağı o anki talebe bağlı, bir sohbetin ne kadar uzun olabileceği de öyle.",
+          "motivo": "«de» final suena a calco; mejor frase completa"
         }
       ],
       "propuestas": [],
@@ -236,61 +154,91 @@
       "rechazadas": 3,
       "quedan": 0
     },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "De exacte limieten van het gratis plan moeten nog worden bevestigd: Kimi zet ze niet in zijn help.",
+          "ahora": "De exacte limieten van het gratis plan moeten nog worden bevestigd: Kimi zet ze niet in de help.",
+          "motivo": "«en su ayuda» se traduce como «in de help», no «in zijn help»"
+        },
+        {
+          "antes": "De limieten van het gratis gebruik zijn nog niet bevestigd: Qwen publiceert ze niet in de help.",
+          "ahora": "De limieten van het gratis gebruik zijn nog te bevestigen: Qwen publiceert ze niet in de help.",
+          "motivo": "«por confirmar» es «nog te bevestigen», no «nog niet bevestigd»"
+        },
+        {
+          "antes": "Als er een betaald plan is: nog niet bevestigd. Hier praten we niet over prijzen: als het je interesseert, kijk dan op hun website.",
+          "ahora": "Als er een betaald plan is: nog te bevestigen. Hier praten we niet over prijzen: als je geïnteresseerd bent, kijk dan op hun website.",
+          "motivo": "«por confirmar» es «nog te bevestigen»; «als het je interesseert» es literal"
+        },
+        {
+          "antes": "Bestanden uploaden, afbeeldingen maken, praten via spraak en data analyseren hebben hun eigen limiet; de app waarschuwt je als je er bent en zegt wanneer het weer kan.",
+          "ahora": "Bestanden uploaden, afbeeldingen maken, praten via spraak en data analyseren hebben hun eigen limiet; de app waarschuwt je als je die bereikt en zegt wanneer je weer verder kunt.",
+          "motivo": "«als je er bent» es literal; «wanneer het weer kan» ambigu"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 10,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3326,
-      "por_revisar": 28,
-      "sellados": 28,
-      "corregidos": 5,
+      "en_uso": 3363,
+      "por_revisar": 37,
+      "sellados": 37,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Play Shorts och Ask Play är de två funktionerna med egna namn som dyker upp i sammanfattningen. Den första pekar mot ett nytt sätt att nå användarna inne i butiken; den andra mot ett annat sätt att söka eller fråga efter",
-          "ahora": "Play Shorts och Ask Play är de två funktionerna med egna namn som dyker upp i sammanfattningen. Den första pekar mot ett nytt sätt att nå användarna inne i butiken; den andra mot ett annat sätt att söka eller fråga efter",
-          "motivo": "«Annonseringen» no es natural; «tillkännagivandet»"
+          "antes": "Gränserna för gratis användning är inte klara: Qwen publicerar dem inte i sin hjälp.",
+          "ahora": "Gränserna för gratis användning är inte bekräftade: Qwen publicerar dem inte i sin hjälp.",
+          "motivo": "«por confirmar» es «inte bekräftade», no «inte klara»"
         },
         {
-          "antes": "Annonseringen går inte in på tekniska detaljer eller användningsexempel. Den nöjer sig med att räkna upp funktionerna och hänvisa till genomgångsvideon för att se de viktigaste uppdateringarna. Den som vill förstå vad va",
-          "ahora": "Tillkännagivandet går inte in på tekniska detaljer eller användningsexempel. Det nöjer sig med att räkna upp funktionerna och hänvisa till genomgångsvideon för att se de viktigaste uppdateringarna. Den som vill förstå va",
-          "motivo": "«Annonseringen» no es natural; «tillkännagivandet»"
-        },
-        {
-          "antes": "Det är för alla som använder Google Play varje dag och vill hitta appar på ett annat sätt. Det intresserar också utvecklare som publicerar i butiken och letar efter nya verktyg. Du behöver inte vara tekniker för att förs",
-          "ahora": "Det är för alla som använder Google Play varje dag och vill hitta appar på ett annat sätt. Det intresserar också utvecklare som publicerar i butiken och letar efter nya verktyg. Du behöver inte vara tekniker för att förs",
-          "motivo": "«annonseringen» no es natural; «tillkännagivandet»"
-        },
-        {
-          "antes": "Original: ”Ascii Artist”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
-          "ahora": "Original: ”Ascii Artist”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
-          "motivo": "«public domain» en inglés"
-        },
-        {
-          "antes": "Initiativet heter Green Light och är en del av arbetet på Google Research. I videon berättar mjukvaruutvecklaren Shai Ferster hur verktyget hjälper städer att synkronisera sina trafikljus. Grundidén är enkel: om korsning",
-          "ahora": "Initiativet heter Green Light och är en del av arbetet på Google Research. I videon berättar mjukvaruutvecklaren Shai Ferster hur verktyget hjälper städer att synkronisera sina trafikljus. Grundidén är enkel: om korsning",
-          "motivo": "«flyter på bättre» redundante"
+          "antes": "Om det finns en betalplan: inte klart. Här pratar vi inte om priser: om du är intresserad, kolla på deras webb.",
+          "ahora": "Om det finns en betalplan: inte bekräftat. Här pratar vi inte om priser: om du är intresserad, kolla på deras webb.",
+          "motivo": "«por confirmar» es «inte bekräftade», no «inte klart»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
+      "rechazadas": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 50,
-    "entrada": 83630,
-    "salida": 7731
+    "llamadas": 46,
+    "entrada": 55135,
+    "salida": 4175
   },
-  "gasto_dolares": 0.017,
+  "gasto_dolares": 0.011,
   "avisos": []
 }

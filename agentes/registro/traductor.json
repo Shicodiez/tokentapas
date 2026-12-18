@@ -1,17 +1,126 @@
 {
-  "fecha": "2026-12-18T10:56",
+  "fecha": "2026-12-18T11:02",
   "fecha_dia": "2026-12-18",
-  "estado": "fallo",
-  "resumen": "La web no compila: no se traduce nada.",
-  "segundos": 13,
-  "idiomas": {},
-  "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+  "estado": "ok",
+  "resumen": "407 textos traducidos en 11 idiomas; quedan 0.",
+  "segundos": 72,
+  "idiomas": {
+    "en": {
+      "nombre": "English",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "pt": {
+      "nombre": "Português",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "fr": {
+      "nombre": "Français",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    },
+    "sv": {
+      "nombre": "Svenska",
+      "faltaban": 37,
+      "hechas": 37,
+      "corregidas": 0,
+      "rechazadas": [],
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
+      "quedan": 0
+    }
   },
-  "gasto_dolares": 0,
-  "avisos": [
-    "\u001b[2m09:56:02\u001b[22m \u001b[34m[build]\u001b[39m \u001b[32m✓ Completed in 6.82s.\u001b[39m\n\n\u001b[31m\u001b[1m09:56:03\u001b[22m [ERROR] [idiomas]\u001b[39m An unhandled error occurred while running the \u001b[1m\"astro:build:done\"\u001b[22m hook\nes.replace is not a function\n  \u001b[1mLocation:\u001b[22m\n    \u001b[4m/home/runner/work/tokentapas/tokentapas/node_modules/astro/dist/integrations/hooks.js:39:18\u001b[24m\n  \u001b[1mStack trace:\u001b[22m\n\u001b[2m    at soloMarcas (file:///home/runner/work/tokentapas/tokentapas/integraciones/idiomas/segmentos.mjs:17:57)\n    at file:///home/runner/work/tokentapas/tokentapas/integraciones/idiomas.mjs:91:97\n    at astro:build:done (file:///home/runner/work/tokentapas/tokentapas/integraciones/idiomas.mjs:91:83)\n    at withTakingALongTimeMsg (file:///home/runner/work/tokentapas/tokentapas/node_modules/astro/dist/integrations/hooks.js:23:16)\n    at time (file:///home/runner/work/tokentapas/tokentapas/node_modules/@astrojs/internal-helpers/dist/timings.js:31:24)\u001b[22m"
-  ]
+  "uso": {
+    "llamadas": 44,
+    "entrada": 70980,
+    "salida": 21468
+  },
+  "gasto_dolares": 0.024,
+  "avisos": []
 }
