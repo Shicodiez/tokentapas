@@ -1,99 +1,99 @@
 {
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-18",
   "fecha_datos": "2026-12-16",
   "fuente_ranking": "lmarena",
-  "tarea": "temas-de-salud",
-  "titulo": "Entender temas de salud",
-  "descripcion": "Explicaciones generales de salud y bienestar, sin diagnósticos.",
+  "tarea": "ocio-deportes-cine-musica",
+  "titulo": "Ocio: deportes, cine, música y series",
+  "descripcion": "Recomendaciones, resúmenes y conversaciones sobre lo que te gusta.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 4 Argon (High)",
+      "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1541.69
+      "nota": 1535.94
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 2,
+      "nota": 1534.06
     },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Fable 5.1 (Max)",
-      "posicion": 3,
-      "nota": 1532.4
-    },
-    {
-      "slug": "qwen",
-      "nombre": "Qwen",
-      "modelo": "Qwen3.8-Max",
-      "posicion": 7,
-      "nota": 1510.54
+      "modelo": "Claude Opus 5.5 (High)",
+      "posicion": 5,
+      "nota": 1503.16
     }
   ],
   "mas_usadas": {
     "fuente": "OpenRouter",
     "url": "https://openrouter.ai/rankings",
     "licencia": "CC BY 4.0",
-    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-17T13:47:10.669Z. Licensed under CC BY 4.0.",
-    "fecha": "2026-12-16",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-18T05:11:33.340Z. Licensed under CC BY 4.0.",
+    "fecha": "2026-12-17",
     "modelos": [
       {
         "posicion": 1,
         "modelo": "deepseek/deepseek-v4.1-flash-20261214",
         "proveedor": "deepseek",
-        "tokens": 22457545585083
+        "tokens": 28714652956303
       },
       {
         "posicion": 2,
         "modelo": "deepseek/deepseek-v4.1-flash-20261017",
         "proveedor": "deepseek",
-        "tokens": 7048288273475
+        "tokens": 7503350983270
       },
       {
         "posicion": 3,
         "modelo": "deepseek/deepseek-v4.1-flash-20260910",
         "proveedor": "deepseek",
-        "tokens": 1777533893230
+        "tokens": 1753066954772
       },
       {
         "posicion": 4,
         "modelo": "z-ai/glm-5.3-flash-20260826",
         "proveedor": "z-ai",
-        "tokens": 1433081461923
+        "tokens": 1417079051226
       },
       {
         "posicion": 5,
-        "modelo": "openai/gpt-6-luna-20260922",
-        "proveedor": "openai",
-        "tokens": 1429577246900
+        "modelo": "anthropic/claude-opus-5.5-20260921",
+        "proveedor": "anthropic",
+        "tokens": 1360324944136
       },
       {
         "posicion": 6,
-        "modelo": "anthropic/claude-opus-5.5-20260921",
-        "proveedor": "anthropic",
-        "tokens": 1333118287091
+        "modelo": "openai/gpt-6-luna-20260922",
+        "proveedor": "openai",
+        "tokens": 1295413374709
       },
       {
         "posicion": 7,
-        "modelo": "meta/muse-ember-1.1-20261208:free",
-        "proveedor": "meta",
-        "tokens": 1321280461432
+        "modelo": "z-ai/glm-5.4-20261202",
+        "proveedor": "z-ai",
+        "tokens": 1068273735769
       },
       {
         "posicion": 8,
-        "modelo": "typesafe/jev-1.13-20260917",
-        "proveedor": "typesafe",
-        "tokens": 1099678858048
+        "modelo": "tencent/hy4-flash-20261116",
+        "proveedor": "tencent",
+        "tokens": 918716313143
       },
       {
         "posicion": 9,
-        "modelo": "z-ai/glm-5.4-20261202",
-        "proveedor": "z-ai",
-        "tokens": 966348781717
+        "modelo": "meta/muse-ember-1.1-20261208",
+        "proveedor": "meta",
+        "tokens": 780032125092
       },
       {
         "posicion": 10,
-        "modelo": "tencent/hy4-flash-20261116",
-        "proveedor": "tencent",
-        "tokens": 794484377065
+        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
+        "proveedor": "moonshotai",
+        "tokens": 726381293392
       }
     ]
   },
@@ -106,5 +106,5 @@
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ],
-  "actualizado": "2026-12-17T13:47:11.159Z"
+  "actualizado": "2026-12-18T05:11:33.940Z"
 }
