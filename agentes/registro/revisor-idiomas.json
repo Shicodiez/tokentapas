@@ -1,151 +1,392 @@
 {
-  "fecha": "2026-12-18T17:21",
-  "fecha_dia": "2026-12-18",
+  "fecha": "2026-12-19T06:44",
+  "fecha_dia": "2026-12-19",
   "estado": "ok",
-  "resumen": "10 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 16,
+  "resumen": "638 textos revisados y dados por buenos, 47 correcciones; quedan 0 sin sello.",
+  "segundos": 69,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3344,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3403,
+      "por_revisar": 59,
+      "sellados": 59,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3344,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3403,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Para pesquisadores e equipes que já usam IA para desenhar experimentos e querem manter o controle sobre o que o sistema decide. Também para quem se interessa por como se supervisiona as IAs que trabalham com certa autono",
+          "ahora": "Para pesquisadores e equipes que já usam IA para desenhar experimentos e querem manter o controle sobre o que o sistema decide. Também para quem se interessa por como se supervisionam as IAs que trabalham com certa auton",
+          "motivo": "«por como» y concordancia «as IAs»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3381,
-      "por_revisar": 2,
-      "sellados": 2,
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Qué es Copilot y qué hace la IA de Microsoft (Windows y Edge)",
-          "ahora": "Qu’est-ce que Copilot, l’IA de Microsoft (Windows et Edge)",
-          "propuesta": "Qu’est-ce que Copilot et que fait l’IA de Microsoft (Windows et Edge)",
-          "motivo": "Omite «y qué hace»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3381,
-      "por_revisar": 2,
-      "sellados": 2,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Google stellt Gemini Helium vor, ein Modell für viel Arbeit, parallele Aufgaben und den Alltag, mit mehr Tempo und Effizienz.",
+          "ahora": "Google stellt Gemini Helium vor, ein Modell für Aufgaben mit großem Umfang, parallele Aufgaben und den Alltag, mit mehr Tempo und Effizienz.",
+          "motivo": "«viel Arbeit» suena raro; el original habla de trabajos de mucho volumen"
+        },
+        {
+          "antes": "ChatGPT starrt nicht mehr auf ein Standbild. Mit GPT-Live-1.2 kann die KI sehen, was du ihr per Video zeigst, während du ihr zuhörst und mit ihr sprichst, und sofort antworten. OpenAI hat das als „Full-Duplex“-Videofunkt",
+          "ahora": "ChatGPT starrt nicht mehr auf ein Standbild. Mit GPT-Live-1.2 kann die KI sehen, was du ihr per Video zeigst, während sie dir zuhört und du mit ihr sprichst, und sofort antworten. OpenAI hat das als „Full-Duplex“-Videofu",
+          "motivo": "«während du ihr zuhörst» cambia el sentido: es la IA la que escucha"
+        },
+        {
+          "antes": "Früher musstest du, wenn ChatGPT etwas sehen sollte, ein Foto oder Video hochladen und warten, bis es verarbeitet war. Jetzt kannst du ihr live zeigen, was vor dir liegt, zum Beispiel ein Teil, das nicht passt, oder ein ",
+          "ahora": "Früher musstest du, wenn ChatGPT etwas sehen sollte, ein Foto oder Video hochladen und warten, bis es verarbeitet war. Jetzt kannst du ihr live zeigen, was vor dir liegt, zum Beispiel ein Teil, das nicht passt, oder ein ",
+          "motivo": "«während du darauf hältst» suena raro; falta el objeto de enfocar"
+        },
+        {
+          "antes": "Google hat Gemini Helium vorgestellt, ein neues Modell seiner KI. Das Unternehmen bewirbt es als seine schlauste und schnellste Option für viel Arbeit, für das Verteilen von Aufgaben auf mehrere parallele Stränge und für",
+          "ahora": "Google hat Gemini Helium vorgestellt, ein neues Modell seiner KI. Das Unternehmen bewirbt es als seine schlauste und schnellste Option für Aufgaben mit hohem Volumen, für das Verteilen von Aufgaben auf mehrere parallele ",
+          "motivo": "«für viel Arbeit» es literal; «viel Arbeit» no encaja con «Option»"
+        },
+        {
+          "antes": "Der offizielle Text ist kurz und enthält weder konkrete Anwendungsbeispiele noch Vergleiche mit früheren Modellen. Klar wird aber: Google will, dass Helium die Wahl für alle ist, die brauchen, dass die KI das Tempo mitma",
+          "ahora": "Der offizielle Text ist kurz und enthält weder konkrete Anwendungsbeispiele noch Vergleiche mit früheren Modellen. Klar wird aber: Google will, dass Helium die Wahl für alle ist, die eine KI brauchen, die das Tempo mitma",
+          "motivo": "«die brauchen, dass» es construcción forzada"
+        },
+        {
+          "antes": "Wenn du in der Forschung arbeitest und KI nutzt, um Experimente vorzubereiten, erinnert dich diese Ankündigung daran, dass du besser die Entscheidungen des Systems prüfst und nicht nur das Endergebnis. Wenn Codex zum Bei",
+          "ahora": "Wenn du in der Forschung arbeitest und KI nutzt, um Experimente vorzubereiten, erinnert dich diese Ankündigung daran, dass es sich lohnt, die Entscheidungen des Systems zu prüfen und nicht nur das Endergebnis. Wenn Codex",
+          "motivo": "«checken» coloquial anglicismo; «besser» cambia el sentido"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3381,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "Ti suggerisce outfit in base al tuo tipo di corpo e ai tuoi gusti, senza spiegazioni lunghe.",
+          "ahora": "Ti suggerisce outfit in base al tuo tipo di corporatura e ai tuoi gusti, senza spiegazioni lunghe.",
+          "motivo": "«tipo de corpo» suena literal; en italiano se dice «tipo di corporatura»"
+        },
+        {
+          "antes": "Voglio che tu agisca come il mio stilista personale. Ti racconterò le mie preferenze di moda e il mio tipo di corpo, e tu mi proporrai degli outfit da indossare. Rispondi solo con gli outfit che consigli, nient'altro. No",
+          "ahora": "Voglio che tu agisca come il mio stilista personale. Ti racconterò le mie preferenze di moda e il mio tipo di corporatura, e tu mi proporrai degli outfit da indossare. Rispondi solo con gli outfit che consigli, nient'alt",
+          "motivo": "«tipo de corpo» literal"
+        },
+        {
+          "antes": "<1>Come si usa:</1> Copia il prompt nella tua IA e poi raccontale i tuoi gusti e il tuo tipo di corpo. Chiedile l'outfit per l'occasione che hai in mente.",
+          "ahora": "<1>Come si usa:</1> Copia il prompt nella tua IA e poi raccontale i tuoi gusti e il tuo tipo di corporatura. Chiedile l'outfit per l'occasione che hai in mente.",
+          "motivo": "«tipo de corpo» literal"
+        },
+        {
+          "antes": "Se usi Gemini per attività ripetitive, come riassumere tante email o controllare diversi documenti insieme, Helium promette di farlo più in fretta e senza che il sistema si intasi. Può aiutarti anche quando hai bisogno c",
+          "ahora": "Se usi Gemini per attività ripetitive, come riassumere tante email o controllare diversi documenti insieme, Helium promette di farlo più in fretta e senza che il sistema si intasi. Può aiutarti anche quando hai bisogno c",
+          "motivo": "«che smetti» no concuerda; suena a calco"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "ChatGPT meluncurkan video real-time dengan GPT-Live-1.2",
+          "ahora": "ChatGPT meluncurkan video waktu nyata dengan GPT-Live-1.2",
+          "motivo": "«real-time» en inglés; en indonesio se dice «waktu nyata»"
+        },
+        {
+          "antes": "OpenAI merilis GPT-Live-1.2, model yang memungkinkan ChatGPT melihat apa yang kamu bagikan lewat video sambil mendengarkan dan menjawab kamu secara real-time.",
+          "ahora": "OpenAI merilis GPT-Live-1.2, model yang memungkinkan ChatGPT melihat apa yang kamu bagikan lewat video sambil mendengarkan dan menjawab kamu secara waktu nyata.",
+          "motivo": "«real-time» en inglés"
+        },
+        {
+          "antes": "<1>Caranya:</1> Salin prompt ke AI kamu, lalu ceritakan selera dan tipe tubuhmu. Mintalah padu padan untuk acara yang kamu pikirkan.",
+          "ahora": "<1>Caranya:</1> Salin prompt ke AI kamu, lalu ceritakan selera dan tipe tubuhmu. Minta padu padan untuk acara yang kamu pikirkan.",
+          "motivo": "«Mintalah» es usted; debe ser «Minta»"
+        },
+        {
+          "antes": "Pengumuman itu datang dengan kalimat yang merangkum perubahan dengan baik: model “dapat melihat apa yang kamu bagikan sambil mendengarkan dan menjawabmu secara real-time”. Artinya, percakapan tidak lagi bergiliran tertut",
+          "ahora": "Pengumuman itu datang dengan kalimat yang merangkum perubahan dengan baik: model “dapat melihat apa yang kamu bagikan sambil mendengarkan dan menjawabmu secara waktu nyata”. Artinya, percakapan tidak lagi bergiliran tert",
+          "motivo": "«real-time» en inglés"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 4,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3381,
-      "por_revisar": 2,
-      "sellados": 2,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [
+      "en_uso": 3429,
+      "por_revisar": 48,
+      "sellados": 48,
+      "corregidos": 6,
+      "ejemplos": [
         {
-          "es": "Qwen IA (Qwen Studio): qué es y para qué sirve",
-          "ahora": "Qwen AI (Qwen Studio): nedir ve ne işe yarar",
-          "propuesta": "Qwen yapay zekâ (Qwen Studio): nedir ve ne işe yarar",
-          "motivo": "«AI» en inglés; debe ser «yapay zekâ» o «YZ»"
+          "antes": "Deney tasarlamak için yapay zekâ kullanan ve sistemin neye karar verdiği üzerindeki kontrolü elden bırakmak istemeyen araştırmacılar ve ekipler için. Belli bir özerklikle çalışan yapay zekâların nasıl denetlendiğini mera",
+          "ahora": "Deney tasarlamak için yapay zekâ kullanan ve sistemin neye karar verdiği üzerindeki kontrolü korumak isteyen araştırmacılar ve ekipler için. Belli bir özerklikle çalışan yapay zekâların nasıl denetlendiğini merak edenler",
+          "motivo": "«kontrolü elden bırakmak istemeyen» invierte el sentido: el original dice mantener el control"
+        },
+        {
+          "antes": "OpenAI, araştırmacıların tasarladığı yapay zekâ deneyleri üzerinde ne kadar kontrol sahibi olduğunu ölçüyor",
+          "ahora": "OpenAI, araştırmacıların deney tasarlayan yapay zekâ üzerinde ne kadar kontrol sahibi olduğunu ölçüyor",
+          "motivo": "«araştırmacıların tasarladığı yapay zekâ deneyleri»: el original dice que la IA diseña experimentos, no los investigadores"
+        },
+        {
+          "antes": "Kimi CLI'ınızı verilerinizi kaybetmeden Kimi Code CLI'a taşıyın",
+          "ahora": "Kimi CLI'ını verilerini kaybetmeden Kimi Code CLI'a taşı",
+          "motivo": "mezcla de trato: «Kimi CLI'ınızı» (usted) con «taşıyın» (usted) frente al resto en «sen»"
+        },
+        {
+          "antes": "Kimi CLI arşivlendi ve artık bakımı yapılmıyor. İşin püf noktası, Kimi Code CLI'a geçip yapılandırmanızı, MCP sunucularınızı, geçmişinizi ve oturumlarınızı başlangıçta sunulan taşıma ile korumak.",
+          "ahora": "Kimi CLI arşivlendi ve artık bakımı yapılmıyor. İşin püf noktası, Kimi Code CLI'a geçip yapılandırmanı, MCP sunucularını, geçmişini ve oturumlarını başlangıçta sunulan taşıma ile korumak.",
+          "motivo": "mezcla de trato: «yapılandırmanızı… sunulan» (usted) en un texto en «sen»"
+        },
+        {
+          "antes": "OpenAI, canlı video konuşmaları için tasarlanmış modelinin bir sürümü olan GPT-Live-1.2'yi duyurdu. İşin anahtarı, yapay zekânın sen konuşmayı veya görüntüyü göstermeyi bitirmeden beklemeden, paylaştığın şeyi görürken se",
+          "ahora": "OpenAI, canlı video konuşmaları için tasarlanmış modelinin bir sürümü olan GPT-Live-1.2'yi duyurdu. Kilit nokta şu: yapay zekâ, sen konuşmayı veya görüntüyü göstermeyi bitirmeni beklemeden, paylaştığın şeyi görürken seni",
+          "motivo": "frase enrevesada y poco natural; «İşin anahtarı» no encaja bien"
+        },
+        {
+          "antes": "Duyuru, değişimi iyi özetleyen bir cümleyle geldi: model “paylaştığını görürken seni dinleyebilir ve gerçek zamanlı yanıt verebilir”. Bu, konuşmanın kapalı sıralardan çıkıp yüz yüze bir sohbete daha çok benzemeye başlama",
+          "ahora": "Duyuru, değişimi iyi özetleyen bir cümleyle geldi: model “paylaştığını görürken seni dinleyebilir ve gerçek zamanlı yanıt verebilir”. Bu, konuşmanın sırayla konuşulan kapalı turlardan çıkıp yüz yüze bir sohbete daha çok ",
+          "motivo": "«kapalı sıralardan çıkıp»: literal e incomprensible; «sıra» no es turno de conversación"
         }
       ],
+      "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3381,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Gemini Helium: sneller voor taken parallel",
+          "ahora": "Gemini Helium: sneller voor taken die parallel lopen",
+          "motivo": "«taken parallel» suena a traducción literal; falta preposición"
+        },
+        {
+          "antes": "Google presenteert Gemini Helium, een model bedoeld voor werk met veel volume, taken parallel en het dagelijks leven, met meer snelheid en efficiëntie.",
+          "ahora": "Google presenteert Gemini Helium, een model bedoeld voor werk met veel volume, parallelle taken en het dagelijkse gebruik, met meer snelheid en efficiëntie.",
+          "motivo": "«taken parallel» y «het dagelijks leven» no concuerdan con el original"
+        },
+        {
+          "antes": "<1>Zo gebruik je het:</1> Kopieer de prompt in je AI en vertel daarna je smaak en je lichaamstype. Vraag om de outfit voor de gelegenheid die je in gedachten hebt.",
+          "ahora": "<1>Zo gebruik je het:</1> Kopieer de prompt in je AI en vertel daarna wat je smaak en je lichaamstype zijn. Vraag om de outfit voor de gelegenheid die je in gedachten hebt.",
+          "motivo": "«vertel je smaak» no es natural; falta «je»"
+        },
+        {
+          "antes": "ChatGPT blijft niet meer naar een stilstaande foto kijken. Met GPT-Live-1.2 kan de AI zien wat je via video laat zien terwijl je luistert en praat, en direct antwoorden. OpenAI heeft het gepresenteerd als een video-funct",
+          "ahora": "ChatGPT blijft niet meer naar een stilstaande foto kijken. Met GPT-Live-1.2 kan de AI zien wat je via video laat zien terwijl hij naar je luistert en je praat, en direct antwoorden. OpenAI heeft het gepresenteerd als een",
+          "motivo": "«terwijl je luistert en praat» cambia el sujeto; «video-functie» con guion innecesario"
+        },
+        {
+          "antes": "OpenAI heeft GPT-Live-1.2 aangekondigd, een versie van zijn model bedoeld voor gesprekken met live video. De sleutel is dat de AI ziet wat je deelt terwijl hij naar je luistert en je antwoordt, zonder te wachten tot je k",
+          "ahora": "OpenAI heeft GPT-Live-1.2 aangekondigd, een versie van zijn model bedoeld voor gesprekken met live video. De sleutel is dat de AI ziet wat je deelt terwijl hij naar je luistert en je antwoordt, zonder te wachten tot je k",
+          "motivo": "«het beeld laten zien» es literal; falta concordancia"
+        },
+        {
+          "antes": "Gemini Helium: het nieuwe model van Google voor taken parallel",
+          "ahora": "Gemini Helium: het nieuwe model van Google voor taken die parallel lopen",
+          "motivo": "«taken parallel» es holandés incorrecto; falta «uit te voeren» o similar"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 6,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Gemini Helium pojawia się po tym, jak Gemini wzmocniło swoją część obrazkową dzięki Nano Banana {n1}, o czym pisze <1>Gemini debiutuje z Nano Banana {n2} do tworzenia i edycji obrazów</1>. Do tworzenia obrazów przewodnik",
+          "ahora": "Gemini Helium pojawia się po tym, jak Gemini wzmocniło swoje możliwości w zakresie obrazów dzięki Nano Banana {n1}, o czym pisze <1>Gemini debiutuje z Nano Banana {n2} do tworzenia i edycji obrazów</1>. Do tworzenia obra",
+          "motivo": "«część obrazkową» suena literal; «obrazy» es más natural"
+        },
+        {
+          "antes": "ChatGPT startuje z wideo w czasie rzeczywistym dzięki GPT-Live-1.2",
+          "ahora": "ChatGPT debiutuje z wideo w czasie rzeczywistym dzięki GPT-Live-1.2",
+          "motivo": "«startuje z» es calco; «estrena» es «debiutuje»"
+        },
+        {
+          "antes": "<1>Pomysł dla ciebie:</1> Poproś swoją AI, żeby wyjaśniła na przykładzie, jak oznacza się mutację w Pomar, i porównaj to ze swoim ulubionym językiem.",
+          "ahora": "<1>Pomysł dla ciebie:</1> Poproś swoją AI, żeby wyjaśniła na przykładzie, jak oznacza się mutację w Pomar, i porównaj to ze swoim językiem, którego zawsze używasz.",
+          "motivo": "«ulubionym» añade dato; el original dice «de siempre»"
+        },
+        {
+          "antes": "ChatGPT nie gapi się już na nieruchomą fotkę. Z GPT-Live-1.2 AI może widzieć to, co pokazujesz w wideo, jednocześnie słuchać i odpowiadać od razu. OpenAI przedstawiło to jako funkcję wideo „full-duplex”, czyli ciągłą wym",
+          "ahora": "ChatGPT nie patrzy już na nieruchomą fotkę. Z GPT-Live-1.2 AI może widzieć to, co pokazujesz w wideo, podczas gdy jej słuchasz i mówisz do niej, i odpowiadać od razu. OpenAI przedstawiło to jako funkcję wideo „full-duple",
+          "motivo": "«gapi się» añade matiz; «jednocześnie słuchać» cambia el original"
+        },
+        {
+          "antes": "Google zaprezentowało Gemini Helium, nowy model swojej AI. Firma reklamuje go jako swoją najbystrzejszą i najszybszą opcję do dużych obciążeń, do rozdzielania zadań równolegle i do codziennego użytku. Ogłoszenie pojawia ",
+          "ahora": "Google zaprezentowało Gemini Helium, nowy model swojej AI. Firma reklamuje go jako swoją najbystrzejszą i najszybszą opcję do dużych obciążeń, do rozdzielania zadań równolegle i do codziennego użytku. Ogłoszenie pojawia ",
+          "motivo": "«ma sporo do powiedzenia» cambia el sentido de «protagonismo»"
+        },
+        {
+          "antes": "Gemini Helium to nazwa, którą Google nadał swojemu nowemu modelowi. Według oficjalnego ogłoszenia jest pomyślany pod duże obciążenia, czyli gdy trzeba przetworzyć wiele zapytań albo dokumentów pod rząd. Wyróżnia się też ",
+          "ahora": "Gemini Helium to nazwa, którą Google nadał swojemu nowemu modelowi. Według oficjalnego ogłoszenia jest pomyślany pod duże obciążenia, czyli gdy trzeba przetworzyć wiele zapytań albo dokumentów pod rząd. Wyróżnia się też ",
+          "motivo": "«a ekran nie wisi» es literal y raro"
+        },
+        {
+          "antes": "Jeśli używasz Gemini do powtarzalnych zadań, takich jak streszczanie wielu maili albo przeglądanie kilku dokumentów naraz, Helium obiecuje robić to szybciej i bez zapychania systemu. Może też pomóc, gdy potrzebujesz, żeb",
+          "ahora": "Jeśli używasz Gemini do powtarzalnych zadań, takich jak streszczanie wielu maili albo przeglądanie kilku dokumentów naraz, Helium obiecuje robić to szybciej i bez zapychania systemu. Może też pomóc, gdy potrzebujesz, żeb",
+          "motivo": "«przestał» obliga a género; usar forma impersonal"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "Un limbaj de programare de sistem care compilează {n1} de linii în vreo {n2} de milisecunde și folosește puțină memorie.",
+          "ahora": "Un limbaj de programare de sistem care compilează {n1} linii în vreo {n2} de milisecunde și folosește puțină memorie.",
+          "motivo": "«de» mal con 50.000 y 48; además «vreo» no concuerda con número"
+        },
+        {
+          "antes": "Compania a pus accentul pe un aspect care de obicei rămâne pe plan secund: supravegherea umană când un AI participă la sarcini de cercetare. Mai exact, a analizat deciziile pe care le ia Codex în timp ce concepe experime",
+          "ahora": "Compania a pus accentul pe un aspect care de obicei rămâne pe plan secund: supravegherea umană când o AI participă la sarcini de cercetare. Mai exact, a analizat deciziile pe care le ia Codex în timp ce concepe experimen",
+          "motivo": "«un AI» no; «AI» es femenino"
+        },
+        {
+          "antes": "Anunțul nu intră în detalii despre cum s-a făcut măsurarea sau despre rezultatele obținute. Ce lasă clar este că OpenAI consideră important să măsoare acel control uman, nu doar capacitatea AI-ului de a rezolva sarcina. ",
+          "ahora": "Anunțul nu intră în detalii despre cum s-a făcut măsurarea sau despre rezultatele obținute. Ce lasă clar este că OpenAI consideră important să măsoare acel control uman, nu doar capacitatea AI de a rezolva sarcina. Ideea",
+          "motivo": "«AI-ului» y «un AI» no; «AI» es femenino"
+        },
+        {
+          "antes": "Codex apare aici ca sistemul care ia decizii în timpul conceperii experimentelor. Studiul se concentrează pe aceste decizii și pe capacitatea cercetătorilor de a le recunoaște, ceea ce indică o îngrijorare practică: ca A",
+          "ahora": "Codex apare aici ca sistemul care ia decizii în timpul conceperii experimentelor. Studiul se concentrează pe aceste decizii și pe capacitatea cercetătorilor de a le recunoaște, ceea ce indică o îngrijorare practică: ca A",
+          "motivo": "«AI-ul» no; «AI» es femenino"
+        },
+        {
+          "antes": "Dacă lucrezi în cercetare și folosești AI-ul pentru a pregăti experimente, acest anunț îți amintește că e bine să verifici deciziile pe care le ia sistemul, nu doar rezultatul final. De exemplu, dacă Codex propune un des",
+          "ahora": "Dacă lucrezi în cercetare și folosești AI pentru a pregăti experimente, acest anunț îți amintește că e bine să verifici deciziile pe care le ia sistemul, nu doar rezultatul final. De exemplu, dacă Codex propune un design",
+          "motivo": "«AI-ul» no; «AI» es femenino"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3381,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3440,
+      "por_revisar": 59,
+      "sellados": 59,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Föreslår outfits efter din kroppstyp och dina smaker, utan långa förklaringar.",
+          "ahora": "Föreslår outfits efter din kroppstyp och dina preferenser, utan långa förklaringar.",
+          "motivo": "«smaker» no se usa para gustos; suena literal"
+        },
+        {
+          "antes": "<1>Så gör du:</1> Kopiera prompten till din AI och berätta sedan om dina smaker och din kroppstyp. Be om outfiten för tillfället du har i åtanke.",
+          "ahora": "<1>Så gör du:</1> Kopiera prompten till din AI och berätta sedan om dina preferenser och din kroppstyp. Be om outfiten för tillfället du har i åtanke.",
+          "motivo": "«smaker» suena literal"
+        },
+        {
+          "antes": "ChatGPT står inte längre och tittar på ett stilla foto. Med GPT-Live-1.2 kan AI:n se det du visar i video medan du lyssnar på den och pratar med den, och svara direkt. OpenAI har presenterat det som en video funktion i ”",
+          "ahora": "ChatGPT står inte längre och tittar på ett stilla foto. Med GPT-Live-1.2 kan AI:n se det du visar i video medan du lyssnar på den och pratar med den, och svara direkt. OpenAI har presenterat det som en videofunktion i ”f",
+          "motivo": "«video funktion» separado; «stilla foto» raro"
+        },
+        {
+          "antes": "Förut, om du ville att ChatGPT skulle se något, var du tvungen att ladda upp ett foto eller en video och vänta på att den bearbetade det. Nu kan du visa i direktsändning det du har framför dig, till exempel en del som in",
+          "ahora": "Förut, om du ville att ChatGPT skulle se något, var du tvungen att ladda upp ett foto eller en video och vänta på att den bearbetade det. Nu kan du visa i direktsändning det du har framför dig, till exempel en del som in",
+          "motivo": "«svarar medan du pratar» añade dato que no está; el original dice que responde mientras enfocas"
+        },
+        {
+          "antes": "Det är användbart för alla som vill visa något för ChatGPT utan att ta foton eller ladda upp filer, från nybörjare till erfarna. Om du brukar lösa frågor om föremål eller dokument med AI:n sparar den här förändringen dig",
+          "ahora": "Det är användbart för alla som vill visa något för ChatGPT utan att ta foton eller ladda upp filer, från nybörjare till erfarna. Om du brukar lösa frågor om föremål eller dokument med AI:n sparar den här förändringen dig",
+          "motivo": "«sparar dig steg» no es sueco natural"
+        },
+        {
+          "antes": "En annan nyhet som företaget nämner är subagenter i parallell. På ren svenska: i stället för att AI:n gör en sak efter en annan kan den fördela arbetet på flera fronter samtidigt. Tänk dig ett kontor där flera kollegor s",
+          "ahora": "En annan nyhet som företaget nämner är subagenter som arbetar parallellt. På ren svenska: i stället för att AI:n gör en sak efter en annan kan den fördela arbetet på flera håll samtidigt. Tänk dig ett kontor där flera ko",
+          "motivo": "«i parallell» y «på flera fronter» son calcos; «sätter igång med» no refleja «se ponen con»"
+        },
+        {
+          "antes": "Om du använder Gemini för repetitiva uppgifter, som att sammanfatta många mejl eller granska flera dokument samtidigt, lovar Helium att göra det snabbare och utan att systemet stockar sig. Den kan också hjälpa dig när du",
+          "ahora": "Om du använder Gemini för repetitiva uppgifter, som att sammanfatta många mejl eller granska flera dokument samtidigt, lovar Helium att göra det snabbare och utan att systemet fastnar. Den kan också hjälpa dig när du beh",
+          "motivo": "«i parallell» es calco; «stockar sig» poco natural"
+        },
+        {
+          "antes": "Den är användbar för dig som redan använder Gemini dagligen och vill att det ska gå smidigare, särskilt om du hanterar mycket text eller många förfrågningar i följd. Också för team som behöver fördela uppgifter i paralle",
+          "ahora": "Den är användbar för dig som redan använder Gemini dagligen och vill att det ska gå smidigare, särskilt om du hanterar mycket text eller många förfrågningar i följd. Också för team som behöver fördela uppgifter parallell",
+          "motivo": "«i parallell» es calco"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 7,
-    "entrada": 5802,
-    "salida": 178
+    "llamadas": 90,
+    "entrada": 150893,
+    "salida": 13340
   },
-  "gasto_dolares": 0.001,
+  "gasto_dolares": 0.031,
   "avisos": []
 }
