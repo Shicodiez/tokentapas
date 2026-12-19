@@ -1,19 +1,19 @@
 {
-  "fecha": "2026-12-18",
-  "titulo": "LocalGPT: chat con tu propio modelo de IA desde el móvil",
-  "que_es": "Una app para iOS y Android que se conecta a un servidor de modelos como Ollama o llama.cpp que corre en tu ordenador.",
-  "por_que_mola": "Te da la experiencia de un chat de IA en el teléfono sin depender de servicios externos, y la conexión se hace escaneando un código QR.",
-  "idea_para_ti": "Pídele a tu IA que te explique paso a paso cómo levantar Ollama en tu ordenador y emparejarlo con la app usando el código QR.",
+  "fecha": "2026-12-19",
+  "titulo": "Pomar, un lenguaje de programación pequeño que compila muy rápido",
+  "que_es": "Un lenguaje de programación de sistemas que compila 50.000 líneas en unos 48 milisegundos y usa poca memoria.",
+  "por_que_mola": "Obliga a marcar en cada llamada si algo cambia o se libera, así que el código se lee mejor y la IA lo entiende.",
+  "idea_para_ti": "Pídele a tu IA que te explique con un ejemplo cómo se marca una mutación en Pomar y compáralo con tu lenguaje de siempre.",
   "nivel": "avanzado",
-  "hilo_hn": "https://news.ycombinator.com/item?id=50914919",
-  "repo": "https://github.com/yazinsai/localgpt",
-  "puntos_hn": 41,
-  "fecha_hn": "2026-12-16",
+  "hilo_hn": "https://news.ycombinator.com/item?id=50891170",
+  "repo": null,
+  "puntos_hn": 67,
+  "fecha_hn": "2026-12-14",
   "fuente": "Hacker News (Show HN)",
-  "enlace": "https://github.com/yazinsai/localgpt",
+  "enlace": "https://bbodi.github.io/pomarlang/",
   "original": {
-    "titulo": "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
-    "texto": "",
-    "enlace": "https://github.com/yazinsai/localgpt"
+    "titulo": "Show HN: Pomar – Small, fast compiling, system programming language",
+    "texto": "Pomar is a small system language that builds 50k lines in ~48 ms and 48 MB of RAM, with every mutation, allocation, and resource hand-over visible right at the call site.<p>These three priorities lead the design:\n- instant build times\n- easy to read, context-free greppable syntax, with call site mandatory mutability markers and linear types\n- AI-friendly (fast build times, low memory usage, whole language guide is &lt;1k lines, useful error messages and suggestions etc)\n- batteries included: std, vendor modules, `build`, `test`, `fmt`, `api`, `check --watch` and native LSP.",
+    "enlace": "https://bbodi.github.io/pomarlang/"
   }
 }

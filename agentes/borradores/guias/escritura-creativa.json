@@ -2,51 +2,51 @@
   "tarea": "escritura-creativa",
   "titulo": "¿Qué IA uso para cuentos, poemas y escritura creativa?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-16",
-  "generado": "2026-12-17",
-  "firma": "9e696f47bdb1e6d6",
+  "actualizado": "2026-12-19",
+  "generado": "2026-12-19",
+  "firma": "7eb7691a8e2bbc7a",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "En cuentos, poemas y escritura creativa, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 4 y ChatGPT con GPT-6.3 Astra (Max), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En cuentos, poemas y escritura creativa, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1. Le siguen ChatGPT con GPT-6.3 Astra (Max), en el puesto 3 y Claude con Claude Opus 5.5 (High), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1560.73,
-      "categoria": "text:creative_writing"
-    },
-    {
-      "slug": "claude",
-      "nombre": "Claude",
-      "modelo": "Claude Opus 5.5 (High)",
-      "posicion": 4,
-      "nota": 1529.39,
+      "nota": 1560.25,
       "categoria": "text:creative_writing"
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 3,
+      "nota": 1535.73,
+      "categoria": "text:creative_writing"
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Opus 5.5 (High)",
       "posicion": 5,
-      "nota": 1525.56,
+      "nota": 1529.54,
       "categoria": "text:creative_writing"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 17,
-      "nota": 1484.42,
+      "posicion": 18,
+      "nota": 1484.24,
       "categoria": "text:creative_writing"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 32,
-      "nota": 1456.39,
+      "posicion": 33,
+      "nota": 1457.45,
       "categoria": "text:creative_writing"
     }
   ],
@@ -58,19 +58,19 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "claude": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1 millón de tokens"
-    ],
     "chatgpt": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende audio",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "claude": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de 1 millón de tokens"
     ],
     "qwen": [
       "Entiende imágenes",
@@ -92,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-16",
+      "fecha_datos": "2026-12-18",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

@@ -1,5 +1,42 @@
 [
   {
+    "fecha": "2026-12-19",
+    "titulo": "Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos",
+    "titulo_google": "Cómo migrar Kimi CLI a Kimi Code CLI",
+    "texto": "Kimi CLI está archivado y ya no se mantiene. El truco es pasar a Kimi Code CLI y conservar tu configuración, servidores MCP, historial y sesiones con la migración que ofrece al arrancar.",
+    "para_que_te_sirve": "Si llevas tiempo usando Kimi CLI en la terminal, el proyecto ha quedado archivado y las instalaciones existentes dejarán de funcionar. Con este truco instalas Kimi Code CLI y recuperas tu configuración, tus servidores MCP y tus sesiones sin empezar de cero.",
+    "categoria": "Otro",
+    "dificultad": "Avanzado",
+    "ia": "kimi",
+    "enlace": "https://github.com/MoonshotAI/kimi-cli",
+    "fuentes": [
+      "https://github.com/MoonshotAI/kimi-cli"
+    ],
+    "pasos": [
+      "Instala Kimi Code CLI con el comando que corresponde a tu sistema: en macOS o Linux con curl y bash, en Windows con PowerShell, o mediante Homebrew o npm.",
+      "Abre una terminal nueva y ejecuta kimi. En el primer arranque detecta tus datos de Kimi CLI en ~/.kimi/ y te ofrece migrar la configuración, los servidores MCP, el historial de entrada y las sesiones.",
+      "Si prefieres hacerlo cuando quieras, ejecuta kimi migrate. Tus datos originales en ~/.kimi/ no se modifican ni se borran.",
+      "Vuelve a ejecutar /login y autoriza de nuevo tus servidores MCP, porque las credenciales, las autorizaciones MCP y los plugins no se migran.",
+      "Cuando todo funcione, desinstala la versión antigua, por ejemplo con uv tool uninstall kimi-cli o brew uninstall kimi-cli."
+    ],
+    "necesitas": [
+      "Hace falta saber usar la terminal y ejecutar comandos.",
+      "El repositorio antiguo es de solo lectura: no habrá más versiones, correcciones ni actualizaciones de seguridad.",
+      "Las instalaciones existentes dejarán de funcionar, así que conviene migrar cuanto antes.",
+      "La guía completa de migración está en la documentación oficial de Kimi Code CLI."
+    ],
+    "ojo_con": [
+      "Las credenciales de acceso, las autorizaciones de MCP y los plugins no se migran: tendrás que repetirlos a mano.",
+      "El paquete kimi-code de PyPI es un alias antiguo de kimi-cli, no la nueva Kimi Code CLI."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/MoonshotAI/kimi-cli",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-17",
     "titulo": "Pide a Mistral Vibe que te conecte un servidor MCP propio",
     "titulo_google": "Conecta un servidor MCP personalizado a Mistral Vibe",

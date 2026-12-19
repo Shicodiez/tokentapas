@@ -465,30 +465,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-18T06:17",
-    "proxima": "2026-12-18T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Ningún truco confirmado hoy.",
+    "ultima": "2026-12-19T06:23",
+    "proxima": "2026-12-19T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos».",
     "avisos": [
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es la ficha técnica del modelo en GitHub: da pesos, benchmarks y guías de despliegue con frameworks y terminal, pero no explica un truco concreto y completo que un usuario pueda seguir desde la app. Lo único accesible sin código….",
-        "slug": "deepseek",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/deepseek-ai/DeepSeek-V3",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un índice de cuadernos y ejemplos del repositorio, pensado para quien programa y ejecuta notebooks. No describe un truco concreto que se pueda hacer desde la app con pasos claros para un usuario normal, y casi todo lo listado….",
-        "slug": "mistral",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/mistralai/cookbook",
-        "cita": null
-      },
       {
         "fecha": "2026-12-13T06:12",
         "nivel": "info",
@@ -768,6 +748,26 @@
         "confirmado": false,
         "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
         "cita": null
+      },
+      {
+        "fecha": "2026-12-19T06:20",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni flujo práctico que un usuario pueda aplicar con Qwen; solo explica un problema de….",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-19T06:20",
+        "nivel": "info",
+        "texto": "Truco publicado: «Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos» (Kimi, Otro, Avanzado).",
+        "slug": "kimi",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://github.com/MoonshotAI/kimi-cli",
+        "cita": "This project has been archived and is no longer maintained."
       }
     ]
   },

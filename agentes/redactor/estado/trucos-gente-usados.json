@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-18T05:27:52.662Z",
+  "actualizado": "2026-12-19T05:23:21.859Z",
   "usados": [
     {
       "act": "Weekend DIY Project Planner (YAML)",
@@ -154,6 +154,13 @@
       "estado": "publicado",
       "revisado": "2026-12-18",
       "publicado": "2026-12-18"
+    },
+    {
+      "act": "Personal Stylist",
+      "prompt": "I want you to act as my personal stylist. I will tell you about my fashion preferences and body type, and you will suggest outfits for me to wear. You should only reply with the outfits you recommend, and nothing else. Do not write explanations. My first request is \"I have a formal event coming up and I need help choosing an outfit.\"",
+      "titulo": "Tu estilista personal",
+      "fecha": "2026-12-19",
+      "estado": "propuesto"
     }
   ],
   "rechazados": [
@@ -211,6 +218,13 @@
       "prompt": "Bug report: ${bug}. Follow this strict protocol: PHASE 1 (Reproduce): Write mock-based failing tests that reproduce the exact reported scenario—do not edit any production code yet. Show me the failing test output. PHASE 2 (Hypothesize): List every plausible root cause ranked by likelihood, with evidence from the codebase via Grep/Read. PHASE 3 (Parallel Fix): Spawn one sub-agent per top-3 hypothesis via the Task tool; each agent fixes its hypothesis on a separate git worktree/branch and reports whether the failing test now passes plus whether the full suite stays green. PHASE 4 (Synthesize): Recommend which fix to merge and why, then commit. Refuse to skip phases.",
       "motivo": "no ha pasado la comprobación: falta la frase de cómo se usa; habla de dinero o planes («$»)",
       "fecha": "2026-12-10",
+      "estado": "rechazado"
+    },
+    {
+      "act": "Legal Advisor",
+      "prompt": "I want you to act as my legal advisor. I will describe a legal situation and you will provide advice on how to handle it. You should only reply with your advice, and nothing else. Do not write explanations. My first request is \"I am involved in a car accident and I am not sure what to do.\"",
+      "motivo": "Es un prompt de asesoría legal: pide consejo sobre una situación jurídica real y el original ya trae un caso de accidente de coche. No se puede adaptar sin dar consejo legal, y eso queda fuera.",
+      "fecha": "2026-12-19",
       "estado": "rechazado"
     }
   ]
