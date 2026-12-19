@@ -2,27 +2,27 @@
   "tarea": "ocio-deportes-cine-musica",
   "titulo": "¿Qué IA uso para ocio: deportes, cine, música y series?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-16",
-  "generado": "2026-12-17",
-  "firma": "5b1fba867ff3ce10",
+  "actualizado": "2026-12-19",
+  "generado": "2026-12-19",
+  "firma": "f5038bc5153f4821",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para ocio: deportes, cine, música y series, hoy manda Gemini con Gemini 4 Carbon (High), en el puesto 1. Le siguen ChatGPT con GPT-6.3 Astra (Max), en el puesto 2 y Claude con Claude Opus 5.5 (High), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para ocio: deportes, cine, música y series, hoy manda ChatGPT con GPT-6.3 Astra (Max), en el puesto 1. Le siguen Gemini con Gemini 4 Carbon (High), en el puesto 2 y Claude con Claude Opus 5.5 (High), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 4 Carbon (High)",
-      "posicion": 1,
-      "nota": 1535.94,
-      "categoria": "text:industry_entertainment_and_sports_and_media"
-    },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1541.33,
+      "categoria": "text:industry_entertainment_and_sports_and_media"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
       "posicion": 2,
-      "nota": 1534.06,
+      "nota": 1534.39,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     },
     {
@@ -30,7 +30,7 @@
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (High)",
       "posicion": 5,
-      "nota": 1503.16,
+      "nota": 1502.81,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     },
     {
@@ -38,32 +38,32 @@
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
       "posicion": 18,
-      "nota": 1472.59,
+      "nota": 1472.67,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
-      "modelo": "Kimi K3.1 Pro (Max)",
-      "posicion": 29,
-      "nota": 1452.16,
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 30,
+      "nota": 1452.88,
       "categoria": "text:industry_entertainment_and_sports_and_media"
     }
   ],
   "que_sabe_hacer": {
-    "gemini": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Entiende vídeo",
-      "Razona paso a paso"
-    ],
     "chatgpt": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende audio",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
     ],
     "claude": [
       "Entiende imágenes",
@@ -92,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-16",
+      "fecha_datos": "2026-12-18",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

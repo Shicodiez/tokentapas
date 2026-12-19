@@ -2,55 +2,62 @@
   "tarea": "mates-y-deberes",
   "titulo": "¿Qué IA uso para estudiar y hacer deberes de mates?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-16",
-  "generado": "2026-12-17",
-  "firma": "5be5910da24df3b2",
+  "actualizado": "2026-12-19",
+  "generado": "2026-12-19",
+  "firma": "59de6ec2e231cb0f",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para estudiar y hacer deberes de mates, lo que mejor funciona ahora es Gemini con Gemini 4 Argon (High), en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 4 y Qwen con Qwen3.8-Max, en el puesto 16. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para estudiar y hacer deberes de mates, lo que mejor funciona ahora es ChatGPT con GPT-6.3 Astra (Max), en el puesto 1. Le siguen Gemini con Gemini 4 Argon (High), en el puesto 2 y Claude con Claude Opus 5 (High), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1588.79,
+      "categoria": "text:math"
+    },
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Argon (High)",
-      "posicion": 1,
-      "nota": 1540.22,
+      "posicion": 2,
+      "nota": 1540.19,
       "categoria": "text:math"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Fable 5.1 (Max)",
-      "posicion": 4,
-      "nota": 1532.05,
+      "modelo": "Claude Opus 5 (High)",
+      "posicion": 5,
+      "nota": 1531.92,
       "categoria": "text:math"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 16,
-      "nota": 1505.54,
+      "posicion": 17,
+      "nota": 1505.81,
       "categoria": "text:math"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 21,
-      "nota": 1497.43,
-      "categoria": "text:math"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.4 (High)",
-      "posicion": 25,
-      "nota": 1487.91,
+      "posicion": 23,
+      "nota": 1498.29,
       "categoria": "text:math"
     }
   ],
   "que_sabe_hacer": {
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -78,13 +85,6 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Razona paso a paso",
-      "Usa herramientas"
     ]
   },
   "fuentes": [
@@ -92,14 +92,14 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-16",
+      "fecha_datos": "2026-12-18",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {
       "nombre": "Epoch AI",
       "url": "https://epoch.ai/data",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-11",
+      "fecha_datos": "2026-12-17",
       "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
     }
   ]

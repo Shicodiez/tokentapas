@@ -2,55 +2,62 @@
   "tarea": "ciencia-e-historia",
   "titulo": "¿Qué IA uso para ciencia, historia y explicaciones?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-16",
-  "generado": "2026-12-17",
-  "firma": "42dbe699c249f2c4",
+  "actualizado": "2026-12-19",
+  "generado": "2026-12-19",
+  "firma": "9f68a4d745f31577",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "En ciencia, historia y explicaciones, Gemini con Gemini 4 Carbon (High) se lleva el primer puesto: en el puesto 1 de preguntas de expertos. Le siguen Claude con Claude Opus 5.5 (High), en el puesto 3 de preguntas de expertos y Qwen con Qwen3.8-Max, en el puesto 11 de ciencia y sociedad. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En ciencia, historia y explicaciones, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1 de preguntas de expertos. Le siguen Gemini con Gemini 4 Carbon (High), en el puesto 2 de preguntas de expertos y Claude con Claude Opus 5.5 (High), en el puesto 4 de preguntas de expertos. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1589.01,
+      "categoria": "text:expert"
+    },
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
-      "posicion": 1,
-      "nota": 1568.4,
+      "posicion": 2,
+      "nota": 1569.56,
       "categoria": "text:expert"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (High)",
-      "posicion": 3,
-      "nota": 1562.85,
+      "posicion": 4,
+      "nota": 1562.41,
       "categoria": "text:expert"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 11,
-      "nota": 1515.84,
+      "posicion": 13,
+      "nota": 1516.28,
       "categoria": "text:industry_life_and_physical_and_social_science"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 18,
-      "nota": 1516.19,
-      "categoria": "text:expert"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.6 Sol (xHigh)",
       "posicion": 20,
-      "nota": 1515.73,
+      "nota": 1516.52,
       "categoria": "text:expert"
     }
   ],
   "que_sabe_hacer": {
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -78,13 +85,6 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
-    ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1,05 millones de tokens"
     ]
   },
   "fuentes": [
@@ -92,14 +92,14 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-16",
+      "fecha_datos": "2026-12-18",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {
       "nombre": "Epoch AI",
       "url": "https://epoch.ai/data",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-11",
+      "fecha_datos": "2026-12-17",
       "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
     }
   ]

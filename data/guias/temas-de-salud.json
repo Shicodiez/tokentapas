@@ -2,9 +2,9 @@
   "tarea": "temas-de-salud",
   "titulo": "¿Qué IA uso para entender temas de salud?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-16",
-  "generado": "2026-12-17",
-  "firma": "709f4ba51e8ceeb2",
+  "actualizado": "2026-12-19",
+  "generado": "2026-12-19",
+  "firma": "ad96be3dfe757a66",
   "fuente_ranking": "lmarena",
   "aviso": "No sustituye al médico y no sirve para diagnósticos. Ante un problema de salud, acude a un profesional.",
   "resumen": "En entender temas de salud, Gemini con Gemini 4 Argon (High) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 3 y Qwen con Qwen3.8-Max, en el puesto 7. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
@@ -14,7 +14,7 @@
       "nombre": "Gemini",
       "modelo": "Gemini 4 Argon (High)",
       "posicion": 1,
-      "nota": 1541.69,
+      "nota": 1541.77,
       "categoria": "text:industry_medicine_and_healthcare"
     },
     {
@@ -22,7 +22,7 @@
       "nombre": "Claude",
       "modelo": "Claude Fable 5.1 (Max)",
       "posicion": 3,
-      "nota": 1532.4,
+      "nota": 1532.53,
       "categoria": "text:industry_medicine_and_healthcare"
     },
     {
@@ -30,23 +30,23 @@
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
       "posicion": 7,
-      "nota": 1510.54,
+      "nota": 1509.99,
+      "categoria": "text:industry_medicine_and_healthcare"
+    },
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 10,
+      "nota": 1506.95,
       "categoria": "text:industry_medicine_and_healthcare"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 27,
-      "nota": 1482.04,
-      "categoria": "text:industry_medicine_and_healthcare"
-    },
-    {
-      "slug": "grok",
-      "nombre": "Grok",
-      "modelo": "Grok 3 Preview (02-24)",
-      "posicion": 41,
-      "nota": 1468.51,
+      "posicion": 28,
+      "nota": 1482.15,
       "categoria": "text:industry_medicine_and_healthcare"
     }
   ],
@@ -72,6 +72,13 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
     "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -85,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-16",
+      "fecha_datos": "2026-12-18",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
