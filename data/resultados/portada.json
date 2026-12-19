@@ -1,99 +1,99 @@
 {
-  "fecha": "2026-12-18",
-  "fecha_datos": "2026-12-16",
+  "fecha": "2026-12-19",
+  "fecha_datos": "2026-12-18",
   "fuente_ranking": "lmarena",
-  "tarea": "ocio-deportes-cine-musica",
-  "titulo": "Ocio: deportes, cine, música y series",
-  "descripcion": "Recomendaciones, resúmenes y conversaciones sobre lo que te gusta.",
+  "tarea": "dudas-del-dia-a-dia",
+  "titulo": "Dudas del día a día",
+  "descripcion": "Preguntas normales de la vida diaria: ideas, recetas, planes, explicaciones rápidas.",
   "ranking": [
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Carbon (High)",
       "posicion": 1,
-      "nota": 1535.94
+      "nota": 1555.32
     },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
-      "posicion": 2,
-      "nota": 1534.06
+      "posicion": 1,
+      "nota": 1545.25
     },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Opus 5.5 (High)",
-      "posicion": 5,
-      "nota": 1503.16
+      "modelo": "Claude Opus 5 (Max)",
+      "posicion": 2,
+      "nota": 1523.85
     }
   ],
   "mas_usadas": {
     "fuente": "OpenRouter",
     "url": "https://openrouter.ai/rankings",
     "licencia": "CC BY 4.0",
-    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-18T13:23:05.056Z. Licensed under CC BY 4.0.",
-    "fecha": "2026-12-17",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-19T05:11:37.926Z. Licensed under CC BY 4.0.",
+    "fecha": "2026-12-18",
     "modelos": [
       {
         "posicion": 1,
         "modelo": "deepseek/deepseek-v4.1-flash-20261214",
         "proveedor": "deepseek",
-        "tokens": 28714652956303
+        "tokens": 21555741127670
       },
       {
         "posicion": 2,
         "modelo": "deepseek/deepseek-v4.1-flash-20261017",
         "proveedor": "deepseek",
-        "tokens": 7503350983270
+        "tokens": 5925544647525
       },
       {
         "posicion": 3,
         "modelo": "deepseek/deepseek-v4.1-flash-20260910",
         "proveedor": "deepseek",
-        "tokens": 1753066954772
+        "tokens": 1612631765888
       },
       {
         "posicion": 4,
-        "modelo": "z-ai/glm-5.3-flash-20260826",
-        "proveedor": "z-ai",
-        "tokens": 1417079051226
+        "modelo": "anthropic/claude-opus-5.5-20260921",
+        "proveedor": "anthropic",
+        "tokens": 1408232784351
       },
       {
         "posicion": 5,
-        "modelo": "anthropic/claude-opus-5.5-20260921",
-        "proveedor": "anthropic",
-        "tokens": 1360324944136
+        "modelo": "openai/gpt-6-luna-20260922",
+        "proveedor": "openai",
+        "tokens": 1179028476719
       },
       {
         "posicion": 6,
-        "modelo": "openai/gpt-6-luna-20260922",
-        "proveedor": "openai",
-        "tokens": 1295413374709
+        "modelo": "z-ai/glm-5.3-flash-20260826",
+        "proveedor": "z-ai",
+        "tokens": 1128374779292
       },
       {
         "posicion": 7,
-        "modelo": "z-ai/glm-5.4-20261202",
-        "proveedor": "z-ai",
-        "tokens": 1068273735769
+        "modelo": "tencent/hy4-flash-20261116",
+        "proveedor": "tencent",
+        "tokens": 1001501436600
       },
       {
         "posicion": 8,
-        "modelo": "tencent/hy4-flash-20261116",
-        "proveedor": "tencent",
-        "tokens": 918716313143
+        "modelo": "meta/muse-ember-1.1-20261208",
+        "proveedor": "meta",
+        "tokens": 832296124707
       },
       {
         "posicion": 9,
-        "modelo": "meta/muse-ember-1.1-20261208",
-        "proveedor": "meta",
-        "tokens": 780032125092
+        "modelo": "upstage/solar-mini-4-5-20261125",
+        "proveedor": "upstage",
+        "tokens": 708196731372
       },
       {
         "posicion": 10,
         "modelo": "moonshotai/kimi-k3.1-pro-20261023",
         "proveedor": "moonshotai",
-        "tokens": 726381293392
+        "tokens": 682064928931
       }
     ]
   },
@@ -102,9 +102,9 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-16",
+      "fecha_datos": "2026-12-18",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ],
-  "actualizado": "2026-12-18T13:23:05.867Z"
+  "actualizado": "2026-12-19T05:11:38.551Z"
 }
