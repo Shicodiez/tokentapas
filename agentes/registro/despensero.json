@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-19T06:40:47.751Z",
-  "fecha_dia": "2026-12-19",
+  "fecha": "2026-12-20T06:41:00.254Z",
+  "fecha_dia": "2026-12-20",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 4,
@@ -25,7 +25,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
       "nombre": "I'm 80 and built",
@@ -35,7 +35,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
       "nombre": "I left AI agents",
@@ -45,7 +45,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
       "nombre": "AI Era: an open",
@@ -55,7 +55,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     }
   ],
   "altas": [],
@@ -63,6 +63,16 @@
   "cambios": [],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "WiseTom, a personal tutor",
+      "url": "https://wisetom.com/practice/",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Dotplane, SQL editor with",
+      "url": "https://dotplane.ai/app",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "Whiteboard (YC W26)",
       "url": "https://whiteboard.build/",
@@ -91,16 +101,6 @@
     {
       "nombre": "No Slop UI",
       "url": "https://no-slop-ui.dev/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "A logic puzzle game",
-      "url": "https://lasergrid.app/?from=rd-hn2",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "NearAuth",
-      "url": "https://nearauth.ai/continuous-authentication",
       "motivo": "el título no habla de IA"
     },
     {
@@ -162,21 +162,37 @@
       "nombre": "OpenAI and Target team",
       "url": "https://openai.com/index/target-partnership",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
+    },
+    {
+      "nombre": "We built an ML",
+      "url": "https://www.impulselabs.ai/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
+    },
+    {
+      "nombre": "I'm 80 and built",
+      "url": "https://wisdomtable.ai/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
+    },
+    {
+      "nombre": "I left AI agents",
+      "url": "https://cribbinsb.github.io/nanocodec/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
+    },
+    {
+      "nombre": "AI Era: an open",
+      "url": "https://eraofai.org/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
   "avisos": [
-    "We built an ML: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "I'm 80 and built: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "I left AI agents: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "AI Era: an open: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "1 propuestas para Claude en control/despensero-candidatas.json."
+    "4 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
     "escrita": false,
     "archivo": null,
     "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 1 propuesta para Claude. 5 avisos.",
+  "resumen": "Ha dejado 4 propuestas para Claude. 1 aviso.",
   "estado": "ok",
-  "duracion_seg": 43
+  "duracion_seg": 2
 }
