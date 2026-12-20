@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-19T05:19:36.674Z",
-  "fecha_dia": "2026-12-19",
+  "fecha": "2026-12-20T05:14:20.329Z",
+  "fecha_dia": "2026-12-20",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -65,8 +65,8 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 2,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "gemini",
@@ -178,85 +178,108 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 5,
-  "borradores": [
+  "candidatos": 3,
+  "borradores": [],
+  "actualizaciones": [],
+  "descartados": [
     {
-      "archivo": "2026-12-19-chatgpt-estrena-video-en-tiempo-real-con-gpt-live-1-2.md",
-      "archivo_citas": "2026-12-19-chatgpt-estrena-video-en-tiempo-real-con-gpt-live-1-2.json",
-      "titulo": "ChatGPT estrena vídeo en tiempo real con GPT-Live-1.2",
       "ia": "chatgpt",
-      "nombre": "ChatGPT",
+      "titulo": "Introducing GPT-Live-1.2 with full-duplex video",
+      "origen": "rss",
       "tipo": "modelo-nuevo",
-      "fuentes": [
-        "https://openai.com/index/introducing-gpt-live-1-2"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true,
-      "ayuda_google": null
+      "motivo": "ya se había usado antes"
     },
     {
-      "archivo": "2026-12-19-gemini-helium-mas-rapido-para-tareas-en-paralelo.md",
-      "archivo_citas": "2026-12-19-gemini-helium-mas-rapido-para-tareas-en-paralelo.json",
-      "titulo": "Gemini Helium: más rápido para tareas en paralelo",
       "ia": "gemini",
-      "nombre": "Gemini",
+      "titulo": "Introducing Gemini Helium",
+      "origen": "rss",
       "tipo": "modelo-nuevo",
-      "fuentes": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true,
-      "ayuda_google": null
+      "motivo": "ya se había usado antes"
     },
     {
-      "archivo": "2026-12-19-openai-mide-cuanto-control-tienen-los-investigadores-sobre.md",
-      "archivo_citas": "2026-12-19-openai-mide-cuanto-control-tienen-los-investigadores-sobre.json",
-      "titulo": "OpenAI mide cuánto control tienen los investigadores sobre la IA que diseña experimentos",
       "ia": "chatgpt",
-      "nombre": "ChatGPT",
+      "titulo": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "origen": "rss",
       "tipo": "funcion-nueva",
-      "fuentes": [
-        "https://openai.com/index/human-oversight-of-ai-research"
-      ],
-      "citas": 3,
-      "cifras_en_citas": true,
-      "ayuda_google": null
+      "motivo": "ya se había usado antes"
     }
   ],
-  "actualizaciones": [],
-  "descartados": [],
   "trucos": {
     "publicados": [
       {
-        "fecha": "2026-12-19",
-        "titulo": "Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos",
-        "texto": "Kimi CLI está archivado y ya no se mantiene. El truco es pasar a Kimi Code CLI y conservar tu configuración, servidores MCP, historial y sesiones con la migración que ofrece al arrancar.",
+        "fecha": "2026-12-20",
+        "titulo": "Pide a Copilot que haga cambios en tu código desde el editor",
+        "texto": "GitHub Copilot incluye un chat en línea dentro de Visual Studio Code para pedir cambios concretos sin salir del editor. Describes lo que quieres y Copilot propone la edición ahí mismo.",
         "categoria": "Otro",
-        "dificultad": "Avanzado",
-        "ia": "kimi",
-        "nombre": "Kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "cita": "This project has been archived and is no longer maintained.",
+        "dificultad": "Fácil",
+        "ia": "copilot",
+        "nombre": "Copilot",
+        "url": "https://github.com/microsoft/vscode-copilot-chat",
+        "cita": "Use inline chat for targeted edits by pressing Ctrl+I/Cmd+I to open a chat prompt directly in the editor.",
         "archivo": "data/trucos.json",
         "indexar": true
       }
     ],
     "descartados": [
       {
-        "ia": "qwen",
-        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "ia": "kimi",
+        "url": "https://github.com/MoonshotAI/kimi-cli",
         "motivo": "ya se había usado antes"
       },
       {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/gspo/",
-        "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni flujo práctico que un usuario pueda aplicar con Qwen; solo explica un problema de…",
+        "ia": "chatgpt",
+        "url": "https://github.com/openai/openai-cookbook",
+        "titulo": "README oficial de openai/openai-cookbook",
+        "motivo": "no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown",
         "inyeccion": false
       },
       {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par…",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit…",
+        "inyeccion": false
+      },
+      {
+        "ia": "claude",
+        "url": "https://github.com/anthropics/claude-cookbooks",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/13695044?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/14903178?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/14286560?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://github.com/google-gemini/cookbook",
         "motivo": "ya se había usado antes"
       }
     ],
@@ -282,18 +305,18 @@
         },
         {
           "ia": "gemini",
-          "titulo": "Gemini Titanium",
-          "puntos": 741
+          "titulo": "Gemini Helium",
+          "puntos": 814
         },
         {
           "ia": "gemini",
-          "titulo": "Gemini Helium",
-          "puntos": 644
+          "titulo": "Gemini Titanium",
+          "puntos": 743
         },
         {
           "ia": "gemini",
           "titulo": "Gemini Agent",
-          "puntos": 635
+          "puntos": 636
         },
         {
           "ia": "deepseek",
@@ -312,102 +335,155 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Qwen): La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni flujo práctico que un usuario pueda aplicar con Qwen; solo explica un problema de….",
-      "Truco publicado: «Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos»."
+      "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown.",
+      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+      "Truco descartado (ChatGPT): La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
+      "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor»."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Personal Stylist",
-      "fecha": "2026-12-19"
+      "act": "R Programming Interpreter",
+      "fecha": "2026-12-20"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Tu estilista personal",
-      "para_que": "Te sugiere conjuntos según tu tipo de cuerpo y tus gustos, sin explicaciones largas.",
-      "act": "Personal Stylist"
+      "titulo": "Simulador de terminal de R",
+      "para_que": "Sirve para ver qué mostraría la terminal de R al ejecutar comandos, sin abrir R.",
+      "act": "R Programming Interpreter"
     },
-    "descartados": [
-      {
-        "act": "Legal Advisor",
-        "motivo": "Es un prompt de asesoría legal: pide consejo sobre una situación jurídica real y el original ya trae un caso de accidente de coche. No se puede adaptar sin dar consejo legal, y eso queda fuera."
-      }
-    ],
+    "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Tu estilista personal»."
+      "Propuesta de truco de la gente: «Simulador de terminal de R»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50891170",
-      "titulo": "Show HN: Pomar – Small, fast compiling, system programming language"
+      "hilo_hn": "50941287",
+      "titulo": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Pomar, un lenguaje de programación pequeño que compila muy rápido",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50891170"
+      "titulo": "Whiteboard: revisión de código con vídeos y diagramas interactivos",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50941287"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Pomar, un lenguaje de programación pequeño que compila muy rápido»."
+      "Propuesta de montaje: «Whiteboard: revisión de código con vídeos y diagramas interactivos»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/anc95/writely",
-      "nombre": "writely"
+      "repo": "https://github.com/WeWorker/WeWorker",
+      "nombre": "WeWorker"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "Writely",
-      "repo": "https://github.com/anc95/writely"
+      "nombre": "WeWorker",
+      "repo": "https://github.com/WeWorker/WeWorker"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «Writely»."
+      "Propuesta de complemento: «WeWorker»."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [
-      "dudas-del-dia-a-dia",
-      "escribir-correos-cartas-cv",
-      "escritura-creativa",
-      "mates-y-deberes",
-      "ciencia-e-historia",
-      "programar",
-      "crear-web-o-app",
-      "crear-imagenes",
-      "retocar-fotos",
-      "crear-videos",
-      "leer-pdfs-y-documentos",
-      "entender-fotos-y-capturas",
-      "buscar-en-internet",
-      "traducir-e-idiomas",
-      "trabajo-y-negocio",
-      "papeles-y-tramites",
-      "temas-de-salud",
-      "ocio-deportes-cine-musica"
+    "generadas": [],
+    "omitidas": [
+      {
+        "tarea": "dudas-del-dia-a-dia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "escribir-correos-cartas-cv",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "escritura-creativa",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "mates-y-deberes",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ciencia-e-historia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "programar",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "crear-web-o-app",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "crear-imagenes",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "retocar-fotos",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "crear-videos",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "leer-pdfs-y-documentos",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "entender-fotos-y-capturas",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "buscar-en-internet",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "traducir-e-idiomas",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "trabajo-y-negocio",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "papeles-y-tramites",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "temas-de-salud",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ocio-deportes-cine-musica",
+        "motivo": "no han cambiado los resultados"
+      }
     ],
-    "omitidas": [],
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Tu estilista personal».",
-    "Propuesta de montaje: «Pomar, un lenguaje de programación pequeño que compila muy rápido».",
-    "Propuesta de complemento: «Writely».",
-    "Truco descartado (Qwen): La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni flujo práctico que un usuario pueda aplicar con Qwen; solo explica un problema de….",
-    "Truco publicado: «Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos»."
+    "Propuesta de truco de la gente: «Simulador de terminal de R».",
+    "Propuesta de montaje: «Whiteboard: revisión de código con vídeos y diagramas interactivos».",
+    "Propuesta de complemento: «WeWorker».",
+    "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown.",
+    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+    "Truco descartado (ChatGPT): La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
+    "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-19"
+    "fecha": "2026-12-20"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos».",
-  "duracion_seg": 236,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor».",
+  "duracion_seg": 151,
   "estado": "ok"
 }

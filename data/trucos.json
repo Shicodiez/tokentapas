@@ -1,5 +1,42 @@
 [
   {
+    "fecha": "2026-12-20",
+    "titulo": "Pide a Copilot que haga cambios en tu código desde el editor",
+    "titulo_google": "Cómo usar el chat en línea de Copilot en VS Code",
+    "texto": "GitHub Copilot incluye un chat en línea dentro de Visual Studio Code para pedir cambios concretos sin salir del editor. Describes lo que quieres y Copilot propone la edición ahí mismo.",
+    "para_que_te_sirve": "Estás refactorizando un método y no quieres irte a otra ventana a explicar el cambio. Abres el chat en línea, escribes qué quieres y ves la propuesta aplicada en el código. También sirve para añadir manejo de errores o para que te explique un algoritmo complejo mientras lo tienes delante.",
+    "categoria": "Otro",
+    "dificultad": "Fácil",
+    "ia": "copilot",
+    "enlace": "https://github.com/microsoft/vscode-copilot-chat",
+    "fuentes": [
+      "https://github.com/microsoft/vscode-copilot-chat"
+    ],
+    "pasos": [
+      "Abre Visual Studio Code con tu proyecto y coloca el cursor en el archivo que quieres tocar.",
+      "Pulsa Ctrl+I en Windows o Linux, o Cmd+I en Mac, para abrir el chat en línea en el editor.",
+      "Escribe en el chat qué cambio quieres, por ejemplo: «añade manejo de errores a este método».",
+      "Revisa la propuesta que aparece en el propio editor y acéptala o ajústala antes de seguir.",
+      "Si quieres que te explique un algoritmo complejo, pídeselo en ese mismo chat sin salir del archivo."
+    ],
+    "necesitas": [
+      "Tener Visual Studio Code instalado y la extensión de Copilot Chat.",
+      "Usar la versión más reciente de VS Code: cada versión de Copilot Chat solo es compatible con la última de VS Code.",
+      "Tener una suscripción activa de GitHub Copilot; la página menciona que hay una opción gratuita para empezar.",
+      "Al usar Copilot Chat aceptas sus términos de vista previa y la nota de transparencia."
+    ],
+    "ojo_con": [
+      "Si tienes una versión antigua de VS Code, no podrás usar la última versión de Copilot Chat.",
+      "Solo las versiones más recientes de Copilot Chat usan los modelos más nuevos del servicio."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/microsoft/vscode-copilot-chat",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-19",
     "titulo": "Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos",
     "titulo_google": "Cómo migrar Kimi CLI a Kimi Code CLI",

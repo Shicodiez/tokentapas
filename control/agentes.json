@@ -465,50 +465,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-19T06:23",
-    "proxima": "2026-12-19T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Migra tu Kimi CLI a Kimi Code CLI sin perder tus datos».",
+    "ultima": "2026-12-20T06:16",
+    "proxima": "2026-12-20T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor».",
     "avisos": [
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un anuncio técnico de un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, botón ni flujo que un usuario pueda usar con la IA, así que no hay un truco práctico que se pueda explicar….",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://qwenlm.github.io/blog/gspo/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página anuncia que el proyecto está archivado y ya no se mantiene, y que las instalaciones existentes dejarán de funcionar. El único contenido práctico es la migración a otra herramienta, así que no hay un truco honesto que se pueda hac….",
-        "slug": "kimi",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/MoonshotAI/kimi-cli",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un repositorio de ejemplos de código para la API de OpenAI, no una función de ChatGPT que un usuario pueda usar desde la app. El único 'truco' posible sería configurar una clave de API y ejecutar notebooks en Python, lo que ex….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es una actualización de la tarjeta de seguridad del modelo: describe de dónde salen los datos de entrenamiento y remite a documentos anteriores, pero no explica ninguna función, botón ni procedimiento que un usuario pueda seguir….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "cita": null
-      },
       {
         "fecha": "2026-12-13T06:12",
         "nivel": "ojo",
@@ -768,6 +728,46 @@
         "confirmado": true,
         "fuente": "https://github.com/MoonshotAI/kimi-cli",
         "cita": "This project has been archived and is no longer maintained."
+      },
+      {
+        "fecha": "2026-12-20T06:14",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown.",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-20T06:14",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-20T06:14",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-20T06:14",
+        "nivel": "info",
+        "texto": "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor» (Copilot, Otro, Fácil).",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
+        "cita": "Use inline chat for targeted edits by pressing Ctrl+I/Cmd+I to open a chat prompt directly in the editor."
       }
     ]
   },
