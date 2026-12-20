@@ -1,14 +1,14 @@
 {
-  "fecha": "2026-12-19T06:43",
-  "fecha_dia": "2026-12-19",
+  "fecha": "2026-12-20T06:22",
+  "fecha_dia": "2026-12-20",
   "estado": "ojo",
-  "resumen": "648 textos traducidos en 11 idiomas; quedan 1.",
-  "segundos": 72,
+  "resumen": "231 textos traducidos en 11 idiomas; quedan 1.",
+  "segundos": 50,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -17,9 +17,9 @@
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 59,
-      "hechas": 59,
-      "corregidas": 0,
+      "faltaban": 21,
+      "hechas": 21,
+      "corregidas": 1,
       "rechazadas": [],
       "titulos_largos": 0,
       "titulos_acortados": 0,
@@ -27,8 +27,8 @@
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -37,8 +37,8 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -47,18 +47,18 @@
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
-      "titulos_largos": 1,
-      "titulos_acortados": 1,
+      "titulos_largos": 0,
+      "titulos_acortados": 0,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -67,23 +67,18 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 59,
-      "hechas": 58,
+      "faltaban": 22,
+      "hechas": 22,
       "corregidas": 0,
-      "rechazadas": [
-        {
-          "es": "Gemini Helium llega después de que Gemini haya reforzado su parte de imágenes con Nano Banana {n1}, como se cuenta en <1",
-          "fallo": "queda un signo ¿ o ¡, que solo se usa en español"
-        }
-      ],
+      "rechazadas": [],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 1
+      "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -92,18 +87,23 @@
     },
     "pl": {
       "nombre": "Polski",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 20,
       "corregidas": 0,
-      "rechazadas": [],
+      "rechazadas": [
+        {
+          "es": "<1>Idea para ti:</1> Pídele a tu IA que, antes de tocar código, te dibuje un diagrama del cambio y enlace cada decisión ",
+          "fallo": "el pasado en «-łeś/-łaś» obliga a decir si el lector es hombre o mujer: usa el presente o una forma impersonal"
+        }
+      ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 0
+      "quedan": 1
     },
     "ro": {
       "nombre": "Română",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -112,8 +112,8 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "faltaban": 59,
-      "hechas": 59,
+      "faltaban": 21,
+      "hechas": 21,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -122,10 +122,10 @@
     }
   },
   "uso": {
-    "llamadas": 76,
-    "entrada": 172262,
-    "salida": 62042
+    "llamadas": 30,
+    "entrada": 50549,
+    "salida": 15692
   },
-  "gasto_dolares": 0.063,
+  "gasto_dolares": 0.017,
   "avisos": []
 }
