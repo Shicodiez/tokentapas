@@ -2,19 +2,20 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "trucos-gente/propuesta.json",
-  "hash": "def455e4d699b112e3f4a4616cdcc3bba872656415837e6942324e95501a4397",
-  "revisado": "2026-12-19T05:23:54.970Z",
-  "fecha_dia": "2026-12-19",
-  "estado": "aprobado",
-  "motivos": [],
+  "hash": "1ea94d39d05252153bb5f7851379b4dcaa6bb0fc18eb2bbfacf69f722c2f2a02",
+  "revisado": "2026-12-20T05:17:26.530Z",
+  "fecha_dia": "2026-12-20",
+  "estado": "rechazado",
+  "motivos": [
+    "licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)"
+  ],
   "comprobacion": {
-    "licencia": true,
+    "licencia": false,
     "original_en_csv": true,
     "sin_descarte": true,
     "sin_repetir": true,
-    "segunda_opinion": "acepta",
-    "aporta": true
+    "segunda_opinion": null
   },
-  "titulo": "Tu estilista personal",
+  "titulo": "Simulador de terminal de R",
   "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv"
 }

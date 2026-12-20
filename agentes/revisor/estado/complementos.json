@@ -2,19 +2,20 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "complementos/propuesta.json",
-  "hash": "0261c47f5a0e454d9ffd6a1cfd52591e5c258eb657029a8a78210fe23cafc57e",
-  "revisado": "2026-12-19T05:23:58.517Z",
-  "fecha_dia": "2026-12-19",
-  "estado": "aprobado",
-  "motivos": [],
+  "hash": "56868136cb1b3319920e74d091c1e49d5510730d1268ae72ca636122c598dcc3",
+  "revisado": "2026-12-20T05:17:27.517Z",
+  "fecha_dia": "2026-12-20",
+  "estado": "rechazado",
+  "motivos": [
+    "repositorio: robots.txt respondió 403: no se permite leer"
+  ],
   "comprobacion": {
-    "repo": true,
-    "licencia": true,
-    "sin_clave": true,
+    "repo": false,
+    "licencia": false,
+    "sin_clave": false,
     "sin_repetir": true,
-    "segunda_opinion": "acepta",
-    "aporta": false
+    "segunda_opinion": null
   },
-  "titulo": "Writely",
-  "fuente": "https://github.com/anc95/writely"
+  "titulo": "WeWorker",
+  "fuente": "https://github.com/WeWorker/WeWorker"
 }
