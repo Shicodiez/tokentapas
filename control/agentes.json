@@ -465,60 +465,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-20T06:16",
-    "proxima": "2026-12-20T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor».",
+    "ultima": "2026-12-21T06:17",
+    "proxima": "2026-12-21T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
     "avisos": [
-      {
-        "fecha": "2026-12-13T06:12",
-        "nivel": "ojo",
-        "texto": "Trucos de la gente: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer). No se publica nada.",
-        "slug": null,
-        "tipo": "licencia",
-        "confirmado": false,
-        "fuente": "https://api.github.com/repos/f/awesome-chatgpt-prompts/readme",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-14T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es el README de un repositorio archivado y remite a otro sitio para el desarrollo activo. Aunque menciona funciones como el chat en línea o los agentes, no da pasos concretos para hacer un truco desde la app, y los requisitos que….",
-        "slug": "copilot",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-14T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía de uso de Copilot. No describe ninguna función, botón ni procedimiento que un usuario pueda seguir para sacar partido a la herramienta, así que no hay t….",
-        "slug": "copilot",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-14T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un discurso de keynote con anuncios de plataforma para empresas (Copilot Workspaces, Microsoft IQ, Agent 365, Perception, modelos en Foundry). No da pasos concretos que una persona pueda seguir desde la app para hacer un truco….",
-        "slug": "copilot",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-14T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: no ha pasado la comprobación: en pasos[5] no puede haber enlaces con http; el paso 5 copia un trozo de la página; hay que escribirlo con otras palabras.",
-        "slug": "grok",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/xai-org/xai-cookbook",
-        "cita": null
-      },
       {
         "fecha": "2026-12-14T06:12",
         "nivel": "info",
@@ -618,16 +568,6 @@
         "confirmado": true,
         "fuente": "https://github.com/mistralai/cookbook",
         "cita": "Build a custom MCP server (tic-tac-toe) and connect it to Vibe"
-      },
-      {
-        "fecha": "2026-12-18T06:16",
-        "nivel": "info",
-        "texto": "Ningún truco confirmado hoy.",
-        "slug": null,
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": null,
-        "cita": null
       },
       {
         "fecha": "2026-12-18T06:16",
@@ -752,6 +692,26 @@
       {
         "fecha": "2026-12-20T06:14",
         "nivel": "info",
+        "texto": "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor» (Copilot, Otro, Fácil).",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
+        "cita": "Use inline chat for targeted edits by pressing Ctrl+I/Cmd+I to open a chat prompt directly in the editor."
+      },
+      {
+        "fecha": "2026-12-21T06:16",
+        "nivel": "info",
+        "texto": "Ningún truco confirmado hoy.",
+        "slug": null,
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:16",
+        "nivel": "info",
         "texto": "Candidato de truco descartado: La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
         "slug": "chatgpt",
         "tipo": "truco",
@@ -760,14 +720,54 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-20T06:14",
+        "fecha": "2026-12-21T06:16",
         "nivel": "info",
-        "texto": "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor» (Copilot, Otro, Fácil).",
+        "texto": "Candidato de truco descartado: no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos.",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
         "slug": "copilot",
         "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
-        "cita": "Use inline chat for targeted edits by pressing Ctrl+I/Cmd+I to open a chat prompt directly in the editor."
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr….",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
       }
     ]
   },

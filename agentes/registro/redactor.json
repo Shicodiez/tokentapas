@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-20T05:14:20.329Z",
-  "fecha_dia": "2026-12-20",
+  "fecha": "2026-12-21T05:16:26.125Z",
+  "fecha_dia": "2026-12-21",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,8 +11,8 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 2,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "chatgpt",
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -56,8 +56,8 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 1,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "gemini",
@@ -178,66 +178,25 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 3,
+  "candidatos": 0,
   "borradores": [],
   "actualizaciones": [],
-  "descartados": [
-    {
-      "ia": "chatgpt",
-      "titulo": "Introducing GPT-Live-1.2 with full-duplex video",
-      "origen": "rss",
-      "tipo": "modelo-nuevo",
-      "motivo": "ya se había usado antes"
-    },
-    {
-      "ia": "gemini",
-      "titulo": "Introducing Gemini Helium",
-      "origen": "rss",
-      "tipo": "modelo-nuevo",
-      "motivo": "ya se había usado antes"
-    },
-    {
-      "ia": "chatgpt",
-      "titulo": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "ya se había usado antes"
-    }
-  ],
+  "descartados": [],
   "trucos": {
-    "publicados": [
-      {
-        "fecha": "2026-12-20",
-        "titulo": "Pide a Copilot que haga cambios en tu código desde el editor",
-        "texto": "GitHub Copilot incluye un chat en línea dentro de Visual Studio Code para pedir cambios concretos sin salir del editor. Describes lo que quieres y Copilot propone la edición ahí mismo.",
-        "categoria": "Otro",
-        "dificultad": "Fácil",
-        "ia": "copilot",
-        "nombre": "Copilot",
-        "url": "https://github.com/microsoft/vscode-copilot-chat",
-        "cita": "Use inline chat for targeted edits by pressing Ctrl+I/Cmd+I to open a chat prompt directly in the editor.",
-        "archivo": "data/trucos.json",
-        "indexar": true
-      }
-    ],
+    "publicados": [],
     "descartados": [
-      {
-        "ia": "kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "motivo": "ya se había usado antes"
-      },
       {
         "ia": "chatgpt",
         "url": "https://github.com/openai/openai-cookbook",
         "titulo": "README oficial de openai/openai-cookbook",
-        "motivo": "no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown",
+        "motivo": "no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos",
         "inyeccion": false
       },
       {
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par…",
+        "motivo": "La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n…",
         "inyeccion": false
       },
       {
@@ -281,22 +240,88 @@
         "ia": "gemini",
         "url": "https://github.com/google-gemini/cookbook",
         "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "copilot",
+        "url": "https://github.com/microsoft/vscode-copilot-chat",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
+        "inyeccion": false
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar.",
+        "inyeccion": false
+      },
+      {
+        "ia": "grok",
+        "url": "https://github.com/xai-org/xai-cookbook",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "deepseek",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "mistral",
+        "url": "https://github.com/mistralai/cookbook",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/gspo/",
+        "titulo": "Anuncio del RSS oficial de Qwen",
+        "motivo": "La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "kimi",
+        "url": "https://github.com/MoonshotAI/kimi-cli",
+        "motivo": "ya se había usado antes"
       }
     ],
     "ideas": {
-      "hacker_news": 12,
+      "hacker_news": 14,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT: Chat, Work and Codex now share usage limits",
-          "puntos": 160
+          "puntos": 161
+        },
+        {
+          "ia": "chatgpt",
+          "titulo": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
+          "puntos": 82
         },
         {
           "ia": "chatgpt",
           "titulo": "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
           "puntos": 42
+        },
+        {
+          "ia": "claude",
+          "titulo": "Anthropic to block Claude from being used to pretrain new AI models",
+          "puntos": 263
         },
         {
           "ia": "claude",
@@ -306,7 +331,7 @@
         {
           "ia": "gemini",
           "titulo": "Gemini Helium",
-          "puntos": 814
+          "puntos": 826
         },
         {
           "ia": "gemini",
@@ -316,83 +341,80 @@
         {
           "ia": "gemini",
           "titulo": "Gemini Agent",
-          "puntos": 636
-        },
-        {
-          "ia": "deepseek",
-          "titulo": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
-          "puntos": 238
-        },
-        {
-          "ia": "deepseek",
-          "titulo": "DeepSeek v4.1 Flash 1214 after an hour of use",
-          "puntos": 193
+          "puntos": 637
         }
       ]
     },
     "build": {
-      "ok": true,
+      "ok": null,
       "error": null
     },
     "avisos": [
-      "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown.",
-      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+      "Truco descartado (ChatGPT): no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos.",
+      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n….",
       "Truco descartado (ChatGPT): La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
-      "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor»."
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+      "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
+      "Truco descartado (Qwen): La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr….",
+      "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "R Programming Interpreter",
-      "fecha": "2026-12-20"
+      "act": "Software Quality Assurance Tester",
+      "fecha": "2026-12-21"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Simulador de terminal de R",
-      "para_que": "Sirve para ver qué mostraría la terminal de R al ejecutar comandos, sin abrir R.",
-      "act": "R Programming Interpreter"
+      "titulo": "Probador de calidad de software",
+      "para_que": "Sirve para que una IA haga de tester y te saque informes de fallos de una aplicación.",
+      "act": "Software Quality Assurance Tester"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Simulador de terminal de R»."
+      "Propuesta de truco de la gente: «Probador de calidad de software»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50941287",
-      "titulo": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR"
+      "hilo_hn": "50936869",
+      "titulo": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Whiteboard: revisión de código con vídeos y diagramas interactivos",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50941287"
+      "titulo": "Impulse AI: un agente que hace el ciclo de machine learning por ti",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50936869"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Whiteboard: revisión de código con vídeos y diagramas interactivos»."
+      "Propuesta de montaje: «Impulse AI: un agente que hace el ciclo de machine learning por ti»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/WeWorker/WeWorker",
-      "nombre": "WeWorker"
+      "repo": "https://github.com/ChatGPTNextWeb/NextChat",
+      "nombre": "NextChat"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "WeWorker",
-      "repo": "https://github.com/WeWorker/WeWorker"
+      "nombre": "NextChat",
+      "repo": "https://github.com/ChatGPTNextWeb/NextChat"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «WeWorker»."
+      "Propuesta de complemento: «NextChat»."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [],
+    "generadas": [
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar"
+    ],
     "omitidas": [
       {
         "tarea": "dudas-del-dia-a-dia",
@@ -404,18 +426,6 @@
       },
       {
         "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "mates-y-deberes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ciencia-e-historia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "programar",
         "motivo": "no han cambiado los resultados"
       },
       {
@@ -470,20 +480,23 @@
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Simulador de terminal de R».",
-    "Propuesta de montaje: «Whiteboard: revisión de código con vídeos y diagramas interactivos».",
-    "Propuesta de complemento: «WeWorker».",
-    "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[4] no puede llevar HTML ni markdown; pasos[4] no puede llevar HTML ni markdown.",
-    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+    "Propuesta de truco de la gente: «Probador de calidad de software».",
+    "Propuesta de montaje: «Impulse AI: un agente que hace el ciclo de machine learning por ti».",
+    "Propuesta de complemento: «NextChat».",
+    "Truco descartado (ChatGPT): no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos.",
+    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n….",
     "Truco descartado (ChatGPT): La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
-    "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor»."
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+    "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
+    "Truco descartado (Qwen): La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr….",
+    "Ningún truco confirmado hoy."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-20"
+    "fecha": "2026-12-21"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor».",
-  "duracion_seg": 151,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
+  "duracion_seg": 38,
   "estado": "ok"
 }
