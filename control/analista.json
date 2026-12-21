@@ -3500,50 +3500,25 @@
   "propuestas": [
     {
       "tipo": "seo",
-      "titulo": "Arreglar las páginas que no cargan y no tienen descripción",
-      "porque": "Varias páginas importantes (portada, lista de IAs, novedades, temáticas, guías y privacidad) devuelven un error 403 y no tienen descripción para buscadores. Además, el sitemap no responde. Eso frena que Google entienda y muestre la web. Revisaría por qué esas páginas bloquean el acceso y añadiría una descripción a cada una; después, comprobaría que el sitemap vuelva a funcionar.",
+      "titulo": "Arreglar las páginas que no cargan y el sitemap",
+      "porque": "Varias páginas importantes (portada, lista de IAs, novedades, temáticas, guías y privacidad) devuelven un error 403 y no tienen descripción para buscadores. Además, el sitemap no responde. Mientras siga así, los buscadores no pueden leer ni mostrar bien esas páginas, y eso frena las visitas que llegan desde búsquedas. Lo primero sería dejar que esas páginas carguen con normalidad, añadirles una descripción y hacer que el sitemap responda.",
       "datos_usados": [
         "seo.ok: false",
         "6 páginas con problemas",
         "/: responde 403 y no tiene descripción",
-        "/ias/: responde 403 y no tiene descripción",
-        "/novedades/: responde 403 y no tiene descripción",
-        "/tematicas/: responde 403 y no tiene descripción",
-        "/guias/: responde 403 y no tiene descripción",
-        "/legal/privacidad/: responde 403 y no tiene descripción"
+        "/ias/, /novedades/, /tematicas/, /guias/ y /legal/privacidad/: responden 403 y no tienen descripción",
+        "el sitemap no responde",
+        "search_console: 1055 impresiones y 2 clics"
       ]
     },
     {
       "tipo": "mejora",
       "titulo": "Mejorar la guía de Mistral Vibe con lo que más se busca",
-      "porque": "Mistral es el tema que más sube en Wikipedia y la guía de Mistral Vibe ya existe. Las búsquedas sobre Mistral Vibe aparecen en Search Console, pero no generan clics. Mejoraría esa guía para responder mejor a lo que la gente busca: qué es, para qué sirve y cómo se usa, con un título y una descripción más claros.",
+      "porque": "Mistral es el tema que más sube y ya tiene guía y ficha en la web. En las búsquedas aparecen muchas formas distintas de escribir el nombre (mistral vibe, mistralvibe, vibe mistral, mistra vibe, vibes mistral) y preguntas como qué es o para qué sirve. Mejoraría la guía que ya existe para responder a esas dudas desde el principio y con el nombre bien claro, en vez de crear otra guía igual.",
       "datos_usados": [
-        "Mistral sube un 49,7% en Wikipedia (de 187 a 280)",
-        "ya existe la guía '¿Qué es Mistral Vibe y para qué sirve?'",
-        "consulta 'mistral vibe': 15 impresiones, 0 clics",
-        "consulta 'que es mistral vibe': 1 impresión, 0 clics",
-        "consulta 'mistralvibe': 3 impresiones, 0 clics"
-      ]
-    },
-    {
-      "tipo": "guia-nueva",
-      "titulo": "Guía nueva: qué es Anthropic y cómo se usa",
-      "porque": "Anthropic aparece como tema en subida en Google Trends y todavía no hay ninguna guía ni ficha en la web. Una guía que explique qué es Anthropic y para qué sirve cubriría una búsqueda que ahora mismo no tiene respuesta en TokenTapas.",
-      "datos_usados": [
-        "tema 'anthropic' en Google Trends, 3 días, 4 países, tráfico 200+",
-        "ya_en_web: vacío"
-      ]
-    },
-    {
-      "tipo": "mejora",
-      "titulo": "Reforzar la guía de Copilot para responder a las dudas más repetidas",
-      "porque": "Copilot tiene muchas búsquedas en Search Console, pero ninguna genera clics y la guía existente aparece muy abajo. Mejoraría la guía de Copilot para responder de forma directa a las preguntas más habituales: qué es, para qué sirve y qué se puede hacer con él.",
-      "datos_usados": [
-        "consulta 'copilot': 16 impresiones, 0 clics",
-        "consulta 'copilot ai': 11 impresiones, 0 clics",
-        "consulta 'que es copilot': 8 impresiones, 0 clics",
-        "consulta 'para que sirve copilot': 2 impresiones, 0 clics",
-        "la página /guias/que-es-copilot/ tiene 42 impresiones y 0 clics"
+        "tendencia Mistral: sube un 77% (de 187 a 331)",
+        "ya_en_web: guía '¿Qué es Mistral Vibe y para qué sirve?' y ficha 'Mistral Vibe'",
+        "consultas: mistral vibe (15 impresiones), mistralvibe (3), vibe mistral (3), mistra vibe (2), vibes mistral (2), que es mistral vibe (1)"
       ]
     }
   ],
@@ -3566,8 +3541,8 @@
         }
       ],
       "wikipedia": {
-        "porcentaje": 49.7,
-        "actual": 280,
+        "porcentaje": 77,
+        "actual": 331,
         "anterior": 187,
         "proyectos": 1
       }
@@ -3587,7 +3562,7 @@
     {
       "tema": "openai",
       "dias": 2,
-      "paises": 1,
+      "paises": 4,
       "fuente": "Google Trends",
       "ya_en_web": [
         {
@@ -3604,18 +3579,18 @@
     "subidas": [
       {
         "tema": "Mistral",
-        "actual": 280,
+        "actual": 331,
         "anterior": 187,
         "proyectos": [
           {
             "proyecto": "es.wikipedia",
             "titulo": "Mistral AI",
-            "actual": 280,
+            "actual": 331,
             "anterior": 187
           }
         ],
-        "diferencia": 93,
-        "porcentaje": 49.7,
+        "diferencia": 144,
+        "porcentaje": 77,
         "nuevo": false,
         "sube": true,
         "baja": false
