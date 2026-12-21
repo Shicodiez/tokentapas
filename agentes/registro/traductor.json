@@ -1,14 +1,14 @@
 {
-  "fecha": "2026-12-20T06:22",
-  "fecha_dia": "2026-12-20",
+  "fecha": "2026-12-21T06:26",
+  "fecha_dia": "2026-12-21",
   "estado": "ojo",
-  "resumen": "231 textos traducidos en 11 idiomas; quedan 1.",
-  "segundos": 50,
+  "resumen": "43 textos traducidos en 11 idiomas; quedan 2.",
+  "segundos": 39,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -17,9 +17,9 @@
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 21,
-      "hechas": 21,
-      "corregidas": 1,
+      "faltaban": 4,
+      "hechas": 4,
+      "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
       "titulos_acortados": 0,
@@ -27,8 +27,8 @@
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -37,8 +37,8 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -47,18 +47,23 @@
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 3,
       "corregidas": 0,
-      "rechazadas": [],
+      "rechazadas": [
+        {
+          "es": "Impulse AI: un agente que hace el ciclo de machine learning por ti",
+          "fallo": "se ha quedado en español"
+        }
+      ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 0
+      "quedan": 1
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -67,8 +72,8 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 22,
-      "hechas": 22,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -77,8 +82,8 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -87,8 +92,8 @@
     },
     "pl": {
       "nombre": "Polski",
-      "faltaban": 21,
-      "hechas": 20,
+      "faltaban": 5,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -102,8 +107,8 @@
     },
     "ro": {
       "nombre": "Română",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -112,8 +117,8 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 4,
+      "hechas": 4,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -123,9 +128,9 @@
   },
   "uso": {
     "llamadas": 30,
-    "entrada": 50549,
-    "salida": 15692
+    "entrada": 31746,
+    "salida": 3694
   },
-  "gasto_dolares": 0.017,
+  "gasto_dolares": 0.007,
   "avisos": []
 }

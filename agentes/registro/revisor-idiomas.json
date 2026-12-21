@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-20T06:23",
-  "fecha_dia": "2026-12-20",
+  "fecha": "2026-12-21T06:27",
+  "fecha_dia": "2026-12-21",
   "estado": "ok",
-  "resumen": "238 textos revisados y dados por buenos, 5 correcciones; quedan 0 sin sello.",
-  "segundos": 60,
+  "resumen": "40 textos revisados y dados por buenos, 2 correcciones; quedan 0 sin sello.",
+  "segundos": 42,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3424,
-      "por_revisar": 21,
-      "sellados": 21,
+      "en_uso": 3428,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,21 +18,20 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3424,
-      "por_revisar": 21,
-      "sellados": 21,
+      "en_uso": 3428,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -41,17 +40,11 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Schreib im Chat, welche Änderung du willst, zum Beispiel: „Füge diesem Methode Fehlerbehandlung hinzu“.",
-          "ahora": "Schreib im Chat, welche Änderung du willst, zum Beispiel: „Füge dieser Methode Fehlerbehandlung hinzu“.",
-          "motivo": "«diesem Methode» falta concordancia (die Methode)"
-        }
-      ],
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
@@ -59,100 +52,88 @@
     "it": {
       "nombre": "Italiano",
       "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "GitHub Copilot include una chat in linea dentro Visual Studio Code per chiedere modifiche concrete senza uscire dall'editor. Descrivi quello che vuoi e Copilot propone la modifica lì stesso.",
-          "ahora": "GitHub Copilot include una chat in linea dentro Visual Studio Code per chiedere modifiche concrete senza uscire dall'editor. Descrivi quello che vuoi e Copilot propone la modifica lì.",
-          "motivo": "«dentro Visual Studio Code» sin «di»; «lì stesso» suena raro"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Pakai versi VS Code terbaru: setiap versi Copilot Chat hanya kompatibel dengan VS Code versi terakhir.",
-          "ahora": "Pakai versi VS Code terbaru: setiap versi Copilot Chat hanya kompatibel dengan versi VS Code terbaru.",
-          "motivo": "«VS Code versi terakhir» poco natural"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 8,
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 3461,
-      "por_revisar": 32,
-      "sellados": 32,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Gemini Helium, Gemini'nin görsel tarafını Nano Banana {n1} ile güçlendirmesinin ardından geliyor; bu da <1>Gemini, görsel oluşturma ve düzenleme için Nano Banana {n2} ile sahneye çıkıyor</1> yazısında anlatılıyor. Görsel",
-          "ahora": "Gemini Helium, Gemini'nin görsel tarafını Nano Banana {n1} ile güçlendirmesinin ardından geliyor; bu da <1>Gemini, görsel oluşturma ve düzenleme için Nano Banana {n2} ile sahneye çıkıyor</1> yazısında anlatılıyor. Görsel",
-          "motivo": "«sömürmek» suena literal y negativo; «sıraya koyuyor» no es natural"
-        },
-        {
-          "antes": "Copilot'tan düzenleyiciden çıkmandan kodunda değişiklik yapmasını iste",
-          "ahora": "Copilot'tan düzenleyiciden çıkmadan kodunda değişiklik yapmasını iste",
-          "motivo": "«düzenleyiciden çıkmandan» no concuerda con «iste»; se pierde «desde el editor»"
-        }
-      ],
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "rechazadas": 1,
       "quedan": 0
     },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Sana fikir:</1> Yapay zekândan eğitimden önce veri sızıntılarını ve doğrulamayı kontrol etmen için bir yapılacaklar listesi istemesini söyle.",
+          "ahora": "<1>Sana fikir:</1> Yapay zekândan eğitimden önce veri sızıntılarını ve doğrulamayı kontrol etmen için bir yapılacaklar listesi hazırlamasını iste.",
+          "motivo": "«İstemesini söyle» invierte el sentido: es pedir a la IA que haga la lista, no que la pida"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3457,
-      "por_revisar": 17,
-      "sellados": 17,
+      "en_uso": 3461,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Idee pentru tine:</1> Cere-i AI-ului tău o listă de verificare pentru a prinde scurgerile de date și a verifica validarea înainte de antrenare.",
+          "ahora": "<1>Idee pentru tine:</1> Cere-i AI-ului tău o listă de verificare pentru a revizui scurgerile de date și validarea înainte de antrenare.",
+          "motivo": "«AI-ului» no se usa; además cambia el sentido (revisar fugas y validación)"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3461,
-      "por_revisar": 21,
-      "sellados": 21,
+      "en_uso": 3465,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -161,10 +142,10 @@
     }
   },
   "uso": {
-    "llamadas": 26,
-    "entrada": 37098,
-    "salida": 2108
+    "llamadas": 18,
+    "entrada": 14549,
+    "salida": 554
   },
-  "gasto_dolares": 0.007,
+  "gasto_dolares": 0.003,
   "avisos": []
 }
