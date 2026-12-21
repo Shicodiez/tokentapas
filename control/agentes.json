@@ -776,20 +776,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-20T06:17",
-    "proxima": "2026-12-20T07:00",
-    "resumen": "No había borradores nuevos que revisar. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: rechazado.",
+    "ultima": "2026-12-21T06:17",
+    "proxima": "2026-12-21T07:00",
+    "resumen": "No había borradores nuevos. Guías: 3 aprobadas y 0 rechazadas. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: rechazado.",
     "avisos": [
-      {
-        "fecha": "2026-12-15T06:14",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «Meta: varios repos de Git como si fueran uno solo, en Rust».",
-        "slug": null,
-        "tipo": "montajes",
-        "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50746858",
-        "cita": null
-      },
       {
         "fecha": "2026-12-15T06:14",
         "nivel": "info",
@@ -1052,16 +1042,6 @@
       },
       {
         "fecha": "2026-12-20T06:17",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado el truco de la gente: licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-20T06:17",
         "nivel": "info",
         "texto": "Revisor: aprobado el montaje «Whiteboard: revisión de código con vídeos y diagramas interactivos».",
         "slug": null,
@@ -1071,13 +1051,33 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-20T06:17",
+        "fecha": "2026-12-21T06:17",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el truco de la gente: licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:17",
         "nivel": "ojo",
         "texto": "Revisor: rechazado el complemento: repositorio: robots.txt respondió 403: no se permite leer",
         "slug": null,
         "tipo": "complementos",
         "confirmado": true,
-        "fuente": "https://github.com/WeWorker/WeWorker",
+        "fuente": "https://github.com/ChatGPTNextWeb/NextChat",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-21T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Impulse AI: un agente que hace el ciclo de machine learning por ti».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50936869",
         "cita": null
       }
     ]
