@@ -1,17 +1,29 @@
 {
   "agente": "publicador-guias",
   "version": 1,
-  "fecha": "2026-12-20T05:17:52.859Z",
-  "fecha_dia": "2026-12-20",
+  "fecha": "2026-12-21T05:18:11.860Z",
+  "fecha_dia": "2026-12-21",
   "revisadas": 18,
-  "publicadas": [],
+  "publicadas": [
+    {
+      "tarea": "ciencia-e-historia",
+      "archivo": "data/guias/ciencia-e-historia.json",
+      "anterior": "{\n  \"tarea\": \"ciencia-e-historia\",\n  \"titulo\": \"¿Qué IA uso para ciencia, historia y explicaciones?\",\n  \"fecha\": \"2026-12-09\",\n  \"actualizado\": \"2026-12-19\",\n  \"generado\": \"2026-12-19\",\n  \"firma\": \"9f68a4d745f31577\",\n  \"fuente_ranking\": \"lmarena\",\n  \"aviso\": null,\n  \"resumen\": \"En ciencia, historia y explicaciones, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1 de preguntas de expertos. Le siguen Gemini con Gemini 4 Carbon (High), en el puesto 2 de preguntas de expertos y Claude con Claude Opus 5.5 (High), en el puesto 4 de preguntas de expertos. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.\",\n  \"ranking\": [\n    {\n      \"slug\": \"chatgpt\",\n      \"nombre\": \"ChatGPT\",\n      \"modelo\": \"GPT-6.3 Astra (Max)\",\n      \"posicion\": 1,\n      \"nota\": 1589.01,\n      \"categoria\": \"text:expert\"\n    },\n    {\n      \"slug\": \"gemini\",\n      \"nombre\": \"Gemini\",\n      \"modelo\": \"Gemini 4 Carbon (High)\",\n      \"posicion\": 2,\n      \"nota\": 1569.56,\n      \"categoria\": \"text:expert\"\n    },\n    {\n      \"slug\": \"claude\",\n      \"nombre\": \"Claude\",\n      \"modelo\": \"Claude Opus 5.5 (High)\",\n      \"posicion\": 4,\n      \"nota\": 1562.41,\n      \"categoria\": \"text:expert\"\n    },\n    {\n      \"slug\": \"qwen\",\n      \"nombre\": \"Qwen\",\n      \"modelo\": \"Qwen3.8-Max\",\n      \"posicion\": 13,\n      \"nota\": 1516.28,\n      \"categoria\": \"text:industry_life_and_physical_and_social_science\"\n    },\n    {\n      \"slug\": \"kimi\",\n      \"nombre\": \"Kimi\",\n      \"modelo\": \"Kimi K3 (Max)\",\n      \"posicion\": 20,\n      \"nota\": 1516.52,\n      \"categoria\": \"text:expert\"\n    }\n  ],\n  \"que_sabe_hacer\": {\n    \"chatgpt\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"gemini\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\"\n    ],\n    \"claude\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\",\n      \"Memoria de 1 millón de tokens\"\n    ],\n    \"qwen\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"kimi\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ]\n  },\n  \"fuentes\": [\n    {\n      \"nombre\": \"LMArena\",\n      \"url\": \"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-18\",\n      \"atribucion\": \"LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0\"\n    },\n    {\n      \"nombre\": \"Epoch AI\",\n      \"url\": \"https://epoch.ai/data\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-17\",\n      \"atribucion\": \"Epoch AI (epoch.ai/data), CC BY 4.0\"\n    }\n  ]\n}\n"
+    },
+    {
+      "tarea": "mates-y-deberes",
+      "archivo": "data/guias/mates-y-deberes.json",
+      "anterior": "{\n  \"tarea\": \"mates-y-deberes\",\n  \"titulo\": \"¿Qué IA uso para estudiar y hacer deberes de mates?\",\n  \"fecha\": \"2026-12-09\",\n  \"actualizado\": \"2026-12-19\",\n  \"generado\": \"2026-12-19\",\n  \"firma\": \"59de6ec2e231cb0f\",\n  \"fuente_ranking\": \"lmarena\",\n  \"aviso\": null,\n  \"resumen\": \"Para estudiar y hacer deberes de mates, lo que mejor funciona ahora es ChatGPT con GPT-6.3 Astra (Max), en el puesto 1. Le siguen Gemini con Gemini 4 Argon (High), en el puesto 2 y Claude con Claude Opus 5 (High), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.\",\n  \"ranking\": [\n    {\n      \"slug\": \"chatgpt\",\n      \"nombre\": \"ChatGPT\",\n      \"modelo\": \"GPT-6.3 Astra (Max)\",\n      \"posicion\": 1,\n      \"nota\": 1588.79,\n      \"categoria\": \"text:math\"\n    },\n    {\n      \"slug\": \"gemini\",\n      \"nombre\": \"Gemini\",\n      \"modelo\": \"Gemini 4 Argon (High)\",\n      \"posicion\": 2,\n      \"nota\": 1540.19,\n      \"categoria\": \"text:math\"\n    },\n    {\n      \"slug\": \"claude\",\n      \"nombre\": \"Claude\",\n      \"modelo\": \"Claude Opus 5 (High)\",\n      \"posicion\": 5,\n      \"nota\": 1531.92,\n      \"categoria\": \"text:math\"\n    },\n    {\n      \"slug\": \"qwen\",\n      \"nombre\": \"Qwen\",\n      \"modelo\": \"Qwen3.8-Max\",\n      \"posicion\": 17,\n      \"nota\": 1505.81,\n      \"categoria\": \"text:math\"\n    },\n    {\n      \"slug\": \"kimi\",\n      \"nombre\": \"Kimi\",\n      \"modelo\": \"Kimi K3 (Max)\",\n      \"posicion\": 23,\n      \"nota\": 1498.29,\n      \"categoria\": \"text:math\"\n    }\n  ],\n  \"que_sabe_hacer\": {\n    \"chatgpt\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"gemini\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\"\n    ],\n    \"claude\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\",\n      \"Memoria de 1 millón de tokens\"\n    ],\n    \"qwen\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"kimi\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ]\n  },\n  \"fuentes\": [\n    {\n      \"nombre\": \"LMArena\",\n      \"url\": \"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-18\",\n      \"atribucion\": \"LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0\"\n    },\n    {\n      \"nombre\": \"Epoch AI\",\n      \"url\": \"https://epoch.ai/data\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-17\",\n      \"atribucion\": \"Epoch AI (epoch.ai/data), CC BY 4.0\"\n    }\n  ]\n}\n"
+    },
+    {
+      "tarea": "programar",
+      "archivo": "data/guias/programar.json",
+      "anterior": "{\n  \"tarea\": \"programar\",\n  \"titulo\": \"¿Qué IA uso para programar?\",\n  \"fecha\": \"2026-12-09\",\n  \"actualizado\": \"2026-12-19\",\n  \"generado\": \"2026-12-19\",\n  \"firma\": \"74821e39a371719c\",\n  \"fuente_ranking\": \"lmarena\",\n  \"aviso\": null,\n  \"resumen\": \"Para programar, lo que mejor funciona ahora es ChatGPT con GPT-6.3 Astra (Max), en el puesto 1 de programar para empresas. Le siguen Gemini con Gemini 4 Neon (xHigh), en el puesto 2 de programar y Claude con Claude Opus 5.5 (High), en el puesto 5 de programar para empresas. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.\",\n  \"ranking\": [\n    {\n      \"slug\": \"chatgpt\",\n      \"nombre\": \"ChatGPT\",\n      \"modelo\": \"GPT-6.3 Astra (Max)\",\n      \"posicion\": 1,\n      \"nota\": 1578.37,\n      \"categoria\": \"text:industry_software_and_it_services\"\n    },\n    {\n      \"slug\": \"gemini\",\n      \"nombre\": \"Gemini\",\n      \"modelo\": \"Gemini 4 Neon (xHigh)\",\n      \"posicion\": 2,\n      \"nota\": 1548.32,\n      \"categoria\": \"text:coding\"\n    },\n    {\n      \"slug\": \"claude\",\n      \"nombre\": \"Claude\",\n      \"modelo\": \"Claude Opus 5.5 (High)\",\n      \"posicion\": 5,\n      \"nota\": 1530.7,\n      \"categoria\": \"text:industry_software_and_it_services\"\n    },\n    {\n      \"slug\": \"qwen\",\n      \"nombre\": \"Qwen\",\n      \"modelo\": \"Qwen3.8-Max\",\n      \"posicion\": 21,\n      \"nota\": 1501.72,\n      \"categoria\": \"text:industry_software_and_it_services\"\n    },\n    {\n      \"slug\": \"kimi\",\n      \"nombre\": \"Kimi\",\n      \"modelo\": \"Kimi K3 (Max)\",\n      \"posicion\": 23,\n      \"nota\": 1505.68,\n      \"categoria\": \"text:coding\"\n    }\n  ],\n  \"que_sabe_hacer\": {\n    \"chatgpt\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"gemini\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\"\n    ],\n    \"claude\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\",\n      \"Memoria de 1 millón de tokens\"\n    ],\n    \"qwen\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"kimi\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ]\n  },\n  \"fuentes\": [\n    {\n      \"nombre\": \"LMArena\",\n      \"url\": \"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-18\",\n      \"atribucion\": \"LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0\"\n    },\n    {\n      \"nombre\": \"Epoch AI\",\n      \"url\": \"https://epoch.ai/data\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-17\",\n      \"atribucion\": \"Epoch AI (epoch.ai/data), CC BY 4.0\"\n    }\n  ]\n}\n"
+    }
+  ],
   "omitidas": [
     {
       "archivo": "buscar-en-internet.json",
-      "motivo": "ya estaba publicada igual"
-    },
-    {
-      "archivo": "ciencia-e-historia.json",
       "motivo": "ya estaba publicada igual"
     },
     {
@@ -47,19 +59,11 @@
       "motivo": "ya estaba publicada igual"
     },
     {
-      "archivo": "mates-y-deberes.json",
-      "motivo": "ya estaba publicada igual"
-    },
-    {
       "archivo": "ocio-deportes-cine-musica.json",
       "motivo": "ya estaba publicada igual"
     },
     {
       "archivo": "papeles-y-tramites.json",
-      "motivo": "ya estaba publicada igual"
-    },
-    {
-      "archivo": "programar.json",
       "motivo": "ya estaba publicada igual"
     },
     {
@@ -80,10 +84,10 @@
     }
   ],
   "build": {
-    "ok": null,
+    "ok": true,
     "error": null
   },
-  "resumen": "No había guías nuevas aprobadas que publicar.",
+  "resumen": "Ha publicado 3 guías.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 213
 }
