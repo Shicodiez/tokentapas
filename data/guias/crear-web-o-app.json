@@ -2,19 +2,19 @@
   "tarea": "crear-web-o-app",
   "titulo": "¿Qué IA uso para crear una web o app sin saber programar?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-19",
-  "generado": "2026-12-19",
-  "firma": "d4f243df9d3dcaba",
+  "actualizado": "2026-12-22",
+  "generado": "2026-12-22",
+  "firma": "83b6176459151006",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "En crear una web o app sin saber programar, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5.5 (Max), en el puesto 2 y Gemini con Gemini 4 Neon (xHigh), en el puesto 7. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En crear una web o app sin saber programar, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Opus 5.5 (Max), en el puesto 2 y Kimi con Kimi K3.2 Flash (Max), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
       "posicion": 1,
-      "nota": 1942.36,
+      "nota": 1939.45,
       "categoria": "webdev:overall"
     },
     {
@@ -22,31 +22,31 @@
       "nombre": "Claude",
       "modelo": "Claude Opus 5.5 (Max)",
       "posicion": 2,
-      "nota": 1818.68,
+      "nota": 1819.84,
+      "categoria": "webdev:overall"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3.2 Flash (Max)",
+      "posicion": 5,
+      "nota": 1775.81,
       "categoria": "webdev:overall"
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 4 Neon (xHigh)",
-      "posicion": 7,
-      "nota": 1759.12,
+      "posicion": 8,
+      "nota": 1761.25,
       "categoria": "webdev:overall"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen4-Max (xHigh)",
-      "posicion": 14,
-      "nota": 1738.11,
-      "categoria": "webdev:overall"
-    },
-    {
-      "slug": "deepseek",
-      "nombre": "DeepSeek",
-      "modelo": "DeepSeek-V4.1-Flash-20261214 (Max)",
-      "posicion": 18,
-      "nota": 1709.64,
+      "posicion": 15,
+      "nota": 1736.59,
       "categoria": "webdev:overall"
     }
   ],
@@ -65,6 +65,13 @@
       "Usa herramientas",
       "Memoria de 1 millón de tokens"
     ],
+    "kimi": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende vídeo",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
     "gemini": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -78,11 +85,6 @@
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
-    ],
-    "deepseek": [
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1,05 millones de tokens"
     ]
   },
   "fuentes": [
@@ -90,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-18",
+      "fecha_datos": "2026-12-21",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]

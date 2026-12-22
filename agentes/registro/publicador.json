@@ -1,11 +1,11 @@
 {
   "agente": "publicador",
   "version": 1,
-  "fecha": "2026-12-21T05:18:11.744Z",
-  "fecha_dia": "2026-12-21",
+  "fecha": "2026-12-22T05:22:24.937Z",
+  "fecha_dia": "2026-12-22",
   "modo": "programado (tras el Revisor)",
-  "aprobados": 25,
-  "pendientes": 0,
+  "aprobados": 26,
+  "pendientes": 1,
   "omitidos": [
     {
       "archivo": "2026-12-01-chatgpt-muestra-cuatro-planes-gratis-go-plus-y-pro.md",
@@ -108,17 +108,34 @@
       "motivo": "ya existe una novedad con ese nombre"
     }
   ],
-  "publicados": [],
+  "publicados": [
+    {
+      "archivo": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.md",
+      "titulo": "GPT-6.2 Cyber, la IA de OpenAI para buscar fallos de seguridad",
+      "ia": "chatgpt",
+      "tipo": "modelo-nuevo",
+      "fecha": "2026-12-22",
+      "fecha_publicacion": "2026-12-22",
+      "fuente": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "indexar": false,
+      "motivo_no_indexar": "segunda opinión: un lector no aprende nada que no esté ya en el anuncio oficial",
+      "cita": {
+        "dato": "Nombre del modelo y su enfoque en ciberseguridad",
+        "fuente": "https://openai.com/index/introducing-gpt-6-2-cyber",
+        "cita": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering"
+      }
+    }
+  ],
   "tapa": {
     "actualizada": false,
-    "titulo": null,
-    "motivo": null
+    "titulo": "ChatGPT estrena vídeo en tiempo real con GPT-Live-1.2",
+    "motivo": "ninguna novedad de hoy vale como tapa (solo cambios de precio o poco útiles)"
   },
   "build": {
-    "ok": null,
+    "ok": true,
     "error": null
   },
-  "resumen": "Todos los borradores aprobados ya están publicados.",
+  "resumen": "Ha publicado 1 novedad.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 149
 }
