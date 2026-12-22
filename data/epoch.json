@@ -5,8 +5,8 @@
   "url_zip": "https://epoch.ai/data/benchmark_data.zip",
   "licencia": "CC BY 4.0",
   "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0",
-  "fecha_datos": "2026-12-18",
-  "descargado": "2026-12-21T16:14:49.913Z",
+  "fecha_datos": "2026-12-21",
+  "descargado": "2026-12-22T05:12:01.302Z",
   "benchmarks": {
     "math_level_5": {
       "nombre": "MATH Level 5",
@@ -507,6 +507,24 @@
       "columna": "Best score (across scorers)",
       "resultados": [
         {
+          "modelo": "claude-sonnet-5-6_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-12-21"
+        },
+        {
+          "modelo": "claude-opus-5-6_max",
+          "organizacion": "Anthropic",
+          "puntuacion": 1,
+          "fecha": "2026-12-21"
+        },
+        {
+          "modelo": "mistral-5-0-nano_max",
+          "organizacion": "Mistral AI,Nvidia",
+          "puntuacion": 1,
+          "fecha": "2026-12-17"
+        },
+        {
           "modelo": "mistral-5-0-flash_max",
           "organizacion": "Mistral AI,Nvidia",
           "puntuacion": 1,
@@ -523,6 +541,12 @@
           "organizacion": "Tencent",
           "puntuacion": 1,
           "fecha": "2026-11-04"
+        },
+        {
+          "modelo": "gpt-ada_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-12-21"
         },
         {
           "modelo": "gpt-6.2-sol_max",
@@ -961,30 +985,6 @@
           "organizacion": "Google DeepMind",
           "puntuacion": 0.9556,
           "fecha": "2026-05-19"
-        },
-        {
-          "modelo": "gpt-5.4-2026-03-05_xhigh",
-          "organizacion": "OpenAI",
-          "puntuacion": 0.953,
-          "fecha": "2026-03-05"
-        },
-        {
-          "modelo": "claude-sonnet-5_xhigh",
-          "organizacion": "Anthropic",
-          "puntuacion": 0.9472,
-          "fecha": "2026-06-30"
-        },
-        {
-          "modelo": "deepseek-v4-flash-0731_max",
-          "organizacion": "DeepSeek",
-          "puntuacion": 0.9444,
-          "fecha": "2026-07-31"
-        },
-        {
-          "modelo": "claude-opus-4-6_64K",
-          "organizacion": "Anthropic",
-          "puntuacion": 0.9444,
-          "fecha": "2026-02-05"
         }
       ]
     },
@@ -1007,6 +1007,12 @@
           "organizacion": "OpenAI",
           "puntuacion": 0.9439,
           "fecha": "2026-12-11"
+        },
+        {
+          "modelo": "gpt-ada_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.9439,
+          "fecha": "2026-12-21"
         },
         {
           "modelo": "gpt-6.1-sol_max",
@@ -1187,6 +1193,12 @@
           "organizacion": "Moonshot",
           "puntuacion": 0.7825,
           "fecha": "2026-10-23"
+        },
+        {
+          "modelo": "mistral-5-0-nano_max",
+          "organizacion": "Mistral AI,Nvidia",
+          "puntuacion": 0.7754,
+          "fecha": "2026-12-17"
         },
         {
           "modelo": "claude-haiku-5-5_max",
@@ -1463,18 +1475,6 @@
           "organizacion": "xAI",
           "puntuacion": 0.4491,
           "fecha": "2026-02-17"
-        },
-        {
-          "modelo": "gpt-5.4-nano-2026-03-17_high",
-          "organizacion": "OpenAI",
-          "puntuacion": 0.4491,
-          "fecha": "2026-03-17"
-        },
-        {
-          "modelo": "grok-4.3_high",
-          "organizacion": "xAI",
-          "puntuacion": 0.4281,
-          "fecha": "2026-04-17"
         }
       ]
     },
@@ -1491,6 +1491,12 @@
           "organizacion": "OpenAI",
           "puntuacion": 1,
           "fecha": "2026-12-11"
+        },
+        {
+          "modelo": "gpt-ada_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 1,
+          "fecha": "2026-12-21"
         },
         {
           "modelo": "claude-fable-5-2_max",
@@ -1959,12 +1965,6 @@
           "organizacion": "Google DeepMind",
           "puntuacion": 0.1707,
           "fecha": "2025-12-17"
-        },
-        {
-          "modelo": "Qwen4-35B-A3B_xhigh",
-          "organizacion": "Alibaba",
-          "puntuacion": 0.1463,
-          "fecha": "2026-12-04"
         }
       ]
     },
@@ -1999,6 +1999,12 @@
           "organizacion": "Google DeepMind",
           "puntuacion": 0.9653,
           "fecha": "2026-11-10"
+        },
+        {
+          "modelo": "gpt-ada_max",
+          "organizacion": "OpenAI",
+          "puntuacion": 0.964,
+          "fecha": "2026-12-21"
         },
         {
           "modelo": "gemini-4-argon_high",
@@ -2271,6 +2277,12 @@
           "fecha": "2026-12-01"
         },
         {
+          "modelo": "mistral-5-0-nano_max",
+          "organizacion": "Mistral AI,Nvidia",
+          "puntuacion": 0.9141,
+          "fecha": "2026-12-17"
+        },
+        {
           "modelo": "gpt-5.2-2025-12-11_xhigh",
           "organizacion": "OpenAI",
           "puntuacion": 0.914,
@@ -2443,18 +2455,6 @@
           "organizacion": "ByteDance",
           "puntuacion": 0.8933,
           "fecha": "2026-06-23"
-        },
-        {
-          "modelo": "grok-4.20-0309-reasoning",
-          "organizacion": "xAI",
-          "puntuacion": 0.8933,
-          "fecha": "2026-02-17"
-        },
-        {
-          "modelo": "qwen3.8-27b_xhigh",
-          "organizacion": "Alibaba",
-          "puntuacion": 0.892,
-          "fecha": "2026-08-14"
         }
       ]
     },
