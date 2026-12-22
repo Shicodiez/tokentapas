@@ -1,0 +1,27 @@
+---
+// Buscador de la web (auditoría del 22 dic 2026). Lo hace Pagefind al terminar el build (package.json, «build»):
+// un índice estático, sin servidor y sin guardar lo que buscas. Busca en el idioma de la página.
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Buscar en TokenTapas" descripcion="Busca cualquier IA, tarea, truco o novedad en TokenTapas." noindex migas={[{ nombre: 'Buscar', url: '/buscar/' }]}>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <h1>Buscar</h1>
+      <p class="intro">Escribe una IA, una tarea o lo que quieres hacer. Lo que buscas no sale de tu navegador.</p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio lectura bloque-portada fin-pagina">
+    <div id="buscador"></div>
+    <noscript><p>El buscador necesita JavaScript. También puedes empezar por <a href="/que-ia-uso/">¿Qué IA uso?</a> o <a href="/ias/">la carta</a>.</p></noscript>
+  </section>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search).get('q') || '';
+      var ui = new PagefindUI({ element: '#buscador', showSubResults: true, showImages: false, resetStyles: false, autofocus: !q });
+      if (q) ui.triggerSearch(q);
+    })();
+  </script>
+</Base>

@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import { lecciones } from '../../lib/escuela';
 ---
-<Base titulo="La escuela de la casa: aprende a sacarle partido a la IA" descripcion="Cómo pedirle las cosas a la IA para que te entienda a la primera y cómo sacarle más partido: instrucciones, proyectos, asistentes a medida, conectores y más. Explicado fácil.">
+<Base titulo="La escuela de la casa: aprende a sacarle partido a la IA" descripcion="Cómo pedirle las cosas a la IA para que te entienda a la primera y cómo sacarle más partido: instrucciones, proyectos, asistentes a medida, conectores y más. Explicado fácil." tipo="CollectionPage" migas={[{ nombre: 'La escuela', url: '/escuela/' }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Aprende sin prisa</p>
@@ -12,7 +12,8 @@ import { lecciones } from '../../lib/escuela';
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
-  <section class="envoltorio bloque-portada fin-pagina">
+  <section class="envoltorio bloque-portada" aria-labelledby="t-clases">
+    <h2 id="t-clases">Las clases</h2>
     <ol class="tareas-lista escuela-lista" data-idioma="imprescindible">
       {lecciones.map((l, i) => l.lista ? (
         <li data-idioma="completa"><a class={`placa p${i % 4} tarea-placa`} href={`/escuela/${l.slug}/`}>
@@ -29,5 +30,10 @@ import { lecciones } from '../../lib/escuela';
         </div></li>
       ))}
     </ol>
+  </section>
+  <section class="envoltorio lectura bloque-portada fin-pagina" data-idioma="completa" aria-labelledby="t-orden">
+    <h2 id="t-orden">En qué orden</h2>
+    <p>Si empiezas de cero, ve en orden: la primera clase te enseña a pedir las cosas bien, y con eso ya ganas mucho en cualquier IA. Las siguientes te enseñan a que la IA se acuerde de ti, a trabajar con tus documentos y a conectarla con otras apps.</p>
+    <p>Cada clase explica lo mismo en las IAs más usadas y enlaza a su ayuda oficial, porque los menús cambian a menudo. No hace falta saber nada de informática.</p>
   </section>
 </Base>

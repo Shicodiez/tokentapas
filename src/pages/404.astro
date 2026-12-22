@@ -1,5 +1,9 @@
 ---
+// 404 con salida (auditoría del 22 dic 2026): buscador y las tareas que más se piden.
 import Base from '../layouts/Base.astro';
+import { tareas } from '../lib/data';
+const masPedidas = ['escribir-correos-cartas-cv', 'mates-y-deberes', 'crear-imagenes', 'programar', 'traducir-e-idiomas', 'buscar-en-internet']
+  .map((s) => tareas.find((t) => t.slug === s)).filter((t): t is NonNullable<typeof t> => !!t);
 ---
 <Base titulo="Esta página no está en la carta" descripcion="La página que buscas no existe o ha cambiado de sitio." noindex>
   <section class="cabeza-pagina facetas cuatro">
@@ -7,7 +11,18 @@ import Base from '../layouts/Base.astro';
       <p class="grande brillo" aria-hidden="true">404</p>
       <h1>Esto no está en la carta</h1>
       <p class="intro">La página que buscas no existe o ha cambiado de sitio.</p>
+      <form class="buscar-404" action="/buscar/" method="get" role="search" data-idioma="completa">
+        <label for="q404">Busca lo que querías</label>
+        <span class="buscar-fila"><input id="q404" name="q" type="search" autocomplete="off" /> <button class="boton" type="submit">Buscar</button></span>
+      </form>
       <p class="botones"><a class="boton" href="/">Volver al inicio</a> <a class="boton secundario" href="/ias/">Ver la carta</a></p>
     </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio bloque-portada fin-pagina" data-idioma="con-hijos" aria-labelledby="t-404-tareas">
+    <h2 id="t-404-tareas" data-idioma="completa">Lo que más se pide</h2>
+    <ul class="placas">
+      {masPedidas.map((t, i) => <li data-idioma="completa"><a class={`placa p${i % 4}`} href={`/que-ia-uso/${t.slug}/`}>{t.titulo}</a></li>)}
+    </ul>
   </section>
 </Base>

@@ -183,13 +183,21 @@ export default function idiomas() {
         }).join('')}</ul>`;
         // Con más de 4 idiomas, la lista va en un desplegable (funciona sin JavaScript)
         const selector = (ruta, actual, etiqueta) => (todos.length > 4
-          ? `<nav class="idiomas" aria-label="${etiqueta}"><details><summary title="${etiqueta}">${actual.toUpperCase()}</summary>${opciones(ruta, actual)}</details></nav>`
+          ? `<nav class="idiomas" aria-label="${etiqueta}"><details><summary title="${etiqueta}" aria-label="${etiqueta}: ${todos.find((i) => i.codigo === actual)?.nombre ?? actual}">${actual.toUpperCase()}</summary>${opciones(ruta, actual)}</details></nav>`
           : `<nav class="idiomas" aria-label="${etiqueta}">${opciones(ruta, actual)}</nav>`);
         const porRuta = new Map(paginas.map((p) => [p.ruta, p]));
+        const htmlDe = (c) => (c === ORIGEN.codigo ? ORIGEN.codigo : IDIOMAS.find((i) => i.codigo === c)?.html ?? c);
+        const ogDe = (c) => (c === ORIGEN.codigo ? 'es_ES' : IDIOMAS.find((i) => i.codigo === c)?.og ?? null);
+        // og:locale:alternate: las otras versiones de esta página que existen
+        const localesOtros = (ruta, codigo) => Object.keys(versiones.get(ruta) ?? {}).filter((c) => c !== codigo && !porRuta.get(ruta)?.oculta[c]).map(ogDe).filter(Boolean);
+        // Marca en el título de la pestaña y del buscador (auditoría del 22 dic 2026), si cabe sin pasar de TITULO_MAX letras
+        const MARCA = ' · TokenTapas';
+        const conMarca = (html) => html.replace(/<title>([^<]*)<\/title>/, (todo, t) => (/TokenTapas/.test(t) || deAtributo(t).length + MARCA.length > TITULO_MAX ? todo : `<title>${t}${MARCA}</title>`));
         const alternas = (ruta) => {
           const p = porRuta.get(ruta);
           const v = Object.fromEntries(Object.entries(versiones.get(ruta)).filter(([c]) => !p.oculta[c])); // solo las que Google puede ver
-          return Object.keys(v).length < 2 ? [] : [...Object.entries(v), ['x-default', v.en ?? Object.values(v)[0]]].map(([c, r]) => [c, sitio + r]);
+          // hreflang con el código que lleva la página (pt-BR, no pt) y x-default a la versión original, la española (auditoría del 22 dic 2026)
+          return Object.keys(v).length < 2 ? [] : [...Object.entries(v).map(([c, r]) => [htmlDe(c), r]), ['x-default', v[ORIGEN.codigo] ?? Object.values(v)[0]]].map(([c, r]) => [c, sitio + r]);
         };
         // Enlace de WhatsApp de Compartir.astro: «título + dirección» de esta página en este idioma
         const deAtributo = (t) => t.replace(/&quot;|&#34;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -197,8 +205,12 @@ export default function idiomas() {
           const [, tit] = html.match(/<meta property="og:title" content="([^"]*)"/), [, dir] = html.match(/<link rel="canonical" href="([^"]*)"/);
           return `https://wa.me/?text=${encodeURIComponent(`${deAtributo(tit)} ${dir}`)}`;
         };
-        const vestir = (html, p, codigo, etiqueta) => html
+        // Descripción para el buscador: como mucho 160 letras, cortada por una palabra (auditoría del 22 dic 2026)
+        const DESC_MAX = 160;
+        const recortar = (t) => { const d = deAtributo(t); if (d.length <= DESC_MAX) return t; const c = d.slice(0, DESC_MAX - 1).replace(/[\s,;:.(«-]+\S*$/, ''); return escaparAttr(`${c}…`); };
+        const vestir = (html, p, codigo, etiqueta) => conMarca(html).replace(/(<meta name="description" content=")([^"]*)/, (_, a, t) => a + recortar(t))
           .replaceAll('href="https://wa.me/"', () => `href="${whatsapp(html)}"`)
+          .replace(/(<meta property="og:locale" content="[^"]*"\s*\/?>)/, (m) => m + localesOtros(p.ruta, codigo).map((l) => `<meta property="og:locale:alternate" content="${l}" />`).join(''))
           .replace(/<meta name="robots" content="max-image-preview:large"\/?>/, (m) => (p.oculta[codigo] ? '' : m))
           .replace(/<div data-idiomas[^>]*><\/div>/, () => selector(p.ruta, codigo, etiqueta))
           .replace('</head>', () => `${p.oculta[codigo] && !p.noindex ? '<meta name="robots" content="noindex" />' : ''}${p.oculta[codigo] ? '' : alternas(p.ruta).map(([c, u]) => `<link rel="alternate" hreflang="${c}" href="${u}" />`).join('')}</head>`)
@@ -239,10 +251,12 @@ export default function idiomas() {
                 if (o.startsWith(`${sitio}/`)) { const u = enIdioma(o.slice(sitio.length)); return u ? sitio + u : o; }
                 return ['headline', 'description', 'name'].includes(padre?.k) && !['Person', 'Organization'].includes(padre.tipo) ? sueltas(o) : o;
               };
-              return `<script type="application/ld+json">${JSON.stringify(andar(JSON.parse(j))).replace(/</g, '\\u003c')}</script>`;
+              const obj = JSON.parse(j);
+              if (obj['@type'] === 'FAQPage') return ''; // sus respuestas no pasan por la memoria de traducción: solo en español
+              return `<script type="application/ld+json">${JSON.stringify(andar(obj)).replace(/</g, '\\u003c')}</script>`;
             });
             html = html
-              .replace(/ (href|src)="(\/[^"/][^"]*|\/)"/g, (todo, a, u) => {
+              .replace(/ (href|src|action)="(\/[^"/][^"]*|\/)"/g, (todo, a, u) => {
                 const n = enIdioma(u);
                 if (n) return ` ${a}="${n}"`;
                 return a === 'href' && versiones.has(u.replace(/[?#].*$/, '')) ? `${todo} hreflang="${ORIGEN.codigo}"` : todo;
@@ -284,9 +298,12 @@ export default function idiomas() {
 
         // 5. Sitemap: cada página con todas sus versiones
         const mapa = path.join(raiz, 'sitemap.xml');
-        const rutasMapa = [...fs.readFileSync(mapa, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-        const url = (r, es) => `  <url><loc>${sitio}${r}</loc>${alternas(es).map(([c, u]) => `<xhtml:link rel="alternate" hreflang="${c}" href="${u}"/>`).join('')}</url>`;
-        fs.writeFileSync(mapa, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rutasMapa.flatMap((es) => Object.entries(versiones.get(es) ?? { es }).filter(([c]) => !porRuta.get(es)?.oculta[c]).map(([, r]) => url(r, versiones.has(es) ? es : '/'))).join('\n')}\n</urlset>`);
+        const entradas = [...fs.readFileSync(mapa, 'utf8').matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?((?:<image:image>[\s\S]*?<\/image:image>)*)/g)];
+        const imagenes = new Map(entradas.map((m) => [new URL(m[1]).pathname, m[3] ?? '']));
+        const rutasMapa = entradas.map((m) => new URL(m[1]).pathname);
+        const lastmod = new Map(entradas.map((m) => [new URL(m[1]).pathname, m[2]]));
+        const url = (r, es, original) => `  <url><loc>${sitio}${r}</loc>${lastmod.get(original) ? `<lastmod>${lastmod.get(original)}</lastmod>` : ''}${r === original ? imagenes.get(original) ?? '' : ''}${alternas(es).map(([c, u]) => `<xhtml:link rel="alternate" hreflang="${c}" href="${u}"/>`).join('')}</url>`;
+        fs.writeFileSync(mapa, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rutasMapa.flatMap((es) => Object.entries(versiones.get(es) ?? { es }).filter(([c]) => !porRuta.get(es)?.oculta[c]).map(([, r]) => url(r, versiones.has(es) ? es : '/', es))).join('\n')}\n</urlset>`);
       },
     },
   };

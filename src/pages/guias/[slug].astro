@@ -32,14 +32,18 @@ for (const x of primeras) for (const f of x.ganan) cuenta.set(f.slug, (cuenta.ge
 const masPrimeras = [...cuenta].sort((a, b) => b[1] - a[1]).map(([slug, n]) => ({ ia: iaPorSlug(slug)!, n })).filter((x) => x.ia);
 const bloques = g.bloques.filter((b) => (b.especial === 'cara-a-cara' ? duelo?.total : b.especial === 'puestos' ? puestos.length : b.especial ? primeras.length : true));
 const url = new URL(Astro.url.pathname, Astro.site).href;
+// Las dudas de la guía, también como FAQPage (sin enlaces ni negritas: solo texto)
+const llano = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const dudas = bloques.flatMap((b) => b.preguntas ?? []);
+const preguntasGoogle = dudas.length ? [{ '@type': 'FAQPage', mainEntity: dudas.map((d) => ({ '@type': 'Question', name: llano(d.p), acceptedAnswer: { '@type': 'Answer', text: llano(d.r) } })) }] : [];
 ---
-<Base titulo={g.titulo_google} descripcion={g.descripcion} migas={[{ nombre: 'Guías', url: '/guias/' }, { nombre: g.titulo, url: `/guias/${g.slug}/` }]} datos={{ '@type': 'Article', headline: g.titulo, description: g.descripcion, datePublished: g.publicado, ...(g.comprobado !== g.publicado ? { dateModified: g.comprobado } : {}), inLanguage: 'es', image: new URL(`/guias/${g.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: url }}>
+<Base titulo={g.titulo_google} descripcion={g.descripcion} migas={[{ nombre: 'Guías', url: '/guias/' }, { nombre: g.titulo, url: `/guias/${g.slug}/` }]} datos={[...preguntasGoogle, { '@type': 'Article', headline: g.titulo, description: g.descripcion, datePublished: g.publicado, ...(g.comprobado !== g.publicado ? { dateModified: g.comprobado } : {}), inLanguage: 'es', image: new URL(`/guias/${g.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: url }]}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio">
         <p class="migas"><a href="/guias/">← Todas las guías</a></p>
         <ul class="chapas">
-          <li class="ok">Datos comprobados el {fecha(g.comprobado)}</li>
+          <li class="ok">Texto revisado el {fecha(g.comprobado)}</li>
         </ul>
         <h1>{g.titulo}</h1>
         <p class="intro">{g.respuesta}</p>
@@ -83,7 +87,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
                   </tbody>
                 ))}
               </table>
-              <p class="fuente">Es el puesto en la lista mundial del modelo mejor votado de cada una, que no siempre es el que te abre la app. Datos públicos de LMArena (licencia CC BY 4.0) adaptados por TokenTapas.{duelo.fecha && <> Datos del {fecha(duelo.fecha)}.</>} <a href="/fuentes/">Fuentes y licencias</a>.</p>
+              <p class="fuente">Es el puesto en la lista mundial del modelo mejor votado de cada una, que no siempre es el que te abre la app. Datos públicos de LMArena (licencia CC BY 4.0) adaptados por TokenTapas.{duelo.fecha && <> Ranking del {fecha(duelo.fecha)}.</>} <a href="/fuentes/">Fuentes y licencias</a>.</p>
             </>
           )}
           {b.especial === 'tabla-tareas' && (
@@ -94,7 +98,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
                   <tr><th scope="row"><a href={`/que-ia-uso/${t.slug}/`}>{t.titulo}</a></th><td translate="no">{ganan.map((f) => iaPorSlug(f.slug)?.nombre ?? f.nombre).join(' · ')}</td></tr>
                 ))}</tbody>
               </table>
-              <p class="fuente">Entre las 10 IAs de nuestra carta, con los datos públicos de LMArena (licencia CC BY 4.0) adaptados por TokenTapas.{fechaDatos && <> Datos del {fecha(fechaDatos)}.</>} <a href="/fuentes/">Fuentes y licencias</a>.</p>
+              <p class="fuente">Entre las 10 IAs de nuestra carta, con los datos públicos de LMArena (licencia CC BY 4.0) adaptados por TokenTapas.{fechaDatos && <> Ranking del {fecha(fechaDatos)}.</>} <a href="/fuentes/">Fuentes y licencias</a>.</p>
             </>
           )}
           {b.especial === 'mas-primeras' && (

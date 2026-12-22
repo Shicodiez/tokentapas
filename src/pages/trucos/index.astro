@@ -2,16 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import { trucos, iaPorSlug, fecha } from '../../lib/data';
 ---
-<Base titulo="Trucos de la casa: cómo sacarle partido a cada IA, paso a paso" descripcion="Trucos prácticos para ChatGPT, Claude, Gemini y las demás IAs, explicados paso a paso a partir de sus guías oficiales.">
+<Base titulo="Trucos de la casa: cómo sacarle partido a cada IA, paso a paso" descripcion="Trucos prácticos para ChatGPT, Claude, Gemini y las demás IAs, explicados paso a paso a partir de sus guías oficiales." tipo="CollectionPage" modificado={trucos[0]?.fecha} migas={[{ nombre: 'Trucos de la casa', url: '/trucos/' }]}>
   <header class="cabeza-pagina facetas">
     <div class="envoltorio">
-      <p class="migas"><a href="/">← Volver a la portada</a></p>
       <h1>Trucos de la casa</h1>
       <p class="intro">Un truco nuevo cada día, sacado de las guías oficiales y explicado paso a paso.</p>
     </div>
   </header>
   <div class="led" aria-hidden="true"></div>
-  <div class="envoltorio lectura fin-pagina" style="padding-top:40px">
+  <div class="envoltorio lectura" style="padding-top:40px">
+    <h2 class="h2-lista">Todos los trucos</h2>
     {trucos.length ? (
       <ul class="cuece-lista" data-idioma="imprescindible">{trucos.map((t) => {
         const ia = t.ia ? iaPorSlug(t.ia) : undefined;
@@ -23,4 +23,9 @@ import { trucos, iaPorSlug, fecha } from '../../lib/data';
       })}</ul>
     ) : <p>Aún no hay trucos. Vuelve mañana.</p>}
   </div>
+  <section class="envoltorio lectura bloque-portada fin-pagina" data-idioma="completa" aria-labelledby="t-como-trucos">
+    <h2 id="t-como-trucos">De dónde salen</h2>
+    <p>Cada truco sale de la ayuda oficial de la compañía de esa IA. A veces la idea nos llega de lo que comenta la gente, pero solo lo publicamos si lo confirma la web oficial. Cada uno tiene su página con los pasos, lo que necesitas y con qué tener cuidado.</p>
+    <p>Los menús cambian a menudo y pueden variar según la versión de la app. Si algo no te sale igual, lo que diga la app manda.</p>
+  </section>
 </Base>

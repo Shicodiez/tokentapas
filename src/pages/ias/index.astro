@@ -1,12 +1,13 @@
 ---
 // La carta (4 dic 2026, web sin nada de pago): cada IA con su mejor modelo de ahora (si está confirmado).
 import Base from '../../layouts/Base.astro';
-import { ias, mejorModelo } from '../../lib/data';
+import { ias, mejorModelo, fecha } from '../../lib/data';
 // La descripción sale de los datos, para que no se quede desfasada si cambia una IA o su nombre.
 const nombres = ias.map((i) => i.nombre);
 const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
+const fechaDatos = ias.map((i) => mejorModelo(i)?.fecha).filter(Boolean).sort().at(-1) as string | undefined;
 ---
-<Base titulo={`La carta: las ${ias.length} IAs que más se usan, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.`}>
+<Base titulo={`La carta: las ${ias.length} IAs que más se usan, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.`} tipo="CollectionPage" modificado={fechaDatos} migas={[{ nombre: 'La carta', url: '/ias/' }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Las que más se piden</p>
@@ -26,10 +27,17 @@ const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1
           <li><a href={`/ia/${ia.slug}/`}>
             <span class="f-nombre" translate="no">{ia.nombre}</span>
             <span class="f-empresa">De <span translate="no">{ia.empresa}</span></span>
-            {m ? <span class="f-modelo modelo">Lleva <span translate="no">{m.nombre}</span></span> : <span class="f-modelo ver">Ver la ficha</span>}
+            {m ? <span class="f-modelo modelo">Su modelo más fuerte: <span translate="no" lang="en">{m.nombre}</span></span> : <span class="f-modelo ver">Ver la ficha</span>}
           </a></li>
         );
       })}
     </ul>
+    {fechaDatos && <p class="fuente">El modelo de cada una es el que mejor puntúa en general en LMArena (licencia CC BY 4.0). Ranking del {fecha(fechaDatos)}. <a href="/fuentes/">Fuentes y licencias</a></p>}
+  </section>
+  <section class="envoltorio lectura bloque-portada fin-pagina" data-idioma="completa" aria-labelledby="t-por-que">
+    <h2 id="t-por-que">Por qué estas</h2>
+    <p>Son las IAs que más usa la gente para charlar, escribir, estudiar o trabajar, y todas se pueden usar en una app o en la web. Cada ficha te cuenta qué hace bien, qué da gratis, qué pasa con tus datos y en qué tareas va mejor.</p>
+    <p>Detrás de cada app hay un modelo, que es el cerebro que contesta. Una misma app puede usar varios modelos según lo que le pidas. Aquí ves el más fuerte de cada compañía en general; en cada tarea puede ir delante otro modelo suyo, y eso lo ves en <a href="/que-ia-uso/">¿Qué IA uso?</a>.</p>
+    <p>Si una IA cambia de nombre o sale una nueva que mucha gente usa, la carta se actualiza.</p>
   </section>
 </Base>

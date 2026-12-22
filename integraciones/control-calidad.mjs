@@ -1,0 +1,164 @@
+// Control de calidad al construir la web (auditoría de Perplexity del 22 dic 2026).
+// Cada fallo que encontró la auditoría tiene aquí una comprobación, para que no vuelva a pasar:
+// si una plantilla se rompe, el build falla y no se publica nada (el Publicador lo deshace y el Vigilante avisa).
+//   - ERRORES: rompen el build. Solo cosas que dependen del código de las plantillas, nunca de un dato del día,
+//     para que un dato raro de un agente no pare la web entera.
+//   - AVISOS: se escriben en el registro del build y en dist/calidad.json, pero no paran nada.
+// Se ejecuta la última, después de idiomas y de las imágenes para compartir.
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+
+const HUBS = ['/que-ia-uso/', '/ias/', '/novedades/', '/trucos/', '/escuela/', '/tematicas/', '/guias/', '/lo-que-se-cuece/'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const PRESUPUESTO_CSS = 60 * 1024; // CSS comprimido en la primera visita
+const LETRA_MINIMA = 0.85; // rem
+const SCRIPTS_PERMITIDOS = ['static.cloudflareinsights.com'];
+
+function* htmls(dir, raiz = dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) yield* htmls(p, raiz);
+    else if (e.name.endsWith('.html')) yield path.relative(raiz, p).split(path.sep).join('/');
+  }
+}
+const rutaDe = (archivo) => (archivo === '404.html' ? '/404/' : `/${archivo.replace(/index\.html$/, '')}`);
+const fechaLarga = (t) => { const m = t.match(/(\d{1,2}) de (\w+) de (\d{4})/); if (!m) return null; const mes = MESES.indexOf(m[2]); return mes < 0 ? null : `${m[3]}-${String(mes + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
+const texto = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+const tipos = (objs) => new Set(objs.flatMap((o) => [].concat(o['@type'] ?? [])));
+
+export function revisar(raiz, { hoy } = {}) {
+  const errores = [], avisos = [];
+  const mal = (ruta, que) => errores.push(`${ruta}: ${que}`);
+  const ojo = (ruta, que) => avisos.push(`${ruta}: ${que}`);
+  const paginas = [...htmls(raiz)].map((archivo) => ({ archivo, ruta: rutaDe(archivo), html: fs.readFileSync(path.join(raiz, archivo), 'utf8') }))
+    .filter((p) => !p.archivo.startsWith('pagefind/') && /<html/.test(p.html));
+  const espanol = paginas.filter((p) => /<html lang="es"/.test(p.html));
+  const porRuta = new Map(espanol.map((p) => [p.ruta, p]));
+
+  for (const p of paginas) {
+    const noindex = /<meta name="robots" content="noindex"/.test(p.html);
+    // Datos estructurados: que se lean bien siempre
+    const ld = [];
+    for (const [, j] of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { ld.push(JSON.parse(j)); } catch (e) { mal(p.ruta, `JSON-LD que no se puede leer (${e.message})`); }
+    }
+    // Analítica: un solo contador de visitas y ningún script de fuera que no esté permitido
+    const contadores = (p.html.match(/static\.cloudflareinsights\.com\/beacon/g) ?? []).length;
+    if (contadores > 1) mal(p.ruta, `${contadores} contadores de visitas (debe haber uno)`);
+    for (const [, src] of p.html.matchAll(/<script[^>]+src="(https?:\/\/[^"]+)"/g)) {
+      if (!SCRIPTS_PERMITIDOS.some((d) => new URL(src).hostname === d)) mal(p.ruta, `script de fuera no permitido: ${src}`);
+    }
+    // Tarjetas para compartir
+    for (const m of ['twitter:title', 'twitter:description']) if (!p.html.includes(`name="${m}"`)) mal(p.ruta, `falta ${m}`);
+    if (!p.html.includes('property="og:image:alt"')) mal(p.ruta, 'falta og:image:alt');
+    // hreflang: x-default siempre a la versión española
+    const xdef = p.html.match(/hreflang="x-default" href="([^"]+)"/);
+    if (xdef && /\/(en|pt|fr|de|it|id|tr|nl|pl|ro|sv)\//.test(new URL(xdef[1]).pathname)) mal(p.ruta, `x-default apunta a ${xdef[1]} y no a la versión española`);
+    if (/hreflang="pt"/.test(p.html)) mal(p.ruta, 'hreflang «pt»: el portugués de la web es pt-BR');
+
+    if (noindex || p.ruta === '/404/') continue;
+    const t = tipos(ld);
+    if (!t.has('Organization')) mal(p.ruta, 'falta Organization en los datos estructurados');
+    if (![...t].some((x) => x === 'Article' || /Page$/.test(x))) mal(p.ruta, 'falta el tipo de página (WebPage, Article…) en los datos estructurados');
+    const base = p.ruta.replace(/^\/(en|pt|fr|de|it|id|tr|nl|pl|ro|sv)\//, '/');
+    const esPieza = /<html lang="es"/.test(p.html) && /^\/(novedades|trucos|guias)\/[^/]+\/$/.test(p.ruta);
+    if (esPieza) {
+      const a = ld.find((o) => o['@type'] === 'Article');
+      if (!a) mal(p.ruta, 'falta Article');
+      else for (const k of ['headline', 'datePublished', 'author', 'image']) if (!a[k]) mal(p.ruta, `Article sin ${k}`);
+      if (a && !a.publisher?.logo) mal(p.ruta, 'Article sin el logo del editor');
+    }
+    if (p.ruta === '/' && !t.has('WebSite')) mal(p.ruta, 'falta WebSite');
+    if (/^\/que-ia-uso\/[^/]+\/$/.test(p.ruta) && /class="carta res-lista"/.test(p.html)) {
+      if (!t.has('ItemList')) mal(p.ruta, 'la lista de resultados no va como ItemList');
+      const d = ld.find((o) => o['@type'] === 'Dataset');
+      if (!d) mal(p.ruta, 'los resultados no van como Dataset');
+      else for (const k of ['license', 'creditText', 'dateModified']) if (!d[k]) mal(p.ruta, `Dataset sin ${k}`);
+    }
+    if (/^\/ia\/[^/]+\/$/.test(p.ruta) && !ld.some((o) => o.about)) mal(p.ruta, 'la ficha no dice de qué IA habla (about)');
+    if (HUBS.includes(base) && !/<h2[\s>]/.test(p.html)) mal(p.ruta, 'índice sin ningún H2');
+    // Avisos de buscador (dependen de los datos: no paran el build)
+    const tit = p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    if (!tit) mal(p.ruta, 'página sin título');
+    else if (tit.length > 70) ojo(p.ruta, `título largo (${tit.length} letras)`);
+    const des = p.html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    if (des.length < 70 || des.length > 165) ojo(p.ruta, `descripción de ${des.length} letras (mejor entre 70 y 160)`);
+  }
+
+  // Fechas: nada de rótulos ambiguos ni «del día» con algo de otro día (en español; las traducciones salen de lo mismo)
+  for (const p of espanol) {
+    const txt = texto(p.html);
+    const ambiguo = txt.match(/Datos del \d|Datos comprobados el/i);
+    if (ambiguo) mal(p.ruta, `rótulo de fecha ambiguo «${ambiguo[0]}…»: usa «Ranking del…» o «Revisado el…»`);
+  }
+  const portada = porRuta.get('/');
+  if (portada && hoy) {
+    const txt = texto(portada.html);
+    if (txt.includes('La tapa del día')) {
+      const servida = fechaLarga(txt.match(/Servida el ([^.]+)\./)?.[1] ?? '');
+      if (servida && servida < hoy) mal('/', `«La tapa del día» es del ${servida}`);
+    }
+  }
+
+  // Un mismo dato, una sola versión: el modelo de cada IA en la carta y en su ficha
+  const carta = porRuta.get('/ias/');
+  if (carta) {
+    for (const [, slug, bloque] of carta.html.matchAll(/<a href="\/ia\/([^/"]+)\/">([\s\S]*?)<\/a>/g)) {
+      const enCarta = bloque.match(/Su modelo más fuerte: <span[^>]*>([^<]+)<\/span>/)?.[1];
+      const ficha = porRuta.get(`/ia/${slug}/`);
+      const enFicha = ficha?.html.match(/class="detras-modelo">\s*<span class="nombre"[^>]*>([^<]+)<\/span>/)?.[1];
+      if ((enCarta || enFicha) && enCarta !== enFicha) mal(`/ia/${slug}/`, `la carta dice «${enCarta ?? '—'}» y la ficha «${enFicha ?? '—'}»`);
+    }
+  }
+
+  // Mapa de la web: fechas de verdad
+  const mapa = path.join(raiz, 'sitemap.xml');
+  if (fs.existsSync(mapa)) {
+    const xml = fs.readFileSync(mapa, 'utf8');
+    const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+    const sin = urls.filter((m) => !m[2]).length;
+    if (urls.length && sin / urls.length > 0.2) ojo('/sitemap.xml', `${sin} de ${urls.length} direcciones sin fecha (lastmod)`);
+    for (const m of urls) {
+      if (m[2] && !/^\d{4}-\d{2}-\d{2}$/.test(m[2])) mal('/sitemap.xml', `fecha mal escrita en ${m[1]}: ${m[2]}`);
+      else if (m[2] && hoy && m[2] > hoy) mal('/sitemap.xml', `fecha en el futuro en ${m[1]}: ${m[2]}`);
+    }
+  } else mal('/sitemap.xml', 'no existe');
+
+  // Rendimiento: presupuesto de CSS y letra mínima
+  const astro = path.join(raiz, '_astro');
+  if (fs.existsSync(astro)) {
+    let css = 0;
+    for (const f of fs.readdirSync(astro).filter((f) => f.endsWith('.css'))) {
+      const datos = fs.readFileSync(path.join(astro, f));
+      css += zlib.gzipSync(datos).length;
+      for (const [, n] of datos.toString().matchAll(/font-size:\s*(\d*\.?\d+)rem/g)) {
+        if (Number(n) < LETRA_MINIMA) { mal(`/_astro/${f}`, `letra de ${n}rem (mínimo ${LETRA_MINIMA}rem)`); break; }
+      }
+    }
+    if (css > PRESUPUESTO_CSS) mal('/_astro/', `el CSS pesa ${Math.round(css / 1024)} KB comprimido (máximo ${PRESUPUESTO_CSS / 1024} KB)`);
+  }
+  return { errores, avisos, paginas: paginas.length };
+}
+
+export default function controlCalidad() {
+  return {
+    name: 'control-calidad',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const raiz = fileURLToPath(dir);
+        const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+        const r = revisar(raiz, { hoy });
+        fs.writeFileSync(path.join(raiz, 'calidad.json'), JSON.stringify({ fecha: hoy, ...r }, null, 1));
+        for (const a of r.avisos.slice(0, 30)) logger.warn(a);
+        if (r.avisos.length > 30) logger.warn(`… y ${r.avisos.length - 30} avisos más (dist/calidad.json)`);
+        if (r.errores.length) {
+          for (const e of r.errores.slice(0, 50)) logger.error(e);
+          throw new Error(`Control de calidad: ${r.errores.length} fallos (lista completa en dist/calidad.json). No se publica hasta arreglarlos.`);
+        }
+        logger.info(`Control de calidad: ${r.paginas} páginas revisadas, sin fallos (${r.avisos.length} avisos).`);
+      },
+    },
+  };
+}

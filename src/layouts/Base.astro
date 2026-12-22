@@ -2,35 +2,64 @@
 import '../styles/global.css';
 import { titulosGoogle } from '../data/titulos-google';
 import { redes } from '../data/redes';
+import { ias } from '../lib/data';
+// Letras que se ven primero: se piden antes para que el titular no tarde en salir (auditoría del 22 dic 2026)
+import letraTitulos from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2?url';
+import letraTexto from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url';
 interface Miga { nombre: string; url: string }
-interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string; migas?: Miga[]; datos?: Record<string, unknown> | Record<string, unknown>[] }
-const { titulo: tituloNormal, descripcion, noindex = false, imagen = '/og.png', migas = [], datos } = Astro.props;
+// tipo: el de la página para Google (WebPage, CollectionPage para índices, AboutPage, ContactPage…). modificado: fecha del último cambio real.
+interface Props { titulo: string; descripcion: string; noindex?: boolean; imagen?: string; migas?: Miga[]; datos?: Record<string, unknown> | Record<string, unknown>[]; tipo?: string; modificado?: string | null }
+const { titulo: tituloNormal, descripcion, noindex = false, imagen = '/og.png', migas = [], datos, tipo = 'WebPage', modificado = null } = Astro.props;
 const titulo = titulosGoogle[Astro.url.pathname] ?? tituloNormal;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(imagen, Astro.site);
-// Datos estructurados para Google (JSON-LD). Solo tipos que Google sigue usando:
-// WebSite en la portada, BreadcrumbList (camino de migas) y Article en novedades y trucos.
+// Datos estructurados para Google (JSON-LD). Auditoría del 22 dic 2026: cada página lleva su tipo y la marca TokenTapas
+// (Organization con sus redes); los artículos, Article; las listas de resultados, ItemList y Dataset (los pone cada página en `datos`).
+// integraciones/control-calidad.mjs comprueba al construir que ninguna plantilla se queda sin ellos.
 const inicio = new URL('/', Astro.site).href;
+const organizacion = {
+  '@type': 'Organization', '@id': `${inicio}#organizacion`, name: 'TokenTapas', url: inicio,
+  logo: { '@type': 'ImageObject', url: new URL('/logo.png', Astro.site).href, width: 512, height: 512 },
+  email: 'tokentapas@gmail.com', sameAs: redes.map((r) => r.url),
+};
+const lista = (Array.isArray(datos) ? datos : datos ? [datos] : []) as Record<string, unknown>[];
+const esArticulo = lista.some((d) => d['@type'] === 'Article');
+// Si la página ya trae su propio tipo de página (AboutPage, WebPage…) o es un artículo, no se repite el genérico.
+const traePagina = lista.some((d) => d['@type'] === 'Article' || /Page$/.test(String(d['@type'])));
 const ld: Record<string, unknown>[] = [];
-if (Astro.url.pathname === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TokenTapas', url: inicio, inLanguage: 'es' });
-if (!noindex && migas.length) ld.push({
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [{ nombre: 'Inicio', url: '/' }, ...migas].map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.url, Astro.site).href })),
-});
-if (!noindex && datos) for (const d of Array.isArray(datos) ? datos : [datos]) ld.push({ '@context': 'https://schema.org', ...d });
-const esArticulo = (Array.isArray(datos) ? datos : datos ? [datos] : []).some((d) => d['@type'] === 'Article');
+if (!noindex) {
+  ld.push({ '@context': 'https://schema.org', ...organizacion });
+  if (Astro.url.pathname === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${inicio}#web`, name: 'TokenTapas', url: inicio, inLanguage: 'es', publisher: { '@id': `${inicio}#organizacion` } });
+  if (!traePagina) ld.push({
+    '@context': 'https://schema.org', '@type': tipo, name: tituloNormal, description: descripcion, url: canonical.href, inLanguage: 'es',
+    isPartOf: { '@type': 'WebSite', name: 'TokenTapas', url: inicio }, publisher: { '@id': `${inicio}#organizacion` },
+    ...(modificado ? { dateModified: modificado } : {}),
+  });
+  if (migas.length) ld.push({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [{ nombre: 'Inicio', url: '/' }, ...migas].map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.url, Astro.site).href })),
+  });
+  // En los artículos, el editor es siempre la Organization completa (con logo), sea cual sea el que traiga la página.
+  for (const d of lista) ld.push({ '@context': 'https://schema.org', ...d, ...(d['@type'] === 'Article' ? { publisher: organizacion } : {}) });
+}
 const ldTexto = ld.map((x) => JSON.stringify(x).replace(/</g, '\\u003c'));
 const ruta = Astro.url.pathname;
+// Menú (auditoría del 22 dic 2026): nombres que se entienden a la primera y como mucho 5 a la vista; el resto, en «Más».
 const menu = [
-  { href: '/', txt: 'Inicio' },
   { href: '/que-ia-uso/', txt: '¿Qué IA uso?' },
+  { href: '/ias/', txt: `Las ${ias.length} IAs` },
   { href: '/guias/', txt: 'Guías' },
-  { href: '/escuela/', txt: 'La escuela' },
-  { href: '/ias/', txt: 'La carta' },
+  { href: '/escuela/', txt: 'Aprende' },
   { href: '/novedades/', txt: 'Novedades' },
+];
+const mas = [
+  { href: '/trucos/', txt: 'Trucos' },
+  { href: '/ia-gratis/', txt: 'IA gratis' },
   { href: '/tematicas/', txt: 'Por temática' },
   { href: '/lo-que-se-cuece/', txt: 'Lo que se cuece' },
+  { href: '/buscar/', txt: 'Buscar' },
 ];
+const actual = (href: string) => ruta.startsWith(href);
 // Token de Cloudflare Web Analytics (se pone como variable de entorno en Cloudflare Pages)
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
@@ -53,8 +82,13 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <meta property="og:image" content={og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={titulo} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={titulo} />
+  <meta name="twitter:description" content={descripcion} />
   <meta name="theme-color" content="#15110E" />
+  <link rel="preload" href={letraTitulos} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={letraTexto} as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
   <link rel="alternate" type="application/rss+xml" title="TokenTapas" href="/rss.xml" />
@@ -68,23 +102,45 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
   <header class="cab">
     <div class="envoltorio">
       <a class="logo" href="/" translate="no"><img src="/logo.svg" alt="" width="40" height="40" />TokenTapas</a>
-      <nav aria-label="Principal">
-        <ul class="menu">
-          {menu.map((m) => (
-            <li data-idioma="completa"><a href={m.href} aria-current={(m.href === '/' ? ruta === '/' : ruta.startsWith(m.href)) ? 'page' : undefined}>{m.txt}</a></li>
-          ))}
-        </ul>
+      <nav aria-label="Principal" class="principal">
+        {/* En móvil el menú es un panel que se abre; en pantalla grande se ve siempre (el script de abajo lo cierra en móvil) */}
+        <details class="cajon" open>
+          <summary data-idioma="completa">Menú</summary>
+          <ul class="menu">
+            {menu.map((m) => (
+              <li data-idioma="completa"><a href={m.href} aria-current={actual(m.href) ? 'page' : undefined}>{m.txt}</a></li>
+            ))}
+            <li class="mas" data-idioma="con-hijos">
+              <details>
+                <summary data-idioma="completa" class:list={{ dentro: mas.some((m) => actual(m.href)) }}>Más</summary>
+                <ul>
+                  {mas.map((m) => (
+                    <li data-idioma="completa"><a href={m.href} aria-current={actual(m.href) ? 'page' : undefined}>{m.txt}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </details>
       </nav>
       {/* Lo rellena integraciones/idiomas.mjs con los idiomas en los que existe esta página */}
       <div data-idiomas></div>
     </div>
   </header>
   <script is:inline>
-    // En móvil, deja a la vista la sección en la que estás dentro de la fila del menú
-    (function(){var m=document.querySelector('.menu'),a=m&&m.querySelector('[aria-current="page"]');if(!a||m.scrollWidth<=m.clientWidth)return;var r=m.getBoundingClientRect(),b=a.getBoundingClientRect();if(b.left<r.left||b.right>r.right-28){m.scrollLeft+=b.left-r.left-(r.width-b.width)/2;}})();
+    // En móvil el menú empieza cerrado (sin JavaScript se queda abierto: nunca se pierde)
+    (function(){var c=document.querySelector('.cajon');if(c&&matchMedia('(max-width:760px)').matches)c.removeAttribute('open');})();
   </script>
   <div class="led" aria-hidden="true"></div>
-  <main id="contenido">
+  <main id="contenido" data-pagefind-body={noindex ? undefined : true}>
+    {migas.length > 0 && (
+      <nav class="ruta-migas envoltorio" aria-label="Estás en" data-idioma="completa">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          {migas.map((m, i) => <li>{i === migas.length - 1 ? <span aria-current="page">{m.nombre}</span> : <a href={m.url}>{m.nombre}</a>}</li>)}
+        </ol>
+      </nav>
+    )}
     <slot />
   </main>
   <div class="zocalo" aria-hidden="true"></div>
@@ -95,6 +151,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
       <ul>
         <li><a href="/como-lo-hacemos/">Quiénes somos y cómo lo hacemos</a></li>
         <li><a href="/fuentes/">Fuentes y licencias</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
         <li><a href="/rss.xml" translate="no">RSS</a></li>
         <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
         <li><a href="/legal/privacidad/">Privacidad</a></li>

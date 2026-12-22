@@ -1,13 +1,15 @@
 ---
 // Lista de las 18 tareas «¿Qué IA uso para…?» (nuevo rumbo, 1 dic 2026).
 import Base from '../../layouts/Base.astro';
-import { tareas, resultadoDe } from '../../lib/data';
+import { tareas, resultadoDe, fecha } from '../../lib/data';
 import { hayUnMes } from '../../lib/movimientos';
 import { guiasFondo } from '../../lib/guias-fondo';
 const tablaGuia = guiasFondo.find((g) => g.slug === 'que-ia-utilizar-para-cada-cosa');
 const filas = tareas.map((t) => ({ t, r: resultadoDe(t.slug) }));
+const fechaDatos = filas.map(({ r }) => r?.fecha_datos ?? r?.fecha).filter(Boolean).sort().at(-1) as string | undefined;
+const revisado = filas.map(({ r }) => r?.fecha).filter(Boolean).sort().at(-1) as string | undefined;
 ---
-<Base titulo="¿Qué IA uso para…? La mejor IA para cada cosa" descripcion="Qué IA va mejor para escribir, estudiar, programar, crear imágenes, traducir y 13 cosas más, según rankings públicos explicados fácil.">
+<Base titulo="¿Qué IA uso para…? La mejor IA para cada cosa" descripcion="Qué IA va mejor para escribir, estudiar, programar, crear imágenes, traducir y 13 cosas más, según rankings públicos explicados fácil." tipo="CollectionPage" modificado={revisado} migas={[{ nombre: '¿Qué IA uso?', url: '/que-ia-uso/' }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Para cada cosa, su IA</p>
@@ -20,7 +22,8 @@ const filas = tareas.map((t) => ({ t, r: resultadoDe(t.slug) }));
     </div>
   </section>
   <div class="led" aria-hidden="true"></div>
-  <section class="envoltorio bloque-portada fin-pagina">
+  <section class="envoltorio bloque-portada" aria-labelledby="t-tareas">
+    <h2 id="t-tareas">Todas las tareas</h2>
     <ul class="tareas-lista">
       {filas.map(({ t, r }, i) => (
         <li><a class={`placa p${i % 4} tarea-placa`} href={`/que-ia-uso/${t.slug}/`}>
@@ -30,5 +33,12 @@ const filas = tareas.map((t) => ({ t, r: resultadoDe(t.slug) }));
         </a></li>
       ))}
     </ul>
+    {fechaDatos && <p class="fuente">Ranking del {fecha(fechaDatos)}. Fuentes: LMArena y Epoch AI. <a href="/fuentes/">Fuentes y licencias</a></p>}
+  </section>
+  <section class="envoltorio lectura bloque-portada fin-pagina" data-idioma="completa" aria-labelledby="t-elegir">
+    <h2 id="t-elegir">Cómo elegir</h2>
+    <p>Cada tarea tiene su página con la lista de las IAs que mejor van para eso, de la primera a la última. No hay una IA que gane en todo: la que mejor escribe no siempre es la que mejor programa o la que mejor crea imágenes. Por eso lo separamos por lo que quieres hacer.</p>
+    <p>El orden sale de rankings públicos. En LMArena, mucha gente compara a ciegas dos respuestas y vota la mejor; en Epoch AI, los modelos hacen exámenes públicos. Nosotros no hacemos pruebas propias: cogemos esos datos cada mañana, nos quedamos con las IAs que puedes usar en una app y te lo contamos fácil.</p>
+    <p>Si dudas, empieza por la primera de la lista y, si no te convence, prueba la segunda. Casi todas tienen un uso gratis con límites: lo tienes en <a href="/ia-gratis/">IA gratis</a>.</p>
   </section>
 </Base>

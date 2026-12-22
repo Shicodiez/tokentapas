@@ -102,7 +102,7 @@ export function segmentos(html) {
       const l = n.sourceCodeLocation;
       lista.push({ ...deTexto(n.childNodes[0]?.value ?? ''), ini: l.startTag.endOffset, fin: l.endTag.startOffset, clase: 'titulo' });
     }
-    if (n.tagName === 'meta' && ['description', 'og:title', 'og:description'].includes(attr(n, 'name') ?? attr(n, 'property'))) atributo(n, 'content');
+    if (n.tagName === 'meta' && ['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'].includes(attr(n, 'name') ?? attr(n, 'property'))) atributo(n, 'content');
   }
   visitar(raiz.childNodes.find((x) => x.tagName === 'body'));
   return Object.assign(lista, { bloques });

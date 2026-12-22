@@ -1,5 +1,7 @@
 # Agentes y horarios
 
+> **Control de calidad (22 dic 2026):** cada build termina con `integraciones/control-calidad.mjs` (ver `docs/CALIDAD.md`). Si una plantilla rompe una regla de la auditoría, el build falla y el Publicador no publica: hay que arreglar la plantilla, no saltarse la comprobación.
+
 ## Pasada diaria (Madrid)
 - **06:10** — Explorador → Verificador → Cadena (Archivista → Redactor → Revisor → Publicador → Guionista → Traductor → Vigilante). Respaldo a las **07:10**.
 - **07:40** — Despensero. Respaldo a las **08:40**.
@@ -64,7 +66,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.
 
 ## Redes (16 dic 2026, de Claude)
-- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram, Threads, Pinterest y TikTok (`tokentapas`; TikTok a través de Buffer). **Pinterest no está en `activas.json`:** con el acceso «Trial» lo publicado solo lo ve la propia cuenta; se activa cuando den «Standard».
+- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram, Threads, Pinterest y TikTok (`tokentapas`; TikTok a través de Buffer). Pinterest está en `activas.json` desde el 22 dic 2026 (Sergio: ya funciona).
 - Qué hacer lo dice `agentes/redes/orden.json`; al subir ese archivo a `main` arranca el workflow `redes.yml`:
   - `{ "accion": "ninguna" }`: nada.
   - `{ "accion": "probar", "red": "youtube" }`: entra y comprueba el permiso. No publica. Sin `red`, prueba todas las activas.

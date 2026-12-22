@@ -9,16 +9,17 @@ const m = mejorModelo(ia);
 <div class="tabla pequena">
   <div class="pizarra resultados detras">
     <h2 class="brillo">Qué IA hay detrás</h2>
-    <p class="sub">El mejor modelo de <span translate="no">{ia.empresa}</span> ahora mismo</p>
+    <p class="sub">El mejor modelo de <span translate="no">{ia.empresa}</span> en general</p>
     <div class="res-unica">
       {m ? (
         <p class="detras-modelo">
-          <span class="nombre" translate="no">{m.nombre}</span>
+          <span class="nombre" translate="no" lang="en">{m.nombre}</span>
           <span class="detras-fuente">
             Según el ranking público de{' '}
             {m.fuente ? <a href={m.fuente} rel="noopener nofollow" target="_blank" translate="no">{/lmarena|huggingface/i.test(m.fuente) ? 'LMArena' : dominio(m.fuente)}</a> : 'LMArena'}
-            {m.fecha && <>, datos del {fechaCorta(m.fecha)}</>}. La app puede usar otro modelo según lo que le pidas; mira su ayuda.
+            {m.fecha && <>, ranking del {fechaCorta(m.fecha)}</>}. La app puede usar otro modelo según lo que le pidas; mira su ayuda.
           </span>
+          <span class="detras-fuente">En cada tarea concreta puede ir delante otro modelo suyo.</span>
         </p>
       ) : <p class="res-vacio">Por confirmar: todavía no sale en los rankings públicos.</p>}
     </div>

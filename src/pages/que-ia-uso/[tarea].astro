@@ -11,7 +11,7 @@ import Movimientos from '../../components/Movimientos.astro';
 import { deTarea } from '../../lib/relacionados';
 import { consejos } from '../../data/consejos';
 import { ENCARGOS } from '../../lib/barra.mjs';
-import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, puntoSaber, type Tarea, type Fuente } from '../../lib/data';
+import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, puntoSaber, ordenarFilas, type Tarea, type Fuente } from '../../lib/data';
 
 export function getStaticPaths() {
   return tareas.map((t) => ({ params: { tarea: t.slug }, props: { t } }));
@@ -40,8 +40,18 @@ const consejo = consejos[t.slug];
 const encargo = ENCARGOS.find((e) => e.tarea === t.slug);
 const origen = fuentes[0];
 const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
+// Para Google y las IAs que citan (auditoría del 22 dic 2026): la lista como ItemList y los datos como Dataset, con licencia y fecha.
+const aqui = new URL(`/que-ia-uso/${t.slug}/`, Astro.site).href;
+const datosGoogle = r && r.ranking.length ? [
+  { '@type': 'ItemList', name: pregunta, url: aqui, itemListOrder: 'https://schema.org/ItemListOrderAscending', numberOfItems: r.ranking.length,
+    itemListElement: ordenarFilas(r.ranking).map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: `${iaPorSlug(f.slug)?.nombre ?? f.nombre} (${f.modelo})`, url: new URL(`/ia/${f.slug}/`, Astro.site).href })) },
+  { '@type': 'Dataset', name: pregunta, description: `Qué IA va mejor para esto (${t.descripcion.replace(/\.$/, '')}), según ${r.fuente_ranking === 'epoch' ? 'los exámenes públicos de Epoch AI' : 'los votos públicos de LMArena'}, entre las IAs de la carta de TokenTapas.`,
+    url: aqui, license: 'https://creativecommons.org/licenses/by/4.0/', creditText: `TokenTapas, con datos de ${fuentes.map((f) => f.nombre).join(', ') || 'LMArena'}`,
+    isBasedOn: fuentes.map((f) => f.url).filter(Boolean), creator: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href },
+    ...(fechaDatos ? { temporalCoverage: fechaDatos } : {}), dateModified: r.fecha, inLanguage: 'es' },
+] : undefined;
 ---
-<Base titulo={pregunta} descripcion={`${t.descripcion} Qué IA va mejor para esto según rankings públicos, explicado fácil.`} migas={[{ nombre: '¿Qué IA uso?', url: '/que-ia-uso/' }, { nombre: pregunta, url: `/que-ia-uso/${t.slug}/` }]}>
+<Base titulo={pregunta} descripcion={`${t.descripcion} Qué IA va mejor para esto según rankings públicos, explicado fácil.`} datos={datosGoogle} modificado={r?.fecha} migas={[{ nombre: '¿Qué IA uso?', url: '/que-ia-uso/' }, { nombre: pregunta, url: `/que-ia-uso/${t.slug}/` }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="migas"><a href="/que-ia-uso/">← Todas las tareas</a></p>
@@ -51,7 +61,7 @@ const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
       {r && origen && (
         <ul class="origen" data-idioma="completa">
           <li>{r.fuente_ranking === 'epoch' ? <>Según los exámenes públicos de <a href={origen.url} rel="noopener nofollow" target="_blank" translate="no">Epoch AI</a></> : <>Según los votos públicos de <a href={origen.url} rel="noopener nofollow" target="_blank" translate="no">LMArena</a></>}</li>
-          {fechaDatos && <li>Datos del {fecha(fechaDatos)}</li>}
+          {fechaDatos && <li>Ranking del {fecha(fechaDatos)}</li>}
           <li>Página hecha con ayuda de IA. <a href="/como-lo-hacemos/">Cómo lo hacemos</a></li>
         </ul>
       )}
@@ -125,16 +135,16 @@ const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
       <article class="racion ancha">
         <span class="rotulo">De dónde sale la tabla</span>
         <h2>Los datos, con su fuente</h2>
-        <p>La tabla no es una prueba nuestra: sale de rankings públicos donde mucha gente compara respuestas a ciegas. De cada compañía ponemos su mejor modelo de ahora. <a href="/como-lo-hacemos/">Así lo hacemos</a>.</p>
+        <p>La tabla no es una prueba nuestra: sale de rankings públicos donde mucha gente compara respuestas a ciegas. De cada compañía ponemos el modelo suyo que mejor puntúa en esta tarea. <a href="/como-lo-hacemos/">Así lo hacemos</a>.</p>
         {fuentes.length > 0 ? (
           <ul>
             {fuentes.map((f) => (
-              <li><a href={f.url} rel="noopener nofollow" target="_blank" translate="no">{f.nombre}</a>{f.licencia && <>, licencia {f.licencia}</>}{f.fecha_datos && <>. Datos del {fecha(f.fecha_datos)}</>}.</li>
+              <li><a href={f.url} rel="noopener nofollow" target="_blank" translate="no">{f.nombre}</a>{f.licencia && <>, licencia {f.licencia}</>}{f.fecha_datos && <>. Ranking del {fecha(f.fecha_datos)}</>}.</li>
             ))}
           </ul>
         ) : <p>Fuente principal: LMArena (licencia CC BY 4.0).</p>}
         <p class="fuente">Datos adaptados por TokenTapas (traducidos, agrupados por tareas y resumidos). <a href="/fuentes/">Fuentes y licencias</a>.</p>
-        {(r?.fecha || g?.actualizado) && <p class="fuente">Datos comprobados el {fecha((r?.fecha || g?.actualizado)!)}.</p>}
+        {(r?.fecha || g?.actualizado) && <p class="fuente">Revisado por última vez el {fecha((r?.fecha || g?.actualizado)!)}.</p>}
       </article>
     </div>
 

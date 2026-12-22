@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PizarraResultados from '../components/PizarraResultados.astro';
 import AvisoIA from '../components/AvisoIA.astro';
-import { novedadesEnLista as novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, iaPorSlug, portada, masUsadas, tareas } from '../lib/data';
+import { novedadesEnLista as novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, iaPorSlug, portada, masUsadas, tareas, esDeHoy } from '../lib/data';
 // La tapa del día ya sale al lado: no se repite en «Se comenta en la barra».
 const ultimas = novedades.filter((n) => !tapaDelDia || n.titulo !== tapaDelDia.titulo).slice(0, 5);
 // Trucos de la casa: el truco del día es el más reciente que pasa el filtro de calidad (indexar: false nunca va en grande) y 4 más al lado.
@@ -38,7 +38,7 @@ const quiero = [
         <h2 id="t-trucos">Trucos de la casa <span class="brillo mano">recién salidos</span></h2>
         <div class="trucos-fila">
           <a class="truco-dia" data-idioma="completa" href={`/trucos/${trucoDia.slug}/`}>
-            <span class="truco-etiqueta">Truco del día</span>
+            <span class="truco-etiqueta">{esDeHoy(trucoDia.fecha) ? 'Truco del día' : 'El último truco'}</span>
             <span class="truco-titulo">{trucoDia.titulo}</span>
             <span class="truco-texto">{trucoDia.texto}</span>
             <span class="mano"><span>{trucoDia.dificultad}</span>{nombreIA(trucoDia.ia) && <span translate="no"> · {nombreIA(trucoDia.ia)}</span>}</span>
@@ -85,7 +85,7 @@ const quiero = [
   {tapaDelDia && (
     <div class="pared-tapa" data-idioma="completa" aria-labelledby="t-tapa">
       <div class="tapa-sombra"><div class="tapa">
-        <p class="tapa-rotulo">La tapa del día</p>
+        <p class="tapa-rotulo">{esDeHoy(tapaDelDia.fecha) ? 'La tapa del día' : 'La última tapa'}</p>
         <h2 id="t-tapa">{tapaDelDia.titulo}</h2>
         <p>{tapaDelDia.texto}</p>
         <AvisoIA />

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data';
 ---
-<Base titulo="Novedades de la IA, contadas fácil y con fuentes" descripcion="Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, modelos nuevos y funciones nuevas, contado en pocas líneas y con enlace a la fuente.">
+<Base titulo="Novedades de la IA, contadas fácil y con fuentes" descripcion="Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, modelos nuevos y funciones nuevas, contado en pocas líneas y con enlace a la fuente." tipo="CollectionPage" modificado={novedades[0]?.fecha} migas={[{ nombre: 'Novedades', url: '/novedades/' }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Recién salido de cocina</p>
@@ -15,6 +15,7 @@ import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data
   <div class="led" aria-hidden="true"></div>
   <section class="envoltorio lectura bloque-portada">
     <AvisoIA texto="Las novedades se escriben con ayuda de IA y se comprueban con las fuentes oficiales." />
+    <h2 class="h2-lista">Las últimas novedades</h2>
     {novedades.length ? (
       <ul class="comandas con-imagen" data-idioma="imprescindible">{novedades.map((n) => (
         <li data-idioma="completa"><a href={`/novedades/${n.slug}/`}>
@@ -23,5 +24,10 @@ import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data
         </a></li>
       ))}</ul>
     ) : <p class="vacio">Todavía no hay novedades publicadas.</p>}
+  </section>
+  <section class="envoltorio lectura bloque-portada fin-pagina" data-idioma="completa" aria-labelledby="t-como-nov">
+    <h2 id="t-como-nov">Cómo las elegimos</h2>
+    <p>Cada mañana miramos los blogs oficiales y las páginas de GitHub de las compañías que salen en <a href="/ias/">la carta</a>. Si hay algo que cambia lo que puedes hacer con su IA (un modelo nuevo, una función nueva, algo que ahora se puede usar gratis), lo contamos aquí en pocas líneas y con el enlace a la fuente original.</p>
+    <p>Lo escribimos con ayuda de IA y lo comprobamos con la fuente antes de publicarlo. Si algo no se puede comprobar, no sale. Las piezas muy cortas se quedan en la web pero no las enseñamos a los buscadores.</p>
   </section>
 </Base>

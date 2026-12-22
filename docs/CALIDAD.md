@@ -1,0 +1,30 @@
+# Control de calidad de la web
+
+Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que encontró la auditoría tiene una comprobación automática en
+`integraciones/control-calidad.mjs`, que se ejecuta al final de cada build (después de idiomas e imágenes).
+
+- **Errores**: rompen el build. Cloudflare no publica y el Publicador deshace lo que iba a publicar (el Vigilante avisa).
+  Solo dependen de las plantillas, nunca de un dato del día, para que un dato raro no pare la web.
+- **Avisos**: salen en el registro del build y en `dist/calidad.json`. No paran nada.
+
+| Fallo de la auditoría | Qué se comprueba (error salvo que diga aviso) |
+|---|---|
+| C1 · modelos distintos en portada y ficha | El modelo de cada IA en la carta es el mismo que en su ficha. La pizarra de una tarea dice «La que va mejor para esto» y explica que en la ficha sale el modelo más fuerte en general. |
+| C2 · fechas que se contradicen | Ningún rótulo ambiguo «Datos del…» / «Datos comprobados el…»: el ranking va como «Ranking del…» y la revisión del texto como «Texto revisado el…» / «Revisado por última vez el…». «La tapa del día» y «Truco del día» solo si son de hoy (si no: «La última tapa», «El último truco»). |
+| C3 · sin datos estructurados | Toda página indexable lleva Organization (con logo y redes) y su tipo de página. Novedades, trucos y guías: Article con headline, datePublished, author, image y logo del editor. Tareas: ItemList y Dataset (licencia, crédito, fecha). Fichas: about. Portada: WebSite. Guías con dudas: FAQPage (solo en español). |
+| A1 · cinco puertas a lo mismo | «Por temática» ahora es «Herramientas de IA especializadas». Menú con nombres literales. |
+| A2 · autoría | author/reviewedBy (Person) en artículos y fichas; enlaza a «Cómo lo hacemos». |
+| A3 · idiomas | hreflang con el código real (pt-BR) y x-default a la versión española. Se mantienen los 12 idiomas (decisión de Sergio). |
+| A4 · sitemap sin fechas | `lastmod` real en cada dirección (fechas de los datos o del último commit; en un clon parcial, sin fecha antes que inventarla). Imágenes de novedades, trucos y guías. Aviso si más del 20 % va sin fecha; error si una fecha está mal escrita o en el futuro. |
+| A5 · caché, analítica, letras | `/_astro/*` un año e `immutable` (`public/_headers`). Precarga de las dos letras principales. Error si hay más de un contador de visitas en el HTML o algún script de fuera que no sea el de Cloudflare. |
+| A6 · volver y medir | Buscador (Pagefind, en `npm run build`), página de Contacto, 404 con buscador y tareas. |
+| M1 · índices sin H2 | Error si un índice (¿Qué IA uso?, carta, novedades, trucos, escuela, temática, guías, lo que se cuece) no tiene ningún H2. |
+| M2 · metadatos | twitter:title, twitter:description y og:image:alt en todas (error si faltan). Marca «· TokenTapas» en el título si cabe. Descripción recortada a 160 letras. Imágenes para compartir con paleta reducida (< 100 KB). |
+| M3 · menú | 5 entradas a la vista + «Más»; en móvil, panel que se abre. Migas de pan visibles. |
+| M4 · letra pequeña | Error si alguna regla de CSS baja de 0,85rem. Notas de fecha, fuente y aviso de IA a 1rem. |
+| M5 · privacidad | Google (Gmail) como encargado, plazos por finalidad, Pinterest en el pie. |
+| M6 · rendimiento | Error si el CSS comprimido pasa de 60 KB. |
+| B1 · detalles | og:locale:alternate, `lang="en"` en nombres de modelos, etiqueta accesible del selector de idioma. |
+
+Lo que **no** se puede comprobar al construir: el segundo contador de visitas que inyecta Cloudflare desde su panel (hay que apagarlo allí)
+y los datos de campo de velocidad (Core Web Vitals), que solo da Search Console.

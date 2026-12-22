@@ -6,7 +6,7 @@ const fechas = tematicas.flatMap((t) => t.herramientas.map((h) => h.comprobado))
 const masVieja = fechas[0];
 const fechaTexto = masVieja ? `${Number(masVieja.slice(8, 10))} de ${MESES[Number(masVieja.slice(5, 7)) - 1]} de ${masVieja.slice(0, 4)}` : null;
 ---
-<Base titulo="La IA que necesitas para cada cosa: imagen, vídeo, música y más" descripcion="IAs para crear imágenes, vídeo, música o voz, para programar o hacer presentaciones. Para qué sirve cada una.">
+<Base titulo="Herramientas de IA especializadas: imagen, vídeo, música y más" descripcion="Herramientas de IA hechas para una sola cosa: crear imágenes, vídeo, música o voz, programar o hacer presentaciones. Para qué sirve cada una." tipo="CollectionPage" migas={[{ nombre: 'Por temática', url: '/tematicas/' }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Por temática</p>

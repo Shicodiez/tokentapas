@@ -7,3 +7,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
   Cross-Origin-Opener-Policy: same-origin
+
+# Archivos con huella en el nombre (cambian de nombre si cambian): se guardan un año sin volver a preguntar (auditoría del 22 dic 2026)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

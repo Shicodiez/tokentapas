@@ -87,6 +87,10 @@ export const tapaDelDia: Tapa | null = (() => {
 
 export const novedadesEnLista: Novedad[] = novedades.filter((n) => !n.juntadaCon);
 
+// Día de hoy al construir la web (hora peninsular, la de los agentes). Sirve para no llamar «del día» a algo de ayer.
+export const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+export const esDeHoy = (f?: string | null) => !!f && f.slice(0, 10) >= hoy;
+
 export const fecha = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export const fechaCorta = (s: string) => new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });

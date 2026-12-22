@@ -1,0 +1,31 @@
+---
+// Contacto (auditoría del 22 dic 2026: el correo solo salía dentro del aviso legal).
+// Sin formulario: un formulario necesita guardar datos en algún sitio y la web no guarda nada tuyo.
+import Base from '../layouts/Base.astro';
+import { redes } from '../data/redes';
+const correo = 'tokentapas@gmail.com';
+---
+<Base titulo="Contacto: escríbenos" descripcion="Cómo escribir a TokenTapas: correo para avisar de un error, proponer una IA o un truco, o pedir que corrijamos un dato. Contestamos en cuanto podemos." tipo="ContactPage" migas={[{ nombre: 'Contacto', url: '/contacto/' }]}>
+  <section class="cabeza-pagina facetas">
+    <div class="envoltorio">
+      <p class="antetitulo">La barra está abierta</p>
+      <h1>Contacto</h1>
+      <p class="intro">¿Has visto un dato mal, echas en falta una IA o tienes un truco que merece salir aquí? Escríbenos.</p>
+      <p class="botones"><a class="boton" href={`mailto:${correo}`} translate="no">{correo}</a></p>
+    </div>
+  </section>
+  <div class="led" aria-hidden="true"></div>
+  <section class="envoltorio lectura bloque-portada fin-pagina" aria-labelledby="t-para-que">
+    <h2 id="t-para-que">Para qué escribirnos</h2>
+    <ul>
+      <li>Para avisar de un error: dinos la página y qué está mal. Si tienes la fuente que lo demuestra, mejor.</li>
+      <li>Para proponer una IA, una herramienta o un truco.</li>
+      <li>Para ejercer tus derechos sobre tus datos (lo explicamos en <a href="/legal/privacidad/">Privacidad</a>).</li>
+    </ul>
+    <p>Somos una web independiente: no trabajamos para ninguna de las empresas que salen aquí, así que no podemos ayudarte con tu cuenta de una IA. Para eso, escribe a su ayuda oficial.</p>
+    <h2 id="t-redes">También en las redes</h2>
+    <ul class="pie-redes" translate="no">
+      {redes.map((r) => <li><a href={r.url} target="_blank" rel="me noopener">{r.nombre} ↗</a></li>)}
+    </ul>
+  </section>
+</Base>

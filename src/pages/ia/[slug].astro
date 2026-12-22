@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { autorArticulo } from '../../lib/titular';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Relacionado from '../../components/Relacionado.astro';
@@ -32,7 +33,7 @@ const duelos = comparativasDe(ia.slug);
 const atascos = atascosDe(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 ---
-<Base titulo={`${ia.nombre} gratis: qué da, sus límites y para qué sirve`} descripcion={desc} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
+<Base titulo={`${ia.nombre} gratis: qué da, sus límites y para qué sirve`} descripcion={desc} datos={{ '@type': 'WebPage', name: `${ia.nombre} gratis: qué da, sus límites y para qué sirve`, description: desc, url: new URL(`/ia/${ia.slug}/`, Astro.site).href, inLanguage: 'es', about: { '@type': 'SoftwareApplication', name: ia.nombre, applicationCategory: 'Asistente de IA', url: ia.web, author: { '@type': 'Organization', name: ia.empresa } }, reviewedBy: autorArticulo(Astro.site), ...(revisado ? { lastReviewed: revisado, dateModified: revisado } : {}) }} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
   <article>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio ficha-top">
