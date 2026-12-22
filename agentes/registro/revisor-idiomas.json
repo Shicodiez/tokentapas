@@ -1,142 +1,298 @@
 {
-  "fecha": "2026-12-22T06:35",
-  "fecha_dia": "2026-12-22",
+  "fecha": "2026-12-23T00:27",
+  "fecha_dia": "2026-12-23",
   "estado": "ok",
-  "resumen": "363 textos revisados y dados por buenos, 22 correcciones; quedan 0 sin sello.",
-  "segundos": 48,
+  "resumen": "286 textos revisados y dados por buenos, 32 correcciones; quedan 0 sin sello.",
+  "segundos": 91,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3461,
-      "por_revisar": 33,
-      "sellados": 33,
+      "en_uso": 3518,
+      "por_revisar": 26,
+      "sellados": 26,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "· ranking «en francés»",
-          "ahora": "· “French” ranking",
-          "propuesta": "· ranking “in French”",
-          "motivo": "«en francés» no se traduce como “French”; el original indica el idioma de la web"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3461,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 1,
+      "en_uso": 3518,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 4,
       "ejemplos": [
         {
-          "antes": "<1>Ideia para você:</1> Peça à sua IA que faça um simulador parecido para outra mania cotidiana e que explique que física tem por trás.",
-          "ahora": "<1>Ideia para você:</1> Peça à sua IA que faça um simulador parecido para outra mania cotidiana e que explique qual física tem por trás.",
-          "motivo": "«que física» debería ser «qual física»"
+          "antes": "Buscar no TokenTapas",
+          "ahora": "Pesquisar no TokenTapas",
+          "motivo": "«Buscar» en español; en portugués es «Buscar» o «Pesquisar»"
+        },
+        {
+          "antes": "Busque qualquer IA, tarefa, truque ou novidade no TokenTapas.",
+          "ahora": "Pesquise qualquer IA, tarefa, truque ou novidade no TokenTapas.",
+          "motivo": "Mezcla de trato: «Busque» (usted) frente a «você»"
+        },
+        {
+          "antes": "São as IAs que mais gente usa para conversar, escrever, estudar ou trabalhar, e todas podem ser usadas em um app ou na web. Cada ficha conta o que ela faz bem, o que dá de graça, o que acontece com seus dados e em quais ",
+          "ahora": "São as IAs que mais gente usa para conversar, escrever, estudar ou trabalhar, e todas podem ser usadas em um app ou na web. Cada ficha conta o que ela faz bem, o que dá de graça, o que acontece com seus dados e em quais ",
+          "motivo": "«em quais tarefas ela vai melhor» es literal; en portugués «em quais tarefas se sai melhor»"
+        },
+        {
+          "antes": "Por trás de cada app tem um modelo, que é o cérebro que responde. Um mesmo app pode usar vários modelos conforme o que você pede. Aqui você vê o mais forte de cada empresa no geral; em cada tarefa pode ir na frente outro",
+          "ahora": "Por trás de cada app há um modelo, que é o cérebro que responde. Um mesmo app pode usar vários modelos conforme o que você pede. Aqui você vê o mais forte de cada empresa no geral; em cada tarefa pode ir na frente outro ",
+          "motivo": "«Por trás de cada app tem um modelo» es literal; en portugués «Por trás de cada app há um modelo»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 4,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Hast du einen Fehler entdeckt, fehlt dir eine KI oder hast du einen Trick, der hier unbedingt hin gehört? Schreib uns.",
+          "ahora": "Hast du einen Fehler entdeckt, fehlt dir eine KI oder hast du einen Trick, der hier unbedingt hingehört? Schreib uns.",
+          "motivo": "«hin gehört» se escribe junto"
+        },
+        {
+          "antes": "Die Reihenfolge kommt aus öffentlichen Rankings. Bei LMArena vergleichen viele Leute zwei Antworten blind und stimmen für die bessere ab; bei Epoch AI machen die Modelle öffentliche Prüfungen. Wir machen keine eigenen Te",
+          "ahora": "Die Reihenfolge kommt aus öffentlichen Rankings. Bei LMArena vergleichen viele Leute zwei Antworten blind und stimmen für die bessere ab; bei Epoch AI machen die Modelle öffentliche Tests. Wir machen keine eigenen Tests:",
+          "motivo": "«öffentliche Prüfungen» unklar; «behalten die KIs» unnatürlich"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 6,
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 3551,
+      "por_revisar": 26,
+      "sellados": 26,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "gpt-oss-safeguard sind offene Reasoning-Modelle mit offenen Gewichten, die Inhalte nach einer Richtlinie kennzeichnen, die du ihnen gibst. Nutze sie, um Texte nach deinen Regeln zu klassifizieren.",
-          "ahora": "gpt-oss-safeguard sind Reasoning-Modelle mit offenen Gewichten, die Inhalte nach einer Richtlinie kennzeichnen, die du ihnen gibst. Nutze sie, um Texte nach deinen Regeln zu klassifizieren.",
-          "motivo": "«offene Reasoning-Modelle mit offenen Gewichten» repite «offen»; el original dice «modelos de razonamiento de pesos abiertos»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 3494,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 8,
-      "ejemplos": [
-        {
-          "antes": "Hai un forum e vuoi segnare i messaggi che violano le tue regole. Invece di leggerli uno per uno, passi la tua policy al modello e lui etichetta ogni messaggio secondo quella policy.",
-          "ahora": "Hai un forum e vuoi segnare i messaggi che violano le tue regole. Invece di leggerli uno per uno, passi la tua politica al modello e lui etichetta ogni messaggio secondo quella politica.",
-          "motivo": "«policy» en inglés; el original dice «política»"
-        },
-        {
-          "antes": "Prepara un documento con la policy che vuoi applicare: le regole che deve seguire l'etichettatura.",
-          "ahora": "Prepara un documento con la politica che vuoi applicare: le regole che deve seguire l'etichettatura.",
-          "motivo": "«policy» en inglés"
-        },
-        {
-          "antes": "Passa al modello il contenuto che vuoi etichettare insieme alla tua policy.",
-          "ahora": "Passa al modello il contenuto che vuoi etichettare insieme alla tua politica.",
-          "motivo": "«policy» en inglés"
-        },
-        {
-          "antes": "Chiedi al modello di ragionare a partire dalla policy e di assegnare un'etichetta al contenuto.",
-          "ahora": "Chiedi al modello di ragionare a partire dalla politica e di assegnare un'etichetta al contenuto.",
-          "motivo": "«policy» en inglés"
-        },
-        {
-          "antes": "Controlla le etichette che restituisce il modello e aggiusta la policy se serve.",
-          "ahora": "Controlla le etichette che restituisce il modello e aggiusta la politica se serve.",
-          "motivo": "«policy» en inglés"
-        },
-        {
-          "antes": "Devi saper usare modelli a pesi aperti e saperli eseguire o accedere.",
-          "ahora": "Devi saper usare modelli a pesi aperti e saperli eseguire o accedervi.",
-          "motivo": "«accedere» sin complemento; suena raro"
-        },
-        {
-          "antes": "I modelli sono addestrati per ragionare a partire da una policy che gli fornisci tu.",
-          "ahora": "I modelli sono addestrati per ragionare a partire da una politica che fornisci tu.",
-          "motivo": "«policy» en inglés; «gli» por «che tu»"
-        },
-        {
-          "antes": "Serve a far fare a un'IA il tester e a farsi tirare fuori report di bug di un'applicazione.",
-          "ahora": "Serve a far fare a un'IA il tester e a farsi dare report di bug di un'applicazione.",
-          "motivo": "«farsi tirare fuori» suena literal y raro"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "Tulis nama AI, tugas, atau apa yang ingin kamu lakukan. Pencarianmu tidak keluar dari browser kamu.",
+          "ahora": "Tulis nama AI, tugas, atau apa yang ingin kamu lakukan. Pencarianmu tidak keluar dari browser.",
+          "motivo": "«browser kamu» suena literal; mejor «peramban» o «browser» sin posesivo"
+        },
+        {
+          "antes": "Kami situs independen: tidak bekerja untuk perusahaan mana pun yang tampil di sini, jadi kami tidak bisa membantumu dengan akun AI kamu. Untuk itu, tulis ke bantuan resmi mereka.",
+          "ahora": "Kami situs independen: kami tidak bekerja untuk perusahaan mana pun yang tampil di sini, jadi kami tidak bisa membantumu dengan akun AI-mu. Untuk itu, tulis ke bantuan resmi mereka.",
+          "motivo": "falta «kami» y «akun AI kamu» suena raro"
+        },
+        {
+          "antes": "Ini AI yang paling banyak dipakai orang untuk mengobrol, menulis, belajar, atau bekerja, dan semuanya bisa dipakai lewat aplikasi atau web. Setiap kartunya menceritakan apa yang bagus, apa yang gratis, bagaimana dengan d",
+          "ahora": "Ini AI yang paling banyak dipakai orang untuk mengobrol, menulis, belajar, atau bekerja, dan semuanya bisa dipakai lewat aplikasi atau web. Setiap kartunya menceritakan apa yang bisa dilakukannya dengan baik, apa yang gr",
+          "motivo": "«apa yang bagus» no concuerda; falta sujeto"
+        },
+        {
+          "antes": "Di balik setiap aplikasi ada model, yaitu otak yang menjawab. Satu aplikasi bisa memakai beberapa model sesuai yang kamu minta. Di sini kamu lihat yang paling kuat dari tiap perusahaan secara umum; di tiap tugas bisa jad",
+          "ahora": "Di balik setiap aplikasi ada model, yaitu otak yang menjawab. Satu aplikasi bisa memakai beberapa model sesuai yang kamu minta. Di sini kamu lihat yang paling kuat dari tiap perusahaan secara umum; di tiap tugas bisa jad",
+          "motivo": "«Pilih AI» no es «¿Qué IA uso?»; debe ser «AI mana yang cocok untuk…?»"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Buscar",
+          "ahora": "Pencarian",
+          "propuesta": "Cari",
+          "motivo": "«Pencarian» es el proceso; el botón es «Cari»"
+        }
+      ],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
       "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "gpt-oss-safeguard adalah model penalaran berbobot terbuka yang memberi label pada konten mengikuti kebijakan yang kamu berikan. Pakai untuk mengklasifikasikan teks sesuai aturanmu.",
-          "ahora": "gpt-oss-safeguard adalah model penalaran berbobot terbuka yang memberi label pada konten mengikuti kebijakan yang kamu berikan. Pakai model ini untuk mengklasifikasikan teks sesuai aturanmu.",
-          "motivo": "«Pakai» sin objeto suena telegráfico; falta «model ini»"
+          "antes": "Yanlış bir veri mi gördün, eksik bir yapay zekâ mı var ya da buraya çıkması gereken bir püf noktan mı var? Bize yaz.",
+          "ahora": "Yanlış bir veri mi gördün, bir yapay zekânın eksikliğini mi duyuyorsun ya da buraya çıkması gereken bir püf noktan mı var? Bize yaz.",
+          "motivo": "«eksik bir yapay zekâ mı var» no refleja «echas en falta»"
         },
         {
-          "antes": "Kalau kamu bekerja di bidang keamanan atau menganalisis perangkat lunak, ada model baru yang bisa kamu minta bantuan untuk memeriksa program yang sudah dikompilasi dan mencari bug. Misalnya, kamu bisa memintanya menjelas",
-          "ahora": "Kalau kamu bekerja di bidang keamanan atau menganalisis perangkat lunak, ada model baru yang bisa kamu minta bantuan untuk memeriksa program yang sudah dikompilasi dan mencari bug. Misalnya, kamu bisa memintanya menjelas",
-          "motivo": "Falta «sebuah» antes de «biner»"
+          "antes": "Her görevin, o iş için en iyi giden yapay zekâların ilkten sona listelendiği bir sayfası var. Her şeyde kazanan tek bir yapay zekâ yok: en iyi yazan, her zaman en iyi kodlayan ya da en iyi görsel üreten değildir. O yüzde",
+          "ahora": "Her görevin, o iş için en iyi giden yapay zekâların ilkinden sonuncusuna listelendiği bir sayfası var. Her şeyde kazanan tek bir yapay zekâ yok: en iyi yazan, her zaman en iyi kodlayan ya da en iyi görsel üreten değildir",
+          "motivo": "«ilkten sona» no es expresión natural; el original dice «de la primera a la última»"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Buscar",
+          "ahora": "Arama",
+          "propuesta": "Ara",
+          "motivo": "«Arama» es sustantivo; el botón debe ser imperativo"
+        }
+      ],
+      "sin_sello": [],
+      "rechazadas": 13,
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "Typ een AI, een taak of wat je wilt doen. Wat je zoekt, blijft in je browser.",
+          "ahora": "Typ een AI, een taak of wat je wilt doen. Wat je zoekt, verlaat je browser niet.",
+          "motivo": "«Lo que buscas no sale de tu navegador» significa que no se envía; la traducción dice lo contrario"
+        },
+        {
+          "antes": "Zo schrijf je TokenTapas: een mail om een fout te melden, een AI of een truc voor te stellen, of om te vragen of we een gegeven willen corrigeren. We antwoorden zodra we kunnen.",
+          "ahora": "Zo schrijf je aan TokenTapas: een mail om een fout te melden, een AI of een truc voor te stellen, of om te vragen of we een gegeven willen corrigeren. We antwoorden zodra we kunnen.",
+          "motivo": "«Zo schrijf je TokenTapas» no se entiende; falta «aan»"
+        },
+        {
+          "antes": "Als je bij nul begint, ga dan op volgorde: de eerste les leert je dingen goed te vragen, en daarmee win je al veel bij elke AI. De volgende lessen leren je hoe de AI je onthoudt, hoe je met je documenten werkt en hoe je ",
+          "ahora": "Als je bij nul begint, ga dan op volgorde: de eerste les leert je dingen goed te vragen, en daarmee win je al veel bij elke AI. De volgende lessen leren je hoe je ervoor zorgt dat de AI je onthoudt, hoe je met je documen",
+          "motivo": "«hoe de AI je onthoudt» cambia el sentido: la IA se acuerda de ti, no te recuerda"
+        },
+        {
+          "antes": "Het zijn de AI’s die mensen het meest gebruiken om te kletsen, schrijven, studeren of werken, en je kunt ze allemaal in een app of op de web gebruiken. Elk profiel vertelt je wat hij goed doet, wat je gratis krijgt, wat ",
+          "ahora": "Het zijn de AI’s die mensen het meest gebruiken om te kletsen, schrijven, studeren of werken, en je kunt ze allemaal in een app of op het web gebruiken. Elk profiel vertelt je wat hij goed doet, wat je gratis krijgt, wat",
+          "motivo": "«op de web» no es neerlandés"
+        },
+        {
+          "antes": "Achter elke app zit een model, dat is het brein dat antwoordt. Eén app kan meerdere modellen gebruiken, afhankelijk van wat je vraagt. Hier zie je in het algemeen het sterkste van elk bedrijf; bij een taak kan een ander ",
+          "ahora": "Achter elke app zit een model, dat is het brein dat antwoordt. Eén app kan meerdere modellen gebruiken, afhankelijk van wat je vraagt. Hier zie je in het algemeen het sterkste van elk bedrijf; bij een taak kan een ander ",
+          "motivo": "«Welke AI?» no reproduce «¿Qué IA uso?»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 6,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 3551,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "Widzisz zły datum, brakuje ci jakiejś AI albo masz trik, który zasługuje, żeby się tu pojawić? Napisz do nas.",
+          "ahora": "Widzisz błąd w danych, brakuje ci jakiejś AI albo masz trik, który zasługuje, żeby się tu pojawić? Napisz do nas.",
+          "motivo": "«datum» no existe en polaco; «zły» no concuerda con «dane»"
+        },
+        {
+          "antes": "Także w sieciach",
+          "ahora": "Także w mediach społecznościowych",
+          "motivo": "«w sieciach» suena literal; se dice «w mediach społecznościowych»"
+        },
+        {
+          "antes": "Każda lekcja wyjaśnia to samo w najczęściej używanych AI i linkuje do ich oficjalnego wsparcia, bo menu często się zmieniają. Nie trzeba znać się na informatyce.",
+          "ahora": "Każda lekcja wyjaśnia to samo w najczęściej używanych AI i podaje link do ich oficjalnego wsparcia, bo menu często się zmieniają. Nie trzeba znać się na informatyce.",
+          "motivo": "«linkuje» es anglicismo innecesario"
+        },
+        {
+          "antes": "To AI, których ludzie najczęściej używają do rozmów, pisania, nauki albo pracy, i wszystkie można używać w aplikacji lub w sieci. Każda karta mówi, co robi dobrze, co daje za darmo, co dzieje się z twoimi danymi i w jaki",
+          "ahora": "To AI, których ludzie najczęściej używają do rozmów, pisania, nauki albo pracy, i wszystkie można używać w aplikacji lub w przeglądarce. Każda karta mówi, co robi dobrze, co daje za darmo, co dzieje się z twoimi danymi i",
+          "motivo": "«w sieci» para la web suena raro; mejor «w przeglądarce»"
+        },
+        {
+          "antes": "Piszemy to z pomocą AI i sprawdzamy ze źródłem przed publikacją. Jeśli czegoś nie da się sprawdzić, to nie wychodzi. Bardzo krótkie teksty zostają na stronie, ale nie pokazujemy ich wyszukiwarkom.",
+          "ahora": "Piszemy to z pomocą AI i sprawdzamy ze źródłem przed publikacją. Jeśli czegoś nie da się sprawdzić, nie publikujemy. Bardzo krótkie teksty zostają na stronie, ale nie pokazujemy ich wyszukiwarkom.",
+          "motivo": "«to nie wychodzi» es literal; «nie publikujemy»"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Buscar",
+          "ahora": "Wyszukiwanie",
+          "propuesta": "Szukaj",
+          "motivo": "«Buscar» es un botón; «Wyszukiwanie» es el sustantivo, no la acción"
+        }
+      ],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Scrie un AI, o sarcină sau ce vrei să faci. Ce cauți nu iese din browserul tău.",
+          "ahora": "Scrie o AI, o sarcină sau ce vrei să faci. Ce cauți nu iese din browserul tău.",
+          "motivo": "«un AI» en vez de «o AI»"
+        },
+        {
+          "antes": "Ai văzut un dat greșit, îți lipsește un AI sau ai un truc care merită să apară aici? Scrie-ne.",
+          "ahora": "Ai văzut o dată greșită, îți lipsește o AI sau ai un truc care merită să apară aici? Scrie-ne.",
+          "motivo": "«un AI» en vez de «o AI»"
+        },
+        {
+          "antes": "Ca să propui un AI, un instrument sau un truc.",
+          "ahora": "Ca să propui o AI, un instrument sau un truc.",
+          "motivo": "«un AI» en vez de «o AI»"
+        },
+        {
+          "antes": "Suntem un site independent: nu lucrăm pentru niciuna dintre companiile care apar aici, așa că nu te putem ajuta cu contul tău la un AI. Pentru asta, scrie la ajutorul lor oficial.",
+          "ahora": "Suntem un site independent: nu lucrăm pentru niciuna dintre companiile care apar aici, așa că nu te putem ajuta cu contul tău la o AI. Pentru asta, scrie la ajutorul lor oficial.",
+          "motivo": "«un AI» en vez de «o AI»"
+        },
+        {
+          "antes": "Dacă un AI își schimbă numele sau apare unul nou pe care îl folosește multă lume, meniul se actualizează.",
+          "ahora": "Dacă o AI își schimbă numele sau apare una nouă pe care o folosește multă lume, meniul se actualizează.",
+          "motivo": "«un AI» en vez de «o AI»"
+        },
+        {
+          "antes": "Fiecare sarcină are pagina ei cu lista AI-urilor care merg cel mai bine pentru asta, de la prima la ultima. Nu există un AI care câștigă la toate: cel care scrie cel mai bine nu e mereu cel care programează cel mai bine ",
+          "ahora": "Fiecare sarcină are pagina ei cu lista AI-urilor care merg cel mai bine pentru asta, de la prima la ultima. Nu există o AI care câștigă la toate: cea care scrie cel mai bine nu e mereu cea care programează cel mai bine s",
+          "motivo": "«un AI» en vez de «o AI»"
+        },
+        {
+          "antes": "Dacă ești în dubii, începe cu primul din listă și, dacă nu te convinge, încearcă al doilea. Aproape toate au o variantă gratis cu limite: o găsești în <1>AI gratis</1>.",
+          "ahora": "Dacă ești în dubii, începe cu prima din listă și, dacă nu te convinge, încearcă a doua. Aproape toate au o variantă gratis cu limite: o găsești în <1>AI gratis</1>.",
+          "motivo": "«AI gratis» y concordancia"
+        },
+        {
+          "antes": "Fiecare truc iese din ajutorul oficial al companiei acelui AI. Uneori ideea ne vine din ce povestește lumea, dar o publicăm doar dacă o confirmă site-ul oficial. Fiecare are pagina lui cu pașii, ce îți trebuie și la ce s",
+          "ahora": "Fiecare truc iese din ajutorul oficial al companiei acelei AI. Uneori ideea ne vine din ce povestește lumea, dar o publicăm doar dacă o confirmă site-ul oficial. Fiecare are pagina lui cu pașii, ce îți trebuie și la ce s",
+          "motivo": "«acelui AI» en vez de «acelei AI»"
         }
       ],
       "propuestas": [],
@@ -144,130 +300,41 @@
       "rechazadas": 2,
       "quedan": 0
     },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "<1/> entra en la tabla, en el puesto {n1}",
-          "ahora": "<1/> tabloya {n1}. sıradan girdi",
-          "propuesta": "<1/> tabloya giriyor, {n1}. sırada",
-          "motivo": "«entra en la tabla, en el puesto 42»: falta el verbo y el orden"
-        }
-      ],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 6,
-      "ejemplos": [
-        {
-          "antes": "gpt-oss-safeguard zijn open-weights redeneermodellen die content labelen volgens een beleid dat jij ze geeft. Gebruik ze om teksten te classificeren volgens jouw regels.",
-          "ahora": "gpt-oss-safeguard zijn redeneermodellen met open gewichten die content labelen volgens een beleid dat jij ze geeft. Gebruik ze om teksten te classificeren volgens jouw regels.",
-          "motivo": "«open-weights» en inglés; en neerlandés se dice «open gewichten»"
-        },
-        {
-          "antes": "<1>Zo doe je dat:</1> Kopieer de prompt in je AI en vertel, wanneer die om gegevens vraagt, welke applicatie je gaat testen en wat de inlogfunctie moet doen. Vraag daarna om het foutrapport en de verbeteringen.",
-          "ahora": "<1>Zo doe je dat:</1> Kopieer het prompt in je AI en vertel, wanneer die om gegevens vraagt, welke applicatie je gaat testen en wat de inlogfunctie moet doen. Vraag daarna om het foutrapport en de verbeteringen.",
-          "motivo": "«de prompt» debe ser «het prompt»"
-        },
-        {
-          "antes": "OpenAI heeft GPT-6.2 Cyber gepresenteerd, zijn nieuwste model voor cybersecuritytaken. Het is bedoeld om kwetsbaarheden te onderzoeken en voor reverse engineering van binaries, dat wil zeggen: begrijpen hoe een programma",
-          "ahora": "OpenAI heeft GPT-6.2 Cyber gepresenteerd, zijn nieuwste model voor cybersecuritytaken. Het is bedoeld om kwetsbaarheden te onderzoeken en voor reverse-engineering van binaire bestanden, dat wil zeggen: begrijpen hoe een ",
-          "motivo": "«reverse engineering van binaries» deja términos en inglés; mejor «reverse-engineering van binaire bestanden»"
-        },
-        {
-          "antes": "Het andere been van het model is reverse engineering van binaries. In gewone taal: een al gecompileerd programma pakken, zonder toegang tot de oorspronkelijke code, en afleiden wat het van binnen doet. Dat is een gebruik",
-          "ahora": "Het andere been van het model is reverse-engineering van binaire bestanden. In gewone taal: een al gecompileerd programma pakken, zonder toegang tot de oorspronkelijke code, en afleiden wat het van binnen doet. Dat is ee",
-          "motivo": "«reverse engineering van binaries» deja términos en inglés; mejor «reverse-engineering van binaire bestanden»"
-        },
-        {
-          "antes": "Werk je in beveiliging of analyseer je software, dan heb je een nieuw model om hulp aan te vragen bij het nakijken van een gecompileerd programma en het zoeken naar fouten. Je kunt het bijvoorbeeld vragen om uit te legge",
-          "ahora": "Werk je in beveiliging of analyseer je software, dan heb je een nieuw model om hulp aan te vragen bij het nakijken van een gecompileerd programma en het zoeken naar fouten. Je kunt het bijvoorbeeld vragen om uit te legge",
-          "motivo": "«binary» en inglés; mejor «binair bestand»"
-        },
-        {
-          "antes": "Het is bedoeld voor mensen met ervaring in informaticabeveiliging of softwareanalyse, want taken rond kwetsbaarheden en binaries vragen voorkennis. Ben je beginner, dan is dit model niet de prettigste instap.",
-          "ahora": "Het is bedoeld voor mensen met ervaring in informaticabeveiliging of softwareanalyse, want taken rond kwetsbaarheden en binaire bestanden vragen voorkennis. Ben je beginner, dan is dit model niet de prettigste instap.",
-          "motivo": "«binaries» en inglés; mejor «binaire bestanden»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
-    "pl": {
-      "nombre": "Polski",
-      "en_uso": 3494,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Chcę, żebyś wcieliła się w testera jakości oprogramowania dla nowej aplikacji. Twoim zadaniem jest przetestować działanie i wydajność oprogramowania, żeby sprawdzić, czy spełnia wymagane standardy. Masz napisać szczegóło",
-          "ahora": "Chcę, żebyś wcielił się w testera jakości oprogramowania dla nowej aplikacji. Twoim zadaniem jest przetestować działanie i wydajność oprogramowania, żeby sprawdzić, czy spełnia wymagane standardy. Masz napisać szczegółow",
-          "motivo": "«wcieliła się» obliga a género femenino"
-        },
-        {
-          "antes": "Jeśli pracujesz w bezpieczeństwie albo analizujesz oprogramowanie, masz nowy model, którego możesz poprosić o pomoc przy przeglądaniu skompilowanego programu i szukaniu błędów. Na przykład możesz poprosić go, żeby wyjaśn",
-          "ahora": "Jeśli pracujesz w bezpieczeństwie albo analizujesz oprogramowanie, masz nowy model, którego możesz poprosić o pomoc przy przeglądaniu skompilowanego programu i szukaniu błędów. Na przykład możesz poprosić go, żeby wyjaśn",
-          "motivo": "«binarny plik» brzmi nienaturalnie"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "GPT-6.2 Cyber, AI-ul de la OpenAI pentru căutat vulnerabilități de securitate",
-          "ahora": "GPT-6.2 Cyber, AI-ul OpenAI pentru căutarea de vulnerabilități de securitate",
-          "motivo": "«AI-ul» no se usa; además «pentru căutat» es incorrecto"
-        },
-        {
-          "antes": "Servește ca un AI să facă pe testerul și să-ți scoată rapoarte de erori pentru o aplicație.",
-          "ahora": "Servește ca o AI să facă pe testerul și să-ți scoată rapoarte de erori pentru o aplicație.",
-          "motivo": "«un AI» y «pe testerul» suenan mal"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3498,
-      "por_revisar": 33,
-      "sellados": 33,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
+      "en_uso": 3555,
+      "por_revisar": 26,
+      "sellados": 26,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Menyerna ändras ofta och kan variera beroende på appversionen. Om något inte ser ut som det ska är det appen som säger som gäller.",
+          "ahora": "Menyerna ändras ofta och kan variera beroende på appversionen. Om något inte ser ut som det ska är det appen som bestämmer.",
+          "motivo": "«det appen som säger som gäller» suena raro; el original dice «lo que diga la app manda»"
+        },
+        {
+          "antes": "Bakom varje app finns en modell, som är hjärnan som svarar. En och samma app kan använda flera modeller beroende på vad du ber om. Här ser du den starkaste hos varje företag i allmänhet; i en viss uppgift kan en annan av",
+          "ahora": "Bakom varje app finns en modell, som är hjärnan som svarar. En och samma app kan använda flera modeller beroende på vad du ber om. Här ser du den starkaste hos varje företag i allmänhet; i en viss uppgift kan en annan av",
+          "motivo": "El nombre de la sección no coincide con el original"
+        }
+      ],
+      "propuestas": [
+        {
+          "es": "Buscar",
+          "ahora": "Sökning",
+          "propuesta": "Sök",
+          "motivo": "«Buscar» es un botón; «Sökning» es el sustantivo"
+        }
+      ],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 43,
-    "entrada": 64028,
-    "salida": 4110
+    "llamadas": 42,
+    "entrada": 70225,
+    "salida": 8659
   },
-  "gasto_dolares": 0.012,
+  "gasto_dolares": 0.016,
   "avisos": []
 }
