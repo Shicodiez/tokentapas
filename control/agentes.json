@@ -786,50 +786,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-21T06:17",
-    "proxima": "2026-12-21T07:00",
-    "resumen": "No había borradores nuevos. Guías: 3 aprobadas y 0 rechazadas. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: rechazado.",
+    "ultima": "2026-12-22T06:21",
+    "proxima": "2026-12-22T07:00",
+    "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 2 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-15T06:14",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el complemento «bz».",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/yeshimei/bz",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T06:17",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazada la propuesta de «Por temática»: leonardo.ai: falta la cita literal de qué hace la herramienta; midjourney.com: falta la cita literal de qué hace la herramienta",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T06:18",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Google Flow estrena un agente creativo que convierte ideas en vídeos de varios planos».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T06:18",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «IA que intenta escapar de la caja».",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
       {
         "fecha": "2026-12-16T06:18",
         "nivel": "info",
@@ -1072,6 +1032,16 @@
       },
       {
         "fecha": "2026-12-21T06:17",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Impulse AI: un agente que hace el ciclo de machine learning por ti».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50936869",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-22T06:21",
         "nivel": "ojo",
         "texto": "Revisor: rechazado el complemento: repositorio: robots.txt respondió 403: no se permite leer",
         "slug": null,
@@ -1081,13 +1051,43 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-21T06:17",
+        "fecha": "2026-12-22T06:21",
         "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «Impulse AI: un agente que hace el ciclo de machine learning por ti».",
+        "texto": "Revisor: aprobado «GPT-6.2 Cyber, la IA de OpenAI para buscar fallos de seguridad».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/introducing-gpt-6-2-cyber",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-22T06:21",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado «OpenAI lanza Voyager, un programa para empresas e investigadores»: segunda opinión: Es un programa solo para empresas y centros de investigación: una persona no puede apuntarse. Además, el anuncio oficial es una sola frase y el texto no añade nada concreto sobre capacidades, acceso ni plazos.",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/voyager",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-22T06:21",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Probador de calidad de software».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-22T06:21",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?».",
         "slug": null,
         "tipo": "montajes",
         "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50936869",
+        "fuente": "https://news.ycombinator.com/item?id=50952125",
         "cita": null
       }
     ]

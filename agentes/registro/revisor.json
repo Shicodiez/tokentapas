@@ -1,14 +1,37 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-21T05:17:40.573Z",
-  "fecha_dia": "2026-12-21",
+  "fecha": "2026-12-22T05:21:48.358Z",
+  "fecha_dia": "2026-12-22",
   "modo": "programado (tras el Redactor)",
-  "revisados": [],
-  "aprobados": 0,
-  "rechazados": 0,
-  "guias_revisadas": 3,
-  "guias_aprobadas": 3,
+  "revisados": [
+    {
+      "archivo": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.md",
+      "titulo": "GPT-6.2 Cyber, la IA de OpenAI para buscar fallos de seguridad",
+      "ia": "chatgpt",
+      "fuente": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
+    },
+    {
+      "archivo": "2026-12-22-openai-lanza-voyager-un-programa-para-empresas-e.md",
+      "titulo": "OpenAI lanza Voyager, un programa para empresas e investigadores",
+      "ia": "chatgpt",
+      "fuente": "https://openai.com/index/voyager",
+      "estado": "rechazado",
+      "motivos": [
+        "segunda opinión: Es un programa solo para empresas y centros de investigación: una persona no puede apuntarse. Además, el anuncio oficial es una sola frase y el texto no añade nada concreto sobre capacidades, acceso ni plazos."
+      ],
+      "instrucciones": null,
+      "segunda_opinion": "rechaza"
+    }
+  ],
+  "aprobados": 1,
+  "rechazados": 1,
+  "guias_revisadas": 18,
+  "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "tematicas": {
     "estado": "sin-propuesta",
@@ -19,17 +42,16 @@
     "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "rechazado",
+    "estado": "aprobado",
     "saltado": false,
-    "motivos": [
-      "licencia: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)"
-    ],
+    "motivos": [],
     "comprobacion": {
-      "licencia": false,
+      "licencia": true,
       "original_en_csv": true,
       "sin_descarte": true,
       "sin_repetir": true,
-      "segunda_opinion": null
+      "segunda_opinion": "acepta",
+      "aporta": true
     }
   },
   "montajes": {
@@ -47,7 +69,7 @@
   },
   "complementos": {
     "estado": "rechazado",
-    "saltado": false,
+    "saltado": true,
     "motivos": [
       "repositorio: robots.txt respondió 403: no se permite leer"
     ],
@@ -61,11 +83,11 @@
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 0,
-    "rechazos": 0,
+    "disponibles": 2,
+    "rechazos": 1,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos. Guías: 3 aprobadas y 0 rechazadas. Trucos de la gente: rechazado. Lo que monta la gente: aprobado. Complementos: rechazado.",
+  "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 2 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado.",
   "estado": "ok",
-  "duracion_seg": 3
+  "duracion_seg": 8
 }
