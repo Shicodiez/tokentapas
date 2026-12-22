@@ -1,37 +1,50 @@
 {
-  "fecha": "2026-12-21T06:27",
-  "fecha_dia": "2026-12-21",
+  "fecha": "2026-12-22T06:35",
+  "fecha_dia": "2026-12-22",
   "estado": "ok",
-  "resumen": "40 textos revisados y dados por buenos, 2 correcciones; quedan 0 sin sello.",
-  "segundos": 42,
+  "resumen": "363 textos revisados y dados por buenos, 22 correcciones; quedan 0 sin sello.",
+  "segundos": 48,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3428,
-      "por_revisar": 4,
-      "sellados": 4,
+      "en_uso": 3461,
+      "por_revisar": 33,
+      "sellados": 33,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [],
+      "propuestas": [
+        {
+          "es": "· ranking «en francés»",
+          "ahora": "· “French” ranking",
+          "propuesta": "· ranking “in French”",
+          "motivo": "«en francés» no se traduce como “French”; el original indica el idioma de la web"
+        }
+      ],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3428,
-      "por_revisar": 4,
-      "sellados": 4,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3461,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Ideia para você:</1> Peça à sua IA que faça um simulador parecido para outra mania cotidiana e que explique que física tem por trás.",
+          "ahora": "<1>Ideia para você:</1> Peça à sua IA que faça um simulador parecido para outra mania cotidiana e que explique qual física tem por trás.",
+          "motivo": "«que física» debería ser «qual física»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -40,89 +53,197 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 3461,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "<1>Sana fikir:</1> Yapay zekândan eğitimden önce veri sızıntılarını ve doğrulamayı kontrol etmen için bir yapılacaklar listesi istemesini söyle.",
-          "ahora": "<1>Sana fikir:</1> Yapay zekândan eğitimden önce veri sızıntılarını ve doğrulamayı kontrol etmen için bir yapılacaklar listesi hazırlamasını iste.",
-          "motivo": "«İstemesini söyle» invierte el sentido: es pedir a la IA que haga la lista, no que la pida"
+          "antes": "gpt-oss-safeguard sind offene Reasoning-Modelle mit offenen Gewichten, die Inhalte nach einer Richtlinie kennzeichnen, die du ihnen gibst. Nutze sie, um Texte nach deinen Regeln zu klassifizieren.",
+          "ahora": "gpt-oss-safeguard sind Reasoning-Modelle mit offenen Gewichten, die Inhalte nach einer Richtlinie kennzeichnen, die du ihnen gibst. Nutze sie, um Texte nach deinen Regeln zu klassifizieren.",
+          "motivo": "«offene Reasoning-Modelle mit offenen Gewichten» repite «offen»; el original dice «modelos de razonamiento de pesos abiertos»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
-      "corregidos": 0,
-      "ejemplos": [],
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 3494,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Hai un forum e vuoi segnare i messaggi che violano le tue regole. Invece di leggerli uno per uno, passi la tua policy al modello e lui etichetta ogni messaggio secondo quella policy.",
+          "ahora": "Hai un forum e vuoi segnare i messaggi che violano le tue regole. Invece di leggerli uno per uno, passi la tua politica al modello e lui etichetta ogni messaggio secondo quella politica.",
+          "motivo": "«policy» en inglés; el original dice «política»"
+        },
+        {
+          "antes": "Prepara un documento con la policy che vuoi applicare: le regole che deve seguire l'etichettatura.",
+          "ahora": "Prepara un documento con la politica che vuoi applicare: le regole che deve seguire l'etichettatura.",
+          "motivo": "«policy» en inglés"
+        },
+        {
+          "antes": "Passa al modello il contenuto che vuoi etichettare insieme alla tua policy.",
+          "ahora": "Passa al modello il contenuto che vuoi etichettare insieme alla tua politica.",
+          "motivo": "«policy» en inglés"
+        },
+        {
+          "antes": "Chiedi al modello di ragionare a partire dalla policy e di assegnare un'etichetta al contenuto.",
+          "ahora": "Chiedi al modello di ragionare a partire dalla politica e di assegnare un'etichetta al contenuto.",
+          "motivo": "«policy» en inglés"
+        },
+        {
+          "antes": "Controlla le etichette che restituisce il modello e aggiusta la policy se serve.",
+          "ahora": "Controlla le etichette che restituisce il modello e aggiusta la politica se serve.",
+          "motivo": "«policy» en inglés"
+        },
+        {
+          "antes": "Devi saper usare modelli a pesi aperti e saperli eseguire o accedere.",
+          "ahora": "Devi saper usare modelli a pesi aperti e saperli eseguire o accedervi.",
+          "motivo": "«accedere» sin complemento; suena raro"
+        },
+        {
+          "antes": "I modelli sono addestrati per ragionare a partire da una policy che gli fornisci tu.",
+          "ahora": "I modelli sono addestrati per ragionare a partire da una politica che fornisci tu.",
+          "motivo": "«policy» en inglés; «gli» por «che tu»"
+        },
+        {
+          "antes": "Serve a far fare a un'IA il tester e a farsi tirare fuori report di bug di un'applicazione.",
+          "ahora": "Serve a far fare a un'IA il tester e a farsi dare report di bug di un'applicazione.",
+          "motivo": "«farsi tirare fuori» suena literal y raro"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
+      "rechazadas": 5,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "gpt-oss-safeguard adalah model penalaran berbobot terbuka yang memberi label pada konten mengikuti kebijakan yang kamu berikan. Pakai untuk mengklasifikasikan teks sesuai aturanmu.",
+          "ahora": "gpt-oss-safeguard adalah model penalaran berbobot terbuka yang memberi label pada konten mengikuti kebijakan yang kamu berikan. Pakai model ini untuk mengklasifikasikan teks sesuai aturanmu.",
+          "motivo": "«Pakai» sin objeto suena telegráfico; falta «model ini»"
+        },
+        {
+          "antes": "Kalau kamu bekerja di bidang keamanan atau menganalisis perangkat lunak, ada model baru yang bisa kamu minta bantuan untuk memeriksa program yang sudah dikompilasi dan mencari bug. Misalnya, kamu bisa memintanya menjelas",
+          "ahora": "Kalau kamu bekerja di bidang keamanan atau menganalisis perangkat lunak, ada model baru yang bisa kamu minta bantuan untuk memeriksa program yang sudah dikompilasi dan mencari bug. Misalnya, kamu bisa memintanya menjelas",
+          "motivo": "Falta «sebuah» antes de «biner»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
+        {
+          "es": "<1/> entra en la tabla, en el puesto {n1}",
+          "ahora": "<1/> tabloya {n1}. sıradan girdi",
+          "propuesta": "<1/> tabloya giriyor, {n1}. sırada",
+          "motivo": "«entra en la tabla, en el puesto 42»: falta el verbo y el orden"
+        }
+      ],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "gpt-oss-safeguard zijn open-weights redeneermodellen die content labelen volgens een beleid dat jij ze geeft. Gebruik ze om teksten te classificeren volgens jouw regels.",
+          "ahora": "gpt-oss-safeguard zijn redeneermodellen met open gewichten die content labelen volgens een beleid dat jij ze geeft. Gebruik ze om teksten te classificeren volgens jouw regels.",
+          "motivo": "«open-weights» en inglés; en neerlandés se dice «open gewichten»"
+        },
+        {
+          "antes": "<1>Zo doe je dat:</1> Kopieer de prompt in je AI en vertel, wanneer die om gegevens vraagt, welke applicatie je gaat testen en wat de inlogfunctie moet doen. Vraag daarna om het foutrapport en de verbeteringen.",
+          "ahora": "<1>Zo doe je dat:</1> Kopieer het prompt in je AI en vertel, wanneer die om gegevens vraagt, welke applicatie je gaat testen en wat de inlogfunctie moet doen. Vraag daarna om het foutrapport en de verbeteringen.",
+          "motivo": "«de prompt» debe ser «het prompt»"
+        },
+        {
+          "antes": "OpenAI heeft GPT-6.2 Cyber gepresenteerd, zijn nieuwste model voor cybersecuritytaken. Het is bedoeld om kwetsbaarheden te onderzoeken en voor reverse engineering van binaries, dat wil zeggen: begrijpen hoe een programma",
+          "ahora": "OpenAI heeft GPT-6.2 Cyber gepresenteerd, zijn nieuwste model voor cybersecuritytaken. Het is bedoeld om kwetsbaarheden te onderzoeken en voor reverse-engineering van binaire bestanden, dat wil zeggen: begrijpen hoe een ",
+          "motivo": "«reverse engineering van binaries» deja términos en inglés; mejor «reverse-engineering van binaire bestanden»"
+        },
+        {
+          "antes": "Het andere been van het model is reverse engineering van binaries. In gewone taal: een al gecompileerd programma pakken, zonder toegang tot de oorspronkelijke code, en afleiden wat het van binnen doet. Dat is een gebruik",
+          "ahora": "Het andere been van het model is reverse-engineering van binaire bestanden. In gewone taal: een al gecompileerd programma pakken, zonder toegang tot de oorspronkelijke code, en afleiden wat het van binnen doet. Dat is ee",
+          "motivo": "«reverse engineering van binaries» deja términos en inglés; mejor «reverse-engineering van binaire bestanden»"
+        },
+        {
+          "antes": "Werk je in beveiliging of analyseer je software, dan heb je een nieuw model om hulp aan te vragen bij het nakijken van een gecompileerd programma en het zoeken naar fouten. Je kunt het bijvoorbeeld vragen om uit te legge",
+          "ahora": "Werk je in beveiliging of analyseer je software, dan heb je een nieuw model om hulp aan te vragen bij het nakijken van een gecompileerd programma en het zoeken naar fouten. Je kunt het bijvoorbeeld vragen om uit te legge",
+          "motivo": "«binary» en inglés; mejor «binair bestand»"
+        },
+        {
+          "antes": "Het is bedoeld voor mensen met ervaring in informaticabeveiliging of softwareanalyse, want taken rond kwetsbaarheden en binaries vragen voorkennis. Ben je beginner, dan is dit model niet de prettigste instap.",
+          "ahora": "Het is bedoeld voor mensen met ervaring in informaticabeveiliging of softwareanalyse, want taken rond kwetsbaarheden en binaire bestanden vragen voorkennis. Ben je beginner, dan is dit model niet de prettigste instap.",
+          "motivo": "«binaries» en inglés; mejor «binaire bestanden»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3461,
-      "por_revisar": 4,
-      "sellados": 4,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3494,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Chcę, żebyś wcieliła się w testera jakości oprogramowania dla nowej aplikacji. Twoim zadaniem jest przetestować działanie i wydajność oprogramowania, żeby sprawdzić, czy spełnia wymagane standardy. Masz napisać szczegóło",
+          "ahora": "Chcę, żebyś wcielił się w testera jakości oprogramowania dla nowej aplikacji. Twoim zadaniem jest przetestować działanie i wydajność oprogramowania, żeby sprawdzić, czy spełnia wymagane standardy. Masz napisać szczegółow",
+          "motivo": "«wcieliła się» obliga a género femenino"
+        },
+        {
+          "antes": "Jeśli pracujesz w bezpieczeństwie albo analizujesz oprogramowanie, masz nowy model, którego możesz poprosić o pomoc przy przeglądaniu skompilowanego programu i szukaniu błędów. Na przykład możesz poprosić go, żeby wyjaśn",
+          "ahora": "Jeśli pracujesz w bezpieczeństwie albo analizujesz oprogramowanie, masz nowy model, którego możesz poprosić o pomoc przy przeglądaniu skompilowanego programu i szukaniu błędów. Na przykład możesz poprosić go, żeby wyjaśn",
+          "motivo": "«binarny plik» brzmi nienaturalnie"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
-      "corregidos": 1,
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "<1>Idee pentru tine:</1> Cere-i AI-ului tău o listă de verificare pentru a prinde scurgerile de date și a verifica validarea înainte de antrenare.",
-          "ahora": "<1>Idee pentru tine:</1> Cere-i AI-ului tău o listă de verificare pentru a revizui scurgerile de date și validarea înainte de antrenare.",
-          "motivo": "«AI-ului» no se usa; además cambia el sentido (revisar fugas y validación)"
+          "antes": "GPT-6.2 Cyber, AI-ul de la OpenAI pentru căutat vulnerabilități de securitate",
+          "ahora": "GPT-6.2 Cyber, AI-ul OpenAI pentru căutarea de vulnerabilități de securitate",
+          "motivo": "«AI-ul» no se usa; además «pentru căutat» es incorrecto"
+        },
+        {
+          "antes": "Servește ca un AI să facă pe testerul și să-ți scoată rapoarte de erori pentru o aplicație.",
+          "ahora": "Servește ca o AI să facă pe testerul și să-ți scoată rapoarte de erori pentru o aplicație.",
+          "motivo": "«un AI» y «pe testerul» suenan mal"
         }
       ],
       "propuestas": [],
@@ -131,21 +252,22 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3465,
-      "por_revisar": 4,
-      "sellados": 4,
+      "en_uso": 3498,
+      "por_revisar": 33,
+      "sellados": 33,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 18,
-    "entrada": 14549,
-    "salida": 554
+    "llamadas": 43,
+    "entrada": 64028,
+    "salida": 4110
   },
-  "gasto_dolares": 0.003,
+  "gasto_dolares": 0.012,
   "avisos": []
 }
