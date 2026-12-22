@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-21T05:16:26.125Z",
-  "fecha_dia": "2026-12-21",
+  "fecha": "2026-12-22T05:17:48.070Z",
+  "fecha_dia": "2026-12-22",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,8 +11,8 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 2,
+      "motivo": null
     },
     {
       "ia": "chatgpt",
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -178,34 +178,56 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 0,
-  "borradores": [],
+  "candidatos": 2,
+  "borradores": [
+    {
+      "archivo": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.md",
+      "archivo_citas": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.json",
+      "titulo": "GPT-6.2 Cyber, la IA de OpenAI para buscar fallos de seguridad",
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "modelo-nuevo",
+      "fuentes": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true,
+      "ayuda_google": null
+    },
+    {
+      "archivo": "2026-12-22-openai-lanza-voyager-un-programa-para-empresas-e.md",
+      "archivo_citas": "2026-12-22-openai-lanza-voyager-un-programa-para-empresas-e.json",
+      "titulo": "OpenAI lanza Voyager, un programa para empresas e investigadores",
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://openai.com/index/voyager"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true,
+      "ayuda_google": null
+    }
+  ],
   "actualizaciones": [],
   "descartados": [],
   "trucos": {
-    "publicados": [],
-    "descartados": [
+    "publicados": [
       {
+        "fecha": "2026-12-22",
+        "titulo": "Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard",
+        "texto": "gpt-oss-safeguard son modelos de razonamiento de pesos abiertos que etiquetan contenido siguiendo una política que les des. Úsalos para clasificar textos según tus normas.",
+        "categoria": "Otro",
+        "dificultad": "Avanzado",
         "ia": "chatgpt",
-        "url": "https://github.com/openai/openai-cookbook",
-        "titulo": "README oficial de openai/openai-cookbook",
-        "motivo": "no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n…",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
+        "nombre": "ChatGPT",
         "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit…",
-        "inyeccion": false
-      },
+        "cita": "trained to reason from a provided policy in order to label content under that policy",
+        "archivo": "data/trucos.json",
+        "indexar": true
+      }
+    ],
+    "descartados": [
       {
         "ia": "claude",
         "url": "https://github.com/anthropics/claude-cookbooks",
@@ -250,14 +272,14 @@
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
+        "motivo": "La página es un artículo de opinión sobre seguridad de la IA y propone medidas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot.",
         "inyeccion": false
       },
       {
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar.",
+        "motivo": "no ha pasado la comprobación: faltan palabras: el truco tiene 175 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar.",
         "inyeccion": false
       },
       {
@@ -284,7 +306,7 @@
         "ia": "qwen",
         "url": "https://qwenlm.github.io/blog/gspo/",
         "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr…",
+        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay…",
         "inyeccion": false
       },
       {
@@ -296,10 +318,24 @@
         "ia": "kimi",
         "url": "https://github.com/MoonshotAI/kimi-cli",
         "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://github.com/openai/openai-cookbook",
+        "titulo": "README oficial de openai/openai-cookbook",
+        "motivo": "no ha pasado la comprobación: necesitas[1] no puede llevar HTML ni markdown; necesitas[1] no puede llevar HTML ni markdown",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par…",
+        "inyeccion": false
       }
     ],
     "ideas": {
-      "hacker_news": 14,
+      "hacker_news": 13,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
@@ -311,7 +347,7 @@
         {
           "ia": "chatgpt",
           "titulo": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
-          "puntos": 82
+          "puntos": 89
         },
         {
           "ia": "chatgpt",
@@ -321,182 +357,119 @@
         {
           "ia": "claude",
           "titulo": "Anthropic to block Claude from being used to pretrain new AI models",
-          "puntos": 263
+          "puntos": 564
         },
         {
-          "ia": "claude",
-          "titulo": "Disrupting Claude's use in a deceptive recruitment operation for Russia's war",
-          "puntos": 50
+          "ia": "gemini",
+          "titulo": "I got a live feed of everyone's Gemini chat titles",
+          "puntos": 847
         },
         {
           "ia": "gemini",
           "titulo": "Gemini Helium",
-          "puntos": 826
+          "puntos": 829
         },
         {
           "ia": "gemini",
           "titulo": "Gemini Titanium",
-          "puntos": 743
+          "puntos": 744
         },
         {
-          "ia": "gemini",
-          "titulo": "Gemini Agent",
-          "puntos": 637
+          "ia": "deepseek",
+          "titulo": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "puntos": 278
         }
       ]
     },
     "build": {
-      "ok": null,
+      "ok": true,
       "error": null
     },
     "avisos": [
-      "Truco descartado (ChatGPT): no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos.",
-      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n….",
-      "Truco descartado (ChatGPT): La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
-      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
-      "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
-      "Truco descartado (Qwen): La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr….",
-      "Ningún truco confirmado hoy."
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propone medidas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot..",
+      "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 175 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
+      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay….",
+      "Truco descartado (ChatGPT): no ha pasado la comprobación: necesitas[1] no puede llevar HTML ni markdown; necesitas[1] no puede llevar HTML ni markdown.",
+      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+      "Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard»."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
-    "seleccionado": {
-      "act": "Software Quality Assurance Tester",
-      "fecha": "2026-12-21"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Probador de calidad de software",
-      "para_que": "Sirve para que una IA haga de tester y te saque informes de fallos de una aplicación.",
-      "act": "Software Quality Assurance Tester"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Probador de calidad de software»."
+      "No se publica nada: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)."
     ],
-    "estado": "ok"
+    "estado": "fallo"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50936869",
-      "titulo": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench"
+      "hilo_hn": "50952125",
+      "titulo": "Show HN: Which way should your coffee lid hole point?"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Impulse AI: un agente que hace el ciclo de machine learning por ti",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50936869"
+      "titulo": "Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50952125"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Impulse AI: un agente que hace el ciclo de machine learning por ti»."
+      "Propuesta de montaje: «Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?»."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": {
-      "repo": "https://github.com/ChatGPTNextWeb/NextChat",
-      "nombre": "NextChat"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "NextChat",
-      "repo": "https://github.com/ChatGPTNextWeb/NextChat"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «NextChat»."
+      "No hay ningún complemento que encaje y no se haya usado."
     ],
     "estado": "ok"
   },
   "guias": {
     "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
       "mates-y-deberes",
       "ciencia-e-historia",
-      "programar"
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
     ],
-    "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-imagenes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "retocar-fotos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-videos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
-        "motivo": "no han cambiado los resultados"
-      }
-    ],
+    "omitidas": [],
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Probador de calidad de software».",
-    "Propuesta de montaje: «Impulse AI: un agente que hace el ciclo de machine learning por ti».",
-    "Propuesta de complemento: «NextChat».",
-    "Truco descartado (ChatGPT): no ha pasado la comprobación: texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos; texto peligroso: pide ejecutar en el ordenador, la terminal o el navegador órdenes o código que dé la IA sin revisarlos.",
-    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo dice que es la última familia de la serie GPT-5, que su enfoque de mitigación de riesgos es parecido al de los modelos anteriores y con qué datos se entrenó. No explica n….",
-    "Truco descartado (ChatGPT): La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
-    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
-    "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 171 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
-    "Truco descartado (Qwen): La página es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay pasos pr….",
-    "Ningún truco confirmado hoy."
+    "No se publica nada: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer).",
+    "Propuesta de montaje: «Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?».",
+    "No hay ningún complemento que encaje y no se haya usado.",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propone medidas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot..",
+    "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 175 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
+    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay….",
+    "Truco descartado (ChatGPT): no ha pasado la comprobación: necesitas[1] no puede llevar HTML ni markdown; necesitas[1] no puede llevar HTML ni markdown.",
+    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
+    "Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-21"
+    "fecha": "2026-12-22"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
-  "duracion_seg": 38,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard».",
+  "duracion_seg": 218,
   "estado": "ok"
 }

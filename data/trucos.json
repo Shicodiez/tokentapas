@@ -1,5 +1,40 @@
 [
   {
+    "fecha": "2026-12-22",
+    "titulo": "Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard",
+    "titulo_google": "Etiqueta contenido con gpt-oss-safeguard y ChatGPT",
+    "texto": "gpt-oss-safeguard son modelos de razonamiento de pesos abiertos que etiquetan contenido siguiendo una política que les des. Úsalos para clasificar textos según tus normas.",
+    "para_que_te_sirve": "Tienes un foro y quieres marcar los mensajes que incumplen tus normas. En lugar de leerlos uno a uno, le pasas tu política al modelo y él etiqueta cada mensaje según esa política.",
+    "categoria": "Otro",
+    "dificultad": "Avanzado",
+    "ia": "chatgpt",
+    "enlace": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+    "fuentes": [
+      "https://openai.com/index/gpt-oss-safeguard-technical-report"
+    ],
+    "pasos": [
+      "Consigue acceso a los modelos gpt-oss-safeguard-120b o gpt-oss-safeguard-20b, que son de pesos abiertos.",
+      "Prepara un documento con la política que quieres aplicar: las normas que debe seguir el etiquetado.",
+      "Pasa al modelo el contenido que quieres etiquetar junto con tu política.",
+      "Pide al modelo que razone a partir de la política y que asigne una etiqueta al contenido.",
+      "Revisa las etiquetas que devuelve el modelo y ajusta la política si hace falta."
+    ],
+    "necesitas": [
+      "Necesitas saber usar modelos de pesos abiertos y ejecutarlos o acceder a ellos.",
+      "Los modelos están entrenados para razonar a partir de una política que tú proporcionas.",
+      "El informe técnico describe las capacidades y evaluaciones de seguridad de estos modelos."
+    ],
+    "ojo_con": [
+      "El modelo etiqueta según la política que le des, así que la calidad de tus etiquetas depende de lo clara que sea esa política."
+    ],
+    "respaldo": {
+      "tipo": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "fecha": "2025-10-29"
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-20",
     "titulo": "Pide a Copilot que haga cambios en tu código desde el editor",
     "titulo_google": "Cómo usar el chat en línea de Copilot en VS Code",
