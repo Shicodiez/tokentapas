@@ -207,13 +207,27 @@ async function leerRobots(u) {
 
   let promesa;
   try {
+    // api.github.com limita a 60 peticiones por hora a quien llega sin
+    // identificarse y, al pasarse, responde 403 también a robots.txt. Desde el
+    // 20 dic 2026 eso dejaba sin Complementos ni Trucos de la gente. Con la
+    // clave del propio repositorio (la misma que ya usan las demás peticiones
+    // a la API) el límite es mucho mayor y robots.txt se lee bien.
+    const cabeceras = { 'User-Agent': UA, Accept: 'text/plain, */*' };
+    if (u.host === 'api.github.com' && process.env.GITHUB_TOKEN) {
+      cabeceras.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    }
     const respuesta = await fetch(`${origen}/robots.txt`, {
-      headers: { 'User-Agent': UA, Accept: 'text/plain, */*' },
+      headers: cabeceras,
       redirect: 'follow',
       signal: AbortSignal.timeout(15000),
     });
     if (respuesta.status === 404) {
       promesa = { ok: true, texto: '', motivo: 'sin robots.txt (404): se permite' };
+    } else if ((respuesta.status === 403 || respuesta.status === 429)
+      && respuesta.headers.get('x-ratelimit-remaining') === '0') {
+      // Límite de peticiones agotado: no es una prohibición, es «vuelve luego».
+      // No se guarda en la caché para que el siguiente intento lo repita.
+      return { ok: false, motivo: `límite de peticiones agotado en ${u.host} (se reintentará)` };
     } else if (respuesta.status === 401 || respuesta.status === 403) {
       promesa = { ok: false, motivo: `robots.txt respondió ${respuesta.status}: no se permite leer` };
     } else if (!respuesta.ok) {
