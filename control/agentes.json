@@ -55,20 +55,10 @@
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-22T07:14",
+    "ultima": "2026-12-22T12:29",
     "proxima": "2026-12-23T06:25",
-    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+    "resumen": "LMArena publicada, Epoch no publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
-      {
-        "fecha": "2026-12-01T09:09",
-        "nivel": "ojo",
-        "texto": "Grok: posible cambio de empresa, sin confirmar («xAI» → «SpaceX»). No se ha cambiado nada.",
-        "slug": "grok",
-        "tipo": "empresa",
-        "confirmado": false,
-        "fuente": "https://x.ai/grok",
-        "cita": "© 2026 SpaceX Super Intelligence LLC"
-      },
       {
         "fecha": "2026-12-03T13:11",
         "nivel": "ojo",
@@ -440,7 +430,7 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-22T07:11",
+        "fecha": "2026-12-22T12:27",
         "nivel": "info",
         "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "grok",
@@ -450,13 +440,23 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-22T07:11",
+        "fecha": "2026-12-22T12:27",
         "nivel": "info",
         "texto": "LMArena cambió 3 de 4761 filas mientras se comprobaba; se publica la descarga nueva.",
         "slug": null,
         "tipo": "fuente",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-22T12:27",
+        "nivel": "ojo",
+        "texto": "Epoch AI no se publica: las cifras de Epoch no coinciden (4 de 433 filas) (otis_mock_aime_2024_2025: ya no aparece «gemini-3.5-flash_high»; frontiermath_tiers_1_3_v2: ya no aparece «grok-4.20-0309-reasoning»; frontiermath_tier_4_v2: ya no aparece «gemini-3-flash-preview»; gpqa_diamond: ya no aparece «doubao-seed-2.1-pro-260628_high»)",
+        "slug": null,
+        "tipo": "fuente",
+        "confirmado": false,
+        "fuente": "https://epoch.ai/data",
         "cita": null
       }
     ]
