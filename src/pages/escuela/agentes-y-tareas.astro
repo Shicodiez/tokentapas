@@ -14,6 +14,7 @@ import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
 
 const COMPROBADO = '4 de diciembre de 2026';
+const COMPROBADO_CASO = '23 de diciembre de 2026'; // los menús del caso práctico (propuesta del Analista, con el Vale de Sergio)
 
 const formas = [
   { t: 'La búsqueda a fondo', d: 'En inglés, «deep research». Le haces una pregunta difícil y la IA se pasa entre 5 y 30 minutos leyendo decenas de webs. Al final te entrega un informe con las fuentes enlazadas.' },
@@ -40,6 +41,50 @@ Lo que quiero al final:
 - Lo que no hayas podido confirmar, aparte y marcado.
 
 Antes de empezar, hazme las preguntas que necesites.`;
+
+// Caso práctico 1 (tarea programada) y caso 2 (agente con archivos). Añadidos el 23 dic 2026.
+const casoPrueba = `Busca planes para este fin de semana en [tu ciudad o tu barrio].
+
+Somos [dos adultos y una niña de 7 años]. Nos gusta [el aire libre, los museos y comer bien].
+
+Dame 5 planes como mucho, en una tabla: qué es, día y hora, dónde y enlace a la web oficial.
+
+Si no encuentras la fecha o la hora en una web oficial, no te la inventes: escribe «sin confirmar».`;
+
+const casoArreglo = `Está bien, pero cambia tres cosas:
+1. Quita los planes que estén a más de [30 minutos] de casa.
+2. Pon primero los que haya que reservar.
+3. Si una semana no encuentras nada que valga la pena, dímelo en una línea y no rellenes.`;
+
+const casoProgramar = `Perfecto, así lo quiero. Haz esto mismo cada jueves a las 18:00, con el fin de semana que venga y con el mismo formato.
+
+Antes de guardarlo, repíteme qué vas a hacer, qué día y a qué hora.`;
+
+const casoAgente = `Te paso [12] facturas en PDF.
+
+Objetivo: una hoja de cálculo con una fila por factura y estas columnas: fecha, empresa, concepto, total y nombre del archivo.
+
+Reglas:
+- No cambies, muevas ni borres mis archivos.
+- Si un dato no se lee bien, deja la casilla vacía y apúntalo aparte.
+- Al final dime cuántas facturas has leído y cuánto suman.
+
+Primero enséñame el plan y la primera fila. No sigas hasta que te diga «adelante».`;
+
+const dondeProgramar = [
+  { ia: 'ChatGPT', d: 'Pídeselo en el chat y luego búscalo en «Scheduled». Los avisos, en Settings → Notifications: al móvil, por correo o las dos cosas. Sin plan de pago te deja tener tres tareas activas, y cada una se repite una vez al día como mucho.', url: 'https://help.openai.com/en/articles/10291617', txt: 'Ayuda de OpenAI' },
+  { ia: 'Gemini', d: 'Barra lateral → «Scheduled» → crear una tarea. Le pones nombre, pegas el encargo en «Plan», eliges cuándo y pulsas «Create». Sin plan de pago caben 10 activas.', url: 'https://support.google.com/gemini/answer/17094710', txt: 'Ayuda de Gemini' },
+  { ia: 'Claude', d: 'Barra lateral → «Scheduled» → «New task». En la lista de lo que da cada plan, las tareas programadas salen en los de pago.', url: 'https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork', txt: 'Ayuda de Claude' },
+];
+
+const errores = [
+  { t: 'Programar sin probar', d: 'Si el encargo falla hoy, fallará cada jueves. Hazlo dos veces a mano y prográmalo cuando te guste.' },
+  { t: 'Pedir «mantenme al día»', d: 'No sabe de qué, ni cuánto, ni cuándo. Dile el tema, cuántas cosas quieres y qué hacer si no hay nada nuevo.' },
+  { t: 'No decirle cuándo parar', d: 'Un agente sin final sigue dando vueltas y gastando. Ponle una meta que se pueda comprobar: «cuando tengas las 12 filas».' },
+  { t: 'Darle todas las llaves', d: 'Para leer facturas no necesita tu correo. Conecta solo lo que ese trabajo pida y quítalo al acabar.' },
+  { t: 'Fiarse del «hecho»', d: 'Que diga que ha terminado no quiere decir que esté bien. Cuenta las filas, abre dos enlaces y comprueba una suma.' },
+  { t: 'Olvidarte de la tarea', d: 'Apúntate un día al mes para mirar la lista. Si llevas tres semanas sin leer un resumen, bórralo.' },
+];
 
 interface Ia { nombre: string; slug: string; busca: string; programa: string; agente: string; parar: string; ojo?: string; fuentes: { txt: string; url: string }[]; confirmar?: boolean }
 
@@ -204,6 +249,65 @@ const siguientes = lecciones.slice(7, 9);
       <div class="plantilla">
         <pre id="texto-plantilla">{plantilla}</pre>
         <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="texto-plantilla">Copiar la plantilla</button>
+      </div>
+    </article>
+
+    <article class="racion ancha" id="caso-practico">
+      <span class="rotulo">Caso práctico</span>
+      <h2>De una pregunta a una tarea que se hace sola</h2>
+      <p>Vamos con un ejemplo de casa: que cada jueves te lleguen los planes del fin de semana. Son cinco pasos y sirve igual para ofertas de empleo, plazos de ayudas o noticias de tu sector.</p>
+      <h3>Paso 1. Haz la prueba en un chat normal</h3>
+      <p>Activa la búsqueda en la web, si tu IA la tiene aparte, y pega esto con tus datos:</p>
+      <div class="plantilla">
+        <pre id="caso-prueba">{casoPrueba}</pre>
+        <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="caso-prueba">Copiar el encargo</button>
+      </div>
+      <h3>Paso 2. Comprueba antes de fiarte</h3>
+      <p>Abre dos enlaces de la tabla. Mira que el plan exista, que la fecha sea la de este fin de semana y que la web sea la oficial. Si algo falla, díselo tal cual: «el segundo plan es del año pasado, revisa las fechas de todos».</p>
+      <h3>Paso 3. Afina</h3>
+      <p>La primera respuesta casi nunca sale redonda. Pide los cambios en el mismo chat:</p>
+      <div class="plantilla">
+        <pre id="caso-arreglo">{casoArreglo}</pre>
+        <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="caso-arreglo">Copiar los cambios</button>
+      </div>
+      <h3>Paso 4. Prográmalo</h3>
+      <p>Cuando la tabla te guste, y no antes:</p>
+      <div class="plantilla">
+        <pre id="caso-programar">{casoProgramar}</pre>
+        <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="caso-programar">Copiar la orden</button>
+      </div>
+      <p>Si prefieres hacerlo desde el menú, en estas tres está así:</p>
+      <ul>
+        {dondeProgramar.map((x) => <li><strong><span translate="no">{x.ia}</span>:</strong> <span>{x.d}</span> <a href={x.url} rel="noopener nofollow" target="_blank">{x.txt}</a></li>)}
+      </ul>
+      <p class="fuente">Menús comprobados el {COMPROBADO_CASO}. Los demás están en <a href="#ia-por-ia">IA por IA</a>.</p>
+      <h3>Paso 5. Mira la primera entrega</h3>
+      <p>El jueves, léela con calma. ¿Ha llegado a su hora? ¿Son planes de este fin de semana? Si está bien, déjala correr. Si no, edita la tarea; no hace falta crear otra.</p>
+    </article>
+
+    <article class="racion ancha" id="caso-agente">
+      <span class="rotulo">Otro caso</span>
+      <h2>Un agente con tus archivos: las facturas del mes</h2>
+      <p>Aquí no quieres una respuesta, quieres una hoja de cálculo terminada. Eso es trabajo para un agente.</p>
+      <ol>
+        <li><strong>Prepara una copia.</strong> Mete las facturas en una carpeta nueva y deja las originales donde están.</li>
+        <li><strong>Tapa o quita lo delicado</strong> que no haga falta, como el número de cuenta.</li>
+        <li><strong>Sube solo esa carpeta</strong> y pega el encargo de abajo.</li>
+        <li><strong>Mira el plan y la primera fila.</strong> Si están bien, escribe «adelante». Si no, corrige ahí, que es cuando cuesta menos trabajo.</li>
+        <li><strong>Haz la prueba final:</strong> cuenta las filas, elige tres facturas al azar y mira que su fila diga lo mismo que el papel.</li>
+      </ol>
+      <div class="plantilla">
+        <pre id="caso-agente-texto">{casoAgente}</pre>
+        <button type="button" class="boton copiar" data-ok="¡Copiada!" data-error="Selecciónala y cópiala a mano" data-copiar="caso-agente-texto">Copiar el encargo</button>
+      </div>
+      <p><strong>Lo que hace bueno a este encargo</strong> son cuatro cosas: un objetivo que se puede comprobar, lo que no puede tocar, qué hacer cuando duda y un punto donde se para a esperarte. Copia esa forma para cualquier otro trabajo.</p>
+    </article>
+
+    <article class="racion ancha" id="errores">
+      <span class="rotulo">Lo que sale mal</span>
+      <h2>Seis errores típicos y cómo evitarlos</h2>
+      <div class="saber-rejilla">
+        {errores.map((e) => <div><h3>{e.t}</h3><p>{e.d}</p></div>)}
       </div>
     </article>
 

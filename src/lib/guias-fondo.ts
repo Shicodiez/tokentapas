@@ -11,7 +11,7 @@ export interface BloqueGuia {
   tarjetas?: { t: string; d: string }[]; preguntas?: { p: string; r: string }[];
 }
 export interface GuiaFondo {
-  slug: string; ia: string | null; comparar?: [string, string]; atasco?: string; publicado: string; comprobado: string;
+  slug: string; ia: string | null; comparar?: [string, string]; atasco?: string; empresa_de?: string; publicado: string; comprobado: string;
   titulo: string; titulo_google: string; descripcion: string; respuesta: string;
   bloques: BloqueGuia[]; fuentes: { nombre: string; url: string }[];
   tareas?: string[]; clases?: string[]; trucos?: string[];
@@ -36,6 +36,8 @@ export const comparativasDe = (slug: string) => comparativas.filter((g) => g.com
 // «¿Se te ha atascado?» (17 dic 2026): guías con `atasco: ia`, para quien busca un error concreto.
 export const atascos = guiasFondo.filter((g) => g.atasco);
 export const atascosDe = (slug: string) => atascos.filter((g) => g.atasco === slug);
+// Guía sobre la empresa que hace una IA (23 dic 2026): `empresa_de: ia`. Se enlaza desde la ficha de esa IA.
+export const empresaDe = (slug: string) => guiasFondo.find((g) => g.empresa_de === slug);
 // Las 18 tareas repartidas según cuál de las dos va delante hoy. `fuera`: alguna de las dos no sale en esa lista.
 export function caraACara([a, b]: [string, string]) {
   const filas = tareas.map((t) => {

@@ -6,7 +6,7 @@ import AvisoIA from '../../components/AvisoIA.astro';
 import Especialidad from '../../components/Especialidad.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deFicha } from '../../lib/relacionados';
-import { guiaDeIA, comparativasDe, atascosDe } from '../../lib/guias-fondo';
+import { guiaDeIA, comparativasDe, atascosDe, empresaDe } from '../../lib/guias-fondo';
 import { ias, novedadesEnLista as novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, planGratisDe, ordenarFilas, iaPorSlug, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
@@ -43,6 +43,7 @@ const mapa = puestos.map(({ t, f }) => {
 const nivel = (n: number) => (n === 1 ? 'mp-oro' : n <= 3 ? 'mp-ambar' : 'mp-gris');
 const duelos = comparativasDe(ia.slug);
 const atascos = atascosDe(ia.slug);
+const casa = empresaDe(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 ---
 <Base titulo={titulo} descripcion={desc} datos={{ '@type': 'WebPage', name: titulo, description: desc, url: new URL(`/ia/${ia.slug}/`, Astro.site).href, inLanguage: 'es', about: { '@type': 'SoftwareApplication', name: ia.nombre, applicationCategory: 'Asistente de IA', url: ia.web, author: { '@type': 'Organization', name: ia.empresa } }, reviewedBy: autorArticulo(Astro.site), ...(revisado ? { lastReviewed: revisado, dateModified: revisado } : {}) }} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
@@ -60,6 +61,7 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
           </ul>
           {descripcion && <p data-idioma="completa">{descripcion}</p>}
           {guia && <p data-idioma="completa">¿Empiezas de cero? Lee la guía: <a class="enlace-fuerte" href={`/guias/${guia.slug}/`}>{guia.titulo}</a></p>}
+          {casa && <p data-idioma="completa">¿Quién está detrás? <a class="enlace-fuerte" href={`/guias/${casa.slug}/`}>{casa.titulo}</a></p>}
           {atascos.map((d) => <p data-idioma="completa">¿Se te ha atascado? <a class="enlace-fuerte" href={`/guias/${d.slug}/`}>{d.titulo}</a></p>)}
           {duelos.map((d) => <p data-idioma="completa">¿Dudas entre dos? <a class="enlace-fuerte" href={`/guias/${d.slug}/`}>{d.titulo}</a></p>)}
           <AvisoIA texto="Datos recogidos y resumidos con ayuda de IA a partir de fuentes públicas." />
