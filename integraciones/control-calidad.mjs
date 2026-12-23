@@ -92,6 +92,9 @@ export function revisar(raiz, { hoy } = {}) {
     const txt = texto(p.html);
     const ambiguo = txt.match(/Datos del \d|Datos comprobados el/i);
     if (ambiguo) mal(p.ruta, `rótulo de fecha ambiguo «${ambiguo[0]}…»: usa «Ranking del…» o «Revisado el…»`);
+    // Auditoría de ChatGPT (23 dic 2026): no hay datos públicos de cuánta gente usa cada IA, así que no se puede decir «las más usadas».
+    const sinFuente = txt.match(/IAs? que más se usan|IAs? más usadas|que más usa la gente/i);
+    if (sinFuente) mal(p.ruta, `afirmación sin fuente «${sinFuente[0]}»: di «las que comparamos»`);
   }
   const portada = porRuta.get('/');
   if (portada && hoy) {

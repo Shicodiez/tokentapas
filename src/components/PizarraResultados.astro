@@ -28,7 +28,7 @@ const mezcla = etiquetasMezcladas(filas);
     <h2 class="brillo">{datos.titulo}</h2>
     {datos.descripcion && <p class="sub">{datos.descripcion}</p>}
     <div class="res-unica">
-      <h3>La que va mejor para esto</h3>
+      <h3>La que mejor puntúa para esto</h3>
       {filas.length > 0 && <p class="res-segun">{epoch ? 'Según los exámenes públicos de Epoch AI' : 'Según los votos de la gente en LMArena'}</p>}
       {filas.length ? (
         <ol class="carta res-lista">
@@ -69,5 +69,9 @@ const mezcla = etiquetasMezcladas(filas);
       <a href="/fuentes/">Fuentes y licencias</a>
     </p>
     <p class="nota">El modelo que ves es el que mejor puntúa en esta tarea. En la ficha de cada IA sale su modelo más fuerte en general, que puede ser otro.</p>
+    {/* Qué mide y qué no (auditoría de ChatGPT, 23 dic 2026): un ranking no dice cuál te va mejor a ti */}
+    <p class="nota">{epoch
+      ? 'Qué mide: cómo sale cada modelo en exámenes públicos de preguntas difíciles. No mide si te va mejor a ti ni lo que da su app gratis.'
+      : 'Qué mide: qué respuestas prefiere la gente al comparar dos a ciegas, sin saber qué IA es cada una. No mide si te va mejor a ti ni lo que da su app gratis.'}</p>
   </div>
 </div>

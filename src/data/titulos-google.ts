@@ -3,7 +3,7 @@
 // La clave es la dirección de la página. Sin entrada aquí, vale el título normal. No prometer nada que la página no cuente.
 // Su versión en cada idioma va en src/idiomas/<código>.json; las que aun así quedan largas, en titulos-cortos (ver docs/IDIOMAS.md).
 export const titulosGoogle: Record<string, string> = {
-  '/ias/': 'Las 10 IAs que más se usan y qué puede hacer cada una',
+  '/ias/': 'Las 10 IAs que comparamos y qué puede hacer cada una',
   '/lo-que-se-cuece/': 'Lo que se cuece: trucos y proyectos de IA que hace la gente',
   '/escuela/el-prompt-perfecto/': 'Cómo hacer un buen prompt para la IA (con plantilla)',
   '/escuela/instrucciones-y-memoria/': 'Instrucciones personalizadas y memoria de la IA: cómo usarlas',

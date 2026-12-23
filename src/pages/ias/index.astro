@@ -7,12 +7,12 @@ const nombres = ias.map((i) => i.nombre);
 const lista = `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
 const fechaDatos = ias.map((i) => mejorModelo(i)?.fecha).filter(Boolean).sort().at(-1) as string | undefined;
 ---
-<Base titulo={`La carta: las ${ias.length} IAs que más se usan, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.`} tipo="CollectionPage" modificado={fechaDatos} migas={[{ nombre: 'La carta', url: '/ias/' }]}>
+<Base titulo={`La carta: las ${ias.length} IAs que comparamos, qué hacen y qué IA llevan dentro`} descripcion={`${lista}: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.`} tipo="CollectionPage" modificado={fechaDatos} migas={[{ nombre: 'La carta', url: '/ias/' }]}>
   <section class="cabeza-pagina facetas">
     <div class="envoltorio">
       <p class="antetitulo">Las que más se piden</p>
       <h1>La carta</h1>
-      <p class="intro">Las {ias.length} IAs que más se usan. Toca cualquiera para ver qué puede hacer, qué IA lleva dentro y para qué tareas va mejor.</p>
+      <p class="intro">Las {ias.length} IAs que comparamos. Toca cualquiera para ver qué puede hacer, qué IA lleva dentro y para qué tareas va mejor.</p>
       <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a> <a class="boton" href="/ia-gratis/">¿Cuáles son gratis?</a></p>
     </div>
   </section>
@@ -36,8 +36,8 @@ const fechaDatos = ias.map((i) => mejorModelo(i)?.fecha).filter(Boolean).sort().
   </section>
   <section class="envoltorio lectura bloque-portada fin-pagina" data-idioma="completa" aria-labelledby="t-por-que">
     <h2 id="t-por-que">Por qué estas</h2>
-    <p>Son las IAs que más usa la gente para charlar, escribir, estudiar o trabajar, y todas se pueden usar en una app o en la web. Cada ficha te cuenta qué hace bien, qué da gratis, qué pasa con tus datos y en qué tareas va mejor.</p>
+    <p>Las elegimos nosotros: son las de las compañías de IA más conocidas y cualquiera puede usarlas en una app o en la web, y todas tienen un uso gratis. No decimos que sean las más usadas, porque no hay datos públicos fiables de cuánta gente usa cada una. Cada ficha te cuenta qué hace bien, qué da gratis, qué pasa con tus datos y en qué tareas puntúa mejor.</p>
     <p>Detrás de cada app hay un modelo, que es el cerebro que contesta. Una misma app puede usar varios modelos según lo que le pidas. Aquí ves el más fuerte de cada compañía en general; en cada tarea puede ir delante otro modelo suyo, y eso lo ves en <a href="/que-ia-uso/">¿Qué IA uso?</a>.</p>
-    <p>Si una IA cambia de nombre o sale una nueva que mucha gente usa, la carta se actualiza.</p>
+    <p>Si una IA cambia de nombre o sale una nueva que merece estar, la carta se actualiza.</p>
   </section>
 </Base>

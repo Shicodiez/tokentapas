@@ -24,6 +24,7 @@ Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que enc
 | M4 · letra pequeña | Error si alguna regla de CSS baja de 0,85rem. Notas de fecha, fuente y aviso de IA a 1rem. |
 | M5 · privacidad | Google (Gmail) como encargado, plazos por finalidad, Pinterest en el pie. |
 | M6 · rendimiento | Error si el CSS comprimido pasa de 60 KB. |
+| ChatGPT (23 dic) · «las más usadas» sin dato | Error si sale «las IAs que más se usan» o parecido: no hay datos públicos de uso. La carta dice «las que comparamos». La pizarra dice «La que mejor puntúa para esto» y qué mide el ranking y qué no. |
 | B1 · detalles | og:locale:alternate, `lang="en"` en nombres de modelos, etiqueta accesible del selector de idioma. |
 
 Lo que **no** se puede comprobar al construir: el segundo contador de visitas que inyecta Cloudflare desde su panel (hay que apagarlo allí)
