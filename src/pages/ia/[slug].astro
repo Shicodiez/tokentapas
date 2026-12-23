@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { autorArticulo } from '../../lib/titular';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
+import Especialidad from '../../components/Especialidad.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deFicha } from '../../lib/relacionados';
 import { guiaDeIA, comparativasDe, atascosDe } from '../../lib/guias-fondo';
@@ -13,7 +14,13 @@ export function getStaticPaths() {
 const { ia } = Astro.props as { ia: IA };
 const suyas = novedades.filter((n) => n.ia === ia.slug).slice(0, 5);
 const antes = ia.antes_se_llamaba ? ` (antes ${ia.antes_se_llamaba})` : '';
-const desc = `${ia.nombre}${antes} gratis: qué puedes usar sin pagar y con qué límites, qué IA lleva dentro y para qué tareas va mejor.`;
+const guia = guiaDeIA(ia.slug);
+// Ficha y guía no se pisan en Google (fallo 4, 23 dic 2026): si la IA tiene guía, «qué es y para qué sirve» es de la guía
+// y la ficha se queda con «qué da gratis». Cambia solo el día que se publica la guía. Lo vigila integraciones/control-calidad.mjs.
+const titulo = guia ? `${ia.nombre} gratis: qué da y con qué límites` : `${ia.nombre} gratis: qué da, sus límites y para qué sirve`;
+const desc = guia
+  ? `${ia.nombre}${antes} gratis: qué puedes usar sin pagar, con qué límites y qué hace con lo que le escribes.`
+  : `${ia.nombre}${antes} gratis: qué puedes usar sin pagar y con qué límites, qué IA lleva dentro y para qué tareas va mejor.`;
 // Sin precios (18 dic 2026, cambia «sin nada de pago» del 4 dic): se dice si tiene plan gratis, sus límites y si tiene plan de pago, nunca cuánto cuesta.
 // Eso sale solo de data/plan-gratis.json (planGratisDe). Los textos de los agentes siguen sin poder hablar de pago.
 const mejor = mejorModelo(ia);
@@ -21,7 +28,6 @@ const mejor = mejorModelo(ia);
 const limpio = (xs: string[] = []) => xs.map((x) => sinLugares(x)).filter((x): x is string => !!x && !hablaDePago(x));
 const texto = (t?: string | null) => { const x = sinLugares(t); return x && !hablaDePago(x) ? x : null; };
 const descripcion = texto(ia.descripcion);
-const especialidades = limpio(ia.especialidades?.puntos);
 const privResumen = texto(ia.privacidad.resumen);
 const privPuntos = limpio(ia.privacidad.puntos);
 const plan = planGratisDe(ia.slug);
@@ -35,19 +41,18 @@ const mapa = puestos.map(({ t, f }) => {
   return { t, f, entre: carta.findIndex((x) => x.slug === ia.slug) + 1, de: carta.length };
 }).filter((m) => m.entre > 0).sort((a, b) => a.entre - b.entre || a.f.posicion - b.f.posicion);
 const nivel = (n: number) => (n === 1 ? 'mp-oro' : n <= 3 ? 'mp-ambar' : 'mp-gris');
-const guia = guiaDeIA(ia.slug);
 const duelos = comparativasDe(ia.slug);
 const atascos = atascosDe(ia.slug);
 const hayResultados = tareas.some((t) => resultadoDe(t.slug));
 ---
-<Base titulo={`${ia.nombre} gratis: qué da, sus límites y para qué sirve`} descripcion={desc} datos={{ '@type': 'WebPage', name: `${ia.nombre} gratis: qué da, sus límites y para qué sirve`, description: desc, url: new URL(`/ia/${ia.slug}/`, Astro.site).href, inLanguage: 'es', about: { '@type': 'SoftwareApplication', name: ia.nombre, applicationCategory: 'Asistente de IA', url: ia.web, author: { '@type': 'Organization', name: ia.empresa } }, reviewedBy: autorArticulo(Astro.site), ...(revisado ? { lastReviewed: revisado, dateModified: revisado } : {}) }} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
-  <article>
+<Base titulo={titulo} descripcion={desc} datos={{ '@type': 'WebPage', name: titulo, description: desc, url: new URL(`/ia/${ia.slug}/`, Astro.site).href, inLanguage: 'es', about: { '@type': 'SoftwareApplication', name: ia.nombre, applicationCategory: 'Asistente de IA', url: ia.web, author: { '@type': 'Organization', name: ia.empresa } }, reviewedBy: autorArticulo(Astro.site), ...(revisado ? { lastReviewed: revisado, dateModified: revisado } : {}) }} migas={[{ nombre: 'La carta', url: '/ias/' }, { nombre: ia.nombre, url: `/ia/${ia.slug}/` }]}>
+  <article data-guia={guia?.slug}>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio ficha-top">
         <div class="ficha-texto">
           <p class="migas"><a href="/ias/">← Volver a la carta</a></p>
           <p class="antetitulo">Ficha de la casa</p>
-          <h1 translate="no">{ia.nombre}</h1>
+          {guia ? <h1><span translate="no">{ia.nombre}</span> gratis</h1> : <h1 translate="no">{ia.nombre}</h1>}
           <ul class="chapas">
             <li>De <span translate="no">{ia.empresa}</span></li>
             {ia.antes_se_llamaba && <li class="ambar">Antes se llamaba <span translate="no">{ia.antes_se_llamaba}</span></li>}
@@ -66,15 +71,6 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
     <div class="led" aria-hidden="true"></div>
 
     <div class="envoltorio raciones">
-      {ia.especialidades && especialidades.length > 0 && (
-        <section class="racion ancha" data-idioma="completa" aria-labelledby="t-destaca">
-          <span class="rotulo">La especialidad</span>
-          <h2 id="t-destaca">Para qué destaca, según su web</h2>
-          <ul>{especialidades.map((x) => <li>{x}</li>)}</ul>
-          <p class="fuente">Es lo que dice <span translate="no">{ia.empresa}</span> de su propia IA{ia.especialidades.actualizado && <>, mirado el {fecha(ia.especialidades.actualizado)}</>}{ia.especialidades.fuente && <> en <a href={ia.especialidades.fuente} rel="noopener nofollow">su web</a></>}.</p>
-        </section>
-      )}
-
       {plan && (
         <section class="racion ancha" data-idioma="completa" aria-labelledby="t-gratis">
           <span class="rotulo">De la casa</span>
@@ -84,6 +80,8 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
           <p class="fuente">Comprobado el {fecha(plan.comprobado)} en <a href={plan.fuente} rel="noopener nofollow">su información oficial</a>. Los límites cambian a menudo: lo que te diga la app manda. <a href="/ia-gratis/">Compara lo que da gratis cada IA</a></p>
         </section>
       )}
+
+      {!guia && <Especialidad ia={ia} />}
 
       <section class="racion ancha" aria-labelledby="t-tareas">
         <span class="rotulo">Para qué va mejor</span>

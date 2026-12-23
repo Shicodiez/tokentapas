@@ -1,0 +1,15 @@
+---
+// «Para qué destaca, según su web». Sale en la guía «¿Qué es…?» si esa IA la tiene; si no, en su ficha (nunca en las dos: fallo 4, 23 dic 2026).
+import { sinLugares, hablaDePago, fecha, type IA } from '../lib/data';
+const { ia } = Astro.props as { ia: IA };
+// Por seguridad, ningún texto de los datos que hable de pago llega a la página.
+const puntos = (ia.especialidades?.puntos ?? []).map((x) => sinLugares(x)).filter((x): x is string => !!x && !hablaDePago(x));
+---
+{ia.especialidades && puntos.length > 0 && (
+  <section class="racion ancha" data-idioma="completa" aria-labelledby="t-destaca">
+    <span class="rotulo">La especialidad</span>
+    <h2 id="t-destaca">Para qué destaca, según su web</h2>
+    <ul>{puntos.map((x) => <li>{x}</li>)}</ul>
+    <p class="fuente">Es lo que dice <span translate="no">{ia.empresa}</span> de su propia IA{ia.especialidades.actualizado && <>, mirado el {fecha(ia.especialidades.actualizado)}</>}{ia.especialidades.fuente && <> en <a href={ia.especialidades.fuente} rel="noopener nofollow">su web</a></>}.</p>
+  </section>
+)}

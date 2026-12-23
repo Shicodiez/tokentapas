@@ -478,7 +478,7 @@ Respuesta larga a una pregunta que la gente busca en Google. Sale en `/guias/<sl
 | Campo | Qué es |
 |---|---|
 | `slug` | Igual que el nombre del archivo. No se cambia una vez publicado |
-| `ia` | Slug de la IA de la que habla, o `null`. Una guía como mucho por IA |
+| `ia` | Slug de la IA de la que habla, o `null`. Una guía como mucho por IA. La guía cuenta qué es y para qué sirve; lo gratis y sus límites, la ficha: la palabra «gratis» no puede salir en ninguna guía (la web no la enseñaría) |
 | `publicado`, `comprobado` | `AAAA-MM-DD`. `comprobado` solo cambia si se han vuelto a mirar las fuentes |
 | `titulo` | La pregunta, como la haría una persona. Es el titular |
 | `titulo_google` | Hasta 65 letras, con las palabras que se buscan |

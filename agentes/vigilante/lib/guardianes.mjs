@@ -9,6 +9,7 @@ const DIR_PRUEBAS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const GUARDIANES = [
   { fichero: 'analista-seo.mjs', fallo: 'el Analista toma el antirrobots de Cloudflare por páginas rotas' },
   { fichero: 'serie-openrouter.mjs', fallo: 'se pierden los datos diarios de OpenRouter' },
+  { fichero: 'ficha-y-guia.mjs', fallo: 'la ficha y la guía de una IA cuentan lo mismo y se pisan en Google' },
 ];
 
 export function pasarGuardianes(lista = GUARDIANES) {

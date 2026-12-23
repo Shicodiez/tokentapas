@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import DueloBarras from '../../components/DueloBarras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
+import Especialidad from '../../components/Especialidad.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { autorArticulo } from '../../lib/titular';
 import { guiasFondo, comparativas, atascos, caraACara, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
@@ -40,7 +41,7 @@ const dudas = bloques.flatMap((b) => b.preguntas ?? []);
 const preguntasGoogle = dudas.length ? [{ '@type': 'FAQPage', mainEntity: dudas.map((d) => ({ '@type': 'Question', name: llano(d.p), acceptedAnswer: { '@type': 'Answer', text: llano(d.r) } })) }] : [];
 ---
 <Base titulo={g.titulo_google} descripcion={g.descripcion} migas={[{ nombre: 'Guías', url: '/guias/' }, { nombre: g.titulo, url: `/guias/${g.slug}/` }]} datos={[...preguntasGoogle, { '@type': 'Article', headline: g.titulo, description: g.descripcion, datePublished: g.publicado, ...(g.comprobado !== g.publicado ? { dateModified: g.comprobado } : {}), inLanguage: 'es', image: new URL(`/guias/${g.slug}/og.png`, Astro.site).href, author: autorArticulo(Astro.site), publisher: { '@type': 'Organization', name: 'TokenTapas', url: new URL('/', Astro.site).href }, mainEntityOfPage: url }]}>
-  <article>
+  <article data-ficha={g.ia || undefined}>
     <header class="cabeza-pagina facetas">
       <div class="envoltorio">
         <p class="migas"><a href="/guias/">← Todas las guías</a></p>
@@ -50,7 +51,7 @@ const preguntasGoogle = dudas.length ? [{ '@type': 'FAQPage', mainEntity: dudas.
         <h1>{g.titulo}</h1>
         <p class="intro">{g.respuesta}</p>
         <AvisoIA texto="Escrita con ayuda de IA a partir de las fuentes que tienes al final." />
-        {ia && <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a> <a class="boton secundario" href={`/ia/${ia.slug}/`}>Ver la ficha</a></p>}
+        {ia && <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a> <a class="boton secundario" href={`/ia/${ia.slug}/`}>{g.ia ? <span>Qué da gratis <span translate="no">{ia.nombre}</span></span> : 'Ver la ficha'}</a></p>}
         {duelo && <p class="botones">{duelo.ias.map((x, i) => <a class:list={['boton', { secundario: i }]} href={x.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{x.nombre}</span></span></a>)}</p>}
       </div>
     </header>
@@ -119,6 +120,7 @@ const preguntasGoogle = dudas.length ? [{ '@type': 'FAQPage', mainEntity: dudas.
           {b.preguntas?.map((x) => <><h3>{x.p}</h3><p set:html={rico(x.r)} /></>)}
         </section>
       ))}
+      {g.ia && ia && <Especialidad ia={ia} />}
       <Compartir />
       <Relacionado {...relacionadoDe(g)} />
       <section class="racion ancha" aria-labelledby="t-fuentes">

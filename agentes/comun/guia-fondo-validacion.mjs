@@ -19,6 +19,10 @@ export const FIJAS = new Set([
   '/fuentes/',
 ]);
 
+// El mismo filtro que `hablaDePago` de src/lib/data.ts: si una guía lo incumple, la web NO la enseña y nadie se entera.
+// Además reparte el trabajo (fallo 4, 23 dic 2026): lo gratis lo cuenta la ficha de cada IA; la guía, qué es y para qué sirve.
+export const SOLO_EN_LA_FICHA = /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i;
+
 export function textosDeGuia(g) {
   if (!g || typeof g !== 'object') return [];
   const bloques = Array.isArray(g.bloques) ? g.bloques : [];
@@ -146,7 +150,9 @@ export function validarGuiaFondo(g, { contexto, minPalabras = 500, maxPalabras =
     pedir(bloques.some((b) => b?.especial === 'cara-a-cara'), 'la comparativa no lleva el bloque «cara-a-cara»');
   }
   if (g.atasco !== undefined) pedir(ctx.ias.has(g.atasco) && !g.ia && !g.comparar, '«atasco» tiene que ser el slug de una IA de la carta, sin `ia` ni `comparar`');
+  if (g.ia) pedir(!/gratis|gratuit|l[ií]mites/i.test(`${g.titulo} ${g.titulo_google}`), 'el título pisa al de la ficha: lo gratis y sus límites van en la ficha, no en la guía');
   for (const t of textos) {
+    pedir(!SOLO_EN_LA_FICHA.test(t), `habla de lo gratis o de pago y la web no la enseñaría (eso va en la ficha): ${String(t).slice(0, 70)}`);
     const pagos = motivosDePago(t);
     pedir(pagos.length === 0, `habla de pago (${pagos[0]?.texto}): ${String(t).slice(0, 70)}`);
     const lugar = paisMencionado(t);

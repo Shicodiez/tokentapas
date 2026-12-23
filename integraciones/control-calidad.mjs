@@ -122,6 +122,20 @@ export function revisar(raiz, { hoy } = {}) {
     }
   }
 
+  // Ficha y guía de la misma IA no se pisan en Google (fallo 4, 23 dic 2026): la guía responde «qué es y para qué sirve»; la ficha, «qué da gratis».
+  for (const g of espanol) {
+    const slug = g.html.match(/<article[^>]* data-ficha="([^"]+)"/)?.[1];
+    if (!slug) continue;
+    const ruta = `/ia/${slug}/`, ficha = porRuta.get(ruta);
+    if (!ficha) { mal(g.ruta, `su ficha ${ruta} no existe`); continue; }
+    const titulo = (p) => p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    if (!ficha.html.includes(`data-guia="${g.ruta.split('/')[2]}"`)) mal(ruta, `no sabe que tiene guía (${g.ruta})`);
+    if (!/gratis/i.test(titulo(ficha)) || /qué es|para qué sirve/i.test(titulo(ficha))) mal(ruta, `pisa a su guía: el título tiene que ir de «qué da gratis» y pone «${titulo(ficha)}»`);
+    if (/gratis|límites/i.test(titulo(g))) mal(g.ruta, `pisa a su ficha: el título habla de lo gratis («${titulo(g)}»)`);
+    if (ficha.html.includes('id="t-destaca"')) mal(ruta, '«Para qué destaca» va en la guía, no en la ficha');
+    if (!ficha.html.includes(`href="${g.ruta}"`) || !g.html.includes(`href="${ruta}"`)) mal(ruta, `la ficha y su guía (${g.ruta}) tienen que enlazarse`);
+  }
+
   // Mapa de la web: fechas de verdad
   const mapa = path.join(raiz, 'sitemap.xml');
   if (fs.existsSync(mapa)) {
