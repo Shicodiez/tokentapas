@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import GraficoNotas from '../../components/GraficoNotas.astro';
+import EvolucionPuestos from '../../components/EvolucionPuestos.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
@@ -76,6 +77,7 @@ const datosGoogle = r && r.ranking.length ? [
       {r ? (<>
         <PizarraResultados datos={{ ...r, titulo: t.titulo, descripcion: null }} enlace={false} limite={20} fuera={fuera} />
         <GraficoNotas filas={ordenarFilas(r.ranking).filter((f) => iaPorSlug(f.slug))} fuente={r.fuente_ranking} nombres={Object.fromEntries(r.ranking.map((f) => [f.slug, iaPorSlug(f.slug)?.nombre ?? f.nombre]))} />
+        <EvolucionPuestos tarea={t.slug} hoy={{ fecha: (r.fecha_datos ?? r.fecha) as string, ranking: r.ranking }} />
       </>
       ) : (
         <div class="tabla"><div class="pizarra">

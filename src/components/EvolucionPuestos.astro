@@ -1,0 +1,68 @@
+---
+// Imagen propia de cada tarea (23 dic 2026): cómo ha cambiado el orden de las IAs de la carta con los días.
+// Sale de data/historico/tareas/<tarea>.json (lo guarda el Archivista cuando algo cambia) más la tabla de hoy.
+// Aparece sola cuando hay al menos 4 fotos que cubren 14 días o más; antes no se enseña nada.
+// Dentro del dibujo solo hay nombres de IAs, números y fechas en cifras; el pie va traducido.
+import { ordenarFilas, iaPorSlug, type FilaResultado } from '../lib/data';
+interface Props { tarea: string; hoy: { fecha: string; ranking: FilaResultado[] } }
+const { tarea, hoy } = Astro.props;
+type Foto = { fecha: string; apps: Record<string, { ranking?: { posicion: number | null; nota?: number | null } | null }> };
+const todas = import.meta.glob<Foto[]>('../../data/historico/tareas/*.json', { eager: true, import: 'default' });
+const serie = Object.entries(todas).find(([p]) => p.endsWith(`/${tarea}.json`))?.[1] ?? [];
+
+// Orden entre las IAs de la carta en cada foto
+const ordenDe = (filas: { slug: string; posicion: number; nota: number }[]) =>
+  Object.fromEntries(filas.filter((f) => iaPorSlug(f.slug) && f.posicion > 0).sort((a, b) => a.posicion - b.posicion || b.nota - a.nota).map((f, i) => [f.slug, i + 1]));
+const fotos = [
+  ...serie.filter((f) => f?.fecha && f.apps && f.fecha < hoy.fecha).map((f) => ({
+    fecha: f.fecha,
+    orden: ordenDe(Object.entries(f.apps).map(([slug, a]) => ({ slug, posicion: Number(a?.ranking?.posicion ?? 0), nota: Number(a?.ranking?.nota ?? 0) }))),
+  })),
+  { fecha: hoy.fecha, orden: ordenDe(ordenarFilas(hoy.ranking).map((f) => ({ slug: f.slug, posicion: f.posicion, nota: f.nota }))) },
+].sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+const dia = (f: string) => Date.parse(f) / 864e5;
+const dias = fotos.length ? dia(fotos.at(-1)!.fecha) - dia(fotos[0].fecha) : 0;
+const ok = fotos.length >= 4 && dias >= 14;
+
+const slugs = [...new Set(fotos.flatMap((f) => Object.keys(f.orden)))].sort((a, b) => (fotos.at(-1)!.orden[a] ?? 99) - (fotos.at(-1)!.orden[b] ?? 99));
+const N = Math.max(1, ...fotos.map((f) => Object.keys(f.orden).length));
+const ANCHO = 640, IZQ = 34, DER = 110, ARRIBA = 16, FILA = 30, ABAJO = 34;
+const alto = ARRIBA + (N - 1) * FILA + ABAJO + 8;
+const x = (f: string) => IZQ + (dias ? (dia(f) - dia(fotos[0].fecha)) / dias : 0) * (ANCHO - IZQ - DER);
+const y = (p: number) => ARRIBA + (p - 1) * FILA;
+const COLORES = ['#FFD39A', '#FFB45E', '#A9BB5C', '#E0823A', '#9EC7D6', '#D9A5C8', '#F1EFE6', '#C9B27A', '#8FB8A0', '#E6C35C'];
+const fechaCifras = (f: string) => `${Number(f.slice(8, 10))}/${Number(f.slice(5, 7))}`;
+const etiqueta = slugs.map((s) => `${iaPorSlug(s)?.nombre ?? s}: ${fotos.map((f) => f.orden[s] ?? '–').join(' → ')}`).join('; ');
+---
+{ok && (
+  <figure class="evolucion" data-idioma="completa">
+    <svg viewBox={`0 0 ${ANCHO} ${alto}`} role="img" aria-label={etiqueta} translate="no">
+      {Array.from({ length: N }, (_, i) => (
+        <g><line x1={IZQ} x2={ANCHO - DER} y1={y(i + 1)} y2={y(i + 1)} class="ev-rejilla" /><text x={IZQ - 10} y={y(i + 1) + 5} text-anchor="end" class="ev-eje">{i + 1}</text></g>
+      ))}
+      {fotos.map((f) => <text x={x(f.fecha)} y={alto - 8} text-anchor="middle" class="ev-eje">{fechaCifras(f.fecha)}</text>)}
+      {slugs.map((s, i) => {
+        const puntos = fotos.filter((f) => f.orden[s]).map((f) => [x(f.fecha), y(f.orden[s])] as const);
+        const color = COLORES[i % COLORES.length];
+        const ultimo = puntos.at(-1);
+        return (
+          <g>
+            <polyline points={puntos.map((p) => p.join(',')).join(' ')} fill="none" stroke={color} stroke-width="3" stroke-linejoin="round" />
+            {puntos.map(([px, py]) => <circle cx={px} cy={py} r="4.5" fill={color} />)}
+            {ultimo && fotos.at(-1)!.orden[s] && <text x={ANCHO - DER + 10} y={ultimo[1] + 5} class="ev-nombre" fill={color}>{iaPorSlug(s)?.nombre ?? s}</text>}
+          </g>
+        );
+      })}
+    </svg>
+    <figcaption><strong>Quién sube y quién baja.</strong> El orden de las IAs de nuestra carta en esta tarea, cada vez que cambió el ranking (1 es la primera). Las fechas van en día/mes.</figcaption>
+  </figure>
+)}
+<style>
+  .evolucion{margin:18px 0 8px;padding:18px 18px 14px;border:1px solid var(--linea);border-radius:18px;background:var(--pizarra)}
+  .evolucion svg{width:100%;height:auto;display:block}
+  .ev-rejilla{stroke:rgba(241,239,230,.12);stroke-width:1}
+  .ev-eje{fill:#B9B19F;font:14px var(--texto)}
+  .ev-nombre{font:700 15px var(--titulos)}
+  .evolucion figcaption{margin-top:12px;color:var(--gris);font-size:1rem;line-height:1.5}
+  .evolucion figcaption strong{color:var(--crema)}
+</style>

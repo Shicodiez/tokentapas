@@ -1,6 +1,7 @@
 ---
 // Página de una guía a fondo. El texto sale de data/guias-fondo/<slug>.json; los puestos y la tabla los pone el código.
 import Base from '../../layouts/Base.astro';
+import DueloBarras from '../../components/DueloBarras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 }
 const { g } = Astro.props as { g: GuiaFondo };
 const ia = g.ia || g.atasco ? iaPorSlug((g.ia ?? g.atasco)!) : undefined;
+const tareasOrden = tareas.map((t) => t.slug);
 const duelo = g.comparar ? { ias: g.comparar.map((s) => iaPorSlug(s)!), ...caraACara(g.comparar) } : null;
 const grupos = duelo ? [
   { id: 'a', ia: duelo.ias[0], filas: duelo.ganaA }, { id: 'b', ia: duelo.ias[1], filas: duelo.ganaB },
@@ -76,6 +78,7 @@ const preguntasGoogle = dudas.length ? [{ '@type': 'FAQPage', mainEntity: dudas.
                 {duelo.ias.map((x, i) => <li><a href={`/ia/${x.slug}/`} translate="no">{x.nombre}</a><strong>{(i ? duelo.ganaB : duelo.ganaA).length}</strong></li>)}
                 <li><span>Empates</span><strong>{duelo.empate.length}</strong></li>
               </ul>
+              <DueloBarras ias={duelo.ias} filas={[...duelo.ganaA, ...duelo.ganaB, ...duelo.empate].sort((x, y) => tareasOrden.indexOf(x.t.slug) - tareasOrden.indexOf(y.t.slug))} />
               <table class="cada-cosa duelo">
                 <thead><tr><th scope="col">Lo que quieres hacer</th>{duelo.ias.map((x) => <th scope="col" translate="no">{x.nombre}</th>)}</tr></thead>
                 {grupos.map((gr) => (

@@ -1,0 +1,45 @@
+---
+// Imagen propia de las guías «cara a cara» (23 dic 2026): una barra por tarea que sale hacia el lado de la que
+// va delante, tan larga como los puestos de ventaja en la lista mundial (con tope, para que una tarea muy
+// desigual no aplaste a las demás). Mismo criterio que el marcador: gana la que tiene mejor puesto.
+// Los nombres de las tareas ya están traducidos; si el pie no lo está, la figura no sale en ese idioma.
+import type { Tarea, FilaResultado, IA } from '../lib/data';
+interface Fila { t: Tarea; a: FilaResultado | null; b: FilaResultado | null }
+interface Props { ias: IA[]; filas: Fila[] }
+const { ias, filas } = Astro.props;
+const TOPE = 15;
+const dos = filas.filter((x) => x.a && x.b).map((x) => ({ ...x, d: x.b!.posicion - x.a!.posicion })); // >0: va delante a
+const ancho = (d: number) => `${Math.max(6, (Math.min(Math.abs(d), TOPE) / TOPE) * 100)}%`;
+---
+{dos.length >= 3 && (
+  <figure class="duelo-barras" data-idioma="completa">
+    <div class="db-cabeza" translate="no"><span>{ias[0].nombre}</span><span>{ias[1].nombre}</span></div>
+    <ul>
+      {dos.map((x) => (
+        <li>
+          <span class="db-lado db-izq">{x.d > 0 && <span class="db-barra" style={`width:${ancho(x.d)}`}><b>{x.d}</b></span>}</span>
+          <a class="db-tarea" href={`/que-ia-uso/${x.t.slug}/`}>{x.t.titulo}</a>
+          <span class="db-lado db-der">{x.d < 0 && <span class="db-barra" style={`width:${ancho(x.d)}`}><b>{-x.d}</b></span>}{x.d === 0 && <span class="db-empate">=</span>}</span>
+        </li>
+      ))}
+    </ul>
+    <figcaption>Cada barra sale hacia la que va delante en esa tarea. El número son los puestos de ventaja en la lista mundial de LMArena: cuanto más larga, más distancia. «=» es empate.</figcaption>
+  </figure>
+)}
+<style>
+  .duelo-barras{margin:18px 0;padding:16px;border:1px solid var(--linea);border-radius:18px;background:var(--pizarra)}
+  .db-cabeza{display:flex;justify-content:space-between;font:800 1.15rem var(--titulos);color:var(--ambar-claro);margin-bottom:8px}
+  .duelo-barras ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:6px}
+  .duelo-barras li{display:grid;grid-template-columns:1fr minmax(130px,1.1fr) 1fr;align-items:center;gap:8px;padding:0!important}
+  .duelo-barras li::before{display:none!important}
+  .db-lado{display:flex;min-height:28px;align-items:center}
+  .db-izq{justify-content:flex-end}
+  .db-barra{display:flex;align-items:center;min-height:22px;border-radius:999px;background:var(--ambar);color:var(--barra);font-size:.85rem;padding:0 8px}
+  .db-izq .db-barra{justify-content:flex-start}
+  .db-der .db-barra{justify-content:flex-end;background:var(--oliva-claro)}
+  .db-tarea{text-align:center;font-size:.95rem;color:var(--tiza);text-decoration:none;line-height:1.25}
+  .db-tarea:hover{text-decoration:underline}
+  .db-empate{color:var(--gris);font-weight:700;padding:0 6px}
+  .duelo-barras figcaption{margin-top:12px;color:var(--gris);font-size:1rem}
+  .db-cabeza span:last-child{color:var(--oliva-claro)}
+</style>

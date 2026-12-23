@@ -26,6 +26,7 @@ Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que enc
 | M6 · rendimiento | Error si el CSS comprimido pasa de 60 KB. |
 | ChatGPT (23 dic) · «las más usadas» sin dato | Error si sale «las IAs que más se usan» o parecido: no hay datos públicos de uso. La carta dice «las que comparamos». La pizarra dice «La que mejor puntúa para esto» y qué mide el ranking y qué no. |
 | ChatGPT (23 dic) · guías solo de texto | Cada tarea con resultados lleva su imagen propia «Así de cerca están» (`src/components/GraficoNotas.astro`), dibujada con los datos del día; error si falta. |
+| Imágenes propias (23 dic) | Además de «Así de cerca están»: mapa de puestos en cada ficha (`src/pages/ia/[slug].astro`), barras del cara a cara en las guías que comparan dos IAs (`src/components/DueloBarras.astro`) y «Quién sube y quién baja» en cada tarea (`src/components/EvolucionPuestos.astro`, sale sola con 4 fotos del historial que cubran 14 días). Todo dibujado por código con los datos del día. |
 | B1 · detalles | og:locale:alternate, `lang="en"` en nombres de modelos, etiqueta accesible del selector de idioma. |
 
 Lo que **no** se puede comprobar al construir: el segundo contador de visitas que inyecta Cloudflare desde su panel (hay que apagarlo allí)

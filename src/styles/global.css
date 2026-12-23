@@ -614,3 +614,13 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .buscar-fila{display:flex;gap:8px;flex-wrap:wrap}
 .buscar-fila input{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linea);background:var(--mesa);color:var(--crema);font:inherit}
 #buscador{--pagefind-ui-primary:var(--ambar);--pagefind-ui-text:var(--crema);--pagefind-ui-background:var(--mesa);--pagefind-ui-border:var(--linea);--pagefind-ui-tag:var(--mesa);--pagefind-ui-font:var(--texto)}
+
+/* Mapa de puestos de cada ficha (imagen propia, 23 dic 2026) */
+.mp-guia{color:var(--gris);font-size:1rem;margin:0 0 12px}
+.mapa-puestos .mp-grande{font:600 1rem var(--texto);color:var(--gris)}
+.mapa-puestos .mp-grande strong{font:800 2.2rem/1 var(--titulos);margin-inline-end:4px}
+.mapa-puestos .mp-oro a{background:rgba(255,211,154,.16);border-color:var(--ambar-claro)}
+.mapa-puestos .mp-oro strong{color:var(--ambar-claro)}
+.mapa-puestos .mp-ambar a{background:rgba(255,180,94,.08)}
+.mapa-puestos .mp-ambar strong{color:var(--ambar)}
+.mapa-puestos .mp-gris strong{color:var(--gris)}

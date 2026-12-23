@@ -6,7 +6,7 @@ import AvisoIA from '../../components/AvisoIA.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deFicha } from '../../lib/relacionados';
 import { guiaDeIA, comparativasDe, atascosDe } from '../../lib/guias-fondo';
-import { ias, novedadesEnLista as novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, planGratisDe, type IA } from '../../lib/data';
+import { ias, novedadesEnLista as novedades, fecha, fechaCorta, puestosDe, mejorModelo, hablaDePago, sinLugares, tareas, resultadoDe, planGratisDe, ordenarFilas, iaPorSlug, type IA } from '../../lib/data';
 export function getStaticPaths() {
   return ias.map((ia) => ({ params: { slug: ia.slug }, props: { ia } }));
 }
@@ -28,6 +28,13 @@ const plan = planGratisDe(ia.slug);
 const revisado = [ia.privacidad.actualizado, ia.especialidades?.actualizado, mejor?.fecha, plan?.comprobado]
   .filter(Boolean).sort().pop() as string | undefined;
 const puestos = puestosDe(ia.slug);
+// Mapa de puestos (imagen propia, 23 dic 2026): su puesto ENTRE LAS IAs DE LA CARTA en cada tarea, de mejor a peor.
+// Color: 1.ª, dorado; 2.ª-3.ª, ámbar; el resto, apagado. El puesto mundial de LMArena sigue debajo, en pequeño.
+const mapa = puestos.map(({ t, f }) => {
+  const carta = ordenarFilas(resultadoDe(t.slug)!.ranking).filter((x) => iaPorSlug(x.slug));
+  return { t, f, entre: carta.findIndex((x) => x.slug === ia.slug) + 1, de: carta.length };
+}).filter((m) => m.entre > 0).sort((a, b) => a.entre - b.entre || a.f.posicion - b.f.posicion);
+const nivel = (n: number) => (n === 1 ? 'mp-oro' : n <= 3 ? 'mp-ambar' : 'mp-gris');
 const guia = guiaDeIA(ia.slug);
 const duelos = comparativasDe(ia.slug);
 const atascos = atascosDe(ia.slug);
@@ -81,13 +88,16 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
       <section class="racion ancha" aria-labelledby="t-tareas">
         <span class="rotulo">Para qué va mejor</span>
         <h2 id="t-tareas">Su puesto en cada tarea</h2>
-        {puestos.length ? (
-          <ul class="puestos">{puestos.map(({ t, f }) => (
-            <li><a href={`/que-ia-uso/${t.slug}/`}>
+        {puestos.length ? (<>
+          <p class="mp-guia" data-idioma="completa">Cada casilla es una tarea. El número grande es su puesto entre las IAs de nuestra carta: cuanto más claro, mejor. Debajo, en pequeño, su puesto en la lista mundial.</p>
+          <ul class="puestos mapa-puestos">{mapa.map(({ t, f, entre, de }) => (
+            <li class={nivel(entre)}><a href={`/que-ia-uso/${t.slug}/`}>
               <span class="p-tarea">{t.titulo}</span>
+              <span class="mp-grande"><strong>{entre}</strong> de {de}</span>
               <span class="p-num"><span class="p-puesto">Puesto {f.posicion}.º</span></span>
             </a></li>
           ))}</ul>
+        </>
         ) : <p class="vacio-racion">{hayResultados
           ? `Todavía no sale en los rankings: falta confirmar qué modelo usa ${ia.nombre}. En cuanto se confirme, aquí verás su puesto en cada tarea.`
           : 'Estamos preparando los resultados. En cuanto haya datos, aquí verás su puesto en cada tarea.'}</p>}
