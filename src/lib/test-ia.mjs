@@ -2,7 +2,8 @@
 // Cómo sale el resultado: cada respuesta reparte puntos de dos maneras.
 //   tareas  puntos para la tarea que has pedido. Se los llevan las IAs según su puesto de HOY en nuestra pizarra (data/resultados).
 //   rasgos  puntos directos a cada IA por algo comprobado en su ficha (data/ias): está dentro de WhatsApp, tiene modelos abiertos…
-// Gana la que más suma. No se guarda ni se envía nada: las cuentas se hacen en el navegador.
+// Gana la que más suma, después de un ajuste por IA que se recalcula en cada build para que salgan las diez (src/lib/test-ia-equilibrio.mjs).
+// No se guarda ni se envía nada: las cuentas se hacen en el navegador.
 // Las cuentas: src/lib/test-ia-cuentas.mjs (aparte, para no mandar estos textos dos veces al navegador).
 // Control: node agentes/pruebas/test-ia.mjs (que salgan las 10, sin nada de pago ni lugares). Dibujos: agentes/test/dibujar.py
 export const SECCION = 'que-ia-te-pega';

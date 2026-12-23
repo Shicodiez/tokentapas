@@ -6,6 +6,7 @@
 //   - AVISOS: se escriben en el registro del build y en dist/calidad.json, pero no paran nada.
 // Se ejecuta la última, después de idiomas y de las imágenes para compartir.
 import { MARCAS, faltanReglas } from '../agentes/comun/marcas-redes.mjs';
+import { todas, reparto } from '../src/lib/test-ia-equilibrio.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -144,6 +145,18 @@ export function revisar(raiz, { hoy } = {}) {
   const saltos = path.join(raiz, '_redirects');
   for (const r of faltanReglas(fs.existsSync(saltos) ? fs.readFileSync(saltos, 'utf8') : '')) mal('/_redirects', `falta la regla «${r}»`);
   for (const m of Object.values(MARCAS)) if (fs.existsSync(path.join(raiz, m))) mal(`/${m}/`, 'esa dirección está reservada para los enlaces de las redes');
+
+  // Test «¿Qué IA te pega?» (fallo 7, 23 dic 2026): tiene que llevar el ajuste del día o vuelve a salir casi siempre la misma
+  const test = porRuta.get('/que-ia-te-pega/');
+  if (test) {
+    let datos = {};
+    try { datos = JSON.parse(test.html.match(/id="test-datos">([\s\S]*?)<\/script>/)?.[1] ?? '{}'); } catch { /* sin datos: falla abajo */ }
+    if (!datos.slugs?.length || !datos.slugs.every((s) => datos.ajuste?.[s] > 0)) mal(test.ruta, 'el test sale sin el ajuste que reparte los resultados (src/lib/test-ia-equilibrio.mjs)');
+    else {
+      const filas = todas(datos.orden, datos.pesos, datos.slugs), r = reparto(filas, datos.slugs.map((s) => datos.ajuste[s]));
+      r.forEach((x, i) => { if (x < .05 || x > .25) ojo(test.ruta, `${datos.slugs[i]} sale en el ${(100 * x).toFixed(1)} % de los tests`); });
+    }
+  } else mal('/que-ia-te-pega/', 'no existe');
 
   // Mapa de la web: fechas de verdad
   const mapa = path.join(raiz, 'sitemap.xml');

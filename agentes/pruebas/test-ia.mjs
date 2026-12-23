@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { PREGUNTAS, RASGOS, RESULTADOS, pesos, textosTest } from '../../src/lib/test-ia.mjs';
 import { puntuar } from '../../src/lib/test-ia-cuentas.mjs';
+import { equilibrar } from '../../src/lib/test-ia-equilibrio.mjs';
 import { paisMencionado } from '../comun/paises.mjs';
 import { motivoEstilo } from '../comun/estilo.mjs';
 const leer = (f) => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
@@ -20,10 +21,11 @@ for (const t of textosTest()) {
   assert.equal(paisMencionado(t), null, `nombra un lugar: ${t}`);
   assert.equal(motivoEstilo(t), null, t);
 }
+const { ajuste } = equilibrar(orden, pesos, slugs);
 const gana = Object.fromEntries(slugs.map((s) => [s, 0])); let total = 0, sinMotivo = 0;
 const recorrer = (e) => {
   if (e.length < PREGUNTAS.length) { PREGUNTAS[e.length].opciones.forEach((_, i) => recorrer([...e, i])); return; }
-  const r = puntuar(e, orden, pesos, slugs), g = r.puesto[0]; gana[g] += 1; total += 1;
+  const r = puntuar(e, orden, pesos, slugs, ajuste), g = r.puesto[0]; gana[g] += 1; total += 1;
   if (!r.rasgos.some((x) => x.endsWith(`:${g}`)) && !r.tareas.some((t) => orden[t].indexOf(g) >= 0 && orden[t].indexOf(g) < 3)) sinMotivo += 1;
 };
 recorrer([]);
@@ -31,4 +33,9 @@ for (const [s, n] of Object.entries(gana).sort((a, b) => b[1] - a[1])) console.l
 console.log(`${total} combinaciones, ${sinMotivo} sin motivo`);
 for (const [s, n] of Object.entries(gana)) assert.ok(n / total > .05 && n / total < .25, `${s} sale en el ${(100 * n / total).toFixed(1)} %`);
 assert.equal(sinMotivo, 0);
+// Que aguante mañana: una IA primera en todas las tareas, y puestos barajados (siempre los mismos, para que la prueba no baile)
+const aguanta = (caso, o) => assert.ok(equilibrar(o, pesos, slugs).conseguido, `el test se descompensa con ${caso}`);
+for (const s of slugs) aguanta(`${s} primera en todo`, Object.fromEntries(tareas.map((t) => [t, [s, ...orden[t].filter((x) => x !== s)]])));
+let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+for (let i = 1; i <= 100; i++) aguanta(`los puestos barajados (${i})`, Object.fromEntries(tareas.map((t) => [t, slugs.map((s) => [azar(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1])])));
 console.log('Test «¿Qué IA te pega?»: correcto');

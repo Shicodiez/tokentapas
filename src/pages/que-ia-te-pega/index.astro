@@ -5,12 +5,16 @@
 import Base from '../../layouts/Base.astro';
 import { ias, tareas, resultadoDe, ordenarFilas } from '../../lib/data';
 import { PREGUNTAS, RASGOS, RESULTADOS, pesos } from '../../lib/test-ia.mjs';
+import { equilibrar } from '../../lib/test-ia-equilibrio.mjs';
 const resultados = RESULTADOS as Record<string, { titulo: string; dice: string }>;
 const conResultado = ias.filter((i) => resultados[i.slug]);
 const motivosDe = (s: string) => Object.entries(RASGOS as unknown as Record<string, Record<string, string>>).filter(([, q]) => q[s]).map(([r, q]) => ({ clave: `${r}:${s}`, texto: q[s] }));
 const pedidas = new Set(PREGUNTAS.flatMap((p) => p.opciones.flatMap((o) => Object.keys((o as any).tareas ?? {}))));
 const filas = tareas.filter((t) => pedidas.has(t.slug)).map((t) => ({ t, r: ordenarFilas(resultadoDe(t.slug)?.ranking ?? []) })).filter((x) => x.r.length);
-const datos = { pesos, slugs: conResultado.map((i) => i.slug), orden: Object.fromEntries(filas.map(({ t, r }) => [t.slug, r.map((f) => f.slug)])) };
+const slugs = conResultado.map((i) => i.slug), orden = Object.fromEntries(filas.map(({ t, r }) => [t.slug, r.map((f) => f.slug)]));
+// Los puestos cambian cada día: el peso de cada IA se recalcula en cada build para que las diez puedan salir.
+const { ajuste } = equilibrar(orden, pesos, slugs);
+const datos = { pesos, slugs, orden, ajuste };
 ---
 <Base titulo="¿Qué IA te pega? Haz el test en un minuto" descripcion="Siete preguntas de barra y el camarero te dice qué IA va contigo: ChatGPT, Claude, Gemini, Copilot… No se guarda nada de lo que contestas." migas={[{ nombre: '¿Qué IA te pega?', url: '/que-ia-te-pega/' }]}>
   <section class="facetas test-ia">
@@ -88,6 +92,7 @@ const datos = { pesos, slugs: conResultado.map((i) => i.slug), orden: Object.fro
     <h2>Cómo echa las cuentas el camarero</h2>
     <p>Cada respuesta da puntos. Unos van a las tres IAs que hoy quedan mejor en <a href="/que-ia-uso/">la tarea que pides</a>. Otros dependen de lo que pone en <a href="/ias/">la ficha de cada una</a>: si está dentro de WhatsApp, si se conecta con otras herramientas o si la puedes usar en tu ordenador. Gana la que más suma.</p>
     <p>Los puestos se revisan cada mañana, así que dentro de un mes te puede salir otra.</p>
+    <p>Esto es un juego: el camarero ajusta el peso de los puntos para que las diez puedan salir. Que te pegue una no quiere decir que sea la mejor.</p>
   </section>
 
   <script type="application/json" id="test-datos" set:html={JSON.stringify(datos)} />
@@ -109,7 +114,7 @@ const datos = { pesos, slugs: conResultado.map((i) => i.slug), orden: Object.fro
       if (barra.getBoundingClientRect().top < 0) barra.scrollIntoView({ block: 'start' });
     }
     function resultado() {
-      const r = puntuar(elegidas, datos.orden, datos.pesos, datos.slugs), [una, dos] = r.puesto;
+      const r = puntuar(elegidas, datos.orden, datos.pesos, datos.slugs, datos.ajuste), [una, dos] = r.puesto;
       const art = articulos.find((a) => a.dataset.ia === una)!, otra = articulos.find((a) => a.dataset.ia === dos)!;
       articulos.forEach((a) => { a.hidden = a !== art; });
       const tres = r.tareas.some((t: string) => { const i = (datos.orden[t] ?? []).indexOf(una); return i >= 0 && i < 3; });

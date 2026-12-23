@@ -12,6 +12,7 @@ export const GUARDIANES = [
   { fichero: 'ficha-y-guia.mjs', fallo: 'la ficha y la guía de una IA cuentan lo mismo y se pisan en Google' },
   { fichero: 'modelos-app.mjs', fallo: 'las tareas confunden el modelo del ranking con el de la app gratis' },
   { fichero: 'marcas-redes.mjs', fallo: 'no se cuenta quién llega desde Instagram y TikTok' },
+  { fichero: 'test-ia.mjs', fallo: 'en el test «¿Qué IA te pega?» sale casi siempre la misma IA, o alguna casi nunca' },
 ];
 
 export function pasarGuardianes(lista = GUARDIANES) {
