@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-23T20:37",
+  "fecha": "2026-12-23T20:44",
   "fecha_dia": "2026-12-23",
   "estado": "ok",
-  "resumen": "23 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 26,
+  "resumen": "4 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 23,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 3688,
-      "por_revisar": 7,
-      "sellados": 7,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -19,8 +19,8 @@
     "pt": {
       "nombre": "Português",
       "en_uso": 3688,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -30,8 +30,8 @@
     "fr": {
       "nombre": "Français",
       "en_uso": 3725,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -41,8 +41,8 @@
     "de": {
       "nombre": "Deutsch",
       "en_uso": 3725,
-      "por_revisar": 1,
-      "sellados": 1,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -63,54 +63,33 @@
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 3725,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 1,
+      "sellados": 1,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Un agente sin final sigue dando vueltas y gastando. Ponle una meta que se pueda comprobar: «cuando tengas las {n1} filas».",
-          "ahora": "Agen tanpa titik akhir akan terus berputar dan menghabiskan kuotamu. Beri target yang bisa dicek: “kalau sudah ada {n1} baris”.",
-          "propuesta": "Agen tanpa tujuan akhir akan terus berputar dan menghabiskan kuotamu. Beri target yang bisa dicek: “kalau sudah ada 12 baris”.",
-          "motivo": "«kalau sudah ada» no concuerda con «12 baris»; además «titik akhir» suena literal"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 3725,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 1,
+      "sellados": 1,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "La empresa nació a principios de {n1}. La dirigen dos hermanos: Dario Amodei es el director ejecutivo y Daniela Amodei, la presidenta. Ella venía de OpenAI, la casa de ChatGPT.",
-          "ahora": "Şirket {n1} başında kuruldu. Başında iki kardeş var: Dario Amodei CEO, Daniela Amodei ise başkan. Daniela, ChatGPT'yi yapan OpenAI'dan geliyordu.",
-          "propuesta": "Şirket 2021 yılının başında kuruldu. Başında iki kardeş var: Dario Amodei CEO, Daniela Amodei ise başkan. Daniela, ChatGPT'yi yapan OpenAI'dan geliyordu.",
-          "motivo": "«{n1} başında» no concuerda con 2021; falta «yılının»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 3725,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "La empresa nació a principios de {n1}. La dirigen dos hermanos: Dario Amodei es el director ejecutivo y Daniela Amodei, la presidenta. Ella venía de OpenAI, la casa de ChatGPT.",
-          "ahora": "Het bedrijf ontstond begin {n1}. Een broer en zus leiden het: Dario Amodei is de ceo en Daniela Amodei de president. Zij kwam van OpenAI, het bedrijf achter ChatGPT.",
-          "propuesta": "Het bedrijf ontstond begin {n1}. Twee broers en zussen leiden het: Dario Amodei is de CEO en Daniela Amodei de presidente. Zij kwam van OpenAI, het bedrijf achter ChatGPT.",
-          "motivo": "«ceo» en minúsculas y sin artículo; «president» no es el cargo (presidenta)"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
@@ -124,15 +103,9 @@
       "propuestas": [
         {
           "es": "Un agente sin final sigue dando vueltas y gastando. Ponle una meta que se pueda comprobar: «cuando tengas las {n1} filas».",
-          "ahora": "Agent bez wyznaczonego końca kręci się w kółko i zużywa twój limit. Daj mu cel, który da się sprawdzić: „kiedy masz {n1} wierszy”.",
-          "propuesta": "Agent bez wyznaczonego końca kręci się w kółko i zużywa twój limit. Daj mu cel, który da się sprawdzić: „kiedy będziesz mieć {n1} wierszy”.",
-          "motivo": "«kiedy masz» no es imperativo; el original pide una condición futura"
-        },
-        {
-          "es": "Anthropic es una empresa de inteligencia artificial. Claude es la IA que fabrica, con la que tú hablas. Es la misma relación que hay entre OpenAI y ChatGPT: una es la casa y la otra, el plato. Si buscas la IA para usarla, lo que quieres abrir es Claude.",
-          "ahora": "Anthropic to firma zajmująca się sztuczną inteligencją. Claude to AI, którą tworzy i z którą rozmawiasz. To ta sama relacja co między OpenAI a ChatGPT: jedno to restauracja, a drugie to danie. Jeśli chcesz korzystać z AI, otwórz Claude.",
-          "propuesta": "Anthropic to firma zajmująca się sztuczną inteligencją. Claude to AI, którą ta firma tworzy i z którą rozmawiasz. To ta sama relacja co między OpenAI a ChatGPT: jedno to restauracja, a drugie to danie. Jeśli chcesz korzystać z AI, otwórz Claude.",
-          "motivo": "«tworzy» cambia el sentido: la empresa fabrica la IA, no la IA crea"
+          "ahora": "Agent bez wyznaczonego końca kręci się w kółko i zużywa twój limit. Daj mu cel, który da się sprawdzić: „kiedy będziesz mieć {n1} wierszy”.",
+          "propuesta": "Agent bez końca kręci się w kółko i zużywa twój limit. Daj mu cel, który da się sprawdzić: „kiedy będziesz mieć {n1} wierszy”.",
+          "motivo": "«bez wyznaczonego końca» suena literal; mejor «bez końca»"
         }
       ],
       "sin_sello": [],
@@ -141,26 +114,19 @@
     "ro": {
       "nombre": "Română",
       "en_uso": 3725,
-      "por_revisar": 1,
-      "sellados": 1,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Anthropic es una empresa de inteligencia artificial. Claude es la IA que fabrica, con la que tú hablas. Es la misma relación que hay entre OpenAI y ChatGPT: una es la casa y la otra, el plato. Si buscas la IA para usarla, lo que quieres abrir es Claude.",
-          "ahora": "Anthropic este o firmă de inteligență artificială. Claude este AI-ul pe care îl face, cel cu care vorbești. E aceeași relație ca între OpenAI și ChatGPT: una e restaurantul, iar celălalt, felul de mâncare. Dacă vrei să folosești AI-ul, trebuie să deschizi Claude.",
-          "propuesta": "Anthropic este o firmă de inteligență artificială. Claude este AI-ul pe care îl face, cea cu care vorbești. E aceeași relație ca între OpenAI și ChatGPT: una e restaurantul, iar cealaltă, felul de mâncare. Dacă vrei să folosești AI-ul, trebuie să deschizi Claude.",
-          "motivo": "«AI-ul» no se usa; además «cel cu care» y «celălalt» no concuerdan con «o AI»"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 3725,
-      "por_revisar": 2,
-      "sellados": 2,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -169,10 +135,10 @@
     }
   },
   "uso": {
-    "llamadas": 10,
-    "entrada": 10159,
-    "salida": 628
+    "llamadas": 3,
+    "entrada": 2836,
+    "salida": 94
   },
-  "gasto_dolares": 0.002,
+  "gasto_dolares": 0,
   "avisos": []
 }
