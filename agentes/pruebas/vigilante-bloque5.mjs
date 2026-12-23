@@ -112,16 +112,27 @@ function correrVigilante(raiz, hoy = HOY) {
   return JSON.parse(fs.readFileSync(path.join(raiz, 'control', 'vigilante.json'), 'utf8'));
 }
 
+// La última guía del Guionista, según su lista de temas.
+function guiaDelGuionista(raiz, fecha) {
+  escribirJson(path.join(raiz, 'agentes/guionista/temas.json'), {
+    temas: [
+      { slug: 'suya', titulo: 'Suya', estado: 'publicada', fecha_publicada: fecha },
+      { slug: 'tema-pendiente', titulo: 'Tema pendiente', estado: 'pendiente' },
+    ],
+  });
+}
+
 const temporales = [];
 try {
   await prueba('Vigilante: más de 9 días sin guía y temas pendientes es ojo; quedan pocos temas es info', async () => {
     const raiz = prepararRaiz('dias');
     temporales.push(raiz);
     const g = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/guias-fondo/que-es-grok.json'), 'utf8'));
-    g.publicado = restarDias(HOY, 10);
+    g.publicado = HOY; // guía de Claude: no tapa que el Guionista lleva 10 días parado
     escribirJson(path.join(raiz, 'data/guias-fondo/que-es-grok.json'), g);
+    guiaDelGuionista(raiz, restarDias(HOY, 10));
     const out = correrVigilante(raiz);
-    assert.ok(out.avisos.some((a) => a.nivel === 'ojo' && /Hace 10 días que no se publica ninguna guía/.test(a.texto)), JSON.stringify(out.avisos));
+    assert.ok(out.avisos.some((a) => a.nivel === 'ojo' && /Hace 10 días que el Guionista no publica ninguna guía/.test(a.texto)), JSON.stringify(out.avisos));
     assert.ok(out.avisos.some((a) => a.nivel === 'info' && /Quedan 1 tema pendiente/.test(a.texto)), JSON.stringify(out.avisos));
   });
 
@@ -196,16 +207,17 @@ try {
     temporales.push(raiz);
     const g = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/guias-fondo/que-es-grok.json'), 'utf8'));
     g.comprobado = restarDias(HOY, 61);
-    g.publicado = restarDias(HOY, 10);
+    g.publicado = HOY; // guía de Claude: no tapa que el Guionista lleva 10 días parado
     escribirJson(path.join(raiz, 'data/guias-fondo/que-es-grok.json'), g);
+    guiaDelGuionista(raiz, restarDias(HOY, 10));
     const primero = correrVigilante(raiz);
-    assert.ok(primero.avisos.some((a) => /Hace 10 días que no se publica ninguna guía/.test(a.texto)));
+    assert.ok(primero.avisos.some((a) => /Hace 10 días que el Guionista no publica ninguna guía/.test(a.texto)));
     assert.ok(primero.avisos.some((a) => /comprobados con más de 60 días/.test(a.texto)));
     const mismoDia = correrVigilante(raiz);
-    assert.ok(mismoDia.avisos.some((a) => /Hace 10 días que no se publica/.test(a.texto)), 'el mismo día no se pierde');
+    assert.ok(mismoDia.avisos.some((a) => /Hace 10 días que el Guionista no publica/.test(a.texto)), 'el mismo día no se pierde');
     const segundo = correrVigilante(raiz, restarDias(HOY, -1));
     assert.match(segundo.resumen, /Sin resolver de otros días: \d/);
-    assert.equal(segundo.avisos.some((a) => /Hace 10 días que no se publica ninguna guía/.test(a.texto)), false, JSON.stringify(segundo.avisos));
+    assert.equal(segundo.avisos.some((a) => /Hace 10 días que el Guionista no publica ninguna guía/.test(a.texto)), false, JSON.stringify(segundo.avisos));
     assert.equal(segundo.avisos.some((a) => /comprobados con más de 60 días/.test(a.texto)), false, JSON.stringify(segundo.avisos));
     assert.ok(fs.existsSync(path.join(raiz, 'agentes/vigilante/estado/avisos.json')));
   });

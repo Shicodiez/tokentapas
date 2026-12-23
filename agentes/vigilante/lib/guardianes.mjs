@@ -13,6 +13,7 @@ export const GUARDIANES = [
   { fichero: 'modelos-app.mjs', fallo: 'las tareas confunden el modelo del ranking con el de la app gratis' },
   { fichero: 'marcas-redes.mjs', fallo: 'no se cuenta quién llega desde Instagram y TikTok' },
   { fichero: 'test-ia.mjs', fallo: 'en el test «¿Qué IA te pega?» sale casi siempre la misma IA, o alguna casi nunca' },
+  { fichero: 'guionista.mjs', fallo: 'el Guionista cuenta como suyas las guías de Claude y se salta su semana' },
 ];
 
 export function pasarGuardianes(lista = GUARDIANES) {

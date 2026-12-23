@@ -20,6 +20,7 @@ import { comparativasViejas, crearContextoGuias, DIAS_COMPARATIVA, validarGuiaFo
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
+import { ultimaGuiaDelGuionista } from '../comun/guias-guionista.mjs';
 import { avisosPlanGratis } from './lib/plan-gratis.mjs';
 import { avisosModelosApp } from './lib/modelos-app.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
@@ -612,18 +613,15 @@ async function main() {
   const pendientesTemas = temasGuionista
     ? temasGuionista.filter((t) => (t?.estado ?? 'pendiente') === 'pendiente').length
     : null;
-  const fechasGuias = guiasFondo
-    .map(({ guia }) => guia?.publicado)
-    .filter((f) => esFecha(f))
-    .sort();
-  const ultimaGuiaFecha = fechasGuias.at(-1) ?? null;
+  // Solo las del Guionista: las de Claude taparían que él se ha parado.
+  const ultimaGuiaFecha = ultimaGuiaDelGuionista(temasGuionista, hoy)?.fecha ?? null;
   if (ultimaGuiaFecha && pendientesTemas > 0) {
     const dias = diasEntre(ultimaGuiaFecha, hoy);
     if (dias !== null && dias > 9) {
       avisos.push(
         aviso(
           'ojo',
-          `Hace ${dias} días que no se publica ninguna guía y quedan ${pendientesTemas} temas pendientes.`,
+          `Hace ${dias} días que el Guionista no publica ninguna guía y quedan ${pendientesTemas} temas pendientes.`,
           'guionista',
           'guia',
           'guionista:sin-guia',

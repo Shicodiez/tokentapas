@@ -476,13 +476,34 @@ await prueba('Guionista: la segunda opinión puede tumbar y nunca aprobar sola',
   assert.equal(rara.ok, false);
 });
 
-await prueba('Guionista: sin guía en los últimos 6 días no hace nada; con 7 sí deja probar', async () => {
-  const raiz = prepararRaiz('semana');
-  const guia = { slug: 'mistral-test', titulo: 'T', publicado: '2026-12-10', comprobado: '2026-12-01' };
-  escribirJson(path.join(raiz, 'data', 'guias-fondo', 'mistral-test.json'), guia);
+await prueba('Guionista: con una guía suya en los últimos 6 días espera; con 7 ya puede', async () => {
+  const raiz = prepararRaiz('semana', {
+    temas: [{ slug: 'mistral-test', titulo: 'T', estado: 'publicada', fecha_publicada: '2026-12-10' }],
+  });
   const reciente = await hayGuiaReciente({ raiz, hoy: '2026-12-16' });
   assert.equal(reciente?.dias, 6);
   assert.equal(await hayGuiaReciente({ raiz, hoy: '2026-12-17' }), null);
+});
+
+await prueba('Guionista: las guías de Claude no le quitan el turno (fallo del 23 dic)', async () => {
+  const raiz = prepararRaiz('de-claude', {
+    temas: [
+      { slug: 'suya', titulo: 'Suya', estado: 'publicada', fecha_publicada: '2026-12-16' },
+      { slug: 'siguiente', titulo: 'Siguiente', estado: 'pendiente' },
+    ],
+  });
+  const deClaude = [
+    { slug: 'chatgpt-o-copilot', comparar: ['chatgpt', 'copilot'] },
+    { slug: 'que-es-anthropic', empresa_de: 'claude' },
+    { slug: 'no-puedo-entrar', atasco: 'chatgpt' },
+    { slug: 'sin-marca' },
+  ];
+  for (const g of deClaude) {
+    escribirJson(path.join(raiz, 'data', 'guias-fondo', `${g.slug}.json`), { ...g, titulo: g.slug, publicado: '2026-12-23' });
+  }
+  assert.equal(await hayGuiaReciente({ raiz, hoy: '2026-12-23' }), null);
+  assert.equal(await hayGuiaReciente({ raiz, hoy: '2026-12-24' }), null);
+  assert.equal((await hayGuiaReciente({ raiz, hoy: '2026-12-22' }))?.slug, 'suya');
 });
 
 await prueba('Guionista: en martes no hace nada (sin tocar nada)', async () => {

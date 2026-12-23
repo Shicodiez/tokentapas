@@ -31,6 +31,7 @@ import {
   validarGuiaGenerada,
 } from './lib/generar.mjs';
 import { crearContextoGuias } from '../comun/guia-fondo-validacion.mjs';
+import { ultimaGuiaDelGuionista } from '../comun/guias-guionista.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = process.env.TOKENTAPAS_RAIZ ? path.resolve(process.env.TOKENTAPAS_RAIZ) : path.resolve(AQUI, '..', '..');
@@ -49,22 +50,10 @@ export function diaPermitido(fecha) {
   return [3, 4, 5].includes(diaSemana(fecha));
 }
 
+// Solo cuentan las suyas: las guías que publica Claude no le quitan el turno.
 export async function guiaMasReciente({ raiz, hoy }) {
-  const dir = path.join(raiz, 'data', 'guias-fondo');
-  let ficheros = [];
-  try {
-    ficheros = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
-  } catch {
-    ficheros = [];
-  }
-  let mejor = null;
-  for (const f of ficheros) {
-    const g = await leerJson(path.join(dir, f), null);
-    if (!g || typeof g.publicado !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(g.publicado)) continue;
-    if (g.publicado > hoy) continue;
-    if (!mejor || g.publicado > mejor.fecha) mejor = { fecha: g.publicado, slug: g.slug ?? f.replace(/\.json$/, ''), titulo: g.titulo ?? '' };
-  }
-  return mejor;
+  const doc = await leerJson(path.join(raiz, 'agentes', 'guionista', 'temas.json'), null);
+  return ultimaGuiaDelGuionista(doc?.temas, hoy);
 }
 
 export async function hayGuiaReciente({ raiz, hoy, dias = DIAS_GUIA_RECIENTE } = {}) {
@@ -173,7 +162,7 @@ export async function procesarGuionista({
   if (!forzar) {
     const reciente = await hayGuiaReciente({ raiz, hoy });
     if (reciente) {
-      registro.resumen = `Ya hay una guía publicada hace ${reciente.dias} ${reciente.dias === 1 ? 'día' : 'días'} («${reciente.titulo}»): no se publica otra esta semana.`;
+      registro.resumen = `Ya hay una guía suya publicada hace ${reciente.dias} ${reciente.dias === 1 ? 'día' : 'días'} («${reciente.titulo}»): no se publica otra esta semana.`;
       await guardar();
       await actualizarControl({ raiz, hoy, estado: 'ok', resumen: registro.resumen });
       log(`[guionista] ${registro.resumen}`);

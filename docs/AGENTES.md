@@ -8,7 +8,7 @@
 - Los horarios `schedule` de GitHub se mantienen como respaldo del respaldo.
 
 ## El Guionista (miércoles; reintenta jueves y viernes)
-- Escribe como mucho **una guía a fondo por semana** para `/guias/`. Si ya hay una publicada en los últimos 6 días, no hace nada.
+- Escribe como mucho **una guía a fondo por semana** para `/guias/`. Si ya publicó una **suya** en los últimos 6 días, no hace nada. Las que publica Claude no cuentan: las suyas son las que tienen `estado: "publicada"` y `fecha_publicada` en `temas.json` (`agentes/comun/guias-guionista.mjs`).
 - Objetivo: `agentes/guionista/temas.json` (el primero con `estado: "pendiente"`). Claude añade temas; el agente solo cambia su estado (`pendiente` → `publicada` o `descartado`).
 - Antes de empezar compila la web con `SIN_IMAGENES=1` y monta el **dossier** solo con:
   - las páginas propias del tema (`dossier`, leyendo `dist/<ruta>/index.html`; si lleva `#id`, solo ese elemento) y sus enlaces oficiales;
