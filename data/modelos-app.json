@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "nota": "Qué modelo toca de entrada en la app gratis de cada IA (fallo 5, 23 dic 2026). Solo lo toca Claude, desde la ayuda o la web oficial. modelo: null = la compañía no lo dice claro (sale «Por confirmar»). mismos: nombres de ese modelo en LMArena, sin lo que va entre paréntesis. En las notas, ni precios ni nombres de planes de pago, y nada que dependa del ranking del día.",
+  "tareas": {
+    "dudas-del-dia-a-dia": "chat",
+    "escribir-correos-cartas-cv": "chat",
+    "crear-imagenes": "imagenes"
+  },
+  "chat": {
+    "chatgpt": { "modelo": "GPT-5.6 Luna", "mismos": ["GPT-5.6 Luna"], "nota": "Es el que llevan las cuentas gratis. Si la pregunta es difícil, puedes pedirle desde el cuadro de escribir que lo piense más.", "fuente": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq", "comprobado": "2026-12-23" },
+    "claude": { "modelo": "Claude Sonnet 5.6", "mismos": ["Claude Sonnet 5.6"], "nota": "Es el que viene puesto en el plan gratis. Los modelos más grandes de Claude son de pago.", "fuente": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6", "comprobado": "2026-12-23" },
+    "gemini": { "modelo": "Gemini Helium", "mismos": ["Gemini Helium", "Gemini 4 Helium"], "nota": "Gemini elige sola entre Helium y un modelo más ligero, según lo que le pidas. Elegir el modelo a mano es de pago.", "fuente": "https://support.google.com/gemini/answer/18648722?hl=en", "comprobado": "2026-12-23" },
+    "deepseek": { "modelo": "DeepSeek V4.1 Flash", "mismos": ["DeepSeek-V4.1-Flash", "DeepSeek V4.1 Flash", "DeepSeek-V4.1-Flash-1214"], "nota": "Es el último que DeepSeek ha puesto en su web y en su app. En agosto también puso allí su modelo grande, en el modo experto.", "fuente": "https://api-docs.deepseek.com/updates/", "comprobado": "2026-12-23" },
+    "qwen": { "modelo": null, "mismos": [], "nota": "Qwen dice que sus modelos se pueden probar gratis en Qwen Studio, pero no aclara qué versión te toca.", "fuente": "https://github.com/QwenLM/Qwen3.8", "comprobado": "2026-12-23" },
+    "kimi": { "modelo": null, "mismos": [], "nota": "Kimi tiene un modelo rápido para el chat básico; los grandes gastan créditos. Su ayuda no aclara cuáles entran en el plan gratis.", "fuente": "https://www.kimi.com/en/help/others/model-mode-selection", "comprobado": "2026-12-23" },
+    "grok": { "modelo": null, "mismos": [], "nota": "Grok cuenta qué modelo lleva su modo experto, pero no cuál toca en la cuenta gratis.", "fuente": "https://grok.com/changelog", "comprobado": "2026-12-23" },
+    "mistral": { "modelo": null, "mismos": [], "nota": "Mistral explica qué se puede hacer gratis, pero no con qué modelo.", "fuente": "https://help.mistral.ai/en/articles/316384-what-are-the-features-and-limitations-of-le-chat-free", "comprobado": "2026-12-23" }
+  },
+  "imagenes": {
+    "chatgpt": { "modelo": "ChatGPT Images 2.6", "mismos": ["ChatGPT Images 2.6", "GPT-Image-2.6"], "nota": "Crear imágenes entra en el plan gratis, con un límite. Que piense la imagen antes de dibujarla es de pago.", "fuente": "https://help.openai.com/en/articles/11084440-images-in-chatgpt", "comprobado": "2026-12-23" },
+    "gemini": { "modelo": "Nano Banana 3", "mismos": ["Nano Banana 3", "Gemini Nano Banana 3"], "nota": "Crear imágenes con este modelo entra en el uso gratis, con un límite.", "fuente": "https://support.google.com/gemini/answer/16275805?hl=en", "comprobado": "2026-12-23" },
+    "grok": { "modelo": null, "mismos": [], "nota": "Grok crea imágenes con Imagine, pero no cuenta qué versión toca en la cuenta gratis.", "fuente": "https://grok.com/changelog", "comprobado": "2026-12-23" },
+    "qwen": { "modelo": null, "mismos": [], "nota": "No hemos encontrado una página oficial que diga qué modelo de imágenes lleva su app.", "fuente": "https://github.com/QwenLM/Qwen-Image", "comprobado": "2026-12-23" }
+  }
+}

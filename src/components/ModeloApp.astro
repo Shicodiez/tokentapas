@@ -1,0 +1,56 @@
+---
+// «¿Y en la app gratis?» (fallo 5, 23 dic 2026): IA por IA, el modelo que puntúa en el ranking y el que te toca de entrada
+// en su app gratis. El del ranking sale de los datos del día; el de la app, de data/modelos-app.json (comprobado a mano por Claude).
+// Prueba en 3 tareas; para sumar otra basta con añadirla en `tareas` de ese archivo.
+import datos from '../../data/modelos-app.json';
+import { compararConApp } from '../lib/modelos-app.mjs';
+import { iaPorSlug, fecha, hablaDeLugar, PRECIO, type FilaResultado } from '../lib/data';
+interface Props { tarea: string; filas: FilaResultado[] }
+const { tarea, filas } = Astro.props;
+const lista = compararConApp(datos, tarea, filas.filter((f) => iaPorSlug(f.slug)));
+for (const x of lista ?? []) {
+  if (x.app && (PRECIO.test(x.app.nota) || hablaDeLugar(x.app.nota))) throw new Error(`data/modelos-app.json (${x.slug}): «${x.app.nota}» habla de precios, de un plan de pago con nombre o de un lugar.`);
+}
+const revisado = lista?.map((x) => x.app?.comprobado).filter(Boolean).sort()[0]; // la fecha más antigua de las que salen
+---
+{lista && lista.length > 0 && (
+  <div class="raciones">
+    <article class="racion ancha" data-idioma="completa" data-modelos-app={lista.length}>
+      <span class="rotulo">Antes de elegir</span>
+      <h2>¿Y qué modelo te toca en la app gratis?</h2>
+      <p>El ranking mide el mejor modelo de cada IA. La app gratis puede llevar otro, así que quizá no responda tan bien como dice la pizarra.</p>
+      <div class="ma-rejilla">
+        {lista.map((x) => (
+          <div class={`ma-ia ma-${x.estado}`}>
+            <h3 translate="no">{iaPorSlug(x.slug)!.nombre}</h3>
+            {x.estado === 'igual' && <p class="ma-estado">El mismo modelo</p>}
+            {x.estado === 'otro' && <p class="ma-estado">Otro modelo</p>}
+            {x.estado === 'confirmar' && <p class="ma-estado">Por confirmar</p>}
+            <dl>
+              <div><dt>En el ranking</dt><dd translate="no" lang="en">{x.ranking}</dd></div>
+              {x.app?.modelo && <div><dt>De entrada, en la app gratis</dt><dd translate="no" lang="en">{x.app.modelo}</dd></div>}
+            </dl>
+            {x.app && <p>{x.app.nota}</p>}
+            {x.app && <p class="fuente"><a href={x.app.fuente} rel="noopener nofollow" target="_blank">Dónde lo hemos mirado</a></p>}
+          </div>
+        ))}
+      </div>
+      <p class="fuente">«Por confirmar» quiere decir que la compañía no lo deja claro, y no nos lo inventamos. Aunque el modelo sea el mismo, el ranking suele ponerlo a pensar más que la app.</p>
+      {revisado && <p class="fuente">Modelos de las apps revisados el {fecha(revisado)}.</p>}
+    </article>
+  </div>
+)}
+<style>
+  .ma-rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:18px 0 6px}
+  .ma-ia{min-width:0;padding:16px 18px 12px;border:1px solid var(--linea);border-radius:14px;background:var(--pizarra)}
+  .ma-ia h3{margin:0 0 4px}
+  .ma-estado{display:inline-block;margin:0 0 10px;padding:2px 10px;border:1px solid currentColor;border-radius:99px;font-size:1rem;font-weight:700;color:var(--gris)}
+  .ma-otro .ma-estado{color:var(--ambar)}
+  .ma-igual .ma-estado{color:var(--oliva-claro)}
+  .ma-ia dl{margin:0 0 10px}
+  .ma-ia dl div{margin-bottom:6px}
+  .ma-ia dt{color:var(--gris);font-size:1rem}
+  .ma-ia dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+  .ma-ia p{margin:0 0 8px}
+  .ma-ia p.ma-estado{margin-bottom:10px}
+</style>

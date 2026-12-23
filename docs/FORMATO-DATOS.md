@@ -577,3 +577,12 @@ Solo lo toca Claude, dato a dato desde la ayuda oficial de cada IA. Lo enseña l
 - Si la ayuda oficial no da cifras, se dice tal cual («no publica cuántos mensajes…») o «por confirmar». Nunca cifras sacadas de prensa o blogs.
 - El Vigilante (`agentes/vigilante/lib/plan-gratis.mjs`) avisa si falta una IA, si un texto habla de precios o si un dato lleva más de 35 días sin comprobar. Al volver a comprobarlo, Claude cambia `comprobado`.
 - Prueba: `node agentes/pruebas/sin-pago-transicion.mjs`.
+
+## Modelo de la app gratis (`data/modelos-app.json`, 23 dic 2026)
+Solo lo toca Claude, desde la ayuda o la web oficial de cada compañía. Lo enseña cada tarea de la lista `tareas` (`src/components/ModeloApp.astro`).
+- `tareas`: qué tareas llevan el recuadro y con qué grupo se comparan (`chat` o `imagenes`). Para sumar una tarea, basta una línea.
+- `modelo`: el que toca de entrada en la app gratis; `null` si la compañía no lo dice claro (sale «Por confirmar»).
+- `mismos`: cómo se llama ese modelo en LMArena, sin lo que va entre paréntesis. Con eso el código decide cada día «El mismo modelo» u «Otro modelo».
+- `nota`: una o dos frases sencillas que no dependan del ranking del día. Ni precios, ni nombres de planes de pago, ni lugares. Al cambiarla hay que traducirla (`docs/IDIOMAS.md`).
+- `fuente` y `comprobado`: página oficial y día en que se miró. El Vigilante avisa a los 35 días o si entra en el ranking una IA sin mirar.
+- Prueba: `node agentes/pruebas/modelos-app.mjs`.

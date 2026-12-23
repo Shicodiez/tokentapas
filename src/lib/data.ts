@@ -353,7 +353,7 @@ export const masUsadas: { cita: string; dias: number; modelos: { nombre: string;
 // Red de seguridad: si un texto trae cifras de dinero, precios, ofertas o nombres de planes de pago, la compilación falla.
 import planGratisData from '../../data/plan-gratis.json';
 export type PlanGratis = { gratis: boolean; tiene_pago: boolean | null; limites: string[]; fuente: string; fuente_nombre: string; comprobado: string };
-const PRECIO = /[€$£¥₹]|\b(USD|EUR|d[oó]lar(es)?|euros?|precios?|cuesta|cuestan|coste|tarifa|oferta|descuento|rebaja|prueba gratis)\b|\b(plus|pro|max|premium|ultra|supergrok|business|enterprise|go)\b/i;
+export const PRECIO = /[€$£¥₹]|\b(USD|EUR|d[oó]lar(es)?|euros?|precios?|cuesta|cuestan|coste|tarifa|oferta|descuento|rebaja|prueba gratis)\b|\b(plus|pro|max|premium|ultra|supergrok|business|enterprise|go)\b/i;
 export function planGratisDe(slug: string): PlanGratis | null {
   const p = (planGratisData as any).ias?.[slug] as PlanGratis | undefined;
   if (!p || !Array.isArray(p.limites) || !p.fuente || !p.comprobado) return null;

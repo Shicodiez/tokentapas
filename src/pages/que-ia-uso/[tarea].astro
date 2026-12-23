@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import GraficoNotas from '../../components/GraficoNotas.astro';
 import EvolucionPuestos from '../../components/EvolucionPuestos.astro';
+import ModeloApp from '../../components/ModeloApp.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
@@ -88,6 +89,8 @@ const datosGoogle = r && r.ranking.length ? [
     </div>
 
     {r && <Movimientos tarea={t.slug} fecha={r.fecha} ranking={r.ranking} />}
+
+    {r && <ModeloApp tarea={t.slug} filas={ordenarFilas(r.ranking)} />}
 
     {consejo && (
       <div class="raciones">

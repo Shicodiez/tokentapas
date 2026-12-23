@@ -21,6 +21,7 @@ import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
 import { avisosPlanGratis } from './lib/plan-gratis.mjs';
+import { avisosModelosApp } from './lib/modelos-app.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
 import { contarCalidadSemana } from '../comun/calidad-archivo.mjs';
 
@@ -363,6 +364,12 @@ async function main() {
   for (const a of avisosPlanGratis(await leerJson(path.join(RAIZ, 'data', 'plan-gratis.json'), null), hoy)) {
     avisos.push(aviso(a.nivel, a.texto, a.agente, a.tipo));
   }
+
+  // Qué modelo toca en la app gratis de cada IA (fallo 5, 23 dic 2026): que no falte ninguna del ranking y que no se quede viejo.
+  const modelosApp = await leerJson(path.join(RAIZ, 'data', 'modelos-app.json'), null);
+  const rankingsApp = {};
+  for (const t of Object.keys(modelosApp?.tareas ?? {})) rankingsApp[t] = (await leerJson(path.join(RAIZ, 'data', 'resultados', `${t}.json`), null))?.ranking ?? [];
+  for (const a of avisosModelosApp(modelosApp, rankingsApp, hoy)) avisos.push(aviso(a.nivel, a.texto, a.agente, a.tipo));
 
   // Fallos ya reparados que no deben volver (23 dic 2026)
   for (const texto of avisosSerieOpenrouter(await leerJson(path.join(RAIZ, RUTA_SERIE), null), hoy)) {

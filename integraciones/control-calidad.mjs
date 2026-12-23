@@ -14,6 +14,7 @@ const HUBS = ['/que-ia-uso/', '/ias/', '/novedades/', '/trucos/', '/escuela/', '
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const PRESUPUESTO_CSS = 60 * 1024; // CSS comprimido en la primera visita
 const LETRA_MINIMA = 0.85; // rem
+const TAREAS_CON_APP = Object.keys(JSON.parse(fs.readFileSync(new URL('../data/modelos-app.json', import.meta.url), 'utf8')).tareas);
 const SCRIPTS_PERMITIDOS = ['static.cloudflareinsights.com'];
 
 function* htmls(dir, raiz = dir) {
@@ -80,6 +81,8 @@ export function revisar(raiz, { hoy } = {}) {
     if (/^\/ia\/[^/]+\/$/.test(p.ruta) && !ld.some((o) => o.about)) mal(p.ruta, 'la ficha no dice de qué IA habla (about)');
     // Imagen propia de cada tarea (23 dic 2026): si hay resultados, va el gráfico «Así de cerca están»
     if (/<html lang="es"/.test(p.html) && /^\/que-ia-uso\/[^/]+\/$/.test(p.ruta) && (p.html.match(/class="carta res-lista"[\s\S]*?<\/ol>/)?.[0].match(/<li/g) ?? []).length >= 2 && !p.html.includes('class="grafico-notas"')) mal(p.ruta, 'falta el gráfico «Así de cerca están»');
+    // Modelo del ranking y modelo de la app gratis (fallo 5, 23 dic 2026): en las tareas de data/modelos-app.json, siempre
+    if (/<html lang="es"/.test(p.html) && TAREAS_CON_APP.some((t) => p.ruta === `/que-ia-uso/${t}/`) && /class="carta res-lista"/.test(p.html) && !p.html.includes('data-modelos-app=')) mal(p.ruta, 'falta «¿Y qué modelo te toca en la app gratis?»');
     // Un solo ranking por tarea (23 dic 2026): la etiqueta «ranking «…»» solo sale en la pizarra si se mezclan varios
     if (/class="[^"]*\bres-cat\b/.test(p.html)) mal(p.ruta, 'la pizarra mezcla puestos de rankings distintos (cada tarea, una sola clave en agentes/tareas.json)');
     if (HUBS.includes(base) && !/<h2[\s>]/.test(p.html)) mal(p.ruta, 'índice sin ningún H2');
