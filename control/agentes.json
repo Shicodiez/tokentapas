@@ -54,21 +54,11 @@
     "id": "verificador",
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
-    "estado": "ok",
-    "ultima": "2026-12-23T06:16",
-    "proxima": "2026-12-23T06:25",
-    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+    "estado": "fallo",
+    "ultima": "2026-12-23T07:16",
+    "proxima": "2026-12-24T06:25",
+    "resumen": "La web no compila con los datos nuevos: no se ha guardado nada. áginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Nederlands: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Polski: 122 de 124 páginas; faltan 4 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Română: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Svenska: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:45\u001b[22m \u001b[34m[build]\u001b[39m Waiting for integration \u001b[1m\"og-paginas\"\u001b[22m, hook \u001b[1m\"astro:build:done\"\u001b[22m...",
     "avisos": [
-      {
-        "fecha": "2026-12-03T13:11",
-        "nivel": "info",
-        "texto": "models-gratis: «GPT-5.6 Luna» no existe en LMArena; no se usará en las notas.",
-        "slug": "chatgpt",
-        "tipo": "modelo",
-        "confirmado": false,
-        "fuente": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
-        "cita": null
-      },
       {
         "fecha": "2026-12-03T13:11",
         "nivel": "info",
@@ -440,7 +430,7 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-23T06:12",
+        "fecha": "2026-12-23T07:11",
         "nivel": "info",
         "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "grok",
@@ -450,13 +440,23 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-23T06:12",
+        "fecha": "2026-12-23T07:11",
         "nivel": "info",
         "texto": "LMArena cambió 3 de 4764 filas mientras se comprobaba; se publica la descarga nueva.",
         "slug": null,
         "tipo": "fuente",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T07:16",
+        "nivel": "ojo",
+        "texto": "La web no compila con los datos nuevos: no se ha guardado nada. áginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Nederlands: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Polski: 122 de 124 páginas; faltan 4 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Română: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Svenska: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:45\u001b[22m \u001b[34m[build]\u001b[39m Waiting for integration \u001b[1m\"og-paginas\"\u001b[22m, hook \u001b[1m\"astro:build:done\"\u001b[22m...",
+        "slug": null,
+        "tipo": "build",
+        "confirmado": false,
+        "fuente": null,
         "cita": null
       }
     ]
