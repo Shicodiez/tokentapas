@@ -1,99 +1,99 @@
 {
-  "fecha": "2026-12-22",
-  "fecha_datos": "2026-12-21",
+  "fecha": "2026-12-23",
+  "fecha_datos": "2026-12-22",
   "fuente_ranking": "lmarena",
-  "tarea": "mates-y-deberes",
-  "titulo": "Estudiar y hacer deberes de mates",
-  "descripcion": "Problemas de matemáticas explicados paso a paso.",
+  "tarea": "ciencia-e-historia",
+  "titulo": "Ciencia, historia y explicaciones",
+  "descripcion": "Entender un tema de ciencias o de historia con palabras claras.",
   "ranking": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
       "posicion": 1,
-      "nota": 1586.19
+      "nota": 1575.19
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 4 Argon (High)",
+      "modelo": "Gemini 4 Carbon (High)",
       "posicion": 2,
-      "nota": 1539.72
+      "nota": 1570.43
     },
     {
       "slug": "claude",
       "nombre": "Claude",
-      "modelo": "Claude Opus 5 (High)",
-      "posicion": 5,
-      "nota": 1532.53
+      "modelo": "Claude Opus 5.5 (High)",
+      "posicion": 4,
+      "nota": 1562.38
     }
   ],
   "mas_usadas": {
     "fuente": "OpenRouter",
     "url": "https://openrouter.ai/rankings",
     "licencia": "CC BY 4.0",
-    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-22T14:38:35.706Z. Licensed under CC BY 4.0.",
-    "fecha": "2026-12-21",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-23T05:12:08.574Z. Licensed under CC BY 4.0.",
+    "fecha": "2026-12-22",
     "modelos": [
       {
         "posicion": 1,
         "modelo": "deepseek/deepseek-v4.1-flash-20261214",
         "proveedor": "deepseek",
-        "tokens": 12576596942990
+        "tokens": 20656091423253
       },
       {
         "posicion": 2,
         "modelo": "deepseek/deepseek-v4.1-flash-20261017",
         "proveedor": "deepseek",
-        "tokens": 5617075704730
+        "tokens": 4757010375109
       },
       {
         "posicion": 3,
         "modelo": "deepseek/deepseek-v4.1-flash-20260910",
         "proveedor": "deepseek",
-        "tokens": 1726850940008
+        "tokens": 1746570884734
       },
       {
         "posicion": 4,
         "modelo": "openai/gpt-6-luna-20260922",
         "proveedor": "openai",
-        "tokens": 1159098294692
+        "tokens": 1311699552509
       },
       {
         "posicion": 5,
-        "modelo": "anthropic/claude-opus-5.5-20260921",
-        "proveedor": "anthropic",
-        "tokens": 1038603792165
+        "modelo": "z-ai/glm-5.3-flash-20260826",
+        "proveedor": "z-ai",
+        "tokens": 1133445481236
       },
       {
         "posicion": 6,
-        "modelo": "tencent/hy4-flash-20261116",
-        "proveedor": "tencent",
-        "tokens": 1008009790808
+        "modelo": "anthropic/claude-opus-5.5-20260921",
+        "proveedor": "anthropic",
+        "tokens": 1043963399830
       },
       {
         "posicion": 7,
-        "modelo": "z-ai/glm-5.3-flash-20260826",
-        "proveedor": "z-ai",
-        "tokens": 1001076518988
+        "modelo": "tencent/hy4-flash-20261116",
+        "proveedor": "tencent",
+        "tokens": 1020153041213
       },
       {
         "posicion": 8,
         "modelo": "meta/muse-ember-1.1-20261208",
         "proveedor": "meta",
-        "tokens": 924400351228
+        "tokens": 971988084945
       },
       {
         "posicion": 9,
         "modelo": "upstage/solar-mini-4-5-20261125",
         "proveedor": "upstage",
-        "tokens": 743301667596
+        "tokens": 716217188123
       },
       {
         "posicion": 10,
-        "modelo": "nvidia/nemotron-3.5-super-vl-20261015:free",
-        "proveedor": "nvidia",
-        "tokens": 657664944504
+        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
+        "proveedor": "moonshotai",
+        "tokens": 701699412505
       }
     ]
   },
@@ -102,7 +102,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-21",
+      "fecha_datos": "2026-12-22",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     },
     {
@@ -113,5 +113,5 @@
       "atribucion": "Epoch AI (epoch.ai/data), CC BY 4.0"
     }
   ],
-  "actualizado": "2026-12-22T14:38:36.693Z"
+  "actualizado": "2026-12-23T05:12:09.180Z"
 }
