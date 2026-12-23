@@ -348,7 +348,12 @@ async function main() {
   let seo = null;
   if (!SIN_RED) {
     try {
-      seo = await revisarSeo({ base: SITIO });
+      seo = await revisarSeo({
+        base: SITIO,
+        dist: path.join(RAIZ, 'dist'),
+        tokenGoogle: tokenSC,
+        sitioGoogle: SITIO_SC,
+      });
     } catch (error) {
       seo = {
         ok: false,
@@ -386,6 +391,7 @@ async function main() {
           enlaces_rotos: (seo.enlaces?.rotos ?? []).length,
           sitemap: seo.sitemap ? { urls: seo.sitemap.urls, rotas: (seo.sitemap.rotas ?? []).length } : null,
           robots_ok: seo.robots?.ok ?? null,
+          google: seo.google ?? null,
         }
       : null,
     tendencias: temas,
@@ -446,6 +452,8 @@ async function main() {
           enlaces: seo.enlaces,
           sitemap: seo.sitemap,
           robots: seo.robots,
+          puerta: seo.puerta ?? null,
+          google: seo.google ?? null,
         }
       : null,
     search_console: searchConsolePublico,

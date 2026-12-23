@@ -16,7 +16,7 @@ concurrency:
 jobs:
   analizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
@@ -27,6 +27,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      # La revisión SEO se hace sobre la web compilada: Cloudflare no deja pasar robots a la
+      # publicada. Si no compila, el Analista sigue y lo dice en su informe.
+      - name: Compilar la web para revisarla
+        continue-on-error: true
+        timeout-minutes: 15
+        run: npm ci --no-audit --no-fund && npm run build
 
       # Federación de identidades con GitHub: sin claves JSON guardadas.
       # Si Google no da permiso, el paso falla pero el Analista sigue sin datos de Google.
