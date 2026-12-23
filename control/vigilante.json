@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-23T06:59",
+  "actualizado": "2026-12-23T10:08",
   "fecha": "2026-12-23",
   "estado": "fallo",
-  "resumen": "Hay 1 aviso urgente. Hay que mirarlo. Sin resolver de otros días: 1.",
+  "resumen": "Hay 1 aviso urgente. Hay que mirarlo.",
   "avisos": [
     {
       "nivel": "urgente",
@@ -17,19 +17,11 @@
       "tipo": "calidad"
     },
     {
-      "nivel": "info",
-      "texto": "Se han publicado 3 novedades hoy.",
-      "agente": "publicador",
-      "tipo": "novedad"
-    },
-    {
-      "nivel": "info",
-      "texto": "Truco del día publicado: «Pide a Copilot que te ayude con tareas complejas en Home».",
-      "agente": "redactor",
-      "tipo": "truco"
+      "nivel": "ojo",
+      "texto": "El último vídeo del camarero no ha salido (No ha salido un guion bueno. Error: Gemini no contesta bien. gemini-3.8-flash: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error,…",
+      "agente": "videos",
+      "tipo": "fallo"
     }
   ],
-  "siguen_sin_resolver": [
-    "Quedan textos sin traducir: Italiano 1, Polski 1."
-  ]
+  "siguen_sin_resolver": []
 }
