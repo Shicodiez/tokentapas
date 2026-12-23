@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-22T05:17:48.070Z",
-  "fecha_dia": "2026-12-22",
+  "fecha": "2026-12-23T05:22:04.011Z",
+  "fecha_dia": "2026-12-23",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,7 +11,7 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 2,
+      "items": 3,
       "motivo": null
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "4 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -56,8 +56,8 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 1,
+      "motivo": null
     },
     {
       "ia": "gemini",
@@ -65,8 +65,8 @@
       "tipo": "rss",
       "url": "https://blog.google/rss/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 1,
+      "motivo": null
     },
     {
       "ia": "gemini",
@@ -178,61 +178,78 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 2,
+  "candidatos": 4,
   "borradores": [
     {
-      "archivo": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.md",
-      "archivo_citas": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.json",
-      "titulo": "GPT-6.2 Cyber, la IA de OpenAI para buscar fallos de seguridad",
+      "archivo": "2026-12-23-openai-explica-como-decide-cuando-parar-un-entrenamiento-de.md",
+      "archivo_citas": "2026-12-23-openai-explica-como-decide-cuando-parar-un-entrenamiento-de.json",
+      "titulo": "OpenAI explica cómo decide cuándo parar un entrenamiento de IA",
       "ia": "chatgpt",
       "nombre": "ChatGPT",
-      "tipo": "modelo-nuevo",
+      "tipo": "funcion-nueva",
       "fuentes": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber"
+        "https://openai.com/index/openai-safety-cases-update"
       ],
       "citas": 2,
       "cifras_en_citas": true,
       "ayuda_google": null
     },
     {
-      "archivo": "2026-12-22-openai-lanza-voyager-un-programa-para-empresas-e.md",
-      "archivo_citas": "2026-12-22-openai-lanza-voyager-un-programa-para-empresas-e.json",
-      "titulo": "OpenAI lanza Voyager, un programa para empresas e investigadores",
-      "ia": "chatgpt",
-      "nombre": "ChatGPT",
+      "archivo": "2026-12-23-gemini-estrena-un-vigilante-de-seguridad-para-sus-agentes.md",
+      "archivo_citas": "2026-12-23-gemini-estrena-un-vigilante-de-seguridad-para-sus-agentes.json",
+      "titulo": "Gemini estrena un vigilante de seguridad para sus agentes",
+      "ia": "gemini",
+      "nombre": "Gemini",
       "tipo": "funcion-nueva",
       "fuentes": [
-        "https://openai.com/index/voyager"
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
       ],
       "citas": 2,
+      "cifras_en_citas": true,
+      "ayuda_google": null
+    },
+    {
+      "archivo": "2026-12-23-gemini-se-rehace-por-dentro-asi-lo-cuenta-google.md",
+      "archivo_citas": "2026-12-23-gemini-se-rehace-por-dentro-asi-lo-cuenta-google.json",
+      "titulo": "Gemini se rehace por dentro: así lo cuenta Google",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "funcion-nueva",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+      ],
+      "citas": 4,
       "cifras_en_citas": true,
       "ayuda_google": null
     }
   ],
   "actualizaciones": [],
-  "descartados": [],
+  "descartados": [
+    {
+      "ia": "chatgpt",
+      "titulo": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "origen": "rss",
+      "tipo": "modelo-nuevo",
+      "motivo": "repetida: ya hay otra novedad de «gpt 6» en los últimos 7 días o en esta misma pasada"
+    }
+  ],
   "trucos": {
     "publicados": [
       {
-        "fecha": "2026-12-22",
-        "titulo": "Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard",
-        "texto": "gpt-oss-safeguard son modelos de razonamiento de pesos abiertos que etiquetan contenido siguiendo una política que les des. Úsalos para clasificar textos según tus normas.",
+        "fecha": "2026-12-23",
+        "titulo": "Pide a Copilot que te ayude con tareas complejas en Home",
+        "texto": "Copilot reúne en un solo sitio el chat, el trabajo en equipo, el código y los agentes. Desde Home puedes pedir una respuesta rápida o encargar tareas complejas de varios pasos.",
         "categoria": "Otro",
-        "dificultad": "Avanzado",
-        "ia": "chatgpt",
-        "nombre": "ChatGPT",
-        "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
-        "cita": "trained to reason from a provided policy in order to label content under that policy",
+        "dificultad": "Fácil",
+        "ia": "copilot",
+        "nombre": "Copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "cita": "Home gives you one place to start, whether you need a quick answer or want to assign and complete complex, multi-step tasks.",
         "archivo": "data/trucos.json",
         "indexar": true
       }
     ],
     "descartados": [
-      {
-        "ia": "claude",
-        "url": "https://github.com/anthropics/claude-cookbooks",
-        "motivo": "ya se había usado antes"
-      },
       {
         "ia": "gemini",
         "url": "https://support.google.com/gemini/answer/16972047?hl=en",
@@ -272,65 +289,7 @@
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "La página es un artículo de opinión sobre seguridad de la IA y propone medidas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot.",
-        "inyeccion": false
-      },
-      {
-        "ia": "copilot",
-        "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
-        "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "no ha pasado la comprobación: faltan palabras: el truco tiene 175 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar.",
-        "inyeccion": false
-      },
-      {
-        "ia": "grok",
-        "url": "https://github.com/xai-org/xai-cookbook",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "deepseek",
-        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "mistral",
-        "url": "https://github.com/mistralai/cookbook",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "qwen",
-        "url": "https://github.com/QwenLM/Qwen-Agent",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/gspo/",
-        "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay…",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/qwen-mt/",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://github.com/openai/openai-cookbook",
-        "titulo": "README oficial de openai/openai-cookbook",
-        "motivo": "no ha pasado la comprobación: necesitas[1] no puede llevar HTML ni markdown; necesitas[1] no puede llevar HTML ni markdown",
-        "inyeccion": false
-      },
-      {
-        "ia": "chatgpt",
-        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par…",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
         "inyeccion": false
       }
     ],
@@ -341,13 +300,8 @@
       "ejemplos_hn": [
         {
           "ia": "chatgpt",
-          "titulo": "ChatGPT: Chat, Work and Codex now share usage limits",
-          "puntos": 161
-        },
-        {
-          "ia": "chatgpt",
           "titulo": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
-          "puntos": 89
+          "puntos": 91
         },
         {
           "ia": "chatgpt",
@@ -357,12 +311,17 @@
         {
           "ia": "claude",
           "titulo": "Anthropic to block Claude from being used to pretrain new AI models",
-          "puntos": 564
+          "puntos": 568
+        },
+        {
+          "ia": "claude",
+          "titulo": "Ask HN: Are you going to stop using Claude at work?",
+          "puntos": 495
         },
         {
           "ia": "gemini",
           "titulo": "I got a live feed of everyone's Gemini chat titles",
-          "puntos": 847
+          "puntos": 850
         },
         {
           "ia": "gemini",
@@ -377,7 +336,7 @@
         {
           "ia": "deepseek",
           "titulo": "DeepSeek prices may be causing Anthropic to influence government regulations",
-          "puntos": 278
+          "puntos": 1197
         }
       ]
     },
@@ -386,46 +345,62 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propone medidas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot..",
-      "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 175 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
-      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay….",
-      "Truco descartado (ChatGPT): no ha pasado la comprobación: necesitas[1] no puede llevar HTML ni markdown; necesitas[1] no puede llevar HTML ni markdown.",
-      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
-      "Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard»."
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+      "Truco publicado: «Pide a Copilot que te ayude con tareas complejas en Home»."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
-    "seleccionado": null,
-    "propuesta": null,
-    "descartados": [],
-    "avisos": [
-      "No se publica nada: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer)."
+    "seleccionado": {
+      "act": "Senior Frontend Developer",
+      "fecha": "2026-12-23"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
+      "titulo": "Programador frontend senior para tu proyecto",
+      "para_que": "Sirve para que una IA escriba el código de tu proyecto frontend con las herramientas que le indiques.",
+      "act": "Senior Frontend Developer"
+    },
+    "descartados": [
+      {
+        "act": "Web Browser",
+        "motivo": "no ha pasado la comprobación: falta la frase de cómo se usa"
+      }
     ],
-    "estado": "fallo"
+    "avisos": [
+      "Propuesta de truco de la gente: «Programador frontend senior para tu proyecto»."
+    ],
+    "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50952125",
-      "titulo": "Show HN: Which way should your coffee lid hole point?"
+      "hilo_hn": "50893397",
+      "titulo": "Show HN: Grad – open-source post-training stack for developers"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50952125"
+      "titulo": "Grad: entrena modelos pequeños con tus propios registros de producción",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50893397"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?»."
+      "Propuesta de montaje: «Grad: entrena modelos pequeños con tus propios registros de producción»."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": null,
-    "propuesta": null,
+    "seleccionado": {
+      "repo": "https://github.com/rahilp/second-brain-cloudflare",
+      "nombre": "second-brain-cloudflare"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
+      "nombre": "Second Brain",
+      "repo": "https://github.com/rahilp/second-brain-cloudflare"
+    },
     "descartados": [],
     "avisos": [
-      "No hay ningún complemento que encaje y no se haya usado."
+      "Propuesta de complemento: «Second Brain»."
     ],
     "estado": "ok"
   },
@@ -454,22 +429,18 @@
     "avisos": []
   },
   "avisos": [
-    "No se publica nada: la licencia no se ha podido leer (robots.txt respondió 403: no se permite leer).",
-    "Propuesta de montaje: «Simulador interactivo: ¿hacia dónde debe apuntar el agujero de tu tapa de café?».",
-    "No hay ningún complemento que encaje y no se haya usado.",
-    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propone medidas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot..",
-    "Truco descartado (Copilot): no ha pasado la comprobación: faltan palabras: el truco tiene 175 y hacen falta al menos 180 (objetivo 220-350). Amplía con lo que diga la página oficial en pasos, «para qué te sirve», «necesitas» y avisos, sin inventar..",
-    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento que un usuario pueda aplicar con Qwen desde la app o la web. No hay….",
-    "Truco descartado (ChatGPT): no ha pasado la comprobación: necesitas[1] no puede llevar HTML ni markdown; necesitas[1] no puede llevar HTML ni markdown.",
-    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni pasos que un usuario pueda seguir par….",
-    "Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard»."
+    "Propuesta de truco de la gente: «Programador frontend senior para tu proyecto».",
+    "Propuesta de montaje: «Grad: entrena modelos pequeños con tus propios registros de producción».",
+    "Propuesta de complemento: «Second Brain».",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+    "Truco publicado: «Pide a Copilot que te ayude con tareas complejas en Home»."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-22"
+    "fecha": "2026-12-23"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard».",
-  "duracion_seg": 218,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Pide a Copilot que te ayude con tareas complejas en Home».",
+  "duracion_seg": 303,
   "estado": "ok"
 }

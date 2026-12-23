@@ -475,30 +475,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-22T06:21",
-    "proxima": "2026-12-22T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 2 borradores. Truco publicado: «Pide a ChatGPT que etiquete contenido según una política con gpt-oss-safeguard».",
+    "ultima": "2026-12-23T06:27",
+    "proxima": "2026-12-23T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 3 borradores. Truco publicado: «Pide a Copilot que te ayude con tareas complejas en Home».",
     "avisos": [
-      {
-        "fecha": "2026-12-14T06:12",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es una actualización de la tarjeta de sistema del modelo: describe de dónde salen los datos de entrenamiento y remite a documentos anteriores, pero no explica ninguna función, botón ni flujo que el lector pueda usar para sacar pa….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-15T06:13",
-        "nivel": "info",
-        "texto": "Truco publicado: «Convierte un artículo o un PDF en un pódcast de dos presentadores» (Grok, Otro, Avanzado).",
-        "slug": "grok",
-        "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://github.com/xai-org/xai-cookbook",
-        "cita": "Turn an article or a PDF into a two-host podcast episode, and watch it being written and recorded live in a small web app."
-      },
       {
         "fecha": "2026-12-16T06:15",
         "nivel": "info",
@@ -778,6 +758,26 @@
         "confirmado": false,
         "fuente": "https://api.github.com/repos/f/awesome-chatgpt-prompts/readme",
         "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:22",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:22",
+        "nivel": "info",
+        "texto": "Truco publicado: «Pide a Copilot que te ayude con tareas complejas en Home» (Copilot, Otro, Fácil).",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": true,
+        "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "cita": "Home gives you one place to start, whether you need a quick answer or want to assign and complete complex, multi-step tasks."
       }
     ]
   },
