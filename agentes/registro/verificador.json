@@ -1,17 +1,16 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-23T12:14:31.499Z",
+  "fecha": "2026-12-23T13:56:56.510Z",
   "fecha_dia": "2026-12-23",
   "modo": "programado (tras el Explorador)",
   "estado": "ok",
-  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+  "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
-      "estado": "ok",
-      "publicado": true,
-      "categorias": 30,
-      "fecha_datos": "2026-12-22"
+      "estado": "fallo",
+      "publicado": false,
+      "motivo": "las cifras de LMArena no coinciden (15 graves y 0 leves de 2854 filas)"
     },
     "epoch": {
       "estado": "ok",
@@ -123,9 +122,9 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-23T13:10",
-      "nivel": "info",
-      "texto": "LMArena cambió 3 de 4764 filas mientras se comprobaba; se publica la descarga nueva.",
+      "fecha": "2026-12-23T14:53",
+      "nivel": "ojo",
+      "texto": "LMArena no se publica: las cifras de LMArena no coinciden (15 graves y 0 leves de 2854 filas) (text:overall: «Qwen3.8-27B» cambia mucho (84/1441.33 → 89/1437.99); ha desaparecido la categoría text:spanish; ha desaparecido la categoría text:instruction_following; ha desaparecido la categoría text:expert; ha desaparecido la categoría text:industry_software_and_it_services; ha desaparecido la categoría text:english; ha desaparecido la categoría text:french; ha desaparecido la categoría text:german; ha desaparecido la categoría text:chinese; ha desaparecido la categoría text:japanese; ha desaparecido la categoría image_to_video:overall; ha desaparecido la categoría video_edit:overall; ha desaparecido la categoría search_factuality:overall)",
       "slug": null,
       "tipo": "fuente",
       "confirmado": false,
@@ -133,7 +132,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-23T13:10",
+      "fecha": "2026-12-23T14:53",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -143,5 +142,5 @@
       "cita": null
     }
   ],
-  "duracion_seg": 226
+  "duracion_seg": 219
 }
