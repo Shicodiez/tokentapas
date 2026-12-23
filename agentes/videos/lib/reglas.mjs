@@ -3,6 +3,7 @@ import { motivosDePago } from '../../comun/sin-pago.mjs';
 import { paisMencionado } from '../../comun/paises.mjs';
 import { muletillasEn } from '../../comun/estilo.mjs';
 import { motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
+import { conPrefijo } from '../../comun/marcas-redes.mjs';
 
 export const ICONOS = ['arroba', 'pregunta', 'aviso', 'mas', 'almohadilla', 'microfono', 'lupa', 'foto', 'libro', 'reloj', 'sobre', 'bombilla', 'tijeras', 'bocadillo', 'altavoz', 'grafico', 'carpeta', 'lapiz', 'ojo', 'enlace', 'robot', 'movil', 'mundo', 'papel', 'engranaje', 'bandera'];
 export const REMATES = ['jamon', 'botella', 'microfono', 'cucarachas', 'paloma', 'apagon'];
@@ -106,7 +107,7 @@ export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 // Cada red lleva debajo el enlace a la página de ESE vídeo (Sergio, 17 dic 2026: «mejor en la explicación de cada vídeo que en el perfil»).
 // En Instagram y TikTok no se puede pulsar, pero se ve y se puede copiar.
 // Donde el enlace SÍ se pulsa (YouTube, Bluesky, Threads, Pinterest) lleva «?de=<red>» para saber qué red trae gente (Sergio, 18 dic 2026).
-// En Instagram y TikTok se escribe a mano: va limpio, sin marca. La etiqueta canonical de la web hace que Google no vea páginas repetidas.
+// En Instagram y TikTok se copia o se escribe a mano: la marca va en la dirección, /ig/… y /tt/… (fallo 6, 23 dic 2026; ver comun/marcas-redes.mjs). La etiqueta canonical de la web hace que Google no vea páginas repetidas.
 export const conMarca = (url, red) => `${url}${url.includes('?') ? '&' : '?'}de=${red}`;
 export function textosRedes(g, truco, invita = 'test-1') {
   const { corto, largo, ...final } = FINALES[invita]; const pagina = final.pagina ?? truco.pagina.replace(/^\/|\/$/g, ''); const web = `tokentapas.com/${pagina}`;
@@ -116,16 +117,16 @@ export function textosRedes(g, truco, invita = 'test-1') {
   const aqui = mismo ? (final.frase ? `\n\n${final.frase}` : '') : `\n\n${largo}${largo.endsWith('test') ? '' : ','} en tokentapas.com.`;
   const p = `${g.rotulo[0]} ${g.rotulo[1]}`.toLowerCase().replace(/^([¿¡]?)(\p{L})/u, (_, s, l) => s + l.toUpperCase()).replace(/\bia\b/g, 'IA').replace(/\bpdf\b/g, 'PDF');
   const e = g.entradilla.trim().replace(/[^.!?]$/, '$&.'); const hecho = 'Vídeo hecho con ayuda de IA.';
-  const entero = `Entero, paso a paso: ${suyaCorta}`;
+  const entero = `Entero, paso a paso: ${suyaCorta}`; const enteroDe = (red) => `Entero, paso a paso: tokentapas.com${conPrefijo(ruta, red)}`;
   // Bluesky no deja pasar de 300 letras: si no cabe, se acorta la entradilla, nunca el enlace
   const sky = (x) => `${p} 🍢\n\n${x}\n\nEntero, paso a paso: ${conMarca(suyaCorta, 'bluesky')}\n\n${hecho} #IA${ias.length > 1 ? '' : etiqueta}`;
   let ex = e; while ([...sky(ex)].length > 300 && ex.length > 20) { const corte = ex.lastIndexOf(' ', ex.length - 3); ex = `${ex.slice(0, corte > 10 ? corte : ex.length - 12).replace(/[,;:.…]+$/, '')}…`; }
   return {
     bluesky: sky(ex),
     youtube: { titulo: g.titulo.trim(), descripcion: `${e}\n\nEntero, en la web: ${conMarca(suya, 'youtube')}${mismo ? `\n\n${final.frase ?? ''}`.trimEnd() : `\n\n${largo}: ${conMarca(`https://${web}/`, 'youtube')}`}\n\nMás trucos de IA: ${conMarca('https://tokentapas.com/', 'youtube')}\n\n${hecho}\n\n#IA${etiqueta}`, etiquetas: ['IA', 'inteligencia artificial', ...ias, 'trucos de IA'] },
-    instagram: `${p} 🍢\n\n${e}\n\n${entero}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    instagram: `${p} 🍢\n\n${e}\n\n${enteroDe('instagram')}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
     threads: { texto: `${p} 🍢\n\n${e}\n\nEntero, paso a paso: ${conMarca(suya, 'threads')}${mismo ? '' : `\n\n${largo}: ${conMarca(`https://${web}/`, 'threads')}`}\n\n${hecho}`, tema: 'Inteligencia artificial' },
     pinterest: { titulo: g.titulo.trim(), descripcion: `${e} ${entero}. ${hecho}`, enlace: conMarca(suya, 'pinterest') },
-    tiktok: `${p} 🍢\n\n${e}\n\n${entero}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
+    tiktok: `${p} 🍢\n\n${e}\n\n${enteroDe('tiktok')}${aqui}\n\n${hecho}\n\n#IA #InteligenciaArtificial${etiqueta}`,
   };
 }

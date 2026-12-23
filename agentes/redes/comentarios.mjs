@@ -4,6 +4,7 @@
 //   3. lee los que siguen sin contestar, les prepara una respuesta (lib/respuestas.mjs, sin IA) y los deja cifrados para La cocina.
 // No se guarda ningún nombre de usuario. El texto de un comentario solo existe dentro del sobre cifrado, en la rama «comentarios», que no tiene historial.
 //   node agentes/redes/comentarios.mjs <sobre.json>   -> escribe el sobre y, si ha cambiado, sobre=si en GITHUB_OUTPUT
+import { conPrefijo } from '../comun/marcas-redes.mjs';
 import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,7 @@ import { cerrar } from './lib/sobre.mjs';
 const REGISTRO = 'agentes/registro/comentarios.json';
 const MAX_PENDIENTES = 40, MAX_PRIVADOS = 60;   // por pasada
 export const idDe = (red, id) => hash(`${red}|${id}`, 20);
-export const mensajeGilda = (pagina) => `¡Marchando! Aquí lo tienes entero, paso a paso: https://tokentapas.com${pagina ?? '/videos/'}?de=instagram\n\nEste mensaje es automático. Si necesitas algo más, escríbelo aquí y lo leemos.`;
+export const mensajeGilda = (pagina) => `¡Marchando! Aquí lo tienes entero, paso a paso: https://tokentapas.com${conPrefijo(pagina ?? '/videos/', 'instagram')}\n\nEste mensaje es automático. Si necesitas algo más, escríbelo aquí y lo leemos.`;
 
 // Lo último que ha dicho Sergio de cada comentario
 export function decisiones(lista) {

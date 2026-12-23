@@ -5,6 +5,7 @@
 //     para que un dato raro de un agente no pare la web entera.
 //   - AVISOS: se escriben en el registro del build y en dist/calidad.json, pero no paran nada.
 // Se ejecuta la última, después de idiomas y de las imágenes para compartir.
+import { MARCAS, faltanReglas } from '../agentes/comun/marcas-redes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -138,6 +139,11 @@ export function revisar(raiz, { hoy } = {}) {
     if (ficha.html.includes('id="t-destaca"')) mal(ruta, '«Para qué destaca» va en la guía, no en la ficha');
     if (!ficha.html.includes(`href="${g.ruta}"`) || !g.html.includes(`href="${ruta}"`)) mal(ruta, `la ficha y su guía (${g.ruta}) tienen que enlazarse`);
   }
+
+  // Enlaces de Instagram y TikTok (/ig/ y /tt/): si faltan sus reglas, dejan de abrirse los de los vídeos publicados (fallo 6)
+  const saltos = path.join(raiz, '_redirects');
+  for (const r of faltanReglas(fs.existsSync(saltos) ? fs.readFileSync(saltos, 'utf8') : '')) mal('/_redirects', `falta la regla «${r}»`);
+  for (const m of Object.values(MARCAS)) if (fs.existsSync(path.join(raiz, m))) mal(`/${m}/`, 'esa dirección está reservada para los enlaces de las redes');
 
   // Mapa de la web: fechas de verdad
   const mapa = path.join(raiz, 'sitemap.xml');

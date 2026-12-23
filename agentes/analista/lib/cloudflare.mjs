@@ -1,3 +1,5 @@
+import { sinPrefijo } from '../../comun/marcas-redes.mjs';
+
 const API = 'https://api.cloudflare.com/client/v4';
 const UA = 'TokenTapas-Analista/1.0';
 
@@ -109,7 +111,7 @@ function rutaLimpia(ruta) {
   }
   s = s.split('?')[0].split('#')[0];
   if (!s.startsWith('/')) s = `/${s}`;
-  return s;
+  return sinPrefijo(s).ruta;   // /ig/trucos/x/ y /trucos/x/ son la misma página
 }
 
 function hostLimpio(host) {
@@ -117,11 +119,14 @@ function hostLimpio(host) {
   return h || 'directo';
 }
 
-// De qué red llega cada visita: por la marca «?de=<red>» del enlace (si Cloudflare la guarda) o por la web de la que viene.
-// Instagram y TikTok casi nunca dicen de dónde vienen (el enlace se escribe a mano): esas visitas cuentan como «directo».
+// De qué red llega cada visita: por la marca de la dirección (/ig/, /tt/) o por la web de la que viene.
+// La marca «?de=<red>» de las otras redes no sirve aquí: Cloudflare no guarda lo que va detrás de «?». Se deja por si un día lo hace.
+// Quien ve el vídeo y escribe solo «tokentapas.com» sigue contando como «directo»: eso no se puede saber.
 const REDES_HOST = [[/(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'], [/(^|\.)bsky\.app$/, 'bluesky'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)threads\.(net|com)$/, 'threads'], [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)pinterest\.[a-z.]+$|^pin\.it$/, 'pinterest']];
 const REDES = new Set(REDES_HOST.map(([, r]) => r));
 export function redDe(fila) {
+  const marca = sinPrefijo(String(fila?.dimensions?.requestPath ?? '').split(/[?#]/)[0]).red;
+  if (marca) return marca;
   const de = /[?&]de=([a-z]+)/.exec(String(fila?.dimensions?.requestPath ?? ''))?.[1];
   if (de && REDES.has(de)) return de;
   const h = limpiarHost(fila?.dimensions?.refererHost);

@@ -712,13 +712,13 @@ function horaDelDia(fecha){
   return isNaN(n) ? null : h.horas[((n % h.horas.length) + h.horas.length) % h.horas.length];
 }
 /* Cuánta gente llega a la web desde cada red (lo cuenta el Analista cada lunes, con las visitas de Cloudflare).
-   En Instagram y TikTok el enlace se escribe a mano y casi nunca se sabe de dónde viene: esa gente cuenta como «directo». */
+   En Instagram y TikTok el enlace lleva /ig/ o /tt/ (desde el 23 dic); quien escribe solo «tokentapas.com» cuenta como «directo». */
 function webDesdeRedes(){
   const a = datos.analista, l = a && Array.isArray(a.por_red) ? a.por_red : null;
   if (!l) return `<h3 class="redes-sub">Gente que llega a la web desde las redes</h3><p class="redes-nota">Lo cuenta el Analista el lunes que viene por primera vez.</p>`;
   const per = a.periodo ? " (del " + fmtDia(a.periodo.desde) + " al " + fmtDia(a.periodo.hasta) + ")" : "";
   return `<h3 class="redes-sub">Gente que llega a la web desde las redes${esc(per)}</h3>
-    <p class="redes-nota">Solo se sabe en YouTube, Bluesky, Threads y Pinterest, donde el enlace se pulsa. En Instagram y TikTok se escribe a mano y casi nunca se sabe.</p>
+    <p class="redes-nota">Instagram y TikTok se cuentan en los vídeos nuevos, por el enlace que llevan debajo. Quien escribe solo «tokentapas.com» no se puede saber de dónde viene.</p>
     ${l.length ? `<ul class="lista">${l.map(x => `<li><span>${esc(NOMBRE_RED[x.red] || x.red)}</span><strong class="num">${Number(x.visitas).toLocaleString("es-ES")}</strong></li>`).join("")}</ul>` : '<div class="vacio">Esa semana no llegó nadie desde las redes.</div>'}`;
 }
 function pintarRedes(){

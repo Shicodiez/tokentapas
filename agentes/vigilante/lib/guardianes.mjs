@@ -11,6 +11,7 @@ export const GUARDIANES = [
   { fichero: 'serie-openrouter.mjs', fallo: 'se pierden los datos diarios de OpenRouter' },
   { fichero: 'ficha-y-guia.mjs', fallo: 'la ficha y la guía de una IA cuentan lo mismo y se pisan en Google' },
   { fichero: 'modelos-app.mjs', fallo: 'las tareas confunden el modelo del ranking con el de la app gratis' },
+  { fichero: 'marcas-redes.mjs', fallo: 'no se cuenta quién llega desde Instagram y TikTok' },
 ];
 
 export function pasarGuardianes(lista = GUARDIANES) {

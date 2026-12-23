@@ -1,0 +1,8 @@
+# Enlaces de Instagram (/ig/) y TikTok (/tt/): enseñan la misma página, y así el contador sabe de dónde viene la gente.
+# No borrar: los vídeos publicados llevan estos enlaces. Explicado en agentes/comun/marcas-redes.mjs.
+/ig /ig/ 301
+/tt /tt/ 301
+/ig/ /videos/ 200
+/tt/ /videos/ 200
+/ig/* /:splat 200
+/tt/* /:splat 200
