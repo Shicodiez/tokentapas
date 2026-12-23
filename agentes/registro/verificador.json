@@ -1,10 +1,11 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-23T06:16:22.125Z",
+  "fecha": "2026-12-23T09:03:31.309Z",
   "fecha_dia": "2026-12-23",
-  "estado": "fallo",
-  "resumen": "La web no compila con los datos nuevos: no se ha guardado nada. áginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Nederlands: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Polski: 122 de 124 páginas; faltan 4 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Română: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Svenska: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:45\u001b[22m \u001b[34m[build]\u001b[39m Waiting for integration \u001b[1m\"og-paginas\"\u001b[22m, hook \u001b[1m\"astro:build:done\"\u001b[22m...",
+  "modo": "manual",
+  "estado": "ok",
+  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
       "estado": "ok",
@@ -42,13 +43,87 @@
     "mistral: 1",
     "qwen: 1"
   ],
+  "resultados": [
+    {
+      "tarea": "dudas-del-dia-a-dia",
+      "ranking": 8
+    },
+    {
+      "tarea": "escribir-correos-cartas-cv",
+      "ranking": 8
+    },
+    {
+      "tarea": "escritura-creativa",
+      "ranking": 8
+    },
+    {
+      "tarea": "mates-y-deberes",
+      "ranking": 8
+    },
+    {
+      "tarea": "ciencia-e-historia",
+      "ranking": 8
+    },
+    {
+      "tarea": "programar",
+      "ranking": 8
+    },
+    {
+      "tarea": "crear-web-o-app",
+      "ranking": 8
+    },
+    {
+      "tarea": "crear-imagenes",
+      "ranking": 4
+    },
+    {
+      "tarea": "retocar-fotos",
+      "ranking": 4
+    },
+    {
+      "tarea": "crear-videos",
+      "ranking": 3
+    },
+    {
+      "tarea": "leer-pdfs-y-documentos",
+      "ranking": 7
+    },
+    {
+      "tarea": "entender-fotos-y-capturas",
+      "ranking": 7
+    },
+    {
+      "tarea": "buscar-en-internet",
+      "ranking": 5
+    },
+    {
+      "tarea": "traducir-e-idiomas",
+      "ranking": 8
+    },
+    {
+      "tarea": "trabajo-y-negocio",
+      "ranking": 8
+    },
+    {
+      "tarea": "papeles-y-tramites",
+      "ranking": 8
+    },
+    {
+      "tarea": "temas-de-salud",
+      "ranking": 8
+    },
+    {
+      "tarea": "ocio-deportes-cine-musica",
+      "ranking": 8
+    }
+  ],
   "build": {
-    "ok": false,
-    "error": "22m   \u001b[34m├─\u001b[39m \u001b[2m/trucos/traduce-entre-92-idiomas-con-qwen-mt/index.html\u001b[22m \u001b[2m(+1ms)\u001b[22m \n\u001b[2m06:11:35\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/trucos/organiza-cada-proyecto-en-un-cuaderno-de-gemini-con-su-propio-contexto/index.html\u001b[22m \u001b[2m(+1ms)\u001b[22m \n\u001b[2m06:11:35\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/trucos/guarda-una-respuesta-de-chatgpt-en-tu-proyecto-para-reutilizarla/index.html\u001b[22m \u001b[2m(+1ms)\u001b[22m \n\u001b[2m06:11:35\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/trucos/index.html\u001b[22m \u001b[2m(+3ms)\u001b[22m \n\u001b[2m06:11:35\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/videos/index.html\u001b[22m \u001b[2m(+3ms)\u001b[22m \n\u001b[2m06:11:35\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/index.html\u001b[22m \u001b[2m(+3ms)\u001b[22m \n\u001b[2m06:11:35\u001b[22m \u001b[32m✓ Completed in 12.21s.\n\u001b[39m\n\u001b[2m06:11:35\u001b[22m \u001b[34m[build]\u001b[39m \u001b[32m✓ Completed in 12.80s.\u001b[39m\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m English: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Português: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Français: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Deutsch: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Italiano: 122 de 124 páginas; faltan 4 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Bahasa Indonesia: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Türkçe: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Nederlands: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Polski: 122 de 124 páginas; faltan 4 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Română: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Svenska: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:45\u001b[22m \u001b[34m[build]\u001b[39m Waiting for integration \u001b[1m\"og-paginas\"\u001b[22m, hook \u001b[1m\"astro:build:done\"\u001b[22m..."
+    "ok": true,
+    "error": null
   },
   "avisos": [
     {
-      "fecha": "2026-12-23T07:11",
+      "fecha": "2026-12-23T09:59",
       "nivel": "info",
       "texto": "LMArena cambió 3 de 4764 filas mientras se comprobaba; se publica la descarga nueva.",
       "slug": null,
@@ -58,7 +133,7 @@
       "cita": null
     },
     {
-      "fecha": "2026-12-23T07:11",
+      "fecha": "2026-12-23T09:59",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -66,17 +141,7 @@
       "confirmado": false,
       "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "cita": null
-    },
-    {
-      "fecha": "2026-12-23T07:16",
-      "nivel": "ojo",
-      "texto": "La web no compila con los datos nuevos: no se ha guardado nada. áginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:36\u001b[22m \u001b[34m[idiomas]\u001b[39m Nederlands: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Polski: 122 de 124 páginas; faltan 4 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Română: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:37\u001b[22m \u001b[34m[idiomas]\u001b[39m Svenska: 122 de 124 páginas; faltan 3 textos por traducir; 1 páginas no se enseñan a Google; 0 títulos largos\n\u001b[2m06:11:45\u001b[22m \u001b[34m[build]\u001b[39m Waiting for integration \u001b[1m\"og-paginas\"\u001b[22m, hook \u001b[1m\"astro:build:done\"\u001b[22m...",
-      "slug": null,
-      "tipo": "build",
-      "confirmado": false,
-      "fuente": null,
-      "cita": null
     }
   ],
-  "duracion_seg": 303
+  "duracion_seg": 222
 }
