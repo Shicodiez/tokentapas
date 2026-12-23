@@ -1,0 +1,77 @@
+---
+// Imagen propia de cada tarea (23 dic 2026, idea de la auditoría de ChatGPT que Sergio aprobó):
+// «Así de cerca están». Cada punto es la nota del mejor modelo de cada IA en esta tarea, sobre una escala
+// que NO empieza en cero (se dice debajo). La dibuja el código con los mismos datos de la pizarra, así que
+// se rehace sola cada día. Dentro del dibujo solo hay nombres de IAs y números (no se traducen); lo que
+// se explica va en el pie, que sí se traduce. Si el pie no está traducido, la figura entera no sale en ese idioma.
+import type { FilaResultado } from '../lib/data';
+interface Props { filas: FilaResultado[]; fuente?: string | null; nombres: Record<string, string> }
+const { filas, fuente = 'lmarena', nombres } = Astro.props;
+const epoch = fuente === 'epoch';
+const datos = filas.filter((f) => Number.isFinite(Number(f.nota))).map((f) => ({ ...f, nota: Number(f.nota) }));
+const ok = datos.length >= 2;
+
+// Escala: de un poco por debajo de la peor a un poco por encima de la mejor, en pasos redondos
+const min = Math.min(...datos.map((f) => f.nota)), max = Math.max(...datos.map((f) => f.nota));
+const paso = epoch ? 5 : max - min > 150 ? 50 : 20;
+const desde = Math.floor((min - paso / 2) / paso) * paso, hasta = Math.ceil((max + paso / 4) / paso) * paso;
+const marcas = Array.from({ length: Math.round((hasta - desde) / paso) + 1 }, (_, i) => desde + i * paso);
+
+const ANCHO = 640, IZQ = 132, DER = 64, FILA = 34, ARRIBA = 12, ABAJO = 30;
+const alto = ARRIBA + datos.length * FILA + ABAJO;
+const x = (v: number) => IZQ + ((v - desde) / (hasta - desde)) * (ANCHO - IZQ - DER);
+const fmt = (v: number) => (epoch ? `${Math.round(v * 10) / 10}%` : String(Math.round(v)));
+
+// Lo que significa la distancia entre las dos con más nota. En LMArena, 400 puntos son 10 a 1:
+// la probabilidad de que gane la de menos nota es 1 / (1 + 10^(diferencia/400)).
+const porNota = [...datos].sort((a, b) => b.nota - a.nota);
+const dif = ok ? Math.round(porNota[0].nota - porNota[1].nota) : 0;
+const gana = ok ? Math.round(100 / (1 + 10 ** (dif / 400))) : 0;
+const desordenada = datos.some((f, i) => i > 0 && f.nota > datos[i - 1].nota);
+const etiqueta = datos.map((f) => `${nombres[f.slug] ?? f.nombre}: ${fmt(f.nota)}`).join('; ');
+---
+{ok && (
+  <figure class="grafico-notas" data-idioma="completa">
+    <svg viewBox={`0 0 ${ANCHO} ${alto}`} role="img" aria-label={etiqueta} translate="no">
+      {marcas.map((m) => (
+        <g>
+          <line x1={x(m)} x2={x(m)} y1={ARRIBA - 4} y2={alto - ABAJO + 4} class="gn-rejilla" />
+          <text x={x(m)} y={alto - 8} text-anchor="middle" class="gn-eje">{fmt(m)}</text>
+        </g>
+      ))}
+      {datos.map((f, i) => {
+        const y = ARRIBA + i * FILA + FILA / 2;
+        return (
+          <g>
+            <text x={IZQ - 12} y={y + 5} text-anchor="end" class="gn-nombre">{nombres[f.slug] ?? f.nombre}</text>
+            <line x1={x(desde)} x2={x(hasta)} y1={y} y2={y} class="gn-pista" />
+            <circle cx={x(f.nota)} cy={y} r={i === 0 ? 9 : 7} class={i === 0 ? 'gn-punto gn-primera' : 'gn-punto'} />
+            <text x={x(f.nota) + 14} y={y + 5} class="gn-valor">{fmt(f.nota)}</text>
+          </g>
+        );
+      })}
+    </svg>
+    <figcaption>
+      <strong>Así de cerca están.</strong>
+      {epoch
+        ? ' Cada punto es el porcentaje de preguntas que acierta su mejor modelo en los exámenes de Epoch AI. Cuanto más a la derecha, más acierta.'
+        : ' Cada punto es la nota de su mejor modelo para esto en LMArena. Cuanto más a la derecha, más veces prefirió la gente sus respuestas.'}
+      {' La escala no empieza en cero, para que se vean las diferencias.'}
+      {!epoch && <> Entre las dos con más nota hay {dif} puntos: en una comparación a ciegas, la de menos nota gana unas {gana} de cada 100 veces.</>}
+      {desordenada && <> El puesto tiene en cuenta el margen de error de cada nota, por eso a veces una con menos nota va delante.</>}
+    </figcaption>
+  </figure>
+)}
+<style>
+  .grafico-notas{margin:28px 0 8px;padding:18px 18px 14px;border:1px solid var(--linea);border-radius:18px;background:var(--pizarra)}
+  .grafico-notas svg{width:100%;height:auto;display:block}
+  .gn-rejilla{stroke:rgba(241,239,230,.12);stroke-width:1}
+  .gn-pista{stroke:rgba(241,239,230,.18);stroke-width:2;stroke-dasharray:2 5}
+  .gn-eje{fill:#B9B19F;font:14px var(--texto)}
+  .gn-nombre{fill:#F1EFE6;font:700 16px var(--titulos)}
+  .gn-valor{fill:#F1EFE6;font:15px var(--texto)}
+  .gn-punto{fill:#FFB45E;stroke:#1E2620;stroke-width:2}
+  .gn-primera{fill:#FFD39A}
+  .grafico-notas figcaption{margin-top:12px;color:var(--gris);font-size:1rem;line-height:1.5}
+  .grafico-notas figcaption strong{color:var(--crema)}
+</style>

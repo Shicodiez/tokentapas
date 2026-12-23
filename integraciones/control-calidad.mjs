@@ -78,6 +78,8 @@ export function revisar(raiz, { hoy } = {}) {
       else for (const k of ['license', 'creditText', 'dateModified']) if (!d[k]) mal(p.ruta, `Dataset sin ${k}`);
     }
     if (/^\/ia\/[^/]+\/$/.test(p.ruta) && !ld.some((o) => o.about)) mal(p.ruta, 'la ficha no dice de qué IA habla (about)');
+    // Imagen propia de cada tarea (23 dic 2026): si hay resultados, va el gráfico «Así de cerca están»
+    if (/<html lang="es"/.test(p.html) && /^\/que-ia-uso\/[^/]+\/$/.test(p.ruta) && (p.html.match(/class="carta res-lista"[\s\S]*?<\/ol>/)?.[0].match(/<li/g) ?? []).length >= 2 && !p.html.includes('class="grafico-notas"')) mal(p.ruta, 'falta el gráfico «Así de cerca están»');
     if (HUBS.includes(base) && !/<h2[\s>]/.test(p.html)) mal(p.ruta, 'índice sin ningún H2');
     // Avisos de buscador (dependen de los datos: no paran el build)
     const tit = p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';

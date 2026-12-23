@@ -4,6 +4,7 @@
 // Las 18 páginas existen siempre (lista fija de agentes/tareas.json); sin datos, salen «en preparación».
 import Base from '../../layouts/Base.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
+import GraficoNotas from '../../components/GraficoNotas.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
 import Relacionado from '../../components/Relacionado.astro';
@@ -72,8 +73,10 @@ const datosGoogle = r && r.ranking.length ? [
 
   <section class="envoltorio bloque-portada tarea-cuerpo">
     <div class="tarea-pizarra">
-      {r ? (
+      {r ? (<>
         <PizarraResultados datos={{ ...r, titulo: t.titulo, descripcion: null }} enlace={false} limite={20} fuera={fuera} />
+        <GraficoNotas filas={ordenarFilas(r.ranking).filter((f) => iaPorSlug(f.slug))} fuente={r.fuente_ranking} nombres={Object.fromEntries(r.ranking.map((f) => [f.slug, iaPorSlug(f.slug)?.nombre ?? f.nombre]))} />
+      </>
       ) : (
         <div class="tabla"><div class="pizarra">
           <h2 class="brillo">En preparación</h2>
