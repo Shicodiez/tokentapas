@@ -1,514 +1,178 @@
 {
-  "fecha": "2026-12-23T20:30",
+  "fecha": "2026-12-23T20:37",
   "fecha_dia": "2026-12-23",
   "estado": "ok",
-  "resumen": "1199 textos revisados y dados por buenos, 71 correcciones; quedan 0 sin sello.",
-  "segundos": 90,
+  "resumen": "23 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 26,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 3688,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Find things to do this weekend in [your city or neighborhood].\n\nWe’re [two adults and a {n1}-year-old girl]. We like [the outdoors, museums, and good food].\n\nGive me {n2} ideas at most, in a table: what it is, day and ti",
-          "ahora": "Find things to do this weekend in [your city or neighborhood].\n\nWe’re [two adults and a {n1}-year-old girl]. We like [the outdoors, museums, and good food].\n\nGive me {n2} plans at most, in a table: what it is, day and ti",
-          "motivo": "«ideas» en vez de «planes»; «unconfirmed.» con punto dentro de comillas"
-        },
-        {
-          "antes": "Open two links from the table. Make sure the event exists, the date is this weekend, and the website is the official one. If something’s wrong, tell it straight: “the second idea is from last year, check all the dates.”",
-          "ahora": "Open two links from the table. Make sure the plan exists, the date is this weekend, and the website is the official one. If something’s wrong, say so plainly: “the second plan is from last year, check all the dates”.",
-          "motivo": "«event» en vez de «plan»; «tell it straight» no encaja; punto dentro de comillas"
-        }
-      ],
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 3688,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Vamos com um exemplo da casa: que toda quinta-feira cheguem os planos do fim de semana. São cinco passos e serve igual para vagas de emprego, prazos de auxílios ou notícias do seu setor.",
-          "ahora": "Vamos com um exemplo caseiro: que toda quinta-feira cheguem os planos do fim de semana. São cinco passos e serve igual para vagas de emprego, prazos de auxílios ou notícias do seu setor.",
-          "motivo": "Mezcla de trato: «Vamos» y «cheguem» (você) con «seu setor»; además «exemplo da casa» suena literal."
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 16,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "<1>Il y a des sites et des apps qui utilisent le nom de Claude sans être d’Anthropic.</1> Certains sont des programmes honnêtes qui l’intègrent et d’autres, des imitations. Regarde toujours qui la signe.",
-          "ahora": "<1>Il y a des sites et des apps qui utilisent le nom de Claude sans être d’Anthropic.</1> Certains sont des programmes honnêtes qui l’intègrent et d’autres, des imitations. Regarde toujours qui les signe.",
-          "motivo": "«Certains» no concuerda con «sites et apps» (masculino plural); además «qui la signe» sin antecedente femenino claro"
-        },
-        {
-          "antes": "Non. Anthropic, c’est l’entreprise, et Claude, son IA. Dans la rue, on utilise les deux noms pour la même chose, mais l’app que tu dois chercher s’appelle Claude.",
-          "ahora": "Non. Anthropic, c’est l’entreprise, et Claude, son IA. Dans la vie courante, on utilise les deux noms pour la même chose, mais l’app que tu dois chercher s’appelle Claude.",
-          "motivo": "«Dans la rue» es literal; en francés se dice «dans la vie courante»"
-        },
-        {
-          "antes": "Non plus. Les deux ont investi dans Anthropic et lui fournissent des ordinateurs pour entraîner l’IA. Au moment d’annoncer son investissement, Amazon est resté partenaire minoritaire.",
-          "ahora": "Non plus. Les deux ont investi dans Anthropic et lui fournissent des ordinateurs pour entraîner l’IA. Au moment d’annoncer son investissement, Amazon est devenu actionnaire minoritaire.",
-          "motivo": "«est resté partenaire minoritaire» suena a traducción literal; se diría «est devenu actionnaire minoritaire»"
-        },
-        {
-          "antes": "Ça dépend pour quoi. Tu as les deux comparées, tâche par tâche et avec des données à jour chaque jour, dans <1>ChatGPT ou Claude</1>.",
-          "ahora": "Ça dépend pour quoi. Tu as les deux comparées, tâche par tâche et avec des données actualisées chaque jour, dans <1>ChatGPT ou Claude</1>.",
-          "motivo": "«avec des données à jour chaque jour» es redundante y literal; el original dice «con datos de cada día»"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Anthropic: was eine gemeinnützige Aktiengesellschaft ist",
-          "ahora": "Anthropic: was eine Public Benefit Corporation ist",
-          "motivo": "«gemeinnützige Aktiengesellschaft» no es «corporación de beneficio público»; es una sociedad con fines de lucro y beneficio público"
-        },
-        {
-          "antes": "Perfekt, so will ich es. Mach genau das jeden Donnerstag um {n1}:{n2}, mit dem kommenden Wochenende und im selben Format.\n\nBevor du es speicherst, wiederhol mir, was du tun wirst, an welchem Tag und um wie viel Uhr.",
-          "ahora": "Perfekt, so will ich es. Mach genau das jeden Donnerstag um {n1}:{n2}, mit dem kommenden Wochenende und im selben Format.\n\nBevor du es speicherst, wiederhole mir, was du tun wirst, an welchem Tag und um wie viel Uhr.",
-          "motivo": "«wiederhol mir» es coloquial incorrecto; «wiederhole mir»"
-        },
-        {
-          "antes": "Die Modelle, also die Motoren, die in Claude stecken. Haiku ist das schnellste; Fable ist das, was sie für die schwierigsten Sachen aufheben.",
-          "ahora": "Die Modelle, also die Motoren, die in Claude stecken. Haiku ist das schnellste; Fable ist das Modell, das sie für die schwierigsten Sachen reservieren.",
-          "motivo": "«das, was sie ... aufheben» es literal y poco natural"
-        },
-        {
-          "antes": "All das ist das, was die Firma über sich selbst erzählt. Es hilft zu wissen, was sie verspricht, aber es macht nicht jede Antwort gut. Die Verfassung selbst räumt ein, dass Claude sich irren kann, und manchmal bei ernste",
-          "ahora": "All das ist das, was die Firma über sich selbst erzählt. Es hilft zu wissen, was sie verspricht, aber es heißt nicht, dass jede Antwort gut ist. Die Verfassung selbst räumt ein, dass Claude sich irren kann, und manchmal ",
-          "motivo": "«es macht nicht jede Antwort gut» no es natural"
-        }
-      ],
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 8,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 8,
-      "ejemplos": [
-        {
-          "antes": "Andiamo con un esempio della casa: che ogni giovedì ti arrivino i programmi del fine settimana. Sono cinque passi e vale lo stesso per offerte di lavoro, scadenze di aiuti o notizie del tuo settore.",
-          "ahora": "Andiamo con un esempio nostro: che ogni giovedì ti arrivino i programmi del fine settimana. Sono cinque passi e vale lo stesso per offerte di lavoro, scadenze di aiuti o notizie del tuo settore.",
-          "motivo": "«della casa» no se usa así; el original dice «de casa» (ejemplo propio)"
-        },
-        {
-          "antes": "Passo {n1}. Programmala",
-          "ahora": "Passo {n1}. Programmalo",
-          "motivo": "«Programmala» concuerda con «tarea» (femenino), pero el original dice «Prográmalo» (el encargo)"
-        },
-        {
-          "antes": "<1>Copri o togli via il delicato</1> che non serve, come il numero di conto.",
-          "ahora": "<1>Copri o togli</1> quello che non serve, come il numero di conto.",
-          "motivo": "«il delicato» no se dice; y «togli via» sobra"
-        },
-        {
-          "antes": "Scrivi tu l'indirizzo nel browser: <1>claude.ai</1>. Così salti gli annunci e le copie che escono cercando.",
-          "ahora": "Scrivi tu l'indirizzo nel browser: <1>claude.ai</1>. Così salti gli annunci e le imitazioni che escono cercando.",
-          "motivo": "«copie» no es natural; el original dice «copias» (imitaciones)"
-        },
-        {
-          "antes": "<1>Ci sono siti e app che usano il nome di Claude senza essere di Anthropic.</1> Alcuni sono programmi onesti che lo portano dentro e altri sono imitazioni. Guarda sempre chi la firma.",
-          "ahora": "<1>Ci sono siti e app che usano il nome di Claude senza essere di Anthropic.</1> Alcuni sono programmi seri che lo integrano e altri sono imitazioni. Guarda sempre chi la firma.",
-          "motivo": "«lo portano dentro» es calco; y «programmi onesti» suena raro"
-        },
-        {
-          "antes": "Neanche. Entrambe hanno investito in Anthropic e le mettono a disposizione computer per addestrare l'IA. Annunciando il proprio investimento, Amazon è rimasta come socio di minoranza.",
-          "ahora": "Neanche. Entrambe hanno investito in Anthropic e le forniscono computer per addestrare l'IA. Annunciando il proprio investimento, Amazon è rimasta socio di minoranza.",
-          "motivo": "«le mettono a disposizione computer» es calco; «è rimasta come socio» suena raro"
-        },
-        {
-          "antes": "Dipende per cosa. Le hai confrontate tutte e due, compito per compito e con dati aggiornati ogni giorno, in <1>ChatGPT o Claude</1>.",
-          "ahora": "Dipende per cosa. Le trovi confrontate, compito per compito e con dati aggiornati ogni giorno, in <1>ChatGPT o Claude</1>.",
-          "motivo": "«Le hai confrontate tutte e due» cambia el sentido; el original dice que están comparadas"
-        },
-        {
-          "antes": "È raccontato nella sua <1>scheda</1>, con la data in cui l'abbiamo controllato.",
-          "ahora": "È spiegato nella sua <1>scheda</1>, con la data in cui l'abbiamo controllato.",
-          "motivo": "«È raccontato» es calco; mejor «È spiegato»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 12,
-      "ejemplos": [
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Anthropic: peluncuran Claude ({c1} {n1})",
-          "ahora": "Anthropic: presentasi Claude ({c1} {n1})",
-          "motivo": "«peluncuran» es sustantivo; el original es «presentación de»"
-        },
-        {
-          "antes": "Akademi Claude: empat modelnya",
-          "ahora": "Akademi Claude: empat model",
-          "motivo": "«empat modelnya» añade posesivo no presente"
-        },
-        {
-          "antes": "Kalau tabelnya sudah kamu suka, dan jangan sebelum itu:",
-          "ahora": "Kalau tabelnya sudah kamu sukai, dan jangan sebelum itu:",
-          "motivo": "«sudah kamu suka» no es natural"
-        },
-        {
-          "antes": "Sempurna, aku mau seperti ini. Lakukan hal yang sama tiap Kamis pukul {n1}:{n2}, untuk akhir pekan yang akan datang dan dengan format yang sama.\n\nSebelum menyimpannya, ulangi dulu apa yang akan kamu lakukan, hari apa, da",
-          "ahora": "Sempurna, seperti ini yang kuinginkan. Lakukan hal yang sama tiap Kamis pukul {n1}:{n2}, untuk akhir pekan yang akan datang dan dengan format yang sama.\n\nSebelum menyimpannya, ulangi dulu apa yang akan kamu lakukan, hari",
-          "motivo": "«aku mau» mezcla trato; el original usa tú"
-        },
-        {
-          "antes": "Di ponsel, cari “Claude by Anthropic” di toko aplikasi dan lihat siapa yang menandatanganinya. Harus tertulis <1>Anthropic PBC</1>.",
-          "ahora": "Di ponsel, cari “Claude by Anthropic” di toko aplikasi dan lihat siapa penerbitnya. Harus tertulis <1>Anthropic PBC</1>.",
-          "motivo": "«menandatanganinya» no se usa así; se firma una app"
-        },
-        {
-          "antes": "<1>Ada web dan aplikasi yang memakai nama Claude padahal bukan dari Anthropic.</1> Ada yang program jujur yang memakainya di dalam, ada juga tiruan. Selalu lihat siapa yang menandatanganinya.",
-          "ahora": "<1>Ada web dan aplikasi yang memakai nama Claude padahal bukan dari Anthropic.</1> Ada yang berupa program jujur yang memakainya di dalam, ada juga tiruan. Selalu lihat siapa penerbitnya.",
-          "motivo": "«menandatanganinya» y concordancia «program jujur»"
-        },
-        {
-          "antes": "Kalau perintahnya gagal hari ini, ia akan gagal setiap Kamis. Kerjakan dulu dua kali dengan tangan, lalu programkan kalau kamu sudah suka hasilnya.",
-          "ahora": "Kalau perintahnya gagal hari ini, ia akan gagal setiap Kamis. Kerjakan dulu dua kali dengan tangan, lalu programkan kalau kamu sudah puas dengan hasilnya.",
-          "motivo": "«kalau kamu sudah suka hasilnya» no corresponde a «cuando te guste»"
-        },
-        {
-          "antes": "Ia tidak tahu soal apa, berapa banyak, atau kapan. Sebutkan topiknya, berapa hal yang kamu mau, dan apa yang harus dilakukan kalau tidak ada kabar baru.",
-          "ahora": "Ia tidak tahu soal apa, berapa banyak, atau kapan. Sebutkan topiknya, berapa hal yang kamu mau, dan apa yang harus dilakukan kalau tidak ada yang baru.",
-          "motivo": "«tidak ada kabar baru» cambia «nada nuevo»"
-        },
-        {
-          "antes": "Lupa pada tugasnya",
-          "ahora": "Lupa akan tugasnya",
-          "motivo": "«Lupa pada tugasnya» no es natural"
-        },
-        {
-          "antes": "Anthropic adalah perusahaannya dan Claude adalah AI yang dibuatnya. Siapa pendirinya, kenapa ia banyak bicara soal keamanan, dan bagaimana tahu kamu benar-benar memakai Claude.",
-          "ahora": "Anthropic adalah perusahaannya dan Claude adalah AI yang dibuatnya. Siapa pendirinya, kenapa ia banyak bicara soal keamanan, dan bagaimana kamu tahu bahwa kamu benar-benar memakai Claude.",
-          "motivo": "«ia» ambigu; el original dice «cómo saber que estás en el Claude de verdad»"
-        },
-        {
-          "antes": "Perusahaan ini lahir di awal {n1}. Dipimpin dua bersaudara: Dario Amodei sebagai direktur utama dan Daniela Amodei sebagai presiden. Ia sebelumnya dari OpenAI, rumahnya ChatGPT.",
-          "ahora": "Perusahaan ini lahir di awal {n1}. Dipimpin dua bersaudara: Dario Amodei sebagai direktur utama dan Daniela Amodei sebagai presiden. Daniela sebelumnya dari OpenAI, rumahnya ChatGPT.",
-          "motivo": "«Ia» puede referirse a Dario; el original dice «Ella» (Daniela)"
-        },
-        {
-          "antes": "Anthropic mempresentasikan diri sebagai perusahaan riset dan keamanan AI. Secara hukum ia adalah “perusahaan berorientasi kepentingan publik”: boleh mencari untung, tapi para pengurusnya juga harus memikirkan kepentingan",
-          "ahora": "Anthropic mempresentasikan diri sebagai perusahaan riset dan keamanan AI. Secara hukum ia adalah “korporasi untuk kepentingan publik”: boleh mencari untung, tapi para pengurusnya juga harus memikirkan kepentingan umum sa",
-          "motivo": "«mempresentasikan» es errata; «perusahaan berorientasi kepentingan publik» no es «corporación de beneficio público»"
+          "es": "Un agente sin final sigue dando vueltas y gastando. Ponle una meta que se pueda comprobar: «cuando tengas las {n1} filas».",
+          "ahora": "Agen tanpa titik akhir akan terus berputar dan menghabiskan kuotamu. Beri target yang bisa dicek: “kalau sudah ada {n1} baris”.",
+          "propuesta": "Agen tanpa tujuan akhir akan terus berputar dan menghabiskan kuotamu. Beri target yang bisa dicek: “kalau sudah ada 12 baris”.",
+          "motivo": "«kalau sudah ada» no concuerda con «12 baris»; además «titik akhir» suena literal"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 8,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 5,
-      "ejemplos": [
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Asistan. Ona yazarsın, belge yüklersin, sana cevap verir. Webde ve telefon ile bilgisayar uygulamalarında var.",
-          "ahora": "Şirket. Araştırma yapar, yapay zekâyı eğitir ve kuralları koyar. Web sitesinde haberler ve çalışmalar var, sohbet yok.",
-          "motivo": "Traducción de otro texto (habla de Claude, no de Anthropic)"
-        },
-        {
-          "antes": "Bitirdim demesi doğru olduğu anlamına gelmez. Satırları say, iki bağlantı aç ve bir toplamı kontrol et.",
-          "ahora": "Bitirdiğini söylemesi doğru olduğu anlamına gelmez. Satırları say, iki bağlantı aç ve bir toplamı kontrol et.",
-          "motivo": "«Bitirdim demesi» cambia el sujeto; falta concordancia"
-        },
-        {
-          "antes": "Tablodaki iki bağlantıyı aç. Planın gerçekten var olduğuna, tarihin bu hafta sonuna ait olduğuna ve sitenin resmî olduğuna bak. Bir şey tersse aynen söyle: “ikinci plan geçen yıldan, hepsinin tarihlerini kontrol et”.",
-          "ahora": "Tablodaki iki bağlantıyı aç. Planın gerçekten var olduğuna, tarihin bu hafta sonuna ait olduğuna ve sitenin resmî olduğuna bak. Bir şey ters giderse aynen söyle: “ikinci plan geçen yıldan, hepsinin tarihlerini kontrol et",
-          "motivo": "«Bir şey tersse» coloquial incorrecto; «Bir şey ters giderse»"
-        },
-        {
-          "antes": "İyi de, üç şeyi değiştir:\n{n1}. Evden [{n2} dakika]tan uzak olan planları çıkar.\n{n3}. Rezervasyon gerekenleri öne al.\n{n4}. Bir hafta kayda değer bir şey bulamazsan tek satırda söyle, boşuna doldurma.",
-          "ahora": "Tamam, ama üç şeyi değiştir:\n{n1}. Evden [{n2} dakika]tan uzak olan planları çıkar.\n{n3}. Rezervasyon gerekenleri öne al.\n{n4}. Bir hafta kayda değer bir şey bulamazsan tek satırda söyle, boşuna doldurma.",
-          "motivo": "«İyi de» no equivale a «Está bien»; «Tamam»"
-        },
-        {
-          "antes": "Sohbette iste, sonra “Scheduled” içinde ara. Bildirimler Settings → Notifications’ta: telefona, e-postayla ya da ikisi birden. Ücretsiz planda üç etkin görev tutabiliyorsun ve her biri günde en fazla bir kez tekrarlanıyo",
-          "ahora": "Sohbette iste, sonra “Scheduled” içinde ara. Bildirimler Settings → Notifications’ta: telefona, e-postayla ya da ikisi birden. Ücretli plan olmadan üç etkin görev tutabiliyorsun ve her biri günde en fazla bir kez tekrarl",
-          "motivo": "«Ücretsiz planda» no dice «sin plan de pago»; y además «etkin görev»"
+          "es": "La empresa nació a principios de {n1}. La dirigen dos hermanos: Dario Amodei es el director ejecutivo y Daniela Amodei, la presidenta. Ella venía de OpenAI, la casa de ChatGPT.",
+          "ahora": "Şirket {n1} başında kuruldu. Başında iki kardeş var: Dario Amodei CEO, Daniela Amodei ise başkan. Daniela, ChatGPT'yi yapan OpenAI'dan geliyordu.",
+          "propuesta": "Şirket 2021 yılının başında kuruldu. Başında iki kardeş var: Dario Amodei CEO, Daniela Amodei ise başkan. Daniela, ChatGPT'yi yapan OpenAI'dan geliyordu.",
+          "motivo": "«{n1} başında» no concuerda con 2021; falta «yılının»"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 16,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 10,
-      "ejemplos": [
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Anthropic: wat een benefit corporation is",
-          "ahora": "Anthropic: wat een publieke-benefitcorporatie is",
-          "motivo": "«benefit corporation» en inglés; el original dice «corporación de beneficio público»"
-        },
-        {
-          "antes": "Claude Help: officiële e-mailadressen",
-          "ahora": "Claude-hulp: officiële e-mails",
-          "motivo": "«Claude Help» y «e-mailadressen»: el original dice «Ayuda de Claude: correos oficiales»"
-        },
-        {
-          "antes": "Claude Academy: de vier modellen",
-          "ahora": "Claude-academie: de vier modellen",
-          "motivo": "«Claude Academy» en inglés; el original dice «Academia de Claude»"
-        },
-        {
-          "antes": "Van een vraag naar een taak die zichzelf doet",
-          "ahora": "Van een vraag naar een taak die vanzelf gaat",
-          "motivo": "«zichzelf doet» suena raro; mejor «vanzelf gaat»"
-        },
-        {
-          "antes": "Open twee links uit de tabel. Kijk of het plan bestaat, of de datum van dit weekend is en of de website de officiële is. Als er iets niet klopt, zeg het gewoon zoals het is: “het tweede plan is van vorig jaar, controleer",
-          "ahora": "Open twee links uit de tabel. Kijk of het plan bestaat, of de datum van dit weekend is en of de website de officiële is. Als er iets niet klopt, zeg het gewoon zoals het is: “het tweede plan is van vorig jaar, controleer",
-          "motivo": "«controleer de data van allemaal» es literal"
-        },
-        {
-          "antes": "Perfect, zo wil ik het. Doe dit elke donderdag om {n1}:{n2}, voor het weekend dat komt en in hetzelfde format.\n\nVoordat je het opslaat, herhaal me wat je gaat doen, op welke dag en hoe laat.",
-          "ahora": "Perfect, zo wil ik het. Doe dit elke donderdag om {n1}:{n2}, voor het weekend dat komt en in hetzelfde formaat.\n\nVoordat je het opslaat, herhaal me wat je gaat doen, op welke dag en hoe laat.",
-          "motivo": "«Perfect» es inglés; «format» mejor «formaat»"
-        },
-        {
-          "antes": "Een agents met jouw bestanden: de facturen van de maand",
-          "ahora": "Een agent met jouw bestanden: de facturen van de maand",
-          "motivo": "«agents» en plural neerlandés no se usa así; el original es singular"
-        },
-        {
-          "antes": "Hier wil je geen antwoord, je wilt een afgeronde spreadsheet. Dat is werk voor een agents.",
-          "ahora": "Hier wil je geen antwoord, je wilt een afgeronde spreadsheet. Dat is werk voor een agent.",
-          "motivo": "«een agents» incorrecto; el original es singular"
-        },
-        {
-          "antes": "<1>Bekijk het plan en de eerste rij.</1> Als het klopt, typ je “ga je gang”. Zo niet, verbeter het daar, want dan kost het het minste werk.",
-          "ahora": "<1>Bekijk het plan en de eerste rij.</1> Als het klopt, schrijf je “vooruit”. Zo niet, verbeter het daar, want dan kost het het minste werk.",
-          "motivo": "«ga je gang» no es la orden del original («adelante»); además el original usa «escribe»"
-        },
-        {
-          "antes": "Ik stuur je [{n1}] facturen in PDF.\n\nDoel: een spreadsheet met één rij per factuur en deze kolommen: datum, bedrijf, omschrijving, totaal en bestandsnaam.\n\nRegels:\n- Verander, verplaats of verwijder mijn bestanden niet.\n",
-          "ahora": "Ik stuur je [{n1}] facturen in PDF.\n\nDoel: een spreadsheet met één rij per factuur en deze kolommen: datum, bedrijf, omschrijving, totaal en bestandsnaam.\n\nRegels:\n- Verander, verplaats of verwijder mijn bestanden niet.\n",
-          "motivo": "«ga je gang» no es la orden del original («adelante»)"
+          "es": "La empresa nació a principios de {n1}. La dirigen dos hermanos: Dario Amodei es el director ejecutivo y Daniela Amodei, la presidenta. Ella venía de OpenAI, la casa de ChatGPT.",
+          "ahora": "Het bedrijf ontstond begin {n1}. Een broer en zus leiden het: Dario Amodei is de ceo en Daniela Amodei de president. Zij kwam van OpenAI, het bedrijf achter ChatGPT.",
+          "propuesta": "Het bedrijf ontstond begin {n1}. Twee broers en zussen leiden het: Dario Amodei is de CEO en Daniela Amodei de presidente. Zij kwam van OpenAI, het bedrijf achter ChatGPT.",
+          "motivo": "«ceo» en minúsculas y sin artículo; «president» no es el cargo (presidenta)"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 5,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 17,
-      "ejemplos": [
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "W czwartek przeczytaj to spokojnie. Przyszło o swojej porze? To plany na ten weekend? Jeśli jest dobrze, pozwól temu działać. Jeśli nie, edytuj zadanie; nie trzeba tworzyć nowego.",
-          "ahora": "W czwartek przeczytaj to spokojnie. Przyszło na czas? To plany na ten weekend? Jeśli jest dobrze, zostaw tak. Jeśli nie, edytuj zadanie; nie trzeba tworzyć nowego.",
-          "motivo": "«pozwól temu działać» suena literal; «o swojej porze» es raro"
+          "es": "Un agente sin final sigue dando vueltas y gastando. Ponle una meta que se pueda comprobar: «cuando tengas las {n1} filas».",
+          "ahora": "Agent bez wyznaczonego końca kręci się w kółko i zużywa twój limit. Daj mu cel, który da się sprawdzić: „kiedy masz {n1} wierszy”.",
+          "propuesta": "Agent bez wyznaczonego końca kręci się w kółko i zużywa twój limit. Daj mu cel, który da się sprawdzić: „kiedy będziesz mieć {n1} wierszy”.",
+          "motivo": "«kiedy masz» no es imperativo; el original pide una condición futura"
         },
         {
-          "antes": "<1>Wgraj tylko ten folder</1> i wklej zlecenie z dołu.",
-          "ahora": "<1>Wgraj tylko ten folder</1> i wklej zlecenie poniżej.",
-          "motivo": "«z dołu» suena literal; mejor «poniżej»"
-        },
-        {
-          "antes": "<1>Sprawdź plan i pierwszy wiersz.</1> Jeśli jest dobrze, napisz „dalej”. Jeśli nie, popraw tam, bo wtedy kosztuje to najmniej pracy.",
-          "ahora": "<1>Sprawdź plan i pierwszy wiersz.</1> Jeśli są dobrze, napisz „dalej”. Jeśli nie, popraw tam, bo wtedy kosztuje to najmniej pracy.",
-          "motivo": "«Jeśli jest dobrze» no concuerda con «plan i pierwszy wiersz»"
-        },
-        {
-          "antes": "Wklejam tekst, który muszę zrozumieć: [wklej tekst]. Powiedz, co ważne, prostym językiem i czego nie masz jasne.",
-          "ahora": "Wklejam tekst, który muszę zrozumieć: [wklej tekst]. Powiedz, co ważne, prostym językiem i czego nie rozumiesz.",
-          "motivo": "«czego nie masz jasne» suena a calco; falta concordancia"
-        },
-        {
-          "antes": "Jest opisane w jej <1>karcie</1>, z datą, kiedy to sprawdzamy.",
-          "ahora": "Jest opisane w jej <1>karcie</1>, z datą, kiedy to sprawdziliśmy.",
-          "motivo": "«kiedy to sprawdzamy» cambia el sentido; el original dice «la fecha en que lo miramos»"
-        },
-        {
-          "antes": "Przykład z życia",
-          "ahora": "Przykład praktyczny",
-          "motivo": "«Caso práctico» no es «Przykład z życia»"
-        },
-        {
-          "antes": "Zróbmy przykład z domu: niech w każdy czwartek przychodzą do ciebie plany na weekend. To pięć kroków i działa tak samo przy ofertach pracy, terminach dotacji czy newsach z twojej branży.",
-          "ahora": "Zróbmy przykład z domu: niech w każdy czwartek przychodzą do ciebie plany na weekend. To pięć kroków i działa tak samo przy ofertach pracy, terminach dotacji czy wiadomościach z twojej branży.",
-          "motivo": "«newsach» es anglicismo innecesario"
-        },
-        {
-          "antes": "Krok {n1}. Zrób próbę w zwykłym czacie",
-          "ahora": "Krok {n1}. Sprawdź to w zwykłym czacie",
-          "motivo": "«Zrób próbę» brzmi nienaturalnie"
-        },
-        {
-          "antes": "Znajdź plany na ten weekend w [twoim mieście lub twojej dzielnicy].\n\nJesteśmy [dwoje dorosłych i dziewczynka w wieku {n1} lat]. Lubimy [przebywanie na świeżym powietrzu, muzea i dobrze zjeść].\n\nDaj mi najwyżej {n2} planó",
-          "ahora": "Znajdź plany na ten weekend w [twoim mieście lub twojej dzielnicy].\n\nJesteśmy [dwoje dorosłych i dziewczynka w wieku {n1} lat]. Lubimy [być na świeżym powietrzu, chodzić do muzeów i dobrze zjeść].\n\nDaj mi najwyżej {n2} p",
-          "motivo": "«Lubimy przebywanie na świeżym powietrzu» to kalka"
-        },
-        {
-          "antes": "Pierwsza odpowiedź prawie nigdy nie wychodzi idealnie. Poproś o zmiany w tym samym czacie:",
-          "ahora": "Pierwsza odpowiedź prawie nigdy nie jest idealna. Poproś o zmiany w tym samym czacie:",
-          "motivo": "«nie wychodzi idealnie» brzmi jak kalka"
-        },
-        {
-          "antes": "Krok {n1}. Ustaw to w harmonogramie",
-          "ahora": "Krok {n1}. Zaplanuj to",
-          "motivo": "«Ustaw to w harmonogramie» nie brzmi naturalnie"
-        },
-        {
-          "antes": "Idealnie, tak to chcę. Rób to samo w każdy czwartek o {n1}:{n2}, na nadchodzący weekend i w tym samym formacie.\n\nZanim to zapiszesz, powtórz mi, co zamierzasz zrobić, którego dnia i o której godzinie.",
-          "ahora": "Świetnie, tak to chcę. Rób to samo w każdy czwartek o {n1}:{n2}, na nadchodzący weekend i w tym samym formacie.\n\nZanim to zapiszesz, powtórz mi, co zamierzasz zrobić, którego dnia i o której godzinie.",
-          "motivo": "«Idealnie» to kalka «Perfecto»"
-        },
-        {
-          "antes": "Pasek boczny → „Scheduled” → utwórz zadanie. Nadajesz mu nazwę, wklejasz zlecenie w „Plan”, wybierasz, kiedy ma się uruchamiać, i klikasz „Create”. Bez płatnego planu zmieści się {n1} aktywnych.",
-          "ahora": "Pasek boczny → „Scheduled” → utwórz zadanie. Nadajesz mu nazwę, wklejasz zlecenie w „Plan”, wybierasz, kiedy ma się uruchamiać, i klikasz „Create”. Bez płatnego planu możesz mieć {n1} aktywnych.",
-          "motivo": "«zmieści się {n1} aktywnych» — niezgodna forma"
-        },
-        {
-          "antes": "Menu sprawdzone {d1}. Pozostałe są w <1>AI po kolei</1>.",
-          "ahora": "Menu sprawdzone {d1}. Pozostałe są w <1>AI po AI</1>.",
-          "motivo": "«AI po kolei» zmienia znaczenie «IA por IA»"
-        },
-        {
-          "antes": "Od tamtej pory weszli znani inwestorzy, tacy jak Amazon i Google. To nie czyni z Claude’a AI Amazona ani Google’a: kto go robi i decyduje o nim, to Anthropic.",
-          "ahora": "Od tamtej pory weszli znani inwestorzy, tacy jak Amazon i Google. To nie czyni z Claude’a AI Amazona ani Google’a: tym, kto ją robi i decyduje o niej, jest Anthropic.",
-          "motivo": "«kto go robi i decyduje o nim, to Anthropic» es calco y «go» concuerda mal con «AI»"
-        },
-        {
-          "antes": "Co go wyróżnia",
-          "ahora": "Co ją wyróżnia",
-          "motivo": "«Co go wyróżnia» concuerda con «Claude» (masculino), pero el original «Lo que la distingue» se refiere a la empresa/AI; además el título es «Lo que la distingue"
-        },
-        {
-          "antes": "Poza tym opublikowała <1>konstytucję</1> dla Claude’a. To długi dokument, który wyjaśnia, jak chce, żeby się zachowywał: jakie ma wartości, kogo słucha i kiedy powinien odmówić. Używa jej w części treningu i każdy może j",
-          "ahora": "Poza tym opublikowała <1>konstytucję</1> dla Claude’a. To długi dokument, który wyjaśnia, jak według niej Claude ma się zachowywać: jakie ma wartości, kogo słucha i kiedy powinien odmówić. Wykorzystuje ją w części trenin",
-          "motivo": "«jak chce, żeby się zachowywał» es literal; «Używa jej» ambiguo"
+          "es": "Anthropic es una empresa de inteligencia artificial. Claude es la IA que fabrica, con la que tú hablas. Es la misma relación que hay entre OpenAI y ChatGPT: una es la casa y la otra, el plato. Si buscas la IA para usarla, lo que quieres abrir es Claude.",
+          "ahora": "Anthropic to firma zajmująca się sztuczną inteligencją. Claude to AI, którą tworzy i z którą rozmawiasz. To ta sama relacja co między OpenAI a ChatGPT: jedno to restauracja, a drugie to danie. Jeśli chcesz korzystać z AI, otwórz Claude.",
+          "propuesta": "Anthropic to firma zajmująca się sztuczną inteligencją. Claude to AI, którą ta firma tworzy i z którą rozmawiasz. To ta sama relacja co między OpenAI a ChatGPT: jedno to restauracja, a drugie to danie. Jeśli chcesz korzystać z AI, otwórz Claude.",
+          "motivo": "«tworzy» cambia el sentido: la empresa fabrica la IA, no la IA crea"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 15,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 4,
-      "ejemplos": [
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "<1>Acoperă sau scoate ce e delicat</1> și nu e nevoie, cum ar fi numărul de cont.",
-          "ahora": "<1>Acoperă sau scoate ce e delicat</1> ce nu e nevoie, cum ar fi numărul de cont.",
-          "motivo": "«y no hace falta» se ha traducido como «și nu e nevoie», que cambia el sentido"
-        },
-        {
-          "antes": "Îți dau [{n1}] facturi în PDF.\n\nObiectiv: un tabel cu un rând pe factură și aceste coloane: data, firma, descrierea, totalul și numele fișierului.\n\nReguli:\n- Nu modifica, muta sau șterge fișierele mele.\n- Dacă un dată nu",
-          "ahora": "Îți dau [{n1}] facturi în PDF.\n\nObiectiv: un tabel cu un rând pe factură și aceste coloane: data, firma, descrierea, totalul și numele fișierului.\n\nReguli:\n- Nu modifica, muta sau șterge fișierele mele.\n- Dacă o dată nu ",
-          "motivo": "«un dată»: concordancia incorrecta; debe ser «o dată»"
-        },
-        {
-          "antes": "Dacă îți vine un e-mail de la ei, uită-te la ce e după arond. E-mailurile lor comerciale se termină în anthropic.com sau în claude.com.",
-          "ahora": "Dacă îți vine un e-mail de la ei, uită-te la ce e după semnul @. E-mailurile lor comerciale se termină în anthropic.com sau în claude.com.",
-          "motivo": "«arond» no existe; es «@» o «semnul @»"
-        },
-        {
-          "antes": "În plus, a publicat o <1>constituție</1> pentru Claude. E un document lung care explică cum vrea să se comporte: ce valori are, pe cine ascultă și când trebuie să refuze. O folosește în o parte din antrenamentul lui și o",
-          "ahora": "În plus, a publicat o <1>constituție</1> pentru Claude. E un document lung care explică cum vrea să se comporte: ce valori are, pe cine ascultă și când trebuie să refuze. O folosește în parte din antrenamentul lui și o p",
-          "motivo": "«în o parte» incorrecto"
+          "es": "Anthropic es una empresa de inteligencia artificial. Claude es la IA que fabrica, con la que tú hablas. Es la misma relación que hay entre OpenAI y ChatGPT: una es la casa y la otra, el plato. Si buscas la IA para usarla, lo que quieres abrir es Claude.",
+          "ahora": "Anthropic este o firmă de inteligență artificială. Claude este AI-ul pe care îl face, cel cu care vorbești. E aceeași relație ca între OpenAI și ChatGPT: una e restaurantul, iar celălalt, felul de mâncare. Dacă vrei să folosești AI-ul, trebuie să deschizi Claude.",
+          "propuesta": "Anthropic este o firmă de inteligență artificială. Claude este AI-ul pe care îl face, cea cu care vorbești. E aceeași relație ca între OpenAI și ChatGPT: una e restaurantul, iar cealaltă, felul de mâncare. Dacă vrei să folosești AI-ul, trebuie să deschizi Claude.",
+          "motivo": "«AI-ul» no se usa; además «cel cu care» y «celălalt» no concuerdan con «o AI»"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 3725,
-      "por_revisar": 109,
-      "sellados": 109,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Anthropic: vad en allmännyttig vinstcorporation är",
-          "ahora": "Anthropic: vad ett allmännyttigt bolag är",
-          "motivo": "«allmännyttig vinstcorporation» no es término natural; se dice «allmännyttigt bolag»"
-        },
-        {
-          "antes": "Anthropic presenterar sig som ett forsknings- och säkerhetsföretag inom AI. Juridiskt är det ett ”public benefit corporation”: de får tjäna pengar, men styrelsen måste också tänka på allmänintresset när de fattar beslut.",
-          "ahora": "Anthropic presenterar sig som ett forsknings- och säkerhetsföretag inom AI. Juridiskt är det ett ”public benefit corporation”: de får tjäna pengar, men deras ledning måste också tänka på allmänintresset när de fattar bes",
-          "motivo": "«public benefit corporation» en inglés; «styrelsen» no es «sus directivos»"
-        },
-        {
-          "antes": "Sök efter planer för den här helgen i [din stad eller ditt område].\n\nVi är [två vuxna och en tjej på {n1} år]. Vi gillar [uteliv, museer och god mat].\n\nGe mig högst {n2} planer, i en tabell: vad det är, dag och tid, var ",
-          "ahora": "Sök efter planer för den här helgen i [din stad eller ditt område].\n\nVi är [två vuxna och en tjej på {n1} år]. Vi gillar [friluftsliv, museer och god mat].\n\nGe mig högst {n2} planer, i en tabell: vad det är, dag och tid,",
-          "motivo": "«uteliv» es vida nocturna; el original dice «aire libre»"
-        },
-        {
-          "antes": "Sidofältet → ”Scheduled” → skapa en uppgift. Du ger den ett namn, klistrar in uppdraget under ”Plan”, väljer när och trycker på ”Create”. Utan betalplan får det plats {n1} aktiva.",
-          "ahora": "Sidofältet → ”Scheduled” → skapa en uppgift. Du ger den ett namn, klistrar in uppdraget under ”Plan”, väljer när och trycker på ”Create”. Utan betalplan får du ha {n1} aktiva.",
-          "motivo": "«får det plats» es incorrecto; el original dice «caben»"
-        }
-      ],
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 132,
-    "entrada": 183103,
-    "salida": 17530
+    "llamadas": 10,
+    "entrada": 10159,
+    "salida": 628
   },
-  "gasto_dolares": 0.038,
+  "gasto_dolares": 0.002,
   "avisos": []
 }
