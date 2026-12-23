@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-23T21:33",
+  "fecha": "2026-12-23T21:40",
   "fecha_dia": "2026-12-23",
   "estado": "ok",
-  "resumen": "1265 textos revisados y dados por buenos, 103 correcciones; quedan 0 sin sello.",
-  "segundos": 83,
+  "resumen": "11 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 22,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3803,
-      "por_revisar": 115,
-      "sellados": 115,
+      "en_uso": 3797,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,655 +18,134 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3803,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 21,
-      "ejemplos": [
-        {
-          "antes": "A resposta curta está no seu e-mail. Se você usa Gmail, Google Docs e um celular Android, o Gemini vai te dar menos trabalho. Se você usa Outlook, Word, Excel e Edge, experimente primeiro o Copilot. São duas IAs muito pa",
-          "ahora": "A resposta curta está no seu e-mail. Se você usa Gmail, Google Docs e um celular Android, o Gemini vai te dar menos trabalho. Se você usa Outlook, Word, Excel e Edge, experimenta primeiro o Copilot. São duas IAs muito pa",
-          "motivo": "«experimente» mezcla usted con você"
-        },
-        {
-          "antes": "<1>No trabalho vocês usam Microsoft {n1}:</1> Copilot, e pergunte a quem cuida dos computadores qual versão vocês têm.",
-          "ahora": "<1>No trabalho vocês usam Microsoft {n1}:</1> Copilot, e perguntem a quem cuida dos computadores qual versão vocês têm.",
-          "motivo": "mezcla «vocês» con «pergunte» (usted)"
-        },
-        {
-          "antes": "Pede a mesma coisa pros dois, algo que você tenha que fazer hoje de verdade.",
-          "ahora": "Peça a mesma coisa pros dois, algo que você tenha que fazer hoje de verdade.",
-          "motivo": "«Pede» es tú; mezcla con «você»"
-        },
-        {
-          "antes": "Procure “ChatGPT” e confira se o complemento é da OpenAI antes de adicionar.",
-          "ahora": "Procura “ChatGPT” e confira se o complemento é da OpenAI antes de adicionar.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "Abra-o pela barra de cima e entre com sua conta do ChatGPT.",
-          "ahora": "Abre-o pela barra de cima e entra com sua conta do ChatGPT.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "Selecione um parágrafo ou algumas células e escreva o que você quer mudar. Salve uma cópia antes se o documento for importante.",
-          "ahora": "Seleciona um parágrafo ou algumas células e escreve o que você quer mudar. Salva uma cópia antes se o documento for importante.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "Faça o mesmo com o Copilot, se você tiver, e fique com o que te obrigar a corrigir menos.",
-          "ahora": "Faz o mesmo com o Copilot, se você tiver, e fica com o que te obrigar a corrigir menos.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "Resuma este documento em cinco pontos. Depois me diga quais decisões precisam ser tomadas e quais datas aparecem.",
-          "ahora": "Resume este documento em cinco pontos. Depois me diz quais decisões precisam ser tomadas e quais datas aparecem.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "Nesta planilha estão os gastos do mês. Me diga em quais três coisas vai mais dinheiro e escreva a fórmula para somar cada categoria.",
-          "ahora": "Nesta planilha estão os gastos do mês. Me diz em quais três coisas vai mais dinheiro e escreve a fórmula para somar cada categoria.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "Reescreva este e-mail para que se entenda de primeira: seis linhas, tom amável e o pedido no começo.",
-          "ahora": "Reescreve este e-mail para que se entenda de primeira: seis linhas, tom amável e o pedido no começo.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "As duas erram com muita segurança. Revise nomes, datas e somas.",
-          "ahora": "As duas erram com muita segurança. Repassa nomes, datas e somas.",
-          "motivo": "mezcla tú e imperativo de usted"
-        },
-        {
-          "antes": "<1>No Gemini, uma parte dos chats é lida por pessoas.</1> Antes eles separam da sua conta, mas não escreve nada que você não queira que ninguém leia.",
-          "ahora": "<1>No Gemini, uma parte dos chats é lida por pessoas.</1> Antes eles separam os chats da sua conta, mas não escreva nada que você não queira que ninguém leia.",
-          "motivo": "«não escreve» es imperativo de tú mezclado con «você»; además «Antes eles separam» suena literal"
-        },
-        {
-          "antes": "<1>Conectar o e-mail é dar a chave.</1> Faz isso só se você for usar e desconecta quando não precisar mais.",
-          "ahora": "<1>Conectar o e-mail é dar a chave.</1> Faça isso só se você for usar e desconecte quando não precisar mais.",
-          "motivo": "«Faz isso só se você for usar» queda incompleto; falta objeto"
-        },
-        {
-          "antes": "Dá. No Copilot, entra no seu perfil, abre “Connectors” e conecta o Gmail. Vai pedir permissão com sua conta do Google. Funciona na web e no celular.",
-          "ahora": "Sim. No Copilot, entre no seu perfil, abra “Connectors” e conecte o Gmail. Vai pedir permissão para usar sua conta do Google. Funciona na web e no celular.",
-          "motivo": "«Dá.» como respuesta suena raro; «Vai pedir permissão com sua conta» falta preposición"
-        },
-        {
-          "antes": "Sim, tem app para Windows {n1} e posteriores. Baixa do site do Gemini e abre com Alt + Espaço.",
-          "ahora": "Sim, tem app para Windows {n1} e posteriores. Baixe do site do Gemini e abra com Alt + Espaço.",
-          "motivo": "«Baixa do site» imperativo de tú mezclado con «você»"
-        },
-        {
-          "antes": "Olha como o Gemini vai em <1>matemática e dever de casa</1> e testa a mesma pergunta no Copilot. Pede que expliquem o passo, não só o resultado.",
-          "ahora": "Olha como o Gemini vai em <1>matemática e dever de casa</1> e testa a mesma pergunta no Copilot. Peça que expliquem o passo, não só o resultado.",
-          "motivo": "«Pede que expliquem» imperativo de tú mezclado con «você»"
-        },
-        {
-          "antes": "Então não se amarra a nenhum dos dois. Olha <1>O cardápio</1>, que tem mais oito, ou a comparação de <2>ChatGPT com Claude</2>.",
-          "ahora": "Então não fique preso a nenhuma das duas. Olha <1>O cardápio</1>, que tem outras oito, ou a comparação de <2>ChatGPT com Claude</2>.",
-          "motivo": "«não se amarra» suena literal; «que tem mais oito» ambiguo"
-        },
-        {
-          "antes": "Sim, para Windows e para Mac. No Windows vem nos computadores novos com Windows {n1} e, se não, baixa da Microsoft Store; abre com a tecla Copilot ou com Windows + C.",
-          "ahora": "Sim, para Windows e para Mac. No Windows vem nos computadores novos com Windows {n1} e, se não, é só baixar da Microsoft Store; abre com a tecla Copilot ou com Windows + C.",
-          "motivo": "«baixa da Microsoft Store» sin sujeto suena a traducción literal; falta «se»"
-        },
-        {
-          "antes": "No Edge, o Copilot abre numa lateral e resume a página, o PDF ou o vídeo que você tem na frente. Não precisa copiar nem colar nada.",
-          "ahora": "No Edge, o Copilot abre numa barra lateral e resume a página, o PDF ou o vídeo que você tem na frente. Não precisa copiar nem colar nada.",
-          "motivo": "«numa lateral» suena raro; mejor «numa barra lateral»"
-        },
-        {
-          "antes": "Com uma conta pessoal, a Microsoft diz que não treina seus modelos base com o que você escreve. O ChatGPT pode usar para melhorar, a menos que você desligue nos ajustes.",
-          "ahora": "Com uma conta pessoal, a Microsoft diz que não treina seus modelos base com o que você escreve. O ChatGPT pode usar isso para melhorar, a menos que você desligue nos ajustes.",
-          "motivo": "«O ChatGPT pode usar para melhorar» sin objeto suena incompleto; falta «isso»"
-        },
-        {
-          "antes": "<1>Escrever:</1> e-mails, cartas, resumos ou ideias. Aqui manda mais como você pede do que a IA que usa: veja <2>o prompt perfeito</2>.",
-          "ahora": "<1>Escrever:</1> e-mails, cartas, resumos ou ideias. Aqui importa mais como você pede do que a IA que você usa: veja <2>o prompt perfeito</2>.",
-          "motivo": "«Aqui manda mais como você pede do que a IA que usa» es literal y confuso; falta «você» antes de «usa»"
-        }
-      ],
+      "en_uso": 3797,
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 13,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 7,
-      "ejemplos": [
-        {
-          "antes": "<1>Copilot, ce sont plusieurs choses sous le même nom.</1> Celui de l’app n’est pas celui de Word, et en avoir un ne te donne pas l’autre. On clarifie ça dans <2>qu’est-ce que Copilot</2>.",
-          "ahora": "<1>Copilot, ce sont plusieurs choses sous le même nom.</1> Celui de l’app n’est pas celui de Word, et en avoir un ne te donne pas l’autre. On clarifie ça dans <2>ce qu’est Copilot</2>.",
-          "motivo": "«qu’est-ce que Copilot» no funciona como rótulo de enlace; suena a calco"
-        },
-        {
-          "antes": "Résume la page que j’ai ouverte en cinq points et dis-moi quelle partie est de l’opinion et quelle partie sont des données.",
-          "ahora": "Résume la page que j’ai ouverte en cinq points et dis-moi quelle partie relève de l’opinion et quelle partie relève des faits.",
-          "motivo": "«est de l’opinion» y «sont des données» suenan a traducción literal"
-        },
-        {
-          "antes": "Ici, il n’y a pas de note, et on te dit pourquoi. Dans nos autres comparatifs, on la sort des votes de LMArena, qui notent des modèles isolés. Copilot n’apparaît pas dans ces listes : c’est une app qui te laisse choisir ",
-          "ahora": "Ici, il n’y a pas de note, et on te dit pourquoi. Dans nos autres comparatifs, on la tire des votes de LMArena, qui notent des modèles isolés. Copilot n’apparaît pas dans ces listes : c’est une app qui te laisse choisir ",
-          "motivo": "«on la sort» y «serait l’inventer» suenan forzados"
-        },
-        {
-          "antes": "<1>Dans Gemini, une partie des chats est lue par des personnes.</1> Avant, ils les séparent de ton compte, mais n’écris rien que tu ne veux pas que quelqu’un lise.",
-          "ahora": "<1>Dans Gemini, une partie des chats est lue par des personnes.</1> Ils les séparent d’abord de ton compte, mais n’écris rien que tu ne veux pas que quelqu’un lise.",
-          "motivo": "«Avant» no expresa la anterioridad de la separación; falta concordancia con «une partie»"
-        },
-        {
-          "antes": "<1>Copilot, ce sont plusieurs choses avec le même nom.</1> Celui de l’appli n’est pas celui dans Word. On clarifie ça dans <2>qu’est-ce que Copilot</2>.",
-          "ahora": "<1>Copilot, ce sont plusieurs choses qui portent le même nom.</1> Celui de l’appli n’est pas celui qui est dans Word. On tire ça au clair dans <2>qu’est-ce que Copilot</2>.",
-          "motivo": "«On clarifie ça» es calco; «qu’est-ce que Copilot» no funciona como título"
-        },
-        {
-          "antes": "Les deux inventent des données de temps en temps. Le plus important, vérifie-le.",
-          "ahora": "Les deux inventent des données de temps en temps. Le plus important, c’est de vérifier.",
-          "motivo": "«Le plus important, vérifie-le» es calco del español"
-        },
-        {
-          "antes": "Regarde comment ça se passe avec Gemini en <1>maths et devoirs</1> et pose la même question à Copilot. Demande-leur de t’expliquer l’étape, pas seulement le résultat.",
-          "ahora": "Regarde comment Gemini s’en sort en <1>maths et devoirs</1> et pose la même question à Copilot. Demande-leur de t’expliquer l’étape, pas seulement le résultat.",
-          "motivo": "«Regarde comment ça se passe avec Gemini» no dice lo mismo que el original"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 9,
-      "ejemplos": [
+      "en_uso": 3834,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "Bleib bei der, die gefunden hat, was du gesucht hast, ohne dass du dich im Kreis drehst.",
-          "ahora": "Bleib bei der, die gefunden hat, was du gesucht hast, ohne Umwege.",
-          "motivo": "«sin dar vueltas» mal traducido; suena raro"
-        },
-        {
-          "antes": "<1>Copilot sind mehrere Dinge mit demselben Namen.</1> Das in der App ist nicht das in Word, und eins zu haben bringt dir nicht das andere. Das klären wir in <2>Was ist Copilot</2>.",
-          "ahora": "<1>Copilot sind mehrere Dinge mit demselben Namen.</1> Der in der App ist nicht der in Word, und wenn du den einen hast, hast du den anderen nicht. Das klären wir in <2>Was ist Copilot</2>.",
-          "motivo": "«Das in der App» y «das in Word» sin sustantivo suenan raro; «eins zu haben bringt dir nicht das andere» es literal"
-        },
-        {
-          "antes": "<1>Bei Gemini lesen Menschen einen Teil der Chats.</1> Vorher trennen sie sie von deinem Konto, aber schreib nichts, was niemand lesen soll.",
-          "ahora": "<1>Bei Gemini lesen Menschen einen Teil der Chats.</1> Vorher trennen sie sie von deinem Konto, aber schreib nichts, was du nicht willst, dass es jemand liest.",
-          "motivo": "«was niemand lesen soll» cambia el sentido: el original dice «que no quieras que lea nadie»"
-        },
-        {
-          "antes": "<1>Copilot sind mehrere Dinge mit demselben Namen.</1> Der in der App ist nicht der in Word. Das klären wir in <2>Was ist Copilot</2>.",
-          "ahora": "<1>Copilot sind mehrere Dinge mit demselben Namen.</1> Das in der App ist nicht das in Word. Das klären wir in <2>Was Copilot ist</2>.",
-          "motivo": "«Der in der App» no concuerda con «Dinge»; además «Was ist Copilot» como rótulo de enlace suena a calco"
-        },
-        {
-          "antes": "Beide erfinden ab und zu Fakten. Das Wichtige prüfst du nach.",
-          "ahora": "Beide erfinden ab und zu Fakten. Das Wichtigste: Prüf es nach.",
-          "motivo": "«Das Wichtige prüfst du nach» suena a traducción literal; el original pide comprobar lo importante"
-        },
-        {
-          "antes": "Dann binde dich an keine von beiden. Schau in <1>Die Karte</1>, da gibt es acht weitere, oder in den Vergleich <2>ChatGPT mit Claude</2>.",
-          "ahora": "Dann leg dich auf keine von beiden fest. Schau in <1>Die Karte</1>, da gibt es acht weitere, oder in den Vergleich <2>ChatGPT mit Claude</2>.",
-          "motivo": "«binde dich an keine von beiden» suena literal; el original dice no atarse a ninguna"
-        },
-        {
-          "antes": "ChatGPT oder Copilot: die Unterschiede und welche zu dir passt",
-          "ahora": "ChatGPT oder Copilot: die Unterschiede und welcher zu dir passt",
-          "motivo": "concordancia: «welcher» se refiere a ChatGPT (der)"
-        },
-        {
-          "antes": "ChatGPT und Copilot sehen sich ähnlich, aber sie wohnen nicht am selben Ort. Worin sie sich bei Word, Excel, Edge, Sprache und deinen Daten unterscheiden – und mit welcher du besser fährst.",
-          "ahora": "ChatGPT und Copilot sehen sich ähnlich, aber sie sind nicht am selben Ort zu Hause. Worin sie sich bei Word, Excel, Edge, Sprache und deinen Daten unterscheiden – und mit welchem du besser fährst.",
-          "motivo": "«wohnen» suena literal; «mit welcher» concuerda con ChatGPT (der)"
-        },
-        {
-          "antes": "Mit einem persönlichen Konto sagt Microsoft, dass es seine Basismodelle nicht mit dem trainiert, was du schreibst. ChatGPT darf es dafür nutzen, außer du schaltest es in den Einstellungen ab.",
-          "ahora": "Mit einem persönlichen Konto sagt Microsoft, dass es seine Basismodelle nicht mit dem trainiert, was du schreibst. ChatGPT kann es dagegen zum Verbessern nutzen, außer du schaltest es in den Einstellungen ab.",
-          "motivo": "«darf es dafür nutzen» es ambiguo; el original dice que ChatGPT sí puede usar lo que escribes"
+          "es": "ChatGPT o Copilot: diferencias y cuál te conviene",
+          "ahora": "ChatGPT oder Copilot: die Unterschiede und welche zu dir passt",
+          "propuesta": "ChatGPT oder Copilot: die Unterschiede und welche Option zu dir passt",
+          "motivo": "«welche zu dir passt» no concuerda con «die Unterschiede»; falta el verbo"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 10,
-      "ejemplos": [
-        {
-          "antes": "Dipende da cosa ti serve, e la tabella qui sotto te lo dice attività per attività. Se già vivi in Gmail, nel calendario di Google e su un cellulare Android, o vuoi fare video, Gemini te la mette più facile. Se cerchi di ",
-          "ahora": "Dipende da cosa ti serve, e la tabella qui sotto te lo dice attività per attività. Se già vivi in Gmail, nel calendario di Google e su un cellulare Android, o vuoi fare video, Gemini te la rende più facile. Se cerchi di ",
-          "motivo": "«te lo pone más fácil» y «quédate con la que vaya delante» suenan a calco"
-        },
-        {
-          "antes": "Sì, per Mac (macOS {n1} o successivo, con chip Apple) e per Windows {n2} o successivo. Si apre con Opzione + Spazio su Mac e con Alt + Spazio su Windows, e puoi condividergli una finestra.",
-          "ahora": "Sì, per Mac (macOS {n1} o successivo, con chip Apple) e per Windows {n2} o successivo. Si apre con Opzione + Spazio su Mac e con Alt + Spazio su Windows, e puoi condividere con lui una finestra.",
-          "motivo": "«condividergli» no es italiano correcto"
-        },
-        {
-          "antes": "Con un account personale, Microsoft dice che non addestra i suoi modelli base con quello che scrivi. ChatGPT sì può usarlo per migliorare, a meno che tu non lo spenga nelle impostazioni.",
-          "ahora": "Con un account personale, Microsoft dice che non addestra i suoi modelli base con quello che scrivi. ChatGPT invece può usarlo per migliorare, a meno che tu non lo spenga nelle impostazioni.",
-          "motivo": "«ChatGPT sì può usarlo» es incorrecto"
-        },
-        {
-          "antes": "Sì, ha un'app per Windows {n1} e successivi. Si scarica dal sito di Gemini e si apre con Alt + Spazio.",
-          "ahora": "Sì, ha un'app per Windows {n1} e versioni successive. Si scarica dal sito di Gemini e si apre con Alt + Spazio.",
-          "motivo": "«successivi» riferito a Windows suona male; «versioni successive»"
-        },
-        {
-          "antes": "Guarda come va Gemini in <1>matematica e compiti</1> e prova la stessa domanda in Copilot. Chiedi loro di spiegarti il passaggio, non solo il risultato.",
-          "ahora": "Guarda come va Gemini in <1>matematica e compiti</1> e prova la stessa domanda in Copilot. Chiedi a entrambe di spiegarti il passaggio, non solo il risultato.",
-          "motivo": "«Chiedi loro» poco naturale; «Chiedi a entrambe»"
-        },
-        {
-          "antes": "Allora non legarti a nessuna delle due. Guarda <1>Il menù</1>, che ce ne sono altri otto, o il confronto di <2>ChatGPT con Claude</2>.",
-          "ahora": "Allora non legarti a nessuna delle due. Guarda <1>Il menù</1>, dove ce ne sono altri otto, o il confronto di <2>ChatGPT con Claude</2>.",
-          "motivo": "«che ce ne sono altri otto» poco naturale"
-        },
-        {
-          "antes": "Mette sveglie, cambia impostazioni, chiama e manda messaggi, anche su WhatsApp. Copilot ha anche lui un'app per il cellulare, per chiacchierare e lavorare con i file.",
-          "ahora": "Mette sveglie, cambia impostazioni, chiama e manda messaggi, anche su WhatsApp. Copilot ha anche lui un'app per il cellulare, per chiacchierare con lui e lavorare con i file.",
-          "motivo": "«chiacchierare» sin complemento; falta «con lui»"
-        },
-        {
-          "antes": "Con un account personale, Microsoft dice che non addestra i suoi modelli base con quello che scrivi. Google invece può usare le tue chat per addestrare, a seconda di come hai la cronologia.",
-          "ahora": "Con un account personale, Microsoft dice che non addestra i suoi modelli base con quello che scrivi. Google invece può usare le tue chat per addestrare, a seconda di come è impostata la cronologia.",
-          "motivo": "«a seconda di come hai la cronologia» suena literal"
-        },
-        {
-          "antes": "Quello che puoi guardare è come va Gemini in ogni attività: sta in <1>Quale IA uso per…?</1>.",
-          "ahora": "Quello che puoi guardare è come va Gemini in ogni attività: lo trovi in <1>Quale IA uso per…?</1>.",
-          "motivo": "«sta in» suena literal; mejor «lo trovi in»"
-        },
-        {
-          "antes": "<1>File:</1> gli passi un PDF o un foglio di calcolo e chiedi cosa c'è dentro.",
-          "ahora": "<1>File:</1> gli passi un PDF o un foglio di calcolo e chiedi cosa contiene.",
-          "motivo": "«chiedi cosa c'è dentro» pierde «preguntas por lo que lleva dentro»"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 22,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "<1>Kamu campur program Google dan Microsoft:</1> ChatGPT, yang punya add-in untuk spreadsheet keduanya.",
-          "ahora": "<1>Kamu campur program Google dan Microsoft:</1> ChatGPT, yang punya add-in untuk lembar kerja keduanya.",
-          "motivo": "«spreadsheet» en inglés; el original dice «hojas de cálculo»"
-        },
-        {
-          "antes": "Di spreadsheet ini ada pengeluaran bulan ini. Beri tahu tiga hal yang paling banyak menghabiskan uang dan tuliskan rumus untuk menjumlahkan tiap kategori.",
-          "ahora": "Di lembar kerja ini ada pengeluaran bulan ini. Beri tahu tiga hal yang paling banyak menghabiskan uang dan tuliskan rumus untuk menjumlahkan tiap kategori.",
-          "motivo": "«spreadsheet» en inglés; el original dice «hoja»"
-        },
-        {
-          "antes": "Ya, ada aplikasinya untuk Windows {n1} dan setelahnya. Unduh dari situs Gemini dan buka dengan Alt + Spasi.",
-          "ahora": "Ya, ada aplikasinya untuk Windows {n1} dan yang lebih baru. Unduh dari situs Gemini dan buka dengan Alt + Spasi.",
-          "motivo": "«setelahnya» es literal; se dice «yang lebih baru»"
-        },
-        {
-          "antes": "Bagaimana kalau aku tidak pakai Google maupun Microsoft?",
-          "ahora": "Bagaimana kalau kamu tidak pakai Google maupun Microsoft?",
-          "motivo": "«aku» no es el trato indicado; debe ser «kamu»"
-        },
-        {
-          "antes": "Yang bisa kamu lihat adalah bagaimana Gemini bekerja di tiap tugas: ada di <1>Pilih AI</1>.",
-          "ahora": "Yang bisa kamu lihat adalah bagaimana Gemini bekerja di tiap tugas: ada di <1>AI mana yang cocok untuk…?</1>.",
-          "motivo": "cambia el nombre del enlace «¿Qué IA uso para…?»"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 29,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Bu sayfada ayın giderleri var. En çok paranın üç hangi şeye gittiğini söyle ve her kategoriyi toplamak için formülü yaz.",
-          "ahora": "Bu sayfada ayın giderleri var. En çok paranın hangi üç şeye gittiğini söyle ve her kategoriyi toplamak için formülü yaz.",
-          "motivo": "Orden incorrecto: «üç hangi şeye»"
-        },
-        {
-          "antes": "İkisi de arada bir veri uydurur. Önemli olanı mutlaka kontrol et.",
-          "ahora": "İkisi de arada bir veri uydurur. Önemli olan, kontrol etmen.",
-          "motivo": "«Lo importante, compruébalo» mal traducido; se pierde el sentido"
-        },
-        {
-          "antes": "Burada puan yok, nedenini de anlatayım. Diğer karşılaştırmalarımızda puanı LMArena oylarından çıkarıyoruz; orada tek tek modeller puanlanıyor. Copilot o listelerde yok: birden çok model arasından seçim yapmana izin veren",
-          "ahora": "Burada puan yok, nedenini de anlatıyoruz. Diğer karşılaştırmalarımızda puanı LMArena oylarından çıkarıyoruz; orada tek tek modeller puanlanıyor. Copilot o listelerde yok: birden çok model arasından seçim yapmana izin ver",
-          "motivo": "«anlatayım» (yo) en vez de «anlatıyoruz»; «ikisini de» añade dato"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 20,
-      "ejemplos": [
+      "en_uso": 3834,
+      "por_revisar": 2,
+      "sellados": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [
         {
-          "antes": "In Edge opent Copilot in een zijbalk en vat het de pagina, de pdf of de video samen die je voor je hebt. Je hoeft niets te kopiëren of te plakken.",
-          "ahora": "In Edge opent Copilot in een zijbalk en vat de pagina, de pdf of de video samen die je voor je hebt. Je hoeft niets te kopiëren of te plakken.",
-          "motivo": "«vat het de pagina»: orden incorrecto"
-        },
-        {
-          "antes": "<1>Afbeeldingen:</1> allebei maken ze ze. Bij Copilot moet je inloggen met je account.",
-          "ahora": "<1>Afbeeldingen:</1> allebei maken ze afbeeldingen. Bij Copilot moet je inloggen met je account.",
-          "motivo": "«allebei maken ze ze»: repetición incorrecta"
-        },
-        {
-          "antes": "Dat hangt ervan af waarvoor je hem wilt, en de tabel hieronder vertelt het je taak voor taak. Als je al in Gmail, in de Google-agenda en op een Android-telefoon leeft, of video’s wilt maken, maakt Gemini het je makkelijk",
-          "ahora": "Dat hangt ervan af waarvoor je haar wilt, en de tabel hieronder vertelt het je taak voor taak. Als je al in Gmail, in de Google-agenda en op een Android-telefoon leeft, of video’s wilt maken, maakt Gemini het je makkelij",
-          "motivo": "«hem» no concuerda con «de IA»; «Zoek je om er…» es literal"
-        },
-        {
-          "antes": "<1>Copilot zijn meerdere dingen met dezelfde naam.</1> Die in de app is niet die in Word. We leggen het uit in <2>wat is Copilot</2>.",
-          "ahora": "<1>Copilot is meerdere dingen met dezelfde naam.</1> Die in de app is niet dezelfde als die in Word. We leggen het uit in <2>wat is Copilot</2>.",
-          "motivo": "«Copilot zijn» no concuerda; «Die in de app» suena raro"
-        },
-        {
-          "antes": "Kijk hoe Gemini het doet bij <1>wiskunde en huiswerk</1> en stel dezelfde vraag aan Copilot. Vraag ze om de stap uit te leggen, niet alleen het antwoord.",
-          "ahora": "Kijk hoe Gemini het doet bij <1>wiskunde en huiswerk</1> en stel dezelfde vraag aan Copilot. Vraag ze om je de stap uit te leggen, niet alleen het antwoord.",
-          "motivo": "«Pídeles que te expliquen el paso» es que te expliquen el paso, no solo la respuesta"
-        },
-        {
-          "antes": "<1>Praten:</1> allebei hebben ze een spraakmodus. Bij Copilot kan het zijn dat je die niet ziet, afhankelijk van je account en waar je bent.",
-          "ahora": "<1>Praten:</1> ze hebben allebei een spraakmodus. Bij Copilot kan het zijn dat je die niet ziet, afhankelijk van je account en waar je bent.",
-          "motivo": "«allebei hebben ze» es redundante y poco natural"
-        },
-        {
-          "antes": "<1>App:</1> allebei hebben ze er een voor Windows, Mac, Android en iPhone.",
-          "ahora": "<1>App:</1> ze hebben allebei een app voor Windows, Mac, Android en iPhone.",
-          "motivo": "«allebei hebben ze er een» suena forzado"
-        },
-        {
-          "antes": "<1>Je e-mail koppelen:</1> allebei kunnen ze in Gmail of Outlook kijken als je ze toestemming geeft. Dat wordt uitgelegd in <2>de les over connectors</2>.",
-          "ahora": "<1>Je e-mail koppelen:</1> ze kunnen allebei in Gmail of Outlook kijken als je ze toestemming geeft. Dat wordt uitgelegd in <2>de les over connectors</2>.",
-          "motivo": "«allebei kunnen ze» redundante construcción"
-        },
-        {
-          "antes": "<1>Je werk draait op Microsoft {n1}:</1> kijk of je account al Copilot in Word heeft. Heeft het dat, begin dan daar.",
-          "ahora": "<1>Je werk draait op Microsoft {n1}:</1> kijk of je account al Copilot in Word heeft. Zo ja, begin dan daar.",
-          "motivo": "«Heeft het dat» es literal y poco natural"
-        },
-        {
-          "antes": "<1>Je mixt programma’s van Google en Microsoft:</1> ChatGPT, met een add-in voor de spreadsheets van beide.",
-          "ahora": "<1>Je combineert programma’s van Google en Microsoft:</1> ChatGPT, met een add-in voor de spreadsheets van beide.",
-          "motivo": "«Je mixt» es anglicismo; «spreadsheets» no es neerlandés"
-        },
-        {
-          "antes": "<1>Je maakt je zorgen over wat ze met je chats doen:</1> Copilot met een persoonlijk account, of ChatGPT met de training-instelling uit.",
-          "ahora": "<1>Je maakt je zorgen over wat ze met je chats doen:</1> Copilot met een persoonlijk account, of ChatGPT met de instelling voor training uit.",
-          "motivo": "«training-instelling» es calco; se dice «instelling voor training»"
-        },
-        {
-          "antes": "Zoek op “ChatGPT” en check of de add-in van OpenAI is voordat je hem toevoegt.",
-          "ahora": "Zoek op “ChatGPT” en controleer of de add-in van OpenAI is voordat je hem toevoegt.",
-          "motivo": "«check» es anglicismo innecesario"
-        },
-        {
-          "antes": "Open hem via de balk bovenaan en log in met je ChatGPT-account.",
-          "ahora": "Open hem via de balk bovenaan en meld je aan met je ChatGPT-account.",
-          "motivo": "«log in» es anglicismo"
-        },
-        {
-          "antes": "<1>Copilot zijn meerdere dingen met dezelfde naam.</1> Die in de app is niet die in Word, en als je de een hebt, heb je de ander niet. We leggen het uit in <2>wat Copilot is</2>.",
-          "ahora": "<1>Copilot is meerdere dingen met dezelfde naam.</1> De Copilot in de app is niet dezelfde als die in Word, en als je de een hebt, heb je de ander niet. We leggen het uit in <2>wat Copilot is</2>.",
-          "motivo": "«Copilot zijn meerdere dingen» es incorrecto; «Die in de app is niet die in Word» suena literal"
-        },
-        {
-          "antes": "<1>Op de computer van je werk bepaalt het bedrijf de regels.</1> Add-ins kunnen geblokkeerd zijn, en de regels over je data zijn anders.",
-          "ahora": "<1>Op de computer van je werk heeft het bedrijf het voor het zeggen.</1> Add-ins kunnen geblokkeerd zijn, en de regels over je gegevens zijn anders.",
-          "motivo": "«bepaalt het bedrijf de regels» es literal; «data» mejor «gegevens»"
-        },
-        {
-          "antes": "<1>ChatGPT leert van je chats als je niet zegt dat het niet mag.</1> Je zet het uit in Settings → Data Controls, bij “Improve the model for everyone”.",
-          "ahora": "<1>ChatGPT leert van je chats, tenzij je aangeeft dat het niet mag.</1> Je zet het uit in Settings → Data Controls, bij “Improve the model for everyone”.",
-          "motivo": "«als je niet zegt dat het niet mag» es torpe"
-        },
-        {
-          "antes": "Beide slaan de plank vol vertrouwen mis. Check namen, data en sommen.",
-          "ahora": "Beide hebben het vol vertrouwen mis. Controleer namen, data en sommen.",
-          "motivo": "«slaan de plank vol vertrouwen mis» es forzado; «Check» anglicismo"
-        },
-        {
-          "antes": "Nee. ChatGPT is van OpenAI en Copilot is van Microsoft. Met Copilot kies je uit meerdere AI-modellen, en elke app heeft z’n eigen knoppen, limieten en regels.",
-          "ahora": "Nee. ChatGPT is van OpenAI en Copilot is van Microsoft. Bij Copilot kun je uit meerdere AI-modellen kiezen, en elke app heeft zijn eigen knoppen, limieten en regels.",
-          "motivo": "«z’n» es coloquial; «te deja elegir» se traduce mejor con «kun je kiezen»"
-        },
-        {
-          "antes": "Gemini maakt korte video’s van een zin of een foto, al niet in alle accounts. Copilot monteert ze met Clipchamp op basis van stockbeelden, en alleen in werkaccounts.",
-          "ahora": "Gemini maakt korte video’s van een zin of een foto, maar niet in alle accounts. Copilot monteert ze met Clipchamp op basis van stockbeelden, en alleen in werkaccounts.",
-          "motivo": "«al niet» suena raro; falta concordancia"
-        },
-        {
-          "antes": "<1>De website lezen die je open hebt:</1> Gemini in Chrome en Copilot in Edge. Die van Chrome komt beetje bij beetje binnen, dus misschien zie je hem nog niet.",
-          "ahora": "<1>De website lezen die je open hebt:</1> Gemini in Chrome en Copilot in Edge. Die van Chrome wordt langzaam uitgerold, dus misschien zie je hem nog niet.",
-          "motivo": "«komt beetje bij beetje binnen» es literal y poco natural"
+          "es": "Con algunas cuentas de Microsoft {n1}, Copilot trabaja dentro del documento. Gemini hace lo mismo, pero en Google Docs, Hojas de cálculo y Presentaciones, y tampoco con todas las cuentas.",
+          "ahora": "Met sommige Microsoft {n1}-accounts werkt Copilot in het document. Gemini doet hetzelfde, maar in Google Docs, Spreadsheets en Presentaties, en ook niet met alle accounts.",
+          "propuesta": "Met sommige Microsoft {n1}-accounts werkt Copilot in het document. Gemini doet hetzelfde, maar in Google Documenten, Spreadsheets en Presentaties, en ook niet met alle accounts.",
+          "motivo": "«Spreadsheets» y «Presentaties» no son los nombres neerlandeses de los productos"
         }
       ],
-      "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 18,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 13,
-      "ejemplos": [
-        {
-          "antes": "W tym arkuszu są wydatki z miesiąca. Powiedz, na co idzie najwięcej pieniędzy w trzech rzeczach, i napisz formułę, która sumuje każdą kategorię.",
-          "ahora": "W tym arkuszu są wydatki z miesiąca. Powiedz, na jakie trzy rzeczy idzie najwięcej pieniędzy, i napisz formułę, która sumuje każdą kategorię.",
-          "motivo": "«na co idzie najwięcej pieniędzy w trzech rzeczach» no tiene sentido; el original pide las tres cosas en que más se gasta"
-        },
-        {
-          "antes": "<1>Przeczytaj stronę, którą masz otwartą:</1> Gemini w Chrome i Copilot w Edge’u. Ten w Chrome pojawia się po trochu, więc może jeszcze go nie widzisz.",
-          "ahora": "<1>Przeczytaj stronę, którą masz otwartą:</1> Gemini w Chrome i Copilot w Edge’u. Ten w Chrome pojawia się stopniowo, więc może jeszcze go nie widzisz.",
-          "motivo": "«po trochu» no es natural; se dice «stopniowo»"
-        },
-        {
-          "antes": "Podłącz pocztę tylko w tej, która bardziej ci się spodobała, i zapytaj ją o wiadomość z tego tygodnia.",
-          "ahora": "Podłącz pocztę tylko w tej, która najbardziej ci się spodobała, i zapytaj ją o wiadomość z tego tygodnia.",
-          "motivo": "«bardziej ci się spodobała» con dos opciones debe ser «bardziej» solo si comparas; el original dice «la que más te haya gustado»"
-        },
-        {
-          "antes": "Obie czasem zmyślają dane. Najważniejsze sprawdzaj.",
-          "ahora": "Obie czasem zmyślają dane. Najważniejsze: sprawdzaj.",
-          "motivo": "falta puntuación y suena telegráfico"
-        },
-        {
-          "antes": "Tak. W Copilot wejdź w swój profil, otwórz „Connectors” i połącz Gmail. Poprosi o zgodę na Twoje konto Google. Działa w przeglądarce i na telefonie.",
-          "ahora": "Tak. W Copilot wejdź w swój profil, otwórz „Connectors” i połącz Gmail. Poprosi o zgodę na twoje konto Google. Działa w przeglądarce i na telefonie.",
-          "motivo": "«Twoje» con mayúscula; trato de tú"
-        },
-        {
-          "antes": "Wahasz się między dwiema? <1>ChatGPT czy Copilot: która jest lepsza?</1>",
-          "ahora": "Wahasz się między dwoma? <1>ChatGPT czy Copilot: która jest lepsza?</1>",
-          "motivo": "«między dwiema» raro; «która» concuerda mal"
-        },
-        {
-          "antes": "Wahasz się między dwiema? <1>Gemini czy Copilot: która jest lepsza?</1>",
-          "ahora": "Wahasz się między dwoma? <1>Gemini czy Copilot: która jest lepsza?</1>",
-          "motivo": "«między dwiema» raro; «która» concuerda mal"
-        },
-        {
-          "antes": "Tak, na Windowsa i na Maca. W Windowsie przychodzi na nowych komputerach z Windows {n1}, a jeśli nie, ściągasz go z Microsoft Store; otwiera się klawiszem Copilot albo przez Windows + C.",
-          "ahora": "Tak, na Windows i na Maca. W Windowsie jest na nowych komputerach z Windows {n1}, a jeśli nie, ściągasz go z Microsoft Store; otwiera się klawiszem Copilot albo przez Windows + C.",
-          "motivo": "«przychodzi» suena literal; «Windowsa» inne niż «Windows»"
-        },
-        {
-          "antes": "ChatGPT i Copilot są podobne, ale nie mieszkają w tym samym miejscu. Czym się różnią w Wordzie, Excelu, Edge, głosie i twoich danych oraz z którym zostać.",
-          "ahora": "ChatGPT i Copilot są podobne, ale nie działają w tym samym miejscu. Czym się różnią w Wordzie, Excelu, Edge, głosie i twoich danych oraz na co się zdecydować.",
-          "motivo": "«mieszkają» literal; «z którym zostać» raro"
-        },
-        {
-          "antes": "Jeśli spędzasz dzień w Edge, Outlooku i OneDrive, najpierw sprawdź Copilota: jest od Microsoftu i już siedzi w środku. Jeśli chcesz AI do wszystkiego, która działa tak samo w każdym programie, zacznij od ChatGPT. A jeśli",
-          "ahora": "Jeśli spędzasz dzień w Edge, Outlooku i OneDrive, najpierw sprawdź Copilota: jest od Microsoftu i już jest w środku. Jeśli chcesz AI do wszystkiego, która działa tak samo w każdym programie, zacznij od ChatGPT. A jeśli s",
-          "motivo": "«siedzi w środku» literal; «AI» sin artículo"
-        },
-        {
-          "antes": "Copilot przychodzi z domu w Wordzie, Excelu i PowerPoint, ale tylko z niektórymi kontami Microsoft {n1}. ChatGPT wchodzi przez dodatek, który instalujesz sam, i działa z każdym kontem ChatGPT.",
-          "ahora": "Copilot jest od razu w Wordzie, Excelu i PowerPoint, ale tylko z niektórymi kontami Microsoft {n1}. ChatGPT wchodzi przez dodatek, który instalujesz sam, i działa z każdym kontem ChatGPT.",
-          "motivo": "«przychodzi z domu» literal"
-        },
-        {
-          "antes": "Z kontem osobistym Microsoft mówi, że nie trenuje swoich bazowych modeli na tym, co piszesz. ChatGPT może to wykorzystać do poprawy, chyba że wyłączysz to w ustawieniach.",
-          "ahora": "Z kontem osobistym Microsoft mówi, że nie trenuje swoich bazowych modeli na tym, co piszesz. ChatGPT może to wykorzystać do ulepszania, chyba że wyłączysz to w ustawieniach.",
-          "motivo": "«Z kontem» incorrecto; «do poprawy» ambiguo"
-        },
-        {
-          "antes": "<1>Pisanie:</1> maile, listy, streszczenia albo pomysły. Tu bardziej rządzi to, jak poprosisz, niż to, której AI używasz: zobacz <2>idealny prompt</2>.",
-          "ahora": "<1>Pisanie:</1> maile, listy, streszczenia albo pomysły. Tu bardziej liczy się to, jak poprosisz, niż to, której AI używasz: zobacz <2>idealny prompt</2>.",
-          "motivo": "«rządzi» literal; «idealny prompt» sin artículo"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 8,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 11,
-      "ejemplos": [
-        {
-          "antes": "<1>Caută în e-mailul și calendarul tău:</1> Gemini cu Gmail și Google Calendar. Copilot cu Outlook și și cu Gmail, dacă îi dai permisiunea.",
-          "ahora": "<1>Caută în e-mailul și calendarul tău:</1> Gemini cu Gmail și Google Calendar. Copilot cu Outlook și cu Gmail, dacă îi dai permisiunea.",
-          "motivo": "«și și» duplicado"
-        },
-        {
-          "antes": "<1>Nu vrei să antreneze pe chat-urile tale:</1> Copilot cu cont personal sau Gemini cu chat-uri temporare.",
-          "ahora": "<1>Nu vrei să antreneze cu chat-urile tale:</1> Copilot cu cont personal sau Gemini cu chat-uri temporare.",
-          "motivo": "«să antreneze pe chat-urile tale» incorrecto; falta «cu»"
-        },
-        {
-          "antes": "Cum se face: cum bagi ChatGPT în Word sau în Excel",
-          "ahora": "Cum se face: bagi ChatGPT în Word sau în Excel",
-          "motivo": "«Cum se face:» ya es el rótulo; sobra «cum»"
-        },
-        {
-          "antes": "<1>A-ți conecta e-mailul înseamnă să-i dai cheia.</1> Fă-o doar dacă o folosești și deconecteaz-o când nu-ți mai trebuie.",
-          "ahora": "<1>Să conectezi e-mailul înseamnă să-i dai cheia.</1> Fă-o doar dacă o folosești și deconecteaz-o când nu-ți mai trebuie.",
-          "motivo": "«A-ți conecta» no concuerda con «să-i dai»; mejor «Să conectezi»"
-        },
-        {
-          "antes": "Amândouă inventează date din când în când. Ce e important, verifică.",
-          "ahora": "Amândouă inventează date din când în când. Important e să verifici.",
-          "motivo": "«Ce e important, verifică» suena a calco; mejor «Important e să verifici»"
-        },
-        {
-          "antes": "Da, pentru Mac (macOS {n1} sau mai nou, cu cip Apple) și pentru Windows {n2} sau mai nou. Se deschide cu Opțiune + Spațiu pe Mac și cu Alt + Spațiu pe Windows, și îi poți da o fereastră la partajat.",
-          "ahora": "Da, pentru Mac (macOS {n1} sau mai nou, cu cip Apple) și pentru Windows {n2} sau mai nou. Se deschide cu Opțiune + Spațiu pe Mac și cu Alt + Spațiu pe Windows, și îi poți partaja o fereastră.",
-          "motivo": "«a partajat» es incorrecto; además «îi poți da o fereastră la partajat» suena literal"
-        },
-        {
-          "antes": "ChatGPT și Copilot se aseamănă, dar nu stau în același loc. În ce diferă la Word, Excel, Edge, voce și datele tale, și cu care să rămâi.",
-          "ahora": "ChatGPT și Copilot se aseamănă, dar nu stau în același loc. În ce diferă la Word, Excel, Edge, voce și datele tale, și pe care să îl alegi.",
-          "motivo": "«cu care să rămâi» suena literal"
-        },
-        {
-          "antes": "Copilot vine din casă în Word, Excel și PowerPoint, dar doar cu unele conturi Microsoft {n1}. ChatGPT intră cu un supliment pe care îl instalezi tu și care merge pentru orice cont ChatGPT.",
-          "ahora": "Copilot vine deja inclus în Word, Excel și PowerPoint, dar doar cu unele conturi Microsoft {n1}. ChatGPT intră cu un add-on pe care îl instalezi tu și care merge pentru orice cont ChatGPT.",
-          "motivo": "«vine din casă» es literal; «supliment» no es el término habitual"
-        },
-        {
-          "antes": "Cu un cont personal, Microsoft spune că nu își antrenează modelele de bază cu ce scrii. ChatGPT poate folosi asta pentru a se îmbunătăți, dacă nu cumva oprești asta din setări.",
-          "ahora": "Cu un cont personal, Microsoft spune că nu își antrenează modelele de bază cu ce scrii. ChatGPT poate folosi asta pentru a se îmbunătăți, dacă nu o oprești din setări.",
-          "motivo": "«dacă nu cumva» cambia el sentido; «asta» repetido"
-        },
-        {
-          "antes": "Aici nu e punctaj, și îți spunem de ce. În celelalte comparații ale noastre îl scoatem din voturile LMArena, care punctează modele separate. Copilot nu apare în listele alea: e o aplicație care te lasă să alegi între mai",
-          "ahora": "Aici nu e punctaj, și îți spunem de ce. În celelalte comparații ale noastre îl scoatem din voturile LMArena, care punctează modele separate. Copilot nu apare în acele liste: e o aplicație care te lasă să alegi între mai ",
-          "motivo": "«listele alea» demasiado coloquial; «să o inventezi» concuerda mal"
-        },
-        {
-          "antes": "Ce poți să te uiți e cum se descurcă ChatGPT la fiecare sarcină: e în <1>Ce AI folosesc pentru…?</1>.",
-          "ahora": "Ce poți să verifici e cum se descurcă ChatGPT la fiecare sarcină: e în <1>Ce AI folosesc pentru…?</1>.",
-          "motivo": "«Ce poți să te uiți» es agramatical"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 9,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3840,
-      "por_revisar": 115,
-      "sellados": 115,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "<1>Att koppla e-posten är att ge bort nyckeln.</1> Gör det bara om du ska använda det och koppla bort det när du inte behöver det.",
-          "ahora": "<1>Att koppla e-posten är att ge nyckeln.</1> Gör det bara om du ska använda det och koppla bort det när du inte behöver det.",
-          "motivo": "«ge bort nyckeln» añade «bort»; el original es darle la llave"
-        },
-        {
-          "antes": "Håll dig till den som hittade det du letade efter utan att du behövde snurra runt.",
-          "ahora": "Håll dig till den som hittade det du letade efter utan krångel.",
-          "motivo": "«utan att du behövde snurra runt» no es natural"
-        },
-        {
-          "antes": "Källa: <1>Gemini-hjälpen: appen i Mac</1> · <2>Gemini-hjälpen: appen i Windows</2> · <3>Gemini-hjälpen: Gemini i Chrome</3> · <4>Gemini-hjälpen: automatisk navigering</4>. Kontrollerat {d1}.",
-          "ahora": "Källa: <1>Gemini-hjälpen: appen i Mac</1> · <2>Gemini-hjälpen: appen i Windows</2> · <3>Gemini-hjälpen: Gemini i Chrome</3> · <4>Gemini-hjälpen: automatisk navigering</4>. Kontrollerat den {d1}.",
-          "motivo": "«Kontrollerat {d1}» suena a traducción literal; falta preposición"
-        },
-        {
-          "antes": "<1>Koppla din mejl:</1> båda kan titta i Gmail eller Outlook om du ger dem tillåtelse. Det förklaras i <2>lektionen om kopplingar</2>.",
-          "ahora": "<1>Koppla din e-post:</1> båda kan titta i Gmail eller Outlook om du ger dem tillåtelse. Det förklaras i <2>lektionen om kopplingar</2>.",
-          "motivo": "«mejl» es correo electrónico, no correo; y «titta i» suena raro"
-        }
-      ],
+      "en_uso": 3834,
+      "por_revisar": 1,
+      "sellados": 1,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 11,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 152,
-    "entrada": 212876,
-    "salida": 19938
+    "llamadas": 6,
+    "entrada": 5537,
+    "salida": 153
   },
-  "gasto_dolares": 0.044,
+  "gasto_dolares": 0.001,
   "avisos": []
 }
