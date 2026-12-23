@@ -1,27 +1,19 @@
 {
-  "fecha": "2026-12-21",
+  "fecha": "2026-12-23",
   "estado": "ok",
   "aviso": null,
   "periodo": {
-    "desde": "2026-12-14",
-    "hasta": "2026-12-20",
-    "anterior_desde": "2026-12-07",
-    "anterior_hasta": "2026-12-13"
+    "desde": "2026-12-16",
+    "hasta": "2026-12-22",
+    "anterior_desde": "2026-12-09",
+    "anterior_hasta": "2026-12-15"
   },
   "visitas": {
-    "total": 239,
-    "anterior": 170,
-    "diferencia": 69,
-    "porcentaje": 40.6,
+    "total": 283,
+    "anterior": 150,
+    "diferencia": 133,
+    "porcentaje": 88.7,
     "por_dia": [
-      {
-        "fecha": "2026-12-14",
-        "visitas": 8
-      },
-      {
-        "fecha": "2026-12-15",
-        "visitas": 6
-      },
       {
         "fecha": "2026-12-16",
         "visitas": 59
@@ -41,71 +33,87 @@
       {
         "fecha": "2026-12-20",
         "visitas": 23
+      },
+      {
+        "fecha": "2026-12-21",
+        "visitas": 45
+      },
+      {
+        "fecha": "2026-12-22",
+        "visitas": 13
       }
     ]
   },
   "paginas": [
     {
       "ruta": "/",
-      "visitas": 96
+      "visitas": 100
     },
     {
       "ruta": "/guias/chatgpt-o-claude/",
-      "visitas": 9
+      "visitas": 15
     },
     {
       "ruta": "/pregunta-en-la-barra/",
+      "visitas": 11
+    },
+    {
+      "ruta": "/novedades/2026-12-19-chatgpt-estrena-video-en-tiempo-real-con-gpt-live-1-2/",
+      "visitas": 10
+    },
+    {
+      "ruta": "/que-ia-te-pega/",
+      "visitas": 10
+    },
+    {
+      "ruta": "/que-ia-uso/leer-pdfs-y-documentos/",
+      "visitas": 8
+    },
+    {
+      "ruta": "/como-lo-hacemos/",
+      "visitas": 7
+    },
+    {
+      "ruta": "/que-ia-uso/",
+      "visitas": 7
+    },
+    {
+      "ruta": "/trucos/edita-una-foto-de-gemini-con-el-editor-borra-cambia-el-estilo-o-recorta/",
       "visitas": 7
     },
     {
       "ruta": "/trucos/pide-a-gemini-que-use-una-app-concreta-escribiendo-en-el-chat/",
       "visitas": 7
-    },
-    {
-      "ruta": "/como-lo-hacemos/",
-      "visitas": 6
-    },
-    {
-      "ruta": "/lo-que-se-cuece/",
-      "visitas": 6
-    },
-    {
-      "ruta": "/que-ia-uso/",
-      "visitas": 6
-    },
-    {
-      "ruta": "/trucos/edita-una-foto-de-gemini-con-el-editor-borra-cambia-el-estilo-o-recorta/",
-      "visitas": 6
-    },
-    {
-      "ruta": "/ias/",
-      "visitas": 4
-    },
-    {
-      "ruta": "/novedades/",
-      "visitas": 4
     }
   ],
   "referentes": [
     {
       "origen": "directo",
-      "visitas": 167
+      "visitas": 184
     },
     {
       "origen": "tokentapas.com",
-      "visitas": 40
+      "visitas": 46
     },
     {
       "origen": "facebook.com",
-      "visitas": 11
+      "visitas": 19
+    },
+    {
+      "origen": "m.facebook.com",
+      "visitas": 12
     },
     {
       "origen": "pinterest.com",
       "visitas": 8
     },
     {
-      "origen": "m.facebook.com",
-      "visitas": 6
+      "origen": "linkedin.com",
+      "visitas": 4
+    },
+    {
+      "origen": "aocr.org",
+      "visitas": 3
     },
     {
       "origen": "google.com",
@@ -127,196 +135,264 @@
     }
   ],
   "seo": {
-    "ok": false,
-    "problemas": [
-      "/: la página responde 403",
-      "/: no tiene descripción para buscadores",
-      "/ias/: la página responde 403",
-      "/ias/: no tiene descripción para buscadores",
-      "/novedades/: la página responde 403",
-      "/novedades/: no tiene descripción para buscadores",
-      "/tematicas/: la página responde 403",
-      "/tematicas/: no tiene descripción para buscadores",
-      "/guias/: la página responde 403",
-      "/guias/: no tiene descripción para buscadores",
-      "/legal/privacidad/: la página responde 403",
-      "/legal/privacidad/: no tiene descripción para buscadores",
-      "el sitemap no responde"
-    ],
+    "ok": true,
+    "problemas": [],
     "paginas": [
       {
         "ruta": "/",
-        "estado": 403,
-        "titulo": "Just a moment...",
-        "descripcion": null,
-        "problemas": [
-          "la página responde 403",
-          "no tiene descripción para buscadores"
-        ]
+        "estado": 200,
+        "titulo": "TokenTapas: ¿qué IA uso para…?",
+        "descripcion": "Qué IA va mejor para cada cosa (escribir, estudiar, programar, crear imágenes…) y para qué sirve cada una. Rankings públicos explicados fácil y con la fuente…",
+        "problemas": []
       },
       {
         "ruta": "/ias/",
-        "estado": 403,
-        "titulo": "Just a moment...",
-        "descripcion": null,
-        "problemas": [
-          "la página responde 403",
-          "no tiene descripción para buscadores"
-        ]
+        "estado": 200,
+        "titulo": "Las 10 IAs que comparamos y qué puede hacer cada una · TokenTapas",
+        "descripcion": "ChatGPT, Claude, Gemini, Copilot, Grok, DeepSeek, Mistral Vibe, Meta AI, Qwen y Kimi: qué puede hacer cada una, qué IA lleva dentro y para qué tareas va mejor.",
+        "problemas": []
       },
       {
         "ruta": "/novedades/",
-        "estado": 403,
-        "titulo": "Just a moment...",
-        "descripcion": null,
-        "problemas": [
-          "la página responde 403",
-          "no tiene descripción para buscadores"
-        ]
+        "estado": 200,
+        "titulo": "Novedades de la IA, contadas fácil y con fuentes · TokenTapas",
+        "descripcion": "Lo nuevo de ChatGPT, Claude, Gemini y el resto: lanzamientos, modelos nuevos y funciones nuevas, contado en pocas líneas y con enlace a la fuente.",
+        "problemas": []
       },
       {
         "ruta": "/tematicas/",
-        "estado": 403,
-        "titulo": "Just a moment...",
-        "descripcion": null,
-        "problemas": [
-          "la página responde 403",
-          "no tiene descripción para buscadores"
-        ]
+        "estado": 200,
+        "titulo": "Herramientas de IA especializadas: imagen, vídeo, música y más",
+        "descripcion": "Herramientas de IA hechas para una sola cosa: crear imágenes, vídeo, música o voz, programar o hacer presentaciones. Para qué sirve cada una.",
+        "problemas": []
       },
       {
         "ruta": "/guias/",
-        "estado": 403,
-        "titulo": "Just a moment...",
-        "descripcion": null,
-        "problemas": [
-          "la página responde 403",
-          "no tiene descripción para buscadores"
-        ]
+        "estado": 200,
+        "titulo": "Guías de IA para empezar: qué es cada una y cuál usar",
+        "descripcion": "Respuestas claras a lo que más se busca sobre la IA: qué es Copilot, qué es Grok, cómo se usa Meta AI en WhatsApp o qué IA utilizar para cada cosa.",
+        "problemas": []
       },
       {
         "ruta": "/legal/privacidad/",
-        "estado": 403,
-        "titulo": "Just a moment...",
-        "descripcion": null,
-        "problemas": [
-          "la página responde 403",
-          "no tiene descripción para buscadores"
-        ]
+        "estado": 200,
+        "titulo": "Política de privacidad · TokenTapas",
+        "descripcion": "Qué datos recoge TokenTapas, para qué los usa y qué derechos tienes. Explicado de forma clara y sencilla.",
+        "problemas": []
       }
     ],
     "enlaces": {
-      "revisados": 0,
+      "revisados": 133,
       "rotos": []
     },
     "sitemap": {
-      "ok": false,
-      "urls": 0,
-      "revisadas": 0,
+      "ok": true,
+      "urls": 1081,
+      "revisadas": 1081,
       "rotas": []
     },
     "robots": {
       "ok": true,
       "menciona_sitemap": true
+    },
+    "puerta": {
+      "estado": "antirrobots",
+      "http": 403
+    },
+    "google": {
+      "estado": "ok",
+      "paginas": [
+        {
+          "ruta": "/",
+          "entra": true,
+          "resultado": "SUCCESSFUL",
+          "ultima_visita": "2026-12-23",
+          "situacion": "Enviada e indexada"
+        },
+        {
+          "ruta": "/ias/",
+          "entra": true,
+          "resultado": "SUCCESSFUL",
+          "ultima_visita": "2026-12-16",
+          "situacion": "Enviada e indexada"
+        },
+        {
+          "ruta": "/novedades/",
+          "entra": true,
+          "resultado": "SUCCESSFUL",
+          "ultima_visita": "2026-12-16",
+          "situacion": "Enviada e indexada"
+        },
+        {
+          "ruta": "/guias/",
+          "entra": true,
+          "resultado": "SUCCESSFUL",
+          "ultima_visita": "2026-12-20",
+          "situacion": "Enviada e indexada"
+        }
+      ]
     }
   },
   "search_console": {
     "estado": "ok",
     "sitio": "sc-domain:tokentapas.com",
     "actual": {
-      "desde": "2026-11-21",
-      "hasta": "2026-12-18"
+      "desde": "2026-11-23",
+      "hasta": "2026-12-20"
     },
     "total": {
-      "clics": 2,
-      "impresiones": 1055,
-      "ctr": 0.0018957345971563982,
-      "posicion": 15.913744075829383
+      "clics": 6,
+      "impresiones": 2708,
+      "ctr": 0.0022156573116691287,
+      "posicion": 17.324593796159526
     },
     "consultas": [
       {
         "consulta": "claude",
         "clics": 0,
-        "impresiones": 55,
+        "impresiones": 222,
         "ctr": 0,
-        "posicion": 6.054545454545455
+        "posicion": 5.490990990990991
       },
       {
         "consulta": "grok",
         "clics": 0,
-        "impresiones": 48,
+        "impresiones": 113,
         "ctr": 0,
-        "posicion": 15.729166666666666
+        "posicion": 16.5929203539823
       },
       {
         "consulta": "gemini",
         "clics": 0,
-        "impresiones": 29,
+        "impresiones": 103,
         "ctr": 0,
-        "posicion": 6.931034482758621
+        "posicion": 5.980582524271845
       },
       {
         "consulta": "copilot",
         "clics": 0,
-        "impresiones": 16,
+        "impresiones": 35,
         "ctr": 0,
-        "posicion": 6.25
+        "posicion": 6.428571428571429
       },
       {
-        "consulta": "mistral vibe",
-        "clics": 0,
-        "impresiones": 15,
-        "ctr": 0,
-        "posicion": 11.133333333333333
+        "consulta": "copilot ai",
+        "clics": 1,
+        "impresiones": 32,
+        "ctr": 0.03125,
+        "posicion": 7.25
       },
       {
         "consulta": "ai toepassingen",
         "clics": 0,
-        "impresiones": 14,
+        "impresiones": 26,
         "ctr": 0,
-        "posicion": 6.642857142857143
+        "posicion": 17.23076923076923
+      },
+      {
+        "consulta": "mistral vibe",
+        "clics": 0,
+        "impresiones": 26,
+        "ctr": 0,
+        "posicion": 12.884615384615385
       },
       {
         "consulta": "meta ia",
-        "clics": 0,
-        "impresiones": 12,
-        "ctr": 0,
-        "posicion": 12.916666666666666
-      },
-      {
-        "consulta": "copilot ai",
-        "clics": 0,
-        "impresiones": 11,
-        "ctr": 0,
-        "posicion": 7.545454545454546
+        "clics": 1,
+        "impresiones": 17,
+        "ctr": 0.058823529411764705,
+        "posicion": 17.294117647058822
       },
       {
         "consulta": "ai-toepassingen",
         "clics": 0,
-        "impresiones": 8,
+        "impresiones": 17,
         "ctr": 0,
-        "posicion": 84.375
-      },
-      {
-        "consulta": "que es copilot",
-        "clics": 0,
-        "impresiones": 8,
-        "ctr": 0,
-        "posicion": 38.25
-      },
-      {
-        "consulta": "qwen ai",
-        "clics": 0,
-        "impresiones": 8,
-        "ctr": 0,
-        "posicion": 9.125
+        "posicion": 59.05882352941177
       },
       {
         "consulta": "copilot yapay zeka",
         "clics": 0,
+        "impresiones": 17,
+        "ctr": 0,
+        "posicion": 9.294117647058824
+      },
+      {
+        "consulta": "meta ai",
+        "clics": 0,
+        "impresiones": 16,
+        "ctr": 0,
+        "posicion": 32.125
+      },
+      {
+        "consulta": "qwen ai",
+        "clics": 0,
+        "impresiones": 16,
+        "ctr": 0,
+        "posicion": 29.5
+      },
+      {
+        "consulta": "que es copilot",
+        "clics": 0,
+        "impresiones": 13,
+        "ctr": 0,
+        "posicion": 54.53846153846154
+      },
+      {
+        "consulta": "deepseek",
+        "clics": 0,
+        "impresiones": 12,
+        "ctr": 0,
+        "posicion": 23.666666666666668
+      },
+      {
+        "consulta": "qwen",
+        "clics": 0,
+        "impresiones": 10,
+        "ctr": 0,
+        "posicion": 21.2
+      },
+      {
+        "consulta": "qwen chat",
+        "clics": 0,
+        "impresiones": 10,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
+        "consulta": "conexion ias",
+        "clics": 0,
+        "impresiones": 9,
+        "ctr": 0,
+        "posicion": 74.33333333333333
+      },
+      {
+        "consulta": "toepassingen ai",
+        "clics": 0,
+        "impresiones": 9,
+        "ctr": 0,
+        "posicion": 66.88888888888889
+      },
+      {
+        "consulta": "cloude",
+        "clics": 0,
+        "impresiones": 8,
+        "ctr": 0,
+        "posicion": 5.5
+      },
+      {
+        "consulta": "qwenç",
+        "clics": 0,
+        "impresiones": 8,
+        "ctr": 0,
+        "posicion": 37.125
+      },
+      {
+        "consulta": "chatgpt o gemini",
+        "clics": 0,
         "impresiones": 7,
         "ctr": 0,
-        "posicion": 9.285714285714286
+        "posicion": 72.57142857142857
       },
       {
         "consulta": "grok ai",
@@ -326,46 +402,81 @@
         "posicion": 9.285714285714286
       },
       {
-        "consulta": "conexion ias",
+        "consulta": "kimi",
         "clics": 0,
-        "impresiones": 6,
+        "impresiones": 7,
         "ctr": 0,
-        "posicion": 66.66666666666667
+        "posicion": 31.428571428571427
       },
       {
-        "consulta": "deepseek",
+        "consulta": "que es microsoft copilot",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 86.71428571428571
+      },
+      {
+        "consulta": "vibe mistral",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 27.714285714285715
+      },
+      {
+        "consulta": "chat gpt gemini",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 13.333333333333334
+        "posicion": 47
       },
       {
         "consulta": "copilot ki",
         "clics": 0,
-        "impresiones": 5,
+        "impresiones": 6,
         "ctr": 0,
-        "posicion": 8.4
+        "posicion": 7.833333333333333
       },
       {
-        "consulta": "meta ai",
+        "consulta": "wqwen",
+        "clics": 0,
+        "impresiones": 6,
+        "ctr": 0,
+        "posicion": 77.33333333333333
+      },
+      {
+        "consulta": "que tal es copilot como ia",
         "clics": 0,
         "impresiones": 5,
         "ctr": 0,
-        "posicion": 45
+        "posicion": 61.4
       },
       {
-        "consulta": "qwen chat",
+        "consulta": "welche ki für was",
         "clics": 0,
         "impresiones": 5,
         "ctr": 0,
-        "posicion": 3.4
+        "posicion": 86.8
       },
       {
-        "consulta": "kimi",
+        "consulta": "ia de copilot",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 26.25
+        "posicion": 44.75
+      },
+      {
+        "consulta": "ki webapps",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 99
+      },
+      {
+        "consulta": "mistralvibe",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 6
       },
       {
         "consulta": "qween ai",
@@ -375,18 +486,39 @@
         "posicion": 51.75
       },
       {
-        "consulta": "qwen",
+        "consulta": "trasformare pdf in podcast",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 35.5
+        "posicion": 93.5
       },
       {
-        "consulta": "cloude",
+        "consulta": "chat gpt se queda pensando",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 6.666666666666667
+        "posicion": 8
+      },
+      {
+        "consulta": "cladue",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 6
+      },
+      {
+        "consulta": "claude o chatgpt",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 89.33333333333333
+      },
+      {
+        "consulta": "claude.ai",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 8
       },
       {
         "consulta": "cluade",
@@ -396,6 +528,90 @@
         "posicion": 6.666666666666667
       },
       {
+        "consulta": "copilot ia",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 17.333333333333332
+      },
+      {
+        "consulta": "darmowe ai",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 65.66666666666667
+      },
+      {
+        "consulta": "dokumente analysieren ki",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 91.33333333333333
+      },
+      {
+        "consulta": "doof gevoel in tong690iafbeeldingen, ai-overzicht, gerelateerde zoekopdrachten.00",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 70.33333333333333
+      },
+      {
+        "consulta": "gemini wat is dat",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 91.33333333333333
+      },
+      {
+        "consulta": "grook",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 4.666666666666666
+      },
+      {
+        "consulta": "ia copilot",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 27.333333333333332
+      },
+      {
+        "consulta": "inteligencia artificial de copilot",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 65
+      },
+      {
+        "consulta": "ki copilot",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 31.666666666666668
+      },
+      {
+        "consulta": "layout grafico gemini",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 61.666666666666664
+      },
+      {
+        "consulta": "meta ai gratis",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 48
+      },
+      {
+        "consulta": "meta ai whatsapp",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 31
+      },
+      {
         "consulta": "metas ai",
         "clics": 0,
         "impresiones": 3,
@@ -403,32 +619,60 @@
         "posicion": 30.666666666666668
       },
       {
-        "consulta": "mistralvibe",
+        "consulta": "microsoft copilot",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 5.333333333333333
+        "posicion": 7.333333333333333
       },
       {
-        "consulta": "que es microsoft copilot",
+        "consulta": "modifica immagini con gemini",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 86.66666666666667
+        "posicion": 7.666666666666667
       },
       {
-        "consulta": "que tal es copilot como ia",
+        "consulta": "pdf en podcast",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 63.666666666666664
+        "posicion": 87
       },
       {
-        "consulta": "vibe mistral",
+        "consulta": "quen",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 9
+        "posicion": 8.333333333333332
+      },
+      {
+        "consulta": "qwen ai en español",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 23
+      },
+      {
+        "consulta": "qwin",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 61
+      },
+      {
+        "consulta": "what is qwen",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 80.33333333333333
+      },
+      {
+        "consulta": ".net ai toepassingen",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 79.5
       },
       {
         "consulta": "a quoi sert copilot",
@@ -438,6 +682,27 @@
         "posicion": 56.5
       },
       {
+        "consulta": "ai copliot",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 7
+      },
+      {
+        "consulta": "ai meta",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 31
+      },
+      {
+        "consulta": "ai programmeren",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 99.5
+      },
+      {
         "consulta": "ai test kitchen",
         "clics": 0,
         "impresiones": 2,
@@ -445,11 +710,74 @@
         "posicion": 88
       },
       {
-        "consulta": "cladue",
+        "consulta": "ai voorbeelden",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 7
+        "posicion": 34
+      },
+      {
+        "consulta": "bästa ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 69
+      },
+      {
+        "consulta": "ben jij ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 74
+      },
+      {
+        "consulta": "chatgpt desconectado",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 34.5
+      },
+      {
+        "consulta": "chatgpt gemini",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 9.5
+      },
+      {
+        "consulta": "chatgpt stuck on working",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "consulta": "chatgpt stuck thinking",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
+        "consulta": "claude ai svenska",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 88
+      },
+      {
+        "consulta": "clauide",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 2
+      },
+      {
+        "consulta": "convertir pdf en podcast",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 88
       },
       {
         "consulta": "copilat",
@@ -466,13 +794,6 @@
         "posicion": 7
       },
       {
-        "consulta": "copilot ia",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
         "consulta": "copilot que es",
         "clics": 0,
         "impresiones": 2,
@@ -487,6 +808,13 @@
         "posicion": 5.5
       },
       {
+        "consulta": "copilotai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 62.5
+      },
+      {
         "consulta": "deepseek co to jest",
         "clics": 0,
         "impresiones": 2,
@@ -494,11 +822,25 @@
         "posicion": 11
       },
       {
-        "consulta": "doof gevoel in tong690iafbeeldingen, ai-overzicht, gerelateerde zoekopdrachten.00",
+        "consulta": "dit antwoord kon niet worden geladen chatgpt",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 71
+        "posicion": 9
+      },
+      {
+        "consulta": "dokumentenvergleich ki",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 96
+      },
+      {
+        "consulta": "doof gevoel tong690iafbeeldingen, ai-overzicht, gerelateerde zoekopdrachten.00",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 89.5
       },
       {
         "consulta": "el prompt perfecto",
@@ -508,6 +850,27 @@
         "posicion": 6
       },
       {
+        "consulta": "exempel på ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 95.5
+      },
+      {
+        "consulta": "existe alguma api de ia gratuita",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 79
+      },
+      {
+        "consulta": "gemini fragen",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 38
+      },
+      {
         "consulta": "gork",
         "clics": 0,
         "impresiones": 2,
@@ -515,11 +878,18 @@
         "posicion": 7
       },
       {
-        "consulta": "ia copilot",
+        "consulta": "gpt gemini",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 10
+        "posicion": 13.5
+      },
+      {
+        "consulta": "how does microsoft copilot use generative ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 6.5
       },
       {
         "consulta": "ia microsoft copilot",
@@ -536,18 +906,25 @@
         "posicion": 65
       },
       {
-        "consulta": "ki webapps",
+        "consulta": "is copilot ai",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 99
+        "posicion": 90
       },
       {
-        "consulta": "meta ai whatsapp",
+        "consulta": "ki dokumentenvergleich",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 21
+        "posicion": 92
+      },
+      {
+        "consulta": "kimi ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 58.5
       },
       {
         "consulta": "meta ia para whatsapp",
@@ -557,11 +934,39 @@
         "posicion": 46.5
       },
       {
+        "consulta": "meta ne işe yarar",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 85.5
+      },
+      {
+        "consulta": "microsoft 365 copilot c est quoi",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 74
+      },
+      {
         "consulta": "mistra vibe",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
         "posicion": 7.5
+      },
+      {
+        "consulta": "mistral ai chat",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 43
+      },
+      {
+        "consulta": "mit gemini sprechen ohne tippen zu müssen",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 10.5
       },
       {
         "consulta": "para que serve o copilot da microsoft",
@@ -578,11 +983,18 @@
         "posicion": 42
       },
       {
-        "consulta": "pdf en podcast",
+        "consulta": "programmeren met ai",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 86
+        "posicion": 99.5
+      },
+      {
+        "consulta": "qu est ce que grok",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 78.5
       },
       {
         "consulta": "que es copilot y para que sirve",
@@ -592,11 +1004,60 @@
         "posicion": 38.5
       },
       {
+        "consulta": "que es meta ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 88
+      },
+      {
+        "consulta": "qwe",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 38
+      },
+      {
         "consulta": "qweb ai",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
         "posicion": 11
+      },
+      {
+        "consulta": "qwen ia",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 63.5
+      },
+      {
+        "consulta": "qwen studio ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 42.5
+      },
+      {
+        "consulta": "qwen vs qwen studio",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
+        "consulta": "qwen]",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 64.5
+      },
+      {
+        "consulta": "qwench",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 50.5
       },
       {
         "consulta": "qwin ia",
@@ -606,20 +1067,6 @@
         "posicion": 43
       },
       {
-        "consulta": "toepassingen ai",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 94.5
-      },
-      {
-        "consulta": "trasformare pdf in podcast",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 89.5
-      },
-      {
         "consulta": "use meta ai",
         "clics": 0,
         "impresiones": 2,
@@ -627,7 +1074,49 @@
         "posicion": 26.5
       },
       {
+        "consulta": "vad heter microsofts ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 46
+      },
+      {
+        "consulta": "vibe mistral ai",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 47.5
+      },
+      {
         "consulta": "vibes mistral",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 5.5
+      },
+      {
+        "consulta": "wat is microsoft copilot",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 92
+      },
+      {
+        "consulta": "what is copilot",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 59
+      },
+      {
+        "consulta": "what is microsoft ai called",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 84.5
+      },
+      {
+        "consulta": "what is microsoft copilot",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
@@ -641,11 +1130,18 @@
         "posicion": 60
       },
       {
-        "consulta": ".net ai toepassingen",
+        "consulta": "zwei dokumente vergleichen ki",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 95
+      },
+      {
+        "consulta": "¿qué es copilot 365?",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 78
+        "posicion": 6
       },
       {
         "consulta": "10 ias",
@@ -655,6 +1151,13 @@
         "posicion": 9
       },
       {
+        "consulta": "abrir meta ai",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 33
+      },
+      {
         "consulta": "agenci ai w planowaniu",
         "clics": 0,
         "impresiones": 1,
@@ -662,11 +1165,39 @@
         "posicion": 53
       },
       {
+        "consulta": "ai assistent maken",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 23
+      },
+      {
+        "consulta": "ai claude",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 38
+      },
+      {
         "consulta": "ai copilot",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 48
+      },
+      {
+        "consulta": "ai do kodowania",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 91
+      },
+      {
+        "consulta": "ai gratuita",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 27
       },
       {
         "consulta": "ai lista",
@@ -683,11 +1214,18 @@
         "posicion": 94
       },
       {
-        "consulta": "ai programmeren",
+        "consulta": "ai yang paling pintar",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 99
+        "posicion": 41
+      },
+      {
+        "consulta": "aiutami a collegare le mie app: gmail, calendar, slack, notion, outlook, google sheets",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 2
       },
       {
         "consulta": "analisis de documentos con ia",
@@ -695,6 +1233,62 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 51
+      },
+      {
+        "consulta": "apa itu copilot microsoft",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 70
+      },
+      {
+        "consulta": "apa itu microsoft 365 copilot",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 72
+      },
+      {
+        "consulta": "aplikasi grok buat apa",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 37
+      },
+      {
+        "consulta": "aplikasi queen ai",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 66
+      },
+      {
+        "consulta": "artificiële intelligentie gratis",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 77
+      },
+      {
+        "consulta": "asistent ai pentru teme",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 18
+      },
+      {
+        "consulta": "bei chatgpt nicht gefunden werden",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 87
+      },
+      {
+        "consulta": "c est quoi microsoft 365 copilot",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 70
       },
       {
         "consulta": "c'est quoi meta al",
@@ -711,6 +1305,13 @@
         "posicion": 74
       },
       {
+        "consulta": "can't upload files to gemini",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
         "consulta": "cara download file di chatgpt",
         "clics": 0,
         "impresiones": 1,
@@ -725,11 +1326,60 @@
         "posicion": 92
       },
       {
-        "consulta": "chatgpt o gemini",
+        "consulta": "ce face aplicatia copilot",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 79
+        "posicion": 41
+      },
+      {
+        "consulta": "chat gpt o gemini",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 60
+      },
+      {
+        "consulta": "chat gpt van google",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 64
+      },
+      {
+        "consulta": "chat.qwen",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
+        "consulta": "chat.qwn",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
+        "consulta": "chatgpt bloqué",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
+        "consulta": "chatgpt just thinking",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
+        "consulta": "chatgpt keeps thinking",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
       },
       {
         "consulta": "chatgpt oder claude",
@@ -746,6 +1396,13 @@
         "posicion": 46
       },
       {
+        "consulta": "chatgpt stuck at thinking",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
         "consulta": "cipolot",
         "clics": 0,
         "impresiones": 1,
@@ -753,14 +1410,56 @@
         "posicion": 5
       },
       {
-        "consulta": "claude ai svenska",
+        "consulta": "claud4e",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 86
+        "posicion": 2
       },
       {
-        "consulta": "claude.ai",
+        "consulta": "claude ada apa aja",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "consulta": "claude ai vs chatgpt deutsch",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 67
+      },
+      {
+        "consulta": "claude ki deutsch kostenlos",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 54
+      },
+      {
+        "consulta": "claude sau chatgpt",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "consulta": "claudeai",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
+        "consulta": "clauded",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 2
+      },
+      {
+        "consulta": "claudfe",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
@@ -774,6 +1473,13 @@
         "posicion": 9
       },
       {
+        "consulta": "clauyde",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 1
+      },
+      {
         "consulta": "clayude",
         "clics": 0,
         "impresiones": 1,
@@ -781,11 +1487,39 @@
         "posicion": 3
       },
       {
+        "consulta": "come cancellare foto su gemini",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "consulta": "come faccio a caricare una foto su gemini",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 11
+      },
+      {
+        "consulta": "comment fonctionne l'analyse de documents par ia",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 46
+      },
+      {
         "consulta": "comment modifier une photo avec gemini",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 57
+      },
+      {
+        "consulta": "comment se connecter à chatgpt",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 55
       },
       {
         "consulta": "como atribuir turnos de forma justa usando agendamento baseado em algoritmos?",
@@ -809,6 +1543,13 @@
         "posicion": 27
       },
       {
+        "consulta": "conexão interrompida. aguardando a resposta completa",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 51
+      },
+      {
         "consulta": "convertir pdf a podcast",
         "clics": 0,
         "impresiones": 1,
@@ -823,6 +1564,13 @@
         "posicion": 3
       },
       {
+        "consulta": "copilot +",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
         "consulta": "copilot 365 para que serve",
         "clics": 0,
         "impresiones": 1,
@@ -830,11 +1578,46 @@
         "posicion": 19
       },
       {
+        "consulta": "copilot adalah",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 89
+      },
+      {
+        "consulta": "copilot ai à¸ªà¸£à¹‰à¸²à¸‡à¸ à¸²à¸ž",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
         "consulta": "copilot ai svenska",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 53
+      },
+      {
+        "consulta": "copilot di microsoft",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 56
+      },
+      {
+        "consulta": "copilot do czego służy",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
+        "consulta": "copilot o que é",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 90
       },
       {
         "consulta": "copilote ia",
@@ -851,529 +1634,254 @@
         "posicion": 1
       },
       {
-        "consulta": "gemini ai ngobrol",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 61
-      },
-      {
-        "consulta": "gemini ce este",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 67
-      },
-      {
-        "consulta": "gemini wat is dat",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 92
-      },
-      {
-        "consulta": "geminierase",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 19
-      },
-      {
-        "consulta": "generatore immagini orale maturità",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 25
-      },
-      {
-        "consulta": "grok a",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 20
-      },
-      {
-        "consulta": "grok que es",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 77
-      },
-      {
-        "consulta": "grok.",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 56
-      },
-      {
-        "consulta": "grokco",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 5
-      },
-      {
-        "consulta": "hoe word ik zichtbaar in gemini?",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 6
-      },
-      {
-        "consulta": "how does microsoft copilot use generative ai",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 6
-      },
-      {
-        "consulta": "ia de copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 56
-      },
-      {
-        "consulta": "ia drock",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
-        "consulta": "ia lecture de document",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 98
-      },
-      {
-        "consulta": "inteligencia artificial de copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 63
-      },
-      {
-        "consulta": "jak działa copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 2
-      },
-      {
-        "consulta": "ki copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
-        "consulta": "künstliche intelligenz copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 85
-      },
-      {
-        "consulta": "meta al",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 69
-      },
-      {
-        "consulta": "meta inteligencia artificial",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 34
-      },
-      {
-        "consulta": "meta.ai]",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 7
-      },
-      {
-        "consulta": "meta.ia",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 19
-      },
-      {
-        "consulta": "microsoft copilo",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
-        "consulta": "microsoft copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
-        "consulta": "microsoft copilot c'est quoi",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 88
-      },
-      {
-        "consulta": "microsoft copilot was ist das",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 98
-      },
-      {
-        "consulta": "mistal vibe",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 11
-      },
-      {
-        "consulta": "mistral vibe docs",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 56
-      },
-      {
-        "consulta": "mistral vibe glm 5.4",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
-        "consulta": "mit gemini sprechen ohne tippen zu müssen",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
-        "consulta": "o que é copilot no windows",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 65
-      },
-      {
-        "consulta": "o que é meta ai no whatsapp",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 85
-      },
-      {
-        "consulta": "o que é meta al",
+        "consulta": "cos è m365 copilot",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 74
       },
       {
-        "consulta": "o que significa meta ai",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 86
-      },
-      {
-        "consulta": "para que es la app copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 2
-      },
-      {
-        "consulta": "para que sirve copilot en pc",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 5
-      },
-      {
-        "consulta": "para que sirve grok",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 9
-      },
-      {
-        "consulta": "pillowfort",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 43
-      },
-      {
-        "consulta": "pra que serve o copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 30
-      },
-      {
-        "consulta": "q es copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 11
-      },
-      {
-        "consulta": "qual é a ia da microsoft",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 11
-      },
-      {
-        "consulta": "que es copilot?",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 2
-      },
-      {
-        "consulta": "que es grok",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 90
-      },
-      {
-        "consulta": "que es mistral vibe",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
-        "consulta": "que hace copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 11
-      },
-      {
-        "consulta": "que ia utilizar para cada cosa",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 19
-      },
-      {
-        "consulta": "que puedo hacer con deepseek",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 9
-      },
-      {
-        "consulta": "qw",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 5
-      },
-      {
-        "consulta": "qwan ia",
+        "consulta": "crock ki",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 35
-      },
-      {
-        "consulta": "qwen ai chat",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 3
-      },
-      {
-        "consulta": "qwen ao",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 6
-      },
-      {
-        "consulta": "qwen ia",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 60
-      },
-      {
-        "consulta": "qwen ia chat",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 3
-      },
-      {
-        "consulta": "qwent",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 73
-      },
-      {
-        "consulta": "qwent ia",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 6
-      },
-      {
-        "consulta": "retocar",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 73
-      },
-      {
-        "consulta": "revision de documentos con ia",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 98
-      },
-      {
-        "consulta": "tcopilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 2
-      },
-      {
-        "consulta": "vibe mistral ai",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
-        "consulta": "was ist copilot app",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 86
-      },
-      {
-        "consulta": "was macht copilot",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 57
-      },
-      {
-        "consulta": "wat is het verschil tussen chatgpt en claude",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 93
-      },
-      {
-        "consulta": "what can deepseek do",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 11
-      },
-      {
-        "consulta": "what is grok good at doing",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
-        "consulta": "what is qwen",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 82
-      },
-      {
-        "consulta": "what is qwen good at",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 7
-      },
-      {
-        "consulta": "чат qwen",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 28
       }
     ],
     "paginas": [
-      {
-        "url": "https://tokentapas.com/trucos/habla-con-gemini-en-voz-alta-y-sin-escribir-con-gemini-live/",
-        "ruta": "/trucos/habla-con-gemini-en-voz-alta-y-sin-escribir-con-gemini-live/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 64,
-        "ctr": 0,
-        "posicion": 8.5625
-      },
       {
         "url": "https://tokentapas.com/pl/ai/claude/",
         "ruta": "/pl/ai/claude/",
         "idioma": "pl",
         "clics": 0,
-        "impresiones": 57,
+        "impresiones": 157,
         "ctr": 0,
-        "posicion": 5.9298245614035086
+        "posicion": 4.872611464968153
       },
       {
-        "url": "https://tokentapas.com/guias/que-es-copilot/",
-        "ruta": "/guias/que-es-copilot/",
-        "idioma": "es",
+        "url": "https://tokentapas.com/en/guides/chatgpt-stuck-thinking/",
+        "ruta": "/en/guides/chatgpt-stuck-thinking/",
+        "idioma": "en",
         "clics": 0,
-        "impresiones": 42,
+        "impresiones": 141,
         "ctr": 0,
-        "posicion": 27.833333333333332
-      },
-      {
-        "url": "https://tokentapas.com/guias/que-es-grok/",
-        "ruta": "/guias/que-es-grok/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 31,
-        "ctr": 0,
-        "posicion": 13.806451612903226
-      },
-      {
-        "url": "https://tokentapas.com/ia/qwen/",
-        "ruta": "/ia/qwen/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 31,
-        "ctr": 0,
-        "posicion": 26.387096774193548
+        "posicion": 9.815602836879433
       },
       {
         "url": "https://tokentapas.com/nl/ai/gemini/",
         "ruta": "/nl/ai/gemini/",
         "idioma": "nl",
         "clics": 0,
+        "impresiones": 108,
+        "ctr": 0,
+        "posicion": 9.61111111111111
+      },
+      {
+        "url": "https://tokentapas.com/guias/que-es-copilot/",
+        "ruta": "/guias/que-es-copilot/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 81,
+        "ctr": 0,
+        "posicion": 32.54320987654321
+      },
+      {
+        "url": "https://tokentapas.com/en/guides/gemini-wont-let-me-upload-a-photo/",
+        "ruta": "/en/guides/gemini-wont-let-me-upload-a-photo/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 73,
+        "ctr": 0,
+        "posicion": 10.232876712328768
+      },
+      {
+        "url": "https://tokentapas.com/trucos/habla-con-gemini-en-voz-alta-y-sin-escribir-con-gemini-live/",
+        "ruta": "/trucos/habla-con-gemini-en-voz-alta-y-sin-escribir-con-gemini-live/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 68,
+        "ctr": 0,
+        "posicion": 9.808823529411764
+      },
+      {
+        "url": "https://tokentapas.com/guias/que-es-grok/",
+        "ruta": "/guias/que-es-grok/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 57,
+        "ctr": 0,
+        "posicion": 13.228070175438596
+      },
+      {
+        "url": "https://tokentapas.com/nl/school/wie-heeft-wat/",
+        "ruta": "/nl/school/wie-heeft-wat/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 55,
+        "ctr": 0,
+        "posicion": 40.10909090909091
+      },
+      {
+        "url": "https://tokentapas.com/id/ai/grok/",
+        "ruta": "/id/ai/grok/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 50,
+        "ctr": 0,
+        "posicion": 8.940000000000001
+      },
+      {
+        "url": "https://tokentapas.com/it/guide/gemini-non-carica-la-foto/",
+        "ruta": "/it/guide/gemini-non-carica-la-foto/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 50,
+        "ctr": 0,
+        "posicion": 7.84
+      },
+      {
+        "url": "https://tokentapas.com/it/ia/claude/",
+        "ruta": "/it/ia/claude/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 46,
+        "ctr": 0,
+        "posicion": 5.043478260869565
+      },
+      {
+        "url": "https://tokentapas.com/id/panduan/gemini-tidak-bisa-unggah-foto/",
+        "ruta": "/id/panduan/gemini-tidak-bisa-unggah-foto/",
+        "idioma": "id",
+        "clics": 1,
+        "impresiones": 45,
+        "ctr": 0.022222222222222223,
+        "posicion": 8.022222222222222
+      },
+      {
+        "url": "https://tokentapas.com/en/guides/what-is-qwen/",
+        "ruta": "/en/guides/what-is-qwen/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 38,
+        "ctr": 0,
+        "posicion": 43.421052631578945
+      },
+      {
+        "url": "https://tokentapas.com/nl/ai/claude/",
+        "ruta": "/nl/ai/claude/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 38,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
+        "url": "https://tokentapas.com/guias/que-es-qwen/",
+        "ruta": "/guias/que-es-qwen/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 36,
+        "ctr": 0,
+        "posicion": 14.75
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/gemini-foto-hochladen-geht-nicht/",
+        "ruta": "/de/ratgeber/gemini-foto-hochladen-geht-nicht/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 35,
+        "ctr": 0,
+        "posicion": 7.9714285714285715
+      },
+      {
+        "url": "https://tokentapas.com/pl/poradniki/gemini-nie-przyjmuje-zdjecia/",
+        "ruta": "/pl/poradniki/gemini-nie-przyjmuje-zdjecia/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 34,
+        "ctr": 0,
+        "posicion": 7.970588235294118
+      },
+      {
+        "url": "https://tokentapas.com/ia/qwen/",
+        "ruta": "/ia/qwen/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 33,
+        "ctr": 0,
+        "posicion": 26.757575757575758
+      },
+      {
+        "url": "https://tokentapas.com/fr/guides/copilot-c-est-quoi/",
+        "ruta": "/fr/guides/copilot-c-est-quoi/",
+        "idioma": "fr",
+        "clics": 1,
+        "impresiones": 32,
+        "ctr": 0.03125,
+        "posicion": 27.125
+      },
+      {
+        "url": "https://tokentapas.com/fr/guides/meta-ai-c-est-quoi/",
+        "ruta": "/fr/guides/meta-ai-c-est-quoi/",
+        "idioma": "fr",
+        "clics": 1,
+        "impresiones": 32,
+        "ctr": 0.03125,
+        "posicion": 16.5
+      },
+      {
+        "url": "https://tokentapas.com/en/guides/what-is-mistral-vibe-and-whats-it-for/",
+        "ruta": "/en/guides/what-is-mistral-vibe-and-whats-it-for/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 31,
+        "ctr": 0,
+        "posicion": 15.387096774193548
+      },
+      {
+        "url": "https://tokentapas.com/id/tips/ngobrol-sama-gemini-pakai-suara-tanpa-ngetik-dengan-gemini-live/",
+        "ruta": "/id/tips/ngobrol-sama-gemini-pakai-suara-tanpa-ngetik-dengan-gemini-live/",
+        "idioma": "id",
+        "clics": 0,
         "impresiones": 30,
         "ctr": 0,
-        "posicion": 9.766666666666667
+        "posicion": 9.933333333333334
+      },
+      {
+        "url": "https://tokentapas.com/en/tips/edit-a-gemini-photo-with-the-editor-erase-change-the-style-or-crop/",
+        "ruta": "/en/tips/edit-a-gemini-photo-with-the-editor-erase-change-the-style-or-crop/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 28,
+        "ctr": 0,
+        "posicion": 7.107142857142857
+      },
+      {
+        "url": "https://tokentapas.com/tr/rehberler/gemini-fotograf-yuklemiyor/",
+        "ruta": "/tr/rehberler/gemini-fotograf-yuklemiyor/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 28,
+        "ctr": 0,
+        "posicion": 8.25
+      },
+      {
+        "url": "https://tokentapas.com/guias/que-es-meta-ai/",
+        "ruta": "/guias/que-es-meta-ai/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 26,
+        "ctr": 0,
+        "posicion": 40.80769230769231
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/was-ist-grok/",
+        "ruta": "/de/ratgeber/was-ist-grok/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 25,
+        "ctr": 0,
+        "posicion": 35.72
       },
       {
         "url": "https://tokentapas.com/trucos/pide-a-gemini-que-te-haga-un-grafico-a-partir-de-tu-hoja-de-calculo/",
@@ -1385,22 +1893,40 @@
         "posicion": 7.72
       },
       {
-        "url": "https://tokentapas.com/en/guides/chatgpt-stuck-thinking/",
-        "ruta": "/en/guides/chatgpt-stuck-thinking/",
-        "idioma": "en",
+        "url": "https://tokentapas.com/id/panduan/apa-itu-grok/",
+        "ruta": "/id/panduan/apa-itu-grok/",
+        "idioma": "id",
         "clics": 0,
         "impresiones": 24,
         "ctr": 0,
-        "posicion": 11.125
+        "posicion": 10.375
       },
       {
-        "url": "https://tokentapas.com/nl/school/wie-heeft-wat/",
-        "ruta": "/nl/school/wie-heeft-wat/",
-        "idioma": "nl",
+        "url": "https://tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/",
+        "ruta": "/guias/gemini-no-me-deja-subir-una-foto/",
+        "idioma": "es",
         "clics": 0,
-        "impresiones": 24,
+        "impresiones": 23,
         "ctr": 0,
-        "posicion": 39.875
+        "posicion": 8.521739130434781
+      },
+      {
+        "url": "https://tokentapas.com/fr/guides/gemini-refuse-ma-photo/",
+        "ruta": "/fr/guides/gemini-refuse-ma-photo/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 22,
+        "ctr": 0,
+        "posicion": 8.636363636363637
+      },
+      {
+        "url": "https://tokentapas.com/tr/yapay-zeka/copilot/",
+        "ruta": "/tr/yapay-zeka/copilot/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 20,
+        "ctr": 0,
+        "posicion": 9
       },
       {
         "url": "https://tokentapas.com/ia/copilot/",
@@ -1412,22 +1938,31 @@
         "posicion": 13.473684210526315
       },
       {
-        "url": "https://tokentapas.com/id/ai/grok/",
-        "ruta": "/id/ai/grok/",
-        "idioma": "id",
+        "url": "https://tokentapas.com/ia/mistral/",
+        "ruta": "/ia/mistral/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 19,
+        "ctr": 0,
+        "posicion": 14.526315789473685
+      },
+      {
+        "url": "https://tokentapas.com/sv/guider/chatgpt-fastnar-och-tanker/",
+        "ruta": "/sv/guider/chatgpt-fastnar-och-tanker/",
+        "idioma": "sv",
         "clics": 0,
         "impresiones": 18,
         "ctr": 0,
-        "posicion": 8.61111111111111
+        "posicion": 8.333333333333332
       },
       {
-        "url": "https://tokentapas.com/fr/guides/meta-ai-c-est-quoi/",
-        "ruta": "/fr/guides/meta-ai-c-est-quoi/",
-        "idioma": "fr",
+        "url": "https://tokentapas.com/de/ratgeber/chatgpt-haengt-beim-nachdenken/",
+        "ruta": "/de/ratgeber/chatgpt-haengt-beim-nachdenken/",
+        "idioma": "de",
         "clics": 0,
         "impresiones": 17,
         "ctr": 0,
-        "posicion": 22.058823529411764
+        "posicion": 12.529411764705882
       },
       {
         "url": "https://tokentapas.com/ia/meta-ai/",
@@ -1439,49 +1974,67 @@
         "posicion": 10.058823529411764
       },
       {
-        "url": "https://tokentapas.com/id/tips/ngobrol-sama-gemini-pakai-suara-tanpa-ngetik-dengan-gemini-live/",
-        "ruta": "/id/tips/ngobrol-sama-gemini-pakai-suara-tanpa-ngetik-dengan-gemini-live/",
-        "idioma": "id",
+        "url": "https://tokentapas.com/de/ratgeber/was-ist-copilot/",
+        "ruta": "/de/ratgeber/was-ist-copilot/",
+        "idioma": "de",
         "clics": 0,
         "impresiones": 16,
         "ctr": 0,
-        "posicion": 11.1875
+        "posicion": 30.4375
       },
       {
-        "url": "https://tokentapas.com/en/guides/what-is-mistral-vibe-and-whats-it-for/",
-        "ruta": "/en/guides/what-is-mistral-vibe-and-whats-it-for/",
+        "url": "https://tokentapas.com/en/ai/qwen/",
+        "ruta": "/en/ai/qwen/",
         "idioma": "en",
+        "clics": 0,
+        "impresiones": 16,
+        "ctr": 0,
+        "posicion": 46.3125
+      },
+      {
+        "url": "https://tokentapas.com/nl/gidsen/gemini-foto-uploaden-lukt-niet/",
+        "ruta": "/nl/gidsen/gemini-foto-uploaden-lukt-niet/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 16,
+        "ctr": 0,
+        "posicion": 7.625
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/was-ist-qwen/",
+        "ruta": "/de/ratgeber/was-ist-qwen/",
+        "idioma": "de",
         "clics": 0,
         "impresiones": 15,
         "ctr": 0,
-        "posicion": 9.666666666666666
+        "posicion": 22.933333333333334
       },
       {
-        "url": "https://tokentapas.com/en/tips/edit-a-gemini-photo-with-the-editor-erase-change-the-style-or-crop/",
-        "ruta": "/en/tips/edit-a-gemini-photo-with-the-editor-erase-change-the-style-or-crop/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 15,
-        "ctr": 0,
-        "posicion": 7
-      },
-      {
-        "url": "https://tokentapas.com/guias/que-es-qwen/",
-        "ruta": "/guias/que-es-qwen/",
+        "url": "https://tokentapas.com/escuela/conectores/",
+        "ruta": "/escuela/conectores/",
         "idioma": "es",
         "clics": 0,
         "impresiones": 15,
         "ctr": 0,
-        "posicion": 6.466666666666667
+        "posicion": 48.333333333333336
       },
       {
-        "url": "https://tokentapas.com/ia/mistral/",
-        "ruta": "/ia/mistral/",
-        "idioma": "es",
+        "url": "https://tokentapas.com/id/panduan/apa-itu-copilot/",
+        "ruta": "/id/panduan/apa-itu-copilot/",
+        "idioma": "id",
         "clics": 0,
         "impresiones": 15,
         "ctr": 0,
-        "posicion": 12.333333333333334
+        "posicion": 22.466666666666665
+      },
+      {
+        "url": "https://tokentapas.com/id/panduan/pesan-claude-terlalu-panjang/",
+        "ruta": "/id/panduan/pesan-claude-terlalu-panjang/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 15,
+        "ctr": 0,
+        "posicion": 7.266666666666667
       },
       {
         "url": "https://tokentapas.com/trucos/organiza-cada-proyecto-en-un-cuaderno-de-gemini-con-su-propio-contexto/",
@@ -1497,81 +2050,288 @@
         "ruta": "/ia/grok/",
         "idioma": "es",
         "clics": 0,
-        "impresiones": 13,
+        "impresiones": 14,
         "ctr": 0,
-        "posicion": 30.23076923076923
+        "posicion": 29.428571428571427
       },
       {
-        "url": "https://tokentapas.com/de/ratgeber/was-ist-grok/",
-        "ruta": "/de/ratgeber/was-ist-grok/",
+        "url": "https://tokentapas.com/id/panduan/chatgpt-macet-saat-berpikir/",
+        "ruta": "/id/panduan/chatgpt-macet-saat-berpikir/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 14,
+        "ctr": 0,
+        "posicion": 7.857142857142857
+      },
+      {
+        "url": "https://tokentapas.com/pl/lista-ai/",
+        "ruta": "/pl/lista-ai/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 14,
+        "ctr": 0,
+        "posicion": 6.214285714285714
+      },
+      {
+        "url": "https://tokentapas.com/pl/poradniki/chatgpt-mysli-i-nie-odpowiada/",
+        "ruta": "/pl/poradniki/chatgpt-mysli-i-nie-odpowiada/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 14,
+        "ctr": 0,
+        "posicion": 9.214285714285714
+      },
+      {
+        "url": "https://tokentapas.com/ro/lista-ai/",
+        "ruta": "/ro/lista-ai/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 14,
+        "ctr": 0,
+        "posicion": 6.285714285714286
+      },
+      {
+        "url": "https://tokentapas.com/de/tipps/bearbeite-ein-gemini-foto-im-editor-wegradieren-stil-andern-oder-zuschneiden/",
+        "ruta": "/de/tipps/bearbeite-ein-gemini-foto-im-editor-wegradieren-stil-andern-oder-zuschneiden/",
         "idioma": "de",
         "clics": 0,
-        "impresiones": 12,
+        "impresiones": 13,
         "ctr": 0,
-        "posicion": 29.75
+        "posicion": 9.23076923076923
       },
       {
-        "url": "https://tokentapas.com/escuela/conectores/",
-        "ruta": "/escuela/conectores/",
+        "url": "https://tokentapas.com/pl/ai/deepseek/",
+        "ruta": "/pl/ai/deepseek/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 13,
+        "ctr": 0,
+        "posicion": 19.846153846153847
+      },
+      {
+        "url": "https://tokentapas.com/guias/chatgpt-o-gemini/",
+        "ruta": "/guias/chatgpt-o-gemini/",
         "idioma": "es",
         "clics": 0,
         "impresiones": 12,
         "ctr": 0,
-        "posicion": 38
+        "posicion": 55.583333333333336
+      },
+      {
+        "url": "https://tokentapas.com/it/consigli/modifica-una-foto-di-gemini-con-leditor-cancella-cambia-lo-stile-o-ritaglia/",
+        "ruta": "/it/consigli/modifica-una-foto-di-gemini-con-leditor-cancella-cambia-lo-stile-o-ritaglia/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 12,
+        "ctr": 0,
+        "posicion": 6.5
+      },
+      {
+        "url": "https://tokentapas.com/it/guide/cos-e-copilot/",
+        "ruta": "/it/guide/cos-e-copilot/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 12,
+        "ctr": 0,
+        "posicion": 24.916666666666668
+      },
+      {
+        "url": "https://tokentapas.com/pt/guias/o-que-e-meta-ai/",
+        "ruta": "/pt/guias/o-que-e-meta-ai/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 12,
+        "ctr": 0,
+        "posicion": 35.75
       },
       {
         "url": "https://tokentapas.com/trucos/edita-una-foto-de-gemini-con-el-editor-borra-cambia-el-estilo-o-recorta/",
         "ruta": "/trucos/edita-una-foto-de-gemini-con-el-editor-borra-cambia-el-estilo-o-recorta/",
         "idioma": "es",
         "clics": 0,
+        "impresiones": 12,
+        "ctr": 0,
+        "posicion": 9.416666666666666
+      },
+      {
+        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/pdfs-und-dokumente-lesen/",
+        "ruta": "/de/welche-ki-nutze-ich/pdfs-und-dokumente-lesen/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 11,
+        "ctr": 0,
+        "posicion": 83.36363636363636
+      },
+      {
+        "url": "https://tokentapas.com/en/guides/what-is-copilot/",
+        "ruta": "/en/guides/what-is-copilot/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 11,
+        "ctr": 0,
+        "posicion": 50.72727272727273
+      },
+      {
+        "url": "https://tokentapas.com/guias/chatgpt-se-queda-pensando/",
+        "ruta": "/guias/chatgpt-se-queda-pensando/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 11,
+        "ctr": 0,
+        "posicion": 9.272727272727273
+      },
+      {
+        "url": "https://tokentapas.com/it/consigli/parla-con-gemini-ad-alta-voce-e-senza-scrivere-con-gemini-live/",
+        "ruta": "/it/consigli/parla-con-gemini-ad-alta-voce-e-senza-scrivere-con-gemini-live/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 11,
+        "ctr": 0,
+        "posicion": 7.636363636363637
+      },
+      {
+        "url": "https://tokentapas.com/it/guide/che-cose-mistral-vibe-e-a-cosa-serve/",
+        "ruta": "/it/guide/che-cose-mistral-vibe-e-a-cosa-serve/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 11,
+        "ctr": 0,
+        "posicion": 10.545454545454545
+      },
+      {
+        "url": "https://tokentapas.com/ro/trucuri/vorbeste-cu-gemini-cu-voce-tare-si-fara-sa-scrii-cu-gemini-live/",
+        "ruta": "/ro/trucuri/vorbeste-cu-gemini-cu-voce-tare-si-fara-sa-scrii-cu-gemini-live/",
+        "idioma": "ro",
+        "clics": 0,
         "impresiones": 11,
         "ctr": 0,
         "posicion": 9.363636363636363
       },
       {
-        "url": "https://tokentapas.com/de/ratgeber/was-ist-copilot/",
-        "ruta": "/de/ratgeber/was-ist-copilot/",
+        "url": "https://tokentapas.com/de/ratgeber/chatgpt-anmeldung-geht-nicht/",
+        "ruta": "/de/ratgeber/chatgpt-anmeldung-geht-nicht/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 10,
         "ctr": 0,
-        "posicion": 37.6
+        "posicion": 8.6
       },
       {
-        "url": "https://tokentapas.com/fr/guides/copilot-c-est-quoi/",
-        "ruta": "/fr/guides/copilot-c-est-quoi/",
+        "url": "https://tokentapas.com/fr/astuces/retouche-une-photo-de-gemini-avec-lediteur-efface-change-le-style-ou-recadre/",
+        "ruta": "/fr/astuces/retouche-une-photo-de-gemini-avec-lediteur-efface-change-le-style-ou-recadre/",
         "idioma": "fr",
         "clics": 0,
         "impresiones": 10,
         "ctr": 0,
-        "posicion": 46.4
+        "posicion": 18.9
       },
       {
-        "url": "https://tokentapas.com/guias/que-es-meta-ai/",
-        "ruta": "/guias/que-es-meta-ai/",
-        "idioma": "es",
+        "url": "https://tokentapas.com/id/ai/copilot/",
+        "ruta": "/id/ai/copilot/",
+        "idioma": "id",
         "clics": 0,
         "impresiones": 10,
         "ctr": 0,
-        "posicion": 28.3
+        "posicion": 14.4
       },
       {
-        "url": "https://tokentapas.com/tr/yapay-zeka/copilot/",
-        "ruta": "/tr/yapay-zeka/copilot/",
-        "idioma": "tr",
+        "url": "https://tokentapas.com/pt/guias/o-que-e-copilot/",
+        "ruta": "/pt/guias/o-que-e-copilot/",
+        "idioma": "pt",
         "clics": 0,
         "impresiones": 10,
         "ctr": 0,
-        "posicion": 8.7
+        "posicion": 49.3
       },
       {
-        "url": "https://tokentapas.com/pl/poradniki/gemini-nie-przyjmuje-zdjecia/",
-        "ruta": "/pl/poradniki/gemini-nie-przyjmuje-zdjecia/",
-        "idioma": "pl",
+        "url": "https://tokentapas.com/ro/ghiduri/ce-este-copilot/",
+        "ruta": "/ro/ghiduri/ce-este-copilot/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 10,
+        "ctr": 0,
+        "posicion": 11.3
+      },
+      {
+        "url": "https://tokentapas.com/sv/alla-ai/",
+        "ruta": "/sv/alla-ai/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 10,
+        "ctr": 0,
+        "posicion": 38.1
+      },
+      {
+        "url": "https://tokentapas.com/sv/guider/kan-inte-logga-in-pa-chatgpt/",
+        "ruta": "/sv/guider/kan-inte-logga-in-pa-chatgpt/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 10,
+        "ctr": 0,
+        "posicion": 7.8
+      },
+      {
+        "url": "https://tokentapas.com/sv/guider/vad-ar-meta-ai/",
+        "ruta": "/sv/guider/vad-ar-meta-ai/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 10,
+        "ctr": 0,
+        "posicion": 12.6
+      },
+      {
+        "url": "https://tokentapas.com/en/guides/cant-log-in-to-chatgpt/",
+        "ruta": "/en/guides/cant-log-in-to-chatgpt/",
+        "idioma": "en",
         "clics": 0,
         "impresiones": 9,
         "ctr": 0,
-        "posicion": 7.777777777777778
+        "posicion": 11.88888888888889
+      },
+      {
+        "url": "https://tokentapas.com/ia-gratis/",
+        "ruta": "/ia-gratis/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 9,
+        "ctr": 0,
+        "posicion": 4.333333333333334
+      },
+      {
+        "url": "https://tokentapas.com/id/ai/claude/",
+        "ruta": "/id/ai/claude/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 9,
+        "ctr": 0,
+        "posicion": 12.333333333333334
+      },
+      {
+        "url": "https://tokentapas.com/id/ai/meta-ai/",
+        "ruta": "/id/ai/meta-ai/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 9,
+        "ctr": 0,
+        "posicion": 18.77777777777778
+      },
+      {
+        "url": "https://tokentapas.com/nl/tips/bewerk-een-foto-van-gemini-met-de-editor-wis-verander-de-stijl-of-snijd-bij/",
+        "ruta": "/nl/tips/bewerk-een-foto-van-gemini-met-de-editor-wis-verander-de-stijl-of-snijd-bij/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 9,
+        "ctr": 0,
+        "posicion": 8.222222222222221
+      },
+      {
+        "url": "https://tokentapas.com/en/ai-list/",
+        "ruta": "/en/ai-list/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 8,
+        "ctr": 0,
+        "posicion": 28.875
       },
       {
         "url": "https://tokentapas.com/escuela/en-tu-ordenador/",
@@ -1583,31 +2343,31 @@
         "posicion": 7.875
       },
       {
-        "url": "https://tokentapas.com/pl/ai/deepseek/",
-        "ruta": "/pl/ai/deepseek/",
-        "idioma": "pl",
+        "url": "https://tokentapas.com/fr/guides/quest-ce-que-mistral-vibe-et-a-quoi-ca-sert/",
+        "ruta": "/fr/guides/quest-ce-que-mistral-vibe-et-a-quoi-ca-sert/",
+        "idioma": "fr",
         "clics": 0,
         "impresiones": 8,
         "ctr": 0,
-        "posicion": 12.75
+        "posicion": 8.875
       },
       {
-        "url": "https://tokentapas.com/pl/lista-ai/",
-        "ruta": "/pl/lista-ai/",
-        "idioma": "pl",
+        "url": "https://tokentapas.com/id/panduan/apa-itu-qwen/",
+        "ruta": "/id/panduan/apa-itu-qwen/",
+        "idioma": "id",
         "clics": 0,
         "impresiones": 8,
         "ctr": 0,
-        "posicion": 5.625
+        "posicion": 14.875
       },
       {
-        "url": "https://tokentapas.com/pt/guias/o-que-e-copilot/",
-        "ruta": "/pt/guias/o-que-e-copilot/",
+        "url": "https://tokentapas.com/pt/guias/gemini-nao-deixa-enviar-foto/",
+        "ruta": "/pt/guias/gemini-nao-deixa-enviar-foto/",
         "idioma": "pt",
         "clics": 0,
         "impresiones": 8,
         "ctr": 0,
-        "posicion": 39.625
+        "posicion": 7.375
       },
       {
         "url": "https://tokentapas.com/trucos/crea-tu-propio-asistente-con-qwen-agent-y-dale-herramientas/",
@@ -1619,31 +2379,94 @@
         "posicion": 10.75
       },
       {
-        "url": "https://tokentapas.com/nl/ai/claude/",
-        "ruta": "/nl/ai/claude/",
+        "url": "https://tokentapas.com/de/tipps/sprich-laut-mit-gemini-ohne-zu-tippen-mit-gemini-live/",
+        "ruta": "/de/tipps/sprich-laut-mit-gemini-ohne-zu-tippen-mit-gemini-live/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 9.428571428571429
+      },
+      {
+        "url": "https://tokentapas.com/fr/astuces/parle-a-gemini-a-voix-haute-et-sans-ecrire-avec-gemini-live/",
+        "ruta": "/fr/astuces/parle-a-gemini-a-voix-haute-et-sans-ecrire-avec-gemini-live/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 17.428571428571427
+      },
+      {
+        "url": "https://tokentapas.com/ia/gemini/",
+        "ruta": "/ia/gemini/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 9.571428571428571
+      },
+      {
+        "url": "https://tokentapas.com/nl/alle-ais/",
+        "ruta": "/nl/alle-ais/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 7,
         "ctr": 0,
-        "posicion": 7.571428571428571
+        "posicion": 52.714285714285715
       },
       {
-        "url": "https://tokentapas.com/pl/poradniki/chatgpt-mysli-i-nie-odpowiada/",
-        "ruta": "/pl/poradniki/chatgpt-mysli-i-nie-odpowiada/",
+        "url": "https://tokentapas.com/pl/ai/copilot/",
+        "ruta": "/pl/ai/copilot/",
         "idioma": "pl",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 4.142857142857142
+      },
+      {
+        "url": "https://tokentapas.com/pl/poradniki/nie-moge-zalogowac-sie-do-chatgpt/",
+        "ruta": "/pl/poradniki/nie-moge-zalogowac-sie-do-chatgpt/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 8.571428571428571
+      },
+      {
+        "url": "https://tokentapas.com/pt/guias/o-que-e-mistral-vibe-e-para-que-serve/",
+        "ruta": "/pt/guias/o-que-e-mistral-vibe-e-para-que-serve/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 8.142857142857142
+      },
+      {
+        "url": "https://tokentapas.com/pt/truques/fale-com-o-gemini-em-voz-alta-e-sem-digitar-com-o-gemini-live/",
+        "ruta": "/pt/truques/fale-com-o-gemini-em-voz-alta-e-sem-digitar-com-o-gemini-live/",
+        "idioma": "pt",
         "clics": 0,
         "impresiones": 7,
         "ctr": 0,
         "posicion": 9
       },
       {
-        "url": "https://tokentapas.com/tr/rehberler/gemini-fotograf-yuklemiyor/",
-        "ruta": "/tr/rehberler/gemini-fotograf-yuklemiyor/",
+        "url": "https://tokentapas.com/sv/knep/spara-ett-svar-fran-chatgpt-i-ditt-projekt-sa-att-du-kan-ateranvanda-det/",
+        "ruta": "/sv/knep/spara-ett-svar-fran-chatgpt-i-ditt-projekt-sa-att-du-kan-ateranvanda-det/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 7,
+        "ctr": 0,
+        "posicion": 9.714285714285714
+      },
+      {
+        "url": "https://tokentapas.com/tr/rehberler/meta-ai-nedir/",
+        "ruta": "/tr/rehberler/meta-ai-nedir/",
         "idioma": "tr",
         "clics": 0,
         "impresiones": 7,
         "ctr": 0,
-        "posicion": 8
+        "posicion": 51.857142857142854
       },
       {
         "url": "https://tokentapas.com/en/ai/gemini/",
@@ -1664,22 +2487,13 @@
         "posicion": 9
       },
       {
-        "url": "https://tokentapas.com/fr/astuces/retouche-une-photo-de-gemini-avec-lediteur-efface-change-le-style-ou-recadre/",
-        "ruta": "/fr/astuces/retouche-une-photo-de-gemini-avec-lediteur-efface-change-le-style-ou-recadre/",
-        "idioma": "fr",
-        "clics": 0,
-        "impresiones": 6,
-        "ctr": 0,
-        "posicion": 16.333333333333336
-      },
-      {
-        "url": "https://tokentapas.com/ia/gemini/",
-        "ruta": "/ia/gemini/",
+        "url": "https://tokentapas.com/escuela/proyectos/",
+        "ruta": "/escuela/proyectos/",
         "idioma": "es",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 9.833333333333334
+        "posicion": 7.833333333333333
       },
       {
         "url": "https://tokentapas.com/ias/",
@@ -1691,67 +2505,112 @@
         "posicion": 8.5
       },
       {
-        "url": "https://tokentapas.com/id/panduan/apa-itu-grok/",
-        "ruta": "/id/panduan/apa-itu-grok/",
+        "url": "https://tokentapas.com/id/panduan/tidak-bisa-masuk-chatgpt/",
+        "ruta": "/id/panduan/tidak-bisa-masuk-chatgpt/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 9.166666666666666
+        "posicion": 8.5
       },
       {
-        "url": "https://tokentapas.com/it/guide/che-cose-mistral-vibe-e-a-cosa-serve/",
-        "ruta": "/it/guide/che-cose-mistral-vibe-e-a-cosa-serve/",
+        "url": "https://tokentapas.com/it/guide/chatgpt-resta-a-pensare/",
+        "ruta": "/it/guide/chatgpt-resta-a-pensare/",
         "idioma": "it",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 8.833333333333332
+        "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/pl/ai/copilot/",
-        "ruta": "/pl/ai/copilot/",
-        "idioma": "pl",
+        "url": "https://tokentapas.com/nl/gidsen/chatgpt-blijft-nadenken/",
+        "ruta": "/nl/gidsen/chatgpt-blijft-nadenken/",
+        "idioma": "nl",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 3.5
+        "posicion": 16.833333333333336
       },
       {
-        "url": "https://tokentapas.com/pt/guias/o-que-e-mistral-vibe-e-para-que-serve/",
-        "ruta": "/pt/guias/o-que-e-mistral-vibe-e-para-que-serve/",
-        "idioma": "pt",
+        "url": "https://tokentapas.com/nl/gidsen/chatgpt-of-gemini/",
+        "ruta": "/nl/gidsen/chatgpt-of-gemini/",
+        "idioma": "nl",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 7.666666666666667
+        "posicion": 53.333333333333336
       },
       {
-        "url": "https://tokentapas.com/ro/lista-ai/",
-        "ruta": "/ro/lista-ai/",
-        "idioma": "ro",
+        "url": "https://tokentapas.com/nl/tips/",
+        "ruta": "/nl/tips/",
+        "idioma": "nl",
         "clics": 0,
         "impresiones": 6,
         "ctr": 0,
-        "posicion": 6.166666666666667
+        "posicion": 81.66666666666667
       },
       {
-        "url": "https://tokentapas.com/sv/knep/spara-ett-svar-fran-chatgpt-i-ditt-projekt-sa-att-du-kan-ateranvanda-det/",
-        "ruta": "/sv/knep/spara-ett-svar-fran-chatgpt-i-ditt-projekt-sa-att-du-kan-ateranvanda-det/",
-        "idioma": "sv",
-        "clics": 0,
-        "impresiones": 6,
-        "ctr": 0,
-        "posicion": 9.833333333333334
+        "url": "https://tokentapas.com/",
+        "ruta": "/",
+        "idioma": "es",
+        "clics": 2,
+        "impresiones": 5,
+        "ctr": 0.4,
+        "posicion": 16.8
       },
       {
-        "url": "https://tokentapas.com/id/panduan/gemini-tidak-bisa-unggah-foto/",
-        "ruta": "/id/panduan/gemini-tidak-bisa-unggah-foto/",
+        "url": "https://tokentapas.com/id/tips/bikin-asistenmu-sendiri-pakai-qwen-agent-dan-kasih-dia-alat/",
+        "ruta": "/id/tips/bikin-asistenmu-sendiri-pakai-qwen-agent-dan-kasih-dia-alat/",
         "idioma": "id",
         "clics": 1,
         "impresiones": 5,
         "ctr": 0.2,
-        "posicion": 7.2
+        "posicion": 5.6
+      },
+      {
+        "url": "https://tokentapas.com/de/ki-liste/",
+        "ruta": "/de/ki-liste/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 10.8
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/welche-ki-wofuer/",
+        "ruta": "/de/ratgeber/welche-ki-wofuer/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 86.8
+      },
+      {
+        "url": "https://tokentapas.com/de/tipps/bau-dir-deinen-eigenen-assistenten-mit-qwen-agent-und-gib-ihm-werkzeuge/",
+        "ruta": "/de/tipps/bau-dir-deinen-eigenen-assistenten-mit-qwen-agent-und-gib-ihm-werkzeuge/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 6.4
+      },
+      {
+        "url": "https://tokentapas.com/de/tipps/organisiere-jedes-projekt-in-einem-gemini-notizbuch-mit-eigenem-kontext/",
+        "ruta": "/de/tipps/organisiere-jedes-projekt-in-einem-gemini-notizbuch-mit-eigenem-kontext/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 8.6
+      },
+      {
+        "url": "https://tokentapas.com/en/ai/copilot/",
+        "ruta": "/en/ai/copilot/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 9.2
       },
       {
         "url": "https://tokentapas.com/en/ai/meta-ai/",
@@ -1763,13 +2622,13 @@
         "posicion": 38.2
       },
       {
-        "url": "https://tokentapas.com/en/ai/qwen/",
-        "ruta": "/en/ai/qwen/",
+        "url": "https://tokentapas.com/en/school/on-your-computer/",
+        "ruta": "/en/school/on-your-computer/",
         "idioma": "en",
         "clics": 0,
         "impresiones": 5,
         "ctr": 0,
-        "posicion": 50.8
+        "posicion": 11.8
       },
       {
         "url": "https://tokentapas.com/escuela/el-prompt-perfecto/",
@@ -1781,40 +2640,76 @@
         "posicion": 7.8
       },
       {
-        "url": "https://tokentapas.com/it/guide/cos-e-copilot/",
-        "ruta": "/it/guide/cos-e-copilot/",
-        "idioma": "it",
+        "url": "https://tokentapas.com/ia/deepseek/",
+        "ruta": "/ia/deepseek/",
+        "idioma": "es",
         "clics": 0,
         "impresiones": 5,
         "ctr": 0,
-        "posicion": 7.2
+        "posicion": 8.8
       },
       {
-        "url": "https://tokentapas.com/nl/alle-ais/",
-        "ruta": "/nl/alle-ais/",
+        "url": "https://tokentapas.com/ia/kimi/",
+        "ruta": "/ia/kimi/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 17.8
+      },
+      {
+        "url": "https://tokentapas.com/id/ai/qwen/",
+        "ruta": "/id/ai/qwen/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 28
+      },
+      {
+        "url": "https://tokentapas.com/id/daftar-ai/",
+        "ruta": "/id/daftar-ai/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 14
+      },
+      {
+        "url": "https://tokentapas.com/nl/gidsen/wat-is-mistral-vibe-en-waarvoor-is-het/",
+        "ruta": "/nl/gidsen/wat-is-mistral-vibe-en-waarvoor-is-het/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 5,
         "ctr": 0,
-        "posicion": 39.6
+        "posicion": 35.2
       },
       {
-        "url": "https://tokentapas.com/pt/guias/o-que-e-meta-ai/",
-        "ruta": "/pt/guias/o-que-e-meta-ai/",
-        "idioma": "pt",
-        "clics": 0,
-        "impresiones": 5,
-        "ctr": 0,
-        "posicion": 52.8
-      },
-      {
-        "url": "https://tokentapas.com/ro/ghiduri/ce-este-copilot/",
-        "ruta": "/ro/ghiduri/ce-este-copilot/",
+        "url": "https://tokentapas.com/ro/ghiduri/chatgpt-ramane-blocat/",
+        "ruta": "/ro/ghiduri/chatgpt-ramane-blocat/",
         "idioma": "ro",
         "clics": 0,
         "impresiones": 5,
         "ctr": 0,
-        "posicion": 7.4
+        "posicion": 6.8
+      },
+      {
+        "url": "https://tokentapas.com/ro/trucuri/editeaza-o-poza-din-gemini-cu-editorul-sterge-schimba-stilul-sau-decupeaza/",
+        "ruta": "/ro/trucuri/editeaza-o-poza-din-gemini-cu-editorul-sterge-schimba-stilul-sau-decupeaza/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 7.6
+      },
+      {
+        "url": "https://tokentapas.com/tr/rehberler/chatgpt-giris-yapamiyorum/",
+        "ruta": "/tr/rehberler/chatgpt-giris-yapamiyorum/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 5,
+        "ctr": 0,
+        "posicion": 9.2
       },
       {
         "url": "https://tokentapas.com/trucos/guarda-una-respuesta-de-chatgpt-en-tu-proyecto-para-reutilizarla/",
@@ -1826,103 +2721,112 @@
         "posicion": 6
       },
       {
-        "url": "https://tokentapas.com/",
-        "ruta": "/",
-        "idioma": "es",
-        "clics": 1,
-        "impresiones": 4,
-        "ctr": 0.25,
-        "posicion": 20.5
-      },
-      {
-        "url": "https://tokentapas.com/de/ki-liste/",
-        "ruta": "/de/ki-liste/",
+        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/webseite-oder-app-bauen/",
+        "ruta": "/de/welche-ki-nutze-ich/webseite-oder-app-bauen/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 10.75
+        "posicion": 99
       },
       {
-        "url": "https://tokentapas.com/de/tipps/bearbeite-ein-gemini-foto-im-editor-wegradieren-stil-andern-oder-zuschneiden/",
-        "ruta": "/de/tipps/bearbeite-ein-gemini-foto-im-editor-wegradieren-stil-andern-oder-zuschneiden/",
-        "idioma": "de",
-        "clics": 0,
-        "impresiones": 4,
-        "ctr": 0,
-        "posicion": 9.25
-      },
-      {
-        "url": "https://tokentapas.com/en/ai-list/",
-        "ruta": "/en/ai-list/",
+        "url": "https://tokentapas.com/en/ai/mistral/",
+        "ruta": "/en/ai/mistral/",
         "idioma": "en",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 46.5
+        "posicion": 43.75
       },
       {
-        "url": "https://tokentapas.com/en/ai/copilot/",
-        "ruta": "/en/ai/copilot/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 4,
-        "ctr": 0,
-        "posicion": 9.75
-      },
-      {
-        "url": "https://tokentapas.com/en/guides/gemini-wont-let-me-upload-a-photo/",
-        "ruta": "/en/guides/gemini-wont-let-me-upload-a-photo/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 4,
-        "ctr": 0,
-        "posicion": 9.25
-      },
-      {
-        "url": "https://tokentapas.com/en/school/on-your-computer/",
-        "ruta": "/en/school/on-your-computer/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 4,
-        "ctr": 0,
-        "posicion": 9.25
-      },
-      {
-        "url": "https://tokentapas.com/escuela/proyectos/",
-        "ruta": "/escuela/proyectos/",
+        "url": "https://tokentapas.com/escuela/instrucciones-y-memoria/",
+        "ruta": "/escuela/instrucciones-y-memoria/",
         "idioma": "es",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 8
+        "posicion": 8.5
       },
       {
-        "url": "https://tokentapas.com/fr/astuces/parle-a-gemini-a-voix-haute-et-sans-ecrire-avec-gemini-live/",
-        "ruta": "/fr/astuces/parle-a-gemini-a-voix-haute-et-sans-ecrire-avec-gemini-live/",
+        "url": "https://tokentapas.com/fr/astuces/demande-a-gemini-dutiliser-une-appli-precise-en-tapant-dans-le-chat/",
+        "ruta": "/fr/astuces/demande-a-gemini-dutiliser-une-appli-precise-en-tapant-dans-le-chat/",
         "idioma": "fr",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 8.25
+        "posicion": 12.25
       },
       {
-        "url": "https://tokentapas.com/ia/deepseek/",
-        "ruta": "/ia/deepseek/",
-        "idioma": "es",
+        "url": "https://tokentapas.com/fr/guides/chatgpt-reste-bloque/",
+        "ruta": "/fr/guides/chatgpt-reste-bloque/",
+        "idioma": "fr",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 8.75
+        "posicion": 25.75
       },
       {
-        "url": "https://tokentapas.com/id/ai/copilot/",
-        "ruta": "/id/ai/copilot/",
+        "url": "https://tokentapas.com/fr/liste-ia/",
+        "ruta": "/fr/liste-ia/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/id/ai/gemini/",
+        "ruta": "/id/ai/gemini/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 6.75
+        "posicion": 15.25
+      },
+      {
+        "url": "https://tokentapas.com/id/panduan/chatgpt-atau-gemini/",
+        "ruta": "/id/panduan/chatgpt-atau-gemini/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
+        "url": "https://tokentapas.com/it/consigli/chiedi-a-gemini-di-crearti-un-grafico-dal-tuo-foglio-di-calcolo/",
+        "ruta": "/it/consigli/chiedi-a-gemini-di-crearti-un-grafico-dal-tuo-foglio-di-calcolo/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 48
+      },
+      {
+        "url": "https://tokentapas.com/it/consigli/chiedi-a-gemini-di-usare-unapp-specifica-scrivendo-in-chat/",
+        "ruta": "/it/consigli/chiedi-a-gemini-di-usare-unapp-specifica-scrivendo-in-chat/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 9.25
+      },
+      {
+        "url": "https://tokentapas.com/it/consigli/trasforma-un-articolo-o-un-pdf-in-un-podcast-con-due-conduttori/",
+        "ruta": "/it/consigli/trasforma-un-articolo-o-un-pdf-in-un-podcast-con-due-conduttori/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 93.5
+      },
+      {
+        "url": "https://tokentapas.com/it/guide/non-riesco-ad-accedere-a-chatgpt/",
+        "ruta": "/it/guide/non-riesco-ad-accedere-a-chatgpt/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 15.75
       },
       {
         "url": "https://tokentapas.com/lo-que-se-cuece/",
@@ -1934,13 +2838,40 @@
         "posicion": 6.25
       },
       {
-        "url": "https://tokentapas.com/nl/tips/bewerk-een-foto-van-gemini-met-de-editor-wis-verander-de-stijl-of-snijd-bij/",
-        "ruta": "/nl/tips/bewerk-een-foto-van-gemini-met-de-editor-wis-verander-de-stijl-of-snijd-bij/",
+        "url": "https://tokentapas.com/nl/ai/kimi/",
+        "ruta": "/nl/ai/kimi/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 8
+        "posicion": 38.75
+      },
+      {
+        "url": "https://tokentapas.com/nl/gidsen/wat-is-copilot/",
+        "ruta": "/nl/gidsen/wat-is-copilot/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 68.5
+      },
+      {
+        "url": "https://tokentapas.com/nl/tips/vraag-gemini-om-een-specifieke-app-te-gebruiken-door-in-de-chat-te-typen/",
+        "ruta": "/nl/tips/vraag-gemini-om-een-specifieke-app-te-gebruiken-door-in-de-chat-te-typen/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 6.25
+      },
+      {
+        "url": "https://tokentapas.com/nl/welke-ai/programmeren/",
+        "ruta": "/nl/welke-ai/programmeren/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 99.5
       },
       {
         "url": "https://tokentapas.com/novedades/2026-12-05-google-labs-prueba-pillowfort-un-taller-para-crear-juegos/",
@@ -1952,31 +2883,58 @@
         "posicion": 34.75
       },
       {
-        "url": "https://tokentapas.com/ro/trucuri/editeaza-o-poza-din-gemini-cu-editorul-sterge-schimba-stilul-sau-decupeaza/",
-        "ruta": "/ro/trucuri/editeaza-o-poza-din-gemini-cu-editorul-sterge-schimba-stilul-sau-decupeaza/",
-        "idioma": "ro",
+        "url": "https://tokentapas.com/pl/poradniki/czym-jest-mistral-vibe-i-do-czego-sluzy/",
+        "ruta": "/pl/poradniki/czym-jest-mistral-vibe-i-do-czego-sluzy/",
+        "idioma": "pl",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 7.75
+        "posicion": 6.75
       },
       {
-        "url": "https://tokentapas.com/ro/trucuri/vorbeste-cu-gemini-cu-voce-tare-si-fara-sa-scrii-cu-gemini-live/",
-        "ruta": "/ro/trucuri/vorbeste-cu-gemini-cu-voce-tare-si-fara-sa-scrii-cu-gemini-live/",
-        "idioma": "ro",
+        "url": "https://tokentapas.com/pt/guias/chatgpt-fica-pensando/",
+        "ruta": "/pt/guias/chatgpt-fica-pensando/",
+        "idioma": "pt",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 8.75
+        "posicion": 19
       },
       {
-        "url": "https://tokentapas.com/sv/guider/vad-ar-meta-ai/",
-        "ruta": "/sv/guider/vad-ar-meta-ai/",
+        "url": "https://tokentapas.com/pt/guias/claude-mensagem-longa-demais/",
+        "ruta": "/pt/guias/claude-mensagem-longa-demais/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 11
+      },
+      {
+        "url": "https://tokentapas.com/pt/ia-gratis/",
+        "ruta": "/pt/ia-gratis/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 48.75
+      },
+      {
+        "url": "https://tokentapas.com/sv/ai/meta-ai/",
+        "ruta": "/sv/ai/meta-ai/",
         "idioma": "sv",
         "clics": 0,
         "impresiones": 4,
         "ctr": 0,
-        "posicion": 14
+        "posicion": 20.5
+      },
+      {
+        "url": "https://tokentapas.com/tr/ipuclari/gemini-live-ile-yazmadan-yuksek-sesle-geminiyle-konus/",
+        "ruta": "/tr/ipuclari/gemini-live-ile-yazmadan-yuksek-sesle-geminiyle-konus/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 4,
+        "ctr": 0,
+        "posicion": 23
       },
       {
         "url": "https://tokentapas.com/trucos/pide-a-gemini-que-use-una-app-concreta-escribiendo-en-el-chat/",
@@ -1988,22 +2946,31 @@
         "posicion": 7.5
       },
       {
-        "url": "https://tokentapas.com/de/ratgeber/gemini-foto-hochladen-geht-nicht/",
-        "ruta": "/de/ratgeber/gemini-foto-hochladen-geht-nicht/",
+        "url": "https://tokentapas.com/de/kostenlose-ki/",
+        "ruta": "/de/kostenlose-ki/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 7.666666666666667
+        "posicion": 69
       },
       {
-        "url": "https://tokentapas.com/de/tipps/sprich-laut-mit-gemini-ohne-zu-tippen-mit-gemini-live/",
-        "ruta": "/de/tipps/sprich-laut-mit-gemini-ohne-zu-tippen-mit-gemini-live/",
+        "url": "https://tokentapas.com/de/tipps/lass-dir-von-gemini-ein-diagramm-aus-deiner-tabelle-machen/",
+        "ruta": "/de/tipps/lass-dir-von-gemini-ein-diagramm-aus-deiner-tabelle-machen/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 9
+        "posicion": 5.333333333333333
+      },
+      {
+        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/bilder-erstellen/",
+        "ruta": "/de/welche-ki-nutze-ich/bilder-erstellen/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 8.333333333333332
       },
       {
         "url": "https://tokentapas.com/en/ai/deepseek/",
@@ -2015,49 +2982,148 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/ia/kimi/",
-        "ruta": "/ia/kimi/",
-        "idioma": "es",
+        "url": "https://tokentapas.com/en/ai/kimi/",
+        "ruta": "/en/ai/kimi/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 42.666666666666664
+      },
+      {
+        "url": "https://tokentapas.com/en/tips/build-your-own-assistant-with-qwen-agent-and-give-it-tools/",
+        "ruta": "/en/tips/build-your-own-assistant-with-qwen-agent-and-give-it-tools/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 8.333333333333332
+      },
+      {
+        "url": "https://tokentapas.com/en/tips/talk-to-gemini-out-loud-without-typing-with-gemini-live/",
+        "ruta": "/en/tips/talk-to-gemini-out-loud-without-typing-with-gemini-live/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 24
+      },
+      {
+        "url": "https://tokentapas.com/en/which-ai/translation-and-languages/",
+        "ruta": "/en/which-ai/translation-and-languages/",
+        "idioma": "en",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
         "posicion": 10
       },
       {
-        "url": "https://tokentapas.com/id/panduan/apa-itu-qwen/",
-        "ruta": "/id/panduan/apa-itu-qwen/",
+        "url": "https://tokentapas.com/fr/astuces/transforme-un-article-ou-un-pdf-en-podcast-a-deux-presentateurs/",
+        "ruta": "/fr/astuces/transforme-un-article-ou-un-pdf-en-podcast-a-deux-presentateurs/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 87
+      },
+      {
+        "url": "https://tokentapas.com/fr/ia/grok/",
+        "ruta": "/fr/ia/grok/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 81
+      },
+      {
+        "url": "https://tokentapas.com/id/tips/minta-gemini-bikin-grafik-dari-spreadsheet-kamu/",
+        "ruta": "/id/tips/minta-gemini-bikin-grafik-dari-spreadsheet-kamu/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 4.333333333333334
+        "posicion": 9.666666666666666
       },
       {
-        "url": "https://tokentapas.com/nl/tips/vraag-gemini-om-een-specifieke-app-te-gebruiken-door-in-de-chat-te-typen/",
-        "ruta": "/nl/tips/vraag-gemini-om-een-specifieke-app-te-gebruiken-door-in-de-chat-te-typen/",
+        "url": "https://tokentapas.com/it/guide/chatgpt-o-claude/",
+        "ruta": "/it/guide/chatgpt-o-claude/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 89.33333333333333
+      },
+      {
+        "url": "https://tokentapas.com/nl/school/op-je-computer/",
+        "ruta": "/nl/school/op-je-computer/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 6.666666666666667
+        "posicion": 9.333333333333334
       },
       {
-        "url": "https://tokentapas.com/pl/poradniki/czym-jest-mistral-vibe-i-do-czego-sluzy/",
-        "ruta": "/pl/poradniki/czym-jest-mistral-vibe-i-do-czego-sluzy/",
+        "url": "https://tokentapas.com/novedades/",
+        "ruta": "/novedades/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 6
+      },
+      {
+        "url": "https://tokentapas.com/pl/ai/meta-ai/",
+        "ruta": "/pl/ai/meta-ai/",
         "idioma": "pl",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 5.333333333333333
+        "posicion": 73
       },
       {
-        "url": "https://tokentapas.com/pt/truques/fale-com-o-gemini-em-voz-alta-e-sem-digitar-com-o-gemini-live/",
-        "ruta": "/pt/truques/fale-com-o-gemini-em-voz-alta-e-sem-digitar-com-o-gemini-live/",
+        "url": "https://tokentapas.com/pl/darmowa-ai/",
+        "ruta": "/pl/darmowa-ai/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 65.66666666666667
+      },
+      {
+        "url": "https://tokentapas.com/pl/triki/popros-mistral-vibe-o-podlaczenie-wlasnego-serwera-mcp/",
+        "ruta": "/pl/triki/popros-mistral-vibe-o-podlaczenie-wlasnego-serwera-mcp/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 59.666666666666664
+      },
+      {
+        "url": "https://tokentapas.com/pt/guias/nao-consigo-entrar-no-chatgpt/",
+        "ruta": "/pt/guias/nao-consigo-entrar-no-chatgpt/",
         "idioma": "pt",
         "clics": 0,
         "impresiones": 3,
         "ctr": 0,
-        "posicion": 10.333333333333334
+        "posicion": 26.333333333333332
+      },
+      {
+        "url": "https://tokentapas.com/pt/truques/edita-uma-foto-do-gemini-com-o-editor-apaga-muda-o-estilo-ou-recorta/",
+        "ruta": "/pt/truques/edita-uma-foto-do-gemini-com-o-editor-apaga-muda-o-estilo-ou-recorta/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 7.333333333333333
+      },
+      {
+        "url": "https://tokentapas.com/que-ia-uso/leer-pdfs-y-documentos/",
+        "ruta": "/que-ia-uso/leer-pdfs-y-documentos/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 82
       },
       {
         "url": "https://tokentapas.com/sv/ai/kimi/",
@@ -2069,15 +3135,6 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/sv/ai/meta-ai/",
-        "ruta": "/sv/ai/meta-ai/",
-        "idioma": "sv",
-        "clics": 0,
-        "impresiones": 3,
-        "ctr": 0,
-        "posicion": 9.333333333333334
-      },
-      {
         "url": "https://tokentapas.com/sv/ai/mistral/",
         "ruta": "/sv/ai/mistral/",
         "idioma": "sv",
@@ -2087,49 +3144,94 @@
         "posicion": 12.666666666666666
       },
       {
-        "url": "https://tokentapas.com/de/ratgeber/chatgpt-haengt-beim-nachdenken/",
-        "ruta": "/de/ratgeber/chatgpt-haengt-beim-nachdenken/",
-        "idioma": "de",
+        "url": "https://tokentapas.com/sv/guider/vad-ar-copilot/",
+        "ruta": "/sv/guider/vad-ar-copilot/",
+        "idioma": "sv",
         "clics": 0,
-        "impresiones": 2,
+        "impresiones": 3,
         "ctr": 0,
-        "posicion": 8.5
+        "posicion": 48.333333333333336
       },
       {
-        "url": "https://tokentapas.com/de/ratgeber/was-ist-qwen/",
-        "ruta": "/de/ratgeber/was-ist-qwen/",
-        "idioma": "de",
+        "url": "https://tokentapas.com/tr/ai-listesi/",
+        "ruta": "/tr/ai-listesi/",
+        "idioma": "tr",
         "clics": 0,
-        "impresiones": 2,
+        "impresiones": 3,
         "ctr": 0,
-        "posicion": 33.5
+        "posicion": 7.333333333333333
       },
       {
-        "url": "https://tokentapas.com/de/tipps/bau-dir-deinen-eigenen-assistenten-mit-qwen-agent-und-gib-ihm-werkzeuge/",
-        "ruta": "/de/tipps/bau-dir-deinen-eigenen-assistenten-mit-qwen-agent-und-gib-ihm-werkzeuge/",
-        "idioma": "de",
+        "url": "https://tokentapas.com/tr/ipuclari/geminideki-bir-fotografi-duzenleyiciyle-duzenle-sil-stilini-degistir-ya-da-kirp/",
+        "ruta": "/tr/ipuclari/geminideki-bir-fotografi-duzenleyiciyle-duzenle-sil-stilini-degistir-ya-da-kirp/",
+        "idioma": "tr",
         "clics": 0,
-        "impresiones": 2,
+        "impresiones": 3,
         "ctr": 0,
-        "posicion": 7
+        "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/de/tipps/lass-dir-von-gemini-ein-diagramm-aus-deiner-tabelle-machen/",
-        "ruta": "/de/tipps/lass-dir-von-gemini-ein-diagramm-aus-deiner-tabelle-machen/",
-        "idioma": "de",
+        "url": "https://tokentapas.com/trucos/convierte-un-articulo-o-un-pdf-en-un-podcast-de-dos-presentadores/",
+        "ruta": "/trucos/convierte-un-articulo-o-un-pdf-en-un-podcast-de-dos-presentadores/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 3,
+        "ctr": 0,
+        "posicion": 87.66666666666667
+      },
+      {
+        "url": "https://tokentapas.com/como-lo-hacemos/",
+        "ruta": "/como-lo-hacemos/",
+        "idioma": "es",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
         "posicion": 4
       },
       {
-        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/webseite-oder-app-bauen/",
-        "ruta": "/de/welche-ki-nutze-ich/webseite-oder-app-bauen/",
+        "url": "https://tokentapas.com/de/ki/grok/",
+        "ruta": "/de/ki/grok/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 99
+        "posicion": 23
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/chatgpt-oder-claude/",
+        "ruta": "/de/ratgeber/chatgpt-oder-claude/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 65
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/claude-nachricht-zu-lang/",
+        "ruta": "/de/ratgeber/claude-nachricht-zu-lang/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 4.5
+      },
+      {
+        "url": "https://tokentapas.com/de/ratgeber/was-ist-mistral-vibe-und-wofur-ist-es-gut/",
+        "ruta": "/de/ratgeber/was-ist-mistral-vibe-und-wofur-ist-es-gut/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 7.5
+      },
+      {
+        "url": "https://tokentapas.com/de/tipps/lass-gemini-eine-bestimmte-app-nutzen-indem-du-im-chat-schreibst/",
+        "ruta": "/de/tipps/lass-gemini-eine-bestimmte-app-nutzen-indem-du-im-chat-schreibst/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 38
       },
       {
         "url": "https://tokentapas.com/en/",
@@ -2141,22 +3243,49 @@
         "posicion": 3
       },
       {
-        "url": "https://tokentapas.com/en/ai/mistral/",
-        "ruta": "/en/ai/mistral/",
+        "url": "https://tokentapas.com/en/ai/claude/",
+        "ruta": "/en/ai/claude/",
         "idioma": "en",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 10.5
+        "posicion": 9.5
       },
       {
-        "url": "https://tokentapas.com/en/tips/build-your-own-assistant-with-qwen-agent-and-give-it-tools/",
-        "ruta": "/en/tips/build-your-own-assistant-with-qwen-agent-and-give-it-tools/",
+        "url": "https://tokentapas.com/en/guides/claude-message-too-long/",
+        "ruta": "/en/guides/claude-message-too-long/",
         "idioma": "en",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 7
+        "posicion": 9.5
+      },
+      {
+        "url": "https://tokentapas.com/en/school/projects/",
+        "ruta": "/en/school/projects/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/en/tips/organize-each-project-in-a-gemini-notebook-with-its-own-context/",
+        "ruta": "/en/tips/organize-each-project-in-a-gemini-notebook-with-its-own-context/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 6.5
+      },
+      {
+        "url": "https://tokentapas.com/en/tips/turn-an-article-or-a-pdf-into-a-podcast-with-two-hosts/",
+        "ruta": "/en/tips/turn-an-article-or-a-pdf-into-a-podcast-with-two-hosts/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 6
       },
       {
         "url": "https://tokentapas.com/en/which-ai/paperwork/",
@@ -2177,15 +3306,6 @@
         "posicion": 9.5
       },
       {
-        "url": "https://tokentapas.com/escuela/instrucciones-y-memoria/",
-        "ruta": "/escuela/instrucciones-y-memoria/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 10.5
-      },
-      {
         "url": "https://tokentapas.com/escuela/quien-tiene-que/",
         "ruta": "/escuela/quien-tiene-que/",
         "idioma": "es",
@@ -2204,31 +3324,31 @@
         "posicion": 12.5
       },
       {
-        "url": "https://tokentapas.com/fr/astuces/transforme-un-article-ou-un-pdf-en-podcast-a-deux-presentateurs/",
-        "ruta": "/fr/astuces/transforme-un-article-ou-un-pdf-en-podcast-a-deux-presentateurs/",
+        "url": "https://tokentapas.com/fr/guides/chatgpt-ou-gemini/",
+        "ruta": "/fr/guides/chatgpt-ou-gemini/",
         "idioma": "fr",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 86
+        "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/fr/guides/quest-ce-que-mistral-vibe-et-a-quoi-ca-sert/",
-        "ruta": "/fr/guides/quest-ce-que-mistral-vibe-et-a-quoi-ca-sert/",
+        "url": "https://tokentapas.com/fr/ia/copilot/",
+        "ruta": "/fr/ia/copilot/",
         "idioma": "fr",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 11
+        "posicion": 6
       },
       {
-        "url": "https://tokentapas.com/fr/liste-ia/",
-        "ruta": "/fr/liste-ia/",
+        "url": "https://tokentapas.com/fr/ia/qwen/",
+        "ruta": "/fr/ia/qwen/",
         "idioma": "fr",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 9
+        "posicion": 67
       },
       {
         "url": "https://tokentapas.com/fr/quelle-ia-utiliser/chercher-sur-internet/",
@@ -2240,40 +3360,22 @@
         "posicion": 7
       },
       {
-        "url": "https://tokentapas.com/guias/chatgpt-se-queda-pensando/",
-        "ruta": "/guias/chatgpt-se-queda-pensando/",
+        "url": "https://tokentapas.com/fr/quelle-ia-utiliser/lire-pdf-et-documents/",
+        "ruta": "/fr/quelle-ia-utiliser/lire-pdf-et-documents/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 72
+      },
+      {
+        "url": "https://tokentapas.com/guias/no-puedo-entrar-en-chatgpt/",
+        "ruta": "/guias/no-puedo-entrar-en-chatgpt/",
         "idioma": "es",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 11
-      },
-      {
-        "url": "https://tokentapas.com/id/ai/gemini/",
-        "ruta": "/id/ai/gemini/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 6.5
-      },
-      {
-        "url": "https://tokentapas.com/id/ai/qwen/",
-        "ruta": "/id/ai/qwen/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 8.5
-      },
-      {
-        "url": "https://tokentapas.com/id/panduan/apa-itu-copilot/",
-        "ruta": "/id/panduan/apa-itu-copilot/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 8.5
+        "posicion": 11.5
       },
       {
         "url": "https://tokentapas.com/id/panduan/apa-itu-mistral-vibe-dan-untuk-apa-kegunaannya/",
@@ -2285,22 +3387,22 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/id/tips/bikin-asistenmu-sendiri-pakai-qwen-agent-dan-kasih-dia-alat/",
-        "ruta": "/id/tips/bikin-asistenmu-sendiri-pakai-qwen-agent-dan-kasih-dia-alat/",
+        "url": "https://tokentapas.com/id/sekolah/instruksi-dan-memori/",
+        "ruta": "/id/sekolah/instruksi-dan-memori/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 8
+        "posicion": 9
       },
       {
-        "url": "https://tokentapas.com/id/tips/minta-gemini-bikin-grafik-dari-spreadsheet-kamu/",
-        "ruta": "/id/tips/minta-gemini-bikin-grafik-dari-spreadsheet-kamu/",
+        "url": "https://tokentapas.com/id/tips/simpan-jawaban-chatgpt-di-proyekmu-biar-bisa-dipakai-lagi/",
+        "ruta": "/id/tips/simpan-jawaban-chatgpt-di-proyekmu-biar-bisa-dipakai-lagi/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 5
+        "posicion": 6.5
       },
       {
         "url": "https://tokentapas.com/id/tips/simpan-jawaban-chatgpt-di-proyekmu-untuk-dipakai-lagi/",
@@ -2312,58 +3414,31 @@
         "posicion": 39.5
       },
       {
-        "url": "https://tokentapas.com/it/consigli/parla-con-gemini-ad-alta-voce-e-senza-scrivere-con-gemini-live/",
-        "ruta": "/it/consigli/parla-con-gemini-ad-alta-voce-e-senza-scrivere-con-gemini-live/",
+        "url": "https://tokentapas.com/it/consigli/traduci-tra-92-lingue-con-qwen-mt/",
+        "ruta": "/it/consigli/traduci-tra-92-lingue-con-qwen-mt/",
         "idioma": "it",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 9.5
+        "posicion": 5.5
       },
       {
-        "url": "https://tokentapas.com/it/consigli/trasforma-un-articolo-o-un-pdf-in-un-podcast-con-due-conduttori/",
-        "ruta": "/it/consigli/trasforma-un-articolo-o-un-pdf-in-un-podcast-con-due-conduttori/",
+        "url": "https://tokentapas.com/it/scuola/connettori/",
+        "ruta": "/it/scuola/connettori/",
         "idioma": "it",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 89.5
-      },
-      {
-        "url": "https://tokentapas.com/nl/gidsen/wat-is-mistral-vibe-en-waarvoor-is-het/",
-        "ruta": "/nl/gidsen/wat-is-mistral-vibe-en-waarvoor-is-het/",
-        "idioma": "nl",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
-        "url": "https://tokentapas.com/nl/school/op-je-computer/",
-        "ruta": "/nl/school/op-je-computer/",
-        "idioma": "nl",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 9
-      },
-      {
-        "url": "https://tokentapas.com/nl/tips/",
-        "ruta": "/nl/tips/",
-        "idioma": "nl",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 71
-      },
-      {
-        "url": "https://tokentapas.com/novedades/",
-        "ruta": "/novedades/",
-        "idioma": "es",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
         "posicion": 6
+      },
+      {
+        "url": "https://tokentapas.com/nl/gidsen/chatgpt-of-claude/",
+        "ruta": "/nl/gidsen/chatgpt-of-claude/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 72
       },
       {
         "url": "https://tokentapas.com/novedades/2026-12-03-mistral-cloud-incorpora-el-modelo-glm-5-4-desde-el-primer/",
@@ -2384,15 +3459,6 @@
         "posicion": 8.5
       },
       {
-        "url": "https://tokentapas.com/pl/ai/meta-ai/",
-        "ruta": "/pl/ai/meta-ai/",
-        "idioma": "pl",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 76.5
-      },
-      {
         "url": "https://tokentapas.com/pt/escola/agentes-e-tarefas/",
         "ruta": "/pt/escola/agentes-e-tarefas/",
         "idioma": "pt",
@@ -2402,22 +3468,13 @@
         "posicion": 3.5
       },
       {
-        "url": "https://tokentapas.com/pt/truques/edita-uma-foto-do-gemini-com-o-editor-apaga-muda-o-estilo-ou-recorta/",
-        "ruta": "/pt/truques/edita-uma-foto-do-gemini-com-o-editor-apaga-muda-o-estilo-ou-recorta/",
+        "url": "https://tokentapas.com/pt/truques/organize-cada-projeto-num-caderno-do-gemini-com-contexto-proprio/",
+        "ruta": "/pt/truques/organize-cada-projeto-num-caderno-do-gemini-com-contexto-proprio/",
         "idioma": "pt",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 6
-      },
-      {
-        "url": "https://tokentapas.com/que-ia-uso/leer-pdfs-y-documentos/",
-        "ruta": "/que-ia-uso/leer-pdfs-y-documentos/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 2,
-        "ctr": 0,
-        "posicion": 74.5
+        "posicion": 22
       },
       {
         "url": "https://tokentapas.com/ro/ai/gemini/",
@@ -2429,8 +3486,53 @@
         "posicion": 79.5
       },
       {
-        "url": "https://tokentapas.com/sv/alla-ai/",
-        "ruta": "/sv/alla-ai/",
+        "url": "https://tokentapas.com/ro/ghiduri/ce-este-mistral-vibe-si-la-ce-foloseste/",
+        "ruta": "/ro/ghiduri/ce-este-mistral-vibe-si-la-ce-foloseste/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 4.5
+      },
+      {
+        "url": "https://tokentapas.com/ro/ghiduri/chatgpt-sau-claude/",
+        "ruta": "/ro/ghiduri/chatgpt-sau-claude/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
+        "url": "https://tokentapas.com/ro/trucuri/salveaza-un-raspuns-de-la-chatgpt-in-proiectul-tau-ca-sa-l-refolosesti/",
+        "ruta": "/ro/trucuri/salveaza-un-raspuns-de-la-chatgpt-in-proiectul-tau-ca-sa-l-refolosesti/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
+        "url": "https://tokentapas.com/sv/ai/claude/",
+        "ruta": "/sv/ai/claude/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 88
+      },
+      {
+        "url": "https://tokentapas.com/sv/ai/grok/",
+        "ruta": "/sv/ai/grok/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 2,
+        "ctr": 0,
+        "posicion": 25.5
+      },
+      {
+        "url": "https://tokentapas.com/sv/guider/gemini-kan-inte-ladda-upp-foto/",
+        "ruta": "/sv/guider/gemini-kan-inte-ladda-upp-foto/",
         "idioma": "sv",
         "clics": 0,
         "impresiones": 2,
@@ -2438,31 +3540,31 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/tr/ai-listesi/",
-        "ruta": "/tr/ai-listesi/",
-        "idioma": "tr",
+        "url": "https://tokentapas.com/sv/vilken-ai/programmera/",
+        "ruta": "/sv/vilken-ai/programmera/",
+        "idioma": "sv",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 7
+        "posicion": 10.5
       },
       {
-        "url": "https://tokentapas.com/tr/ipuclari/gemini-live-ile-yazmadan-yuksek-sesle-geminiyle-konus/",
-        "ruta": "/tr/ipuclari/gemini-live-ile-yazmadan-yuksek-sesle-geminiyle-konus/",
+        "url": "https://tokentapas.com/tr/ipuclari/chatgpt-yanitini-projene-kaydet-ve-tekrar-kullan/",
+        "ruta": "/tr/ipuclari/chatgpt-yanitini-projene-kaydet-ve-tekrar-kullan/",
         "idioma": "tr",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 9
+        "posicion": 9.5
       },
       {
-        "url": "https://tokentapas.com/tr/ipuclari/geminideki-bir-fotografi-duzenleyiciyle-duzenle-sil-stilini-degistir-ya-da-kirp/",
-        "ruta": "/tr/ipuclari/geminideki-bir-fotografi-duzenleyiciyle-duzenle-sil-stilini-degistir-ya-da-kirp/",
+        "url": "https://tokentapas.com/tr/rehberler/claude-mesaj-cok-uzun/",
+        "ruta": "/tr/rehberler/claude-mesaj-cok-uzun/",
         "idioma": "tr",
         "clics": 0,
         "impresiones": 2,
         "ctr": 0,
-        "posicion": 7.5
+        "posicion": 8
       },
       {
         "url": "http://tokentapas.com/",
@@ -2474,13 +3576,31 @@
         "posicion": 1
       },
       {
-        "url": "https://tokentapas.com/como-lo-hacemos/",
-        "ruta": "/como-lo-hacemos/",
-        "idioma": "es",
+        "url": "https://tokentapas.com/de/ki/claude/",
+        "ruta": "/de/ki/claude/",
+        "idioma": "de",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 3
+        "posicion": 54
+      },
+      {
+        "url": "https://tokentapas.com/de/ki/deepseek/",
+        "ruta": "/de/ki/deepseek/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 48
+      },
+      {
+        "url": "https://tokentapas.com/de/ki/kimi/",
+        "ruta": "/de/ki/kimi/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 62
       },
       {
         "url": "https://tokentapas.com/de/neuigkeiten/2026-12-05-google-labs-testet-pillowfort-eine-werkstatt-zum-erstellen-von-spielen/",
@@ -2510,31 +3630,31 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/de/ratgeber/chatgpt-oder-claude/",
-        "ruta": "/de/ratgeber/chatgpt-oder-claude/",
+        "url": "https://tokentapas.com/de/ratgeber/chatgpt-oder-gemini/",
+        "ruta": "/de/ratgeber/chatgpt-oder-gemini/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 63
+        "posicion": 83
       },
       {
-        "url": "https://tokentapas.com/de/tipps/organisiere-jedes-projekt-in-einem-gemini-notizbuch-mit-eigenem-kontext/",
-        "ruta": "/de/tipps/organisiere-jedes-projekt-in-einem-gemini-notizbuch-mit-eigenem-kontext/",
+        "url": "https://tokentapas.com/de/tipps/speichere-eine-chatgpt-antwort-in-deinem-projekt-um-sie-wiederzuverwenden/",
+        "ruta": "/de/tipps/speichere-eine-chatgpt-antwort-in-deinem-projekt-um-sie-wiederzuverwenden/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 2
+        "posicion": 1
       },
       {
-        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/bilder-erstellen/",
-        "ruta": "/de/welche-ki-nutze-ich/bilder-erstellen/",
+        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/freizeit-sport-film-musik/",
+        "ruta": "/de/welche-ki-nutze-ich/freizeit-sport-film-musik/",
         "idioma": "de",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 10
+        "posicion": 5
       },
       {
         "url": "https://tokentapas.com/de/welche-ki-nutze-ich/kreatives-schreiben/",
@@ -2546,6 +3666,15 @@
         "posicion": 9
       },
       {
+        "url": "https://tokentapas.com/de/welche-ki-nutze-ich/wissenschaft-und-geschichte/",
+        "ruta": "/de/welche-ki-nutze-ich/wissenschaft-und-geschichte/",
+        "idioma": "de",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 7
+      },
+      {
         "url": "https://tokentapas.com/en/ai/chatgpt/",
         "ruta": "/en/ai/chatgpt/",
         "idioma": "en",
@@ -2553,15 +3682,6 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 8
-      },
-      {
-        "url": "https://tokentapas.com/en/ai/claude/",
-        "ruta": "/en/ai/claude/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 9
       },
       {
         "url": "https://tokentapas.com/en/ai/grok/",
@@ -2573,22 +3693,22 @@
         "posicion": 10
       },
       {
-        "url": "https://tokentapas.com/en/guides/claude-message-too-long/",
-        "ruta": "/en/guides/claude-message-too-long/",
+        "url": "https://tokentapas.com/en/guides/which-ai-for-each-task/",
+        "ruta": "/en/guides/which-ai-for-each-task/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 7
+      },
+      {
+        "url": "https://tokentapas.com/en/how-we-work/",
+        "ruta": "/en/how-we-work/",
         "idioma": "en",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 8
-      },
-      {
-        "url": "https://tokentapas.com/en/guides/what-is-copilot/",
-        "ruta": "/en/guides/what-is-copilot/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 6
       },
       {
         "url": "https://tokentapas.com/en/news/",
@@ -2627,15 +3747,6 @@
         "posicion": 3
       },
       {
-        "url": "https://tokentapas.com/en/school/projects/",
-        "ruta": "/en/school/projects/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 11
-      },
-      {
         "url": "https://tokentapas.com/en/sources/",
         "ruta": "/en/sources/",
         "idioma": "en",
@@ -2663,15 +3774,6 @@
         "posicion": 9
       },
       {
-        "url": "https://tokentapas.com/en/tips/organize-each-project-in-a-gemini-notebook-with-its-own-context/",
-        "ruta": "/en/tips/organize-each-project-in-a-gemini-notebook-with-its-own-context/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
         "url": "https://tokentapas.com/en/tips/save-a-chatgpt-response-in-your-project-so-you-can-reuse-it/",
         "ruta": "/en/tips/save-a-chatgpt-response-in-your-project-so-you-can-reuse-it/",
         "idioma": "en",
@@ -2679,24 +3781,6 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 10
-      },
-      {
-        "url": "https://tokentapas.com/en/tips/talk-to-gemini-out-loud-without-typing-with-gemini-live/",
-        "ruta": "/en/tips/talk-to-gemini-out-loud-without-typing-with-gemini-live/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 9
-      },
-      {
-        "url": "https://tokentapas.com/en/tips/turn-an-article-or-a-pdf-into-a-podcast-with-two-hosts/",
-        "ruta": "/en/tips/turn-an-article-or-a-pdf-into-a-podcast-with-two-hosts/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 4
       },
       {
         "url": "https://tokentapas.com/en/whats-cooking/",
@@ -2708,6 +3792,15 @@
         "posicion": 10
       },
       {
+        "url": "https://tokentapas.com/en/which-ai/build-a-website-or-app/",
+        "ruta": "/en/which-ai/build-a-website-or-app/",
+        "idioma": "en",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
         "url": "https://tokentapas.com/en/which-ai/read-pdfs-and-documents/",
         "ruta": "/en/which-ai/read-pdfs-and-documents/",
         "idioma": "en",
@@ -2717,15 +3810,6 @@
         "posicion": 7
       },
       {
-        "url": "https://tokentapas.com/en/which-ai/translation-and-languages/",
-        "ruta": "/en/which-ai/translation-and-languages/",
-        "idioma": "en",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 10
-      },
-      {
         "url": "https://tokentapas.com/escuela/",
         "ruta": "/escuela/",
         "idioma": "es",
@@ -2733,6 +3817,15 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 7
+      },
+      {
+        "url": "https://tokentapas.com/escuela/agentes-y-tareas/",
+        "ruta": "/escuela/agentes-y-tareas/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 3
       },
       {
         "url": "https://tokentapas.com/fr/astuces/",
@@ -2753,40 +3846,49 @@
         "posicion": 11
       },
       {
-        "url": "https://tokentapas.com/fr/guides/gemini-refuse-ma-photo/",
-        "ruta": "/fr/guides/gemini-refuse-ma-photo/",
+        "url": "https://tokentapas.com/fr/guides/claude-message-trop-long/",
+        "ruta": "/fr/guides/claude-message-trop-long/",
         "idioma": "fr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/fr/guides/impossible-de-se-connecter-a-chatgpt/",
+        "ruta": "/fr/guides/impossible-de-se-connecter-a-chatgpt/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 55
+      },
+      {
+        "url": "https://tokentapas.com/fr/ia/mistral/",
+        "ruta": "/fr/ia/mistral/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 89
+      },
+      {
+        "url": "https://tokentapas.com/fr/quelle-ia-utiliser/creer-videos/",
+        "ruta": "/fr/quelle-ia-utiliser/creer-videos/",
+        "idioma": "fr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/guias/claude-dice-que-el-mensaje-es-demasiado-largo/",
+        "ruta": "/guias/claude-dice-que-el-mensaje-es-demasiado-largo/",
+        "idioma": "es",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 8
-      },
-      {
-        "url": "https://tokentapas.com/fr/quelle-ia-utiliser/lire-pdf-et-documents/",
-        "ruta": "/fr/quelle-ia-utiliser/lire-pdf-et-documents/",
-        "idioma": "fr",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 98
-      },
-      {
-        "url": "https://tokentapas.com/guias/chatgpt-o-gemini/",
-        "ruta": "/guias/chatgpt-o-gemini/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 79
-      },
-      {
-        "url": "https://tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/",
-        "ruta": "/guias/gemini-no-me-deja-subir-una-foto/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 4
       },
       {
         "url": "https://tokentapas.com/ia/chatgpt/",
@@ -2807,6 +3909,33 @@
         "posicion": 8
       },
       {
+        "url": "https://tokentapas.com/id/",
+        "ruta": "/id/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 92
+      },
+      {
+        "url": "https://tokentapas.com/id/ai-apa-yang-dipakai/buat-web-atau-aplikasi/",
+        "ruta": "/id/ai-apa-yang-dipakai/buat-web-atau-aplikasi/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 11
+      },
+      {
+        "url": "https://tokentapas.com/id/ai-apa-yang-dipakai/menulis-kreatif/",
+        "ruta": "/id/ai-apa-yang-dipakai/menulis-kreatif/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 20
+      },
+      {
         "url": "https://tokentapas.com/id/ai-apa-yang-dipakai/olahraga-film-musik/",
         "ruta": "/id/ai-apa-yang-dipakai/olahraga-film-musik/",
         "idioma": "id",
@@ -2825,13 +3954,13 @@
         "posicion": 10
       },
       {
-        "url": "https://tokentapas.com/id/ai/claude/",
-        "ruta": "/id/ai/claude/",
+        "url": "https://tokentapas.com/id/ai-gratis/",
+        "ruta": "/id/ai-gratis/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 9
+        "posicion": 10
       },
       {
         "url": "https://tokentapas.com/id/ai/deepseek/",
@@ -2843,49 +3972,31 @@
         "posicion": 5
       },
       {
-        "url": "https://tokentapas.com/id/daftar-ai/",
-        "ruta": "/id/daftar-ai/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 9
-      },
-      {
-        "url": "https://tokentapas.com/id/panduan/chatgpt-macet-saat-berpikir/",
-        "ruta": "/id/panduan/chatgpt-macet-saat-berpikir/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 1
-      },
-      {
-        "url": "https://tokentapas.com/id/panduan/pesan-claude-terlalu-panjang/",
-        "ruta": "/id/panduan/pesan-claude-terlalu-panjang/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 5
-      },
-      {
-        "url": "https://tokentapas.com/id/panduan/tidak-bisa-masuk-chatgpt/",
-        "ruta": "/id/panduan/tidak-bisa-masuk-chatgpt/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
-        "url": "https://tokentapas.com/id/sekolah/instruksi-dan-memori/",
-        "ruta": "/id/sekolah/instruksi-dan-memori/",
+        "url": "https://tokentapas.com/id/ai/kimi/",
+        "ruta": "/id/ai/kimi/",
         "idioma": "id",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 11
+      },
+      {
+        "url": "https://tokentapas.com/id/sekolah/gambar-suara-dan-video/",
+        "ruta": "/id/sekolah/gambar-suara-dan-video/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 6
+      },
+      {
+        "url": "https://tokentapas.com/id/tanya-di-bar/",
+        "ruta": "/id/tanya-di-bar/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 16
       },
       {
         "url": "https://tokentapas.com/id/tips/",
@@ -2897,6 +4008,24 @@
         "posicion": 3
       },
       {
+        "url": "https://tokentapas.com/id/tips/atur-tiap-proyek-di-buku-catatan-gemini-dengan-konteksnya-sendiri/",
+        "ruta": "/id/tips/atur-tiap-proyek-di-buku-catatan-gemini-dengan-konteksnya-sendiri/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 5
+      },
+      {
+        "url": "https://tokentapas.com/id/tips/edit-foto-gemini-pakai-editornya-hapus-ganti-gaya-atau-potong/",
+        "ruta": "/id/tips/edit-foto-gemini-pakai-editornya-hapus-ganti-gaya-atau-potong/",
+        "idioma": "id",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 7
+      },
+      {
         "url": "https://tokentapas.com/id/tips/minta-gemini-pakai-aplikasi-tertentu-dengan-mengetik-di-chat/",
         "ruta": "/id/tips/minta-gemini-pakai-aplikasi-tertentu-dengan-mengetik-di-chat/",
         "idioma": "id",
@@ -2904,24 +4033,6 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 45
-      },
-      {
-        "url": "https://tokentapas.com/id/tips/simpan-jawaban-chatgpt-di-proyekmu-biar-bisa-dipakai-lagi/",
-        "ruta": "/id/tips/simpan-jawaban-chatgpt-di-proyekmu-biar-bisa-dipakai-lagi/",
-        "idioma": "id",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 8
-      },
-      {
-        "url": "https://tokentapas.com/it/consigli/chiedi-a-gemini-di-crearti-un-grafico-dal-tuo-foglio-di-calcolo/",
-        "ruta": "/it/consigli/chiedi-a-gemini-di-crearti-un-grafico-dal-tuo-foglio-di-calcolo/",
-        "idioma": "it",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 7
       },
       {
         "url": "https://tokentapas.com/it/consigli/chiedi-a-mistral-vibe-di-collegarti-un-server-mcp-tuo/",
@@ -2951,8 +4062,8 @@
         "posicion": 10
       },
       {
-        "url": "https://tokentapas.com/it/guide/chatgpt-resta-a-pensare/",
-        "ruta": "/it/guide/chatgpt-resta-a-pensare/",
+        "url": "https://tokentapas.com/it/guide/chatgpt-o-gemini/",
+        "ruta": "/it/guide/chatgpt-o-gemini/",
         "idioma": "it",
         "clics": 0,
         "impresiones": 1,
@@ -2960,22 +4071,22 @@
         "posicion": 4
       },
       {
-        "url": "https://tokentapas.com/it/guide/gemini-non-carica-la-foto/",
-        "ruta": "/it/guide/gemini-non-carica-la-foto/",
-        "idioma": "it",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 9
-      },
-      {
-        "url": "https://tokentapas.com/it/ia/claude/",
-        "ruta": "/it/ia/claude/",
+        "url": "https://tokentapas.com/it/ia-gratis/",
+        "ruta": "/it/ia-gratis/",
         "idioma": "it",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
         "posicion": 8
+      },
+      {
+        "url": "https://tokentapas.com/it/ia/grok/",
+        "ruta": "/it/ia/grok/",
+        "idioma": "it",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 70
       },
       {
         "url": "https://tokentapas.com/it/scuola/immagini-voce-e-video/",
@@ -3014,40 +4125,40 @@
         "posicion": 22
       },
       {
-        "url": "https://tokentapas.com/nl/ai/kimi/",
-        "ruta": "/nl/ai/kimi/",
+        "url": "https://tokentapas.com/nl/ai/mistral/",
+        "ruta": "/nl/ai/mistral/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 40
+        "posicion": 72
       },
       {
-        "url": "https://tokentapas.com/nl/gidsen/chatgpt-of-claude/",
-        "ruta": "/nl/gidsen/chatgpt-of-claude/",
+        "url": "https://tokentapas.com/nl/ai/qwen/",
+        "ruta": "/nl/ai/qwen/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 93
+        "posicion": 56
       },
       {
-        "url": "https://tokentapas.com/nl/gidsen/gemini-foto-uploaden-lukt-niet/",
-        "ruta": "/nl/gidsen/gemini-foto-uploaden-lukt-niet/",
+        "url": "https://tokentapas.com/nl/gratis-ai/",
+        "ruta": "/nl/gratis-ai/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 11
+        "posicion": 77
       },
       {
-        "url": "https://tokentapas.com/nl/gidsen/wat-is-copilot/",
-        "ruta": "/nl/gidsen/wat-is-copilot/",
+        "url": "https://tokentapas.com/nl/school/assistenten-op-maat/",
+        "ruta": "/nl/school/assistenten-op-maat/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 24
+        "posicion": 23
       },
       {
         "url": "https://tokentapas.com/nl/tips/bewaar-een-antwoord-van-chatgpt-in-je-project-om-het-opnieuw-te-gebruiken/",
@@ -3059,13 +4170,58 @@
         "posicion": 7
       },
       {
-        "url": "https://tokentapas.com/nl/welke-ai/programmeren/",
-        "ruta": "/nl/welke-ai/programmeren/",
+        "url": "https://tokentapas.com/nl/tips/maak-je-eigen-assistent-met-qwen-agent-en-geef-hem-tools/",
+        "ruta": "/nl/tips/maak-je-eigen-assistent-met-qwen-agent-en-geef-hem-tools/",
         "idioma": "nl",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 99
+        "posicion": 6
+      },
+      {
+        "url": "https://tokentapas.com/nl/tips/transcribeer-audio-met-tijdstempels-en-wie-er-praat/",
+        "ruta": "/nl/tips/transcribeer-audio-met-tijdstempels-en-wie-er-praat/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 121
+      },
+      {
+        "url": "https://tokentapas.com/nl/welke-ai-past-bij-jou/",
+        "ruta": "/nl/welke-ai-past-bij-jou/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
+        "url": "https://tokentapas.com/nl/welke-ai/e-mails-brieven-cv-schrijven/",
+        "ruta": "/nl/welke-ai/e-mails-brieven-cv-schrijven/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
+      },
+      {
+        "url": "https://tokentapas.com/nl/welke-ai/wetenschap-en-geschiedenis/",
+        "ruta": "/nl/welke-ai/wetenschap-en-geschiedenis/",
+        "idioma": "nl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 7
+      },
+      {
+        "url": "https://tokentapas.com/novedades/2026-12-15-chatgpt-ya-puede-ver-y-manejar-tu-mac-en-tiempo-real/",
+        "ruta": "/novedades/2026-12-15-chatgpt-ya-puede-ver-y-manejar-tu-mac-en-tiempo-real/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
       },
       {
         "url": "https://tokentapas.com/pl/ai/kimi/",
@@ -3084,6 +4240,33 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/pl/jaka-ai/matematyka-i-zadania-domowe/",
+        "ruta": "/pl/jaka-ai/matematyka-i-zadania-domowe/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 65
+      },
+      {
+        "url": "https://tokentapas.com/pl/jaka-ai/programowanie/",
+        "ruta": "/pl/jaka-ai/programowanie/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 91
+      },
+      {
+        "url": "https://tokentapas.com/pl/poradniki/chatgpt-czy-gemini/",
+        "ruta": "/pl/poradniki/chatgpt-czy-gemini/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 6
       },
       {
         "url": "https://tokentapas.com/pl/szkola/agenci-i-zadania/",
@@ -3113,13 +4296,31 @@
         "posicion": 9
       },
       {
-        "url": "https://tokentapas.com/pt/guias/gemini-nao-deixa-enviar-foto/",
-        "ruta": "/pt/guias/gemini-nao-deixa-enviar-foto/",
+        "url": "https://tokentapas.com/pl/triki/rozmawiaj-z-gemini-na-glos-i-bez-pisania-z-gemini-live/",
+        "ruta": "/pl/triki/rozmawiaj-z-gemini-na-glos-i-bez-pisania-z-gemini-live/",
+        "idioma": "pl",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/pt/escola/o-prompt-perfeito/",
+        "ruta": "/pt/escola/o-prompt-perfeito/",
         "idioma": "pt",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 11
+        "posicion": 8
+      },
+      {
+        "url": "https://tokentapas.com/pt/fontes/",
+        "ruta": "/pt/fontes/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 92
       },
       {
         "url": "https://tokentapas.com/pt/ia/gemini/",
@@ -3138,6 +4339,15 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 6
+      },
+      {
+        "url": "https://tokentapas.com/pt/por-tema/",
+        "ruta": "/pt/por-tema/",
+        "idioma": "pt",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 3
       },
       {
         "url": "https://tokentapas.com/pt/qual-ia-usar/",
@@ -3165,15 +4375,6 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 3
-      },
-      {
-        "url": "https://tokentapas.com/pt/truques/organize-cada-projeto-num-caderno-do-gemini-com-contexto-proprio/",
-        "ruta": "/pt/truques/organize-cada-projeto-num-caderno-do-gemini-com-contexto-proprio/",
-        "idioma": "pt",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 28
       },
       {
         "url": "https://tokentapas.com/pt/truques/organize-cada-projeto-num-caderno-do-gemini-com-o-proprio-contexto/",
@@ -3221,6 +4422,15 @@
         "posicion": 73
       },
       {
+        "url": "https://tokentapas.com/ro/ai/deepseek/",
+        "ruta": "/ro/ai/deepseek/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
         "url": "https://tokentapas.com/ro/ai/grok/",
         "ruta": "/ro/ai/grok/",
         "idioma": "ro",
@@ -3228,6 +4438,15 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/ro/ai/mistral/",
+        "ruta": "/ro/ai/mistral/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
       },
       {
         "url": "https://tokentapas.com/ro/ai/qwen/",
@@ -3239,6 +4458,15 @@
         "posicion": 9
       },
       {
+        "url": "https://tokentapas.com/ro/ce-ai-folosesc/matematica-si-teme/",
+        "ruta": "/ro/ce-ai-folosesc/matematica-si-teme/",
+        "idioma": "ro",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 18
+      },
+      {
         "url": "https://tokentapas.com/ro/ce-ai-folosesc/programare/",
         "ruta": "/ro/ce-ai-folosesc/programare/",
         "idioma": "ro",
@@ -3248,13 +4476,13 @@
         "posicion": 5
       },
       {
-        "url": "https://tokentapas.com/ro/ghiduri/ce-este-mistral-vibe-si-la-ce-foloseste/",
-        "ruta": "/ro/ghiduri/ce-este-mistral-vibe-si-la-ce-foloseste/",
+        "url": "https://tokentapas.com/ro/ghiduri/chatgpt-sau-gemini/",
+        "ruta": "/ro/ghiduri/chatgpt-sau-gemini/",
         "idioma": "ro",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 8
+        "posicion": 7
       },
       {
         "url": "https://tokentapas.com/ro/scoala/asistenti-personalizati/",
@@ -3284,13 +4512,22 @@
         "posicion": 10
       },
       {
-        "url": "https://tokentapas.com/sv/ai/claude/",
-        "ruta": "/sv/ai/claude/",
+        "url": "https://tokentapas.com/sv/ai/chatgpt/",
+        "ruta": "/sv/ai/chatgpt/",
         "idioma": "sv",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 86
+        "posicion": 11
+      },
+      {
+        "url": "https://tokentapas.com/sv/ai/copilot/",
+        "ruta": "/sv/ai/copilot/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
       },
       {
         "url": "https://tokentapas.com/sv/ai/deepseek/",
@@ -3302,24 +4539,6 @@
         "posicion": 11
       },
       {
-        "url": "https://tokentapas.com/sv/guider/chatgpt-fastnar-och-tanker/",
-        "ruta": "/sv/guider/chatgpt-fastnar-och-tanker/",
-        "idioma": "sv",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 6
-      },
-      {
-        "url": "https://tokentapas.com/sv/guider/vad-ar-copilot/",
-        "ruta": "/sv/guider/vad-ar-copilot/",
-        "idioma": "sv",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 53
-      },
-      {
         "url": "https://tokentapas.com/sv/knep/organisera-varje-projekt-i-en-gemini-anteckningsbok-med-egen-kontext/",
         "ruta": "/sv/knep/organisera-varje-projekt-i-en-gemini-anteckningsbok-med-egen-kontext/",
         "idioma": "sv",
@@ -3327,6 +4546,15 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/sv/knep/prata-med-gemini-hogt-och-utan-att-skriva-med-gemini-live/",
+        "ruta": "/sv/knep/prata-med-gemini-hogt-och-utan-att-skriva-med-gemini-live/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 8
       },
       {
         "url": "https://tokentapas.com/sv/knep/redigera-ett-foto-fran-gemini-i-redigeraren-sudda-byt-stil-eller-beskar/",
@@ -3338,8 +4566,17 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/sv/vilken-ai/halsofragor/",
-        "ruta": "/sv/vilken-ai/halsofragor/",
+        "url": "https://tokentapas.com/sv/skola/instruktioner-och-minne/",
+        "ruta": "/sv/skola/instruktioner-och-minne/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 7
+      },
+      {
+        "url": "https://tokentapas.com/sv/skola/pa-din-dator/",
+        "ruta": "/sv/skola/pa-din-dator/",
         "idioma": "sv",
         "clics": 0,
         "impresiones": 1,
@@ -3347,13 +4584,22 @@
         "posicion": 10
       },
       {
-        "url": "https://tokentapas.com/sv/vilken-ai/programmera/",
-        "ruta": "/sv/vilken-ai/programmera/",
+        "url": "https://tokentapas.com/sv/vilken-ai/",
+        "ruta": "/sv/vilken-ai/",
         "idioma": "sv",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 11
+        "posicion": 56
+      },
+      {
+        "url": "https://tokentapas.com/sv/vilken-ai/halsofragor/",
+        "ruta": "/sv/vilken-ai/halsofragor/",
+        "idioma": "sv",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 10
       },
       {
         "url": "https://tokentapas.com/sv/vilken-ai/redigera-foton/",
@@ -3374,6 +4620,15 @@
         "posicion": 3
       },
       {
+        "url": "https://tokentapas.com/tematicas/",
+        "ruta": "/tematicas/",
+        "idioma": "es",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 8
+      },
+      {
         "url": "https://tokentapas.com/tr/hangi-aiyi-kullaniyorum/",
         "ruta": "/tr/hangi-aiyi-kullaniyorum/",
         "idioma": "tr",
@@ -3381,6 +4636,24 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 6
+      },
+      {
+        "url": "https://tokentapas.com/tr/ipuclari/her-projeyi-kendi-baglamiyla-bir-gemini-defterinde-duzenle/",
+        "ruta": "/tr/ipuclari/her-projeyi-kendi-baglamiyla-bir-gemini-defterinde-duzenle/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 9
+      },
+      {
+        "url": "https://tokentapas.com/tr/ipuclari/qwen-agent-ile-kendi-asistanini-olustur-ve-ona-araclar-ver/",
+        "ruta": "/tr/ipuclari/qwen-agent-ile-kendi-asistanini-olustur-ve-ona-araclar-ver/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 8
       },
       {
         "url": "https://tokentapas.com/tr/ipuclari/sohbette-yazarak-geminiden-belirli-bir-uygulamayi-kullanmasini-iste/",
@@ -3392,13 +4665,22 @@
         "posicion": 8
       },
       {
-        "url": "https://tokentapas.com/tr/rehberler/meta-ai-nedir/",
-        "ruta": "/tr/rehberler/meta-ai-nedir/",
+        "url": "https://tokentapas.com/tr/okul/talimatlar-ve-hafiza/",
+        "ruta": "/tr/okul/talimatlar-ve-hafiza/",
         "idioma": "tr",
         "clics": 0,
         "impresiones": 1,
         "ctr": 0,
-        "posicion": 8
+        "posicion": 21
+      },
+      {
+        "url": "https://tokentapas.com/tr/yapay-zeka/kimi/",
+        "ruta": "/tr/yapay-zeka/kimi/",
+        "idioma": "tr",
+        "clics": 0,
+        "impresiones": 1,
+        "ctr": 0,
+        "posicion": 71
       },
       {
         "url": "https://tokentapas.com/trucos/",
@@ -3408,15 +4690,6 @@
         "impresiones": 1,
         "ctr": 0,
         "posicion": 5
-      },
-      {
-        "url": "https://tokentapas.com/trucos/convierte-un-articulo-o-un-pdf-en-un-podcast-de-dos-presentadores/",
-        "ruta": "/trucos/convierte-un-articulo-o-un-pdf-en-un-podcast-de-dos-presentadores/",
-        "idioma": "es",
-        "clics": 0,
-        "impresiones": 1,
-        "ctr": 0,
-        "posicion": 87
       },
       {
         "url": "https://tokentapas.com/trucos/copia-codigo-listo-para-usar-con-la-api-de-claude/",
@@ -3430,67 +4703,67 @@
     ],
     "por_idioma": {
       "es": {
-        "clics": 1,
-        "impresiones": 421,
-        "ctr": 0.0023752969121140144
+        "clics": 2,
+        "impresiones": 609,
+        "ctr": 0.003284072249589491
       },
       "en": {
         "clics": 0,
-        "impresiones": 117,
+        "impresiones": 424,
         "ctr": 0
       },
       "pt": {
         "clics": 0,
-        "impresiones": 34,
+        "impresiones": 75,
         "ctr": 0
       },
       "fr": {
-        "clics": 0,
-        "impresiones": 51,
-        "ctr": 0
+        "clics": 2,
+        "impresiones": 147,
+        "ctr": 0.013605442176870748
       },
       "de": {
         "clics": 0,
-        "impresiones": 53,
+        "impresiones": 203,
         "ctr": 0
       },
       "it": {
         "clics": 0,
-        "impresiones": 26,
+        "impresiones": 181,
         "ctr": 0
       },
       "id": {
-        "clics": 1,
-        "impresiones": 78,
-        "ctr": 0.01282051282051282
+        "clics": 2,
+        "impresiones": 283,
+        "ctr": 0.007067137809187279
       },
       "tr": {
         "clics": 0,
-        "impresiones": 26,
+        "impresiones": 80,
         "ctr": 0
       },
       "nl": {
         "clics": 0,
-        "impresiones": 85,
+        "impresiones": 287,
         "ctr": 0
       },
       "pl": {
         "clics": 0,
-        "impresiones": 105,
+        "impresiones": 268,
         "ctr": 0
       },
       "ro": {
         "clics": 0,
-        "impresiones": 28,
+        "impresiones": 63,
         "ctr": 0
       },
       "sv": {
         "clics": 0,
-        "impresiones": 31,
+        "impresiones": 88,
         "ctr": 0
       }
     },
-    "consultas_quitadas": 1,
+    "consultas_quitadas": 2,
     "anterior": {
       "estado": "sin-datos"
     },
@@ -3499,26 +4772,24 @@
   },
   "propuestas": [
     {
-      "tipo": "seo",
-      "titulo": "Arreglar las páginas que no cargan y el sitemap",
-      "porque": "Varias páginas importantes (portada, lista de IAs, novedades, temáticas, guías y privacidad) devuelven un error 403 y no tienen descripción para buscadores. Además, el sitemap no responde. Mientras siga así, los buscadores no pueden leer ni mostrar bien esas páginas, y eso frena las visitas que llegan desde búsquedas. Lo primero sería dejar que esas páginas carguen con normalidad, añadirles una descripción y hacer que el sitemap responda.",
+      "tipo": "mejora",
+      "titulo": "Reforzar la clase de agentes con ejemplos paso a paso",
+      "porque": "El tema 'agente de IA' es el que más sube y ya existe una clase, así que no toca repetirla. La mejoraría con un caso práctico guiado y un resumen de errores típicos, para que quien llega desde la búsqueda encuentre algo aplicable.",
       "datos_usados": [
-        "seo.ok: false",
-        "6 páginas con problemas",
-        "/: responde 403 y no tiene descripción",
-        "/ias/, /novedades/, /tematicas/, /guias/ y /legal/privacidad/: responden 403 y no tienen descripción",
-        "el sitemap no responde",
-        "search_console: 1055 impresiones y 2 clics"
+        "Tendencia 'agente de IA': 8351 visitas frente a 6051, +38%",
+        "Ya en web: clase 'Agentes y tareas automáticas' y ficha 'Kimi'",
+        "Página /escuela/agentes-y-tareas/ con 1 impresión en posición 3"
       ]
     },
     {
-      "tipo": "mejora",
-      "titulo": "Mejorar la guía de Mistral Vibe con lo que más se busca",
-      "porque": "Mistral es el tema que más sube y ya tiene guía y ficha en la web. En las búsquedas aparecen muchas formas distintas de escribir el nombre (mistral vibe, mistralvibe, vibe mistral, mistra vibe, vibes mistral) y preguntas como qué es o para qué sirve. Mejoraría la guía que ya existe para responder a esas dudas desde el principio y con el nombre bien claro, en vez de crear otra guía igual.",
+      "tipo": "guia-nueva",
+      "titulo": "Guía: qué es Anthropic y cómo se relaciona con Claude",
+      "porque": "Anthropic aparece como tema en tendencia y no hay nada en la web. Una guía sencilla que explique qué es Anthropic y su relación con Claude cubriría esa búsqueda y enlazaría con la ficha de Claude que ya existe.",
       "datos_usados": [
-        "tendencia Mistral: sube un 77% (de 187 a 331)",
-        "ya_en_web: guía '¿Qué es Mistral Vibe y para qué sirve?' y ficha 'Mistral Vibe'",
-        "consultas: mistral vibe (15 impresiones), mistralvibe (3), vibe mistral (3), mistra vibe (2), vibes mistral (2), que es mistral vibe (1)"
+        "Tendencia 'anthropic' en Google Trends: tráfico 200+",
+        "Tendencia 'anthropic': 2 días, 2 países",
+        "Consulta 'claude': 222 impresiones, posición 5,5",
+        "Ya en web: nada para 'anthropic'"
       ]
     }
   ],
@@ -3541,16 +4812,40 @@
         }
       ],
       "wikipedia": {
-        "porcentaje": 77,
-        "actual": 331,
-        "anterior": 187,
+        "porcentaje": 99.5,
+        "actual": 387,
+        "anterior": 194,
         "proyectos": 1
       }
     },
     {
+      "tema": "agente de IA",
+      "dias": 7,
+      "paises": null,
+      "fuente": "Wikimedia",
+      "ya_en_web": [
+        {
+          "tipo": "clase",
+          "slug": "agentes-y-tareas",
+          "titulo": "Agentes y tareas automáticas"
+        },
+        {
+          "tipo": "ficha",
+          "slug": "kimi",
+          "titulo": "Kimi"
+        }
+      ],
+      "wikipedia": {
+        "porcentaje": 38,
+        "actual": 8351,
+        "anterior": 6051,
+        "proyectos": 2
+      }
+    },
+    {
       "tema": "anthropic",
-      "dias": 3,
-      "paises": 4,
+      "dias": 2,
+      "paises": 2,
       "fuente": "Google Trends"
     },
     {
@@ -3558,19 +4853,6 @@
       "dias": 2,
       "paises": 1,
       "fuente": "Google Trends"
-    },
-    {
-      "tema": "openai",
-      "dias": 2,
-      "paises": 4,
-      "fuente": "Google Trends",
-      "ya_en_web": [
-        {
-          "tipo": "guia",
-          "slug": "no-puedo-entrar-en-chatgpt",
-          "titulo": "No puedo entrar en ChatGPT: cómo volver a tu cuenta"
-        }
-      ]
     }
   ],
   "wikipedia": {
@@ -3579,24 +4861,67 @@
     "subidas": [
       {
         "tema": "Mistral",
-        "actual": 331,
-        "anterior": 187,
+        "actual": 387,
+        "anterior": 194,
         "proyectos": [
           {
             "proyecto": "es.wikipedia",
             "titulo": "Mistral AI",
-            "actual": 331,
-            "anterior": 187
+            "actual": 387,
+            "anterior": 194
           }
         ],
-        "diferencia": 144,
-        "porcentaje": 77,
+        "diferencia": 193,
+        "porcentaje": 99.5,
+        "nuevo": false,
+        "sube": true,
+        "baja": false
+      },
+      {
+        "tema": "agente de IA",
+        "actual": 8351,
+        "anterior": 6051,
+        "proyectos": [
+          {
+            "proyecto": "es.wikipedia",
+            "titulo": "Agente inteligente",
+            "actual": 11,
+            "anterior": 10
+          },
+          {
+            "proyecto": "en.wikipedia",
+            "titulo": "AI agent",
+            "actual": 8340,
+            "anterior": 6041
+          }
+        ],
+        "diferencia": 2300,
+        "porcentaje": 38,
         "nuevo": false,
         "sube": true,
         "baja": false
       }
     ],
-    "bajadas": []
+    "bajadas": [
+      {
+        "tema": "Claude",
+        "actual": 2416,
+        "anterior": 3528,
+        "proyectos": [
+          {
+            "proyecto": "es.wikipedia",
+            "titulo": "Claude (chatbot)",
+            "actual": 2416,
+            "anterior": 3528
+          }
+        ],
+        "diferencia": -1112,
+        "porcentaje": -31.5,
+        "nuevo": false,
+        "sube": false,
+        "baja": true
+      }
+    ]
   },
   "fuentes": [
     {
