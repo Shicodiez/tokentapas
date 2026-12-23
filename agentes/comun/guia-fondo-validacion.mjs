@@ -23,6 +23,16 @@ export const FIJAS = new Set([
 // Además reparte el trabajo (fallo 4, 23 dic 2026): lo gratis lo cuenta la ficha de cada IA; la guía, qué es y para qué sirve.
 export const SOLO_EN_LA_FICHA = /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i;
 
+// IAs que no salen en los rankings de LMArena: sus comparativas van sin marcador (23 dic 2026).
+export const SIN_RANKING = new Set(['copilot', 'meta-ai']);
+
+// Una comparativa dice «esta lo tiene y la otra no», y eso caduca: Gemini sacó app para Windows y seguíamos diciendo que no (23 dic 2026).
+export const DIAS_COMPARATIVA = 35;
+export function comparativasViejas(guias, hoy) {
+  const limite = Date.parse(`${hoy}T00:00:00Z`) - DIAS_COMPARATIVA * 86400000;
+  return guias.filter((g) => Array.isArray(g?.comparar) && !(Date.parse(`${g.comprobado}T00:00:00Z`) >= limite)).map((g) => g.slug);
+}
+
 export function textosDeGuia(g) {
   if (!g || typeof g !== 'object') return [];
   const bloques = Array.isArray(g.bloques) ? g.bloques : [];
@@ -147,7 +157,10 @@ export function validarGuiaFondo(g, { contexto, minPalabras = 500, maxPalabras =
   );
   if (g.comparar !== undefined) {
     pedir(Array.isArray(g.comparar) && g.comparar.length === 2 && g.comparar[0] !== g.comparar[1] && g.comparar.every((x) => ctx.ias.has(x)), '«comparar» tiene que llevar dos IAs distintas de la carta');
-    pedir(bloques.some((b) => b?.especial === 'cara-a-cara'), 'la comparativa no lleva el bloque «cara-a-cara»');
+    const sinRanking = Array.isArray(g.comparar) && g.comparar.some((x) => SIN_RANKING.has(x));
+    const conMarcador = bloques.some((b) => b?.especial === 'cara-a-cara');
+    if (sinRanking) pedir(!conMarcador, 'una de las dos no sale en los rankings: la comparativa va sin el bloque «cara-a-cara» (el marcador saldría vacío)');
+    else pedir(conMarcador, 'la comparativa no lleva el bloque «cara-a-cara»');
   }
   if (g.atasco !== undefined) pedir(ctx.ias.has(g.atasco) && !g.ia && !g.comparar, '«atasco» tiene que ser el slug de una IA de la carta, sin `ia` ni `comparar`');
   if (g.ia) pedir(!/gratis|gratuit|l[ií]mites/i.test(`${g.titulo} ${g.titulo_google}`), 'el título pisa al de la ficha: lo gratis y sus límites van en la ficha, no en la guía');

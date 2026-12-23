@@ -16,7 +16,7 @@ import {
 } from './lib/comun.mjs';
 import { motivosDePago } from '../comun/sin-pago.mjs';
 import { motivosPeligrosos } from '../comun/piezas-peligrosas.mjs';
-import { crearContextoGuias, validarGuiaFondo } from '../comun/guia-fondo-validacion.mjs';
+import { comparativasViejas, crearContextoGuias, DIAS_COMPARATIVA, validarGuiaFondo } from '../comun/guia-fondo-validacion.mjs';
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
@@ -631,6 +631,9 @@ async function main() {
       );
     }
   }
+
+  const viejas = comparativasViejas(guiasFondo.map((x) => x.guia), hoy);
+  if (viejas.length) avisos.push(aviso('info', `Comparativas sin comprobar hace más de ${DIAS_COMPARATIVA} días: ${viejas.join(', ')}. Claude tiene que volver a mirar las ayudas oficiales.`, 'vigilante', 'guia', 'guia:comparativas-viejas'));
 
   const contextoGuias = crearContextoGuias(RAIZ);
   for (const { guia } of guiasFondo) {
