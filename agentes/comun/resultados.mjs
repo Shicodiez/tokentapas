@@ -259,10 +259,15 @@ export async function calcularResultados({ raiz, hoy, log = console.log, escribi
 
   for (const tarea of tareas) {
     const disponibles = {};
+    // UN SOLO ranking por tarea (23 dic 2026): los puestos y las notas de dos rankings distintos no se
+    // pueden comparar. Si algún día una tarea lista varios, solo se usa el primero que tenga datos.
     for (const clave of tarea.lmarena ?? []) {
       const bloque = lmarena?.categorias?.[clave];
-      if (bloque?.filas?.length > 0) disponibles[clave] = bloque;
-      else avisos.push(`${tarea.slug}: falta la categoría ${clave} en LMArena.`);
+      if (bloque?.filas?.length > 0) {
+        disponibles[clave] = bloque;
+        break;
+      }
+      avisos.push(`${tarea.slug}: falta la categoría ${clave} en LMArena.`);
     }
 
     const categoriasEpoch = categoriasDeEpoch({ epoch, tarea });

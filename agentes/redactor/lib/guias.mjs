@@ -164,7 +164,9 @@ function resumenDe({ tarea, ranking, fuenteRanking, avisos }) {
     `En ${tareaTexto}, ${top.nombre} con ${top.modelo} se lleva el primer puesto: ${puesto}${fuente}.`,
     `Para ${tareaTexto}, lo que mejor funciona ahora es ${top.nombre} con ${top.modelo}, ${puesto}${fuente}.`,
   ];
-  const frases = [variantes[semilla % variantes.length]];
+  // «Se lleva el primer puesto: en el puesto 2» se contradice: esa frase, solo si de verdad es la 1.
+  const elegida = semilla % variantes.length === 2 && Number(top.posicion) !== 1 ? 3 : semilla % variantes.length;
+  const frases = [variantes[elegida]];
   const siguientes = ranking
     .slice(1, 3)
     .map((a) => `${a.nombre} con ${a.modelo}, ${puestoConRanking(a, variasCategorias, avisos, tarea)}`);

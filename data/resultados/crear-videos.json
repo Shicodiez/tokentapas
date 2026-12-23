@@ -1,11 +1,11 @@
 {
   "tarea": "crear-videos",
   "titulo": "Crear vídeos",
-  "descripcion": "Vídeos cortos a partir de texto o de una imagen, y retoques de vídeo.",
+  "descripcion": "Vídeos cortos a partir de lo que describes.",
   "fecha": "2026-12-23",
   "fecha_datos": "2026-12-22",
   "fuente_ranking": "lmarena",
-  "generado": "2026-12-23T12:10:48.103Z",
+  "generado": "2026-12-23T12:31:08.503Z",
   "fuentes": [
     {
       "nombre": "LMArena",
@@ -31,20 +31,6 @@
       "cita": null
     },
     {
-      "slug": "qwen",
-      "nombre": "Qwen",
-      "empresa": "Alibaba",
-      "modelo": "Wan 3.0",
-      "posicion": 3,
-      "nota": 1424.61,
-      "votos": 2058,
-      "categoria": "video_edit:overall",
-      "fecha_datos": "2026-12-22",
-      "licencia": "CC BY 4.0",
-      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null
-    },
-    {
       "slug": "grok",
       "nombre": "Grok",
       "empresa": "SpaceXSI",
@@ -52,6 +38,20 @@
       "posicion": 7,
       "nota": 1487.35,
       "votos": 1249,
+      "categoria": "text_to_video:overall",
+      "fecha_datos": "2026-12-22",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "cita": null
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "empresa": "Alibaba",
+      "modelo": "Wan 3.0",
+      "posicion": 10,
+      "nota": 1475.84,
+      "votos": 3053,
       "categoria": "text_to_video:overall",
       "fecha_datos": "2026-12-22",
       "licencia": "CC BY 4.0",

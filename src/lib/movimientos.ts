@@ -1,8 +1,8 @@
 // «Quién sube y quién baja» en cada guía (16 dic 2026). Sale de data/historico/tareas (lo guarda el Archivista cuando algo cambia).
 // Compara la tabla de hoy con la que había hace 30 días (o con la primera guardada). El puesto baila solo con que entre un modelo ajeno,
 // así que solo cuenta si además cambia el orden entre las IAs de la carta: subir es adelantar a otra; bajar, que te adelanten.
-import type { FilaResultado } from './data';
-interface Foto { fecha: string; apps: Record<string, { ranking?: { posicion: number | null; modelo: string | null } | null }> }
+import { rankingUnico, mismoRanking, type FilaResultado } from './data';
+interface Foto { fecha: string; categoria?: string | null; apps: Record<string, { ranking?: { posicion: number | null; modelo: string | null } | null }> }
 export interface Movimiento { slug: string; antes: number | null; ahora: number | null; tipo: 'sube' | 'baja' | 'entra' | 'sale'; modeloNuevo: string | null }
 const DIAS = 30;
 const fotos = Object.fromEntries(Object.entries(import.meta.glob<Foto[]>('../../data/historico/tareas/*.json', { eager: true, import: 'default' }))
@@ -11,7 +11,9 @@ const familia = (m?: string | null) => String(m ?? '').replace(/\s*\([^)]*\)\s*$
 const orden = (puestos: Map<string, number>, slug: string) => [...puestos.values()].filter((p) => p < puestos.get(slug)!).length;
 
 export function movimientosDe(tarea: string, hoy: string, ranking: FilaResultado[]): { desde: string; lista: Movimiento[] } | null {
-  const serie = [...(fotos[tarea] ?? [])].filter((f) => f?.fecha && f.apps && f.fecha < hoy).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+  // Solo fotos del MISMO ranking que la tabla de hoy (23 dic 2026): si cambia el ranking, un salto de puesto no es de la IA.
+  const categoria = rankingUnico(ranking);
+  const serie = [...(fotos[tarea] ?? [])].filter((f) => f?.fecha && f.apps && f.fecha < hoy && mismoRanking(f.categoria, categoria)).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
   if (!serie.length || !ranking.length) return null;
   const limite = new Date(Date.parse(hoy) - DIAS * 864e5).toISOString().slice(0, 10);
   const foto = serie.filter((f) => f.fecha <= limite).at(-1) ?? serie[0];

@@ -16,16 +16,23 @@ export function coreDeResultado(resultado) {
   return apps;
 }
 
+// De qué ranking salen los puestos (23 dic 2026): la web solo compara fotos del mismo ranking.
+export function categoriaDeResultado(resultado) {
+  const cats = new Set((resultado?.ranking ?? []).map((f) => f?.categoria).filter(Boolean));
+  return cats.size === 1 ? [...cats][0] : null;
+}
+
 export function entradaDeResultado(resultado, fecha) {
   return {
     fecha,
     tarea: resultado?.tarea ?? null,
+    categoria: categoriaDeResultado(resultado),
     apps: coreDeResultado(resultado),
   };
 }
 
 export function hayCambio(anterior, nueva) {
-  return estable(anterior?.apps ?? {}) !== estable(nueva?.apps ?? {});
+  return (anterior?.categoria ?? null) !== (nueva?.categoria ?? null) || estable(anterior?.apps ?? {}) !== estable(nueva?.apps ?? {});
 }
 
 export function ultimaEntrada(historico) {

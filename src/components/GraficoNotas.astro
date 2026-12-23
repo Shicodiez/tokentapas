@@ -9,7 +9,7 @@ interface Props { filas: FilaResultado[]; fuente?: string | null; nombres: Recor
 const { filas, fuente = 'lmarena', nombres } = Astro.props;
 const epoch = fuente === 'epoch';
 const datos = filas.filter((f) => Number.isFinite(Number(f.nota))).map((f) => ({ ...f, nota: Number(f.nota) }));
-const ok = datos.length >= 2;
+const ok = datos.length >= 2 && new Set(datos.map((f) => f.categoria).filter(Boolean)).size <= 1; // notas de rankings distintos no se comparan
 
 // Escala: de un poco por debajo de la peor a un poco por encima de la mejor, en pasos redondos
 const min = Math.min(...datos.map((f) => f.nota)), max = Math.max(...datos.map((f) => f.nota));

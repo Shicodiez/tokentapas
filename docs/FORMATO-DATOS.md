@@ -257,6 +257,7 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
 - `nota` = puntuación de LMArena; `posicion` = puesto en esa categoría. Ordenado por puesto y luego por nota.
 - Si no hay apps confirmadas, la lista va vacía. Nunca se rellena con estimaciones.
 - `fecha_datos` = fecha real de los datos de ranking (no la del día en que se ejecuta el agente).
+- **Un solo ranking por tarea (23 dic 2026):** `lmarena` lleva una sola clave en `agentes/tareas.json`; si hubiera varias, solo se usa la primera con datos. El histórico (`data/historico/tareas/`) guarda en `categoria` de qué ranking sale cada foto y la web solo compara fotos del mismo.
 - `fuente_ranking` = `"lmarena"` normalmente. Si para esa tarea no hay **ningún** dato de LMArena y la tarea tiene benchmarks en `tarea.epoch`, se ordena con Epoch AI y se pone `"epoch"`. En ese caso `fuentes` solo lleva Epoch AI, `nota` va en tanto por uno (0-1) y `categoria` es el id del benchmark de Epoch.
 - Respaldo Epoch AI (solo mates, ciencia y programación, y solo si LMArena está vacía): mejor modelo de cada compañía en los benchmarks de `tarea.epoch`. Las posiciones y notas las calcula el código, nunca la IA. La relación app ↔ organización de Epoch está en `agentes/equivalencias.json` (`epoch_orgs`).
 - Si no hay datos nuevos y el archivo anterior tenía datos, el agente **no lo machaca** con listas vacías: conserva el anterior y lo marca con `"preservado": true`.

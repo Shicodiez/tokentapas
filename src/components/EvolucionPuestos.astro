@@ -3,10 +3,10 @@
 // Sale de data/historico/tareas/<tarea>.json (lo guarda el Archivista cuando algo cambia) más la tabla de hoy.
 // Aparece sola cuando hay al menos 4 fotos que cubren 14 días o más; antes no se enseña nada.
 // Dentro del dibujo solo hay nombres de IAs, números y fechas en cifras; el pie va traducido.
-import { ordenarFilas, iaPorSlug, type FilaResultado } from '../lib/data';
+import { ordenarFilas, iaPorSlug, rankingUnico, mismoRanking, type FilaResultado } from '../lib/data';
 interface Props { tarea: string; hoy: { fecha: string; ranking: FilaResultado[] } }
 const { tarea, hoy } = Astro.props;
-type Foto = { fecha: string; apps: Record<string, { ranking?: { posicion: number | null; nota?: number | null } | null }> };
+type Foto = { fecha: string; categoria?: string | null; apps: Record<string, { ranking?: { posicion: number | null; nota?: number | null } | null }> };
 const todas = import.meta.glob<Foto[]>('../../data/historico/tareas/*.json', { eager: true, import: 'default' });
 const serie = Object.entries(todas).find(([p]) => p.endsWith(`/${tarea}.json`))?.[1] ?? [];
 
@@ -14,7 +14,7 @@ const serie = Object.entries(todas).find(([p]) => p.endsWith(`/${tarea}.json`))?
 const ordenDe = (filas: { slug: string; posicion: number; nota: number }[]) =>
   Object.fromEntries(filas.filter((f) => iaPorSlug(f.slug) && f.posicion > 0).sort((a, b) => a.posicion - b.posicion || b.nota - a.nota).map((f, i) => [f.slug, i + 1]));
 const fotos = [
-  ...serie.filter((f) => f?.fecha && f.apps && f.fecha < hoy.fecha).map((f) => ({
+  ...serie.filter((f) => f?.fecha && f.apps && f.fecha < hoy.fecha && mismoRanking(f.categoria, rankingUnico(hoy.ranking))).map((f) => ({
     fecha: f.fecha,
     orden: ordenDe(Object.entries(f.apps).map(([slug, a]) => ({ slug, posicion: Number(a?.ranking?.posicion ?? 0), nota: Number(a?.ranking?.nota ?? 0) }))),
   })),

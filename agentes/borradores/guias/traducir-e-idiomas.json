@@ -2,68 +2,68 @@
   "tarea": "traducir-e-idiomas",
   "titulo": "¿Qué IA uso para traducir e idiomas?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "generado": "2026-12-23",
-  "firma": "9fe4ad6469dea55c",
+  "firma": "d7749f40b1de1123",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para traducir e idiomas, lo que mejor funciona ahora es Gemini con Gemini 4 Carbon (High), en el puesto 1 de escribir en chino. Le siguen ChatGPT con GPT-6.3 Astra (Max), en el puesto 1 de escribir en inglés y Claude con Claude Fable 5.1 (Max), en el puesto 2 de escribir en japonés. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para traducir e idiomas, lo que mejor funciona ahora es ChatGPT con GPT-6.3 Astra (Max), en el puesto 1. Le siguen Gemini con Gemini 4 Carbon (High), en el puesto 2 y Claude con Claude Fable 5.1 (Max), en el puesto 5. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
-    {
-      "slug": "gemini",
-      "nombre": "Gemini",
-      "modelo": "Gemini 4 Carbon (High)",
-      "posicion": 1,
-      "nota": 1610.71,
-      "categoria": "text:chinese"
-    },
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-6.3 Astra (Max)",
       "posicion": 1,
-      "nota": 1555.16,
-      "categoria": "text:english"
+      "nota": 1535.14,
+      "categoria": "text:non_english"
+    },
+    {
+      "slug": "gemini",
+      "nombre": "Gemini",
+      "modelo": "Gemini 4 Carbon (High)",
+      "posicion": 2,
+      "nota": 1533.01,
+      "categoria": "text:non_english"
     },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Fable 5.1 (Max)",
-      "posicion": 2,
-      "nota": 1565.7,
-      "categoria": "text:japanese"
+      "posicion": 5,
+      "nota": 1505.02,
+      "categoria": "text:non_english"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 10,
-      "nota": 1510.15,
-      "categoria": "text:french"
+      "posicion": 23,
+      "nota": 1475.59,
+      "categoria": "text:non_english"
     },
     {
       "slug": "kimi",
       "nombre": "Kimi",
       "modelo": "Kimi K3 (Max)",
-      "posicion": 12,
-      "nota": 1501.27,
-      "categoria": "text:japanese"
+      "posicion": 33,
+      "nota": 1465.38,
+      "categoria": "text:non_english"
     }
   ],
   "que_sabe_hacer": {
-    "gemini": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Entiende vídeo",
-      "Razona paso a paso"
-    ],
     "chatgpt": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende audio",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
     ],
     "claude": [
       "Entiende imágenes",

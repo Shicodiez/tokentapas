@@ -251,6 +251,12 @@ export const ETIQUETA_RANKING: Record<string, string> = {
   'text_to_video:overall': 'crear desde texto', 'image_to_video:overall': 'crear desde una imagen', 'video_edit:overall': 'retocar vídeo',
   'text_to_image:overall': 'crear desde texto', 'image_edit:overall': 'retocar imagen',
 };
+// Un solo ranking por tarea (23 dic 2026). Las fotos y tablas que mezclan varios no se comparan entre sí.
+export function rankingUnico(filas: FilaResultado[]): string | null {
+  const cats = [...new Set(filas.map((f) => f.categoria).filter(Boolean))];
+  return cats.length === 1 ? (cats[0] as string) : null;
+}
+export const mismoRanking = (foto?: string | null, hoy?: string | null) => !!foto && !!hoy && foto === hoy;
 export function etiquetasMezcladas(filas: FilaResultado[]): boolean {
   return new Set(filas.map((f) => f.categoria).filter(Boolean)).size > 1;
 }
@@ -278,7 +284,8 @@ export const esTareaEspecializada = (t: Tarea) => TAREAS_FUERA_CARTA.includes(t.
 export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): FueraCarta[] {
   const cats = (lmarenaData as any)?.categorias ?? {};
   const mejores = new Map<string, any>();
-  for (const clave of t.lmarena ?? []) {
+  const usado = rankingUnico(filasCarta); // el mismo ranking que la tabla, nunca otro
+  for (const clave of usado ? [usado] : (t.lmarena ?? []).slice(0, 1)) {
     for (const fila of cats[clave]?.filas ?? []) {
       const pos = Number(fila.posicion);
       if (!fila.organizacion || !Number.isFinite(pos) || esDeLaCarta(fila.organizacion)) continue;
