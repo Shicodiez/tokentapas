@@ -11,7 +11,7 @@ export function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
   const n = (props as any).n;
   const ia = n.ia ? iaPorSlug(n.ia)?.nombre ?? null : null;
-  // Paleta reducida: menos de 100 KB y se ve igual (auditoría del 22 dic 2026)
-  const png = await sharp(await imagenNovedad({ titulo: n.titulo, ia, tipo: n.tipo })).png({ palette: true, quality: 90, compressionLevel: 9, effort: 1 }).toBuffer();
+  // Se vuelve a guardar con sharp: en torno a 100 KB y rápido (23 dic 2026)
+  const png = await sharp(await imagenNovedad({ titulo: n.titulo, ia, tipo: n.tipo })).png({ compressionLevel: 6 }).toBuffer();
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };

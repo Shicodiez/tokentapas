@@ -65,8 +65,8 @@ export default function ogPaginas() {
           // Tarjetas del test: el camarero con la tapa de esa IA y «¿Y a ti?»
           const delTest = seccion === 'que-ia-te-pega' && (origen.split('/')[1] ?? 'claude');
           const extra = delTest ? { dibujoPng: fs.readFileSync(path.join(process.cwd(), 'src/lib/test-ia', `${delTest}.png`)), destacado: origen.includes('/') ? (idioma ? tr('¿Y a ti?') : '¿Y a ti?') : null } : { dibujoSvg: dibujos[dibujo] };
-          // Paleta de colores reducida: la imagen pesa menos de 100 KB y se ve igual (auditoría del 22 dic 2026)
-          const png = await sharp(await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, ...extra })).png({ palette: true, quality: 90, compressionLevel: 9, effort: 1 }).toBuffer();
+          // Se vuelve a guardar con sharp: pesa en torno a 100 KB en vez de 130-170 y cuesta unos 15 ms (la paleta reducida pesaba menos pero hacía el build tan lento que los agentes se pasaban de los 5 minutos, 23 dic 2026)
+          const png = await sharp(await pizarraOg({ titulo: decodificar(tit[1]), etiqueta, ...extra })).png({ compressionLevel: 6 }).toBuffer();
           fs.writeFileSync(path.join(path.dirname(archivo), 'og.png'), png);
           if (idioma && /^novedades\/./.test(origen)) await sharp(png).resize(480).webp({ quality: 72 }).toFile(path.join(path.dirname(archivo), 'miniatura.webp')); // lista de Novedades
           const nueva = new URL(`/${rel}/og.png`, meta[1]).href;

@@ -96,7 +96,7 @@ const PRESUPUESTO_MS = (Number.isFinite(presupuestoMin) ? presupuestoMin : 45) *
 const presupuestoTrucosMin = Number.parseInt(process.env.REDACTOR_TRUCOS_PRESUPUESTO_MIN ?? '12', 10);
 const PRESUPUESTO_TRUCOS_MS =
   (Number.isFinite(presupuestoTrucosMin) ? presupuestoTrucosMin : 12) * 60 * 1000;
-const TIMEOUT_BUILD_MS = Number.parseInt(process.env.REDACTOR_BUILD_TIMEOUT_MS ?? '300000', 10);
+const TIMEOUT_BUILD_MS = Number.parseInt(process.env.REDACTOR_BUILD_TIMEOUT_MS ?? '600000', 10);
 const INTENTOS_MAX = 10;
 
 async function leerIAsSimple() {
@@ -214,7 +214,7 @@ async function correrTrucos({ hoy, ias, fuentes }) {
     iaForzada: trucoIa,
     build: trucosBuild,
     deadline: Date.now() + PRESUPUESTO_TRUCOS_MS,
-    timeoutBuildMs: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000,
+    timeoutBuildMs: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 600000,
     abrir: abrirPagina,
   });
 }

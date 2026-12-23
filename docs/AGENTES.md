@@ -66,7 +66,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **La cocina (solo en el PC):** la copia `cocina\index-bloque5.html` añade el apartado «La hoja del mes» y la tarjeta del Guionista, con el freno y los botones «Vale / No» intactos.
 
 ## Redes (16 dic 2026, de Claude)
-- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram, Threads, Pinterest y TikTok (`tokentapas`; TikTok a través de Buffer). Pinterest está en `activas.json` desde el 22 dic 2026 (Sergio: ya funciona).
+- `agentes/redes/`: publica cada vídeo **a la vez en todas las redes conectadas** (`activas.json`), con una sola orden y por las API oficiales. Solo código, sin IA ni paquetes. Con código: Bluesky (`tokentapas.bsky.social`), YouTube (`@Tokentapas`), Instagram, Threads, Pinterest y TikTok (`tokentapas`; TikTok a través de Buffer). **Pinterest no está en `activas.json`:** la app sigue en acceso «Trial» (23 dic 2026: Pinterest responde 403 «Apps with Trial access may not create Pins in production»). Se activa cuando den «Standard».
 - Qué hacer lo dice `agentes/redes/orden.json`; al subir ese archivo a `main` arranca el workflow `redes.yml`:
   - `{ "accion": "ninguna" }`: nada.
   - `{ "accion": "probar", "red": "youtube" }`: entra y comprueba el permiso. No publica. Sin `red`, prueba todas las activas.

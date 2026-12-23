@@ -1181,7 +1181,7 @@ export async function ejecutarTrucos({
   iaForzada = null,
   build = true,
   deadline = Date.now() + 12 * 60 * 1000,
-  timeoutBuildMs = 300000,
+  timeoutBuildMs = 600000,
   abrir = cargarPagina,
 }) {
   const registro = {

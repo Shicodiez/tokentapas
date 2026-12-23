@@ -38,7 +38,7 @@ const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const FICHERO_FUENTES = path.join(RAIZ, 'agentes', 'explorador', 'fuentes.json');
 const FICHERO_EQUIV = path.join(RAIZ, 'agentes', 'equivalencias.json');
-const TIMEOUT_BUILD_MS = Number.parseInt(process.env.VERIFICADOR_BUILD_TIMEOUT_MS ?? '300000', 10);
+const TIMEOUT_BUILD_MS = Number.parseInt(process.env.VERIFICADOR_BUILD_TIMEOUT_MS ?? '600000', 10);
 
 const MUESTRA = process.env.VERIFICADOR_MUESTRA === '1';
 
@@ -50,7 +50,7 @@ function correrBuild() {
   const resultado = spawnSync(comando, argumentos, {
     cwd: RAIZ,
     encoding: 'utf8',
-    timeout: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000,
+    timeout: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 600000,
     windowsHide: true,
     shell: !conCli && process.platform === 'win32',
     env: process.env,

@@ -26,7 +26,7 @@ const DIR_DESTINO = path.join(RAIZ, 'data', 'guias');
 const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'publicador-guias.json');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
-const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '300000', 10);
+const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '600000', 10);
 
 function correrBuild() {
   const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
@@ -36,7 +36,7 @@ function correrBuild() {
   const resultado = spawnSync(comando, argumentos, {
     cwd: RAIZ,
     encoding: 'utf8',
-    timeout: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000,
+    timeout: Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 600000,
     windowsHide: true,
     shell: !conCli && process.platform === 'win32',
     env: process.env,

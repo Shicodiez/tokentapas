@@ -43,7 +43,7 @@ const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const MAX_DIA = 3;
 const MAX_INDEXABLES_DIA = 2;
-const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '300000', 10);
+const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '600000', 10);
 
 const hash = (texto) => createHash('sha256').update(String(texto ?? '')).digest('hex');
 
@@ -325,7 +325,7 @@ async function main() {
     registro.tapa = { actualizada: false, titulo: tapaAntes.titulo ?? null, motivo: 'la tapa de hoy ya estaba puesta' };
   }
 
-  const timeout = Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000;
+  const timeout = Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 600000;
   const compilacion = correrBuild(RAIZ, timeout);
   registro.build = { ok: compilacion.ok, error: compilacion.ok ? null : (compilacion.salida || compilacion.error || 'la web no compila') };
 

@@ -148,7 +148,7 @@ export async function publicarComplementos({
   hoy = hoyMadrid(),
   pedirImpl,
   buildImpl = correrBuild,
-  timeoutBuildMs = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '300000', 10),
+  timeoutBuildMs = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '600000', 10),
   actualizarPanel = true,
 } = {}) {
   const raizBase = raiz ?? path.resolve(process.env.TOKENTAPAS_RAIZ ?? process.cwd());
@@ -262,7 +262,7 @@ export async function publicarComplementos({
   const antes = anteriorTexto;
   await escribirTexto(rutaDestino, `${JSON.stringify(lista, null, 2)}\n`);
 
-  const compilacion = buildImpl(raizBase, Number.isFinite(timeoutBuildMs) ? timeoutBuildMs : 300000);
+  const compilacion = buildImpl(raizBase, Number.isFinite(timeoutBuildMs) ? timeoutBuildMs : 600000);
   registro.build = {
     ok: compilacion.ok,
     error: compilacion.ok ? null : compilacion.salida || compilacion.error || 'la web no compila',

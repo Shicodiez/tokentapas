@@ -220,7 +220,7 @@ function actualizacionesDe(crudo) {
 // Guarda una copia del original, escribe la versión nueva en su sitio (para que
 // la web la lea al compilar: solo lee data/novedades/*.md) y compila. Si la
 // compilación falla, se devuelve el original tal cual.
-export async function escribirConBuild({ ruta, contenido, raiz, build, timeoutMs = 300000 }) {
+export async function escribirConBuild({ ruta, contenido, raiz, build, timeoutMs = 600000 }) {
   const original = await leerTexto(ruta);
   if (original === null) return { ok: false, motivo: 'la novedad original no existe' };
   const copia = `${ruta}.${process.pid}.${Date.now()}.bak`;

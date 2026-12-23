@@ -30,7 +30,7 @@ const RUTA_DESTINO = path.join(RAIZ, 'data', 'tematicas.json');
 const FICHERO_REGISTRO = path.join(RAIZ, 'agentes', 'registro', 'publicador-tematicas.json');
 const FICHERO_CONTROL = path.join(RAIZ, 'control', 'agentes.json');
 const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
-const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '300000', 10);
+const TIMEOUT_BUILD_MS = Number.parseInt(process.env.PUBLICADOR_BUILD_TIMEOUT_MS ?? '600000', 10);
 
 async function actualizarControl(resumen, estado, avisosNuevos = []) {
   let lista = [];
@@ -180,7 +180,7 @@ async function main() {
   }
 
   await escribirTexto(RUTA_DESTINO, nuevo);
-  const compilacion = correrBuild(RAIZ, Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 300000);
+  const compilacion = correrBuild(RAIZ, Number.isFinite(TIMEOUT_BUILD_MS) ? TIMEOUT_BUILD_MS : 600000);
   registro.build = { ok: compilacion.ok, error: compilacion.ok ? null : (compilacion.salida || compilacion.error || 'la web no compila') };
 
   if (!compilacion.ok) {

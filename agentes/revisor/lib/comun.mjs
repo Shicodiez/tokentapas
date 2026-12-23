@@ -154,7 +154,7 @@ export function mezclarAvisos(existentes, nuevos, max = 30) {
     .slice(-max);
 }
 
-export function correrBuild(raiz, timeoutMs = 300000) {
+export function correrBuild(raiz, timeoutMs = 600000) {
   const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
   const conCli = existsSync(npmCli);
   const comando = conCli ? process.execPath : process.platform === 'win32' ? 'npm.cmd' : 'npm';

@@ -182,7 +182,7 @@ export async function procesarGuionista({
   }
 
   log('[guionista] Compilando la web para el dossier (sin imágenes)...');
-  const buildDossier = await compilar({ raiz, timeoutMs: 300000 });
+  const buildDossier = await compilar({ raiz, timeoutMs: 600000 });
   if (!buildDossier?.ok) {
     registro.estado = 'fallo';
     registro.resumen = `La web no compila para preparar el dossier: ${(buildDossier?.salida || buildDossier?.error || 'error desconocido').slice(-300)}`;
@@ -361,7 +361,7 @@ export async function procesarGuionista({
     await escribirJson(rutaGuia, preparada.guia);
 
     log(`[guionista] Comprobando que la web compila con «${tema.slug}»...`);
-    const buildGuia = await verificarBuild({ raiz, timeoutMs: 300000 });
+    const buildGuia = await verificarBuild({ raiz, timeoutMs: 600000 });
     const htmlExiste = fs.existsSync(path.join(raiz, 'dist', 'guias', tema.slug, 'index.html'));
     if (!buildGuia?.ok || !htmlExiste) {
       if (existia && anterior) await escribirJson(rutaGuia, anterior);
