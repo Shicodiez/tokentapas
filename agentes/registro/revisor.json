@@ -1,35 +1,43 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-22T05:21:48.358Z",
-  "fecha_dia": "2026-12-22",
+  "fecha": "2026-12-23T05:27:42.952Z",
+  "fecha_dia": "2026-12-23",
   "modo": "programado (tras el Redactor)",
   "revisados": [
     {
-      "archivo": "2026-12-22-gpt-6-2-cyber-la-ia-de-openai-para-buscar-fallos-de.md",
-      "titulo": "GPT-6.2 Cyber, la IA de OpenAI para buscar fallos de seguridad",
-      "ia": "chatgpt",
-      "fuente": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "archivo": "2026-12-23-gemini-estrena-un-vigilante-de-seguridad-para-sus-agentes.md",
+      "titulo": "Gemini estrena un vigilante de seguridad para sus agentes",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
       "estado": "aprobado",
       "motivos": [],
       "instrucciones": null,
       "segunda_opinion": "acepta"
     },
     {
-      "archivo": "2026-12-22-openai-lanza-voyager-un-programa-para-empresas-e.md",
-      "titulo": "OpenAI lanza Voyager, un programa para empresas e investigadores",
-      "ia": "chatgpt",
-      "fuente": "https://openai.com/index/voyager",
-      "estado": "rechazado",
-      "motivos": [
-        "segunda opinión: Es un programa solo para empresas y centros de investigación: una persona no puede apuntarse. Además, el anuncio oficial es una sola frase y el texto no añade nada concreto sobre capacidades, acceso ni plazos."
-      ],
+      "archivo": "2026-12-23-gemini-se-rehace-por-dentro-asi-lo-cuenta-google.md",
+      "titulo": "Gemini se rehace por dentro: así lo cuenta Google",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "estado": "aprobado",
+      "motivos": [],
       "instrucciones": null,
-      "segunda_opinion": "rechaza"
+      "segunda_opinion": "acepta"
+    },
+    {
+      "archivo": "2026-12-23-openai-explica-como-decide-cuando-parar-un-entrenamiento-de.md",
+      "titulo": "OpenAI explica cómo decide cuándo parar un entrenamiento de IA",
+      "ia": "chatgpt",
+      "fuente": "https://openai.com/index/openai-safety-cases-update",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
     }
   ],
-  "aprobados": 1,
-  "rechazados": 1,
+  "aprobados": 3,
+  "rechazados": 0,
   "guias_revisadas": 18,
   "guias_aprobadas": 18,
   "guias_rechazadas": 0,
@@ -61,33 +69,32 @@
     "comprobacion": {
       "hilo": true,
       "mismo_titulo": true,
-      "repo": null,
+      "repo": "ok",
       "sin_repetir": true,
       "segunda_opinion": "acepta",
       "aporta": true
     }
   },
   "complementos": {
-    "estado": "rechazado",
-    "saltado": true,
-    "motivos": [
-      "repositorio: robots.txt respondió 403: no se permite leer"
-    ],
+    "estado": "aprobado",
+    "saltado": false,
+    "motivos": [],
     "comprobacion": {
-      "repo": false,
-      "licencia": false,
-      "sin_clave": false,
+      "repo": true,
+      "licencia": true,
+      "sin_clave": true,
       "sin_repetir": true,
-      "segunda_opinion": null
+      "segunda_opinion": "acepta",
+      "aporta": false
     }
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 2,
-    "rechazos": 1,
+    "disponibles": 3,
+    "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 2 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado.",
+  "resumen": "Ha revisado 3 borradores: 3 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 3 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 8
+  "duracion_seg": 10
 }

@@ -786,70 +786,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-22T06:21",
-    "proxima": "2026-12-22T07:00",
-    "resumen": "Ha revisado 2 borradores: 1 aprobados, 1 rechazados. Segunda opinión: 1 rechazos de 2 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado.",
+    "ultima": "2026-12-23T06:27",
+    "proxima": "2026-12-23T07:00",
+    "resumen": "Ha revisado 3 borradores: 3 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 3 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-16T06:18",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el montaje «No Slop UI: una habilidad para que tu IA no te deje interfaces chapuceras».",
-        "slug": null,
-        "tipo": "montajes",
-        "confirmado": true,
-        "fuente": "https://news.ycombinator.com/item?id=50865101",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T06:18",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el complemento «opencodex».",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/lidge-jun/opencodex",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T19:14",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «El uso de IA en empresas se duplica y crece la brecha entre compañías».",
-        "slug": "chatgpt",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://openai.com/index/enterprise-ai-in-2027",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-16T19:14",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el truco de la gente «Generador de dominios cortos».",
-        "slug": null,
-        "tipo": "trucos-gente",
-        "confirmado": true,
-        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-17T06:19",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazada la propuesta de «Por temática»: remove.bg: falta la cita literal de qué hace la herramienta; lumalabs.ai: falta la cita literal de qué hace la herramienta",
-        "slug": null,
-        "tipo": "tematicas",
-        "confirmado": true,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-17T06:19",
-        "nivel": "ojo",
-        "texto": "Revisor: rechazado «Gemini Live estrena dos modelos para conversaciones más naturales»: la cita \"Cómo iniciar Gemini Live en Android\" no aparece tal cual en https://support.google.com/gemini/answer/15274899?hl=en",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-        "cita": null
-      },
       {
         "fecha": "2026-12-17T06:19",
         "nivel": "info",
@@ -1088,6 +1028,66 @@
         "tipo": "montajes",
         "confirmado": true,
         "fuente": "https://news.ycombinator.com/item?id=50952125",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:27",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Gemini estrena un vigilante de seguridad para sus agentes».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:27",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «Gemini se rehace por dentro: así lo cuenta Google».",
+        "slug": "gemini",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:27",
+        "nivel": "info",
+        "texto": "Revisor: aprobado «OpenAI explica cómo decide cuándo parar un entrenamiento de IA».",
+        "slug": "chatgpt",
+        "tipo": "revision",
+        "confirmado": true,
+        "fuente": "https://openai.com/index/openai-safety-cases-update",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:27",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Programador frontend senior para tu proyecto».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:27",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el montaje «Grad: entrena modelos pequeños con tus propios registros de producción».",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=50893397",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-23T06:27",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «Second Brain».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/rahilp/second-brain-cloudflare",
         "cita": null
       }
     ]
