@@ -1,489 +1,137 @@
 {
-  "fecha": "2026-12-23T06:59",
+  "fecha": "2026-12-23T10:00",
   "fecha_dia": "2026-12-23",
   "estado": "ok",
-  "resumen": "605 textos revisados y dados por buenos, 66 correcciones; quedan 0 sin sello.",
-  "segundos": 158,
+  "resumen": "6 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 23,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 3568,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Gemini gets a makeover inside: here's how Google tells it",
-          "ahora": "Gemini gets a makeover under the hood: here's how Google tells it",
-          "motivo": "«se rehace por dentro» no es «gets a makeover inside»; suena literal"
-        },
-        {
-          "antes": "<1>Watch out:</1> It needs a Cloudflare account and, if you don't use the desktop app, deploying the Worker by hand.",
-          "ahora": "<1>Watch out:</1> It needs a Cloudflare account and, if you don't use the desktop app, you'll have to deploy the Worker by hand.",
-          "motivo": "«deploying the Worker by hand» rompe la concordancia con «It needs»"
-        },
-        {
-          "antes": "It’s for everyone who uses Gemini, whether you’ve just started or already squeeze it dry every day. If you’re interested in understanding why the model improves, this announcement gives you the keys without the jargon. I",
-          "ahora": "It’s for everyone who uses Gemini, whether you’ve just started or already use it every day. If you’re interested in understanding why the model improves, this announcement gives you the keys without the jargon. If you ju",
-          "motivo": "«squeeze it dry» no es una expresión natural aquí"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 3568,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Gemini se refaz por dentro: é assim que o Google conta",
-          "ahora": "Gemini se refaz por dentro: é assim que o Google explica",
-          "motivo": "«é assim que o Google conta» suena a traducción literal; el original dice que Google lo cuenta así"
-        },
-        {
-          "antes": "Isso é para gente curiosa sobre como as IAs são cozinhadas por dentro, mesmo sem entender de tecnologia. Se você só usa o ChatGPT para escrever e-mails ou tirar dúvidas, basta saber que esse controle existe. Se te intere",
-          "ahora": "Isso é para gente curiosa sobre como as IAs são feitas por dentro, mesmo sem entender de tecnologia. Se você só usa o ChatGPT para escrever e-mails ou tirar dúvidas, basta saber que esse controle existe. Se você se inter",
-          "motivo": "«cozinhadas» es literal; «Se te interessa» mezcla trato de tú"
-        },
-        {
-          "antes": "Para tarefas complexas de várias etapas, apoia-se no Home em vez de ficar pulando de aplicativo em aplicativo.",
-          "ahora": "Para tarefas complexas de várias etapas, apoie-se no Home em vez de ficar pulando de aplicativo em aplicativo.",
-          "motivo": "«apoia-se» es trato de usted; mezcla con «você»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "L’entreprise assure que ce garde réduit les injections d’instructions dans Gemini presque trois fois. L’idée, c’est que la supervision n’arrive pas après, quand les dégâts sont déjà faits, mais pendant que l’agent travai",
-          "ahora": "L’entreprise assure que ce garde-fou réduit presque de trois fois les injections d’instructions dans Gemini. L’idée, c’est que la supervision n’arrive pas après, quand les dégâts sont déjà faits, mais pendant que l’agent",
-          "motivo": "«casi tres veces» mal colocado; «garde» no es natural"
-        },
-        {
-          "antes": "Si tu utilises Gemini pour faire des tâches avec des documents ou des pages web, il y a maintenant une couche supplémentaire qui essaie de détecter les instructions cachées avant que l’agent leur obéisse. Par exemple, si",
-          "ahora": "Si tu utilises Gemini pour faire des tâches avec des documents ou des pages web, il y a maintenant une couche supplémentaire qui essaie de détecter les instructions cachées avant que l’agent leur obéisse. Par exemple, si",
-          "motivo": "«le garde» poco natural"
-        },
-        {
-          "antes": "Gemini lance un garde de sécurité pour ses agents",
-          "ahora": "Gemini lance un garde-fou de sécurité pour ses agents",
-          "motivo": "«garde de sécurité» no es natural"
-        },
-        {
-          "antes": "Google DeepMind a présenté un agent de sécurité qui surveille en temps réel les agents d’IA. Sa mission : freiner les injections d’instructions, une astuce avec laquelle quelqu’un essaie de glisser des ordres cachés à l’",
-          "ahora": "Google DeepMind a présenté un agent de sécurité qui surveille en temps réel les agents d’IA. Sa mission : freiner les injections d’instructions, une astuce avec laquelle quelqu’un essaie de glisser des ordres cachés à l’",
-          "motivo": "«presque trois fois» no es natural; «garde» ambigu"
-        },
-        {
-          "antes": "Quand tu laisses une IA faire des tâches toute seule, elle peut tomber sur des textes préparés pour la tromper. C’est ce qu’on appelle l’injection d’instructions : un site, un courriel ou un document cachent des phrases ",
-          "ahora": "Quand tu laisses une IA faire des tâches toute seule, elle peut tomber sur des textes préparés pour la tromper. C’est ce qu’on appelle l’injection d’instructions : un site, un courriel ou un document cachent des phrases ",
-          "motivo": "«essaient que l’agent fasse» es incorrecto"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 10,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 12,
-      "ejemplos": [
-        {
-          "antes": "Google erklärt, wie Gemini neu trainiert wurde",
-          "ahora": "Google erklärt, wie es das Training von Gemini neu aufgebaut hat",
-          "motivo": "«reconstruyó el entrenamiento» no es «neu trainiert wurde»; pierde el matiz de reconstruir"
-        },
-        {
-          "antes": "Google hat veröffentlicht, wie sein Team Gemini wieder an die technische Spitze gebracht hat. Der Schlüssel liegt darin, das Nachtraining des Modells neu aufzusetzen, sichere Agenten zu bauen und es jeden Tag mit {n1} In",
-          "ahora": "Google hat veröffentlicht, wie sein Team Gemini wieder an die technische Spitze gebracht hat. Der Schlüssel liegt darin, das Nachtraining des Modells neu aufzusetzen, sichere Agenten zu bauen und es jeden Tag mit {n1} In",
-          "motivo": "«Eingeweide der Arbeit» suena literal; en alemán se dice «Blick hinter die Kulissen»"
-        },
-        {
-          "antes": "Google DeepMind hat einen Sicherheitsagenten entwickelt, der KI-Agenten in Echtzeit überwacht und Prompt-Injection-Angriffe auf Gemini um fast das Dreifache reduziert.",
-          "ahora": "Google DeepMind hat einen Sicherheitsagenten entwickelt, der KI-Agenten in Echtzeit überwacht und Prompt-Injection-Angriffe auf Gemini reduziert.",
-          "motivo": "añade «um fast das Dreifache», que no está en el original"
-        },
-        {
-          "antes": "OpenAI erzählt, dass es „Sicherheitsfälle“ nutzt, um zu entscheiden, wann ein Training seiner Modelle gestartet oder pausiert wird, und erklärt, wie es Alignment, Eindämmung und Überwachung bewertet.",
-          "ahora": "OpenAI berichtet, dass es „Sicherheitsfälle“ nutzt, um zu entscheiden, wann ein Training seiner Modelle gestartet oder pausiert wird, und erklärt, wie es Alignment, Eindämmung und Überwachung bewertet.",
-          "motivo": "«erzählt» no encaja; «gestartet oder pausiert wird» es pasiva rara"
-        },
-        {
-          "antes": "Google erzählt, wie sein Team das Post-Training von Gemini neu aufgebaut hat, wie es sichere Agenten entwickelt und wie es sie täglich mit {n1} Ingenieuren testet.",
-          "ahora": "Google berichtet, wie sein Team das Post-Training von Gemini neu aufgebaut hat, wie es sichere Agenten entwickelt und wie es sie täglich mit {n1} Ingenieuren testet.",
-          "motivo": "«erzählt» no encaja aquí"
-        },
-        {
-          "antes": "Original: „Senior Frontend Developer“. <1>Auf prompts.chat ansehen</1>. Lizenz: Gemeinfreiheit (CC0 {n1} Universal).",
-          "ahora": "Original: „Senior Frontend Developer“. <1>Auf prompts.chat ansehen</1>. Lizenz: gemeinfrei (CC0 {n1} Universal).",
-          "motivo": "«Gemeinfreiheit» no es el término habitual de licencia"
-        },
-        {
-          "antes": "Eine KI zu trainieren ist wie einen Azubi tausende Übungen hintereinander machen zu lassen. OpenAI hat gerade erklärt, dass sich sein Team vor dem Startknopf oder bevor es mittendrin stoppt, auf Berichte namens „Sicherhe",
-          "ahora": "Eine KI zu trainieren ist wie einen Azubi tausende Übungen hintereinander machen zu lassen. OpenAI hat gerade erklärt, dass sich sein Team, bevor es den Startknopf drückt oder mittendrin stoppt, auf Berichte namens „Sich",
-          "motivo": "«vor dem Startknopf» suena literal; falta verbo"
-        },
-        {
-          "antes": "Das Unternehmen nutzt diese Sicherheitsfälle wie eine interne Ampel. Wenn ein Team ein Training starten will oder wenn es schon läuft und entschieden werden muss, ob es pausiert wird, dient der Sicherheitsfall für diese ",
-          "ahora": "Das Unternehmen nutzt diese Sicherheitsfälle wie eine interne Ampel. Wenn ein Team ein Training starten will oder wenn es schon läuft und entschieden werden muss, ob es pausiert wird, dient der Sicherheitsfall als Grundl",
-          "motivo": "«dient der Sicherheitsfall für» ist grammatisch falsch"
-        },
-        {
-          "antes": "In diesem Bericht werden drei Bereiche bewertet. Der erste ist die Ausrichtung, also ob das Modell dazu neigt, das zu tun, was von ihm erwartet wird, und nicht vom Weg abkommt. Der zweite ist die Zurückhaltung, auf gut D",
-          "ahora": "In diesem Bericht werden drei Bereiche bewertet. Der erste ist die Ausrichtung, also ob das Modell dazu neigt, das zu tun, was von ihm erwartet wird, und nicht vom Weg abkommt. Der zweite ist die Begrenzung, also schlich",
-          "motivo": "«Zurückhaltung» trifft «contención» nicht; «auf gut Deutsch» ist Zusatz"
-        },
-        {
-          "antes": "Für dich als Nutzer ändert sich im Alltag wenig: Du wirst keinen neuen Button in ChatGPT sehen. Was sich ändert, ist, dass du jetzt weißt, dass es beim Training eines Modells von OpenAI einen Bericht mit drei konkreten P",
-          "ahora": "Für dich als Nutzer ändert sich im Alltag wenig: Du wirst keinen neuen Button in ChatGPT sehen. Was sich ändert, ist, dass du jetzt weißt, dass es beim Training eines Modells von OpenAI einen Bericht mit drei konkreten P",
-          "motivo": "«TÜV» ist ein Zusatz, der im Original nicht steht"
-        },
-        {
-          "antes": "Das ist für Leute, die neugierig sind, wie KIs innerlich gekocht werden, auch wenn sie sich mit Technik nicht auskennen. Wenn du ChatGPT nur zum E-Mails-Schreiben oder für Fragen nutzt, reicht es zu wissen, dass es diese",
-          "ahora": "Das ist für Leute, die neugierig sind, wie KIs im Inneren zusammengebraut werden, auch wenn sie sich mit Technik nicht auskennen. Wenn du ChatGPT nur zum E-Mails-Schreiben oder für Fragen nutzt, reicht es zu wissen, dass",
-          "motivo": "«innerlich gekocht» klingt schief; «ein Stück» ist zu wörtlich"
-        },
-        {
-          "antes": "Wenn die Aufgabe lang ist, teile sie in Teile auf und lass dir von Copilot bei jedem einzelnen helfen, voranzukommen.",
-          "ahora": "Wenn die Aufgabe lang ist, teile sie in Abschnitte auf und lass dir von Copilot helfen, bei jedem einzelnen voranzukommen.",
-          "motivo": "«in Teile aufteilen» und «bei jedem einzelnen» holprig"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3601,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 6,
-      "ejemplos": [
-        {
-          "antes": "Addestrare un'IA è come mettere un apprendista a fare migliaia di esercizi di fila. OpenAI ha appena spiegato che, prima di premere il pulsante di avvio o di fermarsi a metà strada, il suo team si appoggia a dei rapporti",
-          "ahora": "Addestrare un'IA è come mettere un apprendista a fare migliaia di esercizi di fila. OpenAI ha appena spiegato che, prima di premere il pulsante di avvio o di fermare il tutto a metà strada, il suo team si appoggia a dei ",
-          "motivo": "«di fermarsi» no concuerda con «premere»; el original dice parar el entrenamiento"
-        },
-        {
-          "antes": "La pagina non dettaglia i limiti di utilizzo né i passaggi esatti dell'interfaccia; l'azienda non l'ha raccontato.",
-          "ahora": "La pagina non dettaglia i limiti di utilizzo né i passaggi esatti dell'interfaccia; l'azienda non ne ha parlato.",
-          "motivo": "«non l'ha raccontato» no encaja; el original dice «no lo ha contado»"
-        },
-        {
-          "antes": "È utile soprattutto a chi già lascia che Gemini faccia compiti per conto suo, anche se non se ne intende di sicurezza. Se usi l'IA solo per domande sparse, ti tocca meno, ma ti conviene sapere che esiste questa sorveglia",
-          "ahora": "È utile soprattutto a chi già lascia che Gemini faccia compiti per conto suo, anche se non se ne intende di sicurezza. Se usi l'IA solo per domande sparse, ti riguarda meno, ma ti conviene sapere che esiste questa sorveg",
-          "motivo": "«ti tocca meno» suena raro; «chi è alle prime armi» cambia el original"
-        },
-        {
-          "antes": "Per te, il cambiamento si nota nel quotidiano: se Gemini risponde meglio e sbaglia meno, le tue domande e i tuoi compiti escono più fini. Per esempio, quando gli chiedi di riassumere un documento lungo o di prepararti un",
-          "ahora": "Per te, il cambiamento si nota nel quotidiano: se Gemini risponde meglio e sbaglia meno, le tue domande e i tuoi compiti vengono meglio. Per esempio, quando gli chiedi di riassumere un documento lungo o di prepararti una",
-          "motivo": "«escono più fini» es literal y no se dice así"
-        },
-        {
-          "antes": "Gemini si rifà da dentro: così lo racconta Google",
-          "ahora": "Gemini si rinnova dall'interno: così lo racconta Google",
-          "motivo": "«si rifà da dentro» suena literal; mejor «si rinnova dall'interno»"
-        },
-        {
-          "antes": "Google racconta come il suo team ha rifatto l'addestramento successivo di Gemini, come costruisce agenti sicuri e come lo testa ogni giorno con {n1} ingegneri.",
-          "ahora": "Google racconta come il suo team ha rifatto l'addestramento successivo di Gemini, come costruisce agenti sicuri e come li testa ogni giorno con {n1} ingegneri.",
-          "motivo": "«lo testa» ambiguo; mejor «li testa» referido a agentes"
-        }
-      ],
+      "en_uso": 3605,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 10,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 6,
-      "ejemplos": [
-        {
-          "antes": "Gemini diperbarui dari dalam: begini kata Google",
-          "ahora": "Gemini dirombak dari dalam: begini kata Google",
-          "motivo": "«diperbarui» no es «se rehace por dentro»"
-        },
-        {
-          "antes": "Google menceritakan bagaimana timnya mengulang pelatihan lanjutan Gemini, bagaimana membangun agen yang aman, dan bagaimana mengujinya setiap hari dengan {n1} engineer.",
-          "ahora": "Google menceritakan bagaimana timnya merombak pelatihan lanjutan Gemini, bagaimana membangun agen yang aman, dan bagaimana mengujinya setiap hari dengan {n1} insinyur.",
-          "motivo": "«mengulang» no es «rehízo»; «engineer» en inglés"
-        },
-        {
-          "antes": "Programmer frontend senior untuk proyekmu",
-          "ahora": "Pemrogram frontend senior untuk proyekmu",
-          "motivo": "«Programmer» en inglés"
-        },
-        {
-          "antes": "Berguna agar AI menulis kode proyek frontend-mu dengan alat yang kamu tentukan.",
-          "ahora": "Berguna agar AI menulis kode proyek frontendmu dengan alat yang kamu tentukan.",
-          "motivo": "«frontend-mu» con guion incorrecto"
-        },
-        {
-          "antes": "<1>Perhatian:</1> Butuh akun Cloudflare dan, jika tidak memakai aplikasi desktop, deploy Worker secara manual.",
-          "ahora": "<1>Perhatian:</1> Memerlukan akun Cloudflare dan, jika tidak memakai aplikasi desktop, menerapkan Worker secara manual.",
-          "motivo": "«Butuh» y «deploy» no siguen el registro indicado"
-        },
-        {
-          "antes": "Jika kamu menggunakan Gemini untuk melakukan tugas dengan dokumen atau halaman web, sekarang ada lapisan tambahan yang mencoba mendeteksi instruksi tersembunyi sebelum agen mematuhinya. Misalnya, jika sebuah email menyer",
-          "ahora": "Jika kamu menggunakan Gemini untuk melakukan tugas dengan dokumen atau halaman web, sekarang ada lapisan tambahan yang mencoba mendeteksi instruksi tersembunyi sebelum agen mematuhinya. Misalnya, jika sebuah email menyer",
-          "motivo": "«melompat» es literal; un vigilante «salta» = se activa"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 17,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Birkaç adımlı karmaşık görevlerde uygulamalar arasında zıplamak yerine Home'a yaslan.",
-          "ahora": "Birkaç adımlı karmaşık görevlerde uygulamalar arasında zıplamak yerine Home'dan destek al.",
-          "motivo": "«yaslanmak» no se usa así; literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 9,
-      "ejemplos": [
-        {
-          "antes": "Google heeft gepubliceerd hoe zijn team Gemini weer aan de technische top heeft gekregen. De sleutel zit in het opnieuw doen van de latere training van het model, in het bouwen van veilige agents en in het elke dag teste",
-          "ahora": "Google heeft gepubliceerd hoe zijn team Gemini weer aan de technische top heeft gekregen. De sleutel zit in het opnieuw doen van de latere training van het model, in het bouwen van veilige agents en in het elke dag teste",
-          "motivo": "«engineers» en «keuken van het werk»: onnatuurlijk"
-        },
-        {
-          "antes": "De derde poot is de dagelijkse test met {n1} engineers van Google. Dat aantal geeft een idee van de schaal: het model wordt elke dag in echt gebruik binnen het bedrijf zelf ingezet, niet alleen in laboratoriumtests. Zo w",
-          "ahora": "De derde poot is de dagelijkse test met {n1} ingenieurs van Google. Dat aantal geeft een idee van de schaal: het model wordt elke dag in echt gebruik binnen het bedrijf zelf ingezet, niet alleen in laboratoriumtests. Zo ",
-          "motivo": "«engineers»: gebruik «ingenieurs»"
-        },
-        {
-          "antes": "Het is voor iedereen die Gemini gebruikt, of je nu net begint of het al dagelijks uitknijpt. Wil je begrijpen waarom het model beter wordt, dan geeft deze aankondiging je de sleutels zonder vakjargon. Wil je alleen resul",
-          "ahora": "Het is voor iedereen die Gemini gebruikt, of je nu net begint of het al dagelijks volop gebruikt. Wil je begrijpen waarom het model beter wordt, dan geeft deze aankondiging je de belangrijkste punten zonder vakjargon. Wi",
-          "motivo": "«uitknijpt»: te informeel/oneigenlijk; «sleutels» letterlijk"
-        },
-        {
-          "antes": "Gemini vernieuwt van binnen: zo vertelt Google het",
-          "ahora": "Gemini wordt van binnenuit vernieuwd: zo vertelt Google het",
-          "motivo": "«se rehace por dentro» no es «vernieuwt van binnen»; se pierde el sentido de reconstrucción interna."
-        },
-        {
-          "antes": "Gemini lanceert een veiligheidsagent voor zijn agents",
-          "ahora": "Gemini lanceert een beveiligingsbewaker voor zijn agents",
-          "motivo": "«vigilante de seguridad» no es «veiligheidsagent» (que suena a agente de seguridad); mejor «beveiligingsbewaker» o «veiligheidsmonitor»."
-        },
-        {
-          "antes": "Copilot verzamelt chat, samenwerken, code en agents op één plek. Vanuit Home kun je een snel antwoord vragen of complexe taken met meerdere stappen uitbesteden.",
-          "ahora": "Copilot brengt chat, samenwerken, code en agents op één plek samen. Vanuit Home kun je een snel antwoord vragen of complexe taken met meerdere stappen uitbesteden.",
-          "motivo": "«verzamelt» no recoge el matiz de «reúne en un solo sitio»; además «chat, samenwerken, code» queda telegráfico."
-        },
-        {
-          "antes": "Google vertelt hoe zijn team de nabootsingstraining van Gemini opnieuw heeft opgebouwd, hoe het veilige agents bouwt en hoe het die dagelijks test met {n1} ingenieurs.",
-          "ahora": "Google vertelt hoe zijn team de vervolgtraining van Gemini opnieuw heeft opgebouwd, hoe het veilige agents bouwt en hoe het die dagelijks test met {n1} ingenieurs.",
-          "motivo": "«entrenamiento posterior» no es «nabootsingstraining» (entrenamiento de imitación); es «post-training» o «vervolgtraining»."
-        },
-        {
-          "antes": "Een opensource-tool om kleine taalmodellen te trainen met de gesprekslogs die je applicatie al genereert.",
-          "ahora": "Een open-source-tool om kleine taalmodellen te trainen met de gesprekslogs die je applicatie al genereert.",
-          "motivo": "«opensource-tool» debe ser «open-source-tool» o «opensourcetool»; en neerlandés se escribe «open-source-tool»."
-        },
-        {
-          "antes": "Google DeepMind heeft een veiligheidsagent gepresenteerd die AI-agents in realtime in de gaten houdt. Zijn missie is prompt-injecties afremmen, een truc waarmee iemand verborgen opdrachten aan de AI probeert te slijten. ",
-          "ahora": "Google DeepMind heeft een veiligheidsagent gepresenteerd die AI-agents in realtime in de gaten houdt. Zijn missie is prompt-injecties afremmen, een truc waarmee iemand verborgen opdrachten aan de AI probeert te slijten. ",
-          "motivo": "«casi tres veces» se traduce como «bijna drie keer», pero falta «vermindert» con objeto: «vermindert die aanvallen ... bijna drie keer» es ambiguo; mejor «met b"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 13,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3601,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 13,
-      "ejemplos": [
-        {
-          "antes": "Chcę, żebyś działał jak starszy programista frontend. Opiszę ci szczegóły projektu, a ty zaprogramujesz go z tymi narzędziami: Vite (szablon React), yarn, Ant Design, List, Redux Toolkit, createSlice, thunk i axios. Zbie",
-          "ahora": "Chcę, żebyś wcielił się w rolę starszego programisty frontend. Opiszę ci szczegóły projektu, a ty zaprogramujesz go z tymi narzędziami: Vite (szablon React), yarn, Ant Design, List, Redux Toolkit, createSlice, thunk i ax",
-          "motivo": "«działał» i «listuje» brzmią nienaturalnie"
-        },
-        {
-          "antes": "Google DeepMind zaprezentował agenta bezpieczeństwa, który w czasie rzeczywistym pilnuje agentów AI. Jego zadanie to hamować wstrzykiwanie instrukcji, sztuczkę, którą ktoś próbuje przemycić ukryte polecenia do AI. Według",
-          "ahora": "Google DeepMind zaprezentował agenta bezpieczeństwa, który w czasie rzeczywistym pilnuje agentów AI. Jego zadanie to hamować wstrzykiwanie instrukcji, sztuczkę, za pomocą której ktoś próbuje przemycić ukryte polecenia do",
-          "motivo": "«sztuczkę, którą ktoś próbuje» nie zgadza się gramatycznie"
-        },
-        {
-          "antes": "Firma zapewnia, że ten strażnik ogranicza wstrzykiwanie instrukcji w Gemini prawie trzykrotnie. Chodzi o to, żeby nadzór nie przychodził później, kiedy szkoda już się stała, tylko wtedy, gdy agent pracuje. Tak więc jeśli",
-          "ahora": "Firma zapewnia, że ten strażnik ogranicza wstrzykiwanie instrukcji w Gemini prawie trzy razy. Chodzi o to, żeby nadzór nie przychodził później, kiedy szkoda już się stała, tylko wtedy, gdy agent pracuje. Jeśli coś pachni",
-          "motivo": "«casi tres veces» es «prawie trzy razy», no «prawie trzykrotnie»; «Tak więc» suena a calco"
-        },
-        {
-          "antes": "Jeśli używasz Gemini do zadań z dokumentami albo stronami internetowymi, teraz jest dodatkowa warstwa, która próbuje wyłapać ukryte instrukcje, zanim agent je wykona. Na przykład, jeśli mail zawiera zdanie-pułapkę z proś",
-          "ahora": "Jeśli używasz Gemini do zadań z dokumentami albo stronami internetowymi, teraz jest dodatkowa warstwa, która próbuje wyłapać ukryte instrukcje, zanim agent je wykona. Na przykład, jeśli mail zawiera zdanie-pułapkę z proś",
-          "motivo": "«odezwać» no es «saltar» (activarse)"
-        },
-        {
-          "antes": "Dla ciebie zmiana widać na co dzień: jeśli Gemini odpowiada lepiej i myli się rzadziej, twoje pytania i zadania wychodzą lepiej. Na przykład, gdy prosisz o streszczenie długiego dokumentu albo o przygotowanie szkicu, wyn",
-          "ahora": "Dla ciebie zmiana jest widoczna na co dzień: jeśli Gemini odpowiada lepiej i myli się rzadziej, twoje pytania i zadania wychodzą lepiej. Na przykład, gdy prosisz o streszczenie długiego dokumentu albo o przygotowanie szk",
-          "motivo": "«zmiana widać»: falta concordancia"
-        },
-        {
-          "antes": "To dla wszystkich, którzy używają Gemini, zarówno jeśli dopiero zaczynasz, jak i jeśli wyciskasz go codziennie. Jeśli ciekawi cię, dlaczego model się poprawia, to ogłoszenie daje ci klucze bez żargonu. Jeśli chcesz tylko",
-          "ahora": "To dla wszystkich, którzy używają Gemini, zarówno jeśli dopiero zaczynasz, jak i jeśli wyciskasz go codziennie. Jeśli ciekawi cię, dlaczego model się poprawia, to ogłoszenie daje ci kluczowe informacje bez żargonu. Jeśli",
-          "motivo": "«daje ci klucze» es calco; «praca u podstaw» no es «trabajo de fondo»"
-        },
-        {
-          "antes": "Firma używa tych przypadków bezpieczeństwa jako swego rodzaju wewnętrznej sygnalizacji. Gdy zespół chce uruchomić trening albo gdy już trwa i trzeba zdecydować, czy go wstrzymać, przypadek bezpieczeństwa służy do podjęci",
-          "ahora": "Firma używa tych przypadków bezpieczeństwa jako swego rodzaju wewnętrznego semafora. Gdy zespół chce uruchomić trening albo gdy już trwa i trzeba zdecydować, czy go wstrzymać, przypadek bezpieczeństwa służy do podjęcia t",
-          "motivo": "«sygnalizacji» no encaja; «swego rodzaju wewnętrznym semaforem»"
-        },
-        {
-          "antes": "W tym raporcie ocenia się trzy fronty. Pierwszy to zgodność, czyli czy model ma tendencję do robienia tego, czego się od niego oczekuje, i nie zbacza z drogi. Drugi to powściągliwość, co po prostu znaczy: stawiać mu gran",
-          "ahora": "W tym raporcie ocenia się trzy obszary. Pierwszy to zgodność, czyli czy model ma tendencję do robienia tego, czego się od niego oczekuje, i nie zbacza z drogi. Drugi to ograniczenie, co po prostu znaczy: stawiać mu grani",
-          "motivo": "«trzy fronty» literal; «powściągliwość» no es «contención»; «mieć sposób na zauważenie» raro"
-        },
-        {
-          "antes": "Pomysł u podstaw jest prosty: im więcej wiadomo o tych trzech punktach, tym łatwiej zdecydować, czy warto trenować dalej, czy zwolnić. OpenAI przedstawia to jako swój sposób podejścia do bezpieczeństwa treningów, a nie j",
-          "ahora": "Podstawowa idea jest prosta: im więcej wiadomo o tych trzech punktach, tym łatwiej zdecydować, czy warto trenować dalej, czy się zatrzymać. OpenAI przedstawia to jako swój sposób podejścia do bezpieczeństwa treningów, a ",
-          "motivo": "«Pomysł u podstaw» literal; «zwolnić» no es «frenar» aquí"
-        },
-        {
-          "antes": "To dla ludzi, których ciekawi, jak AI gotuje się od środka, nawet jeśli nie znają się na technologii. Jeśli używasz ChatGPT tylko do pisania maili albo rozwiązywania wątpliwości, wystarczy ci wiedza, że taki mechanizm is",
-          "ahora": "To dla ludzi, których ciekawi, jak AI działa od środka, nawet jeśli nie znają się na technologii. Jeśli używasz ChatGPT tylko do pisania maili albo rozwiązywania wątpliwości, wystarczy ci wiedzieć, że taki mechanizm istn",
-          "motivo": "«AI gotuje się od środka» raro; «wiedza, że taki mechanizm istnieje» literal"
-        },
-        {
-          "antes": "Potrzebujesz konta Microsoft i zalogowanej sesji, żeby używać Copilot.",
-          "ahora": "Potrzebujesz konta Microsoft i musisz być zalogowany, żeby używać Copilot.",
-          "motivo": "«zalogowanej sesji» raro; «być zalogowanym»"
-        },
-        {
-          "antes": "Strona nie podaje limitów użycia ani dokładnych kroków w interfejsie; firma o tym nie mówi.",
-          "ahora": "Strona nie podaje limitów użycia ani dokładnych kroków w interfejsie; firma tego nie ujawniła.",
-          "motivo": "«firma o tym nie mówi» cambia el sentido; «no lo ha contado»"
-        },
-        {
-          "antes": "Przy złożonych zadaniach z kilkoma krokami opieraj się na Home, zamiast skakać między aplikacjami.",
-          "ahora": "Przy złożonych zadaniach z kilkoma krokami korzystaj z Home, zamiast przełączać się między aplikacjami.",
-          "motivo": "«opieraj się na Home» literal; «korzystaj z Home»"
-        }
-      ],
+      "en_uso": 3605,
+      "por_revisar": 3,
+      "sellados": 3,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Pentru tine, ca utilizator, se schimbă puțin în ziua de zi: nu vei vedea un buton nou în ChatGPT. Ce se schimbă e că acum știi că, atunci când OpenAI antrenează un model, există un raport cu trei verificări concrete înai",
-          "ahora": "Pentru tine, ca utilizator, nu se schimbă mare lucru în ziua de zi: nu vei vedea un buton nou în ChatGPT. Ce se schimbă e că acum știi că, atunci când OpenAI antrenează un model, există un raport cu trei verificări concr",
-          "motivo": "«se schimbă puțin» cambia el sentido (poco); el original dice «cambia poco» = «nu se schimbă mare lucru»"
-        },
-        {
-          "antes": "Să ai un cont Microsoft și sesiunea inițiată pentru a folosi Copilot.",
-          "ahora": "Să ai un cont Microsoft și sesiunea deschisă pentru a folosi Copilot.",
-          "motivo": "«sesiunea inițiată» suena a traducción literal; se dice «cu sesiunea deschisă»"
-        },
-        {
-          "antes": "Compania dă asigurări că acest supraveghetor reduce injectările de instrucțiuni în Gemini de aproape trei ori. Ideea este ca supravegherea să nu vină după, când răul e deja făcut, ci în timp ce agentul lucrează. Așa, dac",
-          "ahora": "Compania asigură că acest supraveghetor reduce injectările de instrucțiuni în Gemini de aproape trei ori. Ideea este ca supravegherea să nu vină după, când răul e deja făcut, ci în timp ce agentul lucrează. Așa, dacă cev",
-          "motivo": "«Compania dă asigurări» es literal; «AI-ul» no se usa"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 12,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 3605,
-      "por_revisar": 55,
-      "sellados": 55,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Copilot samlar chatt, teamarbete, kod och agenter på ett ställe. Från Home kan du be om ett snabbt svar eller lägga in komplexa uppgifter i flera steg.",
-          "ahora": "Copilot samlar chatt, teamarbete, kod och agenter på ett ställe. Från Home kan du be om ett snabbt svar eller ge komplexa uppgifter i flera steg.",
-          "motivo": "«lägga in» no es «encargar»; falta «de varios pasos»"
-        },
-        {
-          "antes": "Original: ”Senior Frontend Developer”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
-          "ahora": "Original: ”Senior Frontend Developer”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
-          "motivo": "«public domain» en inglés"
-        },
-        {
-          "antes": "<1>Obs:</1> Du behöver ett Cloudflare-konto och, om du inte använder skrivbordsappen, distribuera Worker för hand.",
-          "ahora": "<1>Obs:</1> Du behöver ett Cloudflare-konto och, om du inte använder skrivbordsappen, måste du distribuera Worker för hand.",
-          "motivo": "frase sin verbo principal"
-        },
-        {
-          "antes": "För komplexa uppgifter i flera steg, luta dig mot Home i stället för att hoppa mellan appar.",
-          "ahora": "För komplexa uppgifter i flera steg, stöd dig på Home i stället för att hoppa mellan appar.",
-          "motivo": "«luta dig mot» es literal; «stöd dig på»"
-        },
-        {
-          "antes": "För dig märks förändringen i vardagen: om Gemini svarar bättre och gör färre misstag blir dina frågor och uppgifter bättre. Till exempel när du ber den sammanfatta ett långt dokument eller ta fram ett utkast bör resultat",
-          "ahora": "För dig märks förändringen i vardagen: om Gemini svarar bättre och gör färre misstag blir dina frågor och uppgifter smidigare. Till exempel när du ber den sammanfatta ett långt dokument eller ta fram ett utkast bör resul",
-          "motivo": "«salen más finas» traducido como «blir bättre» pierde el matiz; «blir smidigare»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 7,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 96,
-    "entrada": 170717,
-    "salida": 22671
+    "llamadas": 2,
+    "entrada": 2066,
+    "salida": 12
   },
-  "gasto_dolares": 0.039,
+  "gasto_dolares": 0.001,
   "avisos": []
 }
