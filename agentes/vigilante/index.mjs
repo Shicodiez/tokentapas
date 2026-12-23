@@ -18,6 +18,8 @@ import { motivosDePago } from '../comun/sin-pago.mjs';
 import { motivosPeligrosos } from '../comun/piezas-peligrosas.mjs';
 import { crearContextoGuias, validarGuiaFondo } from '../comun/guia-fondo-validacion.mjs';
 import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
+import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
+import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
 import { avisosPlanGratis } from './lib/plan-gratis.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
 import { contarCalidadSemana } from '../comun/calidad-archivo.mjs';
@@ -361,6 +363,15 @@ async function main() {
   for (const a of avisosPlanGratis(await leerJson(path.join(RAIZ, 'data', 'plan-gratis.json'), null), hoy)) {
     avisos.push(aviso(a.nivel, a.texto, a.agente, a.tipo));
   }
+
+  // Fallos ya reparados que no deben volver (23 dic 2026)
+  for (const texto of avisosSerieOpenrouter(await leerJson(path.join(RAIZ, RUTA_SERIE), null), hoy)) {
+    avisos.push(aviso('urgente', texto, 'verificador', 'serie-openrouter'));
+  }
+  for (const texto of avisosAnalistaSeo(await leerJson(path.join(RAIZ, 'control', 'analista.json'), null), hoy)) {
+    avisos.push(aviso('urgente', texto, 'analista', 'seo'));
+  }
+  for (const texto of pasarGuardianes()) avisos.push(aviso('urgente', texto, 'vigilante', 'guardian'));
 
   // Campos viejos de la transición de pago (pagando, modelos.pago, precios…)
   // que todavía queden en cualquier JSON de data/ que lee la web.

@@ -201,6 +201,15 @@ La lista canónica vive en `agentes/tareas.json`; el Verificador la copia a `dat
 - La cita es obligatoria al mostrar estos datos. Se usa la fecha de `meta.as_of` de la respuesta.
 - Endpoint oficial de la Data API: `https://openrouter.ai/api/v1/datasets/rankings-daily` (documentación: `https://openrouter.ai/docs/cookbook/administration/data-api`). Si no existe el secreto `OPENROUTER_API_KEY` o la clave no es válida, la fuente se salta y no se borra lo anterior.
 
+### `data/historico/openrouter.json` — la serie, día a día
+```json
+{ "fuente": "OpenRouter", "url": "…", "licencia": "CC BY 4.0", "cita": "Source: …", "as_of": "…",
+  "dias": [{ "fecha": "2026-12-02", "modelos": { "deepseek/deepseek-v4.1-flash-20261017": 123456 } }] }
+```
+- La escribe el Verificador en cada pasada (`agentes/comun/serie-openrouter.mjs`): un día completo (UTC) por entrada, hasta 50 modelos, desde el 1 nov 2026 (`INICIO_SERIE`; OpenRouter tiene datos desde 2025 por si un día hacen falta más).
+- Vuelve a pedir los 7 últimos días y, si falta alguno antes, desde el primero que falte: los huecos se rellenan solos. Nunca borra un día.
+- El Vigilante avisa si se para o si queda un hueco. La portada suma los 7 últimos días.
+
 ## 9. `data/modelsdev.json` — qué sabe hacer cada modelo
 ```json
 {

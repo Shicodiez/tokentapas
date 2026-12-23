@@ -25,6 +25,7 @@ import {
   verificarModelsdev,
   verificarOpenrouter,
 } from './lib/fuentes.mjs';
+import { desdeParaPedir, juntarSerie, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { calcularResultados } from '../comun/resultados.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -253,11 +254,15 @@ async function main() {
     }
   }
 
+  const serieOpenrouter = await leerJson(path.join(RAIZ, RUTA_SERIE), null);
+  let serieNueva = null;
   if (!openrouterPropuesta) {
     secciones.openrouter = { estado: 'saltada', publicado: false };
   } else {
     console.log('[verificador] OpenRouter');
-    const r = await verificarOpenrouter({ propuesta: openrouterPropuesta });
+    const ayer = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const r = await verificarOpenrouter({ propuesta: openrouterPropuesta, desde: desdeParaPedir(serieOpenrouter, ayer) });
+    if (r.serie?.dias?.length) serieNueva = juntarSerie(serieOpenrouter, r.serie.datos, r.serie.dias);
     if (r.ok) {
       datosParaGuardar.openrouter = r.datos;
       secciones.openrouter = { estado: 'ok', publicado: true, modelos: r.datos.modelos.length, fecha: r.datos.fecha };
@@ -390,6 +395,7 @@ async function main() {
   if (secciones.lmarena.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'lmarena.json'), datosParaGuardar.lmarena);
   if (secciones.epoch.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'epoch.json'), datosParaGuardar.epoch);
   if (secciones.openrouter.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'openrouter.json'), datosParaGuardar.openrouter);
+  if (serieNueva) await escritura.prepararJson(path.join(RAIZ, RUTA_SERIE), serieNueva);
   if (secciones.modelsdev.publicado) await escritura.prepararJson(path.join(RAIZ, 'data', 'modelsdev.json'), datosParaGuardar.modelsdev);
 
   for (const [slug, ia] of nuevasIAs) {

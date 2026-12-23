@@ -11,7 +11,8 @@ function fechaUTC(diasAtras = 0) {
   return d.toISOString().slice(0, 10);
 }
 
-export async function descargarOpenrouter({ limite = 50, log = console.log } = {}) {
+// `desde` (AAAA-MM-DD): además del último día, devuelve en `dias` todos los días desde esa fecha.
+export async function descargarOpenrouter({ limite = 50, desde = null, log = console.log } = {}) {
   const clave = String(process.env.OPENROUTER_API_KEY ?? '').trim();
   if (!clave) {
     return {
@@ -21,8 +22,9 @@ export async function descargarOpenrouter({ limite = 50, log = console.log } = {
     };
   }
 
-  const start = fechaUTC(DIAS_VENTANA);
-  const end = fechaUTC(0);
+  // Hasta ayer: el día de hoy está a medias y no se puede comparar con uno entero.
+  const start = desde ?? fechaUTC(DIAS_VENTANA);
+  const end = fechaUTC(1);
   const url = `${URL_RANKING}?start_date=${start}&end_date=${end}`;
 
   const r = await pedirJson(url, {
@@ -54,24 +56,24 @@ export async function descargarOpenrouter({ limite = 50, log = console.log } = {
 
   const fechas = filas.map((f) => String(f?.date ?? '').slice(0, 10)).filter(Boolean).sort();
   const fecha = fechas[fechas.length - 1] ?? null;
-  const delDia = filas.filter(
-    (f) => String(f?.date ?? '').slice(0, 10) === fecha && String(f?.model_permaslug ?? '') !== 'other',
-  );
-
-  const modelos = delDia
+  const modelosDe = (dia) => filas
+    .filter((f) => String(f?.date ?? '').slice(0, 10) === dia && String(f?.model_permaslug ?? '') !== 'other')
     .map((f) => ({
       modelo: String(f.model_permaslug ?? ''),
       tokens: Number(f.total_tokens ?? 0),
     }))
     .filter((m) => m.modelo && Number.isFinite(m.tokens) && m.tokens > 0)
     .sort((a, b) => b.tokens - a.tokens)
-    .slice(0, limite)
-    .map((m, i) => ({
-      posicion: i + 1,
-      modelo: m.modelo,
-      proveedor: m.modelo.includes('/') ? m.modelo.split('/')[0] : null,
-      tokens: m.tokens,
-    }));
+    .slice(0, limite);
+  const modelos = modelosDe(fecha).map((m, i) => ({
+    posicion: i + 1,
+    modelo: m.modelo,
+    proveedor: m.modelo.includes('/') ? m.modelo.split('/')[0] : null,
+    tokens: m.tokens,
+  }));
+  const dias = desde
+    ? [...new Set(fechas)].map((f) => ({ fecha: f, modelos: Object.fromEntries(modelosDe(f).map((m) => [m.modelo, m.tokens])) }))
+    : null;
 
   const asOf = String(meta?.as_of ?? '').trim() || `${fecha}T00:00:00.000Z`;
   const cita = `Source: OpenRouter (openrouter.ai/rankings), as of ${asOf}. Licensed under CC BY 4.0.`;
@@ -91,5 +93,6 @@ export async function descargarOpenrouter({ limite = 50, log = console.log } = {
     meta,
     descargado: new Date().toISOString(),
     modelos,
+    ...(dias ? { dias } : {}),
   };
 }

@@ -317,7 +317,8 @@ export function fueraDeCarta(t: Tarea, filasCarta: FilaResultado[], max = 6): Fu
 
 // ── «Las que más usan las apps por dentro» (portada). OpenRouter da un nombre técnico por cada versión con su fecha
 // («deepseek/deepseek-v4.1-flash-20261214»): aquí se ponen nombres normales y se suman las versiones de un mismo modelo.
-import openrouterData from '../../data/openrouter.json';
+// La portada dice «en la última semana»: se suman los 7 últimos días de la serie, y si falta alguno no se enseña.
+import serieOpenrouter from '../../data/historico/openrouter.json';
 const EMPRESAS: Record<string, string> = {
   deepseek: 'DeepSeek', meta: 'Meta', 'meta-llama': 'Meta', 'z-ai': 'Z.ai', anthropic: 'Anthropic', openai: 'OpenAI', moonshotai: 'Moonshot AI', google: 'Google',
   qwen: 'Alibaba', mistralai: 'Mistral AI', 'x-ai': 'SpaceXSI', microsoft: 'Microsoft', nvidia: 'NVIDIA', minimax: 'MiniMax', xiaomi: 'Xiaomi', tencent: 'Tencent', perplexity: 'Perplexity', amazon: 'Amazon',
@@ -328,12 +329,15 @@ export function nombreDeUso(id: string): string {
   const base = id.split('/').pop()!.replace(/:.*$/, '').replace(/-\d{8}$/, '');
   return base.split('-').map((p) => ASI_SE_ESCRIBE[p] ?? mayuscula(p)).join(' ').replace(/^GPT (\d)/, 'GPT-$1');
 }
-export const masUsadas: { cita: string; modelos: { nombre: string; empresa: string | null }[] } | null = (() => {
-  const d = openrouterData as any;
-  if (!d?.cita || !Array.isArray(d.modelos)) return null; // la cita es obligatoria (CC BY 4.0)
+export const masUsadas: { cita: string; dias: number; modelos: { nombre: string; empresa: string | null }[] } | null = (() => {
+  const d = serieOpenrouter as any;
+  if (!d?.cita || !Array.isArray(d.dias)) return null; // la cita es obligatoria (CC BY 4.0)
   const suma = new Map<string, { nombre: string; empresa: string | null; tokens: number }>();
-  for (const m of d.modelos) {
-    if (typeof m?.modelo !== 'string' || !(Number(m.tokens) > 0)) continue;
+  const semana = d.dias.slice(-7);
+  if (semana.length < 7 || Date.parse(semana[6].fecha) - Date.parse(semana[0].fecha) !== 6 * 86400000) return null;
+  const filas = semana.flatMap((x: any) => Object.entries(x.modelos ?? {}).map(([modelo, tokens]) => ({ modelo, tokens, proveedor: modelo.includes('/') ? modelo.split('/')[0] : '' })));
+  for (const m of filas) {
+    if (!(Number(m.tokens) > 0)) continue;
     const nombre = nombreDeUso(m.modelo);
     const clave = `${m.proveedor}/${nombre}`;
     const ya = suma.get(clave);
@@ -341,7 +345,7 @@ export const masUsadas: { cita: string; modelos: { nombre: string; empresa: stri
     else suma.set(clave, { nombre, empresa: EMPRESAS[m.proveedor] ?? (m.proveedor ? mayuscula(m.proveedor) : null), tokens: Number(m.tokens) });
   }
   const modelos = [...suma.values()].sort((a, b) => b.tokens - a.tokens).slice(0, 5);
-  return modelos.length ? { cita: d.cita, modelos } : null;
+  return modelos.length ? { cita: d.cita, dias: semana.length, modelos } : null;
 })();
 
 // Plan gratis de cada IA (regla de Sergio del 18 dic 2026): qué da gratis, con qué límites, y si tiene plan de pago,

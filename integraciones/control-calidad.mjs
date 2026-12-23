@@ -103,6 +103,8 @@ export function revisar(raiz, { hoy } = {}) {
   const portada = porRuta.get('/');
   if (portada && hoy) {
     const txt = texto(portada.html);
+    // «En la última semana» tiene que ser una semana sumada, no el último día (23 dic 2026)
+    if (/última semana en OpenRouter/.test(txt) && !portada.html.includes('data-dias="7"')) mal('/', '«Las que más usan las apps» dice «última semana» y no suma 7 días');
     if (txt.includes('La tapa del día')) {
       const servida = fechaLarga(txt.match(/Servida el ([^.]+)\./)?.[1] ?? '');
       if (servida && servida < hoy) mal('/', `«La tapa del día» es del ${servida}`);

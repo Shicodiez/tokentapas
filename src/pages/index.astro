@@ -124,7 +124,7 @@ const quiero = [
     <section class="envoltorio bloque-portada" aria-labelledby="t-usadas">
       <h2 id="t-usadas">Las que más usan las apps por dentro</h2>
       <p class="sub-seccion">Muchas apps llevan dentro una IA de otra compañía. Estas son las que más han trabajado en la última semana en OpenRouter, una plataforma por la que pasan muchas de esas apps. No mide cuál es mejor ni cuál usa más la gente. Juntamos las versiones de un mismo modelo.</p>
-      <ol class="usadas">
+      <ol class="usadas" data-dias={masUsadas.dias}>
         {masUsadas.modelos.map((m, i) => (
           <li><span class="mano num">{i + 1}.º</span> <strong translate="no">{m.nombre}</strong>{m.empresa && <span class="usadas-prov" translate="no">{m.empresa}</span>}</li>
         ))}

@@ -105,7 +105,7 @@ jobs:
         run: |
           git config user.name "Verificador TokenTapas"
           git config user.email "verificador@tokentapas.com"
-          for carpeta in data/ias data/tareas.json data/lmarena.json data/epoch.json data/openrouter.json data/modelsdev.json data/resultados agentes/registro control; do
+          for carpeta in data/ias data/tareas.json data/lmarena.json data/epoch.json data/openrouter.json data/historico/openrouter.json data/modelsdev.json data/resultados agentes/registro control; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
           if git diff --cached --quiet; then

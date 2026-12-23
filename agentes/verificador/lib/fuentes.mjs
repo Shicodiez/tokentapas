@@ -173,27 +173,28 @@ export async function verificarEpoch({ propuesta, muestra = false, descargar = d
   return { ok: true, motivo: null, datos: nueva, comparadas };
 }
 
-export async function verificarOpenrouter({ propuesta, limite = 50 }) {
+export async function verificarOpenrouter({ propuesta, limite = 50, desde = null }) {
   if (!process.env.OPENROUTER_API_KEY) {
     return { ok: false, saltada: true, motivo: 'falta OPENROUTER_API_KEY; no se publica ni se borra lo anterior', datos: null };
   }
-  const nueva = await descargarOpenrouter({ limite, log: () => {} });
+  const { dias = null, ...nueva } = await descargarOpenrouter({ limite, desde, log: () => {} });
   if (!nueva.ok) return { ok: false, saltada: nueva.saltada === true, motivo: nueva.motivo, datos: null };
   if (nueva.licencia !== propuesta?.licencia) {
     return { ok: false, licencia_cambiada: true, motivo: 'la licencia de OpenRouter ha cambiado', datos: null };
   }
+  // La serie diaria se guarda aunque el ranking del día no cuadre con el del Explorador.
   if (String(nueva.fecha) !== String(propuesta?.fecha)) {
-    return { ok: false, motivo: `OpenRouter ha cambiado de fecha de datos (${propuesta?.fecha} → ${nueva.fecha})`, datos: null };
+    return { ok: false, serie: { datos: nueva, dias }, motivo: `OpenRouter ha cambiado de fecha de datos (${propuesta?.fecha} → ${nueva.fecha})`, datos: null };
   }
 
   const antes = new Map((propuesta?.modelos ?? []).slice(0, 10).map((m) => [m.modelo, m.posicion]));
   const ahora = new Map((nueva.modelos ?? []).slice(0, 10).map((m) => [m.modelo, m.posicion]));
   for (const [modelo, posicion] of antes) {
     if (ahora.get(modelo) !== posicion) {
-      return { ok: false, motivo: `el ranking de OpenRouter no coincide (${modelo}: ${posicion} → ${ahora.get(modelo) ?? 'fuera'})`, datos: null };
+      return { ok: false, serie: { datos: nueva, dias }, motivo: `el ranking de OpenRouter no coincide (${modelo}: ${posicion} → ${ahora.get(modelo) ?? 'fuera'})`, datos: null };
     }
   }
-  return { ok: true, motivo: null, datos: nueva };
+  return { ok: true, motivo: null, datos: nueva, serie: { datos: nueva, dias } };
 }
 
 export async function verificarModelsdev({ propuesta, proveedores, muestra = false }) {
