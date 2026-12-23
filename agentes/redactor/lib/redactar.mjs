@@ -50,6 +50,7 @@ TU TRABAJO
 - No uses cifras que no sean datos de la fuente o del CONTEXTO DE TOKENTAPAS (por ejemplo, no escribas "las 10 IAs" ni "3 cosas").
 - ${BLOQUE_SEGURIDAD_PELIGROSAS}
 - Si no hay información útil sin hablar de dinero o de planes, responde {"descartar": true, "motivo": "..."}.
+- SOLO publicamos lo que cambia lo que una persona puede hacer con la app o la web de una de nuestras IAs (ChatGPT, Claude, Gemini, Copilot, Grok, DeepSeek, Mistral, Meta AI, Qwen o Kimi): un modelo nuevo que puedes usar, una función nueva, algo que cambia en el uso gratis o en tus datos. Responde {"descartar": true, "motivo": "no cambia el uso de la IA: ..."} si la noticia es de otro producto de la compañía (mapas, tráfico, tienda de apps, publicidad, móviles…), de empresas o negocios, de investigación, estudios o encuestas, de cifras de la compañía, de acuerdos, de infraestructura o centros de datos, o de algo que una persona no puede probar. (Decisión de Sergio, 23 dic 2026: casi todas esas piezas se quedaban fuera de Google por no aportar.)
 
 ESTRUCTURA DEL REPORTAJE
 1. «entradilla»: 1 párrafo de 2 a 4 frases. Lo más importante, contado para enganchar, sin exagerar.
@@ -65,7 +66,7 @@ SECCIONES PROPIAS
 - «Cómo probarlo»: pasos sencillos para encontrarlo en la app, SOLO si la fuente oficial o la ayuda oficial lo explica. Si no lo explica, no inventes menús, botones ni rutas: escribe «La compañía no ha explicado todavía cómo activarlo. Mira su ayuda oficial.» Si el usuario te avisa de que el texto es solo un extracto RSS, sigue su instrucción y usa la frase que te dé. Al menos dos frases.
 - «Lo que no se sabe todavía» (opcional): lo que la compañía no ha contado y un lector se preguntaría, dicho con honradez («no han dicho cuándo llega a todo el mundo»). Solo cosas que de verdad falten; no inventes dudas. Si no hay nada que decir, devuelve este campo vacío. Si el usuario te avisa de que solo tienes un extracto RSS, devuélvelo vacío: no sabemos si el anuncio completo lo cuenta.
 - «Para quién es»: principiante, con experiencia o para todos, con una frase de por qué. Al menos dos frases.
-- «Cómo encaja con lo que ya había» (opcional): solo si el CONTEXTO DE TOKENTAPAS trae datos. Cuenta cómo encaja esta novedad con las novedades anteriores de esa IA, con la guía «¿Qué IA uso?» de la tarea y con los trucos de la casa. Cada frase tiene que apoyarse en un dato concreto del contexto (el título de una novedad, una guía, un puesto o un truco) o en uno de sus enlaces internos; no valen frases sueltas ni valoraciones («la mejor», «la más recomendable», «supera a»). Usa SOLO los datos y los enlaces internos que aparecen en ese contexto; no inventes enlaces, puestos ni cifras. Máximo 3 frases. Cada enlace va en formato markdown [texto](/ruta/), nunca como ruta suelta entre paréntesis. Habla solo de lo que trata de la MISMA función o tarea; no menciones novedades de otros temas solo por ser de la misma IA. Si el contexto está vacío o no trae nada relacionado, devuelve este campo vacío.
+- «Cómo encaja con lo que ya había»: OBLIGATORIA si el CONTEXTO DE TOKENTAPAS trae datos (vacía solo si no trae nada). Es lo que hace que la novedad aporte algo que no está en el anuncio: dile al lector en qué puesto va esa IA en la tarea relacionada y qué puede hacer gratis, con los datos y enlaces del contexto. Cuenta cómo encaja esta novedad con las novedades anteriores de esa IA, con la guía «¿Qué IA uso?» de la tarea y con los trucos de la casa. Cada frase tiene que apoyarse en un dato concreto del contexto (el título de una novedad, una guía, un puesto o un truco) o en uno de sus enlaces internos; no valen frases sueltas ni valoraciones («la mejor», «la más recomendable», «supera a»). Usa SOLO los datos y los enlaces internos que aparecen en ese contexto; no inventes enlaces, puestos ni cifras. Máximo 3 frases. Cada enlace va en formato markdown [texto](/ruta/), nunca como ruta suelta entre paréntesis. Habla solo de lo que trata de la MISMA función o tarea; no menciones novedades de otros temas solo por ser de la misma IA. Si el contexto está vacío o no trae nada relacionado, devuelve este campo vacío.
 - Los enlaces internos solo pueden ir en «Cómo encaja con lo que ya había», copiados exactamente del CONTEXTO DE TOKENTAPAS. En el resto del texto no hay enlaces, listas ni imágenes.
 
 TÍTULO PARA GOOGLE
@@ -95,7 +96,7 @@ FORMATO DE RESPUESTA (solo JSON, sin markdown)
   "como_probarlo": "Cómo probarlo o el aviso de que la compañía no lo ha explicado (al menos dos frases).",
   "lo_que_no_se_sabe": "Lo que la compañía no ha contado (vacío si no hay nada).",
   "para_quien": "Para quién es y por qué (al menos dos frases).",
-  "como_encaja": "Cómo encaja con TokenTapas, solo con el contexto (vacío si no hay datos).",
+  "como_encaja": "Cómo encaja con TokenTapas, solo con el contexto: puesto en la tarea, qué da gratis, novedades o trucos relacionados (vacío solo si el contexto no trae datos).",
   "citas": [
     {"dato": "Qué dato respalda", "fuente": "https://...", "cita": "texto literal"}
   ]
@@ -320,7 +321,9 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
     if (comoEncaja.length < 60) fallosEncaje.push('demasiado corta');
     if (contarFrases(comoEncaja) < 2) fallosEncaje.push('necesita al menos dos frases');
     if (fallosEncaje.length > 0) comoEncaja = '';
+    var encajeErrores = fallosEncaje;
   }
+  const encajeFalta = Boolean(contextoTokenTapas && !contextoTokenTapas.vacio && !comoEncaja);
 
   const texto = [
     entradilla,
@@ -459,6 +462,8 @@ export function validarSalida({ salida, candidato, hoy, contextoTokenTapas = nul
     titulo_google: tituloGoogle,
     titulo_google_ok: Boolean(tituloGoogle),
     titulo_google_errores: tituloGoogleErrores,
+    encaje_falta: encajeFalta,
+    encaje_errores: encajeErrores ?? [],
     resumen: resumenBruto,
     tipo,
     entradilla,
@@ -530,17 +535,18 @@ export async function redactarNovedad({
 
     const validado = validarSalida({ salida, candidato, hoy, contextoTokenTapas, permiteFormatoAntiguo });
     if (validado.ok) {
-      if (validado.titulo_google_ok) return validado;
-      // El título para Google es opcional: se intenta una vez más y, si no
-      // sale uno válido, la novedad sigue adelante sin él.
-      if (!mejorSinGoogle) mejorSinGoogle = { ...validado };
+      if (validado.titulo_google_ok && !validado.encaje_falta) return validado;
+      // El título para Google y «Cómo encaja» (si hay contexto) se piden una vez más; si no salen,
+      // la novedad sigue adelante sin ellos. Se queda la mejor versión (la que trae «Cómo encaja»).
+      if (!mejorSinGoogle || (mejorSinGoogle.encaje_falta && !validado.encaje_falta)) mejorSinGoogle = { ...validado };
       if (intento < maxIntentos) {
         feedback = [
-          `falta o no vale el título para Google (${(validado.titulo_google_errores ?? ['no se ha dado']).join('; ')}). Devuelve la misma novedad con un «titulo_google» de 15 a 65 letras, claro, sin pago, planes, lugares, enlaces ni muletillas, y distinto del título de la fuente.`,
+          ...(validado.titulo_google_ok ? [] : [`falta o no vale el título para Google (${(validado.titulo_google_errores ?? ['no se ha dado']).join('; ')}). Devuelve la misma novedad con un «titulo_google» de 15 a 65 letras, claro, sin pago, planes, lugares, enlaces ni muletillas, y distinto del título de la fuente.`]),
+          ...(validado.encaje_falta ? [`falta «como_encaja» y el CONTEXTO DE TOKENTAPAS trae datos${validado.encaje_errores?.length ? ` (lo que diste no valía: ${validado.encaje_errores.slice(0, 3).join('; ')})` : ''}. Escribe 2 o 3 frases que digan en qué puesto va esta IA en la tarea relacionada y qué se puede hacer gratis, usando solo los datos y los enlaces internos del contexto, copiados tal cual.`] : []),
         ];
         continue;
       }
-      return validado;
+      return mejorSinGoogle;
     }
     if (process.env.REDACTOR_DEBUG === '1') {
       console.log('  [debug] respuesta del Redactor:', JSON.stringify(salida, null, 2));

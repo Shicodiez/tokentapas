@@ -180,7 +180,19 @@ export async function construirContextoTokenTapas({ raiz, candidato, hoy = null,
       fecha: t.fecha ? String(t.fecha) : null,
     }));
 
+  // Lo que da gratis esa IA, de su ficha (data/plan-gratis.json, lo revisa Claude en la ayuda oficial).
+  // Es dato propio de TokenTapas: con él la novedad aporta algo que no está en el anuncio (23 dic 2026).
+  const planes = await leerJson(path.join(raiz, 'data', 'plan-gratis.json'), {});
+  const plan = slug ? (planes?.ias ?? planes)?.[slug] ?? null : null;
+  const ficha = plan ? { enlace: `/ia/${slug}/`, gratis: plan.gratis, limites: (plan.limites ?? []).slice(0, 3).map(String) } : null;
+
   const bloques = [];
+  if (ficha) {
+    bloques.push('LO QUE DA GRATIS ESTA IA (su ficha en TokenTapas):');
+    bloques.push(`- ${ficha.gratis ? 'Se puede usar gratis' : 'No tiene uso gratis'} → enlace interno ${ficha.enlace}`);
+    for (const l of ficha.limites) bloques.push(`- ${l}`);
+    bloques.push('');
+  }
   if (previas.length > 0) {
     bloques.push('NOVEDADES ANTERIORES DE LA MISMA IA:');
     for (const n of previas) {
@@ -212,6 +224,7 @@ export async function construirContextoTokenTapas({ raiz, candidato, hoy = null,
   if (!resumen) return vacio;
 
   const enlaces = [...new Set([
+    ...(ficha ? [ficha.enlace] : []),
     ...previas.map((n) => n.enlace),
     ...guias.map((g) => g.enlace),
     ...trucos.map((t) => t.enlace),
