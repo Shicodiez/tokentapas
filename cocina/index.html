@@ -132,6 +132,8 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .mi-idea input,.mi-idea textarea,.cola textarea{width:100%;font:inherit;padding:10px 12px;margin-top:4px;border-radius:10px;border:1px solid #CFC6AC;background:#FFF8EC;color:#2A1E15}
 .mi-idea textarea,.cola textarea{min-height:80px;resize:vertical}
 .mi-idea .btn{margin-top:12px}
+.msg-idea{margin:10px 0 0;color:var(--ambar);font-weight:700}
+.msg-idea:empty{display:none}
 .cola{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .cola li{background:var(--tabla);border:1px solid var(--borde);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
 .cola .puesto{font-family:var(--mano);font-size:1.5rem;font-weight:700;color:var(--ambar);min-width:30px;line-height:1.2}
@@ -300,6 +302,7 @@ dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
         <input id="inp-idea" type="text" maxlength="140" autocomplete="off" placeholder="Cómo organizar una mudanza con IA">
         <label for="inp-consejo">Un consejo para escribirla (si quieres)</label>
         <textarea id="inp-consejo" maxlength="600" placeholder="Que salga una lista para imprimir"></textarea>
+        <p class="msg-idea" id="msg-idea" role="status"></p>
         <button class="btn si" id="btn-idea">✔ A la cola</button>
         <p class="redes-nota" style="margin:10px 0 0">Se guarda en tu GitHub, que es público: no pongas nombres ni datos de nadie.</p>
       </form>
@@ -1325,6 +1328,30 @@ $("#lista-dudas").addEventListener("click", e => {
   apuntarDuda({tipo:"pregunta", id:d.id, orden:"quitar", pregunta:d.pregunta, fecha:ahoraMadrid(), texto:"Quitaste la duda: «" + d.pregunta + "»"}, "[CF-Pages-Skip] Cocina: quitar una duda", "Quitada.");
 });
 
+/* ¿Se parece a algo que ya hay? La misma cuenta que hace el agente Ideas (seParecen, agentes/ideas/index.mjs). Lee GitHub en el momento, no una copia. */
+const VACIAS = new Set("a al ante como con cual cuales de del desde el ella en es esta este hacer hago ia ias inteligencia artificial la las lo los mas me mi mis para paso por puedo que se sin sirve su sus te tu tus un una uno usar utilizar y o gratis facil".split(" "));
+function claves(t){ return new Set(String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(p => p.length > 2 && !VACIAS.has(p)).map(p => p.replace(/(es|s)$/, ""))); }
+function seParecen(a, b){
+  const x = claves(a), y = claves(b); if (!x.size || !y.size) return false;
+  const n = [...x].filter(p => y.has(p)).length; return n / Math.min(x.size, y.size) >= 0.75 && n / Math.max(x.size, y.size) >= 0.5;
+}
+async function buscarParecido(titulo){
+  const r = await fetch(API + "data/guias-fondo?ref=" + RAMA, {headers:cabeceras(), cache:"no-store"});
+  if (!r.ok) throw new Error("GitHub ha respondido " + r.status);
+  const [guias, tareas, temas, trucos, cola] = [await r.json(), ...await Promise.all([leerJson("data/tareas.json", {}), leerJson("agentes/guionista/temas.json", {}), leerJson("data/trucos.json", []), leerJson("control/articulos.json", [])])];
+  const lista = x => Array.isArray(x) ? x : [];
+  const hay = [
+    ...lista(cola.datos).filter(a => a.estado !== "no").map(a => [a.titulo, a.estado === "publicado" ? "ya está publicado" : "ya está en la cola"]),
+    ...lista(guias).filter(f => /\.json$/.test(f.name)).map(f => [f.name.slice(0, -5).replace(/-/g, " "), "ya es una guía publicada"]),
+    ...lista(tareas.datos && tareas.datos.tareas).map(t => [t.titulo || t.nombre, "ya es una página de «¿Qué IA uso?»"]),
+    ...lista(temas.datos && temas.datos.temas).filter(t => t.estado === "pendiente").map(t => [t.titulo, "ya lo tiene previsto el Guionista"]),
+    ...lista(trucos.datos).map(t => [t.titulo, "ya es un truco publicado"])
+  ];
+  return hay.find(([t]) => t && seParecen(titulo, t)) || null;
+}
+let avisada = "";
+$("#inp-idea").addEventListener("input", () => { avisada = ""; $("#msg-idea").textContent = ""; $("#btn-idea").textContent = "✔ A la cola"; });
+
 /* Artículos: pestañas, ideas, la de Sergio y la cola */
 function abrirPestana(b){
   document.querySelectorAll("#articulos [role=tab]").forEach(t => { const si = t === b; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !si; });
@@ -1348,10 +1375,16 @@ $("#form-idea").addEventListener("submit", async e => {
   if (!llave || ocupado) return;
   const t = $("#inp-idea"), c = $("#inp-consejo"), titulo = t.value.replace(/\s+/g, " ").trim(), consejo = c.value.trim().slice(0, 600);
   if (titulo.length < 8){ aviso("Escribe la idea entera."); t.focus(); return; }
-  if (colaArticulos().some(a => a.titulo.toLowerCase() === titulo.toLowerCase())){ aviso("Esa ya está en la cola."); return; }
+  if (avisada !== titulo){
+    const b = $("#btn-idea"), m = $("#msg-idea"); b.disabled = true; m.textContent = "Mirando si ya la tenemos…";
+    let p = null;
+    try { p = await buscarParecido(titulo); } catch (err){ b.disabled = !llave; avisada = titulo; b.textContent = "Añadirla igualmente"; m.textContent = "No se ha podido mirar si ya la tenemos (" + err.message + "). Si quieres, pulsa otra vez y la añades."; return; }
+    b.disabled = !llave; m.textContent = "";
+    if (p){ avisada = titulo; m.textContent = "Se parece a «" + p[0] + "», que " + p[1] + ". Si la quieres igualmente, pulsa otra vez."; b.textContent = "Añadirla igualmente"; return; }
+  }
   const fecha = ahoraMadrid();
   const nuevo = {id:"s-" + hash(titulo + fecha), titulo, enfoque:"", consejo, estado:"cola", origen:"sergio", fecha, texto:"Añadiste una idea tuya a la cola: «" + titulo + "»." + (consejo ? " Tu consejo: «" + consejo + "»" : "")};
-  if (await cambiarCola(l => [...l, nuevo], "idea de Sergio a la cola", "Tu idea ya está en la cola.")){ t.value = ""; c.value = ""; }
+  if (await cambiarCola(l => [...l, nuevo], "idea de Sergio a la cola", "Tu idea ya está en la cola.")){ t.value = ""; c.value = ""; avisada = ""; $("#msg-idea").textContent = ""; $("#btn-idea").textContent = "✔ A la cola"; }
 });
 $("#lista-cola").addEventListener("click", e => {
   const b = e.target.closest("button[data-cola-que]"); if (!b || ocupado) return;

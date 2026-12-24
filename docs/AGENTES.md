@@ -142,6 +142,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 ## Ideas de artículos (Sergio, 24 dic 2026)
 `ideas.yml` corre al acabar el Analista (lunes, con dos horarios de respaldo) y ejecuta `agentes/ideas/index.mjs`: 10 ideas en `control/ideas.json` (`{semana, ideas:[{id, semana, titulo, enfoque, porque, busqueda?}], anteriores}`), sin repetir guías, temas, tareas, cola, rechazadas ni propuestas de antes. Las no decididas aguantan una semana más. Pruebas: `node agentes/pruebas/ideas.mjs` (también en los guardianes).
 - **La cola es `control/articulos.json`:** la escriben solo La cocina y Claude, nunca un agente. Lista de `{id, titulo, enfoque, consejo, estado:"cola"|"no"|"publicado", origen:"ideas"|"sergio"|"chat", fecha, texto}`; **el orden de la lista es el orden de la cola**.
+- **Ideas de Sergio repetidas:** al añadir una, La cocina la compara con la cola, las guías, las tareas, los temas del Guionista y los trucos (`buscarParecido`, misma cuenta que `seParecen`) y avisa; él puede añadirla igualmente. Antes de escribirla, Claude mira si toca página nueva o mejorar la que hay.
 - **Quien escribe los artículos es Claude**, dos por semana: coge los primeros con `estado:"cola"`, sigue el `consejo` de Sergio y, al publicar, les pone `estado:"publicado"`, `publicado:"AAAA-MM-DD"` y `url`. Se podrán seguir siempre por el camino gratis. El Guionista va aparte, con `temas.json`.
 
 ## La cocina (panel de Sergio)
