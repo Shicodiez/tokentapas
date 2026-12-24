@@ -1,0 +1,122 @@
+{
+  "slug": "que-es-deepseek",
+  "ia": "deepseek",
+  "publicado": "2026-12-24",
+  "comprobado": "2026-12-01",
+  "titulo": "¿Qué es DeepSeek y qué puedes hacer con él?",
+  "titulo_google": "DeepSeek: qué es y qué puedes hacer con esta IA",
+  "descripcion": "DeepSeek es una IA potente con modelos abiertos. Te contamos qué hace, cómo empezar, qué no hace (imágenes, proyectos, memoria) y cómo cuidar tus datos.",
+  "respuesta": "DeepSeek es una inteligencia artificial que destaca por trabajar en segundo plano y editar archivos locales. Puedes usarla en su web o app para preguntar, escribir, programar o entender documentos. No crea imágenes ni vídeos, no tiene proyectos ni memoria, y cada chat nuevo empieza de cero. Eso sí, es potente y sus modelos abiertos se pueden usar en tu ordenador.",
+  "bloques": [
+    {
+      "rotulo": "El nombre",
+      "titulo": "DeepSeek, una IA con modelos abiertos",
+      "parrafos": [
+        "DeepSeek es una inteligencia artificial desarrollada por la empresa del mismo nombre. Su modelo más potente en general ocupa un buen puesto en el ranking público de LMArena del 22 de diciembre. La app puede usar otro modelo según lo que le pidas.",
+        "Una de sus particularidades es que sus modelos son abiertos: puedes descargarlos y usarlos en tu propio ordenador. Eso te da control sobre tus datos, aunque requiere conocimientos técnicos. Si no sabes de tecnología, empieza por el chat web o la app."
+      ]
+    },
+    {
+      "rotulo": "Para qué sirve",
+      "titulo": "Qué puedes hacer con DeepSeek",
+      "tarjetas": [
+        {
+          "t": "Preguntar y escribir",
+          "d": "Contesta dudas, redacta correos, cartas o textos creativos con un tono natural."
+        },
+        {
+          "t": "Programar",
+          "d": "Ayuda a escribir código y a entender errores, aunque no es su punto más fuerte."
+        },
+        {
+          "t": "Entender documentos",
+          "d": "Sube PDF, archivos de Office o imágenes y pídele que los resuma o explique."
+        },
+        {
+          "t": "Trabajar en segundo plano",
+          "d": "Con DeepSeek Harness, su app de escritorio en vista previa, organiza documentos y analiza hojas de cálculo."
+        }
+      ]
+    },
+    {
+      "especial": "puestos",
+      "rotulo": "Cómo va de nota",
+      "titulo": "En qué tareas sale mejor",
+      "parrafos": [
+        "Estos son sus mejores puestos ahora mismo en los rankings públicos. Se actualizan solos cada mañana."
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Cómo empezar, paso a paso",
+      "pasos": [
+        "Entra en chat.deepseek.com o descarga la app oficial. Comprueba que el desarrollador es DeepSeek para evitar copias.",
+        "Escribe tu primera pregunta en tu idioma. Si la respuesta no te convence, pide que la reescriba más sencilla.",
+        "Para subir un documento, usa el botón de adjuntar. Recuerda que tendrás que volver a subirlo en cada chat nuevo.",
+        "Si quieres usar DeepSeek Harness, descárgalo solo desde deepseek.com. Es una vista previa y avisa de que irá cambiando."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Tres cosas para pedirle hoy mismo",
+      "prompts": [
+        "Resume este PDF en cinco puntos clave y luego dime qué preguntas debería hacerle al autor: [pega el texto].",
+        "Ayúdame a escribir un correo para pedir un presupuesto a un fontanero. Tono cercano y sin tecnicismos.",
+        "Explícame este error de código como si tuviera diez años y luego dame una posible solución: [pega el error]."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "No crea imágenes ni vídeos. Su información oficial no habla de generar imágenes o vídeos, así que no cuentes con ello.",
+        "No tiene proyectos ni memoria. Cada chat nuevo empieza de cero; si quieres mantener el contexto, pega tus instrucciones al principio.",
+        "Por defecto, tus mensajes pueden usarse para entrenar sus modelos. Puedes desactivarlo con el ajuste «Improve the model for everyone» en sus ajustes.",
+        "DeepSeek Harness es una vista previa y su página no explica cómo limitar permisos. Úsalo con cuidado y bájalo solo desde deepseek.com.",
+        "No tiene conectores oficiales con tu correo o calendario. Lo que encuentres por internet son extensiones de otras empresas."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Puedo usar DeepSeek en mi ordenador sin internet?",
+          "r": "Sí, si descargas uno de sus modelos abiertos y lo ejecutas con programas como Ollama o LM Studio. Necesitarás un ordenador potente y conocimientos técnicos."
+        },
+        {
+          "p": "¿DeepSeek tiene memoria entre conversaciones?",
+          "r": "No. En su web oficial no aparece ninguna función de memoria. Cada chat nuevo arranca sin recordar lo anterior, así que tendrás que repetir el contexto."
+        },
+        {
+          "p": "¿Qué pasa con mis datos si uso DeepSeek?",
+          "r": "Por defecto, tus mensajes y respuestas pueden usarse para entrenar sus modelos, después de quitar lo que te identifica. Puedes desactivarlo en los ajustes. Guarda tus datos mientras tengas la cuenta."
+        },
+        {
+          "p": "¿DeepSeek tiene algún límite de mensajes?",
+          "r": "No publica límites de mensajes para el chat. Los límites los tienes en su ficha."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "DeepSeek",
+      "url": "https://chat.deepseek.com/"
+    },
+    {
+      "nombre": "DeepSeek Harness",
+      "url": "https://www.deepseek.com/harness/"
+    }
+  ],
+  "tareas": [
+    "programar",
+    "crear-web-o-app"
+  ],
+  "clases": [
+    "quien-tiene-que",
+    "el-prompt-perfecto"
+  ],
+  "trucos": []
+}
