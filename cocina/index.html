@@ -797,7 +797,15 @@ function pintarRedes(){
   const orden = m.redes.map(r => r.red);
   const celda = x => !x ? "–" : typeof x.vistas === "number" ? num(x.vistas) : typeof x.gusta === "number" ? num(x.gusta) + " ♥" : "–";
   const filas = (m.videos || []).slice(0, 14).map(v => `<tr><td>${esc(v.titulo)}<small>${fmt(v.fecha)}</small></td>${orden.map(n => { const x = v.redes[n]; return `<td class="num">${x ? `<a href="${esc(enlaceBueno(x.enlace))}" target="_blank" rel="noopener noreferrer" title="Abrir en ${esc(NOMBRE_RED[n] || n)}">${celda(x)}</a>` : "–"}</td>`; }).join("")}<td class="num">${num(v.vistas)}</td><td class="num">${v.veces === null ? "–" : num(v.veces)}</td></tr>`).join("");
+  /* Cuánto aguanta la gente en Instagram: guiones de antes frente a los de ritmo nuevo */
+  const ag = m.aguante, dec = n => typeof n === "number" ? n.toLocaleString("es-ES", {maximumFractionDigits:1}) : "–";
+  const cajaAg = (t, g) => `<div class="caja"><h3>${t}</h3>${g.videos ? `<div class="grande num">${dec(g.segundos)} s</div><div class="nota-caja">de media en ${g.videos} ${g.videos === 1 ? "vídeo" : "vídeos"}</div>
+      <ul class="lista"><li><span>Se van en los 3 primeros segundos</span><strong class="num">${typeof g.abandono === "number" ? dec(g.abandono) + " %" : "–"}</strong></li><li><span>Visitas por vídeo</span><strong class="num">${dec(g.vistas)}</strong></li></ul>` : '<div class="grande sin">Aún sin datos: hace falta un vídeo con un día de vida.</div>'}</div>`;
+  const aguanteHtml = !ag ? "" : `<h3 class="redes-sub">Cuánto aguantan en Instagram</h3>
+    <p class="redes-nota">Desde el 25 de diciembre los guiones van al grano antes. ${ag.nuevo.videos < 5 ? "Hasta tener 5 vídeos nuevos no se puede saber si funciona." : "Ya hay vídeos para comparar."}</p>
+    <div class="redes-cajas">${cajaAg("Los de antes", ag.antes)}${cajaAg("Los nuevos", ag.nuevo)}</div>`;
   cont.innerHTML = `<div class="redes-cajas">${cajas}</div>
+    ${aguanteHtml}
     ${webDesdeRedes()}
     <h3 class="redes-sub">¿Qué funciona mejor?</h3>
     <p class="redes-nota">1 es lo normal en nuestras redes; 2, el doble. Cada vídeo se mira a los tres días de salir. Solo se da un ganador cuando no parece suerte.</p>

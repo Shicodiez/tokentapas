@@ -89,6 +89,16 @@ export function comparar(que, filas) {
   return { que, grupos, veredicto, suerte: Math.round(suerte * 1000) / 1000, texto };
 }
 
+// ¿Aguanta más la gente con el ritmo nuevo de los guiones (24 dic 2026)? Solo Instagram, que es quien da los segundos, y con un día de vida.
+export function aguante(videos) {
+  const grupo = (l) => {
+    const con = l.map((v) => v.redes.instagram).filter((x) => x && x.h >= 24 && Number.isFinite(x.segundos) && x.segundos > 0);
+    const m = (c) => { const n = con.map((x) => x[c]).filter(Number.isFinite); return n.length ? Math.round((n.reduce((a, b) => a + b, 0) / n.length) * 10) / 10 : null; };
+    return { videos: con.length, segundos: m('segundos'), abandono: m('abandono'), vistas: m('vistas') };
+  };
+  return { antes: grupo(videos.filter((v) => !v.ritmo)), nuevo: grupo(videos.filter((v) => v.ritmo)) };
+}
+
 export function analizar({ publicados, hechos, personajes = [], activas, horario = null, medido }) {
   const { medidas, seguidores = {}, redes: estados = {} } = medido;
   const ultima = (id, red) => medidas[`${id}|${red}`]?.at(-1) ?? null;
@@ -99,7 +109,7 @@ export function analizar({ publicados, hechos, personajes = [], activas, horario
     const fecha = salidas.map((p) => p.fecha).sort()[0];
     return {
       id, titulo: f.truco ?? id, fecha, hora: franja(fecha.slice(11)), dia: DIAS[new Date(`${fecha.slice(0, 10)}T12:00:00Z`).getUTCDay()],
-      tema: IAS[f.ia] ?? f.ia ?? null, material: MATERIAL[f.tipo ?? 'truco'] ?? f.tipo, personaje: personajes.find((p) => p.id === f.cliente)?.nombre ?? f.cliente ?? null, segundos: f.dur ?? null,
+      tema: IAS[f.ia] ?? f.ia ?? null, material: MATERIAL[f.tipo ?? 'truco'] ?? f.tipo, personaje: personajes.find((p) => p.id === f.cliente)?.nombre ?? f.cliente ?? null, segundos: f.dur ?? null, ritmo: f.ritmo ?? null,
       redes: Object.fromEntries(salidas.map((p) => [p.red, { enlace: p.enlace, ...(ultima(id, p.red) ?? {}) }])),
       vistas: suma(salidas.map((p) => ultima(id, p.red)?.vistas)),
       reacciones: suma(salidas.flatMap((p) => { const u = ultima(id, p.red) ?? {}; return [u.gusta, u.comentarios, u.compartidos, u.guardados]; })),
@@ -127,6 +137,7 @@ export function analizar({ publicados, hechos, personajes = [], activas, horario
       por('Hora', (v) => v.hora), por('Día', (v) => v.dia), por('Tema', (v) => v.tema), por('Material', (v) => v.material),
       por('Personaje', (v) => v.personaje), por('Duración', (v) => (v.segundos ? tramo(v.segundos) : null)),
     ],
+    aguante: aguante(cortos),
     videos: videos.slice(-40).reverse(),
   };
 }

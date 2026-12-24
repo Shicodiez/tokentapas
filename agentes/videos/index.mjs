@@ -60,9 +60,9 @@ export async function guardar({ raiz, carpeta, url }) {
   const malos = Object.entries(REDES).flatMap(([n, c]) => c({ ...v, bytes: Math.round((inf.mb ?? 1) * 1e6) }).map((f) => `${n}: ${f}`));
   if (malos.length) throw new Error(`Los textos no valen. ${malos.join('; ')}`);
   await escribirJson(path.join(raiz, 'agentes/redes/videos.json'), [...lista.filter((x) => x.id !== g.id), v].slice(-30));
-  const { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota } = g;
+  const { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, ritmo } = g;
   const antes = r.hechos.find((h) => h.id === id);
-  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, aprobado, video: url, dur: inf.dur, ojo: g.rehecho ? antes?.ojo : inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])), ...(g.rehecho && { rehecho: g.rehecho.vez, original: antes?.original ?? antes?.guion }) }];   // «original»: lo que escribió Gemini, para que el guionista aprenda de lo que cambió Sergio
+  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, ...(ritmo && { ritmo }), aprobado, video: url, dur: inf.dur, ojo: g.rehecho ? antes?.ojo : inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])), ...(g.rehecho && { rehecho: g.rehecho.vez, original: antes?.original ?? antes?.guion }) }];   // «original»: lo que escribió Gemini, para que el guionista aprenda de lo que cambió Sergio
   if (g.rehecho) {   // no toca el estado del agente: eso es del vídeo del día
     await escribirJson(path.join(raiz, REGISTRO), r);
     await apuntarRehecho(raiz, id, { clave: g.rehecho.clave, pedido: g.rehecho.pedido, estado: 'ok', dur: inf.dur, video: url });

@@ -64,6 +64,8 @@ export async function medir(contexto, ids) {
       if (salida.falta_permiso) continue;
       const e = await estadisticas(sesion, id, ['views', 'reach', 'saved', 'shares', 'ig_reels_avg_watch_time']);
       Object.assign(v, { vistas: e.views, personas: e.reach, guardados: e.saved, compartidos: e.shares, segundos: e.ig_reels_avg_watch_time === null ? null : e.ig_reels_avg_watch_time / 1000 });
+      // Cuántos se van en los 3 primeros segundos. Instagram avisa de que está «en desarrollo»: va aparte para que, si falla, no se pierda lo demás.
+      try { v.abandono = (await estadisticas(sesion, id, ['reels_skip_rate'])).reels_skip_rate; } catch { v.abandono = null; }
     } catch (e) {
       if (sinPermiso(e)) salida.falta_permiso = 'instagram_manage_insights';
       else salida.fallos.push(e.message);

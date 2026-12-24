@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { medir, msMadrid, resumir } from '../redes/medir.mjs';
-import { analizar, comparar, franja, indices, valorA } from '../redes/analisis.mjs';
+import { aguante, analizar, comparar, franja, indices, valorA } from '../redes/analisis.mjs';
 import { cola, horaDe } from '../redes/cola.mjs';
 
 let mal = 0;
@@ -59,6 +59,11 @@ function redesFalsas({ permiso = true, youtubeRoto = false, buffer = 'bien' } = 
   return { pedir, metodos };
 }
 
+await prueba('cuánto aguantan: separa los guiones de antes de los nuevos y espera un día', () => {
+  const v = (ritmo, h, segundos, abandono) => ({ ritmo, redes: { instagram: { h, segundos, abandono, vistas: 100 } } });
+  const a = aguante([v(null, 72, 6, 60), v(null, 48, 8, undefined), v(2, 30, 10, 40), v(2, 5, 30, 1), { ritmo: 2, redes: {} }]);
+  assert.deepEqual(a, { antes: { videos: 2, segundos: 7, abandono: 60, vistas: 100 }, nuevo: { videos: 1, segundos: 10, abandono: 40, vistas: 100 } });
+});
 await prueba('la hora de Madrid, en invierno y en verano', () => {
   assert.equal(new Date(msMadrid('2026-12-17T12:59')).toISOString(), '2026-12-17T11:59:00.000Z');
   assert.equal(new Date(msMadrid('2027-07-01T09:00')).toISOString(), '2027-07-01T07:00:00.000Z');
@@ -68,7 +73,7 @@ await prueba('apunta las cinco redes, y lo que una red no dice no es un cero', a
   assert.equal(r.estado, 'ok'); const { medidas: m, seguidores } = await c.leer('agentes/registro/redes-medidas.json');
   assert.deepEqual(m['v1|bluesky'], [{ h: 24, gusta: 3, comentarios: 1, compartidos: 3 }]);
   assert.deepEqual(m['v1|youtube'], [{ h: 24, vistas: 120, gusta: 0 }]);
-  assert.deepEqual(m['v1|instagram'], [{ h: 24, gusta: 6, comentarios: 0, vistas: 200, guardados: 4, compartidos: 4, segundos: 8.4 }]);
+  assert.deepEqual(m['v1|instagram'], [{ h: 24, gusta: 6, comentarios: 0, vistas: 200, guardados: 4, compartidos: 4, segundos: 8.4, abandono: 4 }]);
   assert.deepEqual(m['v1|threads'], [{ h: 24, vistas: 200, gusta: 4, comentarios: 4, compartidos: 12 }]);
   assert.deepEqual(m['v1|tiktok'], [{ h: 18, vistas: 300, gusta: 8, comentarios: 2, compartidos: 1 }], 'la hora es la de Buffer');
   assert.deepEqual(seguidores.instagram, [['2026-12-18', 9]]);

@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, writeFile, readFile, cp } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { repartir, escribir, hacerGuion, ESPEJO, PUERTA } from '../videos/guion.mjs';
-import { FINALES, INVITACIONES, fallosGuion, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
+import { FINALES, INVITACIONES, fallosGuion, fallosRitmo, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
 import { TIPOS, elegirTema, paginaDe, preguntaLimpia, todosLosTemas } from '../videos/lib/temas.mjs';
 import { pedirJson } from '../videos/lib/gemini.mjs';
 import { decidir, guardar, fallo } from '../videos/index.mjs';
@@ -189,6 +189,15 @@ await prueba('un «No» repite el truco con otro guion; con dos, se deja', () =>
   assert.equal(elegirTema([TT], r), null); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'))).titulo, T.titulo);
   r.hechos.push({ id: 'x2', truco: T.titulo }); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'))), null); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'), vale('x2', 'no'))), null);
 });
+const N = { ...B, gancho: 'Tres apps abiertas y no me aclaro.', pulla: 'Como yo con tres mesas.', repregunta: '¿Y no hay atajo?' };
+await prueba('ritmo nuevo: el problema por delante y el truco antes', async () => {
+  assert.deepEqual(fallosRitmo(N), []); assert.deepEqual(fallosGuion(ordenar(N), T), []);
+  assert.match(fallosRitmo(B).join('|'), /gancho: tiene.*pulla.*primeras palabras/); assert.match(fallosRitmo({ ...N, gancho: 'Oye, no me aclaro nada.' }).join('|'), /primeras palabras/);
+  const p = gemini({ guiones: [B, N] }, nota({ engancha: 8 })); const g = await escribir({ truco: T, r: R, anteriores: [], ritmo: true, pedir: p, avisar() {} });
+  assert.equal(g.gancho, N.gancho); assert.match(p.vistos[0], /EL RITMO/); assert.doesNotMatch(p.vistos[0], /EJEMPLO 1 \(aprobado/); assert.match(p.vistos[1], /"engancha"/);
+});
+await prueba('ritmo nuevo: si no engancha, se escribe otro', async () => { const p = gemini({ guiones: [N] }, nota({ engancha: 4 }), { guiones: [N] }, nota({ engancha: 8 })); const g = await escribir({ truco: T, r: R, anteriores: [], ritmo: true, pedir: p, avisar() {} }); assert.equal(g.nota.vuelta, 2); });
+await prueba('sin el ritmo nuevo, todo como antes', async () => { const p = gemini({ guiones: [B] }, nota()); await escribir({ truco: T, r: R, anteriores: [], pedir: p, avisar() {} }); assert.doesNotMatch(p.vistos.join(''), /EL RITMO|engancha/); });
 await prueba('el porqué del «No» llega al guionista', async () => { const p = gemini({ guiones: [B] }, nota()); await escribir({ truco: T, r: R, anteriores: [], pegas: ['Demasiado cuñado'], pedir: p, avisar() {} }); assert.match(p.vistos[0], /Demasiado cuñado/); });
 await prueba('con 10 sin mirar, no hace más', async () => { const c = await casa({ 'agentes/redes/videos.json': Array.from({ length: 10 }, (_, i) => ({ id: `v${i}` })) }); const d = () => decidir({ raiz: c.raiz, evento: 'workflow_run', hoy: '2026-12-18' }); assert.equal((await d()).cuantos, 0); await mkdir(path.join(c.raiz, 'control')); await c.poner('control/decisiones.json', [vale('v1', 'no')]); assert.equal((await d()).cuantos, 1); });
 console.log(mal ? `${mal} fallos` : 'Todo bien'); process.exitCode = mal ? 1 : 0;

@@ -101,6 +101,16 @@ export function fallosGuion(g, truco, anteriores = []) {
   return [...new Set(f)];
 }
 
+// Ritmo nuevo (24 dic 2026). En Instagram la gente aguanta de 5 a 9 segundos y el truco llegaba en el 9: ahora el problema va en las primeras
+// palabras y el truco, hacia el segundo 6 o 7. Solo se exige a los guiones de Gemini: lo que Sergio escribe a mano va con las reglas de siempre.
+export const RITMO = { gancho: [4, 9], pulla: [3, 8], repregunta: [2, 5] };
+export function fallosRitmo(g) {
+  const f = [];
+  for (const [k, [a, b]] of Object.entries(RITMO)) { const n = palabras(g[k]).length; if (n < a || n > b) f.push(`${k}: tiene ${n} palabras y ahora van de ${a} a ${b}, para llegar antes al truco`); }
+  if (/^\W*(camarero|oye|oiga|mira|hola|buenas|perdona|jefe|colega)\b/i.test(llano(g.gancho))) f.push('gancho: empieza llamando o saludando; las primeras palabras tienen que ser el problema');
+  return f;
+}
+
 export const slugDe = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
 
 // Los textos de cada red, siempre con la misma forma que los del primer vídeo.
