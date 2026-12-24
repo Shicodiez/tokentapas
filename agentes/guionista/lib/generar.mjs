@@ -552,6 +552,8 @@ export function validarGuiaGenerada({
   // De la ayuda de las compañías, ni 8 palabras seguidas. De nuestras propias
   // páginas solo se evita el copia y pega (14): repetir «revisa lo que propone
   // antes de aprobarlo» no es copiar a nadie, y el parecido ya se mide aparte.
+  const erroresAntesDeCopias = errores.length;
+  const copias = [];
   const ayudaAjena = (dossier?.ayuda_google ?? []).map((x) => x?.texto ?? '').join('\n');
   for (const [fuente, largo, dueno] of [
     [ayudaAjena, 8, 'la ayuda oficial'],
@@ -560,11 +562,14 @@ export function validarGuiaGenerada({
     // Todas de una vez y con el trozo de la guía tal cual, para que se pueda corregir.
     const copiados = fuente ? textos.filter((x) => secuenciaCopiada(fuente, x, largo)) : [];
     for (const x of copiados.slice(0, 6)) {
+      copias.push({ texto: x, secuencia: secuenciaCopiada(fuente, x, largo) });
       errores.push(
         `copia una secuencia de ${largo} palabras de ${dueno} («${secuenciaCopiada(fuente, x, largo)}»). Está en este trozo de tu guía: «${x.slice(0, 300)}». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle.`,
       );
     }
   }
+
+  const erroresDeCopia = errores.length - erroresAntesDeCopias;
 
   const peligros = motivosPeligrosos(visible);
   if (peligros.length > 0) errores.push(`texto peligroso: ${peligros.join('; ')}`);
@@ -580,7 +585,7 @@ export function validarGuiaGenerada({
     errores.push(`se parece demasiado a ${peor.nombre} (${Math.round(peor.ratio * 100)} %, máximo 40 %)`);
   }
 
-  if (errores.length > 0) return { ok: false, errores: [...new Set(errores)], guia, palabras: base.palabras };
+  if (errores.length > 0) return { ok: false, errores: [...new Set(errores)], copias, soloCopias: erroresDeCopia > 0 && errores.length === erroresDeCopia, guia, palabras: base.palabras };
   return {
     ok: true,
     guia,
@@ -616,4 +621,41 @@ export async function segundaOpinionGuionista({ guia, dossier, preguntar }) {
     motivo: String(salida.motivo ?? '').trim() || (problemas[0] ?? (rechaza ? 'la guía no se sostiene' : null)),
     problemas,
   };
+}
+
+// Con la guía entera y el dossier delante, la IA devuelve una y otra vez la misma
+// frase calcada (DeepSeek, 24 dic 2026: cuatro veces). Aquí ve solo esa frase.
+export const SISTEMA_REESCRIBIR = `Reescribes frases sueltas de una guía en castellano sencillo, hablando de tú. Te doy cada frase y el trozo que está calcado de otro sitio.
+- Cuenta EXACTAMENTE lo mismo: no añadas, quites ni exageres ningún dato, matiz ni negación.
+- Cambia la construcción: otro orden, otros verbos, frases partidas. No puede quedar ningún grupo de 6 palabras seguidas del trozo calcado.
+- Largo parecido. Conserva tal cual las **negritas**, los enlaces [texto](/ruta/), los nombres propios y las cifras.
+- Nada de precios, planes, países ni nombres de modelos.
+Responde solo JSON, con las frases en el mismo orden: {"frases": ["…"]}`;
+
+function cambiarTextos(valor, cambios) {
+  if (typeof valor === 'string') return cambios.get(valor.trim()) ?? valor;
+  if (Array.isArray(valor)) return valor.map((x) => cambiarTextos(x, cambios));
+  if (valor && typeof valor === 'object') {
+    return Object.fromEntries(Object.entries(valor).map(([k, v]) => [k, cambiarTextos(v, cambios)]));
+  }
+  return valor;
+}
+
+// Devuelve la salida con esas frases cambiadas, o null si no ha podido. El respaldo no se toca: son citas literales.
+export async function reescribirCopias({ salida, copias, preguntar, temperatura = 0.7 }) {
+  const unicas = [...new Map((copias ?? []).map((c) => [c.texto, c])).values()];
+  if (unicas.length === 0) return null;
+  const respuesta = await preguntar({
+    sistema: SISTEMA_REESCRIBIR,
+    usuario: JSON.stringify({ frases: unicas.map((c) => ({ frase: c.texto, calcado: c.secuencia })) }, null, 2),
+    maxTokens: 2000,
+    temperatura,
+  });
+  const frases = (respuesta?.json ?? respuesta)?.frases;
+  if (!Array.isArray(frases) || frases.length !== unicas.length) return null;
+  if (frases.some((f) => typeof f !== 'string' || !f.trim())) return null;
+  const cambios = new Map(unicas.map((c, i) => [c.texto.trim(), frases[i].trim()]));
+  const { respaldo, fuentes, ...resto } = salida;
+  const nueva = { ...cambiarTextos(resto, cambios), fuentes, respaldo };
+  return JSON.stringify(nueva) === JSON.stringify(salida) ? null : nueva;
 }

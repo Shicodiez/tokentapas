@@ -12,3 +12,15 @@ export function ultimaGuiaDelGuionista(temas, hoy) {
   }
   return mejor;
 }
+
+// Lo ha intentado hoy y no ha salido: miércoles y jueves es info (mañana repite);
+// el viernes, ojo, porque la semana se queda sin guía.
+export function avisoGuionistaSinPublicar(registro, hoy) {
+  if (registro?.fecha_dia !== hoy || registro.publicada || !(registro.intentos?.length > 0)) return null;
+  const ultimo = new Date(`${hoy}T00:00:00Z`).getUTCDay() === 5;
+  const motivo = String(registro.intentos.at(-1)?.errores?.[0] ?? 'sin motivo apuntado').slice(0, 140);
+  return {
+    nivel: ultimo ? 'ojo' : 'info',
+    texto: `El Guionista no ha podido publicar su guía (${registro.intentos.at(-1).slug}): ${motivo}. ${ultimo ? 'Esta semana se queda sin guía.' : 'Mañana lo vuelve a intentar.'}`,
+  };
+}

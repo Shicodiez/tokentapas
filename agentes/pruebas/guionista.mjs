@@ -15,6 +15,8 @@ import {
   validarGuiaGenerada,
 } from '../guionista/lib/generar.mjs';
 import { diaPermitido, hayGuiaReciente, procesarGuionista } from '../guionista/index.mjs';
+import { avisoGuionistaSinPublicar } from '../comun/guias-guionista.mjs';
+import { SISTEMA_REESCRIBIR, reescribirCopias } from '../guionista/lib/generar.mjs';
 import { textoVisibleGuia } from '../comun/guia-fondo-validacion.mjs';
 
 const RAIZ_PROYECTO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -620,6 +622,70 @@ await prueba('Guionista: tema descartado y sigue con el siguiente (máximo 3)', 
   assert.equal(temas.temas[0].estado, 'descartado');
   assert.ok(temas.temas[0].motivo_descarte.includes('dossier'));
   assert.equal(temas.temas[1].estado, 'publicada');
+});
+
+await prueba('Guionista: una frase calcada se arregla sola, sin repetir la guía entera (fallo del 24 dic)', async () => {
+  const raiz = prepararRaiz('calcada');
+  const calcada = 'En su web oficial cada chat nuevo empieza de cero así que pega tus instrucciones al principio de cada conversación.';
+  const buena = 'La charla no se acuerda de lo anterior. Vuelve a poner lo que quieres cuando abras otra.';
+  let guias = 0;
+  let arreglos = 0;
+  const correr = (respuestaArreglo) => procesarGuionista({
+    raiz,
+    hoy: HOY,
+    forzar: true,
+    compilar: async () => ({ ok: true }),
+    construir: async () => {
+      const d = dossierFalso();
+      return { ...d, texto: `${d.texto}\n${calcada}` };
+    },
+    verificarBuild: async () => {
+      escribir(path.join(raiz, 'dist', 'guias', 'mistral-test', 'index.html'), '<html></html>');
+      return { ok: true };
+    },
+    preguntar: async ({ sistema, usuario, temperatura }) => {
+      if (sistema === SISTEMA_REESCRIBIR) {
+        arreglos += 1;
+        assert.ok(temperatura > 0, 'con temperatura 0 repite lo mismo');
+        assert.ok(!usuario.includes('DOSSIER'));
+        return { json: { frases: [respuestaArreglo(arreglos)] } };
+      }
+      if (sistema === SISTEMA_GUIONISTA) {
+        guias += 1;
+        const g = salidaGuia({ tema: { con_puestos: true }, dossier: dossierFalso() });
+        const b = g.bloques.find((x) => Array.isArray(x.pasos));
+        b.pasos = [...b.pasos.slice(0, -1), calcada];
+        return { json: g };
+      }
+      return { json: { rechazar: false, motivo: '', problemas: [] } };
+    },
+    log: () => {},
+  });
+  const r = await correr((n) => (n === 1 ? calcada : buena));
+  assert.equal(r.publicada?.slug, 'mistral-test', JSON.stringify(r.registro.intentos));
+  assert.equal(guias, 1);
+  assert.equal(arreglos, 2);
+  const texto = fs.readFileSync(path.join(raiz, 'data', 'guias-fondo', 'mistral-test.json'), 'utf8');
+  assert.ok(texto.includes(buena) && !texto.includes('empieza de cero así que pega'));
+});
+
+await prueba('Guionista: el arreglo no toca el respaldo y descarta respuestas raras', async () => {
+  const salida = { respuesta: 'frase calcada', bloques: [], fuentes: [], respaldo: [{ afirmacion: 'x', cita: 'frase calcada' }] };
+  const copias = [{ texto: 'frase calcada', secuencia: 'frase calcada' }];
+  const ok = await reescribirCopias({ salida, copias, preguntar: async () => ({ json: { frases: ['otra cosa'] } }) });
+  assert.equal(ok.respuesta, 'otra cosa');
+  assert.equal(ok.respaldo[0].cita, 'frase calcada');
+  assert.equal(await reescribirCopias({ salida, copias, preguntar: async () => ({ json: { frases: [] } }) }), null);
+  assert.equal(await reescribirCopias({ salida, copias, preguntar: async () => ({ json: { frases: [''] } }) }), null);
+});
+
+await prueba('Vigilante: si el Guionista lo intenta y no publica, se cuenta (info; el viernes, ojo)', async () => {
+  const reg = (dia, extra = {}) => ({ fecha_dia: dia, publicada: null, intentos: [{ slug: 'a', ok: false, errores: ['copia'] }], ...extra });
+  assert.equal(avisoGuionistaSinPublicar(reg('2026-12-24'), '2026-12-24')?.nivel, 'info');
+  assert.equal(avisoGuionistaSinPublicar(reg('2026-12-25'), '2026-12-25')?.nivel, 'ojo');
+  assert.equal(avisoGuionistaSinPublicar(reg('2026-12-24'), '2026-12-25'), null);
+  assert.equal(avisoGuionistaSinPublicar(reg('2026-12-24', { publicada: { slug: 'a' } }), '2026-12-24'), null);
+  assert.equal(avisoGuionistaSinPublicar(reg('2026-12-24', { intentos: [] }), '2026-12-24'), null);
 });
 
 await prueba('Guionista: si la segunda opinión tumba todos los intentos, no publica y avisa', async () => {

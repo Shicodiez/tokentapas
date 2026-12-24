@@ -22,6 +22,7 @@
   3. El filtro de piezas peligrosas del punto 1.
   4. Segunda opinión con el encargo contrario: puede tumbar la guía, nunca aprobarla sola.
   5. `npm run build` sin errores con la guía puesta y `dist/guias/<slug>/index.html`; si no, se retira la guía.
+- Si lo único que falla son frases calcadas, no reescribe la guía: pide solo esas frases (`reescribirCopias`, sin guía ni dossier delante, hasta 3 veces por intento) y vuelve a pasar todos los controles. Si un día no publica, el Vigilante lo cuenta (info; el viernes, ojo).
 - Al publicar: `estado: "publicada"` y la fecha en el tema, fila `guionista` en `control/agentes.json`, registro en `agentes/registro/guionista.json` y el respaldo en `agentes/registro/guionista-respaldo-<slug>.json`.
 - Workflow propio `guionista.yml` (`workflow_call` y `workflow_dispatch`), freno `agentes/PARADA`. En la Cadena va después del Publicador y antes del Traductor; su fallo no para ni la Cadena ni el Vigilante.
 - Si un tema falla sus 4 intentos, se le suma 1 en `fallos` y pasa detrás de los que aún no se han probado: no puede atascar la cola.

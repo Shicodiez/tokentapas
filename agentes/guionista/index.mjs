@@ -27,6 +27,7 @@ import {
   cargarCorpusPropio,
   construirUsuarioGuionista,
   guiaModelo,
+  reescribirCopias,
   segundaOpinionGuionista,
   validarGuiaGenerada,
 } from './lib/generar.mjs';
@@ -39,6 +40,8 @@ const FICHERO_PARADA = path.join(RAIZ, 'agentes', 'PARADA');
 const MAX_TEMAS_POR_PASADA = 3;
 // Cada intento corrige el anterior; los controles son los mismos en todos.
 const MAX_INTENTOS = 4;
+// Arreglos de frases calcadas por intento, sin volver a escribir la guía entera.
+const MAX_ARREGLOS = 3;
 const DIAS_GUIA_RECIENTE = 6;
 
 export function diaSemana(fecha) {
@@ -279,15 +282,30 @@ export async function procesarGuionista({
         descartadoPorIA = String(salida.motivo ?? 'la IA ha preferido no escribir la guía').slice(0, 300);
         break;
       }
-      respuestaPrevia = salida;
-      const validado = validarGuiaGenerada({
-        salida,
+      const validar = (candidata) => validarGuiaGenerada({
+        salida: candidata,
         tema: preparadoTema,
         dossier,
         hoy,
         raiz,
         contexto,
       });
+      let validado = validar(salida);
+      let arreglos = 0;
+      while (validado.soloCopias && arreglos < MAX_ARREGLOS) {
+        arreglos += 1;
+        let arreglada = null;
+        try {
+          arreglada = await reescribirCopias({ salida, copias: validado.copias, preguntar });
+        } catch (error) {
+          log(`  arreglo ${arreglos}: ${error.message}`);
+        }
+        if (!arreglada) continue;
+        salida = arreglada;
+        validado = validar(salida);
+      }
+      if (arreglos > 0) log(`  frases calcadas: ${arreglos} arreglos, ${validado.ok ? 'resuelto' : 'sin resolver'}`);
+      respuestaPrevia = salida;
       if (!validado.ok) {
         ultimosErrores = validado.errores ?? [validado.motivo ?? 'la guía no es válida'];
         registro.intentos.push({ slug: tema.slug, intento, ok: false, errores: ultimosErrores });
@@ -305,7 +323,7 @@ export async function procesarGuionista({
         continue;
       }
       preparada = { ...validado, opinion };
-      registro.intentos.push({ slug: tema.slug, intento, ok: true, palabras: validado.palabras, parecido: validado.parecido });
+      registro.intentos.push({ slug: tema.slug, intento, ok: true, arreglos, palabras: validado.palabras, parecido: validado.parecido });
       break;
     }
 

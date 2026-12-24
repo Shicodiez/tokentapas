@@ -12,7 +12,7 @@ function limpiarJson(texto) {
   return JSON.parse(t.slice(inicio, fin + 1));
 }
 
-export async function preguntarDeepSeek({ sistema, usuario, maxTokens = 3000, modelo = MODELO, espera = 120000 }) {
+export async function preguntarDeepSeek({ sistema, usuario, maxTokens = 3000, modelo = MODELO, espera = 120000, temperatura = 0 }) {
   const clave = process.env.DEEPSEEK_API_KEY;
   if (!clave) throw new Error('Falta DEEPSEEK_API_KEY');
 
@@ -32,7 +32,7 @@ export async function preguntarDeepSeek({ sistema, usuario, maxTokens = 3000, mo
             { role: 'system', content: sistema },
             { role: 'user', content: usuario },
           ],
-          temperature: 0,
+          temperature: temperatura,
           max_tokens: maxTokens,
           response_format: { type: 'json_object' },
           stream: false,
