@@ -1,14 +1,54 @@
 {
   "agente": "guionista",
   "version": 1,
-  "fecha": "2026-12-23T09:06:29.296Z",
-  "fecha_dia": "2026-12-23",
+  "fecha": "2026-12-24T05:26:45.834Z",
+  "fecha_dia": "2026-12-24",
   "modo": "programado",
   "estado": "ok",
-  "resumen": "Ya hay una guía publicada hace 6 días («ChatGPT o Claude: ¿cuál es mejor?»): no se publica otra esta semana.",
-  "intentos": [],
+  "resumen": "No se ha publicado ninguna guía: copia una secuencia de 14 palabras de el dossier («en su web oficial cada chat nuevo empieza de cero asi que pega tus»). Está en este trozo de tu guía: «No hemos encontrado una función de memoria ni de proyectos en su web oficial. Cada chat nuevo empieza de cero, así que pega tus instrucciones al principio de cada conversación.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle.",
+  "intentos": [
+    {
+      "slug": "que-es-deepseek",
+      "intento": 1,
+      "ok": false,
+      "errores": [
+        "habla de lo gratis o de pago y la web no la enseñaría (eso va en la ficha): ¿DeepSeek es gratis?",
+        "habla de lo gratis o de pago y la web no la enseñaría (eso va en la ficha): El chat de la web y la app oficial son de uso libre. DeepSeek no publi",
+        "respaldo[10]: la cita no aparece literalmente en el dossier («No hemos encontrado en su web oficial una forma de conectar el chat de»)",
+        "la guía nombra un modelo concreto («deepseek v4 pro»); los nombres de modelos no van en el texto",
+        "copia una secuencia de 14 palabras de el dossier («el chat de la web y la app oficial son de uso libre deepseek»). Está en este trozo de tu guía: «El chat de la web y la app oficial son de uso libre. DeepSeek no publica límites de mensajes para el chat ni tiene plan de pago para el chat. Los límites los tienes en su ficha.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle.",
+        "copia una secuencia de 14 palabras de el dossier («en su web oficial cada chat nuevo empieza de cero asi que pega tus»). Está en este trozo de tu guía: «No hemos encontrado una función de memoria ni de proyectos en su web oficial. Cada chat nuevo empieza de cero, así que pega tus instrucciones al principio de cada conversación.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle."
+      ]
+    },
+    {
+      "slug": "que-es-deepseek",
+      "intento": 2,
+      "ok": false,
+      "errores": [
+        "copia una secuencia de 14 palabras de el dossier («en su web oficial cada chat nuevo empieza de cero asi que pega tus»). Está en este trozo de tu guía: «No hemos encontrado una función de memoria ni de proyectos en su web oficial. Cada chat nuevo empieza de cero, así que pega tus instrucciones al principio de cada conversación.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle."
+      ]
+    },
+    {
+      "slug": "que-es-deepseek",
+      "intento": 3,
+      "ok": false,
+      "errores": [
+        "copia una secuencia de 14 palabras de el dossier («en su web oficial cada chat nuevo empieza de cero asi que pega tus»). Está en este trozo de tu guía: «No hemos encontrado una función de memoria ni de proyectos en su web oficial. Cada chat nuevo empieza de cero, así que pega tus instrucciones al principio de cada conversación.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle."
+      ]
+    },
+    {
+      "slug": "que-es-deepseek",
+      "intento": 4,
+      "ok": false,
+      "errores": [
+        "copia una secuencia de 14 palabras de el dossier («en su web oficial cada chat nuevo empieza de cero asi que pega tus»). Está en este trozo de tu guía: «No hemos encontrado una función de memoria ni de proyectos en su web oficial. Cada chat nuevo empieza de cero, así que pega tus instrucciones al principio de cada conversación.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle."
+      ]
+    }
+  ],
   "descartados": [],
   "publicada": null,
-  "avisos": [],
-  "duracion_seg": 0
+  "avisos": [
+    "No se ha publicado la guía de «¿Qué es DeepSeek y qué puedo hacer con él?»: copia una secuencia de 14 palabras de el dossier («en su web oficial cada chat nuevo empieza de cero asi que pega tus»). Está en este trozo de tu guía: «No hemos encontrado una función de memoria ni de proyectos en su web oficial. Cada chat nuevo empieza de cero, así que pega tus instrucciones al principio de cada conversación.». Cuéntalo de otra manera, en frases cortas y otro orden, o quita ese detalle."
+  ],
+  "duracion_seg": 50
 }
