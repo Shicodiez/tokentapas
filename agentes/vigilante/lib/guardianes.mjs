@@ -14,6 +14,7 @@ export const GUARDIANES = [
   { fichero: 'marcas-redes.mjs', fallo: 'no se cuenta quién llega desde Instagram y TikTok' },
   { fichero: 'test-ia.mjs', fallo: 'en el test «¿Qué IA te pega?» sale casi siempre la misma IA, o alguna casi nunca' },
   { fichero: 'guionista.mjs', fallo: 'el Guionista cuenta como suyas las guías de Claude y se salta su semana, o se atasca repitiendo una frase calcada' },
+  { fichero: 'ideas.mjs', fallo: 'las ideas de artículos se repiten o pisan la cola de Sergio' },
 ];
 
 export function pasarGuardianes(lista = GUARDIANES) {

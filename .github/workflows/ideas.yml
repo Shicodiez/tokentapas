@@ -1,0 +1,52 @@
+name: Ideas
+
+# Cada lunes, al acabar el Analista, propone 10 ideas de artículos en La cocina (Sergio, 24 dic 2026).
+# El horario es solo un respaldo: si las de la semana ya están, no hace nada ni gasta.
+on:
+  workflow_run:
+    workflows: ["Analista"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "47 11 * * 1"
+    - cron: "17 15 * * 1"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "1 = proponer otras 10 aunque ya haya de esta semana"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ideas
+  cancel-in-progress: false
+
+jobs:
+  proponer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Proponer las ideas de la semana
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          IDEAS_FORZAR: ${{ inputs.forzar }}
+        run: node agentes/ideas/index.mjs
+      - name: Guardar cambios (solo si hay)
+        if: always()
+        run: |
+          git config user.name "Ideas TokenTapas"
+          git config user.email "ideas@tokentapas.com"
+          for f in control/ideas.json agentes/registro/ideas.json; do if [ -e "$f" ]; then git add -A -- "$f"; fi; done
+          if git diff --cached --quiet; then echo "Nada nuevo."; else
+            git commit -m "[CF-Pages-Skip] Ideas: artículos de la semana ($(date -u +%F))"
+            git push || (git pull --rebase && git push)
+          fi

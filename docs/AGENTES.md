@@ -96,7 +96,7 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 - **Archivos:** `agentes/registro/redes-medidas.json` (`"<video>|<red>": [{h, vistas, gusta, comentarios, compartidos…}]`, con `h` = horas desde que salió) y `control/redes.json`, que es lo que pinta La cocina.
 - **Cómo se compara:** cada vídeo a las 72 horas de salir, cada red consigo misma (1 = lo normal) y por hora, día, tema, personaje y duración. Un grupo cuenta con 4 vídeos. Antes de dar un ganador se calcula si puede ser suerte: «claro» por debajo de 1 de cada 100, «parece» por debajo de 5 de cada 100.
 - **Horas:** `agentes/redes/horario.json` rota 9:00, 15:00 y 21:00 (Madrid), una por día; en 21 días cada hora pasa por los siete días de la semana. Cuando haya una ganadora clara, dejar solo esa. Si GitHub se retrasa, sale en la pasada siguiente y cuenta la hora real.
-- En La cocina salen los 16 agentes: los 12 de `control/agentes.json` y cuatro que se leen de sus registros (Vídeos, Redes, Medidor y Comentarios). **Si se añade un agente, hay que ponerlo en la lista `AGENTES` de `cocina/index.html`** y volver a subir La cocina de internet.
+- En La cocina salen los 17 agentes: los 12 de `control/agentes.json` y cinco que se leen de sus registros (Ideas, Vídeos, Redes, Medidor y Comentarios). **Si se añade un agente, hay que ponerlo en la lista `AGENTES` de `cocina/index.html`** y volver a subir La cocina de internet.
 - El Vigilante avisa si lleva más de 2 días sin medir o sin poder leer una red. Pruebas: `node agentes/pruebas/redes-medir.mjs`.
 
 ## Los vídeos del camarero (de Claude, 17 dic 2026)
@@ -138,6 +138,11 @@ El campo `origen` **no se toca a mano**: es solo para el despertador. En el repo
 
 ## Que las IAs nos citen (17 dic 2026)
 `robots.txt` deja pasar a todos. En Cloudflare (AI Crawl Control → Seguridad) ningún robot de los que se ven está bloqueado, y ya han entrado GPTBot, ChatGPT-User, Claude-User y Meta-ExternalAgent. `/llms.txt` es un índice en texto para ellas. **Cuando se pongan anuncios, volver a mirarlo:** Cloudflare bloquea por defecto en los dominios nuevos a los robots de entrenamiento y a los agentes en las páginas con publicidad.
+
+## Ideas de artículos (Sergio, 24 dic 2026)
+`ideas.yml` corre al acabar el Analista (lunes, con dos horarios de respaldo) y ejecuta `agentes/ideas/index.mjs`: 10 ideas en `control/ideas.json` (`{semana, ideas:[{id, semana, titulo, enfoque, porque, busqueda?}], anteriores}`), sin repetir guías, temas, tareas, cola, rechazadas ni propuestas de antes. Las no decididas aguantan una semana más. Pruebas: `node agentes/pruebas/ideas.mjs` (también en los guardianes).
+- **La cola es `control/articulos.json`:** la escriben solo La cocina y Claude, nunca un agente. Lista de `{id, titulo, enfoque, consejo, estado:"cola"|"no"|"publicado", origen:"ideas"|"sergio"|"chat", fecha, texto}`; **el orden de la lista es el orden de la cola**.
+- **Quien escribe los artículos es Claude**, dos por semana: coge los primeros con `estado:"cola"`, sigue el `consejo` de Sergio y, al publicar, les pone `estado:"publicado"`, `publicado:"AAAA-MM-DD"` y `url`. Se podrán seguir siempre por el camino gratis. El Guionista va aparte, con `temas.json`.
 
 ## La cocina (panel de Sergio)
 **Desde el 18 dic 2026 vive en este repositorio:** `cocina/index.html` (la página) y `cocina/online/` (`puerta.mjs`, la entrada con contraseña, y `montar.py`, que junta las dos en `_worker.js`). Al cambiar algo de `cocina/`, `.github/workflows/cocina.yml` la sube sola a cocina.tokentapas.com (Cloudflare Pages `cocina-tokentapas`, rama de producción `main`) con `wrangler pages deploy`. Necesita el secreto `CLOUDFLARE_COCINA_TOKEN` (token de Cloudflare con permiso «Cloudflare Pages: Editar», lo crea Sergio) y `CF_ACCOUNT_ID`. La contraseña sigue siendo el secreto `CLAVE` del proyecto en Cloudflare, no está en GitHub. El archivo no lleva datos: lo lee todo de GitHub con la llave de cada navegador. La copia del PC (`WebClaude\cocina\index.html`) se mantiene igual que la del repositorio. Si se añade un agente, ponerlo en la lista `AGENTES` de `cocina/index.html`.

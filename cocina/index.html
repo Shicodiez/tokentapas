@@ -122,6 +122,24 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .video .estado-edicion.bien{background:#DDE8CC;color:#2F4718}
 .video .estado-edicion ul{margin:4px 0 0}
 .video a,[data-com] a{color:#8A3A18}
+/* Artículos */
+.pestanas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pestanas button{border:1px solid var(--borde);background:var(--tabla);color:var(--crema);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.pestanas button[aria-selected="true"]{background:var(--ambar);border-color:var(--ambar);color:#2A1E15}
+.articulo .comentario{font-family:inherit}
+.articulo label,.mi-idea label{display:block;font-weight:700;font-size:.9rem;margin-top:10px}
+.mi-idea{background:var(--tabla);border:1px solid var(--borde);border-radius:12px;padding:14px 16px;max-width:680px}
+.mi-idea input,.mi-idea textarea,.cola textarea{width:100%;font:inherit;padding:10px 12px;margin-top:4px;border-radius:10px;border:1px solid #CFC6AC;background:#FFF8EC;color:#2A1E15}
+.mi-idea textarea,.cola textarea{min-height:80px;resize:vertical}
+.mi-idea .btn{margin-top:12px}
+.cola{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cola li{background:var(--tabla);border:1px solid var(--borde);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.cola .puesto{font-family:var(--mano);font-size:1.5rem;font-weight:700;color:var(--ambar);min-width:30px;line-height:1.2}
+.cola .cuerpo{flex:1;min-width:0;overflow-wrap:anywhere}
+.cola .consejo{color:var(--gris);font-size:.92rem}
+.cola .acciones{margin-top:8px}
+.cola details{margin-top:6px}
+.cola summary{cursor:pointer;font-size:.92rem;padding:6px 0}
 .vacio{background:var(--tabla);border:1px dashed var(--borde);border-radius:12px;padding:22px;text-align:center;color:var(--gris)}
 
 /* Cocineros */
@@ -255,6 +273,7 @@ dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   <section class="resumen" aria-label="Resumen">
     <div class="dato" id="d-pendientes"><div class="eti">Propuestas esperando tu decisión</div><div class="valor num" id="r-pendientes">–</div><div class="pie">Las escribe el Analista cada lunes</div></div>
     <div class="dato" id="d-videos"><div class="eti">Vídeos esperando tu «Vale»</div><div class="valor num" id="r-videos">–</div><div class="pie" id="r-videos-pie"></div></div>
+    <div class="dato" id="d-ideas"><div class="eti">Ideas de artículos por mirar</div><div class="valor num" id="r-ideas">–</div><div class="pie" id="r-ideas-pie"></div></div>
     <div class="dato bien" id="d-agentes"><div class="eti">Agentes trabajando bien</div><div class="valor num" id="r-agentes">–</div><div class="pie" id="r-agentes-pie"></div></div>
     <div class="dato"><div class="eti">Visitas de la última semana</div><div class="valor num" id="r-visitas">–</div><div class="pie" id="r-visitas-pie"></div></div>
     <div class="dato" id="d-avisos"><div class="eti">Avisos urgentes del Vigilante</div><div class="valor num" id="r-avisos">–</div><div class="pie" id="r-avisos-pie"></div></div>
@@ -264,6 +283,28 @@ dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
     <header><h2>Vídeos</h2><span class="expl">Los hace el agente, uno al día. Con tu «Vale» salen en todas las redes, uno al día y por orden. <span id="hora-salida"></span></span></header>
     <div class="led"></div>
     <div class="barra-comandas" id="lista-videos"></div>
+  </section>
+
+  <section class="seccion" id="articulos">
+    <header><h2>Artículos</h2><span class="expl">Cada lunes, 10 ideas nuevas. Lo que apruebes entra en la cola, y Claude escribe dos por semana, por orden.</span></header>
+    <div class="led"></div>
+    <div class="pestanas" role="tablist" aria-label="Artículos">
+      <button role="tab" id="tab-ideas" aria-controls="p-ideas" aria-selected="true">Ideas de la semana</button>
+      <button role="tab" id="tab-mia" aria-controls="p-mia" aria-selected="false" tabindex="-1">Añadir la mía</button>
+      <button role="tab" id="tab-cola" aria-controls="p-cola" aria-selected="false" tabindex="-1">La cola</button>
+    </div>
+    <div role="tabpanel" id="p-ideas" aria-labelledby="tab-ideas"><div class="barra-comandas" id="lista-ideas"></div></div>
+    <div role="tabpanel" id="p-mia" aria-labelledby="tab-mia" hidden>
+      <form class="mi-idea" id="form-idea">
+        <label for="inp-idea">Tu idea</label>
+        <input id="inp-idea" type="text" maxlength="140" autocomplete="off" placeholder="Cómo organizar una mudanza con IA">
+        <label for="inp-consejo">Un consejo para escribirla (si quieres)</label>
+        <textarea id="inp-consejo" maxlength="600" placeholder="Que salga una lista para imprimir"></textarea>
+        <button class="btn si" id="btn-idea">✔ A la cola</button>
+        <p class="redes-nota" style="margin:10px 0 0">Se guarda en tu GitHub, que es público: no pongas nombres ni datos de nadie.</p>
+      </form>
+    </div>
+    <div role="tabpanel" id="p-cola" aria-labelledby="tab-cola" hidden><ol class="cola" id="lista-cola"></ol></div>
   </section>
 
   <section class="seccion">
@@ -375,6 +416,7 @@ const AGENTES = [
   {id:"vigilante", nombre:"Vigilante", que:"Revisa a todos los agentes y avisa si algo falla."},
   {id:"despensero", nombre:"Despensero", que:"Rellena y mantiene «Por temática»: busca herramientas nuevas, comprueba su web oficial y deja la propuesta al Revisor."},
   {id:"analista", nombre:"Analista", que:"Cada lunes mira las visitas y el SEO, y te propone mejoras. No cambia nada solo."},
+  {id:"ideas", nombre:"Ideas", que:"Cada lunes te propone 10 artículos para la web. No escribe ninguno: eso lo hace Claude con los que apruebes."},
   {id:"videos", nombre:"Vídeos", que:"Hace cada día un vídeo del camarero y lo deja esperando tu «Vale»."},
   {id:"redes", nombre:"Redes", que:"Publica en todas las redes los vídeos con tu «Vale», uno al día."},
   {id:"medidor", nombre:"Medidor", que:"Lee las visitas, los «me gusta» y los comentarios de cada vídeo publicado."},
@@ -521,7 +563,7 @@ async function cargar(){
   $("#estado-datos").className = "estado-datos";
   $("#estado-datos").textContent = "Leyendo los datos de GitHub…";
   try {
-    const [control, vigilante, analista, mensual, decisiones, parada, paraSergio, videos, fichas, salidos, redes, medidas, horario, confCom, regCom, regTextos] = await Promise.all([
+    const [control, vigilante, analista, mensual, decisiones, parada, paraSergio, videos, fichas, salidos, redes, medidas, horario, confCom, regCom, regTextos, ideas, articulos, regIdeas] = await Promise.all([
       leerJson("control/agentes.json", []),
       leerJson("control/vigilante.json", null),
       leerJson("control/analista.json", null),
@@ -537,13 +579,17 @@ async function cargar(){
       leerJson("agentes/redes/horario.json", null),
       leerJson("agentes/redes/comentarios.json", null),
       leerJson("agentes/registro/comentarios.json", null),
-      leerJson("agentes/registro/textos.json", {})
+      leerJson("agentes/registro/textos.json", {}),
+      leerJson("control/ideas.json", null),
+      leerJson("control/articulos.json", []),
+      leerJson("agentes/registro/ideas.json", null)
     ]);
     const lista = x => Array.isArray(x) ? x : [];
     datos.videos = lista(videos.datos); datos.fichas = lista(fichas.datos && fichas.datos.hechos);
     datos.salidos = lista(salidos.datos && salidos.datos.publicados); datos.ordenRedes = salidos.datos || null; datos.regVideos = fichas.datos || null; datos.redes = lista(redes.datos);
     datos.confComentarios = confCom.datos; datos.regComentarios = regCom.datos; datos.regTextos = regTextos.datos || {};
     await abrirComentarios();
+    datos.ideas = lista(ideas.datos && ideas.datos.ideas); datos.articulos = lista(articulos.datos); datos.regIdeas = regIdeas.datos;
     datos.medidas = medidas.datos; datos.horario = horario.datos;
     datos.paraSergio = paraSergio.datos;
     datos.control = Array.isArray(control.datos) ? control.datos : [];
@@ -640,6 +686,7 @@ function filaComentarios(){
 }
 function filaDe(id){
   if (id === "comentarios") return filaComentarios();
+  if (id === "ideas"){ const r = datos.regIdeas; return r && r.fecha ? {estado:r.estado, ultima:r.fecha, resumen:r.resumen, cuando:"el lunes, tras el Analista"} : null; }
   if (id === "videos") return filaVideos();
   if (id === "redes") return filaRedes();
   if (id === "medidor") return filaMedidor();
@@ -651,6 +698,9 @@ function pintarResumen(){
   $("#r-videos").textContent = mirar;
   $("#d-videos").classList.toggle("urgente", mirar > 0);
   $("#r-videos-pie").textContent = mirar >= 10 ? "Hay 10: el agente para hasta que mires alguno" : enCola ? enCola + " con Vale, en la cola" : "Ninguno en la cola";
+  const porMirar = ideasPorMirar().length, enLaCola = colaArticulos().length;
+  $("#r-ideas").textContent = porMirar;
+  $("#r-ideas-pie").textContent = enLaCola + (enLaCola === 1 ? " artículo en la cola" : " artículos en la cola");
   const pend = propuestas().filter(p => !p.decision).length;
   $("#r-pendientes").textContent = pend;
   $("#d-pendientes").classList.toggle("urgente", pend > 0);
@@ -934,6 +984,65 @@ function pintarVideos(){
   cont.querySelectorAll(".comanda").forEach(revisarTarjeta);
 }
 
+/* ===== Artículos (idea de Sergio, 24 dic 2026) =====
+   control/ideas.json lo escribe el agente Ideas; control/articulos.json es la cola, solo de Sergio y de Claude: su orden es el de la lista.
+   Va aparte de decisiones.json, que solo guarda las 300 últimas. */
+function ideasPorMirar(){ const ya = new Set((datos.articulos || []).map(a => a.id)); return (datos.ideas || []).filter(i => i && i.id && !ya.has(i.id)); }
+function colaArticulos(){ return (datos.articulos || []).filter(a => a && a.estado === "cola"); }
+let firmaIdeas = null, firmaCola = null;
+function pintarArticulos(){
+  const dis = llave ? "" : "disabled", ideas = ideasPorMirar(), cola = colaArticulos();
+  const hechos = (datos.articulos || []).filter(a => a && a.estado === "publicado").slice(-6).reverse();
+  $("#tab-ideas").textContent = "Ideas de la semana (" + ideas.length + ")";
+  $("#tab-cola").textContent = "La cola (" + cola.length + ")";
+  $("#btn-idea").disabled = !llave || ocupado;
+  const f1 = JSON.stringify([!!llave, ideas.map(i => i.id)]);
+  if (f1 !== firmaIdeas){   /* así no se borra el consejo que estés escribiendo */
+    const escrito = {}; document.querySelectorAll("#lista-ideas [data-idea]").forEach(a => { escrito[a.dataset.idea] = a.querySelector("textarea").value; });
+    firmaIdeas = f1;
+    $("#lista-ideas").innerHTML = !ideas.length ? '<div class="vacio">Ya las has mirado todas. El lunes llegan otras 10.</div>' : ideas.map(i => `
+    <article class="comanda articulo" data-idea="${esc(i.id)}">
+      <div class="cabeza"><span class="quien">Idea de artículo</span><span class="num">Semana del ${fmtDia(i.semana)}</span></div>
+      <h3>${esc(i.titulo)}</h3>
+      <div class="bloque"><b>Qué enseñaría</b>${esc(i.enfoque)}</div>
+      <div class="bloque"><b>Por qué</b>${esc(i.porque)}</div>
+      ${i.busqueda ? `<div class="bloque"><b>En Google</b>Hemos salido ${esc(i.busqueda.veces)} veces con «${esc(i.busqueda.texto)}».</div>` : ""}
+      <label for="c-${esc(i.id)}">Tu consejo (si quieres)</label>
+      <textarea class="comentario visible" id="c-${esc(i.id)}" maxlength="600" placeholder="Cómo lo harías tú, o por qué no te convence">${esc(escrito[i.id] || "")}</textarea>
+      <div class="acciones"><button class="btn si" data-art="cola" ${dis}>✔ A la cola</button><button class="btn no" data-art="no" ${dis}>✘ No me convence</button></div>
+    </article>`).join("");
+  }
+  const f2 = JSON.stringify([!!llave, cola, hechos]);
+  if (f2 !== firmaCola){
+    firmaCola = f2;
+    $("#lista-cola").innerHTML = (cola.length ? cola.map((a, n) => `
+    <li data-cola="${esc(a.id)}"><span class="puesto num">${n + 1}</span><div class="cuerpo"><strong>${esc(a.titulo)}</strong>
+      ${a.consejo ? `<div class="consejo">Tu consejo: ${esc(a.consejo)}</div>` : ""}
+      <details><summary>Cambiar</summary>
+        <label for="q-${esc(a.id)}">Tu consejo</label><textarea id="q-${esc(a.id)}" maxlength="600">${esc(a.consejo || "")}</textarea>
+        <div class="acciones"><button class="btn peq si" data-cola-que="consejo" ${dis}>Guardar el consejo</button>${n ? `<button class="btn peq" data-cola-que="primero" ${dis}>Ponerlo el primero</button>` : ""}<button class="btn peq no" data-cola-que="quitar" ${dis}>Quitarlo</button></div>
+      </details></div></li>`).join("") : '<li class="vacio">No hay nada en la cola.</li>')
+      + hechos.map(a => `<li><span class="puesto">✔</span><div class="cuerpo">${esc(a.titulo)}<div class="consejo">Publicado${a.publicado ? " el " + fmtDia(a.publicado) : ""}${a.url ? ` · <a href="${esc(enlaceBueno(a.url))}" target="_blank" rel="noopener">Verlo ↗</a>` : ""}</div></div></li>`).join("");
+  }
+}
+/* Cambia la cola sobre lo último que haya en GitHub. Si el archivo está roto, no lo pisa. */
+async function cambiarCola(cambio, mensaje, dicho){
+  if (ocupado) return false;
+  ocupado = true; let bien = false;
+  document.querySelectorAll("#articulos .acciones button, #btn-idea").forEach(b => b.disabled = true);
+  try {
+    await escribirArchivo("control/articulos.json", texto => {
+      const l = texto ? JSON.parse(texto) : []; if (!Array.isArray(l)) throw new Error("la cola no se puede leer");
+      return JSON.stringify(cambio(l), null, 2) + "\n";
+    }, "[CF-Pages-Skip] Cocina: " + mensaje);
+    aviso(dicho); bien = true;
+  } catch (err){ aviso("No se ha podido guardar: " + err.message); }
+  ocupado = false; if (bien) firmaCola = null;
+  document.querySelectorAll("#articulos .acciones button, #btn-idea").forEach(b => b.disabled = !llave);
+  await cargar();
+  return bien;
+}
+
 function pintarTematicas(){
   const cont = $("#lista-tematicas");
   const lista = tematicas();
@@ -1055,7 +1164,7 @@ function pintarAvisos(){
 }
 
 function pintarHistorial(){
-  const l = [...datos.decisiones].sort((a,b) => String(b.fecha||"").localeCompare(String(a.fecha||"")));
+  const l = [...datos.decisiones, ...(datos.articulos || []).filter(a => a && a.texto)].sort((a,b) => String(b.fecha||"").localeCompare(String(a.fecha||"")));
   $("#historial").innerHTML = l.length ? l.slice(0,50).map(h => `<li><span class="hora num">${fmt(h.fecha)}</span><span>${esc(h.texto)}</span></li>`).join("")
     : '<li><span class="nota-caja">Todavía no has decidido nada.</span></li>';
 }
@@ -1076,7 +1185,7 @@ function pintarFreno(){
   }
 }
 
-function pintarTodo(){ pintarFreno(); pintarResumen(); pintarVideos(); pintarComentarios(); pintarRedes(); pintarComandas(); pintarTematicas(); pintarCocineros(); pintarComedor(); pintarMensual(); pintarAvisos(); pintarHistorial(); pintarBotonLlave(); }
+function pintarTodo(){ pintarFreno(); pintarResumen(); pintarVideos(); pintarArticulos(); pintarComentarios(); pintarRedes(); pintarComandas(); pintarTematicas(); pintarCocineros(); pintarComedor(); pintarMensual(); pintarAvisos(); pintarHistorial(); pintarBotonLlave(); }
 
 /* ===== Acciones ===== */
 $("#lista-comandas").addEventListener("click", async e => {
@@ -1214,6 +1323,44 @@ $("#lista-dudas").addEventListener("click", e => {
   const b = e.target.closest("button[data-quitar]"); if (!b) return;
   const d = datos.decisiones.find(x => x && x.tipo === "pregunta" && x.id === b.dataset.quitar); if (!d) return;
   apuntarDuda({tipo:"pregunta", id:d.id, orden:"quitar", pregunta:d.pregunta, fecha:ahoraMadrid(), texto:"Quitaste la duda: «" + d.pregunta + "»"}, "[CF-Pages-Skip] Cocina: quitar una duda", "Quitada.");
+});
+
+/* Artículos: pestañas, ideas, la de Sergio y la cola */
+function abrirPestana(b){
+  document.querySelectorAll("#articulos [role=tab]").forEach(t => { const si = t === b; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !si; });
+}
+$("#articulos .pestanas").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) abrirPestana(b); });
+$("#articulos .pestanas").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const l = [...document.querySelectorAll("#articulos [role=tab]")], b = l[(l.indexOf(document.activeElement) + (e.key === "ArrowRight" ? 1 : l.length - 1)) % l.length];
+  abrirPestana(b); b.focus();
+});
+$("#lista-ideas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-art]"); if (!b || ocupado) return;
+  const art = b.closest("[data-idea]"), i = ideasPorMirar().find(x => x.id === art.dataset.idea); if (!i) return;
+  const estado = b.dataset.art, consejo = art.querySelector("textarea").value.trim().slice(0, 600);
+  const nuevo = {id:i.id, titulo:i.titulo, enfoque:i.enfoque, consejo, estado, origen:"ideas", fecha:ahoraMadrid(),
+    texto:(estado === "cola" ? "Pusiste en la cola el artículo «" : "Descartaste el artículo «") + i.titulo + "»." + (consejo ? " Tu consejo: «" + consejo + "»" : "")};
+  cambiarCola(l => [...l.filter(x => x.id !== i.id), nuevo], (estado === "cola" ? "artículo a la cola" : "idea descartada"), estado === "cola" ? "A la cola." : "Descartada. El agente lo tendrá en cuenta.");
+});
+$("#form-idea").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!llave || ocupado) return;
+  const t = $("#inp-idea"), c = $("#inp-consejo"), titulo = t.value.replace(/\s+/g, " ").trim(), consejo = c.value.trim().slice(0, 600);
+  if (titulo.length < 8){ aviso("Escribe la idea entera."); t.focus(); return; }
+  if (colaArticulos().some(a => a.titulo.toLowerCase() === titulo.toLowerCase())){ aviso("Esa ya está en la cola."); return; }
+  const fecha = ahoraMadrid();
+  const nuevo = {id:"s-" + hash(titulo + fecha), titulo, enfoque:"", consejo, estado:"cola", origen:"sergio", fecha, texto:"Añadiste una idea tuya a la cola: «" + titulo + "»." + (consejo ? " Tu consejo: «" + consejo + "»" : "")};
+  if (await cambiarCola(l => [...l, nuevo], "idea de Sergio a la cola", "Tu idea ya está en la cola.")){ t.value = ""; c.value = ""; }
+});
+$("#lista-cola").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cola-que]"); if (!b || ocupado) return;
+  const li = b.closest("[data-cola]"), id = li.dataset.cola, que = b.dataset.colaQue, a = colaArticulos().find(x => x.id === id); if (!a) return;
+  if (que === "quitar" && !b.dataset.seguro){ b.dataset.seguro = "1"; b.textContent = "¿Seguro? Quitarlo"; setTimeout(() => { if (b.isConnected && !b.disabled){ delete b.dataset.seguro; b.textContent = "Quitarlo"; } }, 6000); return; }
+  const consejo = li.querySelector("textarea").value.trim().slice(0, 600), fecha = ahoraMadrid();
+  if (que === "consejo") cambiarCola(l => l.map(x => x.id === id ? {...x, consejo, fecha, texto:"Cambiaste tu consejo para «" + a.titulo + "»" + (consejo ? ": «" + consejo + "»" : ".")} : x), "consejo para un artículo", "Consejo guardado.");
+  if (que === "primero") cambiarCola(l => { const x = l.find(y => y.id === id); return x ? [x, ...l.filter(y => y.id !== id)] : l; }, "artículo el primero de la cola", "Ahora es el primero.");
+  if (que === "quitar") cambiarCola(l => l.map(x => x.id === id ? {...x, estado:"no", fecha, texto:"Quitaste de la cola el artículo «" + a.titulo + "»."} : x), "artículo fuera de la cola", "Quitado de la cola.");
 });
 
 $("#lista-tematicas").addEventListener("click", async e => {

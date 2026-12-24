@@ -21,6 +21,7 @@ import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
 import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
 import { avisoGuionistaSinPublicar, ultimaGuiaDelGuionista } from '../comun/guias-guionista.mjs';
+import { avisoIdeas } from '../ideas/index.mjs';
 import { avisosPlanGratis } from './lib/plan-gratis.mjs';
 import { avisosModelosApp } from './lib/modelos-app.mjs';
 import { avisosDePasosPublicador } from './lib/publicador.mjs';
@@ -632,6 +633,8 @@ async function main() {
 
   const sinPublicar = avisoGuionistaSinPublicar(await leerJson(path.join(RAIZ, 'agentes', 'registro', 'guionista.json'), null), hoy);
   if (sinPublicar) avisos.push(aviso(sinPublicar.nivel, sinPublicar.texto, 'guionista', 'guia', `guionista:no-sale:${hoy}`));
+  const sinIdeas = avisoIdeas(await leerJson(path.join(RAIZ, 'control', 'ideas.json'), null), hoy);
+  if (sinIdeas) avisos.push(aviso('ojo', sinIdeas, 'ideas', 'ideas', `ideas:no-salen:${hoy}`));
 
   const viejas = comparativasViejas(guiasFondo.map((x) => x.guia), hoy);
   if (viejas.length) avisos.push(aviso('info', `Comparativas sin comprobar hace más de ${DIAS_COMPARATIVA} días: ${viejas.join(', ')}. Claude tiene que volver a mirar las ayudas oficiales.`, 'vigilante', 'guia', 'guia:comparativas-viejas'));
