@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { repartir, escribir, hacerGuion, ESPEJO, PUERTA } from '../videos/guion.mjs';
 import { FINALES, INVITACIONES, fallosGuion, fallosRitmo, ordenar, textosRedes } from '../videos/lib/reglas.mjs';
-import { TIPOS, elegirTema, paginaDe, preguntaLimpia, todosLosTemas } from '../videos/lib/temas.mjs';
+import { TIPOS, elegirTema, seriesDe, paginaDe, preguntaLimpia, todosLosTemas } from '../videos/lib/temas.mjs';
 import { pedirJson } from '../videos/lib/gemini.mjs';
 import { decidir, guardar, fallo } from '../videos/index.mjs';
 
@@ -190,6 +190,19 @@ await prueba('un «No» repite el truco con otro guion; con dos, se deja', () =>
   r.hechos.push({ id: 'x2', truco: T.titulo }); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'))), null); assert.equal(elegirTema([TT], r, null, d(vale('x1', 'no'), vale('x2', 'no'))), null);
 });
 const N = { ...B, gancho: 'Tres apps abiertas y no me aclaro.', pulla: 'Como yo con tres mesas.', repregunta: '¿Y no hay atajo?' };
+await prueba('el abuelo: los sábados desde el 2 de enero, solo con límites comprobados', async () => {
+  const cfg = JSON.parse(await readFile('agentes/videos/config.json', 'utf8')); const que = (d) => elegirTema(temas, vacio, null, new Map(), d, seriesDe(cfg, d)).tipo;
+  assert.notEqual(que('2026-12-26'), 'gratis'); assert.equal(que('2027-01-02'), 'gratis'); assert.equal(que('2027-01-09'), 'gratis'); assert.notEqual(que('2027-01-03'), 'gratis'); assert.equal(que('2026-12-25'), 'duelo');
+  const l = temas.filter((t) => t.tipo === 'gratis'); assert(l.length >= 12, `${l.length}`); for (const t of l) { assert.equal(t.nombra.length, 1); assert.doesNotMatch(t.fuente.split('\n')[1], /por confirmar|anuncio/i); }
+  assert.equal((await todosLosTemas(process.cwd(), '2027-06-01')).filter((t) => t.tipo === 'gratis').length, 0, 'datos viejos');
+});
+await prueba('el abuelo es siempre el mismo y es el único que puede decir «gratis»', async () => {
+  for (let i = 0; i < 5; i++) { const x = repartir(vacio, i, voces, TIPOS.gratis); assert.equal(x.cliente, 'cliente-06'); assert.notEqual(voces[x.tercero], voces[x.cliente]); }
+  const t = temas.find((x) => x.tipo === 'gratis' && x.ia === 'gemini'); const p = gemini({ guiones: [N] }, nota({ engancha: 8 })); await escribir({ truco: t, r: { cliente: 'cliente-06', tercero: 'clienta-02' }, anteriores: [], ritmo: true, pedir: p, avisar() {} });
+  assert.match(p.vistos[0], /EL ABUELO DE LA BOINA/); assert.match(p.vistos[0], /Hoy sí se puede decir «gratis»/); assert.match(p.vistos[0], /El límite de HOY/);
+  const q = gemini({ guiones: [B] }, nota()); await escribir({ truco: T, r: R, anteriores: [], pedir: q, avisar() {} }); assert.match(q.vistos[0], /planes, «gratis» ni dinero/);
+  const G = { ...N, solucion: 'En Gemini lo tienes gratis, y el límite se renueva cada cinco horas. Así que sin atracones.', cartones: [{ texto: 'gratis', palabra: 'gratis' }] }; assert.deepEqual(fallosGuion(ordenar(G), t), []); assert(fallosGuion(ordenar({ ...G, solucion: 'En Gemini lo tienes gratis, y si no son veinte euros al mes para el que quiera.' }), t).length);
+});
 await prueba('ritmo nuevo: el problema por delante y el truco antes', async () => {
   assert.deepEqual(fallosRitmo(N), []); assert.deepEqual(fallosGuion(ordenar(N), T), []);
   assert.match(fallosRitmo(B).join('|'), /gancho: tiene.*pulla.*primeras palabras/); assert.match(fallosRitmo({ ...N, gancho: 'Oye, no me aclaro nada.' }).join('|'), /primeras palabras/);

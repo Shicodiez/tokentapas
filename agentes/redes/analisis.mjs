@@ -12,7 +12,7 @@ const MIN_GRUPO = 4;
 const MIN_NORMAL = 5; // vídeos para saber qué es «lo normal» en una red
 const VUELTAS = 4000;
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const MATERIAL = { truco: 'Trucos', comparativa: 'Comparativas', guia: 'Guías', novedad: 'Novedades', tarea: '¿Qué IA uso?', privacidad: 'Privacidad', escuela: 'La escuela', tematica: 'Por temática', cuece: 'Lo que se cuece', error: 'No le pidas esto', cunado: 'El cuñado', duelo: 'Duelos', publico: 'Dudas del público', recopilatorio: 'Recopilatorios' };
+const MATERIAL = { gratis: 'Lo gratis (el abuelo)', truco: 'Trucos', comparativa: 'Comparativas', guia: 'Guías', novedad: 'Novedades', tarea: '¿Qué IA uso?', privacidad: 'Privacidad', escuela: 'La escuela', tematica: 'Por temática', cuece: 'Lo que se cuece', error: 'No le pidas esto', cunado: 'El cuñado', duelo: 'Duelos', publico: 'Dudas del público', recopilatorio: 'Recopilatorios' };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral Vibe', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
 
 const media = (a) => a.reduce((x, y) => x + y, 0) / a.length;

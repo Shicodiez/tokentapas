@@ -6,7 +6,7 @@ import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
 import { pedirJson } from './lib/gemini.mjs';
 import { decisionesVideos } from '../redes/cola.mjs';
 import { FRASES, ICONOS, FINALES, INVITACIONES, REMATES, debeNombrar, fallosGuion, fallosRitmo, fuenteTruco, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
-import { TIPOS, elegirTema, todosLosTemas } from './lib/temas.mjs';
+import { TIPOS, elegirTema, seriesDe, todosLosTemas } from './lib/temas.mjs';
 
 const VUELTAS = 4;
 const GENTE = {
@@ -139,7 +139,7 @@ CÓMO SE CONSIGUE LA GRACIA
 
 REGLAS FIJAS
 - Números con letras. Sin paréntesis, emojis, comillas ni signos raros: se va a leer en voz alta. «PDF», «IA» y el nombre de la IA sí valen.
-- Sin países, ciudades, gentilicios ni otras marcas, tampoco en rótulo, título o alt. Nada de precios, planes, «gratis» ni dinero.
+- Sin países, ciudades, gentilicios ni otras marcas, tampoco en rótulo, título o alt. ${tipoDe(truco).gratis ? 'Hoy sí se puede decir «gratis», pero nada de precios, cifras de dinero, monedas, ofertas ni nombres de planes' : 'Nada de precios, planes, «gratis» ni dinero'}.
 - No prometas nada que la fuente no diga: ni cifras, ni «siempre», ni «al instante». Si hay un límite importante para lo que cuenta el cliente, no pongas al cliente en ese caso.
 - No mandes a nadie copiar órdenes o dar claves. Si la fuente avisa de no meter datos personales o papeles privados, el caso del cliente no puede ser un correo, un contrato ni nada privado o del trabajo: busca una etiqueta, una receta, un cartel, la letra pequeña de un cacharro.
 
@@ -207,7 +207,7 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const dichas = decisionesVideos(await leerJson(path.join(raiz, 'control/decisiones.json'), []));
   const pegas = [...dichas.values()].filter((d) => d.orden === 'no' && d.mensaje).slice(-6).map((d) => d.mensaje);
   const hoy = hoyMadrid();
-  const { series = {}, ritmo_nuevo: ritmo = false } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
+  const config = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {}); const series = seriesDe(config, hoy); const ritmo = config.ritmo_nuevo === true;
   const truco = elegirTema(await todosLosTemas(raiz, hoy), registro, pedido, dichas, hoy, series);
   if (!truco) return null;
   const { voces } = await leerJson(path.join(raiz, 'agentes/videos/reparto.json'));
