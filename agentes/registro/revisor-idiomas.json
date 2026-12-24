@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-23T21:40",
-  "fecha_dia": "2026-12-23",
+  "fecha": "2026-12-24T06:29",
+  "fecha_dia": "2026-12-24",
   "estado": "ok",
-  "resumen": "11 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 22,
+  "resumen": "143 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
+  "segundos": 52,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3797,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3806,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,20 +18,27 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3797,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3806,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Olho nisso:</1> Pede permissões amplas sobre o seu cofre; revisa cada aprovação e usa o modo local se não quiser enviar dados para a nuvem.",
+          "ahora": "<1>Atenção:</1> Pede permissões amplas sobre o seu cofre; revisa cada aprovação e usa o modo local se não quiser enviar dados para a nuvem.",
+          "motivo": "«Olho nisso» no es una expresión natural en portugués para «Ojo»; se diría «Atenção» o «Cuidado»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3834,
-      "por_revisar": 3,
-      "sellados": 3,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -40,49 +47,55 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3834,
-      "por_revisar": 3,
-      "sellados": 3,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "ChatGPT o Copilot: diferencias y cuál te conviene",
-          "ahora": "ChatGPT oder Copilot: die Unterschiede und welche zu dir passt",
-          "propuesta": "ChatGPT oder Copilot: die Unterschiede und welche Option zu dir passt",
-          "motivo": "«welche zu dir passt» no concuerda con «die Unterschiede»; falta el verbo"
-        }
-      ],
+      "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3834,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Un agente di IA dentro Obsidian che pianifica, cerca, legge e scrive nella tua cassaforte, chiedendo la tua approvazione prima di ogni modifica.",
+          "ahora": "Un agente di IA dentro Obsidian che pianifica, cerca, legge e scrive nel tuo vault, chiedendo la tua approvazione prima di ogni modifica.",
+          "motivo": "«cassaforte» no es el término de Obsidian; se dice «vault»"
+        },
+        {
+          "antes": "<1>Occhio:</1> Chiede permessi ampi sulla tua cassaforte; controlla ogni approvazione e usa la modalità locale se non vuoi inviare dati al cloud.",
+          "ahora": "<1>Occhio:</1> Chiede permessi ampi sul tuo vault; controlla ogni approvazione e usa la modalità locale se non vuoi inviare dati al cloud.",
+          "motivo": "«cassaforte» no es el término de Obsidian; se dice «vault»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3834,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3834,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -91,38 +104,33 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3834,
-      "por_revisar": 2,
-      "sellados": 2,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [
-        {
-          "es": "Con algunas cuentas de Microsoft {n1}, Copilot trabaja dentro del documento. Gemini hace lo mismo, pero en Google Docs, Hojas de cálculo y Presentaciones, y tampoco con todas las cuentas.",
-          "ahora": "Met sommige Microsoft {n1}-accounts werkt Copilot in het document. Gemini doet hetzelfde, maar in Google Docs, Spreadsheets en Presentaties, en ook niet met alle accounts.",
-          "propuesta": "Met sommige Microsoft {n1}-accounts werkt Copilot in het document. Gemini doet hetzelfde, maar in Google Documenten, Spreadsheets en Presentaties, en ook niet met alle accounts.",
-          "motivo": "«Spreadsheets» y «Presentaties» no son los nombres neerlandeses de los productos"
-        }
-      ],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "pl": {
-      "nombre": "Polski",
-      "en_uso": 3834,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3834,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -131,21 +139,22 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3834,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3843,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 6,
-    "entrada": 5537,
-    "salida": 153
+    "llamadas": 22,
+    "entrada": 27995,
+    "salida": 1993
   },
-  "gasto_dolares": 0.001,
+  "gasto_dolares": 0.005,
   "avisos": []
 }
