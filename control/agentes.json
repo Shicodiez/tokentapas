@@ -475,30 +475,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-23T10:05",
+    "ultima": "2026-12-24T06:16",
     "proxima": "2026-12-24T06:40",
-    "resumen": "Ya hay 3 borradores de hoy; no se escribe ninguno más. Ya hay un truco publicado hoy; no se añade otro. Ya hay un truco de la gente publicado hoy. Ya hay un montaje publicado hoy. Ya hay un complemento publicado hoy.",
+    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
     "avisos": [
-      {
-        "fecha": "2026-12-16T06:15",
-        "nivel": "info",
-        "texto": "Truco publicado: «Chatea con DeepSeek-V3 desde su web oficial» (DeepSeek, Otro, Fácil).",
-        "slug": "deepseek",
-        "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://github.com/deepseek-ai/DeepSeek-V3",
-        "cita": "You can chat with DeepSeek-V3 on DeepSeek's official website: chat.deepseek.com"
-      },
-      {
-        "fecha": "2026-12-17T06:16",
-        "nivel": "info",
-        "texto": "Truco publicado: «Pide a Mistral Vibe que te conecte un servidor MCP propio» (Mistral Vibe, Conectores, Avanzado).",
-        "slug": "mistral",
-        "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://github.com/mistralai/cookbook",
-        "cita": "Build a custom MCP server (tic-tac-toe) and connect it to Vibe"
-      },
       {
         "fecha": "2026-12-18T06:16",
         "nivel": "info",
@@ -517,16 +497,6 @@
         "tipo": "truco",
         "confirmado": false,
         "fuente": "https://github.com/MoonshotAI/kimi-cli",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-18T06:16",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
         "cita": null
       },
       {
@@ -612,16 +582,6 @@
       {
         "fecha": "2026-12-21T06:16",
         "nivel": "info",
-        "texto": "Ningún truco confirmado hoy.",
-        "slug": null,
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-21T06:16",
-        "nivel": "info",
         "texto": "Candidato de truco descartado: La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
         "slug": "chatgpt",
         "tipo": "truco",
@@ -647,16 +607,6 @@
         "tipo": "truco",
         "confirmado": false,
         "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-21T06:16",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
-        "slug": "copilot",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "cita": null
       },
       {
@@ -777,6 +727,56 @@
         "tipo": "truco",
         "confirmado": false,
         "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-24T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-24T06:16",
+        "nivel": "info",
+        "texto": "Ningún truco confirmado hoy.",
+        "slug": null,
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-24T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-24T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-24T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe y que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1. No da ninguna función, botón, menú ni pasos que un usuario pueda seguir….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "cita": null
       }
     ]

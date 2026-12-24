@@ -1,57 +1,441 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-23T09:05:14.090Z",
-  "fecha_dia": "2026-12-23",
+  "fecha": "2026-12-24T05:15:56.215Z",
+  "fecha_dia": "2026-12-24",
   "modo": "programado (tras el Verificador)",
-  "fuentes_revisadas": [],
+  "fuentes_revisadas": [
+    {
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "ok": true,
+      "items": 3,
+      "motivo": null
+    },
+    {
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "github",
+      "url": "https://github.com/openai/gpt-oss/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "chatgpt",
+      "nombre": "ChatGPT",
+      "tipo": "github",
+      "url": "https://github.com/openai/openai-cookbook/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "claude",
+      "nombre": "Claude",
+      "tipo": "github",
+      "url": "https://github.com/anthropics/claude-cookbooks/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "claude",
+      "nombre": "Claude",
+      "tipo": "github",
+      "url": "https://github.com/anthropics/claude-code/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "4 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "rss",
+      "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
+      "ok": true,
+      "items": 1,
+      "motivo": null
+    },
+    {
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "rss",
+      "url": "https://blog.google/rss/",
+      "ok": true,
+      "items": 1,
+      "motivo": null
+    },
+    {
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "github",
+      "url": "https://github.com/google-gemini/cookbook/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "copilot",
+      "nombre": "Copilot",
+      "tipo": "rss",
+      "url": "https://blogs.microsoft.com/feed/",
+      "ok": true,
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+    },
+    {
+      "ia": "copilot",
+      "nombre": "Copilot",
+      "tipo": "github",
+      "url": "https://github.com/microsoft/vscode-copilot-chat/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "grok",
+      "nombre": "Grok",
+      "tipo": "github",
+      "url": "https://github.com/xai-org/xai-cookbook/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "deepseek",
+      "nombre": "DeepSeek",
+      "tipo": "github",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V3/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "mistral",
+      "nombre": "Mistral Vibe",
+      "tipo": "rss",
+      "url": "https://mistral.ai/news/rss",
+      "ok": true,
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+    },
+    {
+      "ia": "mistral",
+      "nombre": "Mistral Vibe",
+      "tipo": "github",
+      "url": "https://github.com/mistralai/cookbook/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "meta-ai",
+      "nombre": "Meta AI",
+      "tipo": "github",
+      "url": "https://github.com/meta-llama/llama-cookbook/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "qwen",
+      "nombre": "Qwen",
+      "tipo": "rss",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "ok": true,
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+    },
+    {
+      "ia": "qwen",
+      "nombre": "Qwen",
+      "tipo": "github",
+      "url": "https://github.com/QwenLM/Qwen3/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "qwen",
+      "nombre": "Qwen",
+      "tipo": "github",
+      "url": "https://github.com/QwenLM/Qwen-Agent/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    },
+    {
+      "ia": "kimi",
+      "nombre": "Kimi",
+      "tipo": "github",
+      "url": "https://github.com/MoonshotAI/kimi-cli/releases",
+      "ok": true,
+      "items": 0,
+      "motivo": "0 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+    }
+  ],
   "cambios_detectados": [],
-  "candidatos": 0,
+  "candidatos": 4,
   "borradores": [],
   "actualizaciones": [],
-  "descartados": [],
+  "descartados": [
+    {
+      "ia": "chatgpt",
+      "titulo": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "origen": "rss",
+      "tipo": "modelo-nuevo",
+      "motivo": "repetida: ya hay otra novedad de «gpt 6» en los últimos 7 días o en esta misma pasada"
+    },
+    {
+      "ia": "chatgpt",
+      "titulo": "A Sonnet for Another Machine",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "la noticia no encaja en ninguna de las categorías claras"
+    },
+    {
+      "ia": "gemini",
+      "titulo": "Bringing real-time security oversight to AI agents",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
+    },
+    {
+      "ia": "chatgpt",
+      "titulo": "An update on OpenAI’s approach to safety cases",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
+    },
+    {
+      "ia": "gemini",
+      "titulo": "How we got Gemini back to the frontier",
+      "origen": "rss",
+      "tipo": "funcion-nueva",
+      "motivo": "ya se había usado antes"
+    }
+  ],
   "trucos": {
     "publicados": [],
-    "descartados": [],
+    "descartados": [
+      {
+        "ia": "copilot",
+        "url": "https://github.com/microsoft/vscode-copilot-chat",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "titulo": "Anuncio del RSS oficial de Copilot",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
+        "inyeccion": false
+      },
+      {
+        "ia": "copilot",
+        "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "grok",
+        "url": "https://github.com/xai-org/xai-cookbook",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "deepseek",
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "mistral",
+        "url": "https://github.com/mistralai/cookbook",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/gspo/",
+        "titulo": "Anuncio del RSS oficial de Qwen",
+        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "kimi",
+        "url": "https://github.com/MoonshotAI/kimi-cli",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://github.com/openai/openai-cookbook",
+        "titulo": "README oficial de openai/openai-cookbook",
+        "motivo": "no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "titulo": "Anuncio del RSS oficial de ChatGPT",
+        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe y que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1. No da ninguna función, botón, menú ni pasos que un usuario pueda seguir…",
+        "inyeccion": false
+      },
+      {
+        "ia": "chatgpt",
+        "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "claude",
+        "url": "https://github.com/anthropics/claude-cookbooks",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/16972047?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/13695044?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/14903178?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/15274899?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://support.google.com/gemini/answer/14286560?hl=en",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "gemini",
+        "url": "https://github.com/google-gemini/cookbook",
+        "motivo": "ya se había usado antes"
+      }
+    ],
     "ideas": {
-      "hacker_news": 0,
-      "paginas": 0,
-      "repos": 0,
-      "ejemplos_hn": []
+      "hacker_news": 13,
+      "paginas": 11,
+      "repos": 9,
+      "ejemplos_hn": [
+        {
+          "ia": "chatgpt",
+          "titulo": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
+          "puntos": 91
+        },
+        {
+          "ia": "chatgpt",
+          "titulo": "ChatGPT Codex accounts rerouting to \"GPT-6.2-Astra-degrade2-luna\" (GPT 5.6 Luna)",
+          "puntos": 33
+        },
+        {
+          "ia": "claude",
+          "titulo": "Ask HN: Are you going to stop using Claude at work?",
+          "puntos": 528
+        },
+        {
+          "ia": "claude",
+          "titulo": "Tell HN: You can't use Claude to improve your SaaS security",
+          "puntos": 42
+        },
+        {
+          "ia": "gemini",
+          "titulo": "I got a live feed of everyone's Gemini chat titles",
+          "puntos": 853
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Gemini Helium",
+          "puntos": 829
+        },
+        {
+          "ia": "gemini",
+          "titulo": "Google got Gemini back to the frontier",
+          "puntos": 481
+        },
+        {
+          "ia": "deepseek",
+          "titulo": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "puntos": 1225
+        }
+      ]
     },
     "build": {
       "ok": null,
       "error": null
     },
     "avisos": [
-      "Ya hay un truco publicado hoy; no se añade otro."
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
+      "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
+      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe y que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1. No da ninguna función, botón, menú ni pasos que un usuario pueda seguir….",
+      "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
-    "seleccionado": null,
-    "propuesta": null,
+    "seleccionado": {
+      "act": "Title Generator for written pieces",
+      "fecha": "2026-12-24"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
+      "titulo": "Generador de títulos para tus textos",
+      "para_que": "Sirve para sacar cinco títulos llamativos para un artículo a partir de su tema y sus palabras clave.",
+      "act": "Title Generator for written pieces"
+    },
     "descartados": [],
     "avisos": [
-      "Ya hay un truco de la gente publicado hoy."
+      "Propuesta de truco de la gente: «Generador de títulos para tus textos»."
     ],
     "estado": "ok"
   },
   "montajes": {
-    "seleccionado": null,
-    "propuesta": null,
+    "seleccionado": {
+      "hilo_hn": "50890206",
+      "titulo": "Show HN: TabRetake – Re-record app demos from JSON using Playwright and FFmpeg"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
+      "titulo": "TabRetake: regraba demos de tu web desde un JSON",
+      "hilo_hn": "https://news.ycombinator.com/item?id=50890206"
+    },
     "descartados": [],
     "avisos": [
-      "Ya hay un montaje publicado hoy."
+      "Propuesta de montaje: «TabRetake: regraba demos de tu web desde un JSON»."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": null,
-    "propuesta": null,
+    "seleccionado": {
+      "repo": "https://github.com/pssah4/vault-operator",
+      "nombre": "vault-operator"
+    },
+    "propuesta": {
+      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
+      "nombre": "Vault Operator",
+      "repo": "https://github.com/pssah4/vault-operator"
+    },
     "descartados": [],
     "avisos": [
-      "Ya hay un complemento publicado hoy."
+      "Propuesta de complemento: «Vault Operator»."
     ],
     "estado": "ok"
   },
@@ -134,17 +518,21 @@
     "avisos": []
   },
   "avisos": [
-    "Ya hay un truco publicado hoy; no se añade otro.",
-    "Ya hay un truco de la gente publicado hoy.",
-    "Ya hay un montaje publicado hoy.",
-    "Ya hay un complemento publicado hoy."
+    "Propuesta de truco de la gente: «Generador de títulos para tus textos».",
+    "Propuesta de montaje: «TabRetake: regraba demos de tu web desde un JSON».",
+    "Propuesta de complemento: «Vault Operator».",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
+    "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
+    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe y que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1. No da ninguna función, botón, menú ni pasos que un usuario pueda seguir….",
+    "Ningún truco confirmado hoy."
   ],
   "snapshot": {
-    "anterior": "no se ha mirado (ya había 3)",
+    "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-23"
+    "fecha": "2026-12-24"
   },
-  "resumen": "Ya hay 3 borradores de hoy; no se escribe ninguno más. Ya hay un truco publicado hoy; no se añade otro. Ya hay un truco de la gente publicado hoy. Ya hay un montaje publicado hoy. Ya hay un complemento publicado hoy.",
-  "duracion_seg": 0,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
+  "duracion_seg": 45,
   "estado": "ok"
 }
