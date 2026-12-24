@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-23T06:40:46.545Z",
-  "fecha_dia": "2026-12-23",
+  "fecha": "2026-12-24T06:40:59.723Z",
+  "fecha_dia": "2026-12-24",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 4,
@@ -18,6 +18,16 @@
   },
   "comprobaciones": [
     {
+      "nombre": "Tracking HN sentiment on",
+      "titulo": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "pagina_url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "tema": null,
+      "tipo": "alta",
+      "ok": false,
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+    },
+    {
       "nombre": "Interactive map of who's",
       "titulo": "Show HN: Interactive map of who's funding whom in AI boom. Rabbit hole goes deep",
       "url": "https://valuationvertigo.com",
@@ -25,7 +35,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     },
     {
       "nombre": "We built an ML",
@@ -35,27 +45,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
-    },
-    {
-      "nombre": "I'm 80 and built",
-      "titulo": "Show HN: I'm 80 and built a wisdom playground with AI",
-      "url": "https://wisdomtable.ai/",
-      "pagina_url": "https://wisdomtable.ai/",
-      "tema": null,
-      "tipo": "alta",
-      "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
-    },
-    {
-      "nombre": "I left AI agents",
-      "titulo": "Show HN: I left AI agents running for 15 days to build a video codec",
-      "url": "https://cribbinsb.github.io/nanocodec/",
-      "pagina_url": "https://cribbinsb.github.io/nanocodec/",
-      "tema": null,
-      "tipo": "alta",
-      "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
+      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
     }
   ],
   "altas": [],
@@ -64,8 +54,28 @@
   "actualizaciones": [],
   "descartes": [
     {
+      "nombre": "HN Wrapped 2026",
+      "url": "https://hn-wrapped.kadoa.com",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Cubicles",
+      "url": "https://karimmaassen.com/cubicles/",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Random Earth",
+      "url": "https://random.earth/",
+      "motivo": "el título no habla de IA"
+    },
+    {
       "nombre": "Endless focus music mixed",
       "url": "https://apollo.rokas.dev/",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Recovering your data from",
+      "url": "https://github.com/scottvr/vizbin",
       "motivo": "el título no habla de IA"
     },
     {
@@ -81,26 +91,6 @@
     {
       "nombre": "Whiteboard (YC W26)",
       "url": "https://whiteboard.build/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Grad",
-      "url": "https://github.com/gradiated/grad",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Pomar",
-      "url": "https://bbodi.github.io/pomarlang/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Fixing IKEA's locked air",
-      "url": "https://github.com/tuct/alpstuga-esphome",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Hacker News Power Tools",
-      "url": "https://veeragoni.github.io/hackernews-powertools/",
       "motivo": "el título no habla de IA"
     },
     {
@@ -162,29 +152,12 @@
       "nombre": "OpenAI and Target team",
       "url": "https://openai.com/index/target-partnership",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
-    },
-    {
-      "nombre": "Interactive map of who's",
-      "url": "https://valuationvertigo.com",
-      "motivo": "sin Wikidata: revisión a mano de Claude"
-    },
-    {
-      "nombre": "We built an ML",
-      "url": "https://www.impulselabs.ai/",
-      "motivo": "sin Wikidata: revisión a mano de Claude"
-    },
-    {
-      "nombre": "I'm 80 and built",
-      "url": "https://wisdomtable.ai/",
-      "motivo": "sin Wikidata: revisión a mano de Claude"
-    },
-    {
-      "nombre": "I left AI agents",
-      "url": "https://cribbinsb.github.io/nanocodec/",
-      "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
   "avisos": [
+    "Tracking HN sentiment on: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "Interactive map of who's: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
+    "We built an ML: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
     "5 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
@@ -192,7 +165,7 @@
     "archivo": null,
     "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 5 propuestas para Claude. 1 aviso.",
+  "resumen": "Ha dejado 5 propuestas para Claude. 4 avisos.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 32
 }
