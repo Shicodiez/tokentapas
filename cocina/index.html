@@ -142,6 +142,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .cola .acciones{margin-top:8px}
 .cola details{margin-top:6px}
 .cola summary{cursor:pointer;font-size:.92rem;padding:6px 0}
+.plegado summary{cursor:pointer;font-weight:700;padding:10px 0}
 .vacio{background:var(--tabla);border:1px dashed var(--borde);border-radius:12px;padding:22px;text-align:center;color:var(--gris)}
 
 /* Cocineros */
@@ -369,7 +370,7 @@ dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   <section class="seccion">
     <header><h2>Lo que has decidido</h2><span class="expl">Tus decisiones y el freno, de lo más nuevo a lo más antiguo.</span></header>
     <div class="led"></div>
-    <ul class="historial" id="historial"></ul>
+    <details class="plegado"><summary>Ver mis últimas decisiones</summary><ul class="historial" id="historial"></ul></details>
   </section>
 </main>
 
@@ -736,25 +737,24 @@ function pintarResumen(){
 
 function pintarComandas(){
   const cont = $("#lista-comandas");
-  const lista = propuestas();
+  const todas = propuestas(), lista = todas.filter(p => !p.decision);
   if (!lista.length){
-    const motivo = !datos.analista ? "El Analista todavía no ha trabajado. Lo hace cada lunes a las 10:00." : (datos.analista.aviso || "Esta semana el Analista no te propone nada.");
+    const motivo = todas.length ? "Ya las has decidido todas. El lunes llegan otras." : !datos.analista ? "El Analista todavía no ha trabajado. Lo hace cada lunes a las 10:00." : (datos.analista.aviso || "Esta semana el Analista no te propone nada.");
     cont.innerHTML = '<div class="vacio">' + esc(motivo) + '</div>'; return;
   }
   const sinLlave = !llave;
   cont.innerHTML = lista.map(p => `
-    <article class="comanda${p.decision?" decidida":""}" data-id="${esc(p.id)}">
+    <article class="comanda" data-id="${esc(p.id)}">
       <div class="cabeza"><span class="quien">Analista</span><span class="num">Semana del ${esc(p.fecha || "")}</span></div>
       <h3>${esc(p.titulo)}</h3>
       <div class="bloque"><b>Por qué</b>${esc(p.porque)}</div>
       ${Array.isArray(p.datos_usados) && p.datos_usados.length ? `<div class="bloque"><b>En qué se apoya</b><ul>${p.datos_usados.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>` : ""}
-      ${p.decision ? `<div class="sello ${p.decision==="si"?"si":"no"}">${p.decision==="si"?"¡Marchando!":"Devuelta"}</div>` : `
       <div class="acciones">
         <button class="btn si" data-accion="si" ${sinLlave?"disabled":""}>✔ Vale, hazlo</button>
         <button class="btn no" data-accion="no" ${sinLlave?"disabled":""}>✘ No</button>
         <button class="btn peq" data-accion="nota" ${sinLlave?"disabled":""}>💬 Decirle algo</button>
       </div>
-      <textarea class="comentario" aria-label="Mensaje sobre esta propuesta" placeholder="Ej.: Vale, pero solo en la ficha de Claude."></textarea>`}
+      <textarea class="comentario" aria-label="Mensaje sobre esta propuesta" placeholder="Ej.: Vale, pero solo en la ficha de Claude."></textarea>
     </article>`).join("");
 }
 
@@ -833,10 +833,9 @@ function pintarComentarios(){
     </article>`).join("");
   }
   const dudas = new Map(); datos.decisiones.forEach(d => { if (d && d.tipo === "pregunta" && d.id) dudas.set(d.id, d); });
-  const l = [...dudas.values()].filter(d => d.orden !== "quitar").slice(-8).reverse();
+  const l = [...dudas.values()].filter(d => d.orden !== "quitar" && !datos.fichas.some(f => f.truco === "Preguntáis: " + d.pregunta)).reverse();
   $("#btn-duda").disabled = !llave || ocupado;
-  $("#lista-dudas").innerHTML = l.map(d => { const hecha = datos.fichas.some(f => f.truco === "Preguntáis: " + d.pregunta);
-    return `<li><span class="hora num">${fmt(d.fecha)}</span><span>${esc(d.pregunta)} <strong>${hecha ? "Ya tiene vídeo" : "En espera"}</strong>${hecha ? "" : ` <button class="btn peq" data-quitar="${esc(d.id)}" ${llave ? "" : "disabled"}>Quitar</button>`}</span></li>`; }).join("");
+  $("#lista-dudas").innerHTML = l.map(d => `<li><span class="hora num">${fmt(d.fecha)}</span><span>${esc(d.pregunta)} <strong>En espera</strong> <button class="btn peq" data-quitar="${esc(d.id)}" ${llave ? "" : "disabled"}>Quitar</button></span></li>`).join("");
 }
 
 let firmaVideos = null;
@@ -951,13 +950,15 @@ function pintarVideos(){
   const cont = $("#lista-videos"), todos = listaVideos();
   const de = e => todos.filter(v => v.estado === e);
   const cola = de("cola").sort((a, b) => a.puesto - b.puesto);
-  const lista = [...de("mirar"), ...de("medias"), ...cola, ...de("fuera").slice(-3).reverse(), ...de("no").slice(-2).reverse()];
+  /* Solo lo pendiente (Sergio, 24 dic 2026). Los devueltos se quedan el mismo día, por si se arrepiente. */
+  const hoy = ahoraMadrid().slice(0, 10), devueltoHoy = v => { const d = [...datos.decisiones].reverse().find(x => x.tipo === "video" && x.id === v.id); return !!d && String(d.fecha || "").startsWith(hoy); };
+  const lista = [...de("mirar"), ...de("medias"), ...cola, ...de("no").filter(devueltoHoy)];
   /* Solo se vuelve a pintar si algo ha cambiado: así no se corta el vídeo que estés viendo */
   const firma = JSON.stringify([!!llave, datos.redes, lista.map(v => [v.id, v.estado, v.archivo, v.salidas.length, cola.indexOf(v), v.estado === "mirar" ? [JSON.stringify(v.textos), estadoTextos(v.id), estadoRehacer(v.id), v.ficha.guion] : 0])]);
   if (firma === firmaVideos) return;
   cont.querySelectorAll("video").forEach(v => { URL.revokeObjectURL(v.src); });
   firmaVideos = firma;
-  if (!lista.length){ cont.innerHTML = '<div class="vacio">Todavía no hay vídeos. El agente hace uno al día.</div>'; return; }
+  if (!lista.length){ cont.innerHTML = '<div class="vacio">No hay ningún vídeo pendiente. El agente hace uno al día.</div>'; return; }
   const sinLlave = !llave;
   cont.innerHTML = lista.map(v => {
     const g = v.ficha.guion || {}, t = v.textos || {}, puesto = cola.indexOf(v) + 1;
@@ -995,7 +996,6 @@ function colaArticulos(){ return (datos.articulos || []).filter(a => a && a.esta
 let firmaIdeas = null, firmaCola = null;
 function pintarArticulos(){
   const dis = llave ? "" : "disabled", ideas = ideasPorMirar(), cola = colaArticulos();
-  const hechos = (datos.articulos || []).filter(a => a && a.estado === "publicado").slice(-6).reverse();
   $("#tab-ideas").textContent = "Ideas de la semana (" + ideas.length + ")";
   $("#tab-cola").textContent = "La cola (" + cola.length + ")";
   $("#btn-idea").disabled = !llave || ocupado;
@@ -1015,7 +1015,7 @@ function pintarArticulos(){
       <div class="acciones"><button class="btn si" data-art="cola" ${dis}>✔ A la cola</button><button class="btn no" data-art="no" ${dis}>✘ No me convence</button></div>
     </article>`).join("");
   }
-  const f2 = JSON.stringify([!!llave, cola, hechos]);
+  const f2 = JSON.stringify([!!llave, cola]);
   if (f2 !== firmaCola){
     firmaCola = f2;
     $("#lista-cola").innerHTML = (cola.length ? cola.map((a, n) => `
@@ -1024,8 +1024,7 @@ function pintarArticulos(){
       <details><summary>Cambiar</summary>
         <label for="q-${esc(a.id)}">Tu consejo</label><textarea id="q-${esc(a.id)}" maxlength="600">${esc(a.consejo || "")}</textarea>
         <div class="acciones"><button class="btn peq si" data-cola-que="consejo" ${dis}>Guardar el consejo</button>${n ? `<button class="btn peq" data-cola-que="primero" ${dis}>Ponerlo el primero</button>` : ""}<button class="btn peq no" data-cola-que="quitar" ${dis}>Quitarlo</button></div>
-      </details></div></li>`).join("") : '<li class="vacio">No hay nada en la cola.</li>')
-      + hechos.map(a => `<li><span class="puesto">✔</span><div class="cuerpo">${esc(a.titulo)}<div class="consejo">Publicado${a.publicado ? " el " + fmtDia(a.publicado) : ""}${a.url ? ` · <a href="${esc(enlaceBueno(a.url))}" target="_blank" rel="noopener">Verlo ↗</a>` : ""}</div></div></li>`).join("");
+      </details></div></li>`).join("") : '<li class="vacio">No hay nada en la cola.</li>');
   }
 }
 /* Cambia la cola sobre lo último que haya en GitHub. Si el archivo está roto, no lo pisa. */
@@ -1048,22 +1047,20 @@ async function cambiarCola(cambio, mensaje, dicho){
 
 function pintarTematicas(){
   const cont = $("#lista-tematicas");
-  const lista = tematicas();
+  const lista = tematicas().filter(h => !h.decision);
   if (!lista.length){ cont.innerHTML = '<div class="vacio">No hay herramientas nuevas esperando. Claude las añade cuando revisa las propuestas del Despensero.</div>'; return; }
-  const ordenada = [...lista.filter(h => !h.decision), ...lista.filter(h => h.decision)];
   const sinLlave = !llave;
-  cont.innerHTML = ordenada.map(h => `
-    <article class="comanda${h.decision?" decidida":""}" data-dominio="${esc(h.dominio)}">
+  cont.innerHTML = lista.map(h => `
+    <article class="comanda" data-dominio="${esc(h.dominio)}">
       <div class="cabeza"><span class="quien">Claude</span><span class="num">${esc(TEMAS[h.tema] || h.tema || "")}</span></div>
       <h3>${esc(h.nombre)}</h3>
       <div class="bloque"><b>Lo que pondrá en la web</b>${esc(h.frase)}</div>
       ${h.nota_claude ? `<div class="bloque"><b>Lo que opina Claude</b>${esc(h.nota_claude)}</div>` : ""}
       <div class="bloque"><b>Su web</b><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.dominio)} ↗</a></div>
-      ${h.decision ? `<div class="sello ${h.decision==="vale"?"si":"no"}">${h.decision==="vale"?"¡Al menú!":"Fuera"}</div>` : `
       <div class="acciones">
         <button class="btn si" data-tem="vale" ${sinLlave?"disabled":""}>✔ Vale, a la web</button>
         <button class="btn no" data-tem="no" ${sinLlave?"disabled":""}>✘ No</button>
-      </div>`}
+      </div>
     </article>`).join("");
 }
 
