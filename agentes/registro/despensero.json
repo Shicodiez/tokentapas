@@ -1,8 +1,8 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-24T06:40:59.723Z",
-  "fecha_dia": "2026-12-24",
+  "fecha": "2026-12-25T06:40:46.674Z",
+  "fecha_dia": "2026-12-25",
   "modo": "programado",
   "descubrimiento": {
     "candidatos": 4,
@@ -25,7 +25,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     },
     {
       "nombre": "Interactive map of who's",
@@ -35,17 +35,7 @@
       "tema": null,
       "tipo": "alta",
       "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
-    },
-    {
-      "nombre": "We built an ML",
-      "titulo": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench",
-      "url": "https://www.impulselabs.ai/",
-      "pagina_url": "https://www.impulselabs.ai/",
-      "tema": null,
-      "tipo": "alta",
-      "ok": false,
-      "motivo": "Wikidata está saturada (maxlag); se deja para otro día"
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     }
   ],
   "altas": [],
@@ -53,6 +43,11 @@
   "cambios": [],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "Elaris",
+      "url": "https://www.elarisbrowser.com/",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "HN Wrapped 2026",
       "url": "https://hn-wrapped.kadoa.com",
@@ -86,11 +81,6 @@
     {
       "nombre": "Dotplane, SQL editor with",
       "url": "https://dotplane.ai/app",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Whiteboard (YC W26)",
-      "url": "https://whiteboard.build/",
       "motivo": "el título no habla de IA"
     },
     {
@@ -152,20 +142,27 @@
       "nombre": "OpenAI and Target team",
       "url": "https://openai.com/index/target-partnership",
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
+    },
+    {
+      "nombre": "Tracking HN sentiment on",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
+    },
+    {
+      "nombre": "Interactive map of who's",
+      "url": "https://valuationvertigo.com",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
   "avisos": [
-    "Tracking HN sentiment on: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "Interactive map of who's: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "We built an ML: Wikidata está saturada (maxlag); se deja para otro día. Se deja para otro día.",
-    "5 propuestas para Claude en control/despensero-candidatas.json."
+    "6 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
     "escrita": false,
     "archivo": null,
     "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 5 propuestas para Claude. 4 avisos.",
+  "resumen": "Ha dejado 6 propuestas para Claude. 1 aviso.",
   "estado": "ok",
-  "duracion_seg": 32
+  "duracion_seg": 2
 }
