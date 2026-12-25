@@ -1,0 +1,21 @@
+name: Prueba de voz
+on:
+  push:
+    branches: [prueba-voz]
+permissions:
+  contents: read
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: agentes/videos/requirements.txt }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: voces-qwen06-whisper-small-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg && pip install -q -r agentes/videos/requirements.txt
+      - run: python agentes/videos/voces.py prueba-guion.json salida || true
+      - run: cat salida/voces.json | python -c "import json,sys;print(json.dumps(json.load(sys.stdin),ensure_ascii=False,indent=0))" | grep -E '"(id|oido|nota|dur|intento)"'
+      - uses: actions/upload-artifact@v4
+        with: { name: voz, path: salida }
