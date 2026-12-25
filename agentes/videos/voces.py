@@ -9,7 +9,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 MODELO = 'Qwen/Qwen3-TTS-12Hz-0.6B-Base'
 INTENTOS, BIEN, ACEPTABLE, PAUSA = 4, .93, .86, .15
 DICHO = [  # cómo se lee en voz alta lo que se escribe de otra forma
-    (r'tokentapas\.com', 'tokentapas punto com'), (r'\bChatGPT\b', 'chat ge pe té'), (r'\bGPTs?\b', 'ge pe té'), (r'\bPDFs?\b', 'pe de efe'),
+    (r'\bIA\b', 'i-á'), (r'tokentapas\.com', 'tokentapas punto com'), (r'\bChatGPT\b', 'chat ge pe té'), (r'\bGPTs?\b', 'ge pe té'), (r'\bPDFs?\b', 'pe de efe'),
     (r'\bQwen\b', 'cuén'), (r'\bDeepSeek\b', 'dip sik'), (r'\bClaude\b', 'clod'), (r'\bGitHub\b', 'guit jab'), (r'\bWhatsApp\b', 'guasap'), (r'\bCopilot\b', 'cópailot'),
     (r'\bMeta AI\b', 'meta éi ái'), (r'\bGmail\b', 'jimeil'), (r'\bAPI\b', 'api'), (r'@', ' arroba '), (r'[«»"“”]', ''), (r'…', ' ')]
 NUM = dict(cero='0', uno='1', una='1', un='1', dos='2', tres='3', cuatro='4', cinco='5', seis='6', siete='7', ocho='8', nueve='9', diez='10', once='11', doce='12', quince='15', veinte='20', treinta='30', cuarenta='40', cincuenta='50', sesenta='60', cien='100', mil='1000')

@@ -49,6 +49,9 @@ export async function decidir({ raiz, evento, hoy = hoyMadrid() }) {
   return { cuantos: 1, motivo: 'Toca vídeo.' };
 }
 
+// Los guiones aprobados que no se han podido hacer (lib/escritos.mjs): La cocina dice por qué. Se guardan los 20 últimos.
+const apuntarMal = (r, g) => { if (g?.escritos_mal) r.escritos_mal = Object.fromEntries(Object.entries({ ...(r.escritos_mal ?? {}), ...g.escritos_mal }).slice(-20)); };
+
 export async function guardar({ raiz, carpeta, url }) {
   const g = await leerJson(path.join(carpeta, 'guion.json')); const inf = await leerJson(path.join(carpeta, 'informe.json'), {});
   const { publicar_solo: solo = false } = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {});
@@ -60,15 +63,15 @@ export async function guardar({ raiz, carpeta, url }) {
   const malos = Object.entries(REDES).flatMap(([n, c]) => c({ ...v, bytes: Math.round((inf.mb ?? 1) * 1e6) }).map((f) => `${n}: ${f}`));
   if (malos.length) throw new Error(`Los textos no valen. ${malos.join('; ')}`);
   await escribirJson(path.join(raiz, 'agentes/redes/videos.json'), [...lista.filter((x) => x.id !== g.id), v].slice(-30));
-  const { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, ritmo } = g;
+  const { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, ritmo, solo: uno, escrito } = g;
   const antes = r.hechos.find((h) => h.id === id);
-  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, ...(ritmo && { ritmo }), aprobado, video: url, dur: inf.dur, ojo: g.rehecho ? antes?.ojo : inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])), ...(g.rehecho && { rehecho: g.rehecho.vez, original: antes?.original ?? antes?.guion }) }];   // «original»: lo que escribió Gemini, para que el guionista aprenda de lo que cambió Sergio
+  r.hechos = [...r.hechos.filter((h) => h.id !== id), { id, fecha, truco, tipo, ia, nombra, pagina, cliente, tercero, gag, decorado, invita, nota, ...(ritmo && { ritmo }), ...(uno && { solo: true }), ...(escrito && { escrito }), aprobado, video: url, dur: inf.dur, ojo: g.rehecho ? antes?.ojo : inf.ojo, guion: Object.fromEntries(g.frases.map((f) => [f.id, f.texto])), ...(g.rehecho && { rehecho: g.rehecho.vez, original: antes?.original ?? antes?.guion }) }];   // «original»: lo que escribió Gemini, para que el guionista aprenda de lo que cambió Sergio
   if (g.rehecho) {   // no toca el estado del agente: eso es del vídeo del día
     await escribirJson(path.join(raiz, REGISTRO), r);
     await apuntarRehecho(raiz, id, { clave: g.rehecho.clave, pedido: g.rehecho.pedido, estado: 'ok', dur: inf.dur, video: url });
     return { id, aprobado: false };
   }
-  delete r.fallos[truco];
+  delete r.fallos[truco]; apuntarMal(r, g);
   await cerrar(raiz, r, 'ok', `Vídeo hecho: «${truco}» (${inf.dur} s). ${aprobado ? 'Se publica solo.' : 'Espera el Vale de Sergio en La cocina.'}`);
   if (aprobado) await escribirJson(path.join(raiz, 'agentes/redes/orden.json'), { accion: 'publicar', video: id });
   return { id, aprobado };
@@ -84,6 +87,7 @@ export async function fallo({ raiz, carpeta, motivo }) {
   const r = await abrir(raiz); const g = await leerJson(path.join(carpeta, 'guion.json'), null); const inf = await leerJson(path.join(carpeta, 'informe.json'), null);
   // Si lo que falla es Gemini (saturado o sin cupo), el tema no tiene la culpa.
   if (g?.truco && !/Gemini no contesta/.test(motivo)) r.fallos[g.truco] = (r.fallos[g.truco] ?? 0) + 1;
+  apuntarMal(r, g);
   await cerrar(raiz, r, 'fallo', `${motivo}${g?.truco ? ` Tema: «${g.truco}».` : ''}${inf?.fallos?.length ? ` ${inf.fallos.join('; ')}` : ''}`.slice(0, 900));
 }
 

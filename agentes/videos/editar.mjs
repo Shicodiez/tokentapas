@@ -139,7 +139,7 @@ export async function prepararRehacer({ raiz, pedir = fetch }) {
   const viejo = (await res.json()).guion;
   if (!viejo?.frases?.length) return { id: v.id, clave, pedido, fallos: ['el guion anterior está vacío'] };
   const tema = (await todosLosTemas(raiz, viejo.fecha).catch(() => [])).find((t) => t.titulo === viejo.truco);
-  const truco = { ia: viejo.ia, nombra: viejo.nombra, ...(tema && { permite: tema.permite }) };
+  const truco = { ia: viejo.ia, nombra: viejo.nombra, solo: viejo.solo === true, ...(tema && { permite: tema.permite }) };
   const antes = Object.fromEntries(viejo.frases.map((f) => [f.id, f.texto]));
   const pedidas = Object.fromEntries(FRASES.map((k) => [k, String(d.frases?.[k] ?? antes[k] ?? '')]));
   const fallos = fallosFrases(pedidas, truco);

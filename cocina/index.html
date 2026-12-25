@@ -241,6 +241,11 @@ dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--crema);color:var(--fondo);padding:10px 18px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;font-weight:700}
 .toast.visible{opacity:1}
 .pie-cocina{text-align:center;color:var(--gris);font-size:.85rem;padding:30px 0 40px}
+.guion .dice textarea{width:100%;font:inherit;min-height:58px;padding:8px 10px;margin-top:2px;border-radius:10px;border:1px solid #CFC6AC;background:#FFF8EC;color:#2A1E15;resize:vertical;field-sizing:content}
+.guion .dice.camarero{padding-left:18px}
+.guion .dice label{margin-top:6px;font-size:.82rem}
+.guion .pega{font-size:.82rem;font-weight:700;color:#8E2A1B}
+#lista-listos .pega{font-weight:700}
 </style>
 </head>
 <body>
@@ -280,6 +285,17 @@ dialog .fila{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
     <div class="dato bien" id="d-agentes"><div class="eti">Agentes trabajando bien</div><div class="valor num" id="r-agentes">–</div><div class="pie" id="r-agentes-pie"></div></div>
     <div class="dato"><div class="eti">Visitas de la última semana</div><div class="valor num" id="r-visitas">–</div><div class="pie" id="r-visitas-pie"></div></div>
     <div class="dato" id="d-avisos"><div class="eti">Avisos urgentes del Vigilante</div><div class="valor num" id="r-avisos">–</div><div class="pie" id="r-avisos-pie"></div></div>
+  </section>
+
+  <section class="seccion" id="guiones">
+    <header><h2>Guiones</h2><span class="expl">Lo que van a decir los próximos vídeos. Cambia lo que quieras y dale el «Vale»: el vídeo se hace con esas frases. <span id="cuantos-guiones"></span></span></header>
+    <div class="led"></div>
+    <div class="pestanas" role="tablist" aria-label="Guiones">
+      <button role="tab" id="tab-leer" aria-controls="p-leer" aria-selected="true">Por leer</button>
+      <button role="tab" id="tab-listos" aria-controls="p-listos" aria-selected="false" tabindex="-1">Aprobados</button>
+    </div>
+    <div role="tabpanel" id="p-leer" aria-labelledby="tab-leer"><div class="barra-comandas" id="lista-guiones"></div></div>
+    <div role="tabpanel" id="p-listos" aria-labelledby="tab-listos" hidden><ol class="cola" id="lista-listos"></ol></div>
   </section>
 
   <section class="seccion">
@@ -563,11 +579,94 @@ const datos = {regTextos:{}, control:[], vigilante:null, analista:null, mensual:
 let confirmando = false;
 let ocupado = false;
 
+/* ===== Guiones escritos: Sergio los lee antes de que se haga el vídeo (26 dic 2026) =====
+   control/guiones.json lo escriben solo La cocina y Claude. Lo ya hecho se sabe por «escrito» en agentes/registro/videos.json. */
+const QUIEN_GUION = {"cliente-01":"El del periódico","cliente-02":"El cuñado","cliente-03":"El de la obra","cliente-04":"El de la camiseta de tirantes","cliente-05":"El del mullet","cliente-06":"El abuelo de la boina","cliente-07":"El de la oficina","cliente-08":"El motero","clienta-01":"La de los rulos","clienta-02":"La de los aros","clienta-03":"La de la oficina","clienta-04":"La del leopardo","clienta-05":"La estudiante","clienta-06":"La del puesto de la plaza","clienta-07":"La peluquera"};
+const DIA_GUION = {error:"lunes", cunado:"miércoles", duelo:"viernes", gratis:"sábado"};
+const ORDEN_GUION = ["gancho","pulla","repregunta","solucion","reaccion","remate"], DEL_CAMARERO = ["pulla","solucion","remate"];
+const TOPES_GUION = {gancho:[4,14], pulla:[2,11], repregunta:[2,9], solucion:[7,25], reaccion:[2,11], remate:[2,13]};
+let firmaGuiones = null, firmaListos = null;
+function guionesDe(estado){ const hechos = new Set((datos.fichas || []).map(f => f.escrito).filter(Boolean)); return (datos.guiones || []).filter(g => g.estado === estado && !hechos.has(g.id)); }
+function malGuion(g){ const m = datos.regVideos && datos.regVideos.escritos_mal && datos.regVideos.escritos_mal[g.id]; return m && m.fecha === g.fecha ? m.motivo : ""; }
+function pegaFrase(k, t){
+  const n = t.trim().split(/\s+/).filter(Boolean).length, [a, b] = TOPES_GUION[k];
+  if (n < a || n > b) return `Tiene ${n} ${n === 1 ? "palabra" : "palabras"}: van de ${a} a ${b}.`;
+  return /\d/.test(t) ? "Escribe los números con letras: lo lee una voz." : "";
+}
+function pintarGuiones(){
+  const dis = llave ? "" : "disabled", leer = guionesDe("espera"), listos = guionesDe("vale");
+  $("#tab-leer").textContent = "Por leer (" + leer.length + ")"; $("#tab-listos").textContent = "Aprobados (" + listos.length + ")";
+  $("#cuantos-guiones").textContent = listos.length ? "" : "Mientras no haya ninguno aprobado, los escribe Gemini.";
+  const f1 = JSON.stringify([!!llave, leer]);
+  if (f1 !== firmaGuiones){   /* así no se borra lo que estés escribiendo */
+    const escrito = {}; document.querySelectorAll("#lista-guiones [data-guion] textarea").forEach(t => { if (t.value !== t.defaultValue) escrito[t.id] = t.value; });
+    firmaGuiones = f1;
+    $("#lista-guiones").innerHTML = !leer.length ? '<div class="vacio">No te queda ninguno por leer.</div>' : leer.map(g => `
+    <article class="comanda articulo guion" data-guion="${esc(g.id)}">
+      <div class="cabeza"><span class="quien">${esc(QUIEN_GUION[g.cliente] || "Cliente")}</span><span class="num">${DIA_GUION[g.tipo] ? "Sale en " + DIA_GUION[g.tipo] : "Cualquier día"}</span></div>
+      <h3>${esc(g.titulo)}</h3>
+      ${ORDEN_GUION.map(k => { const id = "g-" + g.id + "-" + k; return `<div class="dice ${DEL_CAMARERO.includes(k) ? "camarero" : "cliente"}"><label for="${esc(id)}">${DEL_CAMARERO.includes(k) ? "Camarero" : "Cliente"}</label><textarea rows="2" id="${esc(id)}" data-fr="${k}" maxlength="220" ${dis}>${esc(g.frases[k])}</textarea><div class="pega" role="status"></div></div>`; }).join("")}
+      <label for="m-${esc(g.id)}">¿Qué falla? (solo si no te gusta)</label>
+      <textarea class="comentario visible" id="m-${esc(g.id)}" data-motivo maxlength="600" placeholder="El final no tiene gracia" ${dis}></textarea>
+      <div class="acciones"><button class="btn si" data-gui="vale" ${dis}>✔ Vale, que lo graben</button><button class="btn no" data-gui="no" ${dis}>✘ No me gusta</button></div>
+    </article>`).join("");
+    /* lo que Sergio tenía escrito vuelve a su sitio; defaultValue sigue siendo lo guardado */
+    Object.entries(escrito).forEach(([id, v]) => { const t = document.getElementById(id); if (t) t.value = v; });
+  }
+  const f2 = JSON.stringify([!!llave, listos, listos.map(malGuion)]);
+  if (f2 !== firmaListos){
+    firmaListos = f2;
+    $("#lista-listos").innerHTML = listos.length ? listos.map((g, n) => { const mal = malGuion(g); return `
+    <li data-listo="${esc(g.id)}"><span class="puesto num">${n + 1}</span><div class="cuerpo"><strong>${esc(g.titulo)}</strong>
+      <div class="consejo">${esc(QUIEN_GUION[g.cliente] || "")}${DIA_GUION[g.tipo] ? ", en " + DIA_GUION[g.tipo] : ""}</div>
+      ${mal ? `<div class="consejo pega">No se ha podido hacer: ${esc(mal)}. Devuélvelo a «Por leer» y cámbialo.</div>` : ""}
+      <details><summary>Leerlo</summary>${ORDEN_GUION.map(k => `<div class="bloque"><b>${DEL_CAMARERO.includes(k) ? "Camarero" : "Cliente"}</b>${esc(g.frases[k])}</div>`).join("")}
+        <div class="acciones"><button class="btn peq" data-listo-que="espera" ${dis}>Devolverlo a «Por leer»</button>${n ? `<button class="btn peq" data-listo-que="primero" ${dis}>Ponerlo el primero</button>` : ""}</div>
+      </details></div></li>`; }).join("") : '<li class="vacio">Todavía no has aprobado ninguno.</li>';
+  }
+}
+/* Cambia un guion sobre lo último que haya en GitHub. Si el archivo está roto, no lo pisa. */
+async function cambiarGuiones(cambio, mensaje, dicho){
+  if (ocupado) return false;
+  ocupado = true; let bien = false;
+  document.querySelectorAll("#guiones .acciones button").forEach(b => b.disabled = true);
+  try {
+    await escribirArchivo("control/guiones.json", texto => {
+      const l = JSON.parse(texto); if (!Array.isArray(l)) throw new Error("los guiones no se pueden leer");
+      return JSON.stringify(cambio(l), null, 2) + "\n";
+    }, "[CF-Pages-Skip] Cocina: " + mensaje);
+    aviso(dicho); bien = true;
+  } catch (err){ aviso("No se ha podido guardar: " + err.message); }
+  ocupado = false;
+  document.querySelectorAll("#guiones .acciones button").forEach(b => b.disabled = !llave);
+  await cargar();
+  return bien;
+}
+$("#lista-guiones").addEventListener("input", e => { const t = e.target; if (t.dataset.fr) t.parentElement.querySelector(".pega").textContent = pegaFrase(t.dataset.fr, t.value); });
+$("#lista-guiones").addEventListener("click", e => {
+  const b = e.target.closest("button[data-gui]"); if (!b || ocupado) return;
+  const art = b.closest("[data-guion]"), g = guionesDe("espera").find(x => x.id === art.dataset.guion); if (!g) return;
+  const estado = b.dataset.gui, frases = {}, mensaje = art.querySelector("[data-motivo]").value.trim().slice(0, 600);
+  for (const t of art.querySelectorAll("[data-fr]")){
+    frases[t.dataset.fr] = t.value.replace(/\s+/g, " ").trim();
+    if (estado === "vale" && pegaFrase(t.dataset.fr, t.value)){ t.parentElement.querySelector(".pega").textContent = pegaFrase(t.dataset.fr, t.value); t.focus(); aviso("Hay una frase que arreglar."); return; }
+  }
+  const cambiado = ORDEN_GUION.some(k => frases[k] !== g.frases[k]);
+  cambiarGuiones(l => l.map(x => x.id === g.id ? {...x, frases, ...(cambiado && !x.original ? {original:x.frases} : {}), estado, mensaje, fecha:ahoraMadrid()} : x),
+    estado === "vale" ? "guion aprobado" : "guion descartado", estado === "vale" ? "Aprobado. Se hará el vídeo con esas frases." : "Descartado. Lo tendré en cuenta en los próximos.");
+});
+$("#lista-listos").addEventListener("click", e => {
+  const b = e.target.closest("button[data-listo-que]"); if (!b || ocupado) return;
+  const id = b.closest("[data-listo]").dataset.listo;
+  if (b.dataset.listoQue === "espera") cambiarGuiones(l => l.map(x => x.id === id ? {...x, estado:"espera", fecha:ahoraMadrid()} : x), "guion otra vez por leer", "Ya lo tienes en «Por leer».");
+  else cambiarGuiones(l => { const x = l.find(y => y.id === id); return x ? [x, ...l.filter(y => y.id !== id)] : l; }, "guion el primero", "Ahora es el primero.");
+});
+
 async function cargar(){
   $("#estado-datos").className = "estado-datos";
   $("#estado-datos").textContent = "Leyendo los datos de GitHub…";
   try {
-    const [control, vigilante, analista, mensual, decisiones, parada, paraSergio, videos, fichas, salidos, redes, medidas, horario, confCom, regCom, regTextos, ideas, articulos, regIdeas] = await Promise.all([
+    const [control, vigilante, analista, mensual, decisiones, parada, paraSergio, videos, fichas, salidos, redes, medidas, horario, confCom, regCom, regTextos, ideas, articulos, regIdeas, guiones] = await Promise.all([
       leerJson("control/agentes.json", []),
       leerJson("control/vigilante.json", null),
       leerJson("control/analista.json", null),
@@ -586,7 +685,8 @@ async function cargar(){
       leerJson("agentes/registro/textos.json", {}),
       leerJson("control/ideas.json", null),
       leerJson("control/articulos.json", []),
-      leerJson("agentes/registro/ideas.json", null)
+      leerJson("agentes/registro/ideas.json", null),
+      leerJson("control/guiones.json", [])
     ]);
     const lista = x => Array.isArray(x) ? x : [];
     datos.videos = lista(videos.datos); datos.fichas = lista(fichas.datos && fichas.datos.hechos);
@@ -594,6 +694,7 @@ async function cargar(){
     datos.confComentarios = confCom.datos; datos.regComentarios = regCom.datos; datos.regTextos = regTextos.datos || {};
     await abrirComentarios();
     datos.ideas = lista(ideas.datos && ideas.datos.ideas); datos.articulos = lista(articulos.datos); datos.regIdeas = regIdeas.datos;
+    datos.guiones = lista(guiones.datos).filter(g => g && g.id && g.frases);
     datos.medidas = medidas.datos; datos.horario = horario.datos;
     datos.paraSergio = paraSergio.datos;
     datos.control = Array.isArray(control.datos) ? control.datos : [];
@@ -641,7 +742,7 @@ function tematicas(){
 
 /* Vídeos: "mirar" (sin decidir), "cola" (con Vale, sin salir), "medias", "fuera" (ya publicado) o "no" */
 const NOMBRE_RED = {bluesky:"Bluesky", youtube:"YouTube", instagram:"Instagram", threads:"Threads", pinterest:"Pinterest", tiktok:"TikTok"};
-const FRASES_VIDEO = [["gancho","Cliente"],["pulla","Camarero"],["repregunta","Cliente"],["solucion","Camarero"],["reaccion","Otro cliente"],["remate","Camarero"]];
+const FRASES_VIDEO = [["gancho","Cliente"],["pulla","Camarero"],["repregunta","Cliente"],["solucion","Camarero"],["reaccion","Cliente"],["remate","Camarero"]];
 function listaVideos(){
   const dichas = {};
   datos.decisiones.forEach((d, i) => { if (d && d.tipo === "video" && d.id) dichas[d.id] = d.orden === "esperar" ? null : {...d, puesto:i}; });
@@ -1193,7 +1294,7 @@ function pintarFreno(){
   }
 }
 
-function pintarTodo(){ pintarFreno(); pintarResumen(); pintarVideos(); pintarArticulos(); pintarComentarios(); pintarRedes(); pintarComandas(); pintarTematicas(); pintarCocineros(); pintarComedor(); pintarMensual(); pintarAvisos(); pintarHistorial(); pintarBotonLlave(); }
+function pintarTodo(){ pintarFreno(); pintarResumen(); pintarGuiones(); pintarVideos(); pintarArticulos(); pintarComentarios(); pintarRedes(); pintarComandas(); pintarTematicas(); pintarCocineros(); pintarComedor(); pintarMensual(); pintarAvisos(); pintarHistorial(); pintarBotonLlave(); }
 
 /* ===== Acciones ===== */
 $("#lista-comandas").addEventListener("click", async e => {
@@ -1359,13 +1460,15 @@ $("#inp-idea").addEventListener("input", () => { avisada = ""; $("#msg-idea").te
 
 /* Artículos: pestañas, ideas, la de Sergio y la cola */
 function abrirPestana(b){
-  document.querySelectorAll("#articulos [role=tab]").forEach(t => { const si = t === b; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !si; });
+  b.closest("[role=tablist]").querySelectorAll("[role=tab]").forEach(t => { const si = t === b; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !si; });
 }
-$("#articulos .pestanas").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) abrirPestana(b); });
-$("#articulos .pestanas").addEventListener("keydown", e => {
+document.querySelectorAll(".pestanas[role=tablist]").forEach(caja => {
+caja.addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) abrirPestana(b); });
+caja.addEventListener("keydown", e => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const l = [...document.querySelectorAll("#articulos [role=tab]")], b = l[(l.indexOf(document.activeElement) + (e.key === "ArrowRight" ? 1 : l.length - 1)) % l.length];
+  const l = [...caja.querySelectorAll("[role=tab]")], b = l[(l.indexOf(document.activeElement) + (e.key === "ArrowRight" ? 1 : l.length - 1)) % l.length];
   abrirPestana(b); b.focus();
+});
 });
 $("#lista-ideas").addEventListener("click", e => {
   const b = e.target.closest("button[data-art]"); if (!b || ocupado) return;

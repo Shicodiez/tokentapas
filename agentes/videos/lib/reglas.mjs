@@ -27,6 +27,9 @@ export const FINALES = {
 };
 export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
 const LARGO = { gancho: [6, 15], pulla: [3, 11], repregunta: [2, 8], solucion: [11, 25], reaccion: [3, 11], remate: [2, 10] };
+// Fórmula de Sergio (26 dic 2026): «solo» hay un cliente. El camarero pregunta, el cliente se retrata, consejo corto, el cliente insiste y se lleva una fresca.
+// Las frases son más cortas y la IA puede ir nombrada en cualquiera.
+const LARGO_SOLO = { gancho: [4, 14], pulla: [2, 11], repregunta: [2, 9], solucion: [7, 25], reaccion: [2, 11], remate: [2, 13] };
 const IAS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', grok: 'Grok', deepseek: 'DeepSeek', mistral: 'Mistral', 'meta-ai': 'Meta AI', qwen: 'Qwen', kimi: 'Kimi' };
 export const nombreIA = (ia) => IAS[ia] ?? null;
 // IAs que tiene que decir la solución, y marcas que pueden salir en el guion (src: lib/temas.mjs)
@@ -62,12 +65,12 @@ export function ordenar(g) {
 }
 
 export function fallosGuion(g, truco, anteriores = []) {
-  const f = [];
+  const f = []; const { solo = false } = truco; const largo = solo ? LARGO_SOLO : LARGO;
   const nombra = debeNombrar(truco); const valen = new Set([...nombra, ...(truco.permite ?? [])].map(llano));
   for (const k of FRASES) {
     const n = palabras(g[k]).length;
     if (!n) { f.push(`falta «${k}»`); continue; }
-    const [a, b] = LARGO[k];
+    const [a, b] = largo[k];
     if (n < a || n > b) f.push(`${k}: tiene ${n} palabras y van de ${a} a ${b}`);
     if (!/[.!?…]$/.test(g[k])) f.push(`${k}: no acaba en punto`);
     if (/[\d@#/\\()[\]{}<>]|https?:|\p{Extended_Pictographic}/u.test(g[k])) f.push(`${k}: escribe los números y los signos con letras`);
@@ -77,15 +80,16 @@ export function fallosGuion(g, truco, anteriores = []) {
     for (const [m] of g[k].matchAll(AJENAS)) if (!valen.has(llano(m))) f.push(`${k}: nombra otra marca («${m}»)`);
   }
   const total = FRASES.reduce((n, k) => n + palabras(g[k]).length, 0);
-  if (total < 38 || total > 66) f.push(`en total son ${total} palabras y van de 38 a 62`);
-  for (const ia of nombra) if (!llano(g.solucion).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
-  if (!nombra.length && !truco.permite?.length && !/\b(ia|inteligencia artificial)\b/.test(llano(g.solucion))) f.push('la solución no dice «inteligencia artificial»');
+  if (total < (solo ? 26 : 38) || total > 66) f.push(`en total son ${total} palabras y van de ${solo ? 26 : 38} a 62`);
+  const donde = solo ? FRASES.map((k) => g[k]).join(' ') : g.solucion;
+  for (const ia of nombra) if (!llano(donde).includes(llano(ia))) f.push(`la solución no dice «${ia}»`);
+  if (!nombra.length && !truco.permite?.length && !/\b(ia|inteligencia artificial)\b/.test(llano(donde))) f.push('la solución no dice «inteligencia artificial»');
   for (const m of motivosDePago(g.solucion)) f.push(`solucion: habla de pago («${m.muestra ?? m.texto ?? m}»)`);
   for (const m of motivosPeligrosos(FRASES.map((k) => g[k]))) f.push(`consejo peligroso: ${m}`);
   if (!Array.isArray(g.rotulo) || g.rotulo.length !== 2 || g.rotulo.some((l) => !String(l).trim() || [...String(l)].length > 14)) f.push('rotulo: son 2 líneas de 14 letras como mucho');
   else if (!/^[¿¡]/.test(g.rotulo[0]) || !/[?!]$/.test(g.rotulo[1])) f.push('rotulo: es una pregunta o una exclamación, con sus dos signos');
   if (!Array.isArray(g.pizarra) || g.pizarra.length !== 2 || g.pizarra.some((l) => !String(l).trim() || [...String(l)].length > 14)) f.push('pizarra: son 2 líneas de 14 letras como mucho');
-  if (!g.cartones?.length && !g.icono) f.push('faltan los cartones o el icono, con palabras que salgan en la solución');
+  if (!truco.escrito && !g.cartones?.length && !g.icono) f.push('faltan los cartones o el icono, con palabras que salgan en la solución');
   const t = String(g.titulo ?? ''); if (t.length < 15 || t.length > 80) f.push('titulo: de 15 a 80 letras');
   const e = String(g.entradilla ?? ''); if (e.length < 40 || e.length > 170) f.push('entradilla: de 40 a 170 letras');
   const alt = String(g.alt ?? ''); if (alt.length < 80 || alt.length > 480) f.push('alt: de 80 a 480 letras');

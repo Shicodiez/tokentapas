@@ -6,6 +6,7 @@ import { leerJson, escribirJson, hoyMadrid, hash } from '../comun/util.mjs';
 import { pedirJson } from './lib/gemini.mjs';
 import { decisionesVideos } from '../redes/cola.mjs';
 import { FRASES, ICONOS, FINALES, INVITACIONES, REMATES, debeNombrar, fallosGuion, fallosRitmo, fuenteTruco, ordenar, slugDe, textosRedes } from './lib/reglas.mjs';
+import { ejemplosAprobados, leerEscritos, reservados, siguienteEscrito } from './lib/escritos.mjs';
 import { TIPOS, elegirTema, seriesDe, todosLosTemas } from './lib/temas.mjs';
 
 const VUELTAS = 4;
@@ -107,18 +108,30 @@ export function correccionesDe(hechos = []) {
     .filter((k) => h.original[k] && h.guion[k] && h.original[k] !== h.guion[k]).map((k) => ({ frase: k, antes: h.original[k], despues: h.guion[k] }))).slice(-8);
 }
 
-function promptGuion(truco, r, anteriores, quejas, pegas = [], correcciones = [], ritmo = false) {
-  const g = (id) => `${quienEs(truco, r, id)[0]} (${quienEs(truco, r, id)[1]})`;
-  return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve. Hoy le cuenta ${tipoDe(truco).que}. Público: adultos que no saben de tecnología.
+// La fórmula que le gusta a Sergio (26 dic 2026). Los ejemplos son suyos o los ha aprobado él.
+const EJEMPLOS_SOLO = [`gancho: La IA dice que soy un genio.
+pulla: ¿Y qué le has preguntado?
+repregunta: Que si soy un genio.
+solucion: Te da la razón en todo. Pídele que te lleve la contraria.
+reaccion: Ahora dice que soy un cenutrio.
+remate: ¿Ves? Ya funciona.`, `gancho: La IA me ha hecho el informe entero.
+pulla: ¿Y te lo has leído?
+repregunta: ¿Yo? Para eso está ella.
+solucion: Pues repásalo, que a veces se inventa cosas.
+reaccion: Si mi jefe tampoco se lo lee.
+remate: Entonces ya sois dos cobrando por calentar la silla.`];
+const FORMULA_SOLO = (truco) => `LA FÓRMULA, LO MÁS IMPORTANTE
+UNA sola situación que va creciendo de la primera frase a la última. Nada de chistes sueltos ni de comparaciones con otra cosa: cada frase contesta a la anterior y no se cambia de tema.
+1. gancho (cliente): cuenta tan tranquilo un estropicio o presume de algo. En las primeras palabras ya se sabe qué ha pasado. Sin saludar ni llamar al camarero. De 4 a 10 palabras.
+2. pulla (camarero): una pregunta corta y normal que lo pone en evidencia. De 2 a 7 palabras.
+3. repregunta (cliente): contesta y se retrata él solo. De 2 a 7 palabras.
+4. solucion (camarero): el consejo, en serio, corto y sin adornos, para que quien lo oiga sepa QUÉ hacer; ${reglaNombres(truco)}. SOLO lo que dice la fuente. De 7 a 18 palabras.
+5. reaccion (el MISMO cliente): no aprende, pone una excusa o insiste con su caso. De 2 a 9 palabras.
+6. remate (camarero): le suelta una fresca en la cara, sobre LO QUE ACABA DE DECIR. Mala leche con cariño, y la palabra que pica, la última. De 2 a 11 palabras.
+Solo hablan el cliente y el camarero.`;
 
-HOY SALEN
-- Cliente: ${g(r.cliente)}
-- Un tercero que se mete donde no le llaman: ${g(r.tercero)}
-
-LA FUENTE (lo único cierto que puedes contar)
-${fuenteDe(truco)}
-${tipoDe(truco).regla ? `\nQUÉ CONTAR HOY\n${tipoDe(truco).regla}\n` : ''}
-${ritmo ? REGLAS_RITMO : ''}
+// Las reglas de antes, con un tercero que se mete en la conversación (config.json: solo_cliente en false)
+const antiguas = (truco, ritmo) => `${ritmo ? REGLAS_RITMO : ''}
 LAS SEIS FRASES, en este orden
 1. gancho (cliente): su problema, concreto y reconocible, en primera persona. Una situación con detalle (quién, cuánto, dónde), nada de «necesito ayuda con mis documentos». De ${ritmo ? '4 a 9' : '6 a 14'} palabras.
 2. pulla (camarero): le contesta con una comparación inesperada. De 3 a ${ritmo ? 8 : 11} palabras.
@@ -128,13 +141,28 @@ LAS SEIS FRASES, en este orden
 6. remate (camarero): le da la vuelta a lo que acaba de decir el tercero. Es el golpe final: la palabra graciosa va LA ÚLTIMA. De 2 a 9 palabras.
 Entre las seis, ${ritmo ? 54 : 62} palabras como mucho: el vídeo tiene que ir ligero.
 
-${ritmo ? EJEMPLOS_RITMO : EJEMPLOS}
+${ritmo ? EJEMPLOS_RITMO : EJEMPLOS}`;
+
+function promptGuion(truco, r, anteriores, quejas, pegas = [], correcciones = [], ritmo = false, aprobados = []) {
+  const g = (id) => `${quienEs(truco, r, id)[0]} (${quienEs(truco, r, id)[1]})`;
+  return `Escribes los diálogos de una serie de vídeos verticales de 25 segundos hechos con muñecos de papel recortado, cutres a propósito, como una comedia casposa de barrio. Un bar viejo. Un CAMARERO calvo, con bigote y palillo, de vuelta de todo, que contesta con mala leche y cariño. Un cliente llega con un problema del día a día y el camarero se lo resuelve. Hoy le cuenta ${tipoDe(truco).que}. Público: adultos que no saben de tecnología.
+
+HOY SALEN
+- Cliente: ${g(r.cliente)}
+${r.solo ? '' : `- Un tercero que se mete donde no le llaman: ${g(r.tercero)}\n`}
+LA FUENTE (lo único cierto que puedes contar)
+${fuenteDe(truco)}
+${tipoDe(truco).regla ? `\nQUÉ CONTAR HOY\n${tipoDe(truco).regla}\n` : ''}
+${r.solo ? `${FORMULA_SOLO(truco)}
+
+ASÍ LOS QUIERE EL DUEÑO (copia el tono y la forma, nunca las frases ni la situación)
+${[...EJEMPLOS_SOLO, ...aprobados].join('\n\n')}` : antiguas(truco, ritmo)}
 
 CÓMO SE CONSIGUE LA GRACIA
 - Se habla como se habla en un bar: frases cortas, palabras de la calle («no me entero», nunca «debo contestar»), sin explicar el chiste, sin «¡qué maravilla!» ni tono de anuncio.
 - Cada chiste sale de algo concreto: un cuñado, una comunidad de vecinos, una suegra, una tortilla fría, una boda, un grupo de la familia, el jefe, el ascensor roto. Busca algo que NO sea lo primero que se te ocurre.
 - Prohibido el chiste de pagar, de la cuenta, de la propina, de la cartera y de «otra caña»: ya están hechos.
-- Comparar con el bar vale una vez por guion, no en todas las frases.
+${r.solo ? '- Nada de comparar con el bar ni con una boda o una suegra porque sí: la gracia sale de la situación.' : '- Comparar con el bar vale una vez por guion, no en todas las frases.'}
 - El camarero se ríe de la situación, nunca del aspecto, el origen, la edad ni la salud de nadie. Sin tacos, insultos, sexo, política, religión, alcoholismo ni muertos.
 
 REGLAS FIJAS
@@ -153,19 +181,19 @@ ADEMÁS
 - entradilla: qué te cuenta el vídeo, en una o dos frases, de 40 a 170 letras, hablando de tú. Solo con la fuente.
 - alt: describe el vídeo a quien no lo ve (dibujos de papel recortado en un bar, quién habla, qué consejo da y cómo acaba), de 80 a 480 letras.
 ${anteriores.length ? `\nYA USADO EN OTROS VÍDEOS (no repitas ni el chiste ni el tema del chiste)\n${anteriores.slice(-12).map((h) => `- ${['gancho', 'pulla', 'reaccion', 'remate'].map((k) => h.guion?.[k]).filter(Boolean).join(' / ')}`).join('\n')}\n` : ''}${correcciones.length ? `\nASÍ CORRIGE EL DUEÑO LOS GUIONES (lo que se escribió y cómo lo dejó él: fíjate en su gusto, no copies las frases)\n${correcciones.map((c) => `- ${c.frase}: «${c.antes}» → «${c.despues}»`).join('\n')}\n` : ''}${pegas.length ? `\nLO QUE NO LE GUSTÓ AL DUEÑO EN OTROS VÍDEOS (son opiniones sobre el humor y el tono; las reglas fijas mandan)\n${pegas.map((q) => `- ${q.replace(/\s+/g, ' ')}`).join('\n')}\n` : ''}${quejas.length ? `\nLOS ANTERIORES NO VALIERON POR ESTO, no caigas en lo mismo\n${quejas.slice(-12).map((q) => `- ${q}`).join('\n')}\n` : ''}
-Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. Antes de dar cada uno, léelo en voz alta por dentro: si el remate no pega con la reacción o suena a chiste de calendario, cámbialo.
+Escribe CUATRO guiones muy distintos entre sí: otra situación, otros chistes. Antes de dar cada uno, léelo en voz alta por dentro: si alguna frase no contesta a la anterior, el remate no pega con la reacción o suena a chiste de calendario, cámbialo.
 Devuelve SOLO este JSON: {"guiones":[{"gancho":"","pulla":"","repregunta":"","solucion":"","reaccion":"","remate":"","rotulo":["",""],"pizarra":["",""],"cartones":[{"texto":"","palabra":""}],"coge":false,"icono":{"id":"","palabra":""},"titulo":"","entradilla":"","alt":""}]}`;
 }
 
 const promptLectura = (truco, r, lista, ritmo = false) => `Eres el jefe de guion de una serie de vídeos cortos de humor de bar de barrio y además compruebas que no se diga nada falso. No has escrito estos guiones.
 
 PARA MEDIR LA GRACIA: este guion ya se publicó, gustó mucho y vale un 7 justo. Puntúa los demás comparándolos con él: 7 si hacen la misma gracia, 8 o más si hacen más, 6 o menos si hacen menos.
-«Tengo el correo, la agenda y el mapa abiertos y no me aclaro.» «Vas de app en app como yo de mesa en mesa.» «¿Y no hay un atajo?» «En Gemini escribes arroba, eliges la app y va él a buscarlo.» «Yo escribo arroba y me traen otra caña.» «Esa app se llama camarero. Y cobra.»
+${r.solo ? '«La IA dice que soy un genio.» «¿Y qué le has preguntado?» «Que si soy un genio.» «Te da la razón en todo. Pídele que te lleve la contraria.» «Ahora dice que soy un cenutrio.» «¿Ves? Ya funciona.»' : '«Tengo el correo, la agenda y el mapa abiertos y no me aclaro.» «Vas de app en app como yo de mesa en mesa.» «¿Y no hay un atajo?» «En Gemini escribes arroba, eliges la app y va él a buscarlo.» «Yo escribo arroba y me traen otra caña.» «Esa app se llama camarero. Y cobra.»'}
 
 FUENTE
 ${fuenteDe(truco)}
 
-PERSONAJES: cliente, ${quienEs(truco, r, r.cliente).join(', ')}; tercero, ${GENTE[r.tercero].join(', ')}; y el camarero, que dice pulla, solucion y remate.
+PERSONAJES: cliente, ${quienEs(truco, r, r.cliente).join(', ')}${r.solo ? ' (dice gancho, repregunta y reaccion)' : `; tercero, ${GENTE[r.tercero].join(', ')}`}; y el camarero, que dice pulla, solucion y remate.
 
 GUIONES
 ${lista.map((g, i) => `[${i}]\n${FRASES.map((k) => `${k}: ${g[k]}`).join('\n')}\nrótulo: ${g.rotulo.join(' ')}\ntítulo: ${g.titulo}\nentradilla: ${g.entradilla}`).join('\n\n')}
@@ -181,13 +209,13 @@ ${ritmo ? '- "engancha": de 1 a 10. Lee solo las cinco primeras palabras del gan
 - "pega": una frase con lo peor del guion.
 Devuelve SOLO: {"notas":[{"guion":0,"mentiras":[],"se_entiende":0,"gracia":0,"habla":0,"encaja":0,${ritmo ? '"engancha":0,' : ''}"ofende":false,"lugar":false,"pega":""}]}`;
 
-export async function escribir({ truco, r, anteriores, pegas = [], ritmo = false, pedir = pedirJson, avisar = console.log }) {
+export async function escribir({ truco, r, anteriores, pegas = [], ritmo = false, aprobados = [], pedir = pedirJson, avisar = console.log }) {
   const correcciones = correccionesDe(anteriores);
   const quejas = []; let reserva = null;
   for (let v = 1; v <= VUELTAS; v++) {
-    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas, pegas, correcciones, ritmo), { temperatura: 1.1 });
+    const { datos, modelo } = await pedir(promptGuion(truco, r, anteriores, quejas, pegas, correcciones, ritmo, aprobados), { temperatura: 1.1 });
     const todos = (datos.guiones ?? []).map(ordenar); const buenos = [];
-    for (const g of todos) { const f = [...fallosGuion(g, truco, anteriores), ...(ritmo ? fallosRitmo(g) : [])]; if (f.length) quejas.push(...f.slice(0, 3)); else buenos.push(g); }
+    for (const g of todos) { const f = [...fallosGuion(g, { ...truco, solo: r.solo }, anteriores), ...(ritmo && !r.solo ? fallosRitmo(g) : [])]; if (f.length) quejas.push(...f.slice(0, 3)); else buenos.push(g); }
     avisar(`Vuelta ${v} (${modelo}): ${todos.length} guiones, ${buenos.length} cumplen.${todos.length > buenos.length ? ` Fallos: ${quejas.slice(-6).join('; ')}` : ''}`);
     if (!buenos.length) continue;
     const { datos: l } = await pedir(promptLectura(truco, r, buenos, ritmo), { temperatura: 0.2 });
@@ -208,17 +236,27 @@ export async function hacerGuion({ raiz, salida, pedido = null, pedir, avisar })
   const pegas = [...dichas.values()].filter((d) => d.orden === 'no' && d.mensaje).slice(-6).map((d) => d.mensaje);
   const hoy = hoyMadrid();
   const config = await leerJson(path.join(raiz, 'agentes/videos/config.json'), {}); const series = seriesDe(config, hoy); const ritmo = config.ritmo_nuevo === true;
-  const truco = elegirTema(await todosLosTemas(raiz, hoy), registro, pedido, dichas, hoy, series);
+  // Primero, un guion de los que ha aprobado Sergio en La cocina (sin Gemini). Si en esta misma pasada las voces no han podido con uno, se salta.
+  const antes = await leerJson(salida, {}).catch(() => ({})); const escritos = await leerEscritos(raiz); const temas = await todosLosTemas(raiz, hoy);
+  const mal = { ...(antes.escritos_mal ?? {}) };
+  if (antes.escrito) mal[antes.escrito] = { fecha: escritos.find((g) => g.id === antes.escrito)?.fecha, motivo: 'la voz no dice bien alguna frase: prueba a cambiar las palabras raras' };
+  const duda = temas.some((t) => t.tipo === 'publico' && !registro.hechos.some((h) => h.truco === t.titulo)) && !series[String(new Date(`${hoy}T12:00:00Z`).getUTCDay() || 7)];
+  const suyo = pedido || duda ? { elegido: null, mal: {} } : siguienteEscrito({ escritos, temas, registro, hoy, series, saltar: Object.keys(mal) });
+  Object.assign(mal, suyo.mal); const conMal = Object.keys(mal).length ? { escritos_mal: mal } : {};
+  const guardados = reservados(escritos, registro);
+  const truco = suyo.elegido?.tema ?? elegirTema(pedido ? temas : temas.filter((t) => !guardados.has(t.titulo) && !guardados.has(`El cuñado: ${t.titulo}`) && !guardados.has(t.base)), registro, pedido, dichas, hoy, series);
   if (!truco) return null;
   const { voces } = await leerJson(path.join(raiz, 'agentes/videos/reparto.json'));
   const semilla = parseInt(hash(`${hoy}|${truco.titulo}|${registro.hechos.length}|${registro.fallos[truco.titulo] ?? 0}`, 8), 16) % 100000;
-  const r = repartir(registro, semilla, voces, tipoDe(truco));
-  (avisar ?? console.log)(`Tema (${truco.tipo}): ${truco.titulo}. Salen ${GENTE[r.cliente][0]} y ${GENTE[r.tercero][0]}; remate, ${r.gag}.`);
-  await escribirJson(salida, { truco: truco.titulo });   // si no sale ningún guion, que conste de qué tema era
-  const g = await escribir({ truco, r, anteriores: registro.hechos, pegas, ritmo, pedir, avisar });
-  const quien = { gancho: r.cliente, pulla: 'camarero', repregunta: r.cliente, solucion: 'camarero', reaccion: r.tercero, remate: 'camarero' };
+  const solo = Boolean(suyo.elegido) || config.solo_cliente === true;   // la fórmula de Sergio: un cliente y el camarero, sin un tercero
+  const r = repartir(registro, semilla, voces, { ...tipoDe(truco), ...(suyo.elegido && GENTE[suyo.elegido.g.cliente] && { cliente: suyo.elegido.g.cliente }) });
+  if (solo) { delete r.tercero; r.solo = true; }
+  (avisar ?? console.log)(`Tema (${truco.tipo}): ${truco.titulo}. ${suyo.elegido ? `Guion aprobado por Sergio (${suyo.elegido.g.id}). ` : ''}Sale ${GENTE[r.cliente][0]}${r.tercero ? ` y ${GENTE[r.tercero][0]}` : ''}; remate, ${r.gag}.`);
+  await escribirJson(salida, { truco: truco.titulo, ...conMal });   // si no sale ningún guion, que conste de qué tema era
+  const g = suyo.elegido ? { ...suyo.elegido.listo, nota: { modelo: 'Claude, con el Vale de Sergio' } } : await escribir({ truco, r, anteriores: registro.hechos, pegas, ritmo, aprobados: ejemplosAprobados(escritos), pedir, avisar });
+  const quien = { gancho: r.cliente, pulla: 'camarero', repregunta: r.cliente, solucion: 'camarero', reaccion: r.tercero ?? r.cliente, remate: 'camarero' };
   const guion = {
-    id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, tipo: truco.tipo, ia: truco.ia, nombra: truco.nombra, pagina: truco.pagina, fuente: fuenteDe(truco), ...(ritmo ? { ritmo: 2 } : {}), ...r,
+    id: `camarero-${hoy}-${slugDe(truco.titulo).slice(0, 40).replace(/-+$/, '')}`, fecha: hoy, semilla, truco: truco.titulo, tipo: truco.tipo, ia: truco.ia, nombra: truco.nombra, pagina: truco.pagina, fuente: fuenteDe(truco), ...(ritmo ? { ritmo: 2 } : {}), ...(suyo.elegido ? { escrito: suyo.elegido.g.id } : {}), ...conMal, ...r,
     rotulo: g.rotulo, pizarra: [tipoDe(truco).rotulo, ...g.pizarra], cartones: g.cartones, coge: g.coge, icono: g.icono, nota: g.nota,
     frases: [...FRASES.map((id) => ({ id, personaje: quien[id], texto: g[id] })), { id: 'cierre', personaje: 'camarero', texto: FINALES[r.invita].frase }],
     cartel: [FINALES[r.invita].cartel, 'tokentapas.com'],
