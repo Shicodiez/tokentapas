@@ -1,328 +1,169 @@
 {
-  "fecha": "2026-12-24T10:04",
-  "fecha_dia": "2026-12-24",
-  "estado": "ok",
-  "resumen": "484 textos revisados y dados por buenos, 34 correcciones; quedan 0 sin sello.",
-  "segundos": 99,
+  "fecha": "2026-12-25T06:31",
+  "fecha_dia": "2026-12-25",
+  "estado": "ojo",
+  "resumen": "142 textos revisados y dados por buenos, 3 correcciones; quedan 1 sin sello.",
+  "segundos": 68,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3849,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "The answer not working for you? Tell it what’s wrong and ask for another version, without starting over.",
-          "ahora": "If the answer isn’t working for you, tell it what’s wrong and ask for another version, without starting over.",
-          "motivo": "falta el verbo; suena a traducción literal"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "pt": {
-      "nombre": "Português",
-      "en_uso": 3849,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Tira dúvidas, escreve um e-mail para você ou dá a volta num texto que não te convenceu.",
-          "ahora": "Tira dúvidas, te escreve um e-mail ou dá a volta num texto que não te convenceu.",
-          "motivo": "«escreve um e-mail para você» cambia el sentido: el original dice que te redacta un correo a ti"
-        },
-        {
-          "antes": "Escreve um e-mail para pedir orçamento a um encanador. Tom próximo e sem palavras técnicas. Antes, me pergunta o que faltar.",
-          "ahora": "Escreve um e-mail para pedir orçamento a um encanador. Tom próximo e sem palavras técnicas. Antes, me pergunte o que faltar.",
-          "motivo": "«me pergunta» es español; en portugués es «me pergunte»"
-        },
-        {
-          "antes": "Para o chat, não: é usado pelo navegador. O programa que ele oferece é o DeepSeek Harness, para Mac com chip da Apple e para Windows, e é outra coisa: um assistente que trabalha com seus arquivos.",
-          "ahora": "Para o chat, não: você usa pelo navegador. O programa que ele oferece é o DeepSeek Harness, para Mac com chip da Apple e para Windows, e é outra coisa: um assistente que trabalha com seus arquivos.",
-          "motivo": "«é usado pelo navegador» suena a traducción literal; falta el sujeto del chat"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 3,
-      "quedan": 0
-    },
-    "fr": {
-      "nombre": "Français",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Qu’est-ce que DeepSeek et que peux-tu faire avec ?",
-          "ahora": "Qu’est-ce que DeepSeek et que peux-tu faire avec lui ?",
-          "motivo": "«avec ?» suena incompleto; falta el pronombre"
-        },
-        {
-          "antes": "Il répond à tes questions, te rédige un mail ou te retourne un texte qui ne te convainc pas.",
-          "ahora": "Il répond à tes questions, te rédige un mail ou reformule un texte qui ne te convainc pas.",
-          "motivo": "«te retourne un texte» no es natural; el original dice «le da la vuelta»"
-        },
-        {
-          "antes": "Va sur chat.deepseek.com ou télécharge l’appli depuis la page de téléchargements de deepseek.com. Dans la boutique du mobile, vérifie que le développeur est DeepSeek : il y a des imitations.",
-          "ahora": "Va sur chat.deepseek.com ou télécharge l’appli depuis la page de téléchargements de deepseek.com. Dans la boutique d’applications, vérifie que le développeur est DeepSeek : il y a des imitations.",
-          "motivo": "«la boutique du mobile» no es natural en francés"
-        },
-        {
-          "antes": "Avant de lui confier quoi que ce soit, ouvre les réglages et décide si tu laisses activé « Improve the model for everyone ». C’est ce qui permet d’entraîner avec tes chats.",
-          "ahora": "Avant de lui confier quoi que ce soit, ouvre les réglages et décide si tu laisses activé « Improve the model for everyone ». C’est ce qui permet d’entraîner le modèle avec tes chats.",
-          "motivo": "«entraîner avec tes chats» es ambiguo; falta el objeto"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 8,
-      "quedan": 0
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "<1>Deine Chats können zum Trainieren seiner Modelle dienen</1>, nachdem man entfernt hat, was dich identifiziert. Das ist eingeschaltet und wird in den Einstellungen ausgeschaltet.",
-          "ahora": "<1>Deine Chats können zum Trainieren ihrer Modelle dienen</1>, nachdem man entfernt hat, was dich identifiziert. Das ist eingeschaltet und wird in den Einstellungen ausgeschaltet.",
-          "motivo": "«seiner Modelle» sin referente claro; el original dice «sus modelos» (de la empresa)"
-        },
-        {
-          "antes": "Das dritte sind <1>seine Modelle</1>, so nennt man den Motor einer KI. DeepSeek veröffentlicht sie offen, deshalb nutzen auch andere Webseiten und Programme sie. Darum siehst du den Namen an Orten, die nicht ihnen gehöre",
-          "ahora": "Das dritte sind <1>seine Modelle</1>, so nennt man den Motor einer KI. DeepSeek veröffentlicht sie offen, deshalb nutzen auch andere Webseiten und Programme sie. Darum siehst du seinen Namen an Orten, die nicht ihm gehör",
-          "motivo": "«ihnen» se refiere a las webs y programas, no a DeepSeek; el original dice «su nombre» (de DeepSeek)"
-        },
-        {
-          "antes": "Er beantwortet Fragen, schreibt dir eine E-Mail oder dreht einen Text um, der dir nicht gefällt.",
-          "ahora": "Er beantwortet Fragen, schreibt dir eine E-Mail oder formuliert einen Text um, der dir nicht gefällt.",
-          "motivo": "«dreht einen Text um» no es idiomático; el original es reescribir un texto"
-        },
-        {
-          "antes": "Passt die Antwort nicht? Sag ihm, was fehlt, und bitte um eine andere Version, ohne neu anzufangen.",
-          "ahora": "Passt die Antwort nicht? Sag ihm, was nicht stimmt, und bitte um eine andere Version, ohne neu anzufangen.",
-          "motivo": "«was fehlt» cambia el sentido: el original dice qué falla"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "<1>Le tue chat possono servire per addestrare i suoi modelli</1>, dopo aver tolto quello che ti identifica. È attivo di default e si spegne nelle impostazioni.",
-          "ahora": "<1>Le tue chat possono servire per addestrare i loro modelli</1>, dopo aver tolto quello che ti identifica. È attivo di default e si spegne nelle impostazioni.",
-          "motivo": "«addestrare i suoi modelli» ambiguo; el original dice «sus modelos» (de ellos)"
-        },
-        {
-          "antes": "Con il nome DeepSeek ti imbatterai in tre cose diverse, e conviene non confonderle. La prima è <1>la chat</1>: un sito e un'app per il telefono dove chiedi e ti risponde. È quella che cerca quasi tutti, ed è da lì che de",
-          "ahora": "Con il nome DeepSeek ti imbatterai in tre cose diverse, e conviene non confonderle. La prima è <1>la chat</1>: un sito e un'app per il telefono dove chiedi e ti risponde. È quella che cercano quasi tutti, ed è da lì che ",
-          "motivo": "«quasi tutti» es plural; el verbo debe concordar"
-        },
-        {
-          "antes": "La terza sono <1>i suoi modelli</1>, che è come si chiama il motore di un'IA. DeepSeek li pubblica in aperto, così anche altri siti e programmi li usano. Per questo vedrai il suo nome in posti che non sono suoi.",
-          "ahora": "La terza sono <1>i suoi modelli</1>, che è come si chiama il motore di un'IA. DeepSeek li pubblica in open source, così anche altri siti e programmi li usano. Per questo vedrai il suo nome in posti che non sono suoi.",
-          "motivo": "«in aperto» no se dice; se dice «in open source» o «pubblicamente»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 7,
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Tuliskan email untuk meminta penawaran harga dari tukang ledeng. Nada akrab dan tanpa istilah teknis. Sebelumnya, tanyakan apa yang kurang kamu ketahui.",
-          "ahora": "Tuliskan email untuk meminta penawaran harga dari tukang ledeng. Gunakan gaya akrab dan tanpa istilah teknis. Sebelumnya, tanyakan apa yang kurang kamu ketahui.",
-          "motivo": "«Nada akrab» no es natural; «nada» en indonesio es tono musical"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 4,
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "DeepSeek, aynı adı taşıyan şirketin bir yapay zekâ asistanı. Web sitesine ya da uygulamasına yazıyorsun; sorularını çözüyor, metin yazıyor, kod yazıyor, internette arıyor veya bir belgeyi anlamana yardım ediyor. Yapmadık",
-          "ahora": "DeepSeek, aynı adı taşıyan şirketin bir yapay zekâ asistanı. Web sitesine ya da uygulamasına yazıyorsun; sorularını çözüyor, metin yazıyor, kod yazıyor, internette arıyor veya bir belgeyi anlamana yardım ediyor. Yapmadığ",
-          "motivo": "«Yapmadıkları» no concuerda con el singular del original"
-        },
-        {
-          "antes": "Bir tesisatçıdan fiyat teklifi istemek için bana bir e-posta yaz. Samimi bir ton, teknik kelime yok. Önce eksik olanı bana sor.",
-          "ahora": "Bir tesisatçıdan fiyat teklifi istemek için bana bir e-posta yaz. Samimi bir ton, teknik kelime yok. Önce eksik kalanları bana sor.",
-          "motivo": "«eksik olanı» suena raro; el original dice «lo que te falte»"
-        },
-        {
-          "antes": "Benden ne saklıyor?",
-          "ahora": "Benden ne kaydediyor?",
-          "motivo": "«saklıyor» no es «guarda»; suena a esconder"
-        },
-        {
-          "antes": "DeepSeek Harness ile, bilgisayar programıyla: arka planda çalışmak ve senin dosyalarını düzenlemek",
-          "ahora": "DeepSeek Harness ile, onun bilgisayar programıyla: arka planda çalışmak ve senin dosyalarını düzenlemek",
-          "motivo": "«bilgisayar programıyla» suena a traducción literal; falta «su»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 10,
-      "ejemplos": [
-        {
-          "antes": "<1>Je chats kunnen gebruikt worden om hun modellen te trainen</1>, nadat ze eruit halen wat jou identificeert. Het staat aan en zet je uit in de instellingen.",
-          "ahora": "<1>Je chats kunnen gebruikt worden om hun modellen te trainen</1>, nadat ze eruit gehaald hebben wat jou identificeert. Het staat aan en je zet het uit in de instellingen.",
-          "motivo": "«nadat ze eruit halen» es literal e incorrecto; además «zet je uit» no concuerda con «het staat aan»."
-        },
-        {
-          "antes": "DeepSeek is een AI-assistent met een website en een app. We vertellen je waarvoor hij dient, hoe je begint, wat hij niet doet (afbeeldingen, projecten, geheugen) en hoe je zuinig bent op je gegevens.",
-          "ahora": "DeepSeek is een AI-assistent met een website en een app. We vertellen je waarvoor hij dient, hoe je begint, wat hij niet doet (afbeeldingen, projecten, geheugen) en hoe je goed voor je gegevens zorgt.",
-          "motivo": "«zuinig zijn op» no es natural aquí; el original dice cuidar los datos"
-        },
-        {
-          "antes": "DeepSeek is een AI-assistent van het bedrijf met dezelfde naam. Je typt iets in de website of de app en hij helpt je met vragen, teksten schrijven, programmeren, zoeken op internet of een document begrijpen. Wat hij niet",
-          "ahora": "DeepSeek is een AI-assistent van het bedrijf met dezelfde naam. Je schrijft hem op zijn website of in zijn app en hij helpt je met vragen, teksten schrijven, programmeren, zoeken op internet of een document begrijpen. Wa",
-          "motivo": "«Je typt iets in de website» suena raro; el original dice «le escribes en su web»"
-        },
-        {
-          "antes": "Het derde zijn <1>zijn modellen</1>, dat is hoe de motor van een AI heet. DeepSeek publiceert ze open, dus andere websites en programma’s gebruiken ze ook. Daarom zie je de naam op plekken die niet van hen zijn.",
-          "ahora": "Het derde zijn <1>zijn modellen</1>, zo heet de motor van een AI. DeepSeek publiceert ze open, dus andere websites en programma’s gebruiken ze ook. Daarom zie je de naam op plekken die niet van DeepSeek zijn.",
-          "motivo": "«dat is hoe de motor van een AI heet» es literal; además «van hen» no concuerda con DeepSeek"
-        },
-        {
-          "antes": "Hij lost vragen op, schrijft een e-mail voor je of draait een tekst om die je niet bevalt.",
-          "ahora": "Hij lost vragen op, schrijft een e-mail voor je of herschrijft een tekst die je niet bevalt.",
-          "motivo": "«draait een tekst om» no es natural; el original dice darle la vuelta a un texto"
-        },
-        {
-          "antes": "Hij kan op internet kijken voordat hij antwoordt en een link lezen die je plakt. Open de pagina’s die hij noemt en check ze.",
-          "ahora": "Hij kan op internet kijken voordat hij antwoordt en een link lezen die je plakt. Open de pagina’s die hij noemt en controleer ze.",
-          "motivo": "«check ze» es anglicismo innecesario"
-        },
-        {
-          "antes": "Ga naar chat.deepseek.com of download de app via de downloadpagina van deepseek.com. Kijk in de appstore of de ontwikkelaar DeepSeek is: er zijn namaakversies.",
-          "ahora": "Ga naar chat.deepseek.com of download de app via de downloadpagina van deepseek.com. Kijk in de appwinkel of de ontwikkelaar DeepSeek is: er zijn namaakversies.",
-          "motivo": "«appstore» y «download» son anglicismos; el original dice tienda del móvil y bajar la app"
-        },
-        {
-          "antes": "Als je met een document gaat werken, upload het dan in diezelfde chat. In de volgende moet je het opnieuw uploaden.",
-          "ahora": "Als je met een document gaat werken, laad het dan op in diezelfde chat. In de volgende moet je het opnieuw uploaden.",
-          "motivo": "«upload het» es inglés; en neerlandés se dice «upload het» solo como verbo, mejor «laad het op»"
-        },
-        {
-          "antes": "Schrijf een e-mail om een offerte te vragen aan een loodgieter. Informele toon en zonder vakjargon. Vraag me eerst wat je nog mist.",
-          "ahora": "Schrijf voor mij een e-mail om een offerte te vragen aan een loodgieter. Informele toon en zonder vakjargon. Vraag me eerst wat je nog mist.",
-          "motivo": "«Schrijf een e-mail» omite el sujeto «Escríbeme»; falta «voor mij»"
-        },
-        {
-          "antes": "<1>Maakt geen afbeeldingen of video’s.</1> Hun officiële info zegt daar niets over. Kijk daarvoor bij <2>welke AI je gebruikt om afbeeldingen te maken</2>.",
-          "ahora": "<1>Maakt geen afbeeldingen of video’s.</1> Zijn officiële informatie zegt daar niets over. Kijk daarvoor bij <2>welke AI je gebruikt om afbeeldingen te maken</2>.",
-          "motivo": "«Hun officiële info» no concuerda; el original dice «Su información oficial» (de DeepSeek)"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
-    "pl": {
-      "nombre": "Polski",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Czat nie. Możesz za to pobrać jeden z jego otwartych modeli za pomocą programu takiego jak Ollama. Są różne rozmiary, ale najnowsze są tam tylko do używania przez internet. To dla ludzi z trochę doświadczenia.",
-          "ahora": "Czat nie. Możesz za to pobrać jeden z jego otwartych modeli za pomocą programu takiego jak Ollama. Są różne rozmiary, ale najnowsze są dostępne tylko przez internet. To dla ludzi z trochę doświadczenia.",
-          "motivo": "«najnowsze są tam tylko do używania» suena literal y confuso"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 6,
-      "quedan": 0
-    },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Al treilea sunt <1>modelele sale</1>, așa se numește motorul unui AI. DeepSeek le publică în mod deschis, așa că și alte site-uri și programe le folosesc. De asta o să-i vezi numele pe site-uri care nu sunt ale lui.",
-          "ahora": "Al treilea sunt <1>modelele sale</1>, așa se numește motorul unei AI. DeepSeek le publică în mod deschis, așa că și alte site-uri și programe le folosesc. De asta o să-i vezi numele pe site-uri care nu sunt ale lui.",
-          "motivo": "«unui AI» debe ser femenino: «unei AI»"
-        },
-        {
-          "antes": "Îți lămurește nelămuriri, îți redactează un e-mail sau îți întoarce pe dos un text care nu te convinge.",
-          "ahora": "Îți lămurește dubiile, îți redactează un e-mail sau îți reformulează un text care nu te convinge.",
-          "motivo": "«îți întoarce pe dos» suena literal; «nelămuriri» repetido"
-        },
-        {
-          "antes": "Ți-am urcat un PDF. Rezumă-mi-l în cinci puncte și spune-mi ce trei întrebări i-ai pune celui care l-a scris.",
-          "ahora": "Ți-am încărcat un PDF. Rezumă-l în cinci puncte și spune-mi ce trei întrebări i-ai pune celui care l-a scris.",
-          "motivo": "«Rezumă-mi-l» incorrecto; debe ser «Rezumă-mi-l» → «Rezumă-l»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 11,
-      "quedan": 0
-    },
-    "sv": {
-      "nombre": "Svenska",
-      "en_uso": 3886,
-      "por_revisar": 44,
-      "sellados": 44,
+      "en_uso": 3858,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
+      "quedan": 0
+    },
+    "pt": {
+      "nombre": "Português",
+      "en_uso": 3858,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "fr": {
+      "nombre": "Français",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 12,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Sana fikir:</1> Yapay zekâna Patchbay haritasını nasıl okuyacağını ve bir ajan takıldığında hangi sinyallere bakman gerektiğini sor.",
+          "ahora": "<1>Sana bir fikir:</1> Yapay zekândan Patchbay haritasını nasıl okuyacağını ve bir ajan takıldığında hangi sinyallere bakman gerektiğini açıklamasını iste.",
+          "motivo": "«sor» yerine «rica et» daha doğal; «sana fikir» literal"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [
+        {
+          "es": "Quiero escribir una carta de presentación para solicitar un trabajo. Redacta una carta de presentación que describa mis ",
+          "tr": "Bir iş başvurusu için ön yazı yazmak istiyorum. Teknik becerilerimi anlatan bir ön yazı yaz. İki yıldır web teknolojiler"
+        }
+      ],
+      "rechazadas": 4,
+      "quedan": 1
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Ik wil een sollicitatiebrief schrijven om op een baan te solliciteren. Schrijf een sollicitatiebrief waarin je mijn technische vaardigheden beschrijft. Ik werk al twee jaar met webtechnologie. Ik heb {n1} maanden als fro",
+          "ahora": "Ik wil een sollicitatiebrief schrijven om op een baan te solliciteren. Schrijf een sollicitatiebrief waarin je mijn technische vaardigheden beschrijft. Ik werk al twee jaar met webtechnologie. Ik heb {n1} maanden als fro",
+          "motivo": "«sollicitatiebrief voor een sollicitatie» es redundante; el original dice «para una solicitud de empleo»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "sv": {
+      "nombre": "Svenska",
+      "en_uso": 3895,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Original: ”Cover Letter”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
+          "ahora": "Original: ”Cover Letter”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
+          "motivo": "«public domain» en inglés"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 60,
-    "entrada": 83076,
-    "salida": 8119
+    "llamadas": 35,
+    "entrada": 37795,
+    "salida": 3546
   },
-  "gasto_dolares": 0.035,
+  "gasto_dolares": 0.008,
   "avisos": []
 }
