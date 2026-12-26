@@ -1,13 +1,13 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-25T06:40:46.674Z",
-  "fecha_dia": "2026-12-25",
+  "fecha": "2026-12-26T06:41:51.690Z",
+  "fecha_dia": "2026-12-26",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 4,
+    "candidatos": 3,
     "propuestas": 0,
-    "descartes": 20,
+    "descartes": 21,
     "fuentes": [
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
@@ -26,16 +26,6 @@
       "tipo": "alta",
       "ok": false,
       "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
-    },
-    {
-      "nombre": "Interactive map of who's",
-      "titulo": "Show HN: Interactive map of who's funding whom in AI boom. Rabbit hole goes deep",
-      "url": "https://valuationvertigo.com",
-      "pagina_url": "https://valuationvertigo.com",
-      "tema": null,
-      "tipo": "alta",
-      "ok": false,
-      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
     }
   ],
   "altas": [],
@@ -43,6 +33,21 @@
   "cambios": [],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "Zr",
+      "url": "https://github.com/ryanseys/zr",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Swift Native",
+      "url": "https://github.com/cl3m/swift-native",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Open-source Pixel Art games",
+      "url": "https://pixelart.studio/",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "Elaris",
       "url": "https://www.elarisbrowser.com/",
@@ -71,16 +76,6 @@
     {
       "nombre": "Recovering your data from",
       "url": "https://github.com/scottvr/vizbin",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "WiseTom, a personal tutor",
-      "url": "https://wisetom.com/practice/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Dotplane, SQL editor with",
-      "url": "https://dotplane.ai/app",
       "motivo": "el título no habla de IA"
     },
     {
@@ -139,18 +134,8 @@
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
     },
     {
-      "nombre": "OpenAI and Target team",
-      "url": "https://openai.com/index/target-partnership",
-      "motivo": "es una noticia del blog de una compañía, no una herramienta"
-    },
-    {
       "nombre": "Tracking HN sentiment on",
       "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-      "motivo": "sin Wikidata: revisión a mano de Claude"
-    },
-    {
-      "nombre": "Interactive map of who's",
-      "url": "https://valuationvertigo.com",
       "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
@@ -164,5 +149,5 @@
   },
   "resumen": "Ha dejado 6 propuestas para Claude. 1 aviso.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 1
 }
