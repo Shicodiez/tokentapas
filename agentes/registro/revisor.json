@@ -1,14 +1,14 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-26T05:17:13.209Z",
+  "fecha": "2026-12-26T11:58:16.178Z",
   "fecha_dia": "2026-12-26",
   "modo": "programado (tras el Redactor)",
   "revisados": [],
   "aprobados": 0,
   "rechazados": 0,
-  "guias_revisadas": 0,
-  "guias_aprobadas": 0,
+  "guias_revisadas": 18,
+  "guias_aprobadas": 18,
   "guias_rechazadas": 0,
   "tematicas": {
     "estado": "sin-propuesta",
@@ -19,43 +19,22 @@
     "dias_altas_rechazadas": 0
   },
   "trucos_gente": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "licencia": true,
-      "original_en_csv": true,
-      "sin_descarte": true,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": true
-    }
+    "comprobacion": null
   },
   "montajes": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "hilo": true,
-      "mismo_titulo": true,
-      "repo": "ok",
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": false
-    }
+    "comprobacion": null
   },
   "complementos": {
-    "estado": "aprobado",
-    "saltado": false,
+    "estado": "sin-propuesta",
+    "saltado": true,
     "motivos": [],
-    "comprobacion": {
-      "repo": true,
-      "licencia": true,
-      "sin_clave": true,
-      "sin_repetir": true,
-      "segunda_opinion": "acepta",
-      "aporta": false
-    }
+    "comprobacion": null
   },
   "instrucciones": 0,
   "segunda_opinion": {
@@ -63,7 +42,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+  "resumen": "No había borradores nuevos. Guías: 18 aprobadas y 0 rechazadas.",
   "estado": "ok",
-  "duracion_seg": 9
+  "duracion_seg": 0
 }
