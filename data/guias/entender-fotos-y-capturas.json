@@ -2,55 +2,62 @@
   "tarea": "entender-fotos-y-capturas",
   "titulo": "¿Qué IA uso para entender fotos y capturas?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-22",
-  "generado": "2026-12-23",
-  "firma": "11ea2be28732138e",
+  "actualizado": "2026-12-26",
+  "generado": "2026-12-26",
+  "firma": "e1e2ccae2dc40944",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para entender fotos y capturas, lo que mejor funciona ahora es Claude con Claude Fable 5 (High), en el puesto 1. Le siguen Gemini con Gemini 3.8 Flash (High), en el puesto 5 y Qwen con Qwen3.8-Max, en el puesto 15. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para entender fotos y capturas, lo que mejor funciona ahora es ChatGPT con GPT-6.3 Astra (Max), en el puesto 1. Le siguen Claude con Claude Fable 5 (High), en el puesto 2 y Gemini con Gemini 3.8 Flash (High), en el puesto 6. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1379.82,
+      "categoria": "vision:overall"
+    },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Fable 5 (High)",
-      "posicion": 1,
-      "nota": 1325.74,
+      "posicion": 2,
+      "nota": 1325.7,
       "categoria": "vision:overall"
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini 3.8 Flash (High)",
-      "posicion": 5,
-      "nota": 1317.27,
+      "posicion": 6,
+      "nota": 1317.93,
       "categoria": "vision:overall"
     },
     {
       "slug": "qwen",
       "nombre": "Qwen",
       "modelo": "Qwen3.8-Max",
-      "posicion": 15,
-      "nota": 1305.99,
+      "posicion": 17,
+      "nota": 1306.24,
       "categoria": "vision:overall"
     },
     {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.4 (High)",
-      "posicion": 19,
-      "nota": 1301.37,
-      "categoria": "vision:overall"
-    },
-    {
-      "slug": "grok",
-      "nombre": "Grok",
-      "modelo": "Grok 4.5",
-      "posicion": 30,
-      "nota": 1287.93,
+      "slug": "deepseek",
+      "nombre": "DeepSeek",
+      "modelo": "DeepSeek-V4.1-Flash-20261214 (Max)",
+      "posicion": 23,
+      "nota": 1300.71,
       "categoria": "vision:overall"
     }
   ],
   "que_sabe_hacer": {
+    "chatgpt": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Razona paso a paso",
+      "Usa herramientas"
+    ],
     "claude": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
@@ -72,19 +79,10 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "chatgpt": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Razona paso a paso",
-      "Usa herramientas"
-    ],
-    "grok": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
+    "deepseek": [
       "Razona paso a paso",
       "Usa herramientas",
-      "Memoria de 500 mil tokens"
+      "Memoria de 1,05 millones de tokens"
     ]
   },
   "fuentes": [
@@ -92,7 +90,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-22",
+      "fecha_datos": "2026-12-24",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
