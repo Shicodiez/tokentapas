@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-26T00:29",
+  "fecha": "2026-12-26T06:32",
   "fecha_dia": "2026-12-26",
   "estado": "ok",
-  "resumen": "2 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 25,
+  "resumen": "99 textos revisados y dados por buenos, 8 correcciones; quedan 0 sin sello.",
+  "segundos": 57,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3859,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3863,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,53 +18,72 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3859,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3863,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Je veux que tu joues le rôle d’assistant de prise de notes pour un cours. Ta tâche est de me donner une liste détaillée de notes qui inclut des exemples du cours et qui se concentre sur ce que tu penses finir par tomber ",
+          "ahora": "Je veux que tu joues le rôle d’assistant de prise de notes pour un cours. Ta tâche est de me donner une liste détaillée de notes qui inclut des exemples du cours et qui se concentre sur ce que tu penses qui finira par to",
+          "motivo": "«finir par tomber» no concuerda con «ce que»; suena literal"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Ich möchte, dass du dich wie ein Notizassistent für eine Unterrichtsstunde verhältst. Deine Aufgabe ist es, mir eine ausführliche Liste mit Notizen zu geben, die Beispiele aus der Stunde enthält und sich auf das konzentr",
+          "ahora": "Ich möchte, dass du dich wie ein Notizassistent für eine Unterrichtsstunde verhältst. Deine Aufgabe ist es, mir eine ausführliche Liste mit Notizen zu geben, die Beispiele aus der Stunde enthält und sich auf das konzentr",
+          "motivo": "«meiner Meinung nach» cambia el sujeto: el original dice «lo que crees» (tú), no lo que opina el usuario"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Come si usa:</1> incolla il prompt e, subito sotto, la trascrizione o i tuoi appunti della lezione. Se vuoi, aggiungi l'argomento o la materia per farlo affinare di più.",
+          "ahora": "<1>Come si usa:</1> incolla il prompt e, subito sotto, la trascrizione o i tuoi appunti della lezione. Se vuoi, aggiungi l'argomento o la materia per affinare meglio.",
+          "motivo": "«per farlo affinare» suena literal; mejor «per affinare meglio»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3896,
-      "por_revisar": 1,
-      "sellados": 1,
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -73,20 +92,27 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3896,
-      "por_revisar": 1,
-      "sellados": 1,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Kime göre:</1> Projelerine yapay zekâ katmak isteyen Java geliştiricilerine.",
+          "ahora": "<1>Kimler için:</1> Projelerine yapay zekâ katmak isteyen Java geliştiricileri.",
+          "motivo": "«Kime göre» = «según quién»; debe ser «Kimler için»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -95,9 +121,9 @@
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -106,32 +132,55 @@
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Servește la transformarea transcrierii sau a notițelor de la o lecție în liste clare: ce poate să apară la examen, datele cu numere și exemplele.",
+          "ahora": "Servește să transforme transcrierea sau notițele de la o lecție în liste clare: ce poate să apară la examen, datele cu numere și exemplele.",
+          "motivo": "«Servește la transformarea» suena a traducción literal; mejor «Servește să transforme»"
+        },
+        {
+          "antes": "Vreau să acționezi ca asistent de notițe pentru o lecție. Sarcina ta este să-mi dai o listă detaliată de notițe care să includă exemple din lecție și să se concentreze pe ce crezi că va ajunge în întrebările de la examen",
+          "ahora": "Vreau să acționezi ca asistent de notițe pentru o lecție. Sarcina ta este să-mi dai o listă detaliată de notițe care să includă exemple din lecție și să se concentreze pe ce crezi că va apărea la întrebările de la examen",
+          "motivo": "«va ajunge în întrebările» es literal; mejor «va apărea la întrebările»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3896,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 3900,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Används för att göra om en inspelning eller anteckningar från en lektion till tydliga listor: det som kan komma på provet, siffror och exempel.",
+          "ahora": "Används för att göra om en transkribering eller anteckningar från en lektion till tydliga listor: det som kan komma på provet, siffror och exempel.",
+          "motivo": "«transcripción» es «transkribering», no «inspelning»"
+        },
+        {
+          "antes": "Original: ”Note-Taking assistant”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
+          "ahora": "Original: ”Note-Taking assistant”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
+          "motivo": "«public domain» en inglés"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 4,
-    "entrada": 3791,
-    "salida": 420
+    "llamadas": 24,
+    "entrada": 25448,
+    "salida": 1418
   },
-  "gasto_dolares": 0.001,
+  "gasto_dolares": 0.005,
   "avisos": []
 }
