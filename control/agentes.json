@@ -475,30 +475,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-26T06:16",
-    "proxima": "2026-12-26T06:40",
+    "ultima": "2026-12-26T12:57",
+    "proxima": "2026-12-27T06:40",
     "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
     "avisos": [
-      {
-        "fecha": "2026-12-18T06:16",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es la transcripción de una keynote de Ignite con anuncios de producto y visión de ecosistema (Copilot, Microsoft IQ, Agent 365, Perception, modelos, silicio). No da pasos concretos que un usuario pueda seguir hoy para hacer un tr….",
-        "slug": "copilot",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-19T06:20",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni flujo práctico que un usuario pueda aplicar con Qwen; solo explica un problema de….",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://qwenlm.github.io/blog/gspo/",
-        "cita": null
-      },
       {
         "fecha": "2026-12-19T06:20",
         "nivel": "info",
@@ -682,16 +662,6 @@
       {
         "fecha": "2026-12-24T06:16",
         "nivel": "info",
-        "texto": "Candidato de truco descartado: La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://qwenlm.github.io/blog/gspo/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-24T06:16",
-        "nivel": "info",
         "texto": "Candidato de truco descartado: La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe y que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1. No da ninguna función, botón, menú ni pasos que un usuario pueda seguir….",
         "slug": "chatgpt",
         "tipo": "truco",
@@ -742,26 +712,6 @@
       {
         "fecha": "2026-12-26T06:16",
         "nivel": "info",
-        "texto": "Candidato de truco descartado: no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-26T06:16",
-        "nivel": "info",
-        "texto": "Ningún truco confirmado hoy.",
-        "slug": null,
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": null,
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-26T06:16",
-        "nivel": "info",
         "texto": "Candidato de truco descartado: La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API….",
         "slug": "qwen",
         "tipo": "truco",
@@ -777,6 +727,56 @@
         "tipo": "truco",
         "confirmado": false,
         "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-26T12:57",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-26T12:57",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://github.com/openai/openai-cookbook",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-26T12:57",
+        "nivel": "info",
+        "texto": "Ningún truco confirmado hoy.",
+        "slug": null,
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-26T12:57",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni procedimiento práctico que un usuario pueda seguir con ChatGPT. Solo explica que la familia GPT-5.2 existe y que su enfoque de mitigación d….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-26T12:57",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía de uso de Copilot. No da ningún truco práctico que se pueda hacer con la IA, ni pasos, ni funciones, ni límites de uso..",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "cita": null
       }
     ]

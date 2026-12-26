@@ -1,7 +1,7 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-26T05:16:18.445Z",
+  "fecha": "2026-12-26T11:57:41.405Z",
   "fecha_dia": "2026-12-26",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
@@ -204,7 +204,7 @@
         "ia": "qwen",
         "url": "https://qwenlm.github.io/blog/gspo/",
         "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API…",
+        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web…",
         "inyeccion": false
       },
       {
@@ -228,7 +228,7 @@
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia GPT-5.2 existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú ni…",
+        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni procedimiento práctico que un usuario pueda seguir con ChatGPT. Solo explica que la familia GPT-5.2 existe y que su enfoque de mitigación d…",
         "inyeccion": false
       },
       {
@@ -280,7 +280,7 @@
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía de uso de Copilot. No da ningún truco práctico que se pueda hacer con la IA, ni pasos, ni funciones, ni límites de uso.",
         "inyeccion": false
       },
       {
@@ -317,7 +317,7 @@
         {
           "ia": "claude",
           "titulo": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-          "puntos": 280
+          "puntos": 321
         },
         {
           "ia": "claude",
@@ -332,12 +332,12 @@
         {
           "ia": "gemini",
           "titulo": "Google got Gemini back to the frontier",
-          "puntos": 490
+          "puntos": 491
         },
         {
           "ia": "deepseek",
           "titulo": "DeepSeek prices may be causing Anthropic to influence government regulations",
-          "puntos": 1239
+          "puntos": 1240
         }
       ]
     },
@@ -346,149 +346,73 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API….",
+      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
       "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
-      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia GPT-5.2 existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú ni….",
-      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni procedimiento práctico que un usuario pueda seguir con ChatGPT. Solo explica que la familia GPT-5.2 existe y que su enfoque de mitigación d….",
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía de uso de Copilot. No da ningún truco práctico que se pueda hacer con la IA, ni pasos, ni funciones, ni límites de uso..",
       "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
-    "seleccionado": {
-      "act": "Note-Taking assistant",
-      "fecha": "2026-12-26"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Apuntes de clase con lo que cae en el examen",
-      "para_que": "Sirve para convertir la transcripción o los apuntes de una clase en listas claras: lo que puede salir en el examen, los datos con números y los ejemplos.",
-      "act": "Note-Taking assistant"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Apuntes de clase con lo que cae en el examen»."
+      "Ya hay un truco de la gente publicado hoy."
     ],
     "estado": "ok"
   },
   "montajes": {
-    "seleccionado": {
-      "hilo_hn": "51051509",
-      "titulo": "Show HN: Kiri – macOS text editor with SSH, GB files, and live Markdown preview"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Kiri: editor de texto para Mac con SSH y archivos enormes",
-      "hilo_hn": "https://news.ycombinator.com/item?id=51051509"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Kiri: editor de texto para Mac con SSH y archivos enormes»."
+      "Ya hay un montaje publicado hoy."
     ],
     "estado": "ok"
   },
   "complementos": {
-    "seleccionado": {
-      "repo": "https://github.com/langchain4j/langchain4j",
-      "nombre": "langchain4j"
-    },
-    "propuesta": {
-      "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "LangChain4j",
-      "repo": "https://github.com/langchain4j/langchain4j"
-    },
+    "seleccionado": null,
+    "propuesta": null,
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «LangChain4j»."
+      "Ya hay un complemento publicado hoy."
     ],
     "estado": "ok"
   },
   "guias": {
-    "generadas": [],
-    "omitidas": [
-      {
-        "tarea": "dudas-del-dia-a-dia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escribir-correos-cartas-cv",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "escritura-creativa",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "mates-y-deberes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ciencia-e-historia",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "programar",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-web-o-app",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-imagenes",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "retocar-fotos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "crear-videos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "leer-pdfs-y-documentos",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "entender-fotos-y-capturas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "buscar-en-internet",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "traducir-e-idiomas",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "trabajo-y-negocio",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "papeles-y-tramites",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "temas-de-salud",
-        "motivo": "no han cambiado los resultados"
-      },
-      {
-        "tarea": "ocio-deportes-cine-musica",
-        "motivo": "no han cambiado los resultados"
-      }
+    "generadas": [
+      "dudas-del-dia-a-dia",
+      "escribir-correos-cartas-cv",
+      "escritura-creativa",
+      "mates-y-deberes",
+      "ciencia-e-historia",
+      "programar",
+      "crear-web-o-app",
+      "crear-imagenes",
+      "retocar-fotos",
+      "crear-videos",
+      "leer-pdfs-y-documentos",
+      "entender-fotos-y-capturas",
+      "buscar-en-internet",
+      "traducir-e-idiomas",
+      "trabajo-y-negocio",
+      "papeles-y-tramites",
+      "temas-de-salud",
+      "ocio-deportes-cine-musica"
     ],
+    "omitidas": [],
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Apuntes de clase con lo que cae en el examen».",
-    "Propuesta de montaje: «Kiri: editor de texto para Mac con SSH y archivos enormes».",
-    "Propuesta de complemento: «LangChain4j».",
-    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API….",
+    "Ya hay un truco de la gente publicado hoy.",
+    "Ya hay un montaje publicado hoy.",
+    "Ya hay un complemento publicado hoy.",
+    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
     "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
-    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia GPT-5.2 existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú ni….",
-    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni procedimiento práctico que un usuario pueda seguir con ChatGPT. Solo explica que la familia GPT-5.2 existe y que su enfoque de mitigación d….",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía de uso de Copilot. No da ningún truco práctico que se pueda hacer con la IA, ni pasos, ni funciones, ni límites de uso..",
     "Ningún truco confirmado hoy."
   ],
   "snapshot": {
@@ -497,6 +421,6 @@
     "fecha": "2026-12-26"
   },
   "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
-  "duracion_seg": 35,
+  "duracion_seg": 15,
   "estado": "ok"
 }

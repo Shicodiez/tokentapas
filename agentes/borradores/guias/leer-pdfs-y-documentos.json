@@ -2,68 +2,68 @@
   "tarea": "leer-pdfs-y-documentos",
   "titulo": "¿Qué IA uso para leer y resumir PDFs y documentos?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-22",
-  "generado": "2026-12-23",
-  "firma": "fc214e0f796582fc",
+  "actualizado": "2026-12-26",
+  "generado": "2026-12-26",
+  "firma": "f84310bb5441fc1a",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "En leer y resumir pdfs y documentos, Claude con Claude Fable 5.1 (Max) se lleva el primer puesto: en el puesto 1. Le siguen ChatGPT con GPT-5.5 (High), en el puesto 8 y Gemini con Gemini 3.8 Flash (High), en el puesto 9. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "En leer y resumir pdfs y documentos, ChatGPT con GPT-6.3 Astra (Max) se lleva el primer puesto: en el puesto 1. Le siguen Claude con Claude Fable 5.1 (Max), en el puesto 2 y Gemini con Gemini 3.7 Flash (High), en el puesto 10. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1585.46,
+      "categoria": "document:overall"
+    },
     {
       "slug": "claude",
       "nombre": "Claude",
       "modelo": "Claude Fable 5.1 (Max)",
-      "posicion": 1,
-      "nota": 1513.17,
-      "categoria": "document:overall"
-    },
-    {
-      "slug": "chatgpt",
-      "nombre": "ChatGPT",
-      "modelo": "GPT-5.5 (High)",
-      "posicion": 8,
-      "nota": 1484.6,
+      "posicion": 2,
+      "nota": 1513.02,
       "categoria": "document:overall"
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini 3.8 Flash (High)",
-      "posicion": 9,
-      "nota": 1483.94,
+      "modelo": "Gemini 3.7 Flash (High)",
+      "posicion": 10,
+      "nota": 1484.19,
+      "categoria": "document:overall"
+    },
+    {
+      "slug": "kimi",
+      "nombre": "Kimi",
+      "modelo": "Kimi K3 (Max)",
+      "posicion": 16,
+      "nota": 1472.16,
       "categoria": "document:overall"
     },
     {
       "slug": "grok",
       "nombre": "Grok",
       "modelo": "Grok 4.5",
-      "posicion": 27,
-      "nota": 1451.71,
-      "categoria": "document:overall"
-    },
-    {
-      "slug": "kimi",
-      "nombre": "Kimi",
-      "modelo": "Kimi K2.6",
-      "posicion": 28,
-      "nota": 1450.32,
+      "posicion": 30,
+      "nota": 1451.78,
       "categoria": "document:overall"
     }
   ],
   "que_sabe_hacer": {
-    "claude": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 1 millón de tokens"
-    ],
     "chatgpt": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende audio",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "claude": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de 1 millón de tokens"
     ],
     "gemini": [
       "Entiende imágenes",
@@ -72,19 +72,19 @@
       "Entiende vídeo",
       "Razona paso a paso"
     ],
-    "grok": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Razona paso a paso",
-      "Usa herramientas",
-      "Memoria de 500 mil tokens"
-    ],
     "kimi": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "grok": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Razona paso a paso",
+      "Usa herramientas",
+      "Memoria de 500 mil tokens"
     ]
   },
   "fuentes": [
@@ -92,7 +92,7 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-22",
+      "fecha_datos": "2026-12-24",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ]
