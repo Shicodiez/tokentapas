@@ -55,20 +55,10 @@
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-26T12:00",
+    "ultima": "2026-12-26T12:40",
     "proxima": "2026-12-27T06:25",
     "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
-      {
-        "fecha": "2026-12-03T13:11",
-        "nivel": "info",
-        "texto": "models-gratis: «Mistral Medium 3.5» no existe en LMArena; no se usará en las notas.",
-        "slug": "mistral",
-        "tipo": "modelo",
-        "confirmado": false,
-        "fuente": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/",
-        "cita": null
-      },
       {
         "fecha": "2026-12-03T13:11",
         "nivel": "info",
@@ -441,6 +431,16 @@
       },
       {
         "fecha": "2026-12-26T11:55",
+        "nivel": "ojo",
+        "texto": "LMArena no se publica: las cifras de LMArena no coinciden (3 graves y 0 leves de 2866 filas) (webdev:overall: «GPT-5.3-Codex (Codex Harness)» cambia mucho (123/1406.36 → 137/1371.37); text:overall: «Qwen3.8-27B» cambia mucho (80/1442.78 → 92/1437.91); text:non_english: «Qwen3.8-27B» cambia mucho (79/1430.87 → 93/1425.54))",
+        "slug": null,
+        "tipo": "fuente",
+        "confirmado": false,
+        "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-26T12:36",
         "nivel": "info",
         "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
         "slug": "grok",
@@ -450,9 +450,9 @@
         "cita": null
       },
       {
-        "fecha": "2026-12-26T11:55",
+        "fecha": "2026-12-26T12:36",
         "nivel": "ojo",
-        "texto": "LMArena no se publica: las cifras de LMArena no coinciden (3 graves y 0 leves de 2866 filas) (webdev:overall: «GPT-5.3-Codex (Codex Harness)» cambia mucho (123/1406.36 → 137/1371.37); text:overall: «Qwen3.8-27B» cambia mucho (80/1442.78 → 92/1437.91); text:non_english: «Qwen3.8-27B» cambia mucho (79/1430.87 → 93/1425.54))",
+        "texto": "LMArena no se publica: no se ha podido comprobar la licencia de LMArena: la fuente respondió 429",
         "slug": null,
         "tipo": "fuente",
         "confirmado": false,
