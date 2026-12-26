@@ -12,18 +12,32 @@ function indice(filas) {
   return mapa;
 }
 
+// LMArena puede tener dos filas con el mismo nombre y la misma empresa (26 dic 2026: «Qwen3.8-27B» en los puestos 80 y 92).
+// Con un solo hueco por nombre se comparaba una con la otra, «no coincidían» y el ranking dejaba de publicarse: se compara con la más parecida.
+function indiceRepetidos(filas) {
+  const mapa = new Map();
+  for (const fila of filas ?? []) {
+    const clave = `${normalizar(fila.modelo)}|${normalizar(fila.organizacion ?? '')}`;
+    if (!mapa.has(clave)) mapa.set(clave, []);
+    mapa.get(clave).push(fila);
+  }
+  return mapa;
+}
+const masParecida = (fila, lista) => [...(lista ?? [])].sort((a, b) =>
+  Math.abs(Number(fila.posicion) - Number(a.posicion)) - Math.abs(Number(fila.posicion) - Number(b.posicion)))[0];
+
 function datoTexto(valor) {
   return valor === null || valor === undefined || valor === '' ? 'sin dato' : String(valor);
 }
 
-export async function verificarLmarena({ propuesta, tareas, muestra = false }) {
+export async function verificarLmarena({ propuesta, tareas, muestra = false, descargar = descargarLmarena }) {
   const opciones = { tareas, log: () => {}, maxFilas: muestra ? 100 : 450 };
-  let nueva = await descargarLmarena(opciones);
+  let nueva = await descargar(opciones);
   if (nueva.ok) {
     const faltan = Object.keys(propuesta?.categorias ?? {}).filter((clave) => !nueva.categorias?.[clave]);
     if (faltan.length > 0) {
       await new Promise((r) => setTimeout(r, 8000));
-      nueva = await descargarLmarena({ ...opciones, sinCache: true });
+      nueva = await descargar({ ...opciones, sinCache: true });
     }
   }
   if (!nueva.ok) {
@@ -52,12 +66,12 @@ export async function verificarLmarena({ propuesta, tareas, muestra = false }) {
       graves += 1;
       continue;
     }
-    const mapa = indice(nuevaBloque.filas);
+    const mapa = indiceRepetidos(nuevaBloque.filas);
     const filasComparar = (bloque.filas ?? [])
       .filter((f) => Number(f.posicion) <= 200)
       .slice(0, limite);
     for (const fila of filasComparar) {
-      const actual = mapa.get(`${normalizar(fila.modelo)}|${normalizar(fila.organizacion ?? '')}`);
+      const actual = masParecida(fila, mapa.get(`${normalizar(fila.modelo)}|${normalizar(fila.organizacion ?? '')}`));
       comparadas += 1;
       if (!actual) {
         graves += 1;

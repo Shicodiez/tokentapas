@@ -4,7 +4,9 @@
 // Las novedades, trucos y guías llevan además su imagen (sitemap de imágenes).
 // integraciones/idiomas.mjs añade después las versiones en otros idiomas, con la misma fecha.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import fechasPaginas from '../data/fechas-paginas.json';
 import { ias, novedades, tareas, trucos, resultadoDe, portada, tapaDelDia, mejorModelo, planGratisDe, tematicas, trucosGente, montajes, complementos } from '../lib/data';
 import { leccionesListas } from '../lib/escuela';
 import { hayUnMes } from '../lib/movimientos';
@@ -15,8 +17,15 @@ const ultima = (...fs: (string | null | undefined)[]) => fs.map(dia).filter(Bool
 
 // Fecha del último commit que tocó un archivo. En un clon parcial (shallow), el commit del borde parece tocarlo todo:
 // si el resultado es ese commit, la fecha no es fiable y se usa la de respaldo (o ninguna).
+// Cloudflare compila con un clon parcial: para eso está src/data/fechas-paginas.json, con la fecha del último cambio y la huella del
+// archivo (la escribe scripts/fechas-paginas.mjs). Solo vale si la huella coincide: si el archivo ha cambiado después, no se usa.
+const apuntada = (archivo: string): string | null => {
+  const a = (fechasPaginas as Record<string, { fecha: string; huella: string }>)[archivo];
+  try { return a && createHash('sha256').update(fs.readFileSync(archivo)).digest('hex').slice(0, 16) === a.huella ? dia(a.fecha) : null; } catch { return null; }
+};
 let borde: Set<string> | null = null;
-function fechaGit(archivo: string, respaldo: string | null = null): string | null {
+function fechaGit(archivo: string, siNo: string | null = null): string | null {
+  const respaldo = apuntada(archivo) ?? siNo;
   try {
     if (borde === null) {
       const f = execFileSync('git', ['rev-parse', '--git-path', 'shallow'], { encoding: 'utf8' }).trim();

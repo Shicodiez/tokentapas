@@ -9,6 +9,7 @@ const URL_ARCHIVOS = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dat
 const LICENCIA_ESPERADA = 'CC BY 4.0';
 const MAX_FILAS = 450;
 const CONCURRENCIA = 3;
+const ESPERA_LICENCIA = Number(process.env.ESPERA_LICENCIA_MS ?? 20000);
 const COLUMNAS = [
   'model_name',
   'organization',
@@ -60,7 +61,12 @@ function aArrayBuffer(buffer) {
 }
 
 async function licenseDelDataset(pedirImpl) {
-  const r = await pedirImpl(URL_API, { timeoutMs: 60000 });
+  // Hugging Face contesta a veces 429 (demasiadas peticiones): se espera y se repite, como con los conjuntos.
+  let r = await pedirImpl(URL_API, { timeoutMs: 60000 });
+  for (let intento = 1; !r.ok && intento <= 2; intento += 1) {
+    await esperar(ESPERA_LICENCIA * intento);
+    r = await pedirImpl(URL_API, { timeoutMs: 60000, sinCache: true });
+  }
   if (!r.ok) return { ok: false, motivo: r.motivo, licencia: null };
   let datos;
   try {

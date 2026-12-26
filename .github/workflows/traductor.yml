@@ -93,13 +93,20 @@ jobs:
           if [ "$codigo" = "2" ]; then rm -rf data/i18n; cp -r /tmp/i18n-antes data/i18n; fi
           exit $codigo
 
+      # La fecha del último cambio de las páginas fijas, para el mapa de la web (Cloudflare no la sabe: compila con un clon parcial)
+      - name: Apuntar las fechas de las páginas
+        if: always() && steps.freno.outputs.parado == 'false'
+        run: |
+          git fetch -q --unshallow --filter=blob:none || true
+          node scripts/fechas-paginas.mjs || true
+
       - name: Guardar las traducciones
         if: always() && steps.freno.outputs.parado == 'false'
         run: |
           node -e "const r=require('./agentes/registro/traductor.json');require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Traductor\n\n'+r.resumen+'\n')" || true
           git config user.name "Traductor TokenTapas"
           git config user.email "traductor@tokentapas.com"
-          for ruta in data/i18n src/idiomas/rutas agentes/registro/traductor.json agentes/registro/revisor-idiomas.json control/agentes.json; do
+          for ruta in data/i18n src/idiomas/rutas src/data/fechas-paginas.json agentes/registro/traductor.json agentes/registro/revisor-idiomas.json control/agentes.json; do
             if [ -e "$ruta" ]; then git add -A -- "$ruta"; fi
           done
           if git diff --cached --quiet; then
