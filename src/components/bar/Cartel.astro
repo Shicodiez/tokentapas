@@ -1,0 +1,7 @@
+---
+// Cartón escrito a mano y pegado con celo, como los de los vídeos (Sergio, 26 dic 2026: «más casposo»).
+// Es una broma de adorno: si falta su traducción, en ese idioma no sale.
+interface Props { texto: string; clase?: string }
+const { texto, clase = '' } = Astro.props;
+---
+<span class={`cartel mano ${clase}`} data-idioma="completa">{texto}</span>

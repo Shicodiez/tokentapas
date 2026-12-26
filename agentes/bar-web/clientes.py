@@ -68,20 +68,23 @@ def cliente(ide, que):
             if e == 'periodico': continue
             if e == 'rayas': p.line(400, TOP+5, 400, BOT, '#d9d9d9', 5); continue
             dib.ROPA[e](p, d, TOP, BOT, tw, bw)
+        web.sudor(p, tw)
+        if ide != 'clienta-02': web.lamparones(p, random.Random(ide))
     x, y = dib.HCX-dib.HR+10, dib.MOUTH_Y; rx, ry = dib.HR*fx-14, dib.HR*fy-14
     boca = lambda p: p.poly([(x+18, y+3)]+[(dib.HCX+rx*math.cos(t), dib.HCY+ry*math.sin(t)) for t in [-.25+k*.07 for k in range(10)]]+[(dib.HCX+rx*.86, y+3)], '#2a0e10', jit=0)
     ex = d.get('sep_ojos', 85); parpado = '' if d.get('gafas') == 'sol' or que in ('lupa', 'fotos') else '<g class="ojo">'+g(lambda p: [(p.blob(dib.HCX+s*ex, dib.HCY-18, 33, 37, d['piel']), p.line(dib.HCX+s*ex-26, dib.HCY-6, dib.HCX+s*ex+26, dib.HCY-6, '#2b2420', 5)) for s in (-1, 1)])+'</g>'
+    gota = '<g class="go">'+g(lambda p: (p.blob(255, 268, 11, 15, '#a9d3e6'), p.poly([(246, 262), (264, 262), (255, 240)], '#a9d3e6', .5)))+'</g>' if que in ('habla', 'portatil', 'movil', 'apunta') else ''
     ps = lambda k, clase='': ''.join(f'<g class="{clase}">{g(q)}</g>' if clase else g(q) for q in a.get(k, []))
     habla = a.get('habla')
     cab = f'<clipPath id="ar"><path d="M-100-200H900V{y}H-100Z"/></clipPath><clipPath id="ab"><path d="M-100 {y-2}H900V1000H-100Z"/></clipPath><defs><g id="cz">{g(lambda p: dib.cabeza(p, d), 1000)}</g></defs>'
-    cuerpo = f'<g class="cu">{g(torso, 11)}<g class="ca"><g clip-path="url(#ab)"><use href="#cz"/></g>{g(boca) if habla else ""}<g class="ta"><g clip-path="url(#ar)"><use href="#cz"/></g>{parpado}</g></g>{ps("fijo")}{ps("a","fa")}{ps("b","fb")}{ps("mueve","m")}{ps("mueve2","m2")}{ps("fin")}{ps("flash","fl")}</g>'
-    css = f'''.ojo,.fb,.fl{{opacity:0}}.ca{{transform-origin:400px 600px}}.ta{{transform-origin:160px 470px}}.cu{{transform-origin:400px 850px}}
-@media (prefers-reduced-motion:no-preference){{.ojo{{animation:ojo {T*.71:.1f}s step-end infinite}}.ca{{animation:{"asiente" if que in ("movil","periodico","apunta","portatil") else "mira"} {T:.1f}s step-end infinite}}'''
+    cuerpo = f'<g class="cu">{g(torso, 11)}<g class="ca">{g(boca)+'<g class="ta">'+g(lambda p: web.dientes(p, ide, True), 31)+'</g>' if habla else ""}<g clip-path="url(#ab)"><use href="#cz"/></g>{g(lambda p: web.dientes(p, ide, False), 32) if habla else ""}<g class="ta"><g clip-path="url(#ar)"><use href="#cz"/></g>{parpado}{gota}</g></g>{ps("fijo")}{ps("a","fa")}{ps("b","fb")}{ps("mueve","m")}{ps("mueve2","m2")}{ps("fin")}{ps("flash","fl")}</g>'
+    css = f'''.ojo,.fb,.fl{{opacity:0}}.go{{opacity:.95}}.ca{{transform-origin:400px 600px}}.ta{{transform-origin:160px 470px}}.cu{{transform-origin:400px 850px}}
+@media (prefers-reduced-motion:no-preference){{.go{{animation:go {T*.9:.1f}s linear infinite}}.ojo{{animation:ojo {T*.71:.1f}s step-end infinite}}.ca{{animation:{"asiente" if que in ("movil","periodico","apunta","portatil") else "mira"} {T:.1f}s step-end infinite}}'''
     if habla: css += f'.ta{{animation:habla {T:.1f}s step-end infinite}}.cu{{animation:bota {T:.1f}s step-end infinite}}.fa,.fb{{animation:gesto {T:.1f}s step-end infinite}}.fb{{animation-name:gesto2}}'
     elif 'b' in a: css += f'.fa{{animation:fa {T:.1f}s step-end infinite}}.fb{{animation:fb {T:.1f}s step-end infinite}}.fl{{animation:fl {T:.1f}s step-end infinite}}'
     if que in ('bebe', 'cafe'): css += f'.ca{{animation:trago {T:.1f}s step-end infinite}}'
     css += a.get('css', '')+'}'
-    css += '''@keyframes ojo{0%,94%{opacity:0}90%{opacity:1}}@keyframes fa{0%,86%{opacity:1}58%{opacity:0}}@keyframes fb{0%,86%{opacity:0}58%{opacity:1}}@keyframes fl{0%,75%{opacity:0}71%{opacity:1}}
+    css += '''@keyframes go{0%,25%{transform:none;opacity:0}32%{opacity:.95}80%{transform:translateY(170px);opacity:.95}88%,100%{transform:translateY(190px);opacity:0}}@keyframes ojo{0%,94%{opacity:0}90%{opacity:1}}@keyframes fa{0%,86%{opacity:1}58%{opacity:0}}@keyframes fb{0%,86%{opacity:0}58%{opacity:1}}@keyframes fl{0%,75%{opacity:0}71%{opacity:1}}
 @keyframes mira{0%,88%{transform:none}22%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}@keyframes asiente{0%,30%,80%{transform:none}15%{transform:rotate(2deg) translateY(8px)}45%{transform:rotate(-3deg) translateY(10px)}}@keyframes trago{0%,86%{transform:none}20%{transform:rotate(-3deg)}58%{transform:rotate(-7deg)}}
 @keyframes tec{0%{transform:none}50%{transform:translateY(-9px)}}@keyframes hoja{0%,60%{transform:none}30%{transform:rotate(-1.5deg) translateY(-6px)}80%{transform:rotate(1.5deg)}}@keyframes adios{0%,20%,40%{transform:rotate(-9deg)}10%,30%{transform:rotate(12deg)}50%,100%{transform:none}}
 @keyframes letra{0%,40%{transform:none}10%{transform:translate(9px,4px)}20%{transform:translate(16px,-3px)}30%{transform:translate(26px,4px)}50%{transform:translate(4px,20px)}60%{transform:translate(14px,16px)}70%{transform:translate(24px,22px)}80%{transform:translate(-6px,-8px)}}@keyframes busca{0%,75%{transform:none}25%{transform:translate(-14px,8px)}50%{transform:translate(10px,-10px)}}'''
@@ -105,10 +108,15 @@ if __name__ == '__main__':
         web.R(p, 0, 11, 640, 64, '#eef0e6', jit=0)
         for j in range(2):
             for i in range(20):
-                if (i+j) % 2 == 0: web.R(p, i*32+1, 12+j*32, 30, 30, '#4f9a8f', jit=.8)
+                web.baldosa(p, i*32, 11+j*32, (i+j) % 2 == 0)
         web.R(p, 0, 0, 640, 11, '#2f6b5f', jit=0)
     web.escena('zocalo', 640, 75, [(zoc, 0)])
     def est(p):
         web.R(p, 6, 116, 408, 9, '#7a5634', jit=1); web.R(p, 6, 125, 408, 4, '#5d4026', jit=.5); r = random.Random(9); x = 26
-        while x < 404: f.botella(p, x, 116, r.uniform(70, 98), r.choice(['#2f5d3a', '#6b2a2a', '#c99a3a', '#3a4f6b', '#d9d2b8', '#4a3326']), etiqueta=r.choice(['#f2eadb', '#e8c66a', '#d9e2e6', None])); x += r.uniform(33, 44)
-    web.escena('estante', 420, 136, [(est, 1)])
+        while x < 404:
+            if 150 < x < 185: # trofeo del campeonato de mus, torcido
+                p.poly([(x-14, 116), (x+16, 116), (x+12, 104), (x-10, 104)], '#5d4026', 1); p.poly([(x-20, 58), (x+22, 62), (x+8, 98), (x-5, 98)], '#d9a92c', 1); p.line(x-19, 64, x-30, 74, '#d9a92c', 5); p.line(x+20, 68, x+31, 80, '#d9a92c', 5); x += 48; continue
+            f.botella(p, x, 116, r.uniform(70, 98), r.choice(['#2f5d3a', '#6b2a2a', '#c99a3a', '#3a4f6b', '#a89f82', '#4a3326']), etiqueta=r.choice(['#e3d3a6', '#d9b24e', None])); x += r.uniform(33, 44)
+        for x in (330, 392):   # ristra de ajos
+            p.line(x, 118, x, 190, '#c9b27a', 4); [p.blob(x+(-9 if i % 2 else 9), 134+i*11, 11, 10, '#f1ead6' if i % 3 else '#e3d3d6') for i in range(6)]
+    web.escena('estante', 420, 206, [(est, 1)])

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PizarraResultados from '../components/PizarraResultados.astro';
+import Cartel from '../components/bar/Cartel.astro';
 import BarraNovedad from '../components/bar/BarraNovedad.astro';
 import PizarraEscrita from '../components/bar/PizarraEscrita.astro';
 import piezasCamarero from '../components/bar/camarero.svg?raw';
@@ -26,6 +27,7 @@ const quiero = [
       <div class="franja-izq">
         <h1 id="t-franja">Te decimos qué IA va mejor para <span class="mano">cada cosa</span></h1>
         <BarraNovedad />
+        <span class="frente" aria-hidden="true"><Cartel texto="Hoy no se fía. Mañana, tampoco" /></span>
       </div>
       <nav class="franja-tareas" aria-labelledby="t-quiero">
         <h2 id="t-quiero">¿Qué quieres hacer?</h2>
@@ -37,6 +39,7 @@ const quiero = [
         </ul>
       </nav>
     </div>
+    <span class="bicho" aria-hidden="true"></span>
   </section>
 
   {trucoDia && (

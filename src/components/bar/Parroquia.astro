@@ -1,4 +1,5 @@
 ---
+import Cartel from './Cartel.astro';
 // Los clientes del bar, detrás de la barra, en la cabecera de las páginas de dentro (Sergio, 26 dic 2026).
 // Son adorno (alt vacío) y no tapan texto: en pantalla ancha van a la derecha; en móvil, debajo del texto.
 // Cada SVG lleva su movimiento dentro y se queda quieto si el móvil pide menos movimiento. Dibujos: agentes/bar-web/clientes.py
@@ -32,7 +33,27 @@ const REPARTO: [RegExp, string[][]][] = [
 const posibles = REPARTO.find(([r]) => r.test(ruta))?.[1] ?? [['clienta-04-habla', 'cliente-08-bebe']];
 const suma = [...ruta].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
 const gente = posibles[suma % posibles.length].map((x) => archivos[`./clientes/${x}.svg`]);
+// El cartón de la pared: una broma de bar por sección. Nada de países, precios ni nombres de compañías.
+const CARTELES: [RegExp, string[]][] = [
+  [/^\/que-ia-uso\/$/, ['Se orienta al perdido']],
+  [/^\/que-ia-uso\//, ['Dudar es gratis', 'Se orienta al perdido', 'Aquí no se le da la razón a nadie']],
+  [/^\/ias\//, ['Hay de todo menos vergüenza']],
+  [/^\/ia\//, ['No tocar el género']],
+  [/^\/ia-gratis\//, ['Lo gratis, sin empujar']],
+  [/^\/trucos\//, ['Trucos, sí. Milagros, no']],
+  [/^\/novedades\//, ['Se cotillea, pero con fuentes']],
+  [/^\/guias\//, ['Para leer, aparte la caña']],
+  [/^\/escuela\//, ['El que copie, friega']],
+  [/^\/tematicas\//, ['Cada loco con su tema']],
+  [/^\/lo-que-se-cuece\//, ['Lo que se oye aquí, se repite']],
+  [/^\/videos\//, ['Prohibido salir guapo']],
+  [/^\/(buscar|404)/, ['Si no está, no insista']],
+];
+const frases = CARTELES.find(([r]) => r.test(ruta))?.[1] ?? ['Pase y vea la cocina'];
+const frase = frases[suma % frases.length];
 ---
 <div class="parroquia" aria-hidden="true">
-  <div class="parroquia-gente">{gente.map((src) => <img src={src} alt="" width="740" height="850" decoding="async" />)}</div>
+  <Cartel texto={frase} />
+  <div class="parroquia-gente">{gente.map((src) => <img src={src} alt="" width="740" height="850" decoding="async" />)}<span class="mosca"></span></div>
 </div>
+{suma % 2 === 0 && <span class="bicho" aria-hidden="true"></span>}

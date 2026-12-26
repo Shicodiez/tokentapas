@@ -6,11 +6,14 @@
   <g class="cam-cuerpo">
     <use href="#c-torso" />
     <g class="cam-cabeza">
-      <g clip-path="url(#c-abajo)"><use href="#c-cabeza" /></g>
       <use href="#c-boca" />
+      <g class="cam-tapa"><use href="#c-dientes-a" /></g>
+      <g clip-path="url(#c-abajo)"><use href="#c-cabeza" /></g>
+      <use href="#c-dientes-b" />
       <g class="cam-tapa"><g clip-path="url(#c-arriba)"><use href="#c-cabeza" /></g></g>
     </g>
     <use href="#c-vaso" /><g class="cam-trapo"><use href="#c-trapo" /></g>
+    <g class="cam-mosca"><use href="#c-mosca" x="0" y="0" /></g>
   </g>
 </svg>
 <style>
@@ -18,15 +21,18 @@
   .cam-cuerpo{transform-origin:400px 850px}
   .cam-cabeza{transform-origin:400px 600px}
   .cam-tapa{transform-origin:160px 470px}
+  .cam-mosca{transform:translate(330px,150px) scale(1.5)}
   .cam-trapo{transform-origin:560px 600px}
   @media (prefers-reduced-motion:no-preference){
     /* A saltos, como los recortes de los vídeos */
     .cam-trapo{animation:frota 5.6s steps(1) infinite}
     .cam-cabeza{animation:mira 5.6s steps(1) infinite}
+    .cam-mosca{animation:mosca 11s linear infinite}
     :global(.habla) .cam-tapa{animation:habla .34s steps(1) infinite}
     :global(.habla) .cam-cuerpo{animation:bota .34s steps(1) infinite}
     :global(.quieto) .cam *{animation-play-state:paused!important}
   }
+  @keyframes mosca{0%{transform:translate(90px,120px) scale(1.5)}6%{transform:translate(260px,70px) scale(1.5)}11%{transform:translate(400px,190px) scale(1.5)}15%{transform:translate(560px,90px) scale(1.5)}20%{transform:translate(610px,260px) scale(1.5)}25%{transform:translate(470px,130px) scale(1.5)}29%,62%{transform:translate(330px,150px) scale(1.5)}66%{transform:translate(420px,60px) scale(1.5)}72%{transform:translate(600px,200px) scale(1.5)}78%{transform:translate(520px,330px) scale(1.5)}84%{transform:translate(680px,130px) scale(1.5)}90%{transform:translate(400px,70px) scale(1.5)}100%{transform:translate(90px,120px) scale(1.5)}}
   @keyframes frota{0%,8%,16%,24%,32%,40%,48%,56%{transform:rotate(0) translateY(0)}4%,20%,36%,52%{transform:rotate(5deg) translate(4px,-10px)}12%,28%,44%{transform:rotate(-5deg) translate(-4px,12px)}60%,100%{transform:rotate(-2deg) translate(34px,22px)}}
   @keyframes mira{0%{transform:rotate(0)}14%{transform:rotate(-2deg)}30%{transform:rotate(1deg)}46%{transform:rotate(-2deg)}62%{transform:rotate(-6deg) translateY(4px)}92%,100%{transform:rotate(0)}}
   @keyframes habla{0%{transform:rotate(-4deg)}25%{transform:rotate(-20deg)}50%{transform:rotate(-9deg)}75%{transform:rotate(0)}}

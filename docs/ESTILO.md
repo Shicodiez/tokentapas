@@ -39,3 +39,5 @@ La lista vive en `agentes/comun/estilo.mjs` para usarla en el Redactor y en el R
 - `Parroquia.astro` pone dos clientes en la cabecera de las páginas de dentro, según la dirección (tabla `REPARTO`). Son adorno: `alt` vacío, y no tapan texto.
 - Todo movimiento va dentro de `prefers-reduced-motion:no-preference`. El texto está siempre en la página; las tarjetas entran con `animation-timeline` y, si el navegador no sabe, salen puestas.
 - En `.cabeza-pagina` los colores se dan la vuelta (letra oscura sobre pared clara) cambiando las variables; dentro de `.tabla` vuelven a los de siempre.
+- **Casposo a propósito, como los vídeos (Sergio, 26 dic 2026):** pared con lamparones, baldosas rotas, fluorescente que falla, restos en la barra, moscas, una cucaracha que cruza de vez en cuando, dientes picados y manchas en la ropa. La mugre va floja donde hay texto. Sin nombrar ninguna película ni copiar personajes o frases.
+- Carteles de cartón: `Cartel.astro`; la frase de cada sección, en `CARTELES` de `Parroquia.astro`. Bromas cortas, sin países, precios ni marcas. Cada frase nueva hay que traducirla a mano con su gracia (no literal) antes de subirla.
