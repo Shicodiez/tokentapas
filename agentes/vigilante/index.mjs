@@ -640,7 +640,7 @@ async function main() {
   if (sinIdeas) avisos.push(aviso('ojo', sinIdeas, 'ideas', 'ideas', `ideas:no-salen:${hoy}`));
 
   const viejas = comparativasViejas(guiasFondo.map((x) => x.guia), hoy);
-  if (viejas.length) avisos.push(aviso('info', `Comparativas sin comprobar hace más de ${DIAS_COMPARATIVA} días: ${viejas.join(', ')}. Claude tiene que volver a mirar las ayudas oficiales.`, 'vigilante', 'guia', 'guia:comparativas-viejas'));
+  if (viejas.length) avisos.push(aviso('info', `Comparativas o guías prácticas sin comprobar hace más de ${DIAS_COMPARATIVA} días: ${viejas.join(', ')}. Claude tiene que volver a mirar las ayudas oficiales.`, 'vigilante', 'guia', 'guia:comparativas-viejas'));
 
   const contextoGuias = crearContextoGuias(RAIZ);
   for (const { guia } of guiasFondo) {

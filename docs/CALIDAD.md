@@ -32,6 +32,8 @@ Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que enc
 | Modelo del ranking ≠ modelo de la app (23 dic) | Error si una tarea de `data/modelos-app.json` (prueba en 3) sale sin «¿Y qué modelo te toca en la app gratis?» (`src/components/ModeloApp.astro`). El Vigilante avisa si entra una IA sin mirar o si un dato pasa de 35 días. Guardián: `agentes/pruebas/modelos-app.mjs`. |
 | Imágenes propias (23 dic) | Además de «Así de cerca están»: mapa de puestos en cada ficha (`src/pages/ia/[slug].astro`), barras del cara a cara en las guías que comparan dos IAs (`src/components/DueloBarras.astro`) y «Quién sube y quién baja» en cada tarea (`src/components/EvolucionPuestos.astro`, sale sola con 4 fotos del historial que cubran 14 días). Todo dibujado por código con los datos del día. |
 | Test descompensado (23 dic) | Error si «¿Qué IA te pega?» sale sin el ajuste del día (`src/lib/test-ia-equilibrio.mjs`), que se recalcula en cada build para que cada IA salga entre el 7 y el 16 % de las veces. Aviso si alguna queda fuera del 5-25 %. Guardián: `agentes/pruebas/test-ia.mjs`. |
+| GPTs retirados (26 dic) | Error si una página dice que los GPTs de ChatGPT se pueden seguir usando o que OpenAI «los va a retirar»: los retiró el 11 dic 2026. |
+| Guías prácticas (26 dic) | Solo las guías con `practica: true` pueden decir «gratis». Sin precios ni nombres de planes (`agentes/pruebas/ficha-y-guia.mjs`). El Vigilante avisa si llevan más de 35 días sin comprobar. |
 | B1 · detalles | og:locale:alternate, `lang="en"` en nombres de modelos, etiqueta accesible del selector de idioma. |
 
 Lo que **no** se puede comprobar al construir: el segundo contador de visitas que inyecta Cloudflare desde su panel (hay que apagarlo allí)

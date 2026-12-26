@@ -23,14 +23,19 @@ export const FIJAS = new Set([
 // Además reparte el trabajo (fallo 4, 23 dic 2026): lo gratis lo cuenta la ficha de cada IA; la guía, qué es y para qué sirve.
 export const SOLO_EN_LA_FICHA = /gratis|de pago|\bpagar\b|\bpagando\b|precio|suscrip|plan (gratis|plus|pro)|\bplanes\b|€|\$|d[oó]lar|\beuros?\b|\bbarat[oa]s?\b/i;
 
+// Guías prácticas («cómo hacer X», 26 dic 2026): pueden decir «gratis», «de pago» y «suscripción», porque enseñan el camino gratis.
+// Precios, cifras y nombres de planes siguen prohibidos. Igual que `soloGratis` de src/lib/guias-fondo.ts.
+export const sinPalabrasGratis = (t) => String(t).replace(/gratis|de pago|suscripci[oó]n(es)?|sin pagar/gi, ' ');
+
 // IAs que no salen en los rankings de LMArena: sus comparativas van sin marcador (23 dic 2026).
 export const SIN_RANKING = new Set(['copilot', 'meta-ai']);
 
 // Una comparativa dice «esta lo tiene y la otra no», y eso caduca: Gemini sacó app para Windows y seguíamos diciendo que no (23 dic 2026).
+// Las guías prácticas también cuentan: prometen que algo es gratis, y eso cambia (26 dic 2026).
 export const DIAS_COMPARATIVA = 35;
 export function comparativasViejas(guias, hoy) {
   const limite = Date.parse(`${hoy}T00:00:00Z`) - DIAS_COMPARATIVA * 86400000;
-  return guias.filter((g) => Array.isArray(g?.comparar) && !(Date.parse(`${g.comprobado}T00:00:00Z`) >= limite)).map((g) => g.slug);
+  return guias.filter((g) => (Array.isArray(g?.comparar) || g?.practica) && !(Date.parse(`${g.comprobado}T00:00:00Z`) >= limite)).map((g) => g.slug);
 }
 
 export function textosDeGuia(g) {
@@ -164,8 +169,9 @@ export function validarGuiaFondo(g, { contexto, minPalabras = 500, maxPalabras =
   }
   if (g.atasco !== undefined) pedir(ctx.ias.has(g.atasco) && !g.ia && !g.comparar, '«atasco» tiene que ser el slug de una IA de la carta, sin `ia` ni `comparar`');
   if (g.ia) pedir(!/gratis|gratuit|l[ií]mites/i.test(`${g.titulo} ${g.titulo_google}`), 'el título pisa al de la ficha: lo gratis y sus límites van en la ficha, no en la guía');
+  if (g.practica !== undefined) pedir(g.practica === true && !g.ia && !g.comparar && !g.atasco && !g.empresa_de, '«practica» es `true` y va sin `ia`, `comparar`, `atasco` ni `empresa_de`');
   for (const t of textos) {
-    pedir(!SOLO_EN_LA_FICHA.test(t), `habla de lo gratis o de pago y la web no la enseñaría (eso va en la ficha): ${String(t).slice(0, 70)}`);
+    pedir(!SOLO_EN_LA_FICHA.test(g.practica === true ? sinPalabrasGratis(t) : t), `habla de lo gratis o de pago y la web no la enseñaría (eso va en la ficha): ${String(t).slice(0, 70)}`);
     const pagos = motivosDePago(t);
     pedir(pagos.length === 0, `habla de pago (${pagos[0]?.texto}): ${String(t).slice(0, 70)}`);
     const lugar = paisMencionado(t);

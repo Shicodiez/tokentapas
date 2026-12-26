@@ -1,0 +1,146 @@
+{
+  "slug": "analizar-instagram-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-26",
+  "comprobado": "2026-12-26",
+  "titulo": "Cómo analizar tu Instagram con IA, gratis y paso a paso",
+  "titulo_google": "Cómo analizar tu Instagram con IA gratis, paso a paso",
+  "descripcion": "Haz capturas de tus estadísticas de Instagram, pásaselas a una IA y pregúntale qué repetir y qué dejar. Paso a paso, con textos para copiar y sin pagar.",
+  "respuesta": "Abre las estadísticas de Instagram, haz una captura de tus últimos diez reels y súbelas a ChatGPT o a Gemini. Pídele primero una tabla, comprueba los números y luego pregúntale qué tienen en común los que mejor van. Todo eso se puede hacer gratis.",
+  "bloques": [
+    {
+      "rotulo": "Lo que necesitas",
+      "titulo": "Qué es gratis y qué no",
+      "tarjetas": [
+        {
+          "t": "Las estadísticas: gratis",
+          "d": "Instagram se las enseña a cualquier cuenta pública, sea personal o profesional. Puedes mirar hasta 90 días atrás."
+        },
+        {
+          "t": "La IA: gratis, con límite",
+          "d": "ChatGPT deja subir imágenes sin suscripción, con un tope propio. Si llegas, te dice cuándo puedes seguir."
+        },
+        {
+          "t": "La hoja de cálculo: de pago",
+          "d": "Sacar los datos desde la app en un archivo pide un plan de pago de Meta. No te hace falta: con capturas te apañas."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Paso a paso",
+      "pasos": [
+        "Comprueba que tu cuenta es pública. Con una cuenta privada no hay estadísticas.",
+        "Entra en tu perfil, abre un reel y toca «View insights» (en tu móvil saldrá en tu idioma). Haz una captura.",
+        "Repite con los diez últimos. Coge también los que fueron mal: sin ellos la IA no tiene con qué comparar.",
+        "Sube las capturas a la IA, tres o cuatro cada vez, y pega el primer texto de los de abajo. Te hará una tabla.",
+        "Repasa la tabla con las capturas al lado. Si un número baila, corrígelo antes de seguir.",
+        "Añade a mano lo que las capturas no cuentan: de qué iba cada reel, cómo empezaba, cuánto duraba y a qué hora salió.",
+        "Pega el segundo texto y quédate con una sola cosa para probar en los próximos cinco reels.",
+        "Dentro de un mes, repite y compara."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Te paso capturas de las estadísticas de mis reels. Haz una tabla con una fila por reel: visualizaciones, cuentas que lo han visto, tiempo medio de visualización y seguidores conseguidos. Copia los números tal cual. Si uno no se lee, pon «no se lee» y no lo inventes. Todavía no analices nada.",
+        "Esta es la tabla corregida, con el tema, la primera frase, la duración y la hora de cada reel. Compara los tres mejores con los tres peores. Dime qué cambia entre unos y otros, qué puede ser casualidad por tener pocos datos y qué probarías tú en los próximos cinco reels. Una sola prueba cada vez.",
+        "Estas son las primeras frases de mis diez reels y el tiempo medio que aguanta la gente en cada uno. Dime cuáles tardan demasiado en ir al grano y reescribe las tres peores en menos de diez palabras, con mi forma de hablar.",
+        "Llévame la contraria: ¿qué parte de tu análisis es la más floja y qué dato me haría falta para estar seguro?"
+      ]
+    },
+    {
+      "rotulo": "Qué mirar",
+      "titulo": "Los números que sí cuentan algo",
+      "puntos": [
+        "**Tiempo medio de visualización:** lo que aguanta la gente. Compáralo con el segundo en el que sueltas lo interesante.",
+        "**Visualizaciones y cuentas:** las primeras cuentan también las repeticiones; las segundas, personas distintas. Si hay muchas más visualizaciones que cuentas, te están viendo más de una vez.",
+        "**Seguidores conseguidos:** cuántos te siguieron por ese reel. Un vídeo con pocas visualizaciones y muchos seguidores merece una segunda parte.",
+        "**Interacciones:** me gusta, comentarios, guardados y veces que se ha compartido.",
+        "**Cuándo se conecta tu gente:** sale a partir de 100 seguidores."
+      ]
+    },
+    {
+      "rotulo": "Un caso real",
+      "titulo": "Lo que vimos en nuestra propia cuenta",
+      "parrafos": [
+        "Lo hicimos con los primeros vídeos de TokenTapas. La gente aguantaba, de media, unos seis segundos y medio. ¿Y cuándo soltaba el camarero el truco? Hacia el segundo nueve. O sea, servíamos la tapa cuando el cliente ya estaba en la calle.",
+        "Así que cambiamos una cosa: el problema va en las primeras palabras y el truco llega antes. ¿Ha funcionado? Todavía no lo sabemos, hacen falta más vídeos. Esa es la gracia de cambiar solo una cosa: cuando lleguen los números, sabremos a qué se deben."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**La IA lee mal algún número.** Un 1.300 puede acabar en 13.000. Por eso la tabla va primero y el análisis después.",
+        "**Diez reels son pocos.** Te dan pistas, no verdades. Si te jura que los martes a las siete triunfas, pregúntale con cuántos vídeos lo ha calculado.",
+        "**No sabe por qué ha ido bien.** Solo ve lo que le das. Si aquel día te compartió alguien conocido, cuéntaselo.",
+        "**No des tu contraseña** a ninguna web que prometa analizar tu cuenta. Con capturas no hace falta.",
+        "**Tapa lo que sea de otros:** nombres, fotos o mensajes. En ChatGPT puedes apagar «Improve the model for everyone», en Settings → Data controls, para que no aprenda de tus chats."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Puede la IA entrar sola en mi Instagram?",
+          "r": "Para esto no hace falta. Le das capturas y listo: ve lo que tú le enseñas y nada más."
+        },
+        {
+          "p": "¿Qué IA es mejor para leer capturas?",
+          "r": "Cambia cada poco. La clasificación del día está en [¿Qué IA uso para entender fotos y capturas?](/que-ia-uso/entender-fotos-y-capturas/)."
+        },
+        {
+          "p": "Gemini no me deja subir la captura, ¿qué hago?",
+          "r": "Suele tener arreglo: lo contamos en [Gemini no me deja subir una foto](/guias/gemini-no-me-deja-subir-una-foto/)."
+        },
+        {
+          "p": "¿Sirve para analizar la cuenta de otro?",
+          "r": "Solo con lo que se ve desde fuera: temas, textos y me gusta. Las estadísticas de una cuenta las ve su dueño."
+        },
+        {
+          "p": "¿Me va a traer seguidores?",
+          "r": "Nadie te lo puede prometer. Lo que sí consigues es dejar de publicar a ciegas. Y para el siguiente vídeo, aquí tienes [cómo hacer un reel con IA](/guias/hacer-un-reel-con-ia/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de Instagram: qué son las estadísticas",
+      "url": "https://help.instagram.com/788388387972460/"
+    },
+    {
+      "nombre": "Ayuda de Instagram: ver las estadísticas de la cuenta",
+      "url": "https://help.instagram.com/1533933820244654/"
+    },
+    {
+      "nombre": "Ayuda de Instagram: ver las estadísticas de tus reels",
+      "url": "https://help.instagram.com/202865988324236/"
+    },
+    {
+      "nombre": "Ayuda de Meta: exportar las estadísticas de Instagram",
+      "url": "https://www.meta.com/help/subscriptions/882345181477896/"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: controles de datos",
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+    }
+  ],
+  "tareas": [
+    "entender-fotos-y-capturas",
+    "trabajo-y-negocio"
+  ],
+  "clases": [
+    "el-prompt-perfecto"
+  ],
+  "trucos": []
+}

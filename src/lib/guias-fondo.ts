@@ -11,7 +11,7 @@ export interface BloqueGuia {
   tarjetas?: { t: string; d: string }[]; preguntas?: { p: string; r: string }[];
 }
 export interface GuiaFondo {
-  slug: string; ia: string | null; comparar?: [string, string]; atasco?: string; empresa_de?: string; publicado: string; comprobado: string;
+  slug: string; ia: string | null; comparar?: [string, string]; atasco?: string; empresa_de?: string; practica?: boolean; publicado: string; comprobado: string;
   titulo: string; titulo_google: string; descripcion: string; respuesta: string;
   bloques: BloqueGuia[]; fuentes: { nombre: string; url: string }[];
   tareas?: string[]; clases?: string[]; trucos?: string[];
@@ -21,9 +21,11 @@ export interface GuiaFondo {
 const textosDe = (g: GuiaFondo) => [g.titulo, g.titulo_google, g.descripcion, g.respuesta, ...g.bloques.flatMap((b) => [
   b.rotulo, b.titulo, ...(b.parrafos ?? []), ...(b.puntos ?? []), ...(b.pasos ?? []), ...(b.prompts ?? []),
   ...(b.tarjetas ?? []).flatMap((x) => [x.t, x.d]), ...(b.preguntas ?? []).flatMap((x) => [x.p, x.r])])];
+// Las guías prácticas enseñan el camino gratis: pueden decir «gratis» y «de pago», nunca precios (igual que `sinPalabrasGratis` de los agentes).
+const soloGratis = (t: string) => t.replace(/gratis|de pago|suscripci[oó]n(es)?|sin pagar/gi, ' ');
 export const guiasFondo: GuiaFondo[] = Object.values(import.meta.glob<GuiaFondo>('../../data/guias-fondo/*.json', { eager: true, import: 'default' }))
   .filter((g) => {
-    const malo = (g?.atasco && !iaPorSlug(g.atasco)) || (g?.comparar && (g.comparar.length !== 2 || !g.comparar.every(iaPorSlug))) || !g?.slug || !g.bloques?.length || !g.fuentes?.length || textosDe(g).some((t) => hablaDePago(t) || hablaDeLugar(t));
+    const malo = (g?.atasco && !iaPorSlug(g.atasco)) || (g?.comparar && (g.comparar.length !== 2 || !g.comparar.every(iaPorSlug))) || !g?.slug || !g.bloques?.length || !g.fuentes?.length || (g.practica && (g.ia || g.comparar || g.atasco)) || textosDe(g).some((t) => hablaDePago(g.practica ? soloGratis(t) : t) || hablaDeLugar(t));
     if (malo) console.warn(`Guía a fondo «${g?.slug}»: no se publica (falta algo o habla de pago o de un lugar).`);
     return !malo;
   })
@@ -36,6 +38,8 @@ export const comparativasDe = (slug: string) => comparativas.filter((g) => g.com
 // «¿Se te ha atascado?» (17 dic 2026): guías con `atasco: ia`, para quien busca un error concreto.
 export const atascos = guiasFondo.filter((g) => g.atasco);
 export const atascosDe = (slug: string) => atascos.filter((g) => g.atasco === slug);
+// «Cómo se hace, por el camino gratis» (26 dic 2026): guías con `practica: true`.
+export const practicas = guiasFondo.filter((g) => g.practica);
 // Guía sobre la empresa que hace una IA (23 dic 2026): `empresa_de: ia`. Se enlaza desde la ficha de esa IA.
 export const empresaDe = (slug: string) => guiasFondo.find((g) => g.empresa_de === slug);
 // Las 18 tareas repartidas según cuál de las dos va delante hoy. `fuera`: alguna de las dos no sale en esa lista.

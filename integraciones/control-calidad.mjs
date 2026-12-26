@@ -141,6 +141,9 @@ export function revisar(raiz, { hoy } = {}) {
     if (!ficha.html.includes(`href="${g.ruta}"`) || !g.html.includes(`href="${ruta}"`)) mal(ruta, `la ficha y su guía (${g.ruta}) tienen que enlazarse`);
   }
 
+  // OpenAI retiró los GPTs el 11 dic 2026 y la web seguía diciendo que se podían usar (26 dic 2026)
+  for (const p of paginas) if (/GPTs que ya existen|GPTs[^<.]{0,80}retirar|los que ya existen se pueden seguir usando/.test(p.html)) mal(p.ruta, 'dice que los GPTs de ChatGPT siguen activos: OpenAI los retiró el 11 dic 2026');
+
   // Enlaces de Instagram y TikTok (/ig/ y /tt/): si faltan sus reglas, dejan de abrirse los de los vídeos publicados (fallo 6)
   const saltos = path.join(raiz, '_redirects');
   for (const r of faltanReglas(fs.existsSync(saltos) ? fs.readFileSync(saltos, 'utf8') : '')) mal('/_redirects', `falta la regla «${r}»`);

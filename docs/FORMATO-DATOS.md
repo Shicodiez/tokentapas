@@ -478,7 +478,7 @@ Respuesta larga a una pregunta que la gente busca en Google. Sale en `/guias/<sl
 | Campo | Qué es |
 |---|---|
 | `slug` | Igual que el nombre del archivo. No se cambia una vez publicado |
-| `ia` | Slug de la IA de la que habla, o `null`. Una guía como mucho por IA. La guía cuenta qué es y para qué sirve; lo gratis y sus límites, la ficha: la palabra «gratis» no puede salir en ninguna guía (la web no la enseñaría) |
+| `ia` | Slug de la IA de la que habla, o `null`. Una guía como mucho por IA. La guía cuenta qué es y para qué sirve; lo gratis y sus límites, la ficha: la palabra «gratis» no puede salir (la web no la enseñaría), salvo en las guías con `practica` |
 | `publicado`, `comprobado` | `AAAA-MM-DD`. `comprobado` solo cambia si se han vuelto a mirar las fuentes |
 | `titulo` | La pregunta, como la haría una persona. Es el titular |
 | `titulo_google` | Hasta 65 letras, con las palabras que se buscan |
@@ -488,6 +488,7 @@ Respuesta larga a una pregunta que la gente busca en Google. Sale en `/guias/<sl
 | `comparar` | Solo en las comparativas (17 dic 2026): las dos IAs, `["chatgpt", "gemini"]`, con `ia: null`. Salen en «Cara a cara» del índice y enlazadas desde las dos fichas. Si una de las dos no sale en los rankings (Copilot, Meta AI: `SIN_RANKING` en `agentes/comun/guia-fondo-validacion.mjs`), va SIN el bloque `cara-a-cara`. El Vigilante avisa si `comprobado` pasa de 35 días. El `slug` es `<una>-o-<otra>` y su dirección en cada idioma va en `src/idiomas/rutas/` |
 | `atasco` | Solo en las páginas de «¿Se te ha atascado?» (17 dic 2026): el slug de la IA que falla, con `ia: null`. Puede haber varias por IA. Todo sale de la ayuda oficial de esa IA; los mensajes de error se copian tal cual salen en pantalla |
 | `empresa_de` | Solo en las guías sobre la empresa que hace una IA (23 dic 2026): el slug de la IA, con `ia: null`. La ficha de esa IA la enlaza en «¿Quién está detrás?» |
+| `practica` | `true` solo en las guías «cómo hacer X con IA» (26 dic 2026), con `ia: null`. Son las únicas que pueden decir «gratis», «de pago» y «suscripción», porque enseñan el camino gratis: cada paso comprobado como gratis en la ayuda oficial y, si algo pide pagar, se dice. Sin precios ni nombres de planes. Salen en «Manos a la obra» del índice |
 | `bloques[].especial` | Datos que pone el código: `puestos` (los de su `ia`), `tabla-tareas`, `mas-primeras`, `cara-a-cara` (marcador y tabla de las dos IAs de `comparar`). Los puestos NUNCA se escriben en el texto: cambian cada día |
 | `fuentes` | `nombre` y `url`. Todo dato de una IA sale de una de ellas, a ser posible su ayuda oficial |
 | `tareas`, `clases`, `trucos` | Slugs para «Sigue por aquí» |

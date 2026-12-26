@@ -8,7 +8,7 @@ import Compartir from '../../components/Compartir.astro';
 import Especialidad from '../../components/Especialidad.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { autorArticulo } from '../../lib/titular';
-import { guiasFondo, comparativas, atascos, caraACara, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
+import { guiasFondo, comparativas, atascos, practicas, caraACara, rico, relacionadoDe, type GuiaFondo } from '../../lib/guias-fondo';
 import { tareas, resultadoDe, ordenarFilas, puestosDe, iaPorSlug, fecha } from '../../lib/data';
 export function getStaticPaths() {
   return guiasFondo.map((g) => ({ params: { slug: g.slug }, props: { g } }));
@@ -22,7 +22,7 @@ const grupos = duelo ? [
   { id: 'empate', ia: null, filas: duelo.empate }, { id: 'fuera', ia: null, filas: duelo.fuera },
 ].filter((x) => x.filas.length) : [];
 // En una comparativa, primero las otras comparativas.
-const otras = [...(duelo ? comparativas : g.atasco ? atascos : []), ...guiasFondo.filter((x) => !x.atasco || g.atasco)].filter((x, i, l) => x.slug !== g.slug && l.indexOf(x) === i).slice(0, 5);
+const otras = [...(duelo ? comparativas : g.atasco ? atascos : g.practica ? practicas : []), ...guiasFondo.filter((x) => !x.atasco || g.atasco)].filter((x, i, l) => x.slug !== g.slug && l.indexOf(x) === i).slice(0, 5);
 const puestos = g.ia ? puestosDe(g.ia).sort((a, b) => a.f.posicion - b.f.posicion).slice(0, 6) : [];
 // Primera de nuestra carta en cada tarea (si empatan, salen las dos).
 const primeras = tareas.map((t) => {
