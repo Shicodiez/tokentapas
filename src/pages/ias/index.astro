@@ -1,6 +1,7 @@
 ---
 // La carta (4 dic 2026, web sin nada de pago): cada IA con su mejor modelo de ahora (si está confirmado).
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import { ias, mejorModelo, fecha } from '../../lib/data';
 // La descripción sale de los datos, para que no se quede desfasada si cambia una IA o su nombre.
 const nombres = ias.map((i) => i.nombre);
@@ -15,6 +16,7 @@ const fechaDatos = ias.map((i) => mejorModelo(i)?.fecha).filter(Boolean).sort().
       <p class="intro">Las {ias.length} IAs que comparamos. Toca cualquiera para ver qué puede hacer, qué IA lleva dentro y para qué tareas va mejor.</p>
       <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a> <a class="boton" href="/ia-gratis/">¿Cuáles son gratis?</a></p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

@@ -3,6 +3,7 @@
 // Los datos salen SOLO de las fichas IA por IA de las clases 2 a 8, que ya están comprobadas en la ayuda oficial de cada IA.
 // Si cambias un dato aquí, cámbialo también en su clase (y al revés). Sin nombrar países ni regiones.
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
@@ -216,6 +217,7 @@ const siPorIa = ias.map((_, n) => filas.filter((f) => f.c[n].e === 's').length);
       <h1>Quién tiene qué</h1>
       <p class="intro">Todo lo que has visto en la escuela, en una sola tabla: qué función trae cada IA. Para elegir de un vistazo.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

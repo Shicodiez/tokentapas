@@ -4,6 +4,7 @@
 // (incluida la automatización y la IA) y por qué existe la web. Todo lo que pone aquí tiene que ser
 // verdad: si cambia cómo trabajan los agentes, hay que cambiar esta página.
 import Base from '../layouts/Base.astro';
+import Parroquia from '../components/bar/Parroquia.astro';
 import { redes } from '../data/redes';
 // Sergio, 17 dic 2026: aquí no sale su nombre; está en el aviso legal y en Privacidad, donde lo pide la ley.
 const pasos = [
@@ -27,6 +28,7 @@ const pasos = [
       <h1>Quiénes somos y cómo lo hacemos</h1>
       <p class="intro">TokenTapas explica qué IA va mejor para cada cosa y cómo sacarle partido, en raciones pequeñas y en lenguaje sencillo. Aquí te contamos quién está detrás, por qué existe y cómo se hace cada página, también la parte que hace la IA.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

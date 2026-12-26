@@ -4,6 +4,7 @@
 // Si no está claro en una fuente oficial: «por confirmar».
 // Ojo al mantenerla: en otoño de 2026 los GPTs (ChatGPT) y los Gems (Gemini) se están cambiando por «skills». Revisar fechas.
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
@@ -111,6 +112,7 @@ const siguientes = lecciones.slice(4, 8);
       <h1>Asistentes a medida</h1>
       <p class="intro">Si le pides a la IA lo mismo una y otra vez, enséñaselo una sola vez. Eso es un asistente a medida: GPTs, Gems, skills, agentes… Cada casa le pone un nombre, y en 2026 casi todas están acabando en el mismo: <strong>skills</strong>.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

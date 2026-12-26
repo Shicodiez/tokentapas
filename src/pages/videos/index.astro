@@ -3,6 +3,7 @@
 // Quien llega de un vídeo encuentra arriba del todo el truco que acaba de ver. La lista sale sola: src/lib/videos.ts.
 // Lleva noindex: es un atajo para quien ya nos conoce, no una página para el buscador.
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import { redes } from '../../data/redes';
 import { fecha } from '../../lib/data';
 import { videosPublicados } from '../../lib/videos';
@@ -16,6 +17,7 @@ const anteriores = resto.slice(0, 40);
       <h1>¿Vienes de un vídeo?</h1>
       <p class="intro">Aquí tienes entero lo que te ha contado el camarero, con sus pasos y su fuente.</p>
     </div>
+    <Parroquia />
   </header>
   <div class="led" aria-hidden="true"></div>
   <div class="envoltorio bloque-portada fin-pagina de-video">

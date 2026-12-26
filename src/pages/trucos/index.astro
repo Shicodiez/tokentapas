@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import { trucos, iaPorSlug, fecha } from '../../lib/data';
 ---
 <Base titulo="Trucos de la casa: cómo sacarle partido a cada IA, paso a paso" descripcion="Trucos prácticos para ChatGPT, Claude, Gemini y las demás IAs, explicados paso a paso a partir de sus guías oficiales." tipo="CollectionPage" modificado={trucos[0]?.fecha} migas={[{ nombre: 'Trucos de la casa', url: '/trucos/' }]}>
@@ -8,6 +9,7 @@ import { trucos, iaPorSlug, fecha } from '../../lib/data';
       <h1>Trucos de la casa</h1>
       <p class="intro">Un truco nuevo cada día, sacado de las guías oficiales y explicado paso a paso.</p>
     </div>
+    <Parroquia />
   </header>
   <div class="led" aria-hidden="true"></div>
   <div class="envoltorio lectura" style="padding-top:40px">

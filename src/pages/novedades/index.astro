@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data';
 ---
@@ -11,6 +12,7 @@ import { novedadesEnLista as novedades, fecha, fechaCorta } from '../../lib/data
       <p class="intro">Lo nuevo de las IAs que usas, contado en pocas líneas y con el enlace a la fuente original.</p>
       <p class="seguir-rss" data-idioma="completa">¿Quieres que te avise tu lector de noticias? Añade <a href="/rss.xml">nuestro RSS</a>: novedades y trucos, sin dar tu correo.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
   <section class="envoltorio lectura bloque-portada">

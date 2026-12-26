@@ -3,6 +3,7 @@
 // Datos: data/resultados/<tarea>.json (notas y puestos, los pone el código) y data/guias/<tarea>.json (texto en español sencillo).
 // Las 18 páginas existen siempre (lista fija de agentes/tareas.json); sin datos, salen «en preparación».
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import PizarraResultados from '../../components/PizarraResultados.astro';
 import GraficoNotas from '../../components/GraficoNotas.astro';
 import EvolucionPuestos from '../../components/EvolucionPuestos.astro';
@@ -70,6 +71,7 @@ const datosGoogle = r && r.ranking.length ? [
       )}
       {aviso && <p class="aviso-fijo" role="note"><strong>Importante:</strong> {aviso}</p>}
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

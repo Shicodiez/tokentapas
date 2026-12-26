@@ -2,6 +2,7 @@
 // «IA gratis» (Sergio, 18 dic 2026): mucha gente busca IAs gratis. Qué da gratis cada una de las 10, con qué límites
 // y si tiene plan de pago, SIN precios. Todo sale de data/plan-gratis.json (solo Claude, desde la ayuda oficial).
 import Base from '../layouts/Base.astro';
+import Parroquia from '../components/bar/Parroquia.astro';
 import AvisoIA from '../components/AvisoIA.astro';
 import { ias, fecha, planGratisDe } from '../lib/data';
 const filas = ias.map((ia) => ({ ia, plan: planGratisDe(ia.slug) })).filter((f) => f.plan);
@@ -19,6 +20,7 @@ const url = new URL('/ia-gratis/', Astro.site).href;
       <AvisoIA texto="Datos comprobados a mano en la ayuda oficial de cada IA. Los límites cambian a menudo: lo que te diga la app manda." />
       <p class="botones"><a class="boton" href="/que-ia-uso/">¿Para qué la quieres?</a></p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

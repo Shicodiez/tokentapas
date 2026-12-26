@@ -1,0 +1,38 @@
+---
+// Los clientes del bar, detrás de la barra, en la cabecera de las páginas de dentro (Sergio, 26 dic 2026).
+// Son adorno (alt vacío) y no tapan texto: en pantalla ancha van a la derecha; en móvil, debajo del texto.
+// Cada SVG lleva su movimiento dentro y se queda quieto si el móvil pide menos movimiento. Dibujos: agentes/bar-web/clientes.py
+const archivos = import.meta.glob<string>('./clientes/*.svg', { query: '?url&no-inline', import: 'default', eager: true });
+const ruta = Astro.url.pathname;
+// Quién sale en cada sección: parejas que pegan con lo que se cuenta. Si hay varias, cada página coge siempre la misma.
+const REPARTO: [RegExp, string[][]][] = [
+  [/^\/que-ia-uso\/(programar|crear-web-o-app|trabajo-y-negocio)/, [['cliente-07-portatil', 'clienta-05-portatil']]],
+  [/^\/que-ia-uso\/(escribir|escritura|papeles|mates|traducir)/, [['clienta-03-apunta', 'cliente-06-cafe'], ['clienta-05-apunta', 'cliente-01-periodico']]],
+  [/^\/que-ia-uso\/(crear-|retocar|entender)/, [['clienta-07-fotos', 'cliente-05-saluda'], ['clienta-07-fotos', 'clienta-02-saluda']]],
+  [/^\/que-ia-uso\/(buscar|leer|ciencia|dudas)/, [['cliente-06-lupa', 'clienta-03-apunta'], ['clienta-03-lupa', 'cliente-08-periodico']]],
+  [/^\/que-ia-uso\//, [['cliente-02-habla', 'clienta-02-movil']]],
+  [/^\/ias\//, [['clienta-04-tapa', 'cliente-08-bebe']]],
+  [/^\/ia\//, [['clienta-01-cafe', 'cliente-03-bebe'], ['cliente-05-movil', 'clienta-06-tapa'], ['cliente-02-bebe', 'clienta-05-portatil'], ['clienta-04-tapa', 'cliente-07-portatil']]],
+  [/^\/ia-gratis\//, [['cliente-06-lupa', 'cliente-02-habla']]],
+  [/^\/trucos\/$/, [['cliente-05-movil', 'clienta-02-movil']]],
+  [/^\/trucos\//, [['clienta-05-portatil', 'cliente-05-movil'], ['clienta-02-movil', 'cliente-03-bebe'], ['cliente-07-portatil', 'clienta-01-cafe']]],
+  [/^\/novedades\/$/, [['cliente-01-periodico', 'clienta-06-habla']]],
+  [/^\/novedades\//, [['cliente-08-periodico', 'clienta-01-habla'], ['cliente-01-periodico', 'clienta-04-habla'], ['cliente-01-periodico', 'cliente-02-habla']]],
+  [/^\/guias\/$/, [['clienta-03-apunta', 'cliente-06-cafe']]],
+  [/^\/guias\//, [['clienta-03-lupa', 'cliente-06-cafe'], ['clienta-05-apunta', 'cliente-02-bebe'], ['cliente-03-lupa', 'clienta-06-tapa']]],
+  [/^\/escuela\/$/, [['clienta-05-apunta', 'cliente-07-portatil']]],
+  [/^\/escuela\//, [['clienta-05-portatil', 'cliente-06-cafe'], ['clienta-03-apunta', 'cliente-05-movil'], ['cliente-07-portatil', 'clienta-02-movil']]],
+  [/^\/tematicas\//, [['clienta-07-fotos', 'cliente-03-lupa']]],
+  [/^\/lo-que-se-cuece\//, [['clienta-01-habla', 'clienta-06-tapa']]],
+  [/^\/videos\//, [['clienta-07-fotos', 'cliente-05-saluda']]],
+  [/^\/(buscar|fuentes)\//, [['cliente-03-lupa', 'clienta-03-lupa']]],
+  [/^\/contacto\//, [['clienta-02-saluda', 'cliente-05-saluda']]],
+  [/^\/404/, [['cliente-04-lupa', 'cliente-06-lupa']]],
+];
+const posibles = REPARTO.find(([r]) => r.test(ruta))?.[1] ?? [['clienta-04-habla', 'cliente-08-bebe']];
+const suma = [...ruta].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
+const gente = posibles[suma % posibles.length].map((x) => archivos[`./clientes/${x}.svg`]);
+---
+<div class="parroquia" aria-hidden="true">
+  <div class="parroquia-gente">{gente.map((src) => <img src={src} alt="" width="740" height="850" decoding="async" />)}</div>
+</div>

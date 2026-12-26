@@ -1,6 +1,7 @@
 ---
 // Página de una guía a fondo. El texto sale de data/guias-fondo/<slug>.json; los puestos y la tabla los pone el código.
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import DueloBarras from '../../components/DueloBarras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
@@ -54,6 +55,7 @@ const preguntasGoogle = dudas.length ? [{ '@type': 'FAQPage', mainEntity: dudas.
         {ia && <p class="botones"><a class="boton" href={ia.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{ia.nombre}</span></span></a> <a class="boton secundario" href={`/ia/${ia.slug}/`}>{g.ia ? <span>Qué da gratis <span translate="no">{ia.nombre}</span></span> : 'Ver la ficha'}</a></p>}
         {duelo && <p class="botones">{duelo.ias.map((x, i) => <a class:list={['boton', { secundario: i }]} href={x.web} rel="noopener nofollow" target="_blank"><span>Abrir <span translate="no">{x.nombre}</span></span></a>)}</p>}
       </div>
+      <Parroquia />
     </header>
     <div class="led" aria-hidden="true"></div>
     <div class="envoltorio raciones fin-pagina escuela">

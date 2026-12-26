@@ -8,6 +8,7 @@
 // Copilot («Navegar con Copilot» terminó como prueba y pasa a Copilot Cowork, Microsoft 365 Premium, solo en algunos lugares),
 // DeepSeek Harness (vista previa: no dice si es gratis), Meta AI y Qwen (sin ayuda oficial de app de escritorio).
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
@@ -152,6 +153,7 @@ const siguientes = lecciones.slice(6, 9);
       <h1>La IA en tu ordenador y en el navegador</h1>
       <p class="intro">La IA ya no vive solo en una pestaña. Se instala en el ordenador, se mete en el navegador y algunas hasta <strong>mueven el ratón por ti</strong>. Aquí te contamos qué puede hacer cada una, qué permisos le das y cómo quitárselos.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

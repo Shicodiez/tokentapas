@@ -2,6 +2,7 @@
 // Contacto (auditoría del 22 dic 2026: el correo solo salía dentro del aviso legal).
 // Sin formulario: un formulario necesita guardar datos en algún sitio y la web no guarda nada tuyo.
 import Base from '../layouts/Base.astro';
+import Parroquia from '../components/bar/Parroquia.astro';
 import { redes } from '../data/redes';
 const correo = 'tokentapas@gmail.com';
 ---
@@ -13,6 +14,7 @@ const correo = 'tokentapas@gmail.com';
       <p class="intro">¿Has visto un dato mal, echas en falta una IA o tienes un truco que merece salir aquí? Escríbenos.</p>
       <p class="botones"><a class="boton" href={`mailto:${correo}`} translate="no">{correo}</a></p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
   <section class="envoltorio lectura bloque-portada fin-pagina" aria-labelledby="t-para-que">

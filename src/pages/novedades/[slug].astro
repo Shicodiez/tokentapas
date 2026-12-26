@@ -1,6 +1,7 @@
 ---
 import { autorArticulo } from '../../lib/titular';
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
 import Compartir from '../../components/Compartir.astro';
 import { novedades, iaPorSlug, fecha } from '../../lib/data';
@@ -23,6 +24,7 @@ const { Content } = n;
         <h1>{n.titulo}</h1>
         {n.resumen && <p class="intro">{n.resumen}</p>}
       </div>
+      <Parroquia />
     </header>
     <div class="led" aria-hidden="true"></div>
     <div class="envoltorio lectura novedad-cuerpo fin-pagina">

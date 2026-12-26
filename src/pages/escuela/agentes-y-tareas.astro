@@ -9,6 +9,7 @@
 // Mistral (el Chat clásico desaparece y todo pasa a Vibe Work; tareas programadas en vista previa),
 // Meta AI (solo el anuncio del 24 jul 2026, «en algunos mercados»), Grok (la búsqueda a fondo no tiene ayuda oficial) y Qwen.
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
@@ -197,6 +198,7 @@ const siguientes = lecciones.slice(7, 9);
       <h1>Agentes y tareas automáticas</h1>
       <p class="intro">Hasta ahora, la IA contestaba cuando le preguntabas. Ahora también <strong>trabaja mientras tú haces otra cosa</strong>: investiga media hora seguida, te manda un resumen cada mañana o prepara un trabajo entero. Aquí te contamos cómo se usa, qué tiene cada IA y dónde está el freno.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

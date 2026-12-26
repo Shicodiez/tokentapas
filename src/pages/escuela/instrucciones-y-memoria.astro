@@ -3,6 +3,7 @@
 // Regla de la escuela: cada dato de una IA concreta sale de su ayuda o documentación oficial, con enlace y fecha.
 // Si no está claro en una fuente oficial: «por confirmar».
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
@@ -110,6 +111,7 @@ const siguientes = lecciones.slice(2, 6);
       <h1>Instrucciones y memoria</h1>
       <p class="intro">Cuéntale a tu IA una sola vez quién eres y cómo te gustan las respuestas, y deja de repetírselo en cada chat. Y de paso, mira qué recuerda de ti y cómo borrarlo.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

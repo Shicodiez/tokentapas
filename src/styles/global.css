@@ -647,3 +647,77 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .mapa-puestos .mp-ambar a{background:rgba(255,180,94,.08)}
 .mapa-puestos .mp-ambar strong{color:var(--ambar)}
 .mapa-puestos .mp-gris strong{color:var(--gris)}
+
+/* ===== El bar con gente y movimiento en toda la web (Sergio, 26 dic 2026) =====
+   Cabeceras de dentro: la pared del bar de los vídeos, azulejos, la barra y dos clientes haciendo cosas.
+   Dentro de la cabecera los colores se dan la vuelta (letra oscura sobre pared clara); las pizarras se quedan como siempre. */
+.cabeza-pagina.facetas{--crema:#2A1A10;--gris:#5C4736;--ambar:#9C3515;--ambar-claro:#7E2A10;--azulejo:#9C3515;--oliva-claro:#4B5C1E;--linea:rgba(60,35,15,.28);--vermut:#8F3E1C;
+  position:relative;padding-top:34px;padding-bottom:0;color:#2A1A10;background:url(../components/bar/zocalo.svg) 50% calc(100% - 34px)/640px 75px repeat-x,#EFE2B8}
+.cabeza-pagina.facetas::after{content:"";display:block;position:relative;z-index:2;height:34px;background:linear-gradient(180deg,#E5E8EA 0 3px,#B9BEC3 3px 15px,transparent 15px),repeating-linear-gradient(90deg,#7A4E2E 0 14px,#6A4226 14px 124px)}
+.cabeza-pagina.facetas .intro,.cabeza-pagina.facetas .ficha-texto>p{color:#3D2A1C}
+.cabeza-pagina.facetas .chapas li{background:rgba(255,253,246,.75);color:#2A1A10}
+.cabeza-pagina.facetas .chapas li.ok{background:#4B5C1E;color:#FFFDF6;border-color:#4B5C1E}
+.cabeza-pagina.facetas .chapas li.ambar{background:#FFB45E;border-color:#FFB45E;color:#1B1410}
+.cabeza-pagina.facetas .chapas li.revision{background:transparent}
+.cabeza-pagina.facetas .boton{color:#1B1410;box-shadow:4px 5px 0 rgba(60,35,15,.25)}
+.cabeza-pagina.facetas .boton:hover{background:#FFB45E}
+.cabeza-pagina.facetas .boton.secundario{color:#2A1A10;box-shadow:none}
+.cabeza-pagina.facetas .boton.secundario:hover{background:#2A1A10;color:#FFFDF6}
+.cabeza-pagina.facetas .brillo{text-shadow:none}
+.cabeza-pagina.facetas .buscar-fila input{background:#FFFDF6;border-color:#7A5634}
+.cabeza-pagina.facetas .tabla{--crema:#F5E9D8;--gris:#B9B19F;--ambar:#FFB45E;--ambar-claro:#FFD39A;--azulejo:#FFB45E;--oliva-claro:#A9BB5C;--linea:rgba(245,233,216,.16);color:#F5E9D8;box-shadow:7px 9px 0 rgba(60,35,15,.3)}
+.cabeza-pagina.facetas .tabla .brillo{text-shadow:0 0 6px #FFB45E,0 0 22px rgba(255,138,42,.6)}
+.cabeza-pagina.facetas .tabla .boton{box-shadow:none}
+/* La gente */
+.parroquia{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 20px;pointer-events:none}
+.parroquia-gente{display:flex;justify-content:flex-end;align-items:flex-end;gap:4px;height:138px;margin-top:4px}
+.parroquia-gente img{display:block;width:auto;height:100%;aspect-ratio:740/850}
+.parroquia-gente img:first-child{height:108%}
+.cuatro .parroquia-gente{justify-content:center}
+@media (min-width:981px){
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top)){min-height:330px;display:flex;flex-direction:column}
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top))>.envoltorio{width:100%;flex:1 0 auto;padding-bottom:96px}
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top))>.envoltorio>*{max-width:600px}
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top))>.parroquia{position:absolute;left:0;right:0;bottom:34px;width:100%}
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top)) .parroquia-gente{height:215px;width:400px;margin:0 0 0 auto;background:url(../components/bar/estante.svg) 50% 0/400px auto no-repeat;padding-top:0}
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top)) .parroquia-gente img{height:205px;margin-inline-start:-6px}
+  .cabeza-pagina.facetas:not(.cuatro):not(:has(.ficha-top)) .parroquia-gente img:first-child{height:222px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Pasar de página como quien pasa de sala (donde el navegador lo sabe hacer) */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation-duration:.14s}
+  ::view-transition-new(root){animation-duration:.22s}
+  /* Los clientes entran al abrir la página */
+  .parroquia-gente img{animation:entra .5s cubic-bezier(.2,1.4,.4,1) both}
+  .parroquia-gente img:last-child{animation-delay:.14s}
+  @keyframes entra{from{transform:translateY(100%)}}
+  .parroquia-gente{overflow:clip;overflow-clip-margin:0px}
+  /* La gilda del logo se balancea */
+  .logo img{transform-origin:50% 8%;animation:gilda 1.6s ease-in-out .4s 1}
+  .logo:hover img{animation:gilda2 .9s ease-in-out infinite}
+  @keyframes gilda{20%{transform:rotate(16deg)}45%{transform:rotate(-12deg)}70%{transform:rotate(6deg)}}
+  @keyframes gilda2{25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+  /* Una luz recorre el neón */
+  .led{background:linear-gradient(90deg,var(--ambar) 0 42%,#FFF3DC 50%,var(--ambar) 58%) 0 0/300% 100%;animation:neon 7s linear infinite}
+  @keyframes neon{from{background-position:150% 0}to{background-position:0 0}}
+  /* Todo lo que se puede tocar responde */
+  .boton,.franja-tareas a,.menu a,.placa,.fichas a,.trucos-mini a,.comandas a,.truco-dia,.chapa{transition:transform .22s cubic-bezier(.2,1.8,.4,1),border-color .15s,background-color .15s,filter .15s}
+  .boton:hover,.franja-tareas a:hover{transform:translateY(-3px) rotate(-1.2deg)}
+  .boton:active,.franja-tareas a:active{transform:translateY(1px) scale(.97)}
+  .placa:hover,.fichas a:hover,.trucos-mini a:hover{transform:translateY(-6px) rotate(-1.2deg)}
+  li:nth-child(even)>.placa:hover,.fichas li:nth-child(even) a:hover,.trucos-mini li:nth-child(even) a:hover{transform:translateY(-6px) rotate(1.2deg)}
+  .truco-dia:hover{transform:translateY(-5px) rotate(-.5deg)}
+  .comandas a:hover{transform:translateX(8px)}
+  .comandas a:hover .comanda-fecha{animation:tic .4s ease-in-out}
+  @keyframes tic{30%{transform:rotate(-8deg)}70%{transform:rotate(6deg)}}
+  /* Al bajar, las tarjetas se van poniendo sobre la barra, como quien sirve. Solo CSS: si el navegador no sabe, salen puestas. */
+  @supports (animation-timeline:view()){
+    .racion,.fichas li,.placas li,.trucos-mini li,.comandas li,.cuece-lista li,.usadas li,.pared-tapa{animation:sirve linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+    .fichas li:nth-child(even),.placas li:nth-child(even),.trucos-mini li:nth-child(even),.racion:nth-child(even){--giro:2.4deg}
+    .comandas li,.cuece-lista li,.usadas li{animation-name:llega}
+    @keyframes sirve{from{transform:translateY(46px) rotate(var(--giro,-2.4deg)) scale(.96)}}
+    @keyframes llega{from{transform:translateX(-26px)}}
+  }
+}

@@ -41,7 +41,7 @@ class Papel:
         else: s.out.append([at, s.d])
         s.d = ''
     def fill(s): s._echa(f'fill="{s.col[0]}"')
-    def stroke(s): s._echa(f'fill="none" stroke="{s.col[0]}" stroke-width="{s.w:g}" stroke-linecap="round"')
+    def stroke(s): s._echa(f'fill="none" stroke="{s.col[0]}" stroke-width="{s.w:g}" stroke-linecap="round" stroke-linejoin="round"')
     def svg(s): return ''.join(s.defs)+''.join(f'<path {a} d="{d}"/>' for a, d in s.out)
 
 pers = {d['id']: d for d in json.load(open(os.path.join(RAIZ, 'agentes/videos/piezas/personajes.json'), encoding='utf-8'))}
@@ -71,21 +71,22 @@ def camarero():
         p.poly([(x+4, y+3)]+[(dib.HCX+r*math.cos(t), dib.HCY+r*math.sin(t)) for t in [-.25+i*.07 for i in range(11)]]+[(dib.HCX+212, y+3)], '#2a0e10', jit=0)
     ps = [('c-torso', torso, 11), ('c-vaso', brazo_vaso, 17),
           ('c-trapo', brazo_trapo, 19), ('c-boca', boca, 1), ('c-cabeza', lambda p: dib.cabeza(p, d), 1007)]
-    return ''.join(pieza(*x) for x in ps)+f'<clipPath id="c-arriba"><path d="M0 0H800V{dib.MOUTH_Y}H0Z"/></clipPath><clipPath id="c-abajo"><path d="M0 {dib.MOUTH_Y}H800V1000H0Z"/></clipPath>'
+    return ''.join(pieza(*x) for x in ps)+f'<clipPath id="c-arriba"><path d="M0 0H800V{dib.MOUTH_Y}H0Z"/></clipPath><clipPath id="c-abajo"><path d="M0 {dib.MOUTH_Y-2}H800V1000H0Z"/></clipPath>'
 
-sal = os.path.join(RAIZ, 'src/components/bar/camarero.svg')
-open(sal, 'w', encoding='utf-8').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>{camarero()}</defs></svg>\n')
-print(sal, os.path.getsize(sal))
+if __name__ == '__main__':
+    sal = os.path.join(RAIZ, 'src/components/bar/camarero.svg')
+    open(sal, 'w', encoding='utf-8').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>{camarero()}</defs></svg>\n')
+    print(sal, os.path.getsize(sal))
 
 # ---------- EL BAR DE FONDO (mismas piezas que agentes/videos/piezas/fondos.py), a lo ancho ----------
 import fondos as f, random
 R = f.rect
-def escena(nombre, w, h, piezas):
+def escena(nombre, w, h, piezas, css=''):
     out = ''
     for i, (fn, sombra) in enumerate(piezas):
         c = Papel(f'{nombre}{i}'); fn(dib.P(c, 101+i*13)); out += f'<g{" filter=\'url(#s)\'" if sombra else ""}>{c.svg()}</g>'
     r = os.path.join(RAIZ, f'src/components/bar/{nombre}.svg')
-    open(r, 'w', encoding='utf-8').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><filter id="s" x="-5%" y="-5%" width="112%" height="115%"><feDropShadow dx="4" dy="5" stdDeviation="0" flood-opacity=".22"/></filter>{out}</svg>\n')
+    open(r, 'w', encoding='utf-8').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{f"<style>{css}</style>" if css else ""}<filter id="s" x="-5%" y="-5%" width="112%" height="115%"><feDropShadow dx="4" dy="5" stdDeviation="0" flood-opacity=".22"/></filter>{out}</svg>\n')
     print(r, os.path.getsize(r))
 
 W, H = 1600, 300   # se repite hacia los lados; abajo está el borde de la barra
@@ -107,10 +108,10 @@ def encimera(p):
         for i in range(3): R(p, x+14+i*42, H-104, 18, 24, '#3a3d42', jit=1)
         p.blob(x+22, H-115, 5, 5, '#d24a32'); p.blob(x+38, H-115, 5, 5, '#6fbf5a')
         for i in range(4): R(p, x+154+i*24, H-78, 16, 16, '#fbfaf5', jit=1)
-escena('pared', W, H, [(azulejos, 0), (lambda p: R(p, 0, H-106, W, 11, '#2f6b5f', jit=0), 0), (estante, 1), (encimera, 1)])
+if __name__ == '__main__': escena('pared', W, H, [(azulejos, 0), (lambda p: R(p, 0, H-106, W, 11, '#2f6b5f', jit=0), 0), (estante, 1), (encimera, 1)])
 def jamon(p):
     p.line(60, 0, 60, 36, '#5a3420', 4); p.poly([(46, 34), (74, 34), (70, 56), (50, 56)], '#e8d8a8', jit=1); p.blob(60, 66, 14, 16, '#3a2418')
     p.poly([(51, 76), (69, 76), (78, 116), (45, 116)], '#6b3a24', jit=1); p.blob(62, 185, 48, 78, '#8c3a2a', rot=.12)
     p.blob(58, 216, 32, 43, '#c0584a', rot=.12); p.blob(57, 222, 21, 28, '#f2d9c4', rot=.12)
-escena('jamon', 124, 274, [(jamon, 1)])
-escena('cosas', 300, 90, [(lambda p: (p.c.save(), p.c.translate(4, 0), p.c.scale(.62, .62), f.servilletero(p, 60, 128), f.palillero(p, 170, 130), f.plato(p, 300, 122, 72, 'aceitunas'), f.vaso(p, 424, 130, 104), p.c.restore()), 1)])
+if __name__ == '__main__': escena('jamon', 124, 274, [(jamon, 1)], '@media (prefers-reduced-motion:no-preference){g{transform-origin:60px 0;animation:mece 5s ease-in-out infinite}}@keyframes mece{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}')
+if __name__ == '__main__': escena('cosas', 300, 90, [(lambda p: (p.c.save(), p.c.translate(4, 0), p.c.scale(.62, .62), f.servilletero(p, 60, 128), f.palillero(p, 170, 130), f.plato(p, 300, 122, 72, 'aceitunas'), f.vaso(p, 424, 130, 104), p.c.restore()), 1)])

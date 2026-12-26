@@ -6,6 +6,7 @@
 // ChatGPT (qué apps hay en el plan gratis), Claude (su ayuda dice que el gratis los tiene; una página de preguntas antigua decía que no),
 // Copilot (la ayuda solo habla de Microsoft 365 Personal/Familia/Premium/Pro) y Meta AI (la ayuda de conectores es de la app «Muse»).
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import Relacionado from '../../components/Relacionado.astro';
 import { deClase } from '../../lib/relacionados';
 import { lecciones } from '../../lib/escuela';
@@ -125,6 +126,7 @@ const siguientes = lecciones.slice(5, 9);
       <h1>Conectar la IA con tus apps</h1>
       <p class="intro">Tu correo, tu calendario, tus documentos… Si los conectas, la IA puede buscar en ellos y hasta hacer cosas por ti. Es muy cómodo, pero es como darle una llave de casa: aquí te contamos <strong>qué gana, qué ve y cómo quitarle la llave</strong>.</p>
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
 

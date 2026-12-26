@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import { autorArticulo } from '../../lib/titular';
 import PizarraDetras from '../../components/PizarraDetras.astro';
 import AvisoIA from '../../components/AvisoIA.astro';
@@ -69,6 +70,7 @@ const hayResultados = tareas.some((t) => resultadoDe(t.slug));
         </div>
         <div class="ficha-detras"><PizarraDetras ia={ia} /></div>
       </div>
+      <Parroquia />
     </header>
     <div class="led" aria-hidden="true"></div>
 

@@ -1,6 +1,7 @@
 ---
 // Lista de las 18 tareas «¿Qué IA uso para…?» (nuevo rumbo, 1 dic 2026).
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import { tareas, resultadoDe, fecha } from '../../lib/data';
 import { hayUnMes } from '../../lib/movimientos';
 import { guiasFondo } from '../../lib/guias-fondo';
@@ -20,6 +21,7 @@ const revisado = filas.map(({ r }) => r?.fecha).filter(Boolean).sort().at(-1) as
       <p data-idioma="completa"><a class="enlace-fuerte" href="/que-ia-te-pega/">¿Qué IA te pega? Haz el test</a></p>
       {hayUnMes && <p data-idioma="completa"><a class="enlace-fuerte" href="/quien-sube-y-quien-baja/">Quién sube y quién baja este mes</a></p>}
     </div>
+    <Parroquia />
   </section>
   <div class="led" aria-hidden="true"></div>
   <section class="envoltorio bloque-portada" aria-labelledby="t-tareas">

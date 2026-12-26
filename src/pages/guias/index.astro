@@ -1,6 +1,7 @@
 ---
 // Índice de las guías (bloque 4, 16 dic 2026).
 import Base from '../../layouts/Base.astro';
+import Parroquia from '../../components/bar/Parroquia.astro';
 import { guiasFondo, comparativas, atascos } from '../../lib/guias-fondo';
 ---
 <Base titulo="Guías de IA para empezar: qué es cada una y cuál usar" descripcion="Respuestas claras a lo que más se busca sobre la IA: qué es Copilot, qué es Grok, cómo se usa Meta AI en WhatsApp o qué IA utilizar para cada cosa." migas={[{ nombre: 'Guías', url: '/guias/' }]} tipo="CollectionPage">
@@ -10,6 +11,7 @@ import { guiasFondo, comparativas, atascos } from '../../lib/guias-fondo';
       <h1>Guías</h1>
       <p class="intro">Las preguntas que más se hacen sobre la IA, contestadas desde cero y con la fuente de cada dato.</p>
     </div>
+    <Parroquia />
   </header>
   <div class="led" aria-hidden="true"></div>
   <section class="envoltorio bloque-portada fin-pagina">
