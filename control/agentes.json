@@ -55,9 +55,9 @@
     "nombre": "Verificador",
     "que": "Vuelve a descargar cada fuente, comprueba licencias y cifras, y solo guarda en data/ lo que coincide y tiene cita.",
     "estado": "ok",
-    "ultima": "2026-12-26T12:40",
+    "ultima": "2026-12-26T12:53",
     "proxima": "2026-12-27T06:25",
-    "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+    "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
     "avisos": [
       {
         "fecha": "2026-12-03T13:11",
@@ -441,20 +441,20 @@
       },
       {
         "fecha": "2026-12-26T12:36",
-        "nivel": "info",
-        "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
-        "slug": "grok",
-        "tipo": "modelo",
+        "nivel": "ojo",
+        "texto": "LMArena no se publica: no se ha podido comprobar la licencia de LMArena: la fuente respondió 429",
+        "slug": null,
+        "tipo": "fuente",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "cita": null
       },
       {
-        "fecha": "2026-12-26T12:36",
-        "nivel": "ojo",
-        "texto": "LMArena no se publica: no se ha podido comprobar la licencia de LMArena: la fuente respondió 429",
-        "slug": null,
-        "tipo": "fuente",
+        "fecha": "2026-12-26T12:49",
+        "nivel": "info",
+        "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
+        "slug": "grok",
+        "tipo": "modelo",
         "confirmado": false,
         "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "cita": null

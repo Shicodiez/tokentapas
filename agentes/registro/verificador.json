@@ -1,16 +1,17 @@
 {
   "agente": "verificador",
   "version": 2,
-  "fecha": "2026-12-26T11:40:00.609Z",
+  "fecha": "2026-12-26T11:53:05.109Z",
   "fecha_dia": "2026-12-26",
-  "modo": "programado (tras el Explorador)",
+  "modo": "manual",
   "estado": "ok",
-  "resumen": "LMArena no publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
+  "resumen": "LMArena publicada, Epoch publicado, OpenRouter publicado, models.dev publicado, 18 tareas con resultados.",
   "secciones": {
     "lmarena": {
-      "estado": "fallo",
-      "publicado": false,
-      "motivo": "no se ha podido comprobar la licencia de LMArena: la fuente respondió 429"
+      "estado": "ok",
+      "publicado": true,
+      "categorias": 18,
+      "fecha_datos": "2026-12-24"
     },
     "epoch": {
       "estado": "ok",
@@ -89,7 +90,7 @@
     },
     {
       "tarea": "entender-fotos-y-capturas",
-      "ranking": 7
+      "ranking": 8
     },
     {
       "tarea": "buscar-en-internet",
@@ -122,17 +123,7 @@
   },
   "avisos": [
     {
-      "fecha": "2026-12-26T12:36",
-      "nivel": "ojo",
-      "texto": "LMArena no se publica: no se ha podido comprobar la licencia de LMArena: la fuente respondió 429",
-      "slug": null,
-      "tipo": "fuente",
-      "confirmado": false,
-      "fuente": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "cita": null
-    },
-    {
-      "fecha": "2026-12-26T12:36",
+      "fecha": "2026-12-26T12:49",
       "nivel": "info",
       "texto": "Grok: el modelo «Grok 4.20 Beta (Reasoning, 0309)» no tiene equivalencia en models.dev; se queda sin capacidades.",
       "slug": "grok",
@@ -142,5 +133,5 @@
       "cita": null
     }
   ],
-  "duracion_seg": 197
+  "duracion_seg": 228
 }
