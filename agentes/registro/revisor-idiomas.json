@@ -1,137 +1,606 @@
 {
-  "fecha": "2026-12-26T21:12",
+  "fecha": "2026-12-26T22:24",
   "fecha_dia": "2026-12-26",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 23,
+  "resumen": "1341 textos revisados y dados por buenos, 89 correcciones; quedan 0 sin sello.",
+  "segundos": 82,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 3881,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4003,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "<1>All with AI:</1> in Gemini, making videos requires a paid plan. Meta AI lets you make a few for free each day. You’ve got which one works best in <2>Which AI should I use to make videos?</2>.",
+          "ahora": "<1>All with AI:</1> in Gemini, making videos requires a paid plan. Meta AI lets you make a few for free each day. You can see which one works best in <2>Which AI should I use to make videos?</2>.",
+          "motivo": "«You’ve got which one works best» es traducción literal; falta el verbo ver"
+        },
+        {
+          "antes": "We did it with TokenTapas' first videos. People stuck around for about six and a half seconds on average. And when did the waiter drop the trick? Around second nine. So we were serving the tapa when the customer was alre",
+          "ahora": "We did it with TokenTapas' first videos. People stuck around for about six and a half seconds on average. And when did the waiter drop the trick? Around the nine-second mark. So we were serving the tapa when the customer",
+          "motivo": "«second nine» no se dice en inglés; además «tapa» queda en español"
+        },
+        {
+          "antes": "<1>Your first one will be so-so.</1> Happens to all of us. The fifth is a whole different story.",
+          "ahora": "<1>Your first one will be so-so.</1> It happens to all of us. The fifth is a whole different story.",
+          "motivo": "«Happens to all of us» suena a traducción literal; falta sujeto natural"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 3881,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4002,
+      "por_revisar": 121,
+      "sellados": 121,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Só com o que dá para ver de fora: temas, textos e curtidas. As estatísticas de uma conta quem vê é o dono.",
+          "ahora": "Só com o que dá para ver de fora: temas, textos e curtidas. As estatísticas de uma conta só o dono vê.",
+          "motivo": "«quem vê é o dono» suena raro y cambia el sentido; además mezcla trato (dá/é)."
+        },
+        {
+          "antes": "O ChatGPT deixa enviar imagens sem assinatura, com um limite próprio. Se chegar lá, ele diz quando você pode continuar.",
+          "ahora": "O ChatGPT deixa enviar imagens sem assinatura, com um limite próprio. Se atingir o limite, ele diz quando você pode continuar.",
+          "motivo": "«Se chegar lá» no reproduce el original"
+        },
+        {
+          "antes": "Toque em “Captions”, escolha o idioma em que você fala e dê em “Generate Captions”. Corrija os nomes, que é onde mais erra.",
+          "ahora": "Toque em “Captions”, escolha o idioma em que você fala e toque em “Generate Captions”. Corrija os nomes, que é onde mais erra.",
+          "motivo": "«dê em» no es natural; además mezcla usted («Toque», «escolha», «Corrija») con você"
+        },
+        {
+          "antes": "Se te dá vergonha gravar você",
+          "ahora": "Se te dá vergonha de gravar você mesmo",
+          "motivo": "«Se te dá vergonha gravar você» suena raro; mejor «gravar você mesmo»"
+        },
+        {
+          "antes": "<1>Com fotos:</1> o Instagram coloca uma atrás da outra como um passa de slides, e o Edits pode dar movimento a elas com IA.",
+          "ahora": "<1>Com fotos:</1> o Instagram coloca uma atrás da outra como um slideshow, e o Edits pode dar movimento a elas com IA.",
+          "motivo": "«passa de slides» no es natural en portugués"
+        },
+        {
+          "antes": "<1>Tudo com IA:</1> no Gemini, criar vídeos pede um plano pago. O Meta AI deixa fazer alguns de graça por dia. Você vê qual vai melhor em <2>Qual IA usar para criar vídeos?</2>.",
+          "ahora": "<1>Tudo com IA:</1> no Gemini, criar vídeos exige um plano pago. O Meta AI deixa fazer alguns de graça por dia. Veja qual funciona melhor em <2>Qual IA usar para criar vídeos?</2>.",
+          "motivo": "«Você vê qual vai melhor» suena literal; «pede um plano pago» es raro"
+        },
+        {
+          "antes": "<1>Não usa o rosto nem a voz de outra pessoa</1> sem a permissão dela, mesmo que o app deixe.",
+          "ahora": "<1>Não use o rosto nem a voz de outra pessoa</1> sem a permissão dela, mesmo que o app deixe.",
+          "motivo": "«Não usa» mezcla usted con você («deixe»)"
+        },
+        {
+          "antes": "<1>Dez reels são poucos.</1> Te dão pistas, não verdades. Se ela jurar que terça às sete é sucesso garantido, pergunte com quantos vídeos ela calculou isso.",
+          "ahora": "<1>Dez reels são poucos.</1> Te dão pistas, não verdades. Se ela jurar que na terça às sete você arrasa, pergunte com quantos vídeos ela calculou isso.",
+          "motivo": "«terça às sete» sin artículo suena raro; «é sucesso garantido» añade matiz"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 20,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Le chemin gratuit qui marche le mieux se fait à deux : une IA t’aide pour l’idée et le script, tu filmes avec ton téléphone et Edits, l’appli d’Instagram, te met les sous-titres et nettoie le son. Les vidéos faites entiè",
+          "ahora": "Le chemin gratuit qui marche le mieux se fait à moitié : une IA t’aide pour l’idée et le script, tu filmes avec ton téléphone et Edits, l’appli d’Instagram, te met les sous-titres et nettoie le son. Les vidéos faites ent",
+          "motivo": "«se fait à deux» no traduce «a medias»; «en gratuit» suena raro"
+        },
+        {
+          "antes": "<1>Tout avec l’IA :</1> dans Gemini, créer des vidéos demande une formule payante. Meta AI en laisse faire quelques-unes gratuitement chaque jour. Tu as laquelle va le mieux dans <2>Quelle IA utiliser pour créer des vidé",
+          "ahora": "<1>Tout avec l’IA :</1> dans Gemini, créer des vidéos demande une formule payante. Meta AI en laisse faire quelques-unes gratuitement chaque jour. Tu trouveras laquelle convient le mieux dans <2>Quelle IA utiliser pour c",
+          "motivo": "«Tu as laquelle» no es francés natural"
+        },
+        {
+          "antes": "<1>Les chiffres du script, vérifie-les.</1> L’IA balance des chiffres avec un aplomb fou, et c’est toi qui montres ta tête dans la vidéo.",
+          "ahora": "<1>Les chiffres du script, vérifie-les.</1> L’IA balance des chiffres avec un aplomb fou, et c’est toi qui apparais dans la vidéo.",
+          "motivo": "«montres ta tête» es literal"
+        },
+        {
+          "antes": "Ouvre les statistiques d’Instagram, fais une capture de tes dix derniers reels et envoie-les à ChatGPT ou à Gemini. Demande-lui d’abord un tableau, vérifie les chiffres et demande-lui ensuite ce que les meilleurs ont en ",
+          "ahora": "Ouvre les statistiques d’Instagram, fais des captures de tes dix derniers reels et envoie-les à ChatGPT ou à Gemini. Demande-lui d’abord un tableau, vérifie les chiffres et demande-lui ensuite ce que les meilleurs ont en",
+          "motivo": "«fais une capture de tes dix derniers reels»: una sola captura de diez reels"
+        },
+        {
+          "antes": "ChatGPT permet d’envoyer des images sans abonnement, avec un plafond à lui. Si tu l’atteins, il te dit quand tu pourras continuer.",
+          "ahora": "ChatGPT permet d’envoyer des images sans abonnement, avec sa propre limite. Si tu l’atteins, il te dit quand tu pourras continuer.",
+          "motivo": "«un plafond à lui» suena literal"
+        },
+        {
+          "antes": "Sortir les données de l’app dans un fichier demande un forfait payant de Meta. Pas besoin : avec des captures, tu t’en sors.",
+          "ahora": "Exporter les données de l’app dans un fichier demande un forfait payant de Meta. Pas besoin : avec des captures, tu t’en sors.",
+          "motivo": "«Sortir les données de l’app dans un fichier» poco natural"
+        },
+        {
+          "antes": "Relis le tableau avec les captures à côté. Si un chiffre bouge, corrige-le avant de continuer.",
+          "ahora": "Relis le tableau avec les captures à côté. Si un chiffre cloche, corrige-le avant de continuer.",
+          "motivo": "«Si un chiffre bouge» suena literal; «baille» no se traduce así"
+        },
+        {
+          "antes": "On l’a fait avec les premières vidéos de TokenTapas. Les gens tenaient, en moyenne, environ six secondes et demie. Et quand est-ce que le serveur lâchait l’astuce ? Vers la deuxième neuf. Autrement dit, on servait la tap",
+          "ahora": "On l’a fait avec les premières vidéos de TokenTapas. Les gens tenaient, en moyenne, environ six secondes et demie. Et quand est-ce que le serveur lâchait l’astuce ? Vers la neuvième seconde. Autrement dit, on servait la ",
+          "motivo": "«Vers la deuxième neuf» es incomprensible; el original dice «Hacia el segundo nueve» (segundo 9)"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 12,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 17,
+      "ejemplos": [
+        {
+          "antes": "<1>Aufrufe und Konten:</1> Bei den Ersten zählen auch Wiederholungen mit, bei den Zweiten sind es verschiedene Personen. Wenn es viel mehr Aufrufe als Konten gibt, schauen dich Leute mehr als einmal an.",
+          "ahora": "<1>Aufrufe und Konten:</1> Bei den Aufrufen zählen auch Wiederholungen mit, bei den Konten sind es verschiedene Personen. Wenn es viel mehr Aufrufe als Konten gibt, schauen dich Leute mehr als einmal an.",
+          "motivo": "«Bei den Ersten/Zweiten» ist unklar und grammatisch holprig"
+        },
+        {
+          "antes": "Also haben wir eine Sache geändert: Das Problem kommt in den ersten Worten und der Trick kommt früher. Hat es funktioniert? Wissen wir noch nicht, dafür braucht es mehr Videos. Das ist der Witz daran, nur eine Sache zu ä",
+          "ahora": "Also haben wir eine Sache geändert: Das Problem wird schon in den ersten Worten genannt und der Trick kommt früher. Hat es funktioniert? Wissen wir noch nicht, dafür braucht es mehr Videos. Das ist der Vorteil daran, nur",
+          "motivo": "«Das Problem kommt in den ersten Worten» klingt schief; «Witz» trifft «gracia» nicht"
+        },
+        {
+          "antes": "Das kann dir niemand versprechen. Was du aber schaffst: Du postest nicht mehr blind. Und fürs nächste Video findest du hier <1>so machst du ein Reel mit KI</1>.",
+          "ahora": "Das kann dir niemand versprechen. Was du aber erreichen kannst: Du postest nicht mehr blind. Und fürs nächste Video findest du hier <1>so machst du ein Reel mit KI</1>.",
+          "motivo": "«Was du aber schaffst» suena raro; el original dice «lo que sí consigues»"
+        },
+        {
+          "antes": "Such dir eine einzige Idee aus. „Wie man einen Weinfleck rausbekommt“ taugt was; „Reinigungstricks“ nicht.",
+          "ahora": "Such dir eine einzige Idee aus. „Wie man einen Weinfleck rausbekommt“ ist gut; „Reinigungstricks“ nicht.",
+          "motivo": "«taugt was» es demasiado coloquial y añade matiz; el original dice «vale»"
+        },
+        {
+          "antes": "Frag die KI nach dem Skript mit dem ersten Text von unten. Für den Anfang soll es zwischen {n1} und {n2} Sekunden dauern.",
+          "ahora": "Lass dir das Skript von der KI mit dem ersten Text von unten schreiben. Für den Anfang soll es zwischen {n1} und {n2} Sekunden dauern.",
+          "motivo": "«Frag die KI nach dem Skript» suena a preguntar por el guion, no a pedírselo"
+        },
+        {
+          "antes": "<1>Nur die Hände:</1> Film, was du machst, von oben und leg deine Stimme später drüber.",
+          "ahora": "<1>Nur die Hände:</1> Filme, was du machst, von oben und leg deine Stimme später drüber.",
+          "motivo": "«Film» como imperativo suena raro; mejor «Filme»"
+        },
+        {
+          "antes": "<1>Von {n1} Sekunden bis {n2} Minuten.</1> Wenn du über drei Minuten gehst, wird es Leuten, die dir nicht folgen, nicht empfohlen.",
+          "ahora": "<1>Von {n1} Sekunden bis {n2} Minuten.</1> Wenn es länger als drei Minuten ist, wird es Leuten, die dir nicht folgen, nicht empfohlen.",
+          "motivo": "«über drei Minuten gehst» es literal; mejor «wenn es länger als drei Minuten ist»"
+        },
+        {
+          "antes": "<1>Nichts Aufgewärmtes.</1> Verwackelte, doppelte Videos oder solche mit dem Wasserzeichen einer anderen App ziehen den Kürzeren.",
+          "ahora": "<1>Nichts Wiederverwertetes.</1> Verwackelte, doppelte Videos oder solche mit dem Wasserzeichen einer anderen App ziehen den Kürzeren.",
+          "motivo": "«Nichts Aufgewärmtes» cambia el sentido de «nada reciclado»"
+        },
+        {
+          "antes": "<1>Wenn es echt aussieht und eine KI es gemacht hat, kennzeichne es.</1> Instagram verlangt einen Hinweis bei realistischen Videos, Fotos und Stimmen. Wenn du das nicht machst und es erkannt wird, hört Instagram auf, es ",
+          "ahora": "<1>Wenn es echt aussieht und eine KI es gemacht hat, kennzeichne es.</1> Instagram verlangt einen Hinweis bei realistischen Videos, Fotos und Stimmen. Wenn du das nicht machst und es erkannt wird, hört Instagram auf, es ",
+          "motivo": "«Dass sie dir beim Skript hilft»: el sujeto es la IA, no «sie» ambiguo; mejor «Dass die KI dir beim Skript hilft»"
+        },
+        {
+          "antes": "<1>Die Musik kann die Untertitel durcheinanderbringen.</1> Erstell sie zuerst und leg den Song danach drauf.",
+          "ahora": "<1>Die Musik kann die Untertitel durcheinanderbringen.</1> Erstell die Untertitel zuerst und leg den Song danach drauf.",
+          "motivo": "«Erstell sie zuerst»: «sie» ambiguo (¿la música o los subtítulos?); el original dice «Genéralos» (los subtítulos)"
+        },
+        {
+          "antes": "OpenAI hat die GPTs am {d1} abgeschafft. Deine lassen sich nicht mehr öffnen, obwohl die Chats, die du mit ihnen hattest, weiter in deinem Verlauf stehen. Nur einige Firmenkonten haben mehr Zeit. Wenn du eins genutzt has",
+          "ahora": "OpenAI hat die GPTs am {d1} abgeschafft. Deine lassen sich nicht mehr öffnen, obwohl die Chats, die du mit ihnen geführt hast, weiter in deinem Verlauf stehen. Nur einige Firmenkonten haben mehr Zeit. Wenn du eins genutz",
+          "motivo": "«die du mit ihnen hattest» es literal; en alemán «die du mit ihnen geführt hast»"
+        },
+        {
+          "antes": "Öffne die Instagram-Statistiken, mach einen Screenshot von deinen letzten zehn Reels und lade sie bei ChatGPT oder Gemini hoch. Lass dir zuerst eine Tabelle geben, prüf die Zahlen und frag dann, was die erfolgreichsten g",
+          "ahora": "Öffne die Instagram-Statistiken, mach einen Screenshot von deinen letzten zehn Reels und lade sie bei ChatGPT oder Gemini hoch. Lass dir zuerst eine Tabelle geben, prüfe die Zahlen und frag dann, was die Reels, die am be",
+          "motivo": "«die erfolgreichsten» no traduce «los que mejor van»; además «prüf» es coloquial"
+        },
+        {
+          "antes": "Instagram zeigt sie jedem öffentlichen Konto, ob privat oder professionell. Du kannst bis zu {n1} Tage zurückschauen.",
+          "ahora": "Instagram zeigt sie jedem öffentlichen Konto, ob persönlich oder professionell. Du kannst bis zu {n1} Tage zurückschauen.",
+          "motivo": "«privat oder professionell» no es «personal o profesional»; «öffentlich» no es «pública»"
+        },
+        {
+          "antes": "Ich schicke dir Screenshots von den Statistiken meiner Reels. Mach eine Tabelle mit einer Zeile pro Reel: Aufrufe, Konten, die es gesehen haben, durchschnittliche Wiedergabezeit und gewonnene Follower. Übernimm die Zahle",
+          "ahora": "Ich schicke dir Screenshots von den Statistiken meiner Reels. Mach eine Tabelle mit einer Zeile pro Reel: Aufrufe, Konten, die es gesehen haben, durchschnittliche Wiedergabezeit und gewonnene Follower. Übernimm die Zahle",
+          "motivo": "«Analysier» es coloquial; mejor «Analysiere»"
+        },
+        {
+          "antes": "<1>Das erste wird mittelmäßig.</1> Das passiert uns allen. Das fünfte ist dann eine andere Sache.",
+          "ahora": "<1>Das erste wird mittelmäßig.</1> Das passiert uns allen. Das fünfte ist dann etwas ganz anderes.",
+          "motivo": "«eine andere Sache» suena a calco; en alemán se dice «etwas ganz anderes»"
+        },
+        {
+          "antes": "Instagram empfiehlt, mit etwa {n1} Sekunden anzufangen: Das ist leichter zu schneiden und die Leute schauen bis zum Ende. Um etwas Schritt für Schritt zu erklären, zwischen {n2} und {n3}.",
+          "ahora": "Instagram empfiehlt, mit etwa {n1} Sekunden anzufangen: Das ist leichter zu schneiden und die Leute schauen bis zum Ende. Um etwas Schritt für Schritt zu erklären, zwischen {n2} und {n3} Sekunden.",
+          "motivo": "Falta el verbo en la segunda frase"
+        },
+        {
+          "antes": "Ja. Edits speichert das Video ohne Wasserzeichen, also taugt es für jedes.",
+          "ahora": "Ja. Edits speichert das Video ohne Wasserzeichen, also taugt es für jede Plattform.",
+          "motivo": "«taugt es für jedes» es incorrecto; falta el sustantivo"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 18,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Guarda quanto resiste la gente e confrontalo con i precedenti. Te lo raccontiamo in <1>come analizzare il tuo Instagram con l'IA</1>.",
+          "ahora": "Guarda quanto resiste la gente e confrontalo con i precedenti. Te lo spieghiamo in <1>come analizzare il tuo Instagram con l'IA</1>.",
+          "motivo": "«Te lo raccontiamo» suena raro; el original dice «te lo contamos»"
+        },
+        {
+          "antes": "Instagram per creator: come funzionano i consigli",
+          "ahora": "Instagram per creator: come funzionano le raccomandazioni",
+          "motivo": "«consigli» no es «recomendaciones»; se dice «raccomandazioni»"
+        },
+        {
+          "antes": "Rimboccati le maniche, sulla via gratuita",
+          "ahora": "Rimboccati le maniche, seguendo la strada gratis",
+          "motivo": "«sulla via gratuita» es literal; el original es «por el camino gratis»"
+        },
+        {
+          "antes": "<1>Tempo medio di visualizzazione:</1> quanto resiste la gente. Confrontalo con il secondo in cui lasci il succo.",
+          "ahora": "<1>Tempo medio di visualizzazione:</1> quanto resiste la gente. Confrontalo con il secondo in cui arrivi al dunque.",
+          "motivo": "«lasci il succo» suena literal"
+        },
+        {
+          "antes": "L'abbiamo fatto con i primi video di TokenTapas. La gente resisteva, in media, circa sei secondi e mezzo. E quando il cameriere tirava fuori il trucco? Verso il secondo nove. Cioè, servivamo la tapa quando il cliente era",
+          "ahora": "L'abbiamo fatto con i primi video di TokenTapas. La gente resisteva, in media, circa sei secondi e mezzo. E quando il cameriere svelava il trucco? Verso il secondo nove. Cioè, servivamo la tapa quando il cliente era già ",
+          "motivo": "«tirava fuori il trucco» y «per strada» suenan literales"
+        },
+        {
+          "antes": "<1>Copia quello che è di altri:</1> nomi, foto o messaggi. In ChatGPT puoi disattivare “Improve the model for everyone”, in Settings → Data controls, così non impara dalle tue chat.",
+          "ahora": "<1>Copri quello che è di altri:</1> nomi, foto o messaggi. In ChatGPT puoi disattivare “Improve the model for everyone”, in Settings → Data controls, così non impara dalle tue chat.",
+          "motivo": "«Copia» cambia el sentido de «Tapa»"
+        },
+        {
+          "antes": "Nessuno te lo può promettere. Quello che ottieni è smettere di pubblicare alla cieca. E per il prossimo video, qui hai <1>come fare un reel con l'IA</1>.",
+          "ahora": "Nessuno te lo può promettere. Quello che ottieni è smettere di pubblicare alla cieca. E per il prossimo video, qui trovi <1>come fare un reel con l'IA</1>.",
+          "motivo": "«qui hai» suena literal; mejor «qui trovi»"
+        },
+        {
+          "antes": "In verticale, con luce frontale e senza eco. Un video registrato da te è tuo, e Instagram questo lo tiene in conto.",
+          "ahora": "In verticale, con luce frontale e senza eco. Un video registrato da te è tuo, e Instagram questo lo tiene in considerazione.",
+          "motivo": "«lo tiene in conto» no es italiano natural"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 9,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 13,
+      "ejemplos": [
+        {
+          "antes": "<1>Yang pertama pasti biasa saja.</1> Semua orang begitu. Yang kelima baru beda.",
+          "ahora": "<1>Yang pertama akan biasa saja.</1> Semua orang mengalaminya. Yang kelima sudah lain cerita.",
+          "motivo": "«pasti biasa saja» añade matiz; «baru beda» suena literal"
+        },
+        {
+          "antes": "Instagram menyarankan mulai dengan sekitar {n1} detik: lebih mudah diedit dan orang sampai ke akhir. Untuk menjelaskan sesuatu langkah demi langkah, antara {n2} dan {n3}.",
+          "ahora": "Instagram menyarankan mulai dengan sekitar {n1} detik: lebih mudah disusun dan orang sampai ke akhir. Untuk menjelaskan sesuatu langkah demi langkah, antara {n2} dan {n3}.",
+          "motivo": "«diedit» es forma de chat; el original dice «montar»"
+        },
+        {
+          "antes": "Bisa. Edits menyimpan video tanpa tanda air, jadi cocok untuk mana saja.",
+          "ahora": "Bisa. Edits menyimpan video tanpa tanda air, jadi cocok untuk siapa saja.",
+          "motivo": "«mana saja» suena literal; el original dice «cualquiera»"
+        },
+        {
+          "antes": "Bisa diubah setelah dipublikasikan?",
+          "ahora": "Bisakah diubah setelah dipublikasikan?",
+          "motivo": "falta el sujeto «kamu»"
+        },
+        {
+          "antes": "Lihat seberapa lama orang bertahan dan bandingkan dengan yang sebelumnya. Kami bahas di <1>cara menganalisis Instagram kamu dengan AI</1>.",
+          "ahora": "Lihat seberapa lama orang menonton dan bandingkan dengan yang sebelumnya. Kami bahas di <1>cara menganalisis Instagram kamu dengan AI</1>.",
+          "motivo": "«bertahan» no encaja con «aguanta»; falta «kamu»"
+        },
+        {
+          "antes": "Hanya dengan apa yang terlihat dari luar: tema, teks, dan suka. Statistik sebuah akun hanya dilihat pemiliknya.",
+          "ahora": "Hanya dengan apa yang terlihat dari luar: tema, teks, dan suka. Statistik sebuah akun hanya bisa dilihat pemiliknya.",
+          "motivo": "«suka» no es el término; se dice «suka» solo como verbo, aquí «me gusta» es «suka»/«like»; además «dilihat» cambia el sentido"
+        },
+        {
+          "antes": "Tidak ada yang bisa menjanjikannya. Yang pasti kamu berhenti mengunggah secara buta. Dan untuk video berikutnya, ini <1>cara membuat reel dengan AI</1>.",
+          "ahora": "Tidak ada yang bisa menjanjikannya. Yang bisa kamu dapatkan adalah berhenti mengunggah secara buta. Dan untuk video berikutnya, di sini ada <1>cara membuat reel dengan AI</1>.",
+          "motivo": "«Yang pasti» añade matiz y «ini» suena literal; falta «di sini»"
+        },
+        {
+          "antes": "AI yang menulis naskahnya, kamu merekam dengan ponsel, dan Edits, aplikasi gratis dari Instagram, yang memasang takarirnya. Langkah demi langkah, lengkap dengan teks untuk disalin.",
+          "ahora": "AI menuliskan naskahnya, kamu merekam dengan ponsel, dan Edits, aplikasi gratis dari Instagram, memasang subtitle-nya. Langkah demi langkah, lengkap dengan teks untuk disalin.",
+          "motivo": "«AI yang menulis» cambia el sujeto; «takarir» no es lo habitual (se dice «subtitle»)"
+        },
+        {
+          "antes": "Siapa mengerjakan apa",
+          "ahora": "Siapa melakukan apa",
+          "motivo": "«Siapa mengerjakan apa» suena literal"
+        },
+        {
+          "antes": "Yang kamu pakai dan yang gratis",
+          "ahora": "Yang kamu pakai dan yang tersedia gratis",
+          "motivo": "Falta el verbo y el sentido de «da gratis»"
+        },
+        {
+          "antes": "ChatGPT mengizinkan unggah gambar tanpa langganan, dengan batas tersendiri. Kalau sudah mentok, ia akan memberi tahu kapan kamu bisa lanjut.",
+          "ahora": "ChatGPT mengizinkan unggah gambar tanpa langganan, dengan batas tersendiri. Kalau sudah mencapai batas, ia akan memberi tahu kapan kamu bisa lanjut.",
+          "motivo": "«mentok» es coloquial de chat; el original dice «si llegas»."
+        },
+        {
+          "antes": "Mengambil data dari aplikasi ke dalam file butuh paket berbayar Meta. Kamu tidak perlu itu: dengan tangkapan layar sudah cukup.",
+          "ahora": "Mengambil data dari aplikasi ke dalam file memerlukan paket berbayar Meta. Kamu tidak perlu itu: dengan tangkapan layar sudah cukup.",
+          "motivo": "«butuh» es forma de chat; el original dice «pide»."
+        },
+        {
+          "antes": "Periksa tabelnya sambil melihat tangkapan layar. Kalau ada angka yang aneh, perbaiki dulu sebelum lanjut.",
+          "ahora": "Periksa tabelnya sambil melihat tangkapan layar. Kalau ada angka yang tidak cocok, perbaiki dulu sebelum lanjut.",
+          "motivo": "«angka yang aneh» cambia el sentido de «si un número baila» (si no cuadra)."
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 25,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Ne kullanıyorsun, ücretsizde ne veriyor",
+          "ahora": "Kullandıkların ve ücretsizde ne verdiği",
+          "motivo": "«Ne kullanıyorsun» cambia el sentido de «Lo que usas»"
+        },
+        {
+          "antes": "Kronometreyle yüksek sesle oku. Bir barın tezgâhında söylemeyeceğin şey varsa çıkar.",
+          "ahora": "Kronometreyle yüksek sesle oku. Bir barın tezgâhında söylemeyeceğin şeyi çıkar.",
+          "motivo": "«varsa çıkar» añade una condición que no está en el original"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 11,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Ik stuur je screenshots van de statistieken van mijn reels. Maak een tabel met één rij per reel: weergaven, accounts die hem hebben gezien, gemiddelde kijktijd en behaalde volgers. Neem de cijfers over zoals ze er staan.",
+          "ahora": "Ik stuur je screenshots van de statistieken van mijn reels. Maak een tabel met één rij per reel: weergaven, accounts die hem hebben gezien, gemiddelde kijktijd en behaalde volgers. Neem de cijfers over zoals ze er staan.",
+          "motivo": "mezcla tú y usted («verzint u»); además «verzint» no concuerda"
+        },
+        {
+          "antes": "Ja. Edits slaat de video op zonder watermerk, dus hij kan overal mee.",
+          "ahora": "Ja. Edits slaat de video op zonder watermerk, dus je kunt hem overal gebruiken.",
+          "motivo": "«hij kan overal mee» es literal e incompleto"
+        },
+        {
+          "antes": "Dit zijn de eerste zinnen van mijn tien reels en de gemiddelde tijd die mensen bij elk ervan volhouden. Vertel me welke te lang duren voordat ze ter zake komen en herschrijf de drie slechtste in minder dan tien woorden, ",
+          "ahora": "Dit zijn de eerste zinnen van mijn tien reels en de gemiddelde tijd die mensen bij elk ervan volhouden. Vertel me welke te lang duren voordat ze ter zake komen en herschrijf de drie slechtste in minder dan tien woorden, ",
+          "motivo": "«in mijn manier van praten» es literal; en neerlandés se dice «in mijn eigen woorden» o «zoals ik praat»"
+        },
+        {
+          "antes": "We deden het met de eerste video’s van TokenTapas. Mensen hielden het gemiddeld zo’n zes en een halve seconde vol. En wanneer bracht de ober de truc? Rond seconde negen. Kortom, we serveerden de tapa toen de klant al op ",
+          "ahora": "We deden het met de eerste video’s van TokenTapas. Mensen hielden het gemiddeld zo’n zes en een halve seconde vol. En wanneer onthulde de ober de truc? Rond seconde negen. Kortom, we serveerden de tapa toen de klant al o",
+          "motivo": "«bracht de ober de truc» es literal; en neerlandés se dice «onthulde de ober de truc»"
+        },
+        {
+          "antes": "Werkt het om het account van iemand anders te analyseren?",
+          "ahora": "Kun je ermee het account van iemand anders analyseren?",
+          "motivo": "«Werkt het om…» es literal; en neerlandés se dice «Kun je ermee…»"
+        },
+        {
+          "antes": "Kies één idee. “Hoe haal je een wijnvlek weg” is goed; “schoonmaaktrucs” niet.",
+          "ahora": "Kies één idee. “Hoe haal je een wijnvlek weg?” is goed; “schoonmaaktrucs” niet.",
+          "motivo": "falta el signo de interrogación de cierre"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "<1>ChatGPT:</1> OpenAI wycofa GPTs {d1}. Ich miejsce zajmują <2>plugins</2>, a w nich siedzą <3>skills</3>.",
+          "ahora": "<1>ChatGPT:</1> OpenAI wycofało GPTs {d1}. Ich miejsce zajmują <2>plugins</2>, a w nich siedzą <3>skills</3>.",
+          "motivo": "«wycofa» en presente; el original dice «retiró» (pasado)"
+        },
+        {
+          "antes": "OpenAI wycofa GPTs {d1}. Twoje już się nie otwierają, choć czaty, które z nimi prowadzisz, zostają w historii. Tylko niektóre konta firmowe mają dłuższy termin. Jeśli używasz jednego do trzymania instrukcji i plików, zał",
+          "ahora": "OpenAI wycofało GPTs {d1}. Twoje już się nie otwierają, choć czaty, które z nimi prowadzisz, zostają w historii. Tylko niektóre konta firmowe mają dłuższy termin. Jeśli używasz jednego do trzymania instrukcji i plików, z",
+          "motivo": "«wycofa» en presente; el original dice «retiró»"
+        },
+        {
+          "antes": "Zrobiliśmy to na pierwszych filmach TokenTapas. Ludzie wytrzymywali średnio jakieś sześć i pół sekundy. A kiedy kelner zdradzał trik? Około drugiej dziewiątej. Czyli podawaliśmy przekąskę, gdy klient był już na ulicy.",
+          "ahora": "Zrobiliśmy to na pierwszych filmach TokenTapas. Ludzie wytrzymywali średnio jakieś sześć i pół sekundy. A kiedy kelner zdradzał trik? Około dziewiątej sekundy. Czyli podawaliśmy przekąskę, gdy klient był już na ulicy.",
+          "motivo": "«Około drugiej dziewiątej» no existe; el original dice «hacia el segundo nueve»"
+        },
+        {
+          "antes": "Dotknij „Captions”, wybierz język, w którym mówisz, i daj „Generate Captions”. Popraw nazwy, bo tam najczęściej się myli.",
+          "ahora": "Dotknij „Captions”, wybierz język, w którym mówisz, i naciśnij „Generate Captions”. Popraw nazwy, bo tam najczęściej się myli.",
+          "motivo": "«daj» en vez de «naciśnij»; falta «en el que hablas»"
+        },
+        {
+          "antes": "Napisz scenariusz reela na {n1} sekund o [twój temat] dla [kto cię ogląda]. Struktura: problem w pierwszym zdaniu, rozwiązanie przed drugą {n2}, przykład i krótkie pożegnanie. Zdania, które da się powiedzieć jednym tchem",
+          "ahora": "Napisz scenariusz reela na {n1} sekund o [twój temat] dla [kto cię ogląda]. Struktura: problem w pierwszym zdaniu, rozwiązanie przed drugą {n2} sekundą, przykład i krótkie pożegnanie. Zdania, które da się powiedzieć jedn",
+          "motivo": "«przed drugą {n2}» no concuerda; falta «sekundą»"
+        },
+        {
+          "antes": "<1>Nic z odzysku.</1> Rozmyte, powtórzone wideo albo z znakiem wodnym innej aplikacji wypadają gorzej.",
+          "ahora": "<1>Nic z odzysku.</1> Rozmyte, powtórzone wideo albo ze znakiem wodnym innej aplikacji wypadają gorzej.",
+          "motivo": "«z znakiem» → «ze znakiem»"
+        },
+        {
+          "antes": "<1>Jeśli wygląda na prawdziwe, a zrobiła to AI, oznacz to.</1> Instagram prosi o informowanie przy realistycznych wideo, zdjęciach i głosach. Jeśli tego nie zrobisz, a system to wykryje, przestaje to polecać. Pomoc AI pr",
+          "ahora": "<1>Jeśli wygląda na prawdziwe, a zrobiła to AI, oznacz to.</1> Instagram prosi o informowanie przy realistycznych wideo, zdjęciach i głosach. Jeśli tego nie zrobisz, a system to wykryje, przestaje to polecać. To, że AI p",
+          "motivo": "«Pomoc AI przy scenariuszu» cambia el sentido; el original dice que la IA ayude con el guion no cuenta"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 10,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Scrie scenariul unui reel de {n1} de secunde despre [subiectul tău] pentru [cine te vede]. Structură: problema în prima frază, soluția înainte de secunda {n2}, un exemplu și o încheiere scurtă. Fraze care se pot spune di",
+          "ahora": "Scrie scenariul unui reel de {n1} secunde despre [subiectul tău] pentru [cine te vede]. Structură: problema în prima frază, soluția înainte de secunda {n2}, un exemplu și o încheiere scurtă. Fraze care se pot spune dintr",
+          "motivo": "«{n1} de secunde» sobra el «de» si el número es 30 o más; además el original no lo lleva"
+        },
+        {
+          "antes": "<1>Cu alt aspect:</1> în Edits, „Restyle” reface o bucată de până la {n1} de secunde într-un alt stil. Ajutorul lor spune că e gratis pentru o perioadă limitată, așa că se poate schimba.",
+          "ahora": "<1>Cu alt aspect:</1> în Edits, „Restyle” reface o bucată de până la {n1} secunde într-un alt stil. Ajutorul lor spune că e gratis pentru o perioadă limitată, așa că se poate schimba.",
+          "motivo": "«{n1} de secunde» sobra el «de» si el número es 30 o más; además el original no lo lleva"
+        },
+        {
+          "antes": "Drumul gratuit care iese cel mai bine e pe jumătate: un AI te ajută cu ideea și scenariul, tu filmezi cu telefonul, iar Edits, aplicația de la Instagram, îți pune subtitrările și curăță sunetul. Videoclipurile făcute com",
+          "ahora": "Drumul gratuit care iese cel mai bine e pe jumătate: o AI te ajută cu ideea și scenariul, tu filmezi cu telefonul, iar Edits, aplicația de la Instagram, îți pune subtitrările și curăță sunetul. Videoclipurile făcute comp",
+          "motivo": "«un AI» no; «AI» es femenino"
+        },
+        {
+          "antes": "Aplicație de la Instagram pentru Android și iPhone. Face subtitrări singură, scoate zgomotul, schimbă fundalul și salvează videoclipul fără watermark. Are un abonament, care dă mai mult spațiu și mai mult AI.",
+          "ahora": "Aplicație de la Instagram pentru Android și iPhone. Face subtitrări singură, scoate zgomotul, schimbă fundalul și salvează videoclipul fără marcă de apă. Are un abonament, care dă mai mult spațiu și mai mult AI.",
+          "motivo": "«watermark» en inglés; se dice «marcă de apă»"
+        },
+        {
+          "antes": "Cere-i AI-ului scenariul cu primul text de mai jos. Pentru început, să dureze între {n1} și {n2} de secunde.",
+          "ahora": "Cere-i AI-ului scenariul cu primul text de mai jos. Pentru început, să dureze între {n1} și {n2} secunde.",
+          "motivo": "«AI-ului» no; y «de secunde» sobra con {n1} y {n2}"
+        },
+        {
+          "antes": "<1>Urmăritori câștigați:</1> câți te-au urmărit din cauza reel-ului ăluia. Un video cu puține vizualizări și mulți urmăritori merită o parte a doua.",
+          "ahora": "<1>Urmăritori câștigați:</1> câți te-au urmărit din cauza acelui reel. Un video cu puține vizualizări și mulți urmăritori merită o parte a doua.",
+          "motivo": "«reel-ului ăluia» es coloquial y forzado; el original dice «ese reel»"
+        },
+        {
+          "antes": "<1>Zece reel-uri sunt puține.</1> Îți dau indicii, nu adevăruri. Dacă îți jură că marțea la șapte spargi, întreabă-l cu câte video-uri a calculat.",
+          "ahora": "<1>Zece reeluri sunt puține.</1> Îți dau indicii, nu adevăruri. Dacă îți jură că marțea la șapte spargi, întreabă-l cu câte videouri a calculat.",
+          "motivo": "«reel-uri» y «video-uri» no son naturales"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 13,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 3918,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4040,
+      "por_revisar": 122,
+      "sellados": 122,
+      "corregidos": 10,
+      "ejemplos": [
+        {
+          "antes": "Ladda upp skärmdumparna till AI:n, tre eller fyra åt gången, och klistra in den första texten av dem nedan. Den gör en tabell åt dig.",
+          "ahora": "Ladda upp skärmdumparna till AI:n, tre eller fyra åt gången, och klistra in den första av texterna nedan. Den gör en tabell åt dig.",
+          "motivo": "«den första texten av dem nedan» es literal; mejor «den första av texterna nedan»"
+        },
+        {
+          "antes": "Gå igenom tabellen med skärmdumparna bredvid. Om en siffra skaver, rätta den innan du går vidare.",
+          "ahora": "Gå igenom tabellen med skärmdumparna bredvid. Om en siffra inte stämmer, rätta den innan du går vidare.",
+          "motivo": "«skaver» no corresponde a «baila»; mejor «inte stämmer»"
+        },
+        {
+          "antes": "Vi gjorde det med TokenTapas första videor. Folk stannade i genomsnitt ungefär sex och en halv sekund. Och när släppte kyparen knepet? Runt andra nian. Alltså serverade vi tapan när gästen redan var ute på gatan.",
+          "ahora": "Vi gjorde det med TokenTapas första videor. Folk stannade i genomsnitt ungefär sex och en halv sekund. Och när släppte servitören knepet? Runt sekund nio. Alltså serverade vi tapan när gästen redan var ute på gatan.",
+          "motivo": "«andra nian» no se usa así; «kyparen» suena raro"
+        },
+        {
+          "antes": "<1>Den vet inte varför det gick bra.</1> Den ser bara det du ger den. Om någon känd delade dig den dagen, berätta det.",
+          "ahora": "<1>Den vet inte varför det gick bra.</1> Den ser bara det du ger den. Om någon känd person delade den åt dig den dagen, berätta det.",
+          "motivo": "«delade dig» es literal; falta concordancia"
+        },
+        {
+          "antes": "Ingen kan lova dig det. Det du däremot får är att sluta publicera i blindo. Och till nästa video har du <1>så gör du en reel med AI</1> här.",
+          "ahora": "Ingen kan lova dig det. Det du däremot får är att sluta publicera i blindo. Och till nästa video har du här <1>hur du gör en reel med AI</1>.",
+          "motivo": "«så gör du» es rótulo, no texto de enlace; el original dice «cómo hacer»"
+        },
+        {
+          "antes": "Så gör du en gratis reel med AI, steg för steg",
+          "ahora": "Så gör du en reel med AI gratis, steg för steg",
+          "motivo": "«gratis reel» suena raro; el original dice «reel con IA gratis»"
+        },
+        {
+          "antes": "Instagram rekommenderar att börja med ungefär {n1} sekunder: det är lättare att klippa ihop och folk tittar till slutet. För att förklara något steg för steg, mellan {n2} och {n3}.",
+          "ahora": "Instagram rekommenderar att börja med ungefär {n1} sekunder: det är lättare att klippa ihop och folk tittar till slutet. För att förklara något steg för steg, mellan {n2} och {n3} sekunder.",
+          "motivo": "falta verbo en la última frase"
+        },
+        {
+          "antes": "Skriv manuset till en reel på {n1} sekunder om [ditt ämne] för [den som ser dig]. Struktur: problemet i första meningen, lösningen före andra {n2}, ett exempel och en kort avslutning. Meningar som går att säga i ett svep",
+          "ahora": "Skriv manuset till en reel på {n1} sekunder om [ditt ämne] för [den som ser dig]. Struktur: problemet i första meningen, lösningen före sekund {n2}, ett exempel och en kort avslutning. Meningar som går att säga i ett sve",
+          "motivo": "«andra {n2}» sin sustantivo; el original dice «antes del segundo {n2}»"
+        },
+        {
+          "antes": "<1>De tre första sekunderna avgör.</1> Det säger Instagram: fånga dem där och håll intresset uppe till slutet.",
+          "ahora": "<1>De tre första sekunderna avgör.</1> Det säger Instagram: fånga tittaren där och håll intresset uppe till slutet.",
+          "motivo": "«fånga dem där» no concuerda con «de tre första sekunderna»"
+        },
+        {
+          "antes": "<1>Musiken kan förvirra undertexterna.</1> Generera dem först och lägg på låten efteråt.",
+          "ahora": "<1>Musiken kan störa undertexterna.</1> Generera dem först och lägg på låten efteråt.",
+          "motivo": "«förvirra» no es lo natural; el original dice «despistar»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 6,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 152,
+    "entrada": 219599,
+    "salida": 23532
   },
-  "gasto_dolares": 0,
-  "avisos": []
+  "gasto_dolares": 0.047,
+  "avisos": [
+    "Nederlands: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1825 (line 1 column 1826)"
+  ]
 }
