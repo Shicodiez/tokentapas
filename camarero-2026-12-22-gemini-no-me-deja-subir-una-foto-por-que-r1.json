@@ -1,0 +1,1478 @@
+{
+ "guion": {
+  "id": "camarero-2026-12-22-gemini-no-me-deja-subir-una-foto-por-que",
+  "fecha": "2026-12-22",
+  "semilla": 61336,
+  "truco": "Gemini no me deja subir una foto: por qué pasa y cómo arreglarlo",
+  "tipo": "guia",
+  "ia": "gemini",
+  "nombra": [
+   "Gemini"
+  ],
+  "pagina": "/guias/gemini-no-me-deja-subir-una-foto/",
+  "fuente": "Título: Gemini no me deja subir una foto: por qué pasa y cómo arreglarlo\nEn corto: Comprueba tres cosas: que has iniciado sesión, que la imagen no pasa de 100 MB y que no adjuntas más de 10 archivos a la vez. Si todo eso está bien, abre una conversación nueva y vuelve a subirla. Cuando hay mucha gente usándolo, esperar cinco minutos también funciona.\n- Cuántos: hasta 10 archivos en la misma petición. Si subes una carpeta, cuenta cada archivo que lleva dentro.\n- Tamaño: hasta 100 MB por imagen o documento. Los vídeos pueden llegar a 2 GB.\n- Tipos: admite la mayoría de los formatos. Si el tuyo es raro, haz una captura de pantalla de la foto y sube la captura.\n- ZIP: hasta 10 archivos y 100 MB, sin vídeos ni audios dentro.\n- Elimina datos para subir el archivo: Te has quedado sin el espacio que Gemini reserva para tus archivos. Toca borrar conversaciones viejas que lleven adjuntos.\n- Has alcanzado el límite de conversaciones que incluyen archivos: Has usado muchos adjuntos en poco tiempo. Espera un rato o sigue en un chat que no lleve archivos.\n- Ha habido demasiadas solicitudes en un breve periodo de tiempo: O hay mucha gente, o has ido muy deprisa. Unos minutos de pausa y vuelve a probar.\n- Un número entre paréntesis, como (5) o (13): Un fallo suyo al procesar lo que has pedido. Repite la petición; si sigue, conversación nueva y sin adjunto.\n- Con una cuenta del trabajo o del centro de estudios hay cosas que decide el administrador. Si en tu cuenta personal funciona y en esa no, pregúntale a él.\n- Para adjuntar desde Google Drive hace falta tener conectado Google Workspace y el historial activado. Si no quieres tocar eso, descarga la foto y súbela desde el móvil.\n- Antes de subir una foto, mira qué se ve al fondo. Matrículas, documentos, caras de niños: recórtalo. En la ficha de Gemini te contamos qué hace con lo que le mandas.\n- Que la foto suba no quiere decir que la edite. Son dos funciones distintas y hay imágenes que puede mirar, pero no retocar.\n- ¿Dónde está el botón para subir la foto? Al lado del cuadro donde escribes, en «Añadir archivos». Dentro eliges Fotos, Cámara, Archivos o Drive.\n- ¿Puedo hacer la foto en el momento? Sí, desde el móvil: «Añadir archivos» y luego «Cámara».\n- Dice que no puede analizar el archivo Quítalo y adjúntalo otra vez. Si insiste, prueba con una captura de pantalla de la misma imagen.\n- ¿Y si lo que quiero es editar la foto? Mira nuestro truco para editar una foto con Gemini.\n- No hay manera, ¿qué otra IA lee fotos? Varias. En entender fotos y capturas tienes cuál va mejor hoy.",
+  "cliente": "clienta-07",
+  "tercero": "clienta-04",
+  "gag": "botella",
+  "decorado": {
+   "espejo": [
+    "SONRÍA,",
+    "O NO"
+   ],
+   "puerta": [
+    "WC",
+    "PIDA LA LLAVE"
+   ],
+   "tapas": "(de ayer)"
+  },
+  "invita": "barra-1",
+  "rotulo": [
+   "¿NO SUBEN",
+   "TUS FOTOS?"
+  ],
+  "pizarra": [
+   "De la guía",
+   "LÍMITE DE",
+   "ARCHIVOS"
+  ],
+  "cartones": [
+   {
+    "texto": "MÁXIMO",
+    "palabra": "admite"
+   },
+   {
+    "texto": "DIEZ",
+    "palabra": "diez"
+   }
+  ],
+  "coge": false,
+  "icono": {
+   "id": "carpeta",
+   "palabra": "archivos"
+  },
+  "nota": {
+   "gracia": 7,
+   "encaja": 9,
+   "se_entiende": 9,
+   "vuelta": 3,
+   "modelo": "gemini-3.7-flash"
+  },
+  "frases": [
+   {
+    "id": "gancho",
+    "personaje": "clienta-07",
+    "texto": "¡Camarero! Le subo doce fotos a Gemini y este todo el rato se me bloquea."
+   },
+   {
+    "id": "pulla",
+    "personaje": "camarero",
+    "texto": "Ni los camellos de oriente tragan con tanto bulto."
+   },
+   {
+    "id": "repregunta",
+    "personaje": "clienta-07",
+    "texto": "¿Y por qué no me deja subirlas?"
+   },
+   {
+    "id": "solucion",
+    "personaje": "camarero",
+    "texto": "Porque Gemini admite como máximo diez archivos de golpe. Mándale nueve primero y el resto después."
+   },
+   {
+    "id": "reaccion",
+    "personaje": "clienta-04",
+    "texto": "Yo me como doce Donuts y mi estomago también protesta."
+   },
+   {
+    "id": "remate",
+    "personaje": "camarero",
+    "texto": "Y luego te extraña la factura del dentista."
+   },
+   {
+    "id": "cierre",
+    "personaje": "camarero",
+    "texto": "¿Tienes otro lío? Pregunta en la barra, en tokentapas.com."
+   }
+  ],
+  "cartel": [
+   "Pregunta en la barra",
+   "tokentapas.com"
+  ],
+  "alt": "Muñecos recortados en un bar cutre. La peluquera intenta mandar demasiadas fotos a Gemini y el camarero le dice que el límite son diez.",
+  "textos": {
+   "bluesky": "¿No suben tus fotos? 🍢\n\nDescubre cuántas imágenes admite Gemini en una sola petición para que la inteligencia artificial no rechace tus fotos.\n\nEntero, paso a paso: tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/?de=bluesky\n\nVídeo hecho con ayuda de IA. #IA #Gemini",
+   "youtube": {
+    "titulo": "El límite de fotos que puedes subir a Gemini a la vez",
+    "descripcion": "Descubre cuántas imágenes admite Gemini en una sola petición para que la inteligencia artificial no rechace tus fotos.\n\nEntero, en la web: https://tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/?de=youtube\n\nDi qué necesitas y te decimos qué IA usar y qué escribirle: https://tokentapas.com/pregunta-en-la-barra/?de=youtube\n\nMás trucos de IA: https://tokentapas.com/?de=youtube\n\nVídeo hecho con ayuda de IA.\n\n#IA #Gemini",
+    "etiquetas": [
+     "IA",
+     "inteligencia artificial",
+     "Gemini",
+     "trucos de IA"
+    ]
+   },
+   "instagram": "¿No suben tus fotos? 🍢\n\nDescubre cuántas imágenes admite Gemini en una sola petición para que la inteligencia artificial no rechace tus fotos.\n\nEntero, paso a paso: tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/\n\nDi qué necesitas y te decimos qué IA usar y qué escribirle, en tokentapas.com.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #Gemini",
+   "threads": {
+    "texto": "¿No suben tus fotos? 🍢\n\nDescubre cuántas imágenes admite Gemini en una sola petición para que la inteligencia artificial no rechace tus fotos.\n\nEntero, paso a paso: https://tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/?de=threads\n\nDi qué necesitas y te decimos qué IA usar y qué escribirle: https://tokentapas.com/pregunta-en-la-barra/?de=threads\n\nVídeo hecho con ayuda de IA.",
+    "tema": "Inteligencia artificial"
+   },
+   "pinterest": {
+    "titulo": "El límite de fotos que puedes subir a Gemini a la vez",
+    "descripcion": "Descubre cuántas imágenes admite Gemini en una sola petición para que la inteligencia artificial no rechace tus fotos. Entero, paso a paso: tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/. Vídeo hecho con ayuda de IA.",
+    "enlace": "https://tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/?de=pinterest"
+   },
+   "tiktok": "¿No suben tus fotos? 🍢\n\nDescubre cuántas imágenes admite Gemini en una sola petición para que la inteligencia artificial no rechace tus fotos.\n\nEntero, paso a paso: tokentapas.com/guias/gemini-no-me-deja-subir-una-foto/\n\nDi qué necesitas y te decimos qué IA usar y qué escribirle, en tokentapas.com.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #Gemini"
+  },
+  "rehecho": {
+   "clave": "4afb4d80d2cd",
+   "pedido": "2026-12-22T09:34",
+   "vez": 1
+  }
+ },
+ "informe": {
+  "bien": true,
+  "fallos": [],
+  "dur": 28.43,
+  "mb": 24.2,
+  "volumen": -15.7,
+  "cabezas": {
+   "clienta-07": 0,
+   "camarero": 0,
+   "clienta-04": 0
+  },
+  "subtitulos_rapidos": [],
+  "oido": "Camarero, les subo doce fotos a Gemini y este todo el rato se me bloquea. Ni los camellos de Oriente tragan con tanto bulto. ¿Y por qué no me deja subirlas? Porque Gemini, admite como máximo diez archivos de golpe. Mándale nueve primero y el resto después. Yo me como doce donuts y mi estomago también protesta. Y luego te extraña la factura del dentista. ¿Tienes otro lío? Pregunta en la barra en toquentapas.com",
+  "acierto": 0.998
+ },
+ "escena": {
+  "dur": 28.433333333333334,
+  "semilla": 61336,
+  "rotulo": {
+   "lineas": [
+    "¿NO SUBEN",
+    "TUS FOTOS?"
+   ],
+   "fin": 2.7
+  },
+  "pizarra": [
+   "DE LA GUÍA",
+   "LÍMITE DE",
+   "ARCHIVOS"
+  ],
+  "decorado": {
+   "espejo": [
+    "SONRÍA,",
+    "O NO"
+   ],
+   "puerta": [
+    "WC",
+    "PIDA LA LLAVE"
+   ],
+   "tapas": "(de ayer)"
+  },
+  "cartel": [
+   "Pregunta en la barra",
+   "tokentapas.com"
+  ],
+  "voz": [
+   {
+    "quien": "clienta-07",
+    "ini": 0.05,
+    "fin": 4.05,
+    "trozos": [
+     [
+      [
+       "¡Camarero!",
+       0.05,
+       0.5700000000000001,
+       4
+      ]
+     ],
+     [
+      [
+       "Le",
+       0.5700000000000001,
+       0.89,
+       1
+      ],
+      [
+       "subo",
+       0.89,
+       1.1500000000000001,
+       2
+      ],
+      [
+       "doce",
+       1.1500000000000001,
+       1.29,
+       1
+      ]
+     ],
+     [
+      [
+       "fotos",
+       1.29,
+       1.55,
+       2
+      ],
+      [
+       "a",
+       1.55,
+       1.77,
+       1
+      ],
+      [
+       "Gemini",
+       1.77,
+       2.13,
+       3
+      ]
+     ],
+     [
+      [
+       "y",
+       2.13,
+       2.3899999999999997,
+       1
+      ],
+      [
+       "este",
+       2.3899999999999997,
+       2.61,
+       2
+      ],
+      [
+       "todo",
+       2.61,
+       2.8499999999999996,
+       2
+      ]
+     ],
+     [
+      [
+       "el",
+       2.8499999999999996,
+       3.03,
+       1
+      ],
+      [
+       "rato",
+       3.03,
+       3.3099999999999996,
+       2
+      ]
+     ],
+     [
+      [
+       "se",
+       3.3099999999999996,
+       3.4899999999999998,
+       1
+      ],
+      [
+       "me",
+       3.4899999999999998,
+       3.61,
+       1
+      ],
+      [
+       "bloquea.",
+       3.61,
+       4.01,
+       2
+      ]
+     ]
+    ]
+   },
+   {
+    "quien": "camarero",
+    "ini": 4.2,
+    "fin": 7.742,
+    "trozos": [
+     [
+      [
+       "Ni",
+       4.2,
+       4.38,
+       1
+      ],
+      [
+       "los",
+       4.38,
+       4.58,
+       1
+      ],
+      [
+       "camellos",
+       4.58,
+       5.18,
+       3
+      ]
+     ],
+     [
+      [
+       "de",
+       5.18,
+       5.32,
+       1
+      ],
+      [
+       "oriente",
+       5.32,
+       5.800000000000001,
+       3
+      ]
+     ],
+     [
+      [
+       "tragan",
+       5.800000000000001,
+       6.380000000000001,
+       2
+      ],
+      [
+       "con",
+       6.380000000000001,
+       6.62,
+       1
+      ],
+      [
+       "tanto",
+       6.62,
+       7.1,
+       2
+      ]
+     ],
+     [
+      [
+       "bulto.",
+       7.1,
+       7.62,
+       2
+      ]
+     ]
+    ]
+   },
+   {
+    "quien": "clienta-07",
+    "ini": 7.8919999999999995,
+    "fin": 9.209999999999999,
+    "trozos": [
+     [
+      [
+       "¿Y",
+       7.8919999999999995,
+       7.991999999999999,
+       1
+      ]
+     ],
+     [
+      [
+       "por",
+       7.991999999999999,
+       8.152,
+       1
+      ]
+     ],
+     [
+      [
+       "qué",
+       8.152,
+       8.232,
+       1
+      ],
+      [
+       "no",
+       8.232,
+       8.352,
+       1
+      ],
+      [
+       "me",
+       8.352,
+       8.452,
+       1
+      ],
+      [
+       "deja",
+       8.452,
+       8.612,
+       2
+      ]
+     ],
+     [
+      [
+       "subirlas?",
+       8.612,
+       9.052,
+       3
+      ]
+     ]
+    ]
+   },
+   {
+    "quien": "camarero",
+    "ini": 9.36,
+    "fin": 16.061,
+    "trozos": [
+     [
+      [
+       "Porque",
+       9.36,
+       9.62,
+       2
+      ],
+      [
+       "Gemini",
+       9.62,
+       10.16,
+       3
+      ]
+     ],
+     [
+      [
+       "admite",
+       10.16,
+       10.799999999999999,
+       3
+      ]
+     ],
+     [
+      [
+       "como",
+       10.799999999999999,
+       11.02,
+       2
+      ],
+      [
+       "máximo",
+       11.02,
+       11.379999999999999,
+       3
+      ],
+      [
+       "diez",
+       11.379999999999999,
+       11.7,
+       1
+      ]
+     ],
+     [
+      [
+       "archivos",
+       11.7,
+       12.34,
+       3
+      ]
+     ],
+     [
+      [
+       "de",
+       12.34,
+       12.52,
+       1
+      ],
+      [
+       "golpe.",
+       12.52,
+       12.84,
+       2
+      ]
+     ],
+     [
+      [
+       "Mándale",
+       13.12,
+       13.64,
+       3
+      ],
+      [
+       "nueve",
+       13.64,
+       13.899999999999999,
+       1
+      ]
+     ],
+     [
+      [
+       "primero",
+       13.899999999999999,
+       14.399999999999999,
+       3
+      ]
+     ],
+     [
+      [
+       "y",
+       14.399999999999999,
+       14.899999999999999,
+       1
+      ],
+      [
+       "el",
+       14.899999999999999,
+       15.059999999999999,
+       1
+      ],
+      [
+       "resto",
+       15.059999999999999,
+       15.34,
+       2
+      ]
+     ],
+     [
+      [
+       "después.",
+       15.34,
+       15.7,
+       2
+      ]
+     ]
+    ]
+   },
+   {
+    "quien": "clienta-04",
+    "ini": 16.211,
+    "fin": 20.037999999999997,
+    "trozos": [
+     [
+      [
+       "Yo",
+       16.211,
+       16.410999999999998,
+       1
+      ],
+      [
+       "me",
+       16.410999999999998,
+       16.590999999999998,
+       1
+      ],
+      [
+       "como",
+       16.590999999999998,
+       16.790999999999997,
+       2
+      ],
+      [
+       "doce",
+       16.790999999999997,
+       17.110999999999997,
+       1
+      ]
+     ],
+     [
+      [
+       "Donuts",
+       17.110999999999997,
+       17.570999999999998,
+       2
+      ]
+     ],
+     [
+      [
+       "y",
+       17.570999999999998,
+       17.971,
+       1
+      ],
+      [
+       "mi",
+       17.971,
+       18.110999999999997,
+       1
+      ],
+      [
+       "estomago",
+       18.110999999999997,
+       18.691,
+       4
+      ]
+     ],
+     [
+      [
+       "también",
+       18.691,
+       19.070999999999998,
+       2
+      ]
+     ],
+     [
+      [
+       "protesta.",
+       19.070999999999998,
+       19.831,
+       3
+      ]
+     ]
+    ]
+   },
+   {
+    "quien": "camarero",
+    "ini": 20.227999999999998,
+    "fin": 22.889,
+    "trozos": [
+     [
+      [
+       "Y",
+       20.227999999999998,
+       20.348,
+       1
+      ],
+      [
+       "luego",
+       20.348,
+       20.567999999999998,
+       2
+      ]
+     ],
+     [
+      [
+       "te",
+       20.567999999999998,
+       20.807999999999996,
+       1
+      ],
+      [
+       "extraña",
+       20.807999999999996,
+       21.348,
+       3
+      ]
+     ],
+     [
+      [
+       "la",
+       21.348,
+       21.467999999999996,
+       1
+      ],
+      [
+       "factura",
+       21.467999999999996,
+       21.927999999999997,
+       3
+      ]
+     ],
+     [
+      [
+       "del",
+       21.927999999999997,
+       22.127999999999997,
+       1
+      ],
+      [
+       "dentista.",
+       22.127999999999997,
+       22.688,
+       3
+      ]
+     ]
+    ]
+   },
+   {
+    "quien": "camarero",
+    "ini": 23.339,
+    "fin": 27.823,
+    "trozos": [
+     [
+      [
+       "¿Tienes",
+       23.339,
+       23.819,
+       2
+      ],
+      [
+       "otro",
+       23.819,
+       24.019,
+       2
+      ]
+     ],
+     [
+      [
+       "lío?",
+       24.019,
+       24.439,
+       1
+      ]
+     ],
+     [
+      [
+       "Pregunta",
+       24.639,
+       25.058999999999997,
+       3
+      ]
+     ],
+     [
+      [
+       "en",
+       25.058999999999997,
+       25.218999999999998,
+       1
+      ],
+      [
+       "la",
+       25.218999999999998,
+       25.339,
+       1
+      ],
+      [
+       "barra,",
+       25.339,
+       25.799,
+       2
+      ]
+     ],
+     [
+      [
+       "en",
+       25.799,
+       26.119,
+       1
+      ],
+      [
+       "tokentapas.com.",
+       26.119,
+       27.823,
+       5
+      ]
+     ]
+    ]
+   }
+  ],
+  "planos": [
+   {
+    "ini": 0,
+    "quien": "clienta-07",
+    "tipo": "cliente",
+    "zoom": [
+     1.6,
+     1.08
+    ],
+    "foco": [
+     520,
+     985
+    ],
+    "golpe": 0.4,
+    "fin": 1.29
+   },
+   {
+    "ini": 1.29,
+    "quien": "clienta-07",
+    "tipo": "cliente",
+    "zoom": [
+     1.3,
+     1.22
+    ],
+    "foco": [
+     540,
+     950
+    ],
+    "rot": 2,
+    "fin": 2.8499999999999996
+   },
+   {
+    "ini": 2.8499999999999996,
+    "quien": "clienta-07",
+    "tipo": "cliente",
+    "zoom": [
+     1.2,
+     1.32
+    ],
+    "foco": [
+     540,
+     960
+    ],
+    "rot": 3,
+    "fin": 4.125
+   },
+   {
+    "ini": 4.125,
+    "quien": "camarero",
+    "tipo": "camarero",
+    "zoom": [
+     1.2,
+     1.36
+    ],
+    "foco": [
+     540,
+     930
+    ],
+    "rot": 3,
+    "fin": 5.800000000000001
+   },
+   {
+    "ini": 5.800000000000001,
+    "quien": "camarero",
+    "tipo": "camarero",
+    "zoom": [
+     1.3,
+     1.42
+    ],
+    "foco": [
+     540,
+     930
+    ],
+    "rot": -5,
+    "fin": 7.817
+   },
+   {
+    "ini": 7.817,
+    "quien": "clienta-07",
+    "tipo": "cliente",
+    "zoom": [
+     1.08,
+     1.3
+    ],
+    "foco": [
+     520,
+     900
+    ],
+    "golpe": 0.3,
+    "rot": 3,
+    "fin": 9.285
+   },
+   {
+    "ini": 9.285,
+    "quien": "camarero",
+    "tipo": "camarero",
+    "zoom": [
+     1.06,
+     1.34
+    ],
+    "foco": [
+     540,
+     930
+    ],
+    "golpe": 0.35,
+    "fin": 10.03
+   },
+   {
+    "ini": 10.03,
+    "quien": "camarero",
+    "tipo": "camarero",
+    "zoom": [
+     1.06,
+     1.1
+    ],
+    "foco": [
+     540,
+     1009
+    ],
+    "fin": 16.136
+   },
+   {
+    "ini": 16.136,
+    "quien": "clienta-04",
+    "tipo": "cliente",
+    "zoom": [
+     1.14,
+     1.24
+    ],
+    "foco": [
+     540,
+     1009
+    ],
+    "rot": -2,
+    "fin": 17.570999999999998
+   },
+   {
+    "ini": 17.570999999999998,
+    "quien": "clienta-04",
+    "tipo": "cliente",
+    "zoom": [
+     1.08,
+     1.3
+    ],
+    "foco": [
+     520,
+     900
+    ],
+    "golpe": 0.3,
+    "rot": 3,
+    "fin": 19.070999999999998
+   },
+   {
+    "ini": 19.070999999999998,
+    "quien": "clienta-04",
+    "tipo": "cliente",
+    "zoom": [
+     1.12,
+     1.18
+    ],
+    "foco": [
+     540,
+     1009
+    ],
+    "rot": -3,
+    "fin": 20.132999999999996
+   },
+   {
+    "ini": 20.132999999999996,
+    "quien": "camarero",
+    "tipo": "camarero",
+    "zoom": [
+     1.2,
+     1.46
+    ],
+    "foco": [
+     540,
+     930
+    ],
+    "rot": 2,
+    "fin": 21.877999999999997
+   },
+   {
+    "ini": 21.877999999999997,
+    "quien": "camarero",
+    "tipo": "camarero",
+    "zoom": [
+     1.06,
+     1.06
+    ],
+    "foco": [
+     540,
+     985
+    ],
+    "fin": 28.433333333333334
+   }
+  ],
+  "gestos": [
+   {
+    "quien": "camarero",
+    "ini": 23.179,
+    "fin": 23.339,
+    "abre": 1.1,
+    "modo": "arriba"
+   },
+   {
+    "quien": "camarero",
+    "ini": 27.923000000000002,
+    "fin": 28.333333333333332,
+    "abre": 0.9,
+    "modo": "arriba"
+   }
+  ],
+  "props": {
+   "cartones": [
+    {
+     "txt": "MÁXIMO",
+     "ini": 10.11
+    },
+    {
+     "txt": "DIEZ",
+     "ini": 11.329999999999998
+    }
+   ],
+   "cartones_fin": 16.161,
+   "mano": null,
+   "icono": {
+    "id": "carpeta",
+    "color": "#2f7d6b",
+    "ini": 11.6,
+    "fin": 14.2
+   },
+   "campana": 9.86,
+   "gag": {
+    "tipo": "botella",
+    "ini": 22.869
+   },
+   "cartel": 23.889,
+   "rompe": 27.873,
+   "micro": [
+    {
+     "ini": 5.800000000000001,
+     "fin": 7.1000000000000005,
+     "x": 290,
+     "y": 530,
+     "ang": -0.2
+    },
+    {
+     "ini": 17.570999999999998,
+     "fin": 18.871,
+     "x": 290,
+     "y": 530,
+     "ang": -0.2
+    }
+   ],
+   "bichos": [
+    {
+     "tipo": "cliente",
+     "ini": 2.8499999999999996,
+     "fin": 4.125,
+     "de": 1000,
+     "a": 60
+    },
+    {
+     "tipo": "camarero",
+     "ini": 10.03,
+     "fin": 16.136,
+     "de": 1000,
+     "a": 60
+    },
+    {
+     "tipo": "camarero",
+     "ini": 4.125,
+     "fin": 5.800000000000001,
+     "de": 1000,
+     "a": 60
+    }
+   ]
+  }
+ },
+ "voces": {
+  "frases": [
+   {
+    "id": "gancho",
+    "archivo": "gancho.wav",
+    "dur": 4,
+    "nota": 0.991,
+    "acierto": 0.991,
+    "oido": "Camarero, les subo 12 fotos a Gemini y este todo el rato se me bloquea",
+    "intento": 1,
+    "palabras": [
+     [
+      "¡Camarero!",
+      0,
+      0.52
+     ],
+     [
+      "Le",
+      0.52,
+      0.84
+     ],
+     [
+      "subo",
+      0.84,
+      1.1
+     ],
+     [
+      "doce",
+      1.1,
+      1.24
+     ],
+     [
+      "fotos",
+      1.24,
+      1.5
+     ],
+     [
+      "a",
+      1.5,
+      1.72
+     ],
+     [
+      "Gemini",
+      1.72,
+      2.08
+     ],
+     [
+      "y",
+      2.08,
+      2.34
+     ],
+     [
+      "este",
+      2.34,
+      2.56
+     ],
+     [
+      "todo",
+      2.56,
+      2.8
+     ],
+     [
+      "el",
+      2.8,
+      2.98
+     ],
+     [
+      "rato",
+      2.98,
+      3.26
+     ],
+     [
+      "se",
+      3.26,
+      3.44
+     ],
+     [
+      "me",
+      3.44,
+      3.56
+     ],
+     [
+      "bloquea.",
+      3.56,
+      3.96
+     ]
+    ]
+   },
+   {
+    "id": "pulla",
+    "archivo": "pulla.wav",
+    "dur": 3.542,
+    "nota": 1,
+    "acierto": 1,
+    "oido": "ni los camellos de oriente tragan con tanto bulto.",
+    "intento": 1,
+    "palabras": [
+     [
+      "Ni",
+      0,
+      0.18
+     ],
+     [
+      "los",
+      0.18,
+      0.38
+     ],
+     [
+      "camellos",
+      0.38,
+      0.98
+     ],
+     [
+      "de",
+      0.98,
+      1.12
+     ],
+     [
+      "oriente",
+      1.12,
+      1.6
+     ],
+     [
+      "tragan",
+      1.6,
+      2.18
+     ],
+     [
+      "con",
+      2.18,
+      2.42
+     ],
+     [
+      "tanto",
+      2.42,
+      2.9
+     ],
+     [
+      "bulto.",
+      2.9,
+      3.42
+     ]
+    ]
+   },
+   {
+    "id": "repregunta",
+    "archivo": "repregunta.wav",
+    "dur": 1.318,
+    "nota": 1,
+    "acierto": 1,
+    "oido": "¿Y por qué no me deja subirlas?",
+    "intento": 1,
+    "palabras": [
+     [
+      "¿Y",
+      0,
+      0.1
+     ],
+     [
+      "por",
+      0.1,
+      0.26
+     ],
+     [
+      "qué",
+      0.26,
+      0.34
+     ],
+     [
+      "no",
+      0.34,
+      0.46
+     ],
+     [
+      "me",
+      0.46,
+      0.56
+     ],
+     [
+      "deja",
+      0.56,
+      0.72
+     ],
+     [
+      "subirlas?",
+      0.72,
+      1.16
+     ]
+    ]
+   },
+   {
+    "id": "solucion",
+    "archivo": "solucion.wav",
+    "dur": 6.701,
+    "nota": 1,
+    "acierto": 1,
+    "oido": "porque Gemini admite como máximo 10 archivos de golpe, mándale 9 primero y el resto después.",
+    "intento": 1,
+    "palabras": [
+     [
+      "Porque",
+      0,
+      0.26
+     ],
+     [
+      "Gemini",
+      0.26,
+      0.8
+     ],
+     [
+      "admite",
+      0.8,
+      1.44
+     ],
+     [
+      "como",
+      1.44,
+      1.66
+     ],
+     [
+      "máximo",
+      1.66,
+      2.02
+     ],
+     [
+      "diez",
+      2.02,
+      2.34
+     ],
+     [
+      "archivos",
+      2.34,
+      2.98
+     ],
+     [
+      "de",
+      2.98,
+      3.16
+     ],
+     [
+      "golpe.",
+      3.16,
+      3.48
+     ],
+     [
+      "Mándale",
+      3.76,
+      4.28
+     ],
+     [
+      "nueve",
+      4.28,
+      4.54
+     ],
+     [
+      "primero",
+      4.54,
+      5.04
+     ],
+     [
+      "y",
+      5.04,
+      5.54
+     ],
+     [
+      "el",
+      5.54,
+      5.7
+     ],
+     [
+      "resto",
+      5.7,
+      5.98
+     ],
+     [
+      "después.",
+      5.98,
+      6.34
+     ]
+    ]
+   },
+   {
+    "id": "reaccion",
+    "archivo": "reaccion.wav",
+    "dur": 3.827,
+    "nota": 1,
+    "acierto": 1,
+    "oido": "Yo me como 12 donuts y mi estomago también protesta.",
+    "intento": 1,
+    "palabras": [
+     [
+      "Yo",
+      0,
+      0.2
+     ],
+     [
+      "me",
+      0.2,
+      0.38
+     ],
+     [
+      "como",
+      0.38,
+      0.58
+     ],
+     [
+      "doce",
+      0.58,
+      0.9
+     ],
+     [
+      "Donuts",
+      0.9,
+      1.36
+     ],
+     [
+      "y",
+      1.36,
+      1.76
+     ],
+     [
+      "mi",
+      1.76,
+      1.9
+     ],
+     [
+      "estomago",
+      1.9,
+      2.48
+     ],
+     [
+      "también",
+      2.48,
+      2.86
+     ],
+     [
+      "protesta.",
+      2.86,
+      3.62
+     ]
+    ]
+   },
+   {
+    "id": "remate",
+    "archivo": "remate.wav",
+    "dur": 2.661,
+    "nota": 1,
+    "acierto": 1,
+    "oido": "y luego te extraña la factura del dentista.",
+    "intento": 1,
+    "palabras": [
+     [
+      "Y",
+      0,
+      0.12
+     ],
+     [
+      "luego",
+      0.12,
+      0.34
+     ],
+     [
+      "te",
+      0.34,
+      0.58
+     ],
+     [
+      "extraña",
+      0.58,
+      1.12
+     ],
+     [
+      "la",
+      1.12,
+      1.24
+     ],
+     [
+      "factura",
+      1.24,
+      1.7
+     ],
+     [
+      "del",
+      1.7,
+      1.9
+     ],
+     [
+      "dentista.",
+      1.9,
+      2.46
+     ]
+    ]
+   },
+   {
+    "id": "cierre",
+    "archivo": "cierre.wav",
+    "dur": 4.484,
+    "nota": 1,
+    "acierto": 1,
+    "oido": "¿Tienes otro lío? Pregunta en la barra en tokentapas .com",
+    "intento": 1,
+    "palabras": [
+     [
+      "¿Tienes",
+      0,
+      0.48
+     ],
+     [
+      "otro",
+      0.48,
+      0.68
+     ],
+     [
+      "lío?",
+      0.68,
+      1.1
+     ],
+     [
+      "Pregunta",
+      1.3,
+      1.72
+     ],
+     [
+      "en",
+      1.72,
+      1.88
+     ],
+     [
+      "la",
+      1.88,
+      2
+     ],
+     [
+      "barra,",
+      2,
+      2.46
+     ],
+     [
+      "en",
+      2.46,
+      2.78
+     ],
+     [
+      "tokentapas.com.",
+      2.78,
+      4.484
+     ]
+    ]
+   }
+  ],
+  "malas": []
+ }
+}
