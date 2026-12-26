@@ -33,3 +33,11 @@ export function avisosDeCamposDePago(valor, origen) {
     },
   ];
 }
+
+// Aviso si hace dos días o más que no entra una descarga buena de LMArena.
+export function rankingParado(datos, hoy) {
+  const dia = String(datos?.descargado ?? '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) return 'No se sabe cuándo se descargó el ranking de LMArena.';
+  const dias = Math.round((Date.parse(`${hoy}T12:00:00Z`) - Date.parse(`${dia}T12:00:00Z`)) / 86400000);
+  return dias >= 2 ? `El ranking de LMArena lleva ${dias} días sin actualizarse. El motivo está en los avisos del Verificador.` : null;
+}

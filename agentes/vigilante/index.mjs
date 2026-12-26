@@ -17,7 +17,7 @@ import {
 import { motivosDePago } from '../comun/sin-pago.mjs';
 import { motivosPeligrosos } from '../comun/piezas-peligrosas.mjs';
 import { comparativasViejas, crearContextoGuias, DIAS_COMPARATIVA, validarGuiaFondo } from '../comun/guia-fondo-validacion.mjs';
-import { avisosDeCamposDePago, listarJsonRecursivo } from './lib/datos.mjs';
+import { avisosDeCamposDePago, listarJsonRecursivo, rankingParado } from './lib/datos.mjs';
 import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
 import { avisoGuionistaSinPublicar, ultimaGuiaDelGuionista } from '../comun/guias-guionista.mjs';
@@ -380,6 +380,9 @@ async function main() {
   for (const texto of avisosAnalistaSeo(await leerJson(path.join(RAIZ, 'control', 'analista.json'), null), hoy)) {
     avisos.push(aviso('urgente', texto, 'analista', 'seo'));
   }
+  // El ranking de LMArena estuvo tres días parado sin que nadie avisara (26 dic 2026): a los dos días sin descarga buena, urgente.
+  const textoParado = rankingParado(await leerJson(path.join(RAIZ, 'data', 'lmarena.json'), null), hoy);
+  if (textoParado) avisos.push(aviso('urgente', textoParado, 'verificador', 'ranking-parado'));
   for (const texto of pasarGuardianes()) avisos.push(aviso('urgente', texto, 'vigilante', 'guardian'));
 
   // Campos viejos de la transición de pago (pagando, modelos.pago, precios…)

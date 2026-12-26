@@ -36,3 +36,10 @@ Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que enc
 
 Lo que **no** se puede comprobar al construir: el segundo contador de visitas que inyecta Cloudflare desde su panel (hay que apagarlo allí)
 y los datos de campo de velocidad (Core Web Vitals), que solo da Search Console.
+
+## Segunda pasada de la auditoría (26 dic 2026, nota 7,1/10): qué se hizo y qué no
+- **Era verdad y está arreglado:** 60 direcciones del sitemap sin `lastmod` (5 páginas en 12 idiomas). Cloudflare compila con un clon parcial; ahora la fecha sale de `src/data/fechas-paginas.json` (`scripts/fechas-paginas.mjs`, lo pasa el Traductor), y solo vale si la huella del archivo coincide.
+- **Lo que señalaba sin saberlo:** el ranking de LMArena llevaba desde el 23 dic sin entrar. LMArena da dos filas con el mismo nombre y el Verificador comparaba una con la otra. Arreglado en `agentes/verificador/lib/fuentes.mjs`; el Vigilante avisa a los dos días. Pruebas: `node agentes/pruebas/lmarena-repetidos.mjs`.
+- **Falso:** novedades sin datos estructurados (la que miró lleva `noindex` a propósito; las que sí ve Google llevan Article); «SpaceXSI» mal puesto (es el nombre actual de xAI en sus condiciones); contacto sin enlace de correo (lo tiene); Pinterest fuera del pie y Google sin nombrar en Privacidad (los dos están).
+- **Ya decidido, no se toca:** títulos de hasta 65 letras, las cinco puertas, boletín aparcado.
+- **Pendiente de Sergio:** página de autor con su nombre.
