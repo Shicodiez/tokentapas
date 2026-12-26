@@ -67,6 +67,7 @@ export function ordenar(g) {
 export function fallosGuion(g, truco, anteriores = []) {
   const f = []; const { solo = false } = truco; const largo = solo ? LARGO_SOLO : LARGO;
   const nombra = debeNombrar(truco); const valen = new Set([...nombra, ...(truco.permite ?? [])].map(llano));
+  if (valen.has('claude')) valen.add('anthropic');   // quien hace Claude (Sergio, 26 dic 2026)
   for (const k of FRASES) {
     const n = palabras(g[k]).length;
     if (!n) { f.push(`falta «${k}»`); continue; }

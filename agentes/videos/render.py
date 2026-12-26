@@ -206,7 +206,7 @@ def cargar(voz):
                 palabras.append(dict(txt=txt, ini=ini, fin=fin, trozo=(t0, t1), todas=[p[0] for p in tr], i=i)); dt = (fin-ini)/n_s
                 for j in range(n_s):
                     if j % 2 == 0: ant = r.choice([m for m in ('izq', 'der', 'arriba', 'arriba') if m != ant])
-                    if j == 0 and (n_s > 1 or r.random() < .4): ba = r.choice([b for b in brazos if b != ba])
+                    if ba is None or (j == 0 and (n_s > 1 or r.random() < .4)): ba = r.choice([b for b in brazos if b != ba])
                     silabas.append(dict(ini=ini+j*dt, fin=ini+(j+1)*dt, quien=s['quien'], modo=ant, lad=r.uniform(-9, 9), brazos=ba, lado=len(silabas) % 2*2-1))
     return v/np.percentile(v, 78), silabas, palabras
 def pose(pid, t, k, plano):
