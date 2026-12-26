@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-25T05:15:39.075Z",
-  "fecha_dia": "2026-12-25",
+  "fecha": "2026-12-26T05:16:18.445Z",
+  "fecha_dia": "2026-12-26",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -11,8 +11,8 @@
       "tipo": "rss",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "items": 1,
-      "motivo": null
+      "items": 0,
+      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
     },
     {
       "ia": "chatgpt",
@@ -48,7 +48,7 @@
       "url": "https://github.com/anthropics/claude-code/releases",
       "ok": true,
       "items": 0,
-      "motivo": "2 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
+      "motivo": "1 lanzamientos técnicos o antiguos, ninguno es una novedad de modelo"
     },
     {
       "ia": "gemini",
@@ -178,26 +178,13 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 1,
+  "candidatos": 0,
   "borradores": [],
   "actualizaciones": [],
-  "descartados": [
-    {
-      "ia": "chatgpt",
-      "titulo": "A Sonnet for Another Machine",
-      "origen": "rss",
-      "tipo": "funcion-nueva",
-      "motivo": "la noticia no encaja en ninguna de las categorías claras"
-    }
-  ],
+  "descartados": [],
   "trucos": {
     "publicados": [],
     "descartados": [
-      {
-        "ia": "grok",
-        "url": "https://github.com/xai-org/xai-cookbook",
-        "motivo": "ya se había usado antes"
-      },
       {
         "ia": "deepseek",
         "url": "https://github.com/deepseek-ai/DeepSeek-V3",
@@ -217,7 +204,7 @@
         "ia": "qwen",
         "url": "https://qwenlm.github.io/blog/gspo/",
         "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, skill, GPT, gema, proyecto, conector ni agente que un usuario pueda usar hoy con Qwen, ni da pa…",
+        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API…",
         "inyeccion": false
       },
       {
@@ -241,7 +228,7 @@
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1, y con qué datos se entrenó. No describe ninguna función, botón, menú ni…",
+        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia GPT-5.2 existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú ni…",
         "inyeccion": false
       },
       {
@@ -293,17 +280,22 @@
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot.",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
         "inyeccion": false
       },
       {
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
         "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "grok",
+        "url": "https://github.com/xai-org/xai-cookbook",
+        "motivo": "ya se había usado antes"
       }
     ],
     "ideas": {
-      "hacker_news": 12,
+      "hacker_news": 11,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
@@ -320,12 +312,17 @@
         {
           "ia": "claude",
           "titulo": "Ask HN: Are you going to stop using Claude at work?",
-          "puntos": 533
+          "puntos": 537
+        },
+        {
+          "ia": "claude",
+          "titulo": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "puntos": 280
         },
         {
           "ia": "claude",
           "titulo": "Tell HN: You can't use Claude to improve your SaaS security",
-          "puntos": 60
+          "puntos": 63
         },
         {
           "ia": "gemini",
@@ -334,18 +331,13 @@
         },
         {
           "ia": "gemini",
-          "titulo": "Gemini Helium",
-          "puntos": 829
-        },
-        {
-          "ia": "gemini",
           "titulo": "Google got Gemini back to the frontier",
-          "puntos": 489
+          "puntos": 490
         },
         {
           "ia": "deepseek",
           "titulo": "DeepSeek prices may be causing Anthropic to influence government regulations",
-          "puntos": 1236
+          "puntos": 1239
         }
       ]
     },
@@ -354,60 +346,60 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Qwen): La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, skill, GPT, gema, proyecto, conector ni agente que un usuario pueda usar hoy con Qwen, ni da pa….",
+      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API….",
       "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
-      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1, y con qué datos se entrenó. No describe ninguna función, botón, menú ni….",
-      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot..",
+      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia GPT-5.2 existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú ni….",
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
       "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Cover Letter",
-      "fecha": "2026-12-25"
+      "act": "Note-Taking assistant",
+      "fecha": "2026-12-26"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Carta de presentación para tu próximo curro",
-      "para_que": "Sirve para que la IA te escriba una carta de presentación con tus habilidades técnicas y tu experiencia.",
-      "act": "Cover Letter"
+      "titulo": "Apuntes de clase con lo que cae en el examen",
+      "para_que": "Sirve para convertir la transcripción o los apuntes de una clase en listas claras: lo que puede salir en el examen, los datos con números y los ejemplos.",
+      "act": "Note-Taking assistant"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Carta de presentación para tu próximo curro»."
+      "Propuesta de truco de la gente: «Apuntes de clase con lo que cae en el examen»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "50964416",
-      "titulo": "Show HN: A live map of what your agents are doing"
+      "hilo_hn": "51051509",
+      "titulo": "Show HN: Kiri – macOS text editor with SSH, GB files, and live Markdown preview"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Patchbay: un mapa en vivo de lo que hacen tus agentes de código",
-      "hilo_hn": "https://news.ycombinator.com/item?id=50964416"
+      "titulo": "Kiri: editor de texto para Mac con SSH y archivos enormes",
+      "hilo_hn": "https://news.ycombinator.com/item?id=51051509"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Patchbay: un mapa en vivo de lo que hacen tus agentes de código»."
+      "Propuesta de montaje: «Kiri: editor de texto para Mac con SSH y archivos enormes»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/zxlie/FeHelper",
-      "nombre": "FeHelper"
+      "repo": "https://github.com/langchain4j/langchain4j",
+      "nombre": "langchain4j"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "FeHelper",
-      "repo": "https://github.com/zxlie/FeHelper"
+      "nombre": "LangChain4j",
+      "repo": "https://github.com/langchain4j/langchain4j"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «FeHelper»."
+      "Propuesta de complemento: «LangChain4j»."
     ],
     "estado": "ok"
   },
@@ -490,21 +482,21 @@
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Carta de presentación para tu próximo curro».",
-    "Propuesta de montaje: «Patchbay: un mapa en vivo de lo que hacen tus agentes de código».",
-    "Propuesta de complemento: «FeHelper».",
-    "Truco descartado (Qwen): La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, skill, GPT, gema, proyecto, conector ni agente que un usuario pueda usar hoy con Qwen, ni da pa….",
+    "Propuesta de truco de la gente: «Apuntes de clase con lo que cae en el examen».",
+    "Propuesta de montaje: «Kiri: editor de texto para Mac con SSH y archivos enormes».",
+    "Propuesta de complemento: «LangChain4j».",
+    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la API….",
     "Truco descartado (ChatGPT): no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
-    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1, y con qué datos se entrenó. No describe ninguna función, botón, menú ni….",
-    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas; no describe ninguna función, truco ni pasos prácticos que se puedan hacer con Copilot..",
+    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia GPT-5.2 existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú ni….",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
     "Ningún truco confirmado hoy."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-25"
+    "fecha": "2026-12-26"
   },
   "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
-  "duracion_seg": 39,
+  "duracion_seg": 35,
   "estado": "ok"
 }
