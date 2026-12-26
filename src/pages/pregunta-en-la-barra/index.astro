@@ -3,6 +3,8 @@
 // Encargos y textos: src/lib/barra.mjs. Qué encargo es: src/lib/barra-buscar.mjs + src/lib/barra/claves/<idioma>.json.
 // Todo pasa en el navegador: lo que se escribe no se guarda ni se envía. /pregunta-en-la-barra/#<encargo> abre ese encargo.
 import Base from '../../layouts/Base.astro';
+import EnBarra from '../../components/bar/EnBarra.astro';
+import Cartel from '../../components/bar/Cartel.astro';
 import Compartir from '../../components/Compartir.astro';
 import { consejos } from '../../data/consejos';
 import { iaPorSlug, tareas, resultadoDe, ordenarFilas } from '../../lib/data';
@@ -13,12 +15,16 @@ const extras = Object.entries(EXTRAS as Record<string, { casilla: string; linea:
 const ejemplos = ['Escribir un correo a mi casero', 'Entender los agujeros negros', 'Un cartel para la fiesta del barrio', 'Resumir un PDF de 80 páginas'];
 ---
 <Base titulo="Pregunta en la barra: qué IA usar y qué decirle" descripcion="Di qué quieres hacer y te damos la IA que va mejor hoy y el texto listo para copiar y pegar. Lo que escribes no sale de tu navegador." migas={[{ nombre: 'Pregunta en la barra', url: '/pregunta-en-la-barra/' }]}>
-  <section class="facetas barra-ia">
+  <section class="barra-ia">
+    <div class="sala">
     <div class="envoltorio">
-      <div class="barra-pide">
-        <img class="barra-camarero" src="/camarero-test.webp" alt="" width="560" height="600" />
-        <div class="barra-charla">
+      <div class="sala-fila">
+        <EnBarra />
+        <div class="sala-dice">
+          <Cartel texto="Pida por esa boca" clase="sala-cartel" />
           <h1 class="test-bocadillo">Pregunta en la barra. ¿Qué vas a querer?</h1>
+        </div>
+        <div class="sala-pizarra barra-charla">
           <p class="intro">Di qué quieres hacer. Te digo qué IA va mejor hoy y te doy el texto para pedírselo.</p>
           <p class="aviso" data-sin-js>Para usar la barra hace falta JavaScript, y tu navegador lo tiene apagado.</p>
           <form data-form hidden>
@@ -32,7 +38,11 @@ const ejemplos = ['Escribir un correo a mi casero', 'Entender los agujeros negro
           </div>
         </div>
       </div>
+    </div>
+    <span class="bicho" aria-hidden="true"></span>
+    </div>
 
+    <div class="envoltorio">
       <p class="barra-aviso" data-urgente role="alert" hidden>Esto no es para una IA. Habla ahora con alguien de confianza o llama a emergencias. No tienes que pasarlo en soledad.</p>
       <p class="barra-aviso" data-nada role="status" hidden>No lo he pillado del todo. ¿A cuál de estas se parece más?</p>
 
@@ -138,6 +148,7 @@ const ejemplos = ['Escribir un correo a mi casero', 'Entender los agujeros negro
       otros.hidden = !parecidos.length;
       nada.hidden = urgente.hidden = ejemplos.hidden = true; servicio.hidden = false;
       escribir();
+      document.dispatchEvent(new Event('camarero'));
       history.replaceState(null, '', `#${id}`); // solo el encargo: nunca lo que has escrito
       $('[data-nombre]', actual).focus({ preventScroll: true });
       servicio.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -146,7 +157,7 @@ const ejemplos = ['Escribir un correo a mi casero', 'Entender los agujeros negro
       pedido = caja.value.trim().replace(/\s+/g, ' ');
       if (!pedido) { caja.focus(); return; }
       const claves = await propias;
-      const avisar = (cual: HTMLElement) => { servicio.hidden = nada.hidden = urgente.hidden = true; cual.hidden = false; cual.scrollIntoView({ block: 'center' }); };
+      const avisar = (cual: HTMLElement) => { servicio.hidden = nada.hidden = urgente.hidden = true; cual.hidden = false; document.dispatchEvent(new Event('camarero')); cual.scrollIntoView({ block: 'center' }); };
       let otras: Record<string, string> = {};
       let ids = buscar(pedido, claves);
       if (esUrgente(pedido, claves)) return avisar(urgente);

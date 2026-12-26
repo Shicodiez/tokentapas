@@ -1,7 +1,7 @@
 """Dibujos del test «¿Qué IA te pega?» (17 dic 2026): el camarero de los vídeos sirviendo la tapa de cada IA.
 Papel recortado hecho por código, sin IA. Solo hace falta volver a pasarlo si cambia un dibujo.
 Uso: pip install cairocffi opencv-python-headless pillow numpy && python agentes/test/dibujar.py
-Deja src/lib/test-ia/<slug>.png (para las tarjetas) y public/camarero-test.webp (para la página del test)."""
+Deja src/lib/test-ia/<slug>.png (para las tarjetas). El camarero de la página ya es el animado: src/components/bar/EnBarra.astro."""
 import io, json, math, os, random, sys
 import cairocffi as cairo
 from PIL import Image
@@ -92,4 +92,3 @@ if __name__ == '__main__':
     d = os.path.join(RAIZ, 'src/lib/test-ia'); os.makedirs(d, exist_ok=True)
     for i, (k, f) in enumerate(TAPAS.items()):
         lamina(f, i).quantize(160, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(f'{d}/{k}.png')
-    im = lamina(None, 1); im = im.crop((0, 0, 840, 900)); im.resize((560, 600), Image.LANCZOS).save(os.path.join(RAIZ, 'public/camarero-test.webp'), quality=82)

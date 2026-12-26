@@ -525,12 +525,9 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .compartir .boton[hidden]{display:none}
 
 /* Test «¿Qué IA te pega?» (17 dic 2026) */
-.test-ia{padding:26px 0 56px}
+.test-ia,.barra-ia{padding:0 0 56px}
 .test-ia [hidden]{display:none!important}
 .test-cabeza h1{margin:0 0 8px;font-size:clamp(2.1rem,5vw,3.2rem)}
-.test-cabeza .intro{max-width:none;margin:0 0 14px;color:#D9C8B2;font-size:1.1rem}
-.test-barra{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:8px 40px;align-items:start}
-.test-camarero{width:100%;height:auto;display:block}
 .test-cuenta{margin:0 0 8px;font-weight:700;color:var(--ambar-claro);font-size:.95rem}
 .test-bocadillo{position:relative;margin:0 0 14px;padding:17px 24px;border-radius:18px;background:var(--crema);color:var(--barra);font-size:clamp(1.35rem,2.8vw,1.9rem);line-height:1.15;text-wrap:balance}
 .test-bocadillo::before{content:"";position:absolute;inset-inline-start:-18px;top:34px;border:10px solid transparent;border-inline-end-color:var(--crema);border-inline-start-width:0;border-inline-end-width:20px}
@@ -552,16 +549,10 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .test-compartir{margin-top:28px}
 .test-primeras{margin-top:28px}
 @media (max-width:760px){
-  .test-ia{padding:18px 0 40px}
+  .test-ia,.barra-ia{padding-bottom:40px}
   .test-cabeza .antetitulo{display:none}
   .test-cabeza .intro{font-size:1rem;margin-bottom:12px}
-  .test-barra{grid-template-columns:minmax(0,1fr)}
-  .test-camarero{width:128px;margin:0 0 -6px 8px}
-  .test-cuenta{position:absolute;margin:0}
-  .test-turno{position:relative}
-  .test-turno .test-cuenta{inset-inline-end:0;top:-40px}
   .test-bocadillo{padding:16px 18px;margin-bottom:14px}
-  .test-bocadillo::before{inset-inline-start:56px;top:-16px;border:10px solid transparent;border-bottom-color:var(--crema);border-top-width:0;border-bottom-width:18px}
   .test-opciones button{min-height:52px;padding:10px 16px;font-size:1rem}
   .test-resultado{grid-template-columns:minmax(0,1fr)}
 }
@@ -572,10 +563,7 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 }
 
 /* Pregunta en la barra (17 dic 2026) */
-.barra-ia{padding:26px 0 56px}
 .barra-ia [hidden]{display:none!important}
-.barra-pide{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;align-items:start}
-.barra-camarero{width:100%;height:auto;display:block}
 .barra-charla .intro{max-width:none;margin:0 0 16px;color:#D9C8B2;font-size:1.1rem}
 .barra-ia form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:stretch}
 .barra-ia form label{grid-column:1/-1;font-weight:700}
@@ -613,10 +601,6 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 .barra-lista{margin-top:44px}
 .barra-lista h2{margin:0 0 14px;font-size:1.5rem}
 @media (max-width:760px){
-  .barra-ia{padding:14px 0 40px}
-  .barra-pide{grid-template-columns:minmax(0,1fr)}
-  .barra-camarero{width:112px;margin:0 0 -6px 8px}
-  .barra-charla .test-bocadillo{padding:14px 18px;margin-bottom:12px}
   .barra-charla .intro{font-size:1rem;margin-bottom:12px}
   .barra-ia form{grid-template-columns:minmax(0,1fr)}
   .barra-ia form .boton{min-height:52px}
@@ -780,3 +764,64 @@ h1,h2,h3,.placa,.tarea-nombre{overflow-wrap:break-word;hyphens:auto}
 @media (min-width:981px){.franja-bar h1{max-width:min(425px,calc(50vw - 105px))}}
 @media (max-width:980px){.franja-bar .franja-tareas{margin-top:78px}.frente{top:calc(100% + 21px);right:20px}.frente .cartel{white-space:normal;max-width:100%;font-size:1.05rem}}
 @media (max-width:380px){.parroquia{gap:8px}.parroquia-gente{height:104px}.parroquia .cartel{font-size:.9rem;padding:8px 9px 7px;max-width:134px}}
+
+/* ===== El camarero atiende: el test y «Pregunta en la barra» (26 dic 2026) =====
+   La misma pared y la misma barra que la portada. En pantalla ancha, el camarero a la izquierda y la pizarra a la derecha;
+   en el móvil, el camarero con su globo arriba, la barra, y la pizarra colgada de la madera. Todas las preguntas ocupan
+   la misma casilla, así que la página no pega saltos al pasar de una a otra. */
+.sala{position:relative;overflow:clip;color:#2A1A10;background:url(../components/bar/tubo.svg) calc(50% + 330px) 0/260px auto no-repeat,url(../components/bar/restos.svg) 50% calc(100% - 68px)/940px 22px repeat-x,url(../components/bar/pared.svg) calc(50% - 8px) calc(100% - 74px)/1600px 300px repeat-x,radial-gradient(ellipse 75% 95% at 50% 25%,transparent 50%,rgba(92,60,14,.24)),#EAD9A2}
+.sala::after{content:"";display:block;height:74px;background:linear-gradient(180deg,#E5E8EA 0 3px,#B9BEC3 3px 18px,transparent 18px),linear-gradient(180deg,transparent 18px,#7A4E2E 18px 28px,transparent 28px calc(100% - 8px),#3A3D42 calc(100% - 8px)),repeating-linear-gradient(90deg,#7A4E2E 0 14px,#6A4226 14px 124px)}
+.sala .bicho{bottom:69px}
+.test-cabeza{position:relative;padding-top:28px}
+.test-cabeza .antetitulo{color:#3F4E16}
+.test-cabeza .intro{max-width:36em;margin:0 0 6px;color:#3D2A1C;font-size:1.1rem}
+.sala-fila{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:34px;padding-top:22px}
+.sala-cam{grid-column:1;grid-row:1/4;align-self:end}
+.sala-cam .cam{width:100%;height:auto}
+.sala-mostrador{display:none}
+.sala .sala-turno,.sala .sala-turno[hidden]{display:contents!important}
+.sala .sala-turno[hidden]{visibility:hidden}
+.sala-dice{grid-column:2;grid-row:1;align-self:end;min-width:0}
+.sala-pizarra{grid-column:2;grid-row:2;align-self:start;min-width:0;margin:0 0 26px;padding:16px 20px 20px;color:var(--crema);background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 50%),var(--pizarra);border:11px solid #7A5634;border-radius:5px;box-shadow:6px 8px 0 rgba(60,35,15,.3)}
+.sala .test-atras{grid-column:2;grid-row:3;justify-self:start;margin:-14px 0 14px;padding:0 14px;background:#EAD9A2;color:#8A2C10;border-radius:8px;font-weight:700}
+.sala .test-cuenta{margin:0 0 6px;color:#7E2A10}
+.sala .test-bocadillo{background:#FFFDF6;border-radius:14px 18px 15px 20px;filter:drop-shadow(4px 5px 0 rgba(60,35,15,.28));margin-bottom:18px}
+.sala .test-bocadillo::before{border-inline-end-color:#FFFDF6}
+.sala .aviso{color:#2A1A10}
+.sala-cartel{font-size:1.25rem}
+.test-cabeza .sala-cartel{position:absolute;right:24px;top:84px}
+.barra-ia .sala-dice .sala-cartel{display:block;width:fit-content;margin:6px 30px 16px auto}
+.barra-ia .sala-fila{padding-top:30px}
+.test-sala-resultado.cuatro{padding:34px 0 0;text-align:start}
+.test-sala-resultado .test-tarjeta img{box-shadow:7px 9px 0 rgba(60,35,15,.3)}
+.test-sala-resultado .test-segunda{color:#3D2A1C}
+.barra-lista{margin-top:36px}
+@media (max-width:760px){
+  .sala{background:url(../components/bar/tubo.svg) calc(100% + 60px) 0/200px auto no-repeat,url(../components/bar/mugre.svg) 50% 0/1100px 330px repeat,#EAD9A2}
+  .sala::after{display:none}
+  .sala .bicho{display:none}
+  .test-cabeza{padding-top:16px}
+  .test-cabeza h1{font-size:1.75rem;margin-bottom:4px}
+  .test-cabeza .intro{margin:0}
+  .sala-cartel{display:none}
+  .sala-fila,.barra-ia .sala-fila{position:relative;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:22px;padding-top:12px}
+  .sala-cam{grid-row:1}
+  .sala-dice{padding-bottom:14px}
+  .sala .test-bocadillo{margin:0;padding:12px 15px;font-size:1.2rem}
+  .sala .test-bocadillo::before{top:auto;bottom:22px}
+  .sala-mostrador{display:block;grid-column:1/-1;grid-row:2/4;margin:0 -20px;background:linear-gradient(180deg,#E5E8EA 0 3px,#B9BEC3 3px 14px,#5B3A20 14px 18px,transparent 18px),repeating-linear-gradient(90deg,#7A4E2E 0 14px,#6A4226 14px 124px)}
+  .sala-pizarra{position:relative;grid-column:1/-1;margin:32px 0 20px;padding:12px 12px 14px;border-width:8px}
+  .sala .test-atras{position:relative;grid-column:1/-1;margin:-8px 0 16px;background:#2A1A10;color:var(--ambar-claro)}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* Las respuestas se apuntan en la pizarra una a una y la comanda sale de la barra */
+  .sala-turno:not([hidden]) li{animation:apunta .32s cubic-bezier(.2,1.5,.4,1) both}
+  .sala-turno li:nth-child(2){animation-delay:.05s}.sala-turno li:nth-child(3){animation-delay:.1s}.sala-turno li:nth-child(4){animation-delay:.15s}.sala-turno li:nth-child(5){animation-delay:.2s}
+  @keyframes apunta{from{transform:translateX(-18px) rotate(-1.2deg);opacity:.2}}
+  .test-opciones button,.barra-ejemplos button,.barra-otros button,.barra-lista a{transition:transform .22s cubic-bezier(.2,1.8,.4,1),border-color .15s,color .15s}
+  .test-opciones button:hover{transform:translateX(6px) rotate(-.5deg)}
+  .barra-ejemplos button:hover,.barra-otros button:hover,.barra-lista a:hover{transform:translateY(-3px) rotate(-1.2deg)}
+  .barra-servicio:not([hidden]) .comanda-ia{animation:comanda .55s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 0}
+  @keyframes comanda{from{transform:translateY(-40px) rotate(-3deg)}}
+  .test-tarjeta{animation:comanda .55s cubic-bezier(.2,1.4,.4,1) both}
+}

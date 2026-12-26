@@ -1,0 +1,16 @@
+---
+// El camarero detrás de la barra, para las páginas en las que se habla con él: el test y «Pregunta en la barra» (26 dic 2026).
+// Mueve la boca cuando la página lanza el aviso `document.dispatchEvent(new Event('camarero'))` y se para si no se ve.
+import Camarero from './Camarero.astro';
+import piezas from './camarero.svg?raw';
+---
+<div class="sala-cam" data-camarero aria-hidden="true"><Fragment set:html={piezas} /><Camarero /></div>
+<span class="sala-mostrador" aria-hidden="true"></span>
+<script is:inline>
+(function(){
+  var b=document.querySelector('[data-camarero]'),r;if(!b)return;
+  function habla(){b.classList.add('habla');clearTimeout(r);r=setTimeout(function(){b.classList.remove('habla')},1700)}
+  document.addEventListener('camarero',habla);setTimeout(habla,700);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){b.classList.toggle('quieto',!e[0].isIntersecting)}).observe(b);
+})();
+</script>
