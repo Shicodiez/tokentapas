@@ -1,0 +1,26 @@
+---
+// La pizarra de la portada se escribe sola al llegar a ella (una vez), sin personaje (Sergio, 26 dic 2026).
+// El texto está siempre en la página: la animación solo lo destapa. Sin JavaScript o con «menos movimiento», sale escrita.
+---
+<div data-escrita><slot /></div>
+<script is:inline>
+(function(){
+  var e=document.querySelector('[data-escrita]');
+  if(!e||!('IntersectionObserver' in window)||!e.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var l=[].slice.call(e.querySelectorAll('.pizarra h2,.pizarra h3,.res-lista>li')),v=[],tapa='inset(-10% 100% -10% 0)';
+  if(!l.length)return;
+  l.forEach(function(x){x.style.clipPath=tapa});
+  function acaba(){v.forEach(function(a){a.cancel()});v=[];l.forEach(function(x){x.style.clipPath=''})}
+  function escribe(){
+    var t=0;
+    l.forEach(function(x){
+      var ms=Math.max(350,Math.min(700,x.offsetWidth*1.5));
+      v.push(x.animate([{clipPath:tapa},{clipPath:'inset(-10% 0 -10% 0)'}],{duration:ms,delay:t,fill:'both',easing:'linear'}));t+=ms+90;
+    });
+    v[v.length-1].onfinish=acaba;
+  }
+  // Quien toque la pizarra o llegue con el teclado la ve entera de golpe
+  e.addEventListener('pointerdown',acaba,{once:true});e.addEventListener('focusin',acaba,{once:true});
+  var o=new IntersectionObserver(function(q){if(q[0].isIntersecting){o.disconnect();if(l[0].style.clipPath)escribe()}},{threshold:.3});o.observe(e);
+})();
+</script>

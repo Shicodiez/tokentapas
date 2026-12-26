@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PizarraResultados from '../components/PizarraResultados.astro';
+import BarraNovedad from '../components/bar/BarraNovedad.astro';
+import PizarraEscrita from '../components/bar/PizarraEscrita.astro';
+import piezasCamarero from '../components/bar/camarero.svg?raw';
 import AvisoIA from '../components/AvisoIA.astro';
 import { novedadesEnLista as novedades, tematicas, fecha, fechaCorta, tapaDelDia, trucos, iaPorSlug, portada, masUsadas, tareas, esDeHoy } from '../lib/data';
 // La tapa del día ya sale al lado: no se repite en «Se comenta en la barra».
@@ -17,9 +20,13 @@ const quiero = [
 ---
 <Base titulo="TokenTapas: ¿qué IA uso para…?" descripcion="Qué IA va mejor para cada cosa (escribir, estudiar, programar, crear imágenes…) y para qué sirve cada una. Rankings públicos explicados fácil y con la fuente de cada dato.">
 
-  <section class="franja" aria-labelledby="t-franja">
+  <Fragment set:html={piezasCamarero} />
+  <section class="franja franja-bar" aria-labelledby="t-franja">
     <div class="envoltorio franja-fila">
-      <h1 id="t-franja">Te decimos qué IA va mejor para <span class="mano">cada cosa</span></h1>
+      <div class="franja-izq">
+        <h1 id="t-franja">Te decimos qué IA va mejor para <span class="mano">cada cosa</span></h1>
+        <BarraNovedad />
+      </div>
       <nav class="franja-tareas" aria-labelledby="t-quiero">
         <h2 id="t-quiero">¿Qué quieres hacer?</h2>
         <ul>
@@ -69,7 +76,7 @@ const quiero = [
         <p class="botones"><a class="boton" href="/ias/">Ver la carta entera</a> <a class="boton" href="/ia-gratis/">IA gratis: qué da cada una</a></p>
       </div>
       <div class="portada-pizarra">
-        {portada ? <PizarraResultados datos={portada} /> : (
+        {portada ? <PizarraEscrita><PizarraResultados datos={portada} /></PizarraEscrita> : (
           <div class="tabla"><div class="pizarra">
             <h2 class="brillo">Hoy en la barra</h2>
             <p class="sub portada-cocina">Estamos preparando los primeros resultados: qué IA va mejor para cada cosa. Salen en cuanto estén comprobados.</p>
