@@ -786,40 +786,10 @@
     "nombre": "Revisor",
     "que": "Comprueba con código cada borrador del Redactor (citas, cifras, fuente oficial, copias y seguridad) y pide una segunda opinión a DeepSeek, que solo puede rechazar.",
     "estado": "ok",
-    "ultima": "2026-12-26T12:58",
+    "ultima": "2026-12-27T06:20",
     "proxima": "2026-12-27T07:00",
-    "resumen": "No había borradores nuevos. Guías: 18 aprobadas y 0 rechazadas.",
+    "resumen": "No había borradores nuevos que revisar. Trucos de la gente: aprobado. Lo que monta la gente: rechazado. Complementos: aprobado.",
     "avisos": [
-      {
-        "fecha": "2026-12-18T06:17",
-        "nivel": "info",
-        "texto": "Revisor: aprobado el complemento «owlr».",
-        "slug": null,
-        "tipo": "complementos",
-        "confirmado": true,
-        "fuente": "https://github.com/JJordan0C/owlr-ai",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-19T06:23",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «ChatGPT estrena vídeo en tiempo real con GPT-Live-1.2».",
-        "slug": "chatgpt",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://openai.com/index/introducing-gpt-live-1-2",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-19T06:23",
-        "nivel": "info",
-        "texto": "Revisor: aprobado «Gemini Helium: más rápido para tareas en paralelo».",
-        "slug": "gemini",
-        "tipo": "revision",
-        "confirmado": true,
-        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-        "cita": null
-      },
       {
         "fecha": "2026-12-19T06:23",
         "nivel": "info",
@@ -1088,6 +1058,36 @@
         "tipo": "complementos",
         "confirmado": true,
         "fuente": "https://github.com/langchain4j/langchain4j",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-27T06:20",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el truco de la gente «Ayudante para escribir tests».",
+        "slug": null,
+        "tipo": "trucos-gente",
+        "confirmado": true,
+        "fuente": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-27T06:20",
+        "nivel": "ojo",
+        "texto": "Revisor: rechazado el montaje: segunda opinión: La pieza pide a la IA que dé pasos para ejecutar en el ordenador sin revisarlos, y además no aporta nada nuevo.",
+        "slug": null,
+        "tipo": "montajes",
+        "confirmado": true,
+        "fuente": "https://news.ycombinator.com/item?id=51050915",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-27T06:20",
+        "nivel": "info",
+        "texto": "Revisor: aprobado el complemento «obsidian-ai-second-brain».",
+        "slug": null,
+        "tipo": "complementos",
+        "confirmado": true,
+        "fuente": "https://github.com/helloianneo/obsidian-ai-second-brain",
         "cita": null
       }
     ]

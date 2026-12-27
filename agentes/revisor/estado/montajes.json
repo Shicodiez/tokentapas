@@ -2,19 +2,21 @@
   "agente": "revisor",
   "version": 1,
   "archivo": "montajes/propuesta.json",
-  "hash": "0196e0b4857255e06cf33854488bd9162b4559a0e13360d1131250c4b82a6e15",
-  "revisado": "2026-12-26T05:17:20.574Z",
-  "fecha_dia": "2026-12-26",
-  "estado": "aprobado",
-  "motivos": [],
+  "hash": "c248d91fb508a60b0c01d9b64bcc3df28117af1e3e0e55f7e692f83ff76e6a91",
+  "revisado": "2026-12-27T05:20:41.292Z",
+  "fecha_dia": "2026-12-27",
+  "estado": "rechazado",
+  "motivos": [
+    "segunda opinión: La pieza pide a la IA que dé pasos para ejecutar en el ordenador sin revisarlos, y además no aporta nada nuevo."
+  ],
   "comprobacion": {
     "hilo": true,
     "mismo_titulo": true,
     "repo": "ok",
     "sin_repetir": true,
-    "segunda_opinion": "acepta",
+    "segunda_opinion": "rechaza",
     "aporta": false
   },
-  "titulo": "Kiri: editor de texto para Mac con SSH y archivos enormes",
-  "fuente": "https://news.ycombinator.com/item?id=51051509"
+  "titulo": "Leo: servidor de inferencia para DeepSeek en dos Mac Studio",
+  "fuente": "https://news.ycombinator.com/item?id=51050915"
 }
