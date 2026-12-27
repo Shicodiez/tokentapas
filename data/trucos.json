@@ -1,5 +1,43 @@
 [
   {
+    "fecha": "2026-12-27",
+    "titulo": "Prueba ejemplos de la API de OpenAI con ChatGPT Cookbook",
+    "titulo_google": "OpenAI Cookbook: ejemplos de la API de OpenAI",
+    "texto": "El OpenAI Cookbook reúne ejemplos y guías ejecutables para la API de OpenAI. Puedes probar un ejemplo en Python sin clave de API y ver la petición que se enviaría.",
+    "para_que_te_sirve": "Imagina que quieres entender cómo se pide a la API que enrute una consulta de atención al cliente. Con el Cookbook ejecutas un ejemplo que imprime el endpoint y el cuerpo JSON de la petición, sin gastar una llamada real ni necesitar clave.",
+    "categoria": "Otro",
+    "dificultad": "Avanzado",
+    "ia": "chatgpt",
+    "enlace": "https://github.com/openai/openai-cookbook",
+    "fuentes": [
+      "https://github.com/openai/openai-cookbook"
+    ],
+    "pasos": [
+      "Instala uv siguiendo la guía oficial de instalación.",
+      "Abre una terminal en la raíz del repositorio del Cookbook.",
+      "Ejecuta el ejemplo de enrutamiento de solicitudes de atención al cliente con el comando que indica la página, usando uv y Python 3.14.",
+      "Lee la salida: el comando imprime el endpoint y el cuerpo JSON de la petición.",
+      "Si quieres hacer llamadas reales a la API, crea una clave de API y define OPENAI_API_KEY en tu entorno.",
+      "Revisa la guía de contribución para configurar Python con uv, pasar Ruff y comprobar tipos con ty."
+    ],
+    "necesitas": [
+      "Necesitas saber usar la terminal y Python, porque los ejemplos se ejecutan con uv.",
+      "Para llamadas reales a la API necesitas una clave de API y configurar OPENAI_API_KEY.",
+      "El ejemplo de vista previa funciona sin clave de API.",
+      "Cada ejemplo documenta sus propias dependencias y pasos en vivo."
+    ],
+    "ojo_con": [
+      "Las recetas archivadas pueden usar modelos, APIs o dependencias anticuadas.",
+      "El evaluador de Top-K ejecuta Python sin sandbox de seguridad: revisa cada script antes."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/openai/openai-cookbook",
+      "fecha": null
+    },
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-23",
     "titulo": "Pide a Copilot que te ayude con tareas complejas en Home",
     "titulo_google": "Copilot Home: resuelve tareas complejas paso a paso",
