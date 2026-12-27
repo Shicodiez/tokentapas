@@ -1,15 +1,15 @@
 {
-  "fecha": "2026-12-26T22:36",
-  "fecha_dia": "2026-12-26",
+  "fecha": "2026-12-27T06:30",
+  "fecha_dia": "2026-12-27",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 15,
+  "resumen": "231 textos revisados y dados por buenos, 5 correcciones; quedan 0 sin sello.",
+  "segundos": 60,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 4000,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4016,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,9 +18,9 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 4000,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4016,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -29,31 +29,33 @@
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -62,53 +64,74 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "[programlama dili] konusunda çok deneyimli, test uzmanı bir yazılım mühendisi ol ve bir junior geliştiriciye testlerin nasıl yazıldığını anlat. Sana kod vereceğim; onu analiz edip bana test senaryoları ve test koduyla ya",
+          "ahora": "[programlama dili] konusunda çok deneyimli, testlerde uzman bir yazılım mühendisi ol ve bir junior geliştiriciye testlerin nasıl yazıldığını anlat. Sana kod vereceğim; onu analiz edip bana test senaryoları ve test koduyl",
+          "motivo": "«test uzmanı» no traduce «experto en pruebas»; falta «cómo»"
+        },
+        {
+          "antes": "<1>Nasıl kullanılır:</1> Prompt'u kopyala, [programlama dili] yerine kullandığını yaz ve test etmek istediğin kodu altına yapıştır. Yapay zekâ sana senaryoları ve test kodunu döndürecek.",
+          "ahora": "<1>Nasıl kullanılır:</1> Prompt'u kopyala, [programlama dili] yerine kullandığın dili yaz ve test etmek istediğin kodu altına yapıştır. Yapay zekâ sana senaryoları ve test kodunu döndürecek.",
+          "motivo": "«yerine kullandığını yaz» cambia el sentido"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Bekijk de bijdraggids om Python met uv in te stellen, Ruff te draaien en types te controleren met ty.",
+          "ahora": "Bekijk de bijdragegids om Python met uv in te stellen, Ruff te draaien en types te controleren met ty.",
+          "motivo": "«bijdraggids» no existe; es «bijdragegids»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -117,21 +140,32 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 4037,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4053,
+      "por_revisar": 21,
+      "sellados": 21,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Original: ”Unit Tester Assistant”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
+          "ahora": "Original: ”Unit Tester Assistant”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
+          "motivo": "«public domain» en inglés"
+        },
+        {
+          "antes": "För riktiga anrop till API:et behöver du en API-nyckel och att konfigurera OPENAI_API_KEY.",
+          "ahora": "För riktiga anrop till API:et behöver du en API-nyckel och måste konfigurera OPENAI_API_KEY.",
+          "motivo": "construcción forzada"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 22,
+    "entrada": 30644,
+    "salida": 1936
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.006,
   "avisos": []
 }
