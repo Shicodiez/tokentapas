@@ -3,7 +3,7 @@
   "fuente": "models.dev",
   "url": "https://models.dev/api.json",
   "licencia": "MIT",
-  "descargado": "2026-12-27T05:11:17.852Z",
+  "descargado": "2026-12-28T05:11:13.971Z",
   "modelos": {
     "openai/gpt-5.6-sol": {
       "id": "openai/gpt-5.6-sol",
@@ -33,20 +33,6 @@
       "fecha_lanzamiento": "2026-12-11",
       "actualizado": "2026-12-11"
     },
-    "anthropic/claude-opus-5-5": {
-      "id": "anthropic/claude-opus-5-5",
-      "nombre": "Claude Opus 5.5",
-      "proveedor": "anthropic",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1000000,
-      "fecha_lanzamiento": "2026-09-22",
-      "actualizado": "2026-09-22"
-    },
     "anthropic/claude-opus-5": {
       "id": "anthropic/claude-opus-5",
       "nombre": "Claude Opus 5",
@@ -75,9 +61,9 @@
       "fecha_lanzamiento": "2026-09-01",
       "actualizado": "2026-09-01"
     },
-    "anthropic/claude-opus-5-6": {
-      "id": "anthropic/claude-opus-5-6",
-      "nombre": "Claude Opus 5.6",
+    "anthropic/claude-opus-5-5": {
+      "id": "anthropic/claude-opus-5-5",
+      "nombre": "Claude Opus 5.5",
       "proveedor": "anthropic",
       "lee_imagenes": true,
       "lee_archivos": true,
@@ -86,8 +72,8 @@
       "razona": true,
       "herramientas": true,
       "memoria_contexto": 1000000,
-      "fecha_lanzamiento": "2026-12-21",
-      "actualizado": "2026-12-21"
+      "fecha_lanzamiento": "2026-09-22",
+      "actualizado": "2026-09-22"
     },
     "anthropic/claude-fable-5": {
       "id": "anthropic/claude-fable-5",
@@ -102,6 +88,20 @@
       "memoria_contexto": 1000000,
       "fecha_lanzamiento": "2026-06-07",
       "actualizado": "2026-06-09"
+    },
+    "anthropic/claude-opus-5-6": {
+      "id": "anthropic/claude-opus-5-6",
+      "nombre": "Claude Opus 5.6",
+      "proveedor": "anthropic",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1000000,
+      "fecha_lanzamiento": "2026-12-21",
+      "actualizado": "2026-12-21"
     },
     "google/gemini-4-argon": {
       "id": "google/gemini-4-argon",
@@ -187,20 +187,6 @@
       "fecha_lanzamiento": "2026-05-30",
       "actualizado": "2026-05-30"
     },
-    "xai/grok-4.7": {
-      "id": "xai/grok-4.7",
-      "nombre": "Grok 4.7",
-      "proveedor": "xai",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 500000,
-      "fecha_lanzamiento": "2026-09-21",
-      "actualizado": "2026-09-21"
-    },
     "xai/grok-4.5": {
       "id": "xai/grok-4.5",
       "nombre": "Grok 4.5",
@@ -214,6 +200,20 @@
       "memoria_contexto": 500000,
       "fecha_lanzamiento": "2026-07-08",
       "actualizado": "2026-07-08"
+    },
+    "xai/grok-4.7": {
+      "id": "xai/grok-4.7",
+      "nombre": "Grok 4.7",
+      "proveedor": "xai",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 500000,
+      "fecha_lanzamiento": "2026-09-21",
+      "actualizado": "2026-09-21"
     },
     "deepseek/deepseek-v4-pro": {
       "id": "deepseek/deepseek-v4-pro",
@@ -229,20 +229,6 @@
       "fecha_lanzamiento": "2026-08-13",
       "actualizado": "2026-08-22"
     },
-    "mistral/mistral-large-2512": {
-      "id": "mistral/mistral-large-2512",
-      "nombre": "Mistral Large 3",
-      "proveedor": "mistral",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": false,
-      "herramientas": true,
-      "memoria_contexto": 262144,
-      "fecha_lanzamiento": "2025-12-02",
-      "actualizado": "2025-12-02"
-    },
     "mistral/mistral-medium-2604": {
       "id": "mistral/mistral-medium-2604",
       "nombre": "Mistral Medium 3.5",
@@ -257,20 +243,6 @@
       "fecha_lanzamiento": "2026-04-28",
       "actualizado": "2026-04-28"
     },
-    "mistral/mistral-5-flash": {
-      "id": "mistral/mistral-5-flash",
-      "nombre": "Mistral 5 Flash",
-      "proveedor": "mistral",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1048576,
-      "fecha_lanzamiento": "2026-12-17",
-      "actualizado": "2026-12-17"
-    },
     "mistral/mistral-large-4": {
       "id": "mistral/mistral-large-4",
       "nombre": "Mistral Large 4",
@@ -284,6 +256,34 @@
       "memoria_contexto": 1048576,
       "fecha_lanzamiento": "2026-10-05",
       "actualizado": "2026-10-05"
+    },
+    "mistral/mistral-large-2512": {
+      "id": "mistral/mistral-large-2512",
+      "nombre": "Mistral Large 3",
+      "proveedor": "mistral",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": false,
+      "herramientas": true,
+      "memoria_contexto": 262144,
+      "fecha_lanzamiento": "2025-12-02",
+      "actualizado": "2025-12-02"
+    },
+    "mistral/mistral-5-flash": {
+      "id": "mistral/mistral-5-flash",
+      "nombre": "Mistral 5 Flash",
+      "proveedor": "mistral",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-12-17",
+      "actualizado": "2026-12-17"
     },
     "alibaba/qwen3.8-max": {
       "id": "alibaba/qwen3.8-max",
