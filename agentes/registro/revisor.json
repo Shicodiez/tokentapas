@@ -1,8 +1,8 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-27T05:20:35.027Z",
-  "fecha_dia": "2026-12-27",
+  "fecha": "2026-12-28T05:16:53.893Z",
+  "fecha_dia": "2026-12-28",
   "modo": "programado (tras el Redactor)",
   "revisados": [],
   "aprobados": 0,
@@ -32,18 +32,16 @@
     }
   },
   "montajes": {
-    "estado": "rechazado",
+    "estado": "aprobado",
     "saltado": false,
-    "motivos": [
-      "segunda opinión: La pieza pide a la IA que dé pasos para ejecutar en el ordenador sin revisarlos, y además no aporta nada nuevo."
-    ],
+    "motivos": [],
     "comprobacion": {
       "hilo": true,
       "mismo_titulo": true,
       "repo": "ok",
       "sin_repetir": true,
-      "segunda_opinion": "rechaza",
-      "aporta": false
+      "segunda_opinion": "acepta",
+      "aporta": true
     }
   },
   "complementos": {
@@ -65,7 +63,7 @@
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos que revisar. Trucos de la gente: aprobado. Lo que monta la gente: rechazado. Complementos: aprobado.",
+  "resumen": "No había borradores nuevos que revisar. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 8
+  "duracion_seg": 7
 }
