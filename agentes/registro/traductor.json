@@ -1,14 +1,14 @@
 {
-  "fecha": "2026-12-27T06:29",
-  "fecha_dia": "2026-12-27",
-  "estado": "ok",
-  "resumen": "231 textos traducidos en 11 idiomas; quedan 0.",
-  "segundos": 62,
+  "fecha": "2026-12-28T06:29",
+  "fecha_dia": "2026-12-28",
+  "estado": "ojo",
+  "resumen": "142 textos traducidos en 11 idiomas; quedan 1.",
+  "segundos": 72,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -17,8 +17,8 @@
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -27,8 +27,8 @@
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -37,18 +37,23 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 12,
       "corregidas": 0,
-      "rechazadas": [],
+      "rechazadas": [
+        {
+          "es": "Quiero que actúes como una terminal de DAX para los servicios analíticos de Microsoft. Te daré comandos sobre conceptos ",
+          "fallo": "los números no coinciden con el original"
+        }
+      ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 0
+      "quedan": 1
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -57,8 +62,8 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -67,8 +72,8 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -77,8 +82,8 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -87,8 +92,8 @@
     },
     "pl": {
       "nombre": "Polski",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -97,8 +102,8 @@
     },
     "ro": {
       "nombre": "Română",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -107,8 +112,8 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "faltaban": 21,
-      "hechas": 21,
+      "faltaban": 13,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [],
       "titulos_largos": 0,
@@ -117,10 +122,10 @@
     }
   },
   "uso": {
-    "llamadas": 22,
-    "entrada": 41779,
-    "salida": 13311
+    "llamadas": 30,
+    "entrada": 51160,
+    "salida": 13429
   },
-  "gasto_dolares": 0.014,
+  "gasto_dolares": 0.016,
   "avisos": []
 }
