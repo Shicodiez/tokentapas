@@ -475,30 +475,10 @@
     "nombre": "Redactor",
     "que": "Escribe hasta 3 novedades al día sobre las 10 IAs y publica 1 truco práctico, siempre con sus fuentes oficiales.",
     "estado": "ok",
-    "ultima": "2026-12-27T06:19",
-    "proxima": "2026-12-27T06:40",
-    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Truco publicado: «Prueba ejemplos de la API de OpenAI con ChatGPT Cookbook».",
+    "ultima": "2026-12-28T06:16",
+    "proxima": "2026-12-28T06:40",
+    "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
     "avisos": [
-      {
-        "fecha": "2026-12-20T06:14",
-        "nivel": "info",
-        "texto": "Truco publicado: «Pide a Copilot que haga cambios en tu código desde el editor» (Copilot, Otro, Fácil).",
-        "slug": "copilot",
-        "tipo": "truco",
-        "confirmado": true,
-        "fuente": "https://github.com/microsoft/vscode-copilot-chat",
-        "cita": "Use inline chat for targeted edits by pressing Ctrl+I/Cmd+I to open a chat prompt directly in the editor."
-      },
-      {
-        "fecha": "2026-12-21T06:16",
-        "nivel": "info",
-        "texto": "Candidato de truco descartado: La página es un informe técnico sobre dos modelos de pesos abiertos (gpt-oss-safeguard-120b y gpt-oss-safeguard-20b) y sus evaluaciones de seguridad. No explica cómo usar ChatGPT ni da pasos, botones, menús ni opciones de la app que permit….",
-        "slug": "chatgpt",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://openai.com/index/gpt-oss-safeguard-technical-report",
-        "cita": null
-      },
       {
         "fecha": "2026-12-21T06:16",
         "nivel": "info",
@@ -712,31 +692,11 @@
       {
         "fecha": "2026-12-26T12:57",
         "nivel": "info",
-        "texto": "Candidato de truco descartado: La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
-        "slug": "qwen",
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": "https://qwenlm.github.io/blog/gspo/",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-26T12:57",
-        "nivel": "info",
         "texto": "Candidato de truco descartado: no ha pasado la comprobación: pasos[3] no puede llevar HTML ni markdown; pasos[3] no puede llevar HTML ni markdown.",
         "slug": "chatgpt",
         "tipo": "truco",
         "confirmado": false,
         "fuente": "https://github.com/openai/openai-cookbook",
-        "cita": null
-      },
-      {
-        "fecha": "2026-12-26T12:57",
-        "nivel": "info",
-        "texto": "Ningún truco confirmado hoy.",
-        "slug": null,
-        "tipo": "truco",
-        "confirmado": false,
-        "fuente": null,
         "cita": null
       },
       {
@@ -778,6 +738,46 @@
         "confirmado": true,
         "fuente": "https://github.com/openai/openai-cookbook",
         "cita": "The OpenAI Cookbook offers runnable examples and guides for the OpenAI API"
+      },
+      {
+        "fecha": "2026-12-28T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco ni procedimiento práctico que un usuario pueda aplicar con Qwen desde la app o la web….",
+        "slug": "qwen",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://qwenlm.github.io/blog/gspo/",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-28T06:16",
+        "nivel": "info",
+        "texto": "Ningún truco confirmado hoy.",
+        "slug": null,
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": null,
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-28T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es una ficha de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No da ninguna función, botón, menú ni pasos que un usuario pueda seguir para hac….",
+        "slug": "chatgpt",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
+        "cita": null
+      },
+      {
+        "fecha": "2026-12-28T06:16",
+        "nivel": "info",
+        "texto": "Candidato de truco descartado: La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas, no una guía de uso de Copilot. No da ningún truco práctico que se pueda hacer con la IA, ni pasos, ni funciones de la app que se puedan usar..",
+        "slug": "copilot",
+        "tipo": "truco",
+        "confirmado": false,
+        "fuente": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "cita": null
       }
     ]
   },
