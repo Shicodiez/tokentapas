@@ -1,13 +1,13 @@
 {
-  "fecha": "2026-12-28T06:30",
-  "fecha_dia": "2026-12-28",
+  "fecha": "2026-12-29T06:40",
+  "fecha_dia": "2026-12-29",
   "estado": "ok",
-  "resumen": "138 textos revisados y dados por buenos, 8 correcciones; quedan 0 sin sello.",
-  "segundos": 75,
+  "resumen": "143 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
+  "segundos": 69,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 4020,
+      "en_uso": 4024,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 0,
@@ -18,7 +18,7 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 4020,
+      "en_uso": 4024,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 0,
@@ -30,21 +30,20 @@
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 4052,
-      "por_revisar": 8,
-      "sellados": 8,
+      "en_uso": 4056,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -53,15 +52,15 @@
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Voglio che tu faccia da terminale DAX per i servizi di analisi di Microsoft. Ti darò comandi su concetti DAX per l'analisi dei dati. Rispondi con esempi di codice DAX di misure per ogni comando. Non usare più di un blocc",
-          "ahora": "Voglio che tu faccia da terminale DAX per i servizi di analisi di Microsoft. Ti darò comandi su concetti DAX per l'analisi dei dati. Rispondi con esempi di codice DAX di misure per ogni comando. Non usare più di un blocc",
-          "motivo": "mezcla tú y usted («mi dia»); debe ser «mi dia» → «mi dai»"
+          "antes": "Voglio che tu risponda a delle domande. Rispondi solo con “sì” o “no”. Non scrivere altro: rispondi unicamente con “sì” o “no” e nient'altro. Formato di output: bool. Domanda: “{n1}+{n2} fa {n3}?”",
+          "ahora": "Voglio che tu risponda a delle domande. Rispondi solo con “sì” o “no”. Non scrivere altro: rispondi unicamente con “sì” o “no” e nient'altro. Formato di output: bool. Domanda: “{n1}+{n2} è uguale a {n3}?”",
+          "motivo": "«fa» en vez de «es igual a»; falta el signo de interrogación de apertura"
         }
       ],
       "propuestas": [],
@@ -70,120 +69,93 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 4057,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "<1>Kenapa keren:</1> Bisa mencoba model raksasa yang biasanya butuh beberapa perangkat, dengan kecepatan terukur dan instalasi terpandu.",
-          "ahora": "<1>Kenapa keren:</1> Kamu bisa mencoba model raksasa yang biasanya butuh beberapa perangkat, dengan kecepatan terukur dan instalasi terpandu.",
-          "motivo": "«Bisa mencoba» sin sujeto; «perangkat» por «equipos»"
-        },
-        {
-          "antes": "<1>Untuk siapa:</1> Untuk kamu yang bekerja dengan dbt di VS Code dan ingin mempercepat pengembangan.",
-          "ahora": "<1>Untuk siapa:</1> Untuk mereka yang bekerja dengan dbt di VS Code dan ingin mempercepat pengembangan.",
-          "motivo": "«Untuk kamu yang» cambia el original «Para quienes»"
-        },
-        {
-          "antes": "<1>Perhatian:</1> Butuh dbt {n1} atau lebih baru dan, untuk beberapa fitur, koneksi ke basis data kamu; periksa izin yang diminta.",
-          "ahora": "<1>Perhatian:</1> Memerlukan dbt {n1} atau lebih baru dan, untuk beberapa fitur, koneksi ke basis data kamu; periksa izin yang diminta.",
-          "motivo": "«Butuh» informal; «basis data» correcto"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
+      "rechazadas": 4,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 4061,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "VS Code-extensie die automatisch aanvullen, queryvoorbeelden, kolomlijn en het genereren van documentatie voor dbt-projecten toevoegt.",
-          "ahora": "VS Code-extensie die automatisch aanvullen, querypreview, kolomlineage en het genereren van documentatie voor dbt-projecten toevoegt.",
-          "motivo": "«vista previa de consultas» no es «queryvoorbeelden»; «linaje» es «lineage»"
-        }
-      ],
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 6,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "<1>Dlaczego warto:</1> pozwala przetestować gigantyczne modele, które normalnie wymagałyby kilku maszyn, z zmierzonymi prędkościami i prowadzoną instalacją.",
-          "ahora": "<1>Dlaczego warto:</1> pozwala przetestować gigantyczne modele, które normalnie wymagałyby kilku maszyn, ze zmierzonymi prędkościami i z przewodnikiem po instalacji.",
-          "motivo": "«z zmierzonymi» debe ser «ze zmierzonymi»; «prowadzoną instalacją» suena literal"
+          "antes": "<1>Uwaga:</1> Tryb Auto-Aceptuj zatwierdza zmiany bez pytania; używaj go tylko przy zaufanych zadaniach i sprawdź wszystko przed czyszczeniem cache.",
+          "ahora": "<1>Uwaga:</1> Tryb Auto-Aceptar zatwierdza zmiany bez pytania; używaj go tylko przy zaufanych zadaniach i sprawdź wszystko przed czyszczeniem cache.",
+          "motivo": "«Auto-Aceptuj» no es el nombre del modo; el original dice «Auto-Aceptar»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Extensie de VS Code care adaugă autocompletare, previzualizare a interogărilor, linia de descendență a coloanelor și generare de documentație pentru proiectele dbt.",
-          "ahora": "Extensie de VS Code care adaugă autocompletare, previzualizare a interogărilor, lignaj de coloane și generare de documentație pentru proiectele dbt.",
-          "motivo": "«linaje» es «lignaj», no «linia de descendență»"
+          "antes": "<1>Atenție:</1> Modul Auto-Accept aprobă modificări fără să întrebe; folosește-l doar cu sarcini de încredere și verifică înainte de a șterge cache-ul.",
+          "ahora": "<1>Atenție:</1> Modul Auto-Aceptare aprobă modificări fără să întrebe; folosește-l doar cu sarcini de încredere și verifică înainte de a șterge cache-ul.",
+          "motivo": "«Auto-Accept» en inglés; se dice «Auto-Aceptare»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
+      "rechazadas": 6,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 4057,
+      "en_uso": 4061,
       "por_revisar": 13,
       "sellados": 13,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Tillägg för VS Code som lägger till autokomplettering, förhandsvisning av frågor, kolumnlinjering och dokumentationsgenerering för dbt-projekt.",
-          "ahora": "Tillägg för VS Code som lägger till autokomplettering, förhandsvisning av frågor, kolumnhärkomst och dokumentationsgenerering för dbt-projekt.",
-          "motivo": "«linaje» es «härkomst»/«data lineage»; «kolumnlinjering» no existe"
-        }
-      ],
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 27,
-    "entrada": 38028,
-    "salida": 3530
+    "llamadas": 23,
+    "entrada": 28048,
+    "salida": 2161
   },
-  "gasto_dolares": 0.008,
+  "gasto_dolares": 0.006,
   "avisos": []
 }
