@@ -1,99 +1,99 @@
 {
-  "fecha": "2026-12-28",
-  "fecha_datos": "2026-12-24",
+  "fecha": "2026-12-29",
+  "fecha_datos": "2026-12-28",
   "fuente_ranking": "lmarena",
-  "tarea": "crear-videos",
-  "titulo": "Crear vídeos",
-  "descripcion": "Vídeos cortos a partir de lo que describes.",
+  "tarea": "leer-pdfs-y-documentos",
+  "titulo": "Leer y resumir PDFs y documentos",
+  "descripcion": "Subir un documento largo y sacar lo importante sin leerlo entero.",
   "ranking": [
+    {
+      "slug": "chatgpt",
+      "nombre": "ChatGPT",
+      "modelo": "GPT-6.3 Astra (Max)",
+      "posicion": 1,
+      "nota": 1578.45
+    },
+    {
+      "slug": "claude",
+      "nombre": "Claude",
+      "modelo": "Claude Fable 5.1 (Max)",
+      "posicion": 2,
+      "nota": 1512.98
+    },
     {
       "slug": "gemini",
       "nombre": "Gemini",
-      "modelo": "Gemini Omni 1.2 Flash",
-      "posicion": 3,
-      "nota": 1539.05
-    },
-    {
-      "slug": "grok",
-      "nombre": "Grok",
-      "modelo": "Grok Imagine Video 1.5",
-      "posicion": 7,
-      "nota": 1487.35
-    },
-    {
-      "slug": "qwen",
-      "nombre": "Qwen",
-      "modelo": "Wan 3.0",
+      "modelo": "Gemini 3.7 Flash (High)",
       "posicion": 10,
-      "nota": 1475.84
+      "nota": 1483.85
     }
   ],
   "mas_usadas": {
     "fuente": "OpenRouter",
     "url": "https://openrouter.ai/rankings",
     "licencia": "CC BY 4.0",
-    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-28T17:15:46.125Z. Licensed under CC BY 4.0.",
-    "fecha": "2026-12-27",
+    "cita": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T05:11:53.473Z. Licensed under CC BY 4.0.",
+    "fecha": "2026-12-28",
     "modelos": [
       {
         "posicion": 1,
         "modelo": "deepseek/deepseek-v4.1-flash-20261214",
         "proveedor": "deepseek",
-        "tokens": 19328079675764
+        "tokens": 19410614463166
       },
       {
         "posicion": 2,
         "modelo": "tencent/hy4.1-flash-20261224",
         "proveedor": "tencent",
-        "tokens": 4256298684887
+        "tokens": 4307684183768
       },
       {
         "posicion": 3,
         "modelo": "deepseek/deepseek-v4.1-flash-20261017",
         "proveedor": "deepseek",
-        "tokens": 3472658906140
+        "tokens": 4035219627086
       },
       {
         "posicion": 4,
-        "modelo": "openai/gpt-6-luna-20260922",
-        "proveedor": "openai",
-        "tokens": 1148078602382
+        "modelo": "deepseek/deepseek-v4.1-flash-20260910",
+        "proveedor": "deepseek",
+        "tokens": 1300761992351
       },
       {
         "posicion": 5,
-        "modelo": "deepseek/deepseek-v4.1-flash-20260910",
-        "proveedor": "deepseek",
-        "tokens": 1090705505931
+        "modelo": "z-ai/glm-5.3-flash-20260826",
+        "proveedor": "z-ai",
+        "tokens": 1068654958875
       },
       {
         "posicion": 6,
-        "modelo": "meta/muse-ember-1.1-20261208",
-        "proveedor": "meta",
-        "tokens": 882378201001
+        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
+        "proveedor": "moonshotai",
+        "tokens": 1014398246023
       },
       {
         "posicion": 7,
-        "modelo": "upstage/solar-mini-4-5-20261125",
-        "proveedor": "upstage",
-        "tokens": 787171956400
+        "modelo": "openai/gpt-6-luna-20260922",
+        "proveedor": "openai",
+        "tokens": 1006665394409
       },
       {
         "posicion": 8,
-        "modelo": "z-ai/glm-5.3-flash-20260826",
-        "proveedor": "z-ai",
-        "tokens": 779708270767
+        "modelo": "upstage/solar-mini-4-5-20261125",
+        "proveedor": "upstage",
+        "tokens": 957567819044
       },
       {
         "posicion": 9,
-        "modelo": "moonshotai/kimi-k3.1-pro-20261023",
-        "proveedor": "moonshotai",
-        "tokens": 737642411208
+        "modelo": "meta/muse-ember-1.1-20261208",
+        "proveedor": "meta",
+        "tokens": 740075428927
       },
       {
         "posicion": 10,
         "modelo": "moonshotai/kimi-k3.2-flash-20261221",
         "proveedor": "moonshotai",
-        "tokens": 507273674811
+        "tokens": 717483596026
       }
     ]
   },
@@ -102,9 +102,9 @@
       "nombre": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "licencia": "CC BY 4.0",
-      "fecha_datos": "2026-12-24",
+      "fecha_datos": "2026-12-28",
       "atribucion": "LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0"
     }
   ],
-  "actualizado": "2026-12-28T17:15:47.099Z"
+  "actualizado": "2026-12-29T05:11:54.112Z"
 }
