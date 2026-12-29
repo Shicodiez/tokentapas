@@ -3,22 +3,8 @@
   "fuente": "models.dev",
   "url": "https://models.dev/api.json",
   "licencia": "MIT",
-  "descargado": "2026-12-28T05:11:13.971Z",
+  "descargado": "2026-12-29T05:11:19.616Z",
   "modelos": {
-    "openai/gpt-5.6-sol": {
-      "id": "openai/gpt-5.6-sol",
-      "nombre": "GPT-5.6 Sol",
-      "proveedor": "openai",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1050000,
-      "fecha_lanzamiento": "2026-07-09",
-      "actualizado": "2026-07-09"
-    },
     "openai/gpt-6.3-astra": {
       "id": "openai/gpt-6.3-astra",
       "nombre": "GPT-6.3 Astra",
@@ -33,6 +19,20 @@
       "fecha_lanzamiento": "2026-12-11",
       "actualizado": "2026-12-11"
     },
+    "openai/gpt-5.6-sol": {
+      "id": "openai/gpt-5.6-sol",
+      "nombre": "GPT-5.6 Sol",
+      "proveedor": "openai",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1050000,
+      "fecha_lanzamiento": "2026-07-09",
+      "actualizado": "2026-07-09"
+    },
     "anthropic/claude-opus-5": {
       "id": "anthropic/claude-opus-5",
       "nombre": "Claude Opus 5",
@@ -46,20 +46,6 @@
       "memoria_contexto": 1000000,
       "fecha_lanzamiento": "2026-07-24",
       "actualizado": "2026-07-24"
-    },
-    "anthropic/claude-fable-5-1": {
-      "id": "anthropic/claude-fable-5-1",
-      "nombre": "Claude Fable 5.1",
-      "proveedor": "anthropic",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1000000,
-      "fecha_lanzamiento": "2026-09-01",
-      "actualizado": "2026-09-01"
     },
     "anthropic/claude-opus-5-5": {
       "id": "anthropic/claude-opus-5-5",
@@ -103,19 +89,19 @@
       "fecha_lanzamiento": "2026-12-21",
       "actualizado": "2026-12-21"
     },
-    "google/gemini-4-argon": {
-      "id": "google/gemini-4-argon",
-      "nombre": "Gemini 4 Argon",
-      "proveedor": "google",
+    "anthropic/claude-fable-5-1": {
+      "id": "anthropic/claude-fable-5-1",
+      "nombre": "Claude Fable 5.1",
+      "proveedor": "anthropic",
       "lee_imagenes": true,
       "lee_archivos": true,
-      "lee_audio": true,
-      "lee_video": true,
+      "lee_audio": false,
+      "lee_video": false,
       "razona": true,
       "herramientas": true,
-      "memoria_contexto": 1048576,
-      "fecha_lanzamiento": "2026-10-13",
-      "actualizado": "2026-10-13"
+      "memoria_contexto": 1000000,
+      "fecha_lanzamiento": "2026-09-01",
+      "actualizado": "2026-09-01"
     },
     "google/gemini-4-neon": {
       "id": "google/gemini-4-neon",
@@ -131,20 +117,6 @@
       "fecha_lanzamiento": "2026-11-18",
       "actualizado": "2026-11-18"
     },
-    "google/gemini-3.8-flash": {
-      "id": "google/gemini-3.8-flash",
-      "nombre": "Gemini 3.8 Flash",
-      "proveedor": "google",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": true,
-      "lee_video": true,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1048576,
-      "fecha_lanzamiento": "2026-09-02",
-      "actualizado": "2026-09-02"
-    },
     "google/gemini-3.7-flash": {
       "id": "google/gemini-3.7-flash",
       "nombre": "Gemini 3.7 Flash",
@@ -158,6 +130,34 @@
       "memoria_contexto": 1048576,
       "fecha_lanzamiento": "2026-08-13",
       "actualizado": "2026-08-13"
+    },
+    "google/gemini-4-argon": {
+      "id": "google/gemini-4-argon",
+      "nombre": "Gemini 4 Argon",
+      "proveedor": "google",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": true,
+      "lee_video": true,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-10-13",
+      "actualizado": "2026-10-13"
+    },
+    "google/gemini-3.8-flash": {
+      "id": "google/gemini-3.8-flash",
+      "nombre": "Gemini 3.8 Flash",
+      "proveedor": "google",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": true,
+      "lee_video": true,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-09-02",
+      "actualizado": "2026-09-02"
     },
     "google/gemini-4-carbon": {
       "id": "google/gemini-4-carbon",
@@ -187,20 +187,6 @@
       "fecha_lanzamiento": "2026-05-30",
       "actualizado": "2026-05-30"
     },
-    "xai/grok-4.5": {
-      "id": "xai/grok-4.5",
-      "nombre": "Grok 4.5",
-      "proveedor": "xai",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 500000,
-      "fecha_lanzamiento": "2026-07-08",
-      "actualizado": "2026-07-08"
-    },
     "xai/grok-4.7": {
       "id": "xai/grok-4.7",
       "nombre": "Grok 4.7",
@@ -215,6 +201,20 @@
       "fecha_lanzamiento": "2026-09-21",
       "actualizado": "2026-09-21"
     },
+    "xai/grok-4.5": {
+      "id": "xai/grok-4.5",
+      "nombre": "Grok 4.5",
+      "proveedor": "xai",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 500000,
+      "fecha_lanzamiento": "2026-07-08",
+      "actualizado": "2026-07-08"
+    },
     "deepseek/deepseek-v4-pro": {
       "id": "deepseek/deepseek-v4-pro",
       "nombre": "DeepSeek V4 Pro",
@@ -228,6 +228,20 @@
       "memoria_contexto": 1048576,
       "fecha_lanzamiento": "2026-08-13",
       "actualizado": "2026-08-22"
+    },
+    "mistral/mistral-5-flash": {
+      "id": "mistral/mistral-5-flash",
+      "nombre": "Mistral 5 Flash",
+      "proveedor": "mistral",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": false,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-12-17",
+      "actualizado": "2026-12-17"
     },
     "mistral/mistral-medium-2604": {
       "id": "mistral/mistral-medium-2604",
@@ -271,20 +285,6 @@
       "fecha_lanzamiento": "2025-12-02",
       "actualizado": "2025-12-02"
     },
-    "mistral/mistral-5-flash": {
-      "id": "mistral/mistral-5-flash",
-      "nombre": "Mistral 5 Flash",
-      "proveedor": "mistral",
-      "lee_imagenes": true,
-      "lee_archivos": true,
-      "lee_audio": false,
-      "lee_video": false,
-      "razona": true,
-      "herramientas": true,
-      "memoria_contexto": 1048576,
-      "fecha_lanzamiento": "2026-12-17",
-      "actualizado": "2026-12-17"
-    },
     "alibaba/qwen3.8-max": {
       "id": "alibaba/qwen3.8-max",
       "nombre": "Qwen3.8 Max",
@@ -326,6 +326,20 @@
       "memoria_contexto": 1048576,
       "fecha_lanzamiento": "2026-07-16",
       "actualizado": "2026-07-16"
+    },
+    "moonshotai/kimi-k3.2-flash": {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "nombre": "Kimi K3.2 Flash",
+      "proveedor": "moonshotai",
+      "lee_imagenes": true,
+      "lee_archivos": true,
+      "lee_audio": false,
+      "lee_video": true,
+      "razona": true,
+      "herramientas": true,
+      "memoria_contexto": 1048576,
+      "fecha_lanzamiento": "2026-12-22",
+      "actualizado": "2026-12-22"
     }
   },
   "indice": {
@@ -341,12 +355,13 @@
     "claudeopus5high": "anthropic/claude-opus-5",
     "gemini4argonhigh": "google/gemini-4-argon",
     "deepseekv4propreviewhigh": "deepseek/deepseek-v4-pro",
+    "mistral5flashmax": "mistral/mistral-5-flash",
     "mistrallarge4": "mistral/mistral-large-4",
     "claudeopus56high": "anthropic/claude-opus-5-6",
     "gemini4neonxhigh": "google/gemini-4-neon",
     "grok47xhigh": "xai/grok-4.7",
-    "mistral5flashmax": "mistral/mistral-5-flash",
     "qwen4maxxhigh": "alibaba/qwen4-max",
+    "kimik32flashmax": "moonshotai/kimi-k3.2-flash",
     "grokimaginevideo15": "xai/grok-imagine-video-1.5",
     "gemini37flashhigh": "google/gemini-3.7-flash",
     "claudefable5high": "anthropic/claude-fable-5",
