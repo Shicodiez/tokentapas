@@ -1,11 +1,22 @@
 {
   "agente": "revisor",
   "version": 1,
-  "fecha": "2026-12-29T05:21:34.363Z",
-  "fecha_dia": "2026-12-29",
+  "fecha": "2026-12-30T05:19:21.778Z",
+  "fecha_dia": "2026-12-30",
   "modo": "programado (tras el Redactor)",
-  "revisados": [],
-  "aprobados": 0,
+  "revisados": [
+    {
+      "archivo": "2026-12-30-google-repasa-sus-60-anuncios-de-ia-de-2026-con-gemini-4-y.md",
+      "titulo": "Google repasa sus 60 anuncios de IA de 2026, con Gemini 4 y Gemini Omni",
+      "ia": "gemini",
+      "fuente": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "estado": "aprobado",
+      "motivos": [],
+      "instrucciones": null,
+      "segunda_opinion": "acepta"
+    }
+  ],
+  "aprobados": 1,
   "rechazados": 0,
   "guias_revisadas": 18,
   "guias_aprobadas": 18,
@@ -38,7 +49,7 @@
     "comprobacion": {
       "hilo": true,
       "mismo_titulo": true,
-      "repo": null,
+      "repo": "ok",
       "sin_repetir": true,
       "segunda_opinion": "acepta",
       "aporta": true
@@ -59,11 +70,11 @@
   },
   "instrucciones": 0,
   "segunda_opinion": {
-    "disponibles": 0,
+    "disponibles": 1,
     "rechazos": 0,
     "no_disponible": 0
   },
-  "resumen": "No había borradores nuevos. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
+  "resumen": "Ha revisado 1 borrador: 1 aprobados, 0 rechazados. Segunda opinión: 0 rechazos de 1 consultas. Guías: 18 aprobadas y 0 rechazadas. Trucos de la gente: aprobado. Lo que monta la gente: aprobado. Complementos: aprobado.",
   "estado": "ok",
-  "duracion_seg": 7
+  "duracion_seg": 8
 }
