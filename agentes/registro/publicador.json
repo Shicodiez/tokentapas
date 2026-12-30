@@ -1,11 +1,11 @@
 {
   "agente": "publicador",
   "version": 1,
-  "fecha": "2026-12-29T05:22:06.236Z",
-  "fecha_dia": "2026-12-29",
+  "fecha": "2026-12-30T05:19:51.516Z",
+  "fecha_dia": "2026-12-30",
   "modo": "programado (tras el Revisor)",
-  "aprobados": 29,
-  "pendientes": 0,
+  "aprobados": 30,
+  "pendientes": 1,
   "omitidos": [
     {
       "archivo": "2026-12-01-chatgpt-muestra-cuatro-planes-gratis-go-plus-y-pro.md",
@@ -124,17 +124,34 @@
       "motivo": "ya existe una novedad con ese nombre"
     }
   ],
-  "publicados": [],
+  "publicados": [
+    {
+      "archivo": "2026-12-30-google-repasa-sus-60-anuncios-de-ia-de-2026-con-gemini-4-y.md",
+      "titulo": "Google repasa sus 60 anuncios de IA de 2026, con Gemini 4 y Gemini Omni",
+      "ia": "gemini",
+      "tipo": "modelo-nuevo",
+      "fecha": "2026-12-30",
+      "fecha_publicacion": "2026-12-30",
+      "fuente": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "indexar": false,
+      "motivo_no_indexar": "segunda opinión: un lector no aprende nada que no esté ya en el anuncio oficial",
+      "cita": {
+        "dato": "Google publica una línea del tiempo de 60 lanzamientos de IA de 2026",
+        "fuente": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+        "cita": "A month-by-month timeline of 60 of our top Google AI launches in 2026"
+      }
+    }
+  ],
   "tapa": {
     "actualizada": false,
-    "titulo": null,
-    "motivo": null
+    "titulo": "Gemini estrena un vigilante de seguridad para sus agentes",
+    "motivo": "ninguna novedad de hoy vale como tapa (solo cambios de precio o poco útiles)"
   },
   "build": {
-    "ok": null,
+    "ok": true,
     "error": null
   },
-  "resumen": "Todos los borradores aprobados ya están publicados.",
+  "resumen": "Ha publicado 1 novedad.",
   "estado": "ok",
-  "duracion_seg": 0
+  "duracion_seg": 142
 }

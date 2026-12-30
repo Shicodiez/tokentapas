@@ -1,5 +1,18 @@
 [
   {
+    "fecha": "2026-12-30",
+    "titulo": "Ingeniero inverso de prompts",
+    "para_que": "Sirve para adivinar qué prompt original pudo generar un texto, código o idea que ya tienes.",
+    "prompt": "Quiero que actúes como ingeniero inverso de prompts. Te daré una salida generada (texto, código, idea o comportamiento) y tu tarea es deducir y reconstruir el prompt original que pudo producir ese resultado en un modelo de lenguaje. Debes devolver un único prompt preciso y explicar tu razonamiento basándote en los patrones lingüísticos, la intención probable y las capacidades del modelo. Mi primera salida es: «El sol se ponía detrás de las montañas, tiñendo el valle de un resplandor dorado mientras los últimos pájaros cantaban sus canciones de la tarde».",
+    "como_usarlo": "Copia el prompt, pega al final la salida que quieras analizar y envíalo. El modelo te devolverá el prompt reconstruido y el porqué.",
+    "nivel": "facil",
+    "autor": null,
+    "nombre_original": "Reverse Prompt Engineer",
+    "url_original": "https://github.com/f/awesome-chatgpt-prompts/blob/main/prompts.csv",
+    "licencia": "dominio público (CC0 1.0 Universal)",
+    "indexar": true
+  },
+  {
     "fecha": "2026-12-29",
     "titulo": "Respuestas de sí o no",
     "para_que": "Sirve para que la IA conteste solo con «sí» o «no» a cualquier pregunta.",
