@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-29T05:20:14.432Z",
-  "fecha_dia": "2026-12-29",
+  "fecha": "2026-12-30T05:18:13.723Z",
+  "fecha_dia": "2026-12-30",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -56,8 +56,8 @@
       "tipo": "rss",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
       "ok": true,
-      "items": 0,
-      "motivo": "sin novedades de los últimos 2 días que merezcan la pena"
+      "items": 1,
+      "motivo": null
     },
     {
       "ia": "gemini",
@@ -178,30 +178,28 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 0,
-  "borradores": [],
+  "candidatos": 1,
+  "borradores": [
+    {
+      "archivo": "2026-12-30-google-repasa-sus-60-anuncios-de-ia-de-2026-con-gemini-4-y.md",
+      "archivo_citas": "2026-12-30-google-repasa-sus-60-anuncios-de-ia-de-2026-con-gemini-4-y.json",
+      "titulo": "Google repasa sus 60 anuncios de IA de 2026, con Gemini 4 y Gemini Omni",
+      "ia": "gemini",
+      "nombre": "Gemini",
+      "tipo": "modelo-nuevo",
+      "fuentes": [
+        "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      ],
+      "citas": 2,
+      "cifras_en_citas": true,
+      "ayuda_google": null
+    }
+  ],
   "actualizaciones": [],
   "descartados": [],
   "trucos": {
     "publicados": [],
     "descartados": [
-      {
-        "ia": "qwen",
-        "url": "https://github.com/QwenLM/Qwen-Agent",
-        "motivo": "ya se había usado antes"
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/gspo/",
-        "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, skill, GPT, gema, proyecto, conector ni agente que un usuario pueda usar con Qwen, ni…",
-        "inyeccion": false
-      },
-      {
-        "ia": "qwen",
-        "url": "https://qwenlm.github.io/blog/qwen-mt/",
-        "motivo": "ya se había usado antes"
-      },
       {
         "ia": "kimi",
         "url": "https://github.com/MoonshotAI/kimi-cli",
@@ -216,7 +214,7 @@
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni pasos que un usuario pueda seguir para hacer un truco práctico con ChatGPT. Solo explica que la familia GPT-5.2 existe, que su enfoque de m…",
+        "motivo": "La página es una ficha técnica de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni procedimiento que un usuario…",
         "inyeccion": false
       },
       {
@@ -268,7 +266,7 @@
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni opciones que un usuario pueda seguir para hacer un truco concreto con la IA.",
         "inyeccion": false
       },
       {
@@ -290,13 +288,35 @@
         "ia": "mistral",
         "url": "https://github.com/mistralai/cookbook",
         "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/gspo/",
+        "titulo": "Anuncio del RSS oficial de Qwen",
+        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco práctico ni pasos que un usuario pueda seguir con Qwen desde la app o la web. No hay…",
+        "inyeccion": false
+      },
+      {
+        "ia": "qwen",
+        "url": "https://qwenlm.github.io/blog/qwen-mt/",
+        "motivo": "ya se había usado antes"
       }
     ],
     "ideas": {
-      "hacker_news": 12,
+      "hacker_news": 11,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
+        {
+          "ia": "chatgpt",
+          "titulo": "ChatGPT is not your friend",
+          "puntos": 145
+        },
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT Codex accounts rerouting to \"GPT-6.2-Astra-degrade2-luna\" (GPT 5.6 Luna)",
@@ -304,23 +324,18 @@
         },
         {
           "ia": "claude",
-          "titulo": "If using Opus 5.6, check your projects and skills with a different provider",
-          "puntos": 633
+          "titulo": "Anthropic removes Claude feature that silently scanned your devices",
+          "puntos": 641
         },
         {
           "ia": "claude",
-          "titulo": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-          "puntos": 349
+          "titulo": "Opus 5.6 refuses to write Umber Finch",
+          "puntos": 85
         },
         {
           "ia": "claude",
           "titulo": "Claude Desktop ran hidden system checks on users' PCs",
-          "puntos": 72
-        },
-        {
-          "ia": "gemini",
-          "titulo": "Google got Gemini back to the frontier",
-          "puntos": 492
+          "puntos": 83
         },
         {
           "ia": "gemini",
@@ -329,13 +344,13 @@
         },
         {
           "ia": "deepseek",
-          "titulo": "DeepSeek prices may be causing Anthropic to influence government regulations",
-          "puntos": 1244
-        },
-        {
-          "ia": "deepseek",
           "titulo": "Attack yourself using DeepSeek API",
           "puntos": 32
+        },
+        {
+          "ia": "mistral",
+          "titulo": "Mistral AI discloses breach, asks users to rotate credentials",
+          "puntos": 168
         }
       ]
     },
@@ -344,59 +359,59 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, skill, GPT, gema, proyecto, conector ni agente que un usuario pueda usar con Qwen, ni….",
-      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni pasos que un usuario pueda seguir para hacer un truco práctico con ChatGPT. Solo explica que la familia GPT-5.2 existe, que su enfoque de m….",
-      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni procedimiento que un usuario….",
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni opciones que un usuario pueda seguir para hacer un truco concreto con la IA..",
+      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco práctico ni pasos que un usuario pueda seguir con Qwen desde la app o la web. No hay….",
       "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Yes or No answer",
-      "fecha": "2026-12-29"
+      "act": "Reverse Prompt Engineer",
+      "fecha": "2026-12-30"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Respuestas de sí o no",
-      "para_que": "Sirve para que la IA conteste solo con «sí» o «no» a cualquier pregunta.",
-      "act": "Yes or No answer"
+      "titulo": "Ingeniero inverso de prompts",
+      "para_que": "Sirve para adivinar qué prompt original pudo generar un texto, código o idea que ya tienes.",
+      "act": "Reverse Prompt Engineer"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Respuestas de sí o no»."
+      "Propuesta de truco de la gente: «Ingeniero inverso de prompts»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "51029005",
-      "titulo": "Show HN: Elaris – A UX focused browser powered by Ladybird"
+      "hilo_hn": "51022963",
+      "titulo": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Elaris, un navegador nuevo con motor Ladybird y foco en la experiencia",
-      "hilo_hn": "https://news.ycombinator.com/item?id=51029005"
+      "titulo": "Inferrax: motor de IA en Rust y Metal para Mac con chips Apple",
+      "hilo_hn": "https://news.ycombinator.com/item?id=51022963"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Elaris, un navegador nuevo con motor Ladybird y foco en la experiencia»."
+      "Propuesta de montaje: «Inferrax: motor de IA en Rust y Metal para Mac con chips Apple»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/n2ns/antigravity-panel",
-      "nombre": "antigravity-panel"
+      "repo": "https://github.com/s2b-dev/smart-second-brain",
+      "nombre": "smart-second-brain"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "Antigravity Panel",
-      "repo": "https://github.com/n2ns/antigravity-panel"
+      "nombre": "Smart Second Brain",
+      "repo": "https://github.com/s2b-dev/smart-second-brain"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «Antigravity Panel»."
+      "Propuesta de complemento: «Smart Second Brain»."
     ],
     "estado": "ok"
   },
@@ -425,20 +440,20 @@
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Respuestas de sí o no».",
-    "Propuesta de montaje: «Elaris, un navegador nuevo con motor Ladybird y foco en la experiencia».",
-    "Propuesta de complemento: «Antigravity Panel».",
-    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, skill, GPT, gema, proyecto, conector ni agente que un usuario pueda usar con Qwen, ni….",
-    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: no describe ninguna función, botón, menú ni pasos que un usuario pueda seguir para hacer un truco práctico con ChatGPT. Solo explica que la familia GPT-5.2 existe, que su enfoque de m….",
-    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad de la IA y propuestas legislativas, no una guía práctica de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+    "Propuesta de truco de la gente: «Ingeniero inverso de prompts».",
+    "Propuesta de montaje: «Inferrax: motor de IA en Rust y Metal para Mac con chips Apple».",
+    "Propuesta de complemento: «Smart Second Brain».",
+    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni procedimiento que un usuario….",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni opciones que un usuario pueda seguir para hacer un truco concreto con la IA..",
+    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco práctico ni pasos que un usuario pueda seguir con Qwen desde la app o la web. No hay….",
     "Ningún truco confirmado hoy."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-29"
+    "fecha": "2026-12-30"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
-  "duracion_seg": 33,
+  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ningún truco confirmado hoy.",
+  "duracion_seg": 42,
   "estado": "ok"
 }
