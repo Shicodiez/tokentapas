@@ -1,77 +1,118 @@
 {
-  "fecha": "2026-12-29T06:40",
-  "fecha_dia": "2026-12-29",
+  "fecha": "2026-12-30T06:35",
+  "fecha_dia": "2026-12-30",
   "estado": "ok",
-  "resumen": "143 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
-  "segundos": 69,
+  "resumen": "242 textos revisados y dados por buenos, 20 correcciones; quedan 0 sin sello.",
+  "segundos": 80,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 4024,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "pt": {
-      "nombre": "Português",
-      "en_uso": 4024,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4036,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>How to use it:</1> Copy the prompt, paste the output you want to analyze at the end, and send it. The model will give you back the reconstructed prompt and the why.",
+          "ahora": "<1>How to use it:</1> Copy the prompt, paste the output you want to analyze at the end, and send it. The model will give you back the reconstructed prompt and explain why.",
+          "motivo": "«the why» no se dice así en inglés"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "rechazadas": 1,
       "quedan": 0
     },
-    "fr": {
-      "nombre": "Français",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 4056,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
+    "pt": {
+      "nombre": "Português",
+      "en_uso": 4036,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 5,
       "ejemplos": [
         {
-          "antes": "Voglio che tu risponda a delle domande. Rispondi solo con “sì” o “no”. Non scrivere altro: rispondi unicamente con “sì” o “no” e nient'altro. Formato di output: bool. Domanda: “{n1}+{n2} fa {n3}?”",
-          "ahora": "Voglio che tu risponda a delle domande. Rispondi solo con “sì” o “no”. Non scrivere altro: rispondi unicamente con “sì” o “no” e nient'altro. Formato di output: bool. Domanda: “{n1}+{n2} è uguale a {n3}?”",
-          "motivo": "«fa» en vez de «es igual a»; falta el signo de interrogación de apertura"
+          "antes": "Engenheiro reverso de prompts",
+          "ahora": "Engenharia reversa de prompts",
+          "motivo": "«Engenheiro reverso» es literal; en portugués se dice «engenharia reversa»"
+        },
+        {
+          "antes": "O Google publicou um repasse de seus {n1} anúncios de IA mais importantes de {n2}. Na lista aparecem Gemini {n3} e Gemini Omni, dois nomes que a empresa coloca entre os destaques do ano. O texto é uma linha do tempo mês ",
+          "ahora": "O Google publicou um resumo de seus {n1} anúncios de IA mais importantes de {n2}. Na lista aparecem Gemini {n3} e Gemini Omni, dois nomes que a empresa coloca entre os destaques do ano. O texto é uma linha do tempo mês a",
+          "motivo": "«repasse» no es natural para «repaso»"
+        },
+        {
+          "antes": "O repasse não é um guia de uso: é um resumo do que aconteceu. Mesmo assim, serve para localizar anúncios concretos e depois buscar o detalhe de cada um.",
+          "ahora": "O resumo não é um guia de uso: é um resumo do que aconteceu. Mesmo assim, serve para localizar anúncios concretos e depois buscar o detalhe de cada um.",
+          "motivo": "«repasse» no es natural"
+        },
+        {
+          "antes": "Se você usa Gemini, este repasse te ajuda a dar nome ao que foi mudando durante o ano. Por exemplo, se ouviu falar de Gemini {n1} ou de Gemini Omni e não sabia em que mês chegaram, aqui está a cronologia para situá-los.",
+          "ahora": "Se você usa Gemini, este resumo te ajuda a dar nome ao que foi mudando durante o ano. Por exemplo, se ouviu falar de Gemini {n1} ou de Gemini Omni e não sabia em que mês chegaram, aqui está a cronologia para situá-los.",
+          "motivo": "«repasse» no es natural"
+        },
+        {
+          "antes": "É útil para quem acompanha a atualidade do Gemini e quer uma visão organizada do ano. Se você só busca como fazer uma tarefa concreta, este repasse vai te servir mais como mapa do que como manual.",
+          "ahora": "É útil para quem acompanha a atualidade do Gemini e quer uma visão organizada do ano. Se você só busca como fazer uma tarefa concreta, este resumo vai te servir mais como mapa do que como manual.",
+          "motivo": "«repasse» no es natural"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "fr": {
+      "nombre": "Français",
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 4068,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 4,
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Ingegnere inverso di prompt",
+          "ahora": "Reverse engineer di prompt",
+          "motivo": "«Ingegnere inverso» suena literal; se dice «reverse engineer»"
+        },
+        {
+          "antes": "Voglio che tu faccia l'ingegnere inverso di prompt. Ti darò un output generato (testo, codice, idea o comportamento) e il tuo compito è dedurre e ricostruire il prompt originale che può aver prodotto quel risultato in un",
+          "ahora": "Voglio che tu faccia il reverse engineer di prompt. Ti darò un output generato (testo, codice, idea o comportamento) e il tuo compito è dedurre e ricostruire il prompt originale che può aver prodotto quel risultato in un",
+          "motivo": "«faccia l'ingegnere inverso» suena literal"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -81,23 +122,39 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Tersine mühendislik istemi",
+          "ahora": "İstem tersine mühendisi",
+          "motivo": "«Ingeniero inverso de prompts» es el nombre del rol; «Tersine mühendislik istemi» no lo traduce"
+        },
+        {
+          "antes": "Tersine mühendislik istemi gibi davranmanı istiyorum. Sana üretilmiş bir çıktı (metin, kod, fikir veya davranış) vereceğim ve görevin, bir dil modelinde bu sonucu üretmiş olabilecek özgün istemi çıkarıp yeniden kurmak. T",
+          "ahora": "İstem tersine mühendisi gibi davranmanı istiyorum. Sana üretilmiş bir çıktı (metin, kod, fikir veya davranış) vereceğim ve görevin, bir dil modelinde bu sonucu üretmiş olabilecek özgün istemi çıkarıp yeniden kurmak. Tek ",
+          "motivo": "«Tersine mühendislik istemi gibi davranmanı»: el rol es «istem tersine mühendisi»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Zo gebruik je het:</1> Kopieer de prompt, plak aan het eind de output die je wilt analyseren en verstuur het. Het model geeft je de gereconstrueerde prompt terug en het waarom.",
+          "ahora": "<1>Zo gebruik je het:</1> Kopieer de prompt, plak aan het eind de output die je wilt analyseren en verstuur het. Het model geeft je de gereconstrueerde prompt terug en legt uit waarom.",
+          "motivo": "«het waarom» klinkt onnatuurlijk; falta concordancia con «output»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "rechazadas": 6,
@@ -105,57 +162,92 @@
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "<1>Uwaga:</1> Tryb Auto-Aceptuj zatwierdza zmiany bez pytania; używaj go tylko przy zaufanych zadaniach i sprawdź wszystko przed czyszczeniem cache.",
-          "ahora": "<1>Uwaga:</1> Tryb Auto-Aceptar zatwierdza zmiany bez pytania; używaj go tylko przy zaufanych zadaniach i sprawdź wszystko przed czyszczeniem cache.",
-          "motivo": "«Auto-Aceptuj» no es el nombre del modo; el original dice «Auto-Aceptar»"
+          "antes": "Google podsumowuje swoje {n1} ogłoszeń o AI z {n2}, w tym Gemini {n3} i Gemini Omni",
+          "ahora": "Google podsumowuje swoje {n1} ogłoszenia o AI z {n2}, w tym Gemini {n3} i Gemini Omni",
+          "motivo": "«ogłoszeń o AI z {n2}»: falta «de» y suena raro; «podsumowuje» no es «repasa»"
+        },
+        {
+          "antes": "Google opublikował przegląd swoich {n1} najważniejszych ogłoszeń o AI z {n2}. Na liście są Gemini {n3} i Gemini Omni, dwa nazwiska, które firma stawia wśród najważniejszych w roku. Tekst to oś czasu miesiąc po miesiącu, ",
+          "ahora": "Google opublikował przegląd swoich {n1} najważniejszych ogłoszeń o AI z {n2}. Na liście są Gemini {n3} i Gemini Omni, dwie nazwy, które firma stawia wśród najważniejszych w roku. Tekst to oś czasu miesiąc po miesiącu, wi",
+          "motivo": "«dwa nazwiska»: se refiere a nombres de productos, no a apellidos"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "<1>Atenție:</1> Modul Auto-Accept aprobă modificări fără să întrebe; folosește-l doar cu sarcini de încredere și verifică înainte de a șterge cache-ul.",
-          "ahora": "<1>Atenție:</1> Modul Auto-Aceptare aprobă modificări fără să întrebe; folosește-l doar cu sarcini de încredere și verifică înainte de a șterge cache-ul.",
-          "motivo": "«Auto-Accept» en inglés; se dice «Auto-Aceptare»"
+          "antes": "Google trece în revistă cele {n1} de anunțuri AI ale sale din {n2}, cu Gemini {n3} și Gemini Omni",
+          "ahora": "Google trece în revistă cele {n1} anunțuri AI din {n2}, cu Gemini {n3} și Gemini Omni",
+          "motivo": "«cele {n1} de anunțuri» sobra «de»; además «ale sale» suena forzado"
+        },
+        {
+          "antes": "Google a publicat o trecere în revistă a celor {n1} de anunțuri AI mai importante ale sale din {n2}. Pe listă apar Gemini {n3} și Gemini Omni, două nume pe care compania le pune printre cele mai remarcabile ale anului. T",
+          "ahora": "Google a publicat o trecere în revistă a celor {n1} de anunțuri AI mai importante din {n2}. Pe listă apar Gemini {n3} și Gemini Omni, două nume pe care compania le pune printre cele mai remarcabile ale anului. Textul est",
+          "motivo": "«ale sale» forzado; «servește să vezi» poco natural"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
+      "rechazadas": 2,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 4061,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4073,
+      "por_revisar": 22,
+      "sellados": 22,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "Google går igenom sina {n1} AI-annonseringar från {n2}, med Gemini {n3} och Gemini Omni",
+          "ahora": "Google går igenom sina {n1} AI-annonser från {n2}, med Gemini {n3} och Gemini Omni",
+          "motivo": "«anuncios» es anuncios, no «annonseringar»"
+        },
+        {
+          "antes": "Google går igenom {n1} AI-annonseringar från {n2}: Gemini {n3} och Gemini Omni",
+          "ahora": "Google går igenom {n1} AI-annonser från {n2}: Gemini {n3} och Gemini Omni",
+          "motivo": "«anuncios» es anuncios, no «annonseringar»"
+        },
+        {
+          "antes": "Google har publicerat en genomgång av sina {n1} viktigaste AI-annonseringar från {n2}. I listan finns Gemini {n3} och Gemini Omni, två namn som företaget lyfter fram bland årets höjdpunkter. Texten är en tidslinje månad ",
+          "ahora": "Google har publicerat en genomgång av sina {n1} viktigaste AI-annonser från {n2}. I listan finns Gemini {n3} och Gemini Omni, två namn som företaget lyfter fram bland årets höjdpunkter. Texten är en tidslinje månad för m",
+          "motivo": "«anuncios» es anuncios, no «annonseringar»"
+        },
+        {
+          "antes": "Annonseringen presenteras som en kronologi över de {n1} AI-lanseringar som Google anser mest relevanta under {n2}. Företaget ordnar dem månad för månad, så att du kan följa utvecklingen av sina produkter under året.",
+          "ahora": "Annonsen presenteras som en kronologi över de {n1} AI-lanseringar som Google anser mest relevanta under {n2}. Företaget ordnar dem månad för månad, så att du kan följa utvecklingen av sina produkter under året.",
+          "motivo": "«El anuncio» es el anuncio, no «annonseringen»"
+        },
+        {
+          "antes": "Genomgången är ingen användarguide: det är en sammanfattning av vad som har hänt. Ändå hjälper den dig att hitta specifika annonseringar och sedan söka detaljerna för var och en.",
+          "ahora": "Genomgången är ingen användarguide: det är en sammanfattning av vad som har hänt. Ändå hjälper den dig att hitta specifika annonser och sedan söka detaljerna för var och en.",
+          "motivo": "«anuncios» es anuncios, no «annonseringar»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 23,
-    "entrada": 28048,
-    "salida": 2161
+    "llamadas": 33,
+    "entrada": 55412,
+    "salida": 5611
   },
-  "gasto_dolares": 0.006,
+  "gasto_dolares": 0.012,
   "avisos": []
 }
