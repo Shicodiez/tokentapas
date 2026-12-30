@@ -1,13 +1,13 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-29T06:40:47.397Z",
-  "fecha_dia": "2026-12-29",
+  "fecha": "2026-12-30T06:41:03.830Z",
+  "fecha_dia": "2026-12-30",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 3,
+    "candidatos": 4,
     "propuestas": 0,
-    "descartes": 21,
+    "descartes": 20,
     "fuentes": [
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
@@ -17,6 +17,16 @@
     ]
   },
   "comprobaciones": [
+    {
+      "nombre": "Uncraq",
+      "titulo": "Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser",
+      "url": "https://omalled.com/projects/apps/uncraq/",
+      "pagina_url": "https://omalled.com/projects/apps/uncraq/",
+      "tema": null,
+      "tipo": "alta",
+      "ok": false,
+      "motivo": "las fichas de Wikidata con ese nombre no tienen una web oficial que coincida con el dominio"
+    },
     {
       "nombre": "Tracking HN sentiment on",
       "titulo": "Show HN: Tracking HN sentiment on AI labs and their models",
@@ -33,6 +43,11 @@
   "cambios": [],
   "actualizaciones": [],
   "descartes": [
+    {
+      "nombre": "Chorus Review",
+      "url": "https://buildwithchorus.com/review",
+      "motivo": "el título no habla de IA"
+    },
     {
       "nombre": "Multiplayer ADE for Teams",
       "url": "https://chord.xerus.ai",
@@ -66,16 +81,6 @@
     {
       "nombre": "Cubicles",
       "url": "https://karimmaassen.com/cubicles/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Random Earth",
-      "url": "https://random.earth/",
-      "motivo": "el título no habla de IA"
-    },
-    {
-      "nombre": "Endless focus music mixed",
-      "url": "https://apollo.rokas.dev/",
       "motivo": "el título no habla de IA"
     },
     {
@@ -134,20 +139,30 @@
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
     },
     {
+      "nombre": "OpenAI and Target team",
+      "url": "https://openai.com/index/target-partnership",
+      "motivo": "es una noticia del blog de una compañía, no una herramienta"
+    },
+    {
+      "nombre": "Uncraq",
+      "url": "https://omalled.com/projects/apps/uncraq/",
+      "motivo": "sin Wikidata: revisión a mano de Claude"
+    },
+    {
       "nombre": "Tracking HN sentiment on",
       "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
       "motivo": "sin Wikidata: revisión a mano de Claude"
     }
   ],
   "avisos": [
-    "6 propuestas para Claude en control/despensero-candidatas.json."
+    "7 propuestas para Claude en control/despensero-candidatas.json."
   ],
   "propuesta": {
     "escrita": false,
     "archivo": null,
     "motivo": "no ha cambiado nada"
   },
-  "resumen": "Ha dejado 6 propuestas para Claude. 1 aviso.",
+  "resumen": "Ha dejado 7 propuestas para Claude. 1 aviso.",
   "estado": "ok",
-  "duracion_seg": 1
+  "duracion_seg": 2
 }
