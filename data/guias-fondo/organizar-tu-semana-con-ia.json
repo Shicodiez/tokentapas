@@ -1,0 +1,126 @@
+{
+  "slug": "organizar-tu-semana-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo organizar tu semana con IA, gratis y sin agobios",
+  "titulo_google": "Cómo organizar tu semana con IA gratis",
+  "descripcion": "Suelta en el chat todo lo que tienes en la cabeza y que la IA te lo reparta por días. Con textos para copiar y el fallo que cometemos todos.",
+  "respuesta": "Suéltale a la IA todo lo que tienes pendiente, sin ordenar, y dile las horas que tienes de verdad. Te lo reparte por días y te dice qué no cabe. Es gratis en cualquier chat. Tú decides qué es importante: eso no lo sabe nadie más.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Qué hace cada cual",
+      "tarjetas": [
+        {
+          "t": "Ordenar y repartir: el chat que ya uses",
+          "d": "Le das el lío y te devuelve una tabla por días. Basta con lo gratis."
+        },
+        {
+          "t": "Pasarlo al calendario: Gemini",
+          "d": "Si le das permiso, crea las citas en Google Calendar. Compruébalas una a una."
+        },
+        {
+          "t": "Recordártelo: ChatGPT",
+          "d": "Tiene tareas programadas que te avisan. Según tu cuenta y tu app, puede que no te salgan."
+        },
+        {
+          "t": "Lo de toda la vida",
+          "d": "Una nota pegada en la nevera. Si te funciona, no la jubiles."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "El domingo por la tarde, diez minutos",
+      "pasos": [
+        "Pon el móvil a dictar y di en voz alta todo lo que tienes que hacer. Sin orden y sin filtro.",
+        "Pégalo en el chat con el primer texto de los de abajo.",
+        "Dile tus horas de verdad: cuándo trabajas, cuándo recoges a los niños y cuándo ya no puedes con tu alma.",
+        "Marca tres cosas que tienen que salir sí o sí. Solo tres.",
+        "Pídele que deje huecos vacíos. Si te llena el día entero, el martes ya vas tarde.",
+        "Pasa lo importante a tu calendario o a un papel.",
+        "El miércoles, dile qué has hecho y qué no, y que te rehaga lo que queda."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Esto es todo lo que tengo pendiente: [suéltalo tal cual]. Mis horas libres son: [día y horas]. Repártelo por días en una tabla. Lo que tiene fecha, primero. No llenes más de la mitad de cada hueco y ponme aparte lo que no cabe.",
+        "De esta lista, dime qué puedo no hacer, qué puede hacer otra persona y qué me va a llevar menos de cinco minutos: [pega la lista].",
+        "Tengo que [tarea grande] para el [fecha] y no sé por dónde empezar. Pártemela en pasos de media hora. El primero, tan fácil que me dé vergüenza no hacerlo.",
+        "Es miércoles. He hecho esto: [lista]. Me queda esto: [lista]. Rehazme jueves y viernes sin meter nada nuevo."
+      ]
+    },
+    {
+      "rotulo": "El fallo de siempre",
+      "titulo": "La semana perfecta no existe",
+      "parrafos": [
+        "La IA reparte de maravilla las horas de un robot: sin atascos, sin llamadas y sin cansancio. El lunes a las diez de la mañana ese plan ya es papel mojado.",
+        "Por eso le pides huecos vacíos y le cuentas a qué hora te apagas. Una semana floja que se cumple gana a una de revista que se tira."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No le des datos de los demás.** «Médico de mi madre» vale; su nombre y su diagnóstico, no.",
+        "**Revisa las fechas.** Se equivoca con los días de la semana más de lo que parece. Míralas en un calendario.",
+        "**Los recordatorios importantes, en dos sitios.** Una medicina o un vuelo no se dejan solo en manos de una IA.",
+        "**Si la lista te agobia cada semana,** el problema no es el orden: es que hay demasiado."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA organiza mejor?",
+          "r": "Para esto valen todas. Usa la que ya tengas abierta y mira [¿Qué IA uso para dudas del día a día?](/que-ia-uso/dudas-del-dia-a-dia/) si quieres afinar."
+        },
+        {
+          "p": "¿Puede ver mi calendario?",
+          "r": "Algunas sí, si se lo conectas. Se explica en [la clase de conectores](/escuela/conectores/)."
+        },
+        {
+          "p": "¿Tengo que contárselo todo cada semana?",
+          "r": "Guarda tus horarios en una nota y pégalos. O usa la memoria: mira [instrucciones y memoria](/escuela/instrucciones-y-memoria/)."
+        },
+        {
+          "p": "¿Vale para organizar a una familia?",
+          "r": "Sí: dile quién hay en casa, qué hace cada uno y pide la tabla con un nombre por tarea."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: tareas programadas",
+      "url": "https://help.openai.com/en/articles/10291617"
+    },
+    {
+      "nombre": "Ayuda de Gemini: apps conectadas",
+      "url": "https://support.google.com/gemini/answer/13695044"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    }
+  ],
+  "tareas": [
+    "dudas-del-dia-a-dia",
+    "trabajo-y-negocio"
+  ],
+  "clases": [
+    "instrucciones-y-memoria",
+    "agentes-y-tareas"
+  ],
+  "trucos": []
+}

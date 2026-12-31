@@ -1,0 +1,122 @@
+{
+  "slug": "modificar-imagenes-con-gemini",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo modificar imágenes con Gemini, gratis y paso a paso",
+  "titulo_google": "Cómo modificar imágenes con Gemini gratis, paso a paso",
+  "descripcion": "Quitar a alguien del fondo, cambiar un color o alargar una foto: qué se puede hacer gratis con Gemini y cómo pedirlo para que no te cambie todo.",
+  "respuesta": "Sube la foto a Gemini y dile en una frase qué cambias y qué se queda igual. También tiene un editor para borrar con el dedo, cambiar el estilo o el tamaño. Es gratis con una cuenta de Google, con un límite de uso, y para editar hay que tener 18 años.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Lo que puedes hacer",
+      "tarjetas": [
+        {
+          "t": "Describir el cambio",
+          "d": "Escribes lo que quieres y lo hace: otro color, otro fondo, quitar un cable."
+        },
+        {
+          "t": "Borrar con el pincel",
+          "d": "En el editor pasas el dedo por encima de lo que sobra y desaparece."
+        },
+        {
+          "t": "Tocar solo una parte",
+          "d": "Mantienes pulsado un punto de la imagen y el cambio va a ese sitio."
+        },
+        {
+          "t": "Cambiar la forma o el estilo",
+          "d": "De cuadrada a vertical, o de foto a dibujo."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Retocar una foto",
+      "pasos": [
+        "Abre [Gemini](https://gemini.google.com) con tu cuenta y sube la foto con el botón «+».",
+        "Escribe el cambio y lo que no se toca: «quita la papelera de la derecha y deja igual todo lo demás».",
+        "Espera unos segundos y compara con la original. Mira bien las caras y las letras.",
+        "Si se ha pasado, pide que vuelva atrás y dilo más concreto.",
+        "Para borrar algo a mano, toca la imagen, abre el editor y usa la opción de borrar.",
+        "Haz los cambios de uno en uno. Cada vez que pides, vuelve a dibujar la foto y algo se pierde.",
+        "Descárgala y guarda siempre la original."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Quita [lo que sobra] de esta foto y rellena el hueco con lo que habría detrás. No toques las caras, la luz ni los colores.",
+        "Cambia solo el fondo por [el que quieras]. La persona se queda igual: misma cara, misma ropa, misma postura. Que la luz del fondo cuadre con la de ella.",
+        "Pon este [objeto] sobre un fondo blanco liso, con una sombra suave debajo, como en una tienda por internet.",
+        "Alarga esta foto para que quede vertical. Inventa solo el techo y el suelo; el centro no lo toques."
+      ]
+    },
+    {
+      "rotulo": "Cuando no te sale",
+      "titulo": "Los tres atascos de siempre",
+      "puntos": [
+        "**Te cambia la cara a la gente.** Dile «conserva la cara exactamente igual» y pide menos cosas a la vez.",
+        "**No quiere hacerlo.** Con niños, famosos o marcas suele negarse. No le des vueltas, es una norma suya.",
+        "**Se te acaba el uso.** Los límites se renuevan cada cinco horas y hay además un tope semanal. Las imágenes gastan más que hablar."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No edites fotos de otros sin permiso.** Y menos para que parezca que hicieron algo que no hicieron.",
+        "**No sirve como prueba.** Una foto retocada en un seguro o en un anuncio de alquiler es un engaño.",
+        "**Etiquétala si parece real y la publicas.** Las redes de Meta lo piden.",
+        "**Cuidado con lo que se ve detrás.** Matrículas, papeles y pantallas también suben con la foto."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA retoca mejor?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para retocar fotos?](/que-ia-uso/retocar-fotos/)."
+        },
+        {
+          "p": "¿Me deja una marca en la imagen?",
+          "r": "Puede llevar marcas de que la ha hecho una IA. No intentes quitarlas: están para que nadie se confunda."
+        },
+        {
+          "p": "¿Puedo hacerlo en el móvil?",
+          "r": "Sí, en la app de Gemini y en el navegador."
+        },
+        {
+          "p": "¿Y quitar el fondo entero?",
+          "r": "También: lo tienes en [quitar el fondo de una foto](/guias/quitar-el-fondo-de-una-foto/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de Gemini: crear y editar imágenes",
+      "url": "https://support.google.com/gemini/answer/14286560?hl=en"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    },
+    {
+      "nombre": "Meta: cómo se etiqueta lo hecho con IA",
+      "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/"
+    }
+  ],
+  "tareas": [
+    "retocar-fotos",
+    "crear-imagenes"
+  ],
+  "clases": [
+    "imagenes-voz-y-video"
+  ],
+  "trucos": []
+}

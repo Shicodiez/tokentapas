@@ -1,0 +1,136 @@
+{
+  "slug": "que-una-imagen-de-ia-parezca-una-foto",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo hacer que una imagen de IA parezca una foto",
+  "titulo_google": "Cómo hacer que una imagen de IA parezca una foto real",
+  "descripcion": "Deja de pedir «una foto realista» y pide como un fotógrafo: ángulo, luz y pequeños defectos. Con textos para copiar en ChatGPT y en Gemini, gratis.",
+  "respuesta": "El truco es pedirla como la pediría un fotógrafo: desde dónde se hace, con qué luz, a qué hora y qué defectos tiene. «Foto realista» no le dice nada. Lo que más canta es la perfección, así que pide polvo, arrugas y desorden. Puedes hacerlo gratis en ChatGPT y en Gemini.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Lo que delata a una imagen de IA",
+      "tarjetas": [
+        {
+          "t": "Todo está demasiado limpio",
+          "d": "Ni una miga, ni un cable, ni una mancha. Las casas de verdad no son así. La tuya tampoco."
+        },
+        {
+          "t": "La luz viene de todas partes",
+          "d": "En una foto hay una ventana o una lámpara, y sombras que caen hacia un lado."
+        },
+        {
+          "t": "La piel parece de plástico",
+          "d": "Sin poros, sin brillos y sin una ojera. Pídelos con esas palabras."
+        },
+        {
+          "t": "El fondo no tiene sentido",
+          "d": "Letras que no dicen nada, manos con dedos de más, una silla de tres patas. Mira siempre el fondo."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Cómo pedirla",
+      "pasos": [
+        "Abre [ChatGPT](https://chatgpt.com) o [Gemini](https://gemini.google.com). Los dos crean imágenes gratis, con un límite.",
+        "Di qué se ve en una frase, con detalles que no sean bonitos: «una mesa de bar con dos vasos y servilletas arrugadas».",
+        "Di desde dónde está hecha: a la altura de los ojos, desde arriba, muy de cerca.",
+        "Di la luz y la hora: «luz de ventana por la izquierda, media tarde».",
+        "Di con qué se ha hecho: «foto de móvil, un poco movida» o «cámara con el fondo desenfocado».",
+        "Pide dos o tres defectos: polvo, una esquina cortada, algo de grano.",
+        "Mira el resultado de cerca y pide un cambio cada vez. Si pides cinco, te cambia la foto entera."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Foto hecha con un móvil, sin preparar, de [qué se ve]. A la altura de los ojos, luz de ventana por la izquierda, media tarde. Que haya cosas desordenadas al fondo, algo de grano y una esquina un poco cortada. Nada de estudio, nada perfecto.",
+        "Primer plano de [objeto] encima de una mesa de madera usada. Cámara con el fondo desenfocado, luz natural lateral y sombras suaves. Que se vean la textura, alguna huella y polvo.",
+        "Esta imagen parece hecha por una IA. Dime las cinco cosas que la delatan, de la que más canta a la que menos.",
+        "Cambia solo esto: [el detalle]. Deja igual todo lo demás: la luz, el encuadre y los colores."
+      ]
+    },
+    {
+      "rotulo": "La chuleta",
+      "titulo": "Palabras de fotógrafo que funcionan",
+      "parrafos": [
+        "Google recomienda justo esto en su guía: pensar como un fotógrafo y nombrar el ángulo, el objetivo, la luz y los detalles."
+      ],
+      "puntos": [
+        "**Para el encuadre:** plano general, primer plano, desde arriba, a ras de suelo.",
+        "**Para la luz:** contraluz, luz de farola, flash directo, cielo nublado.",
+        "**Para el aire de foto antigua:** carrete, grano, colores un poco apagados.",
+        "**Para la gente:** de espaldas, en movimiento, mirando a otro lado. Las caras de frente son donde más se nota."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No la uses para engañar.** Una habitación que no existe en un anuncio o un producto que no es así te pueden traer un disgusto serio.",
+        "**Etiquétala si la publicas.** Instagram y Facebook piden avisar cuando algo realista lo ha hecho una IA.",
+        "**Nada de personas reales sin su permiso.** Ni famosos, ni tu ex, ni tu jefe.",
+        "**Revisa manos, letras y reflejos** antes de darla por buena.",
+        "**Para tu producto, haz la foto tú** y pídele a la IA que te arregle el fondo. Queda mejor y es verdad."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA hace las imágenes más reales?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para crear imágenes?](/que-ia-uso/crear-imagenes/)."
+        },
+        {
+          "p": "¿Tengo que escribirlo en inglés?",
+          "r": "No. En español te entiende. Si un término de cámara no lo pilla, prueba ese en inglés."
+        },
+        {
+          "p": "¿Por qué me sale distinta cada vez?",
+          "r": "Porque la inventa de cero. Para no empezar otra vez, pide los cambios sobre la que ya te gusta."
+        },
+        {
+          "p": "¿Puedo hacer que mi foto parezca mejor?",
+          "r": "Sí: súbela y pide el retoque. Lo tienes en [modificar imágenes con Gemini](/guias/modificar-imagenes-con-gemini/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Google para desarrolladores: cómo pedir imágenes realistas",
+      "url": "https://developers.googleblog.com/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results"
+    },
+    {
+      "nombre": "Google: consejos para pedir imágenes",
+      "url": "https://blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: imágenes en ChatGPT",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "nombre": "Ayuda de Gemini: crear y editar imágenes",
+      "url": "https://support.google.com/gemini/answer/14286560?hl=en"
+    },
+    {
+      "nombre": "Meta: cómo se etiqueta lo hecho con IA",
+      "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/"
+    }
+  ],
+  "tareas": [
+    "crear-imagenes",
+    "retocar-fotos"
+  ],
+  "clases": [
+    "imagenes-voz-y-video",
+    "el-prompt-perfecto"
+  ],
+  "trucos": []
+}

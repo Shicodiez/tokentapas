@@ -64,7 +64,7 @@ const nombresDe = (t, codigo) => NOMBRES.filter((n) => new RegExp(`(?<![\\p{L}\\
 // null si está bien; si no, qué falla (se le cuenta a la IA para que lo arregle).
 export function revisarTraduccion(es, tr, idioma) {
   if (!traduccionValida(es, tr)) return 'las marcas <1>, {n1}… no coinciden con el original, o hay un < o > de más';
-  if (/\[object|undefined/.test(tr)) return 'texto roto';
+  if (/\[object Object|undefined/.test(tr)) return 'texto roto';
   if (/[¿¡]/.test(tr) && !['gl', 'ast'].includes(idioma.codigo)) return 'queda un signo ¿ o ¡, que solo se usa en español';
   if (/[«»]/.test(tr) && SIN_ANGULARES.has(idioma.codigo)) return 'las comillas «» no se usan en este idioma: pon las suyas';
   if (idioma.codigo === 'pl' && /\p{L}(?:łeś|łaś)(?!\p{L})/u.test(tr)) return 'el pasado en «-łeś/-łaś» obliga a decir si el lector es hombre o mujer: usa el presente o una forma impersonal';

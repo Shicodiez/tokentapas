@@ -1,0 +1,131 @@
+{
+  "slug": "resumir-un-libro-en-pdf-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo hacer que la IA te resuma un libro en PDF",
+  "titulo_google": "Cómo resumir un libro en PDF con IA gratis",
+  "descripcion": "Por capítulos y con la página de cada idea: así no se inventa el final. Qué IA aguanta un libro entero gratis y cómo pedírselo.",
+  "respuesta": "No le pidas «resúmeme este libro»: pídeselo por capítulos y con la página de cada idea. Para un libro entero, lo más cómodo es Gemini Notebook, que admite hasta 500.000 palabras por archivo y es gratis. Claude también vale, hasta 1.000 páginas.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Dónde cabe un libro",
+      "tarjetas": [
+        {
+          "t": "Gemini Notebook: para el libro entero",
+          "d": "Hasta 500.000 palabras o 200 MB por archivo. Contesta solo con lo que le has dado y te enseña de dónde lo saca."
+        },
+        {
+          "t": "Claude: hasta 1.000 páginas",
+          "d": "Si pasa de 100, lee solo el texto y no mira los gráficos ni las fotos."
+        },
+        {
+          "t": "ChatGPT: por capítulos",
+          "d": "Acepta archivos, con un límite que no publica en páginas. Mejor trozo a trozo."
+        },
+        {
+          "t": "Gemini: cuidado con lo largo",
+          "d": "Sin plan lee de una vez más o menos un documento largo. Un libro entero, mejor en Notebook."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "El resumen que sí sirve",
+      "pasos": [
+        "Comprueba que el PDF tiene texto: intenta seleccionar una frase. Si no puedes, son fotos de páginas y fallará.",
+        "Entra en [Gemini Notebook](https://notebook.google.com), crea un cuaderno y sube el libro.",
+        "Pídele primero el índice, con las páginas. Si lo hace mal, para: no lo está leyendo bien.",
+        "Pega el primer texto de los de abajo, capítulo a capítulo.",
+        "Abre tres citas al azar y mira si están en la página que dice.",
+        "Cuando los tengas todos, pídele el hilo: cómo se llega del primero al último.",
+        "Escribe tú tres frases sin mirar. Lo que no sepas contar es lo que tienes que leer."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Resume solo el capítulo [número]. Dame la idea principal en una frase, los tres puntos que la sostienen con su página y un ejemplo del propio libro. Si algo no está en el texto, no lo pongas.",
+        "Tengo todos los capítulos resumidos. Ahora cuéntame el libro en diez líneas, como a un amigo que no lo ha leído, y dime a quién no se lo recomendarías.",
+        "Hazme diez preguntas de examen sobre este libro. Espera a que conteste cada una y corrígeme con la página donde está la respuesta.",
+        "¿En qué se contradice el autor o qué da por hecho sin explicarlo? Con la página."
+      ]
+    },
+    {
+      "rotulo": "Novelas y otros líos",
+      "titulo": "Depende del libro",
+      "puntos": [
+        "**Un manual o un ensayo** se resume de maravilla: tiene ideas y orden.",
+        "**Una novela,** regular. Te cuenta qué pasa y se deja lo bueno. Pídele quién es quién, sin destripes.",
+        "**Apuntes con fotos y esquemas:** pregunta por cada gráfico aparte.",
+        "**Uno de leyes o de medicina:** sirve para orientarte. Para decidir algo, el original."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Hay libros famosos que ya «conoce».** Puede contestar de memoria y no por tu PDF. Por eso le pides la página.",
+        "**Sube solo libros que sean tuyos o de uso libre.** Y no publiques el resumen capítulo a capítulo de uno a la venta.",
+        "**Un resumen no es haberlo leído.** En una charla se nota a los dos minutos.",
+        "**Cuanto más largo, más se despista.** Con el libro de golpe se salta el centro."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Y si está en papel?",
+          "r": "Haz fotos de las páginas que te importan. Para eso mira [¿Qué IA uso para entender fotos y capturas?](/que-ia-uso/entender-fotos-y-capturas/)."
+        },
+        {
+          "p": "¿Puedo escucharlo?",
+          "r": "Sí, como una charla: [convertir un PDF en pódcast](/guias/convertir-un-pdf-en-podcast/)."
+        },
+        {
+          "p": "¿Qué archivos acepta cada una?",
+          "r": "Lo tienes al detalle en [analizar documentos con IA](/guias/analizar-documentos-con-ia/)."
+        },
+        {
+          "p": "¿Me lo puede traducir?",
+          "r": "El resumen, sí: pídeselo en tu idioma. El libro entero, ni cabe ni debes."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de Gemini Notebook: qué archivos admite",
+      "url": "https://support.google.com/notebooklm/answer/16215270?hl=en"
+    },
+    {
+      "nombre": "Ayuda de Gemini Notebook: qué entra sin plan",
+      "url": "https://support.google.com/notebooklm/answer/16213268?hl=en"
+    },
+    {
+      "nombre": "Ayuda de Claude: subir archivos",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+  ],
+  "tareas": [
+    "leer-pdfs-y-documentos",
+    "mates-y-deberes"
+  ],
+  "clases": [
+    "quien-tiene-que"
+  ],
+  "trucos": []
+}

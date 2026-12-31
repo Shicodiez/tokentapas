@@ -1,0 +1,125 @@
+{
+  "slug": "crear-una-hoja-de-calculo-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo crear una hoja de cálculo con IA sin saber Excel",
+  "titulo_google": "Cómo crear una hoja de cálculo con IA sin saber Excel",
+  "descripcion": "Descríbele lo que quieres controlar y que te monte la tabla con las fórmulas. Tres formas gratis, los textos para copiar y el fallo del punto y coma.",
+  "respuesta": "Cuéntale a la IA qué quieres apuntar y qué quieres que salga solo, como el total o lo que queda. Claude te crea el archivo de Excel, ChatGPT puede trabajar dentro de Excel y de las hojas de Google, y cualquiera te da la fórmula para pegar. Hay camino gratis en los tres casos.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Tres formas de hacerlo",
+      "tarjetas": [
+        {
+          "t": "Que te haga el archivo: Claude",
+          "d": "Se lo describes y te da un Excel para descargar. Hay que tener encendida la creación de archivos en sus ajustes."
+        },
+        {
+          "t": "Dentro de tu hoja: ChatGPT",
+          "d": "Hay un complemento para Excel y otro para las hojas de Google. Funciona también con la cuenta gratis."
+        },
+        {
+          "t": "Solo la fórmula: cualquiera",
+          "d": "Le dices qué hay en cada columna y te da la línea para pegar."
+        },
+        {
+          "t": "Lo que hace falta de verdad",
+          "d": "Saber qué quieres que te diga la tabla. Eso no lo sabe la IA."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Tu primera hoja, sin saber nada",
+      "pasos": [
+        "Escribe en un papel qué vas a apuntar cada día. Cuatro o cinco columnas, no veinte.",
+        "Decide qué tiene que salir solo: el total del mes, lo que falta, el aviso en rojo.",
+        "Pega el primer texto de los de abajo en [Claude](https://claude.ai) o en [ChatGPT](https://chatgpt.com).",
+        "Abre el archivo y mete tres líneas inventadas con números fáciles.",
+        "Haz la cuenta de cabeza. Si no cuadra, díselo con el número que esperabas.",
+        "Borra las líneas de prueba y empieza con las de verdad.",
+        "Guarda una copia vacía. Te servirá para el mes que viene."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Hazme una hoja de cálculo para [qué quieres controlar]. Voy a apuntar: [columnas]. Quiero que salga solo: [totales, avisos]. Que pueda usarla alguien que no sabe Excel: una pestaña, colores suaves y las celdas con fórmula marcadas para no tocarlas. Pon tres líneas de ejemplo.",
+        "En la columna A tengo [qué hay], en la B [qué hay] y en la C [qué hay]. Quiero que en la D salga [lo que quieres]. Dame la fórmula para [Excel o las hojas de Google], en español, y explícamela en una frase.",
+        "Esta fórmula me da error: [pégala]. El error dice: [pégalo]. Dime qué pasa y dame la buena.",
+        "Te paso esta tabla: [pégala]. Dime tres cosas que se ven en los números y una que parece un error al apuntar."
+      ]
+    },
+    {
+      "rotulo": "El atasco número uno",
+      "titulo": "El punto y coma",
+      "parrafos": [
+        "Copias la fórmula, la pegas y da error. Casi siempre es una tontería: según el idioma del programa, las partes de la fórmula se separan con coma o con punto y coma, y los nombres también cambian. SUMA en español es SUM en inglés.",
+        "Dile a la IA en qué idioma tienes el programa y qué separador usa. Si no lo sabes, pega una fórmula que ya te funcione y que la copie."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Comprueba las sumas.** Una fórmula que deja fuera la última fila no avisa de nada.",
+        "**No subas datos de clientes ni sueldos.** Con tres líneas inventadas te hace la misma tabla.",
+        "**Pide cosas sencillas.** Una hoja con macros que no entiendes te deja tirado el día que falle.",
+        "**Haz copia antes de que la toque.** Sobre todo si trabaja dentro de tu archivo."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA es mejor con los números?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para el trabajo y los negocios?](/que-ia-uso/trabajo-y-negocio/)."
+        },
+        {
+          "p": "¿Tengo que tener Excel?",
+          "r": "No. Las hojas de Google abren esos archivos y basta con una cuenta."
+        },
+        {
+          "p": "¿Puede hacerme un gráfico?",
+          "r": "Sí. Pídeselo sobre la tabla y dile qué quieres que se vea de un vistazo."
+        },
+        {
+          "p": "¿Lee una foto de una tabla en papel?",
+          "r": "Lo intenta y suele acertar, pero repasa cada número. Un 1 y un 7 a mano son primos."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: ChatGPT en Excel y en las hojas de Google",
+      "url": "https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets"
+    },
+    {
+      "nombre": "Ayuda de Claude: usar skills",
+      "url": "https://support.claude.com/en/articles/12512180"
+    },
+    {
+      "nombre": "Ayuda de Claude: subir archivos",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+  ],
+  "tareas": [
+    "trabajo-y-negocio",
+    "mates-y-deberes"
+  ],
+  "clases": [
+    "el-prompt-perfecto"
+  ],
+  "trucos": []
+}

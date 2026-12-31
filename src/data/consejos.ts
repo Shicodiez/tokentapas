@@ -8,6 +8,8 @@ export interface Consejo {
   pideloAsi: string;      // un prompt de ejemplo que se puede copiar
   trucos: string[];       // 3 trucos prácticos
   cuidado: string;        // el error típico
+  pasos?: string[];       // «Hazlo hoy»: el paso a paso, sin botones que puedan cambiar (31 dic 2026: web, imágenes y vídeos)
+  mas?: string[];         // más peticiones para copiar, debajo de los pasos
 }
 
 export const consejos: Record<string, Consejo> = {
@@ -80,6 +82,20 @@ export const consejos: Record<string, Consejo> = {
       'Si algo se rompe, dile exactamente qué ves en pantalla y qué esperabas ver.',
     ],
     cuidado: 'Si la web va a guardar datos de otras personas (formularios, pedidos), pide ayuda a alguien que sepa antes de publicarla.',
+    pasos: [
+      'Escribe en un papel qué tiene que poder hacer quien entre: llamarte, ver el horario, reservar. Una cosa principal, dos como mucho.',
+      'Junta lo tuyo antes de empezar: los textos, las fotos y el teléfono bien escrito.',
+      'Pega la petición de arriba, cambiada a tu caso, y mira lo que sale en el móvil antes que en el ordenador.',
+      'Pide los cambios de uno en uno y guarda una copia cada vez que quede bien.',
+      'Pulsa todos los botones y rellena tu propio formulario. Si algo no funciona, cópiale el error tal cual.',
+      'Dásela a alguien que no la haya visto y no le expliques nada. Donde se pare, hay que arreglar.',
+      'Cuando te guste, pregúntale cómo publicarla y qué opciones tienes para hacerlo sin pagar.',
+    ],
+    mas: [
+      'Hazme una calculadora de una sola página para [qué quieres calcular]. Que pregunte [datos] y enseñe [resultado]. Botones grandes, para usarla con una mano en el móvil, y que avise si falta algún dato.',
+      'Esta web me la has hecho tú y falla esto: [qué ves]. Yo esperaba [qué querías]. Dime primero por qué pasa y luego cámbialo tocando lo mínimo.',
+      'Antes de publicar esta página, repásala como si fueras un cliente con prisa: textos que no se entiendan, botones que no hagan nada y cosas que falten.',
+    ],
   },
   'crear-imagenes': {
     entrada: 'Para imágenes manda el ranking: aquí sí hay mucha diferencia entre unas y otras. Y fuera de la carta hay herramientas hechas solo para esto que van muy fuerte.',
@@ -90,6 +106,19 @@ export const consejos: Record<string, Consejo> = {
       'Cuando una te guste, pide cambios pequeños sobre esa en vez de empezar otra vez.',
     ],
     cuidado: 'No pidas imágenes de personas reales ni copies el estilo de un artista concreto para algo que vayas a publicar.',
+    pasos: [
+      'Decide para qué es: un cartel, un perfil o un regalo. De eso dependen el tamaño y si lleva texto.',
+      'Escribe la petición en orden: qué sale, dónde está, el estilo, la luz y el formato.',
+      'Pide dos versiones muy distintas y quédate con la que más se acerque, aunque tenga fallos.',
+      'Corrige sobre esa, con un cambio cada vez.',
+      'Amplía la imagen y mira las manos, las letras y el fondo.',
+      'Guárdala con el tamaño más grande que te deje y apunta la petición que ha funcionado.',
+    ],
+    mas: [
+      'Un cartel vertical para [qué anuncias]. Fondo de un solo color, un dibujo grande de [qué] en el centro y arriba el texto «[tu texto]», con letras gruesas y fáciles de leer desde lejos. Nada más.',
+      'Hazme cuatro ideas de logotipo para [negocio], muy sencillas, de uno o dos colores y que se entiendan en pequeño. Sin copiar marcas que existan.',
+      'De esta imagen me gusta [qué] y no me gusta [qué]. Cambia solo lo segundo.',
+    ],
   },
   'retocar-fotos': {
     entrada: 'Quitar a alguien del fondo, cambiar el cielo o arreglar una foto vieja ya se hace hablando. Sube la foto y di qué quieres cambiar.',
@@ -110,6 +139,19 @@ export const consejos: Record<string, Consejo> = {
       'Haz varias pruebas cortas antes de buscar el vídeo perfecto.',
     ],
     cuidado: 'Si el vídeo parece real y lo vas a publicar, di que está hecho con IA.',
+    pasos: [
+      'Piensa una sola escena de pocos segundos. Una historia larga se hace juntando varias.',
+      'Haz primero la imagen fija y retócala hasta que te convenza.',
+      'Dale esa imagen y dile solo qué se mueve: «el humo sube y la cámara se acerca despacio».',
+      'Mira el resultado sin sonido y busca lo raro: dedos que se funden, letras que bailan, cosas que aparecen.',
+      'Repite cambiando una sola cosa de la petición.',
+      'Junta los clips en un editor y pon ahí los textos y la música. A la IA se le dan mal las letras en movimiento.',
+    ],
+    mas: [
+      'Partiendo de esta imagen, mueve solo [qué se mueve]. La cámara quieta, el resto igual y nada nuevo en la escena. Cinco segundos.',
+      'Quiero contar esto en 20 segundos: [tu idea]. Pártelo en cuatro escenas y, para cada una, dame la petición de la imagen y la del movimiento.',
+      'Plano muy de cerca de [producto] sobre una mesa. La cámara gira despacio a su alrededor, luz suave de ventana, fondo liso, sin manos ni texto.',
+    ],
   },
   'leer-pdfs-y-documentos': {
     entrada: 'Sube el documento y pregúntale lo que necesites: es como tener a alguien que se lo ha leído entero por ti. Aquí cuenta mucho la «memoria» de cada IA.',

@@ -1,0 +1,127 @@
+{
+  "slug": "carta-de-reclamacion-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo escribir una carta de reclamación con IA",
+  "titulo_google": "Cómo escribir una carta de reclamación con IA, con modelo",
+  "descripcion": "Una tienda, una aerolínea o el banco: qué contarle a la IA, el texto para copiar y cómo pedirlo para que te hagan caso. Sin leyes inventadas.",
+  "respuesta": "Dale a la IA los hechos con sus fechas, los números de pedido o de contrato y qué quieres que hagan. Pídele una carta corta, con una sola petición y un plazo. Y que no cite ninguna ley: si hace falta una, la buscas tú en una web oficial.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Lo que no puede faltar",
+      "tarjetas": [
+        {
+          "t": "Los hechos, por orden",
+          "d": "Qué compraste, cuándo, qué pasó y qué te dijeron. Sin adjetivos."
+        },
+        {
+          "t": "Los números",
+          "d": "Pedido, contrato, vuelo o factura. Es lo primero que buscan."
+        },
+        {
+          "t": "Qué pides",
+          "d": "Una cosa: que lo cambien, que lo arreglen o que te devuelvan el dinero."
+        },
+        {
+          "t": "Un plazo",
+          "d": "«Espero su respuesta antes del día tal». Sin fecha, no hay prisa."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "De cabreo a carta",
+      "pasos": [
+        "Junta las pruebas: tique, correos, capturas y fotos.",
+        "Cuéntaselo a la IA como se lo contarías a un amigo, con el primer texto de los de abajo.",
+        "Contesta a lo que te pregunte. Si no te pregunta nada, revisa que no se haya inventado datos.",
+        "Quita los insultos, las amenazas y las mayúsculas. La carta fría asusta más.",
+        "Pon tú los datos personales, ya fuera del chat.",
+        "Mándala por un sitio que deje constancia: correo electrónico, formulario con número o carta certificada.",
+        "Guarda una copia y apunta la fecha. Si no contestan, usa el tercer texto."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Ayúdame a escribir una reclamación. A quién: [empresa]. Qué ha pasado, con fechas: [cuéntalo]. Referencias: [número de pedido o de contrato]. Qué quiero: [una sola cosa]. Máximo una página, tono firme y educado, con un plazo de respuesta. No cites leyes y no inventes nada: si te falta un dato, pregúntamelo.",
+        "Me han contestado esto: [pégalo]. ¿Me están diciendo que sí, que no o me están mareando? Escríbeme una respuesta que vuelva a lo que pedí.",
+        "Reclamé el [fecha] y no me han contestado. Escribe un segundo aviso de cinco líneas que recuerde la primera carta y diga que acudiré a la oficina de consumo si no hay respuesta el [fecha].",
+        "Esta es mi carta: [pégala]. Haz de la empresa y busca por dónde se escaparía. Luego tápame esos agujeros."
+      ]
+    },
+    {
+      "rotulo": "Según a quién",
+      "titulo": "Lo que cambia en cada caso",
+      "puntos": [
+        "**Una tienda:** di si quieres el cambio, el arreglo o el dinero. Las fotos del fallo, adjuntas.",
+        "**Una aerolínea:** vuelo, fecha, hora prevista y hora real. Guarda la tarjeta de embarque.",
+        "**Un banco:** el movimiento exacto y cuándo lo viste. Nunca pegues el número de cuenta en el chat.",
+        "**El casero o un vecino:** empieza hablando. La carta, si no funciona."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**La IA se inventa leyes con mucho aplomo.** Un artículo que no existe te deja en ridículo.",
+        "**No pegues tus datos bancarios, tu documento ni tu dirección.** Deja huecos y rellénalos tú.",
+        "**Hay plazos para reclamar** y cambian según dónde vivas. Míralo en la web oficial de consumo.",
+        "**Si hay mucho dinero o un juicio de por medio,** esto no sustituye a un abogado."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA uso para papeles así?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para papeles y trámites?](/que-ia-uso/papeles-y-tramites/)."
+        },
+        {
+          "p": "¿Es mejor correo o carta?",
+          "r": "Lo que deje constancia de cuándo lo mandaste y de qué decía."
+        },
+        {
+          "p": "¿Puedo pedirle que sea más dura?",
+          "r": "Sí, pero pide «firme». Con «dura» se pone teatral y te quitan la razón."
+        },
+        {
+          "p": "¿Y un correo normal, sin queja?",
+          "r": "Para eso está [escribir un correo formal con IA](/guias/escribir-un-correo-formal-con-ia/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: ¿ChatGPT dice la verdad?",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nombre": "Ayuda de Claude: uso gratis de Claude",
+      "url": "https://support.claude.com/en/articles/8602283-about-free-claude-usage"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    }
+  ],
+  "tareas": [
+    "papeles-y-tramites",
+    "escribir-correos-cartas-cv"
+  ],
+  "clases": [
+    "el-prompt-perfecto"
+  ],
+  "trucos": []
+}

@@ -1,0 +1,127 @@
+{
+  "slug": "resumir-un-video-de-youtube-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo resumir un vídeo de YouTube con IA, gratis",
+  "titulo_google": "Cómo resumir un vídeo de YouTube con IA gratis",
+  "descripcion": "Pega el enlace en Gemini o en Gemini Notebook y te cuenta de qué va el vídeo. Y si no te lo acepta, el truco de la transcripción. Todo gratis.",
+  "respuesta": "Lo más rápido es Gemini: pega el enlace y pídele el resumen. Si el vídeo es largo y quieres preguntarle cosas, usa Gemini Notebook. Y si ninguno lo coge, copia la transcripción que da YouTube y pégala en cualquier chat. Las tres formas son gratis.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Tres maneras, de la más rápida a la más fina",
+      "tarjetas": [
+        {
+          "t": "Pegar el enlace: Gemini",
+          "d": "Entiende vídeos públicos de YouTube. Hay que entrar con tu cuenta y tener el historial de Gemini encendido."
+        },
+        {
+          "t": "Preguntarle al vídeo: Gemini Notebook",
+          "d": "Lo metes en un cuaderno y te contesta enseñándote de qué parte lo saca."
+        },
+        {
+          "t": "La transcripción: el chat que quieras",
+          "d": "YouTube te da el texto de lo que se dice. Lo copias y lo pegas en ChatGPT o en Claude."
+        },
+        {
+          "t": "Lo que se pierde",
+          "d": "Si el vídeo enseña cosas sin decirlas, el resumen se las come. Una receta sin voz no la resume nadie."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Con un enlace o con la transcripción",
+      "pasos": [
+        "Copia el enlace del vídeo y ábrete [Gemini](https://gemini.google.com).",
+        "Pega el enlace con el primer texto de los de abajo.",
+        "Pide que te ponga el minuto de cada idea y comprueba dos. Si no cuadran, no te fíes del resto.",
+        "Si te dice que no puede, vuelve a YouTube y abre la descripción del vídeo.",
+        "Pulsa «Mostrar transcripción» y copia el texto.",
+        "Pégalo en el chat que prefieras con la misma petición.",
+        "Decide: o te vale con el resumen, o vas directo al minuto que te interesa."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Resume este vídeo: [enlace]. Primero, en dos frases, de qué va y si merece la pena. Luego, las cinco ideas principales con su minuto. Si no puedes ver el vídeo, dímelo y no te lo inventes.",
+        "Esta es la transcripción de un vídeo: [pégala]. Sácame solo los pasos, en orden y sin charla. Si falta alguno que se ve pero no se dice, avísame.",
+        "De este vídeo quiero saber solo una cosa: [tu pregunta]. Contesta con lo que dice él, no con lo que tú sepas, y dime en qué minuto.",
+        "¿Qué afirma este vídeo que habría que comprobar? Hazme una lista y dime dónde lo miro."
+      ]
+    },
+    {
+      "rotulo": "Para qué sirve de verdad",
+      "titulo": "Cuándo sí y cuándo no",
+      "puntos": [
+        "**Sí:** charlas de una hora, tutoriales con mucha paja, reuniones grabadas y clases.",
+        "**Sí:** saber si un vídeo te interesa antes de regalarle cuarenta minutos.",
+        "**No:** humor, música o cine. Un chiste resumido es un crimen.",
+        "**No:** algo que vas a hacer con las manos. Para cambiar un grifo, mira el vídeo."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Hay vídeos que no puede abrir.** Los privados, los que piden edad y los que no tienen subtítulos suelen fallar.",
+        "**Se puede inventar el resumen a partir del título.** Por eso le pides el minuto.",
+        "**La transcripción automática mete la pata** con nombres, cifras y acentos.",
+        "**Resumir para ti está bien.** Publicar el resumen como si fuera tuyo, no. Y a quien hizo el vídeo le viene bien tu visita."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Puede ChatGPT ver un vídeo de YouTube?",
+          "r": "No cuentes con ello. Con la transcripción pegada sí te lo resume, y muy bien."
+        },
+        {
+          "p": "¿Qué hago si dura tres horas?",
+          "r": "Mételo en Gemini Notebook. Aguanta textos muy largos y luego le vas preguntando."
+        },
+        {
+          "p": "¿Sirve si está en otro idioma?",
+          "r": "Sí. Pídele el resumen en el tuyo. Si dudas de una frase, que te ponga la original al lado."
+        },
+        {
+          "p": "¿Puedo escuchar el resumen?",
+          "r": "En Gemini Notebook, sí: es lo mismo que [convertir un PDF en pódcast](/guias/convertir-un-pdf-en-podcast/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de Gemini: preguntar por vídeos de YouTube",
+      "url": "https://support.google.com/gemini/answer/16622858?hl=en"
+    },
+    {
+      "nombre": "Ayuda de Gemini Notebook: qué archivos admite",
+      "url": "https://support.google.com/notebooklm/answer/16215270?hl=en"
+    },
+    {
+      "nombre": "Ayuda de YouTube: ver la transcripción de un vídeo",
+      "url": "https://support.google.com/youtube/answer/15930243?hl=en"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    }
+  ],
+  "tareas": [
+    "buscar-en-internet",
+    "leer-pdfs-y-documentos"
+  ],
+  "clases": [
+    "quien-tiene-que"
+  ],
+  "trucos": []
+}

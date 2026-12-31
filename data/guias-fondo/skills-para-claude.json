@@ -1,0 +1,154 @@
+{
+  "slug": "skills-para-claude",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Skills para Claude: qué son, cuáles merecen la pena y cómo crear la tuya",
+  "titulo_google": "Skills para Claude: lista de las útiles y cómo crear una",
+  "descripcion": "Qué es una skill, cómo se activa sin pagar, cuáles trae Claude, ideas para webs, apps, Excel o ahorrar uso, y cómo crear la tuya hablando con él.",
+  "respuesta": "Una skill es una hoja de instrucciones que Claude lee sola cuando le hace falta. Se la enseñas una vez y deja de preguntarte siempre lo mismo. Funcionan también sin pagar, Claude ya trae varias y puedes pedirle a él que te escriba la tuya.",
+  "bloques": [
+    {
+      "rotulo": "El reportaje",
+      "titulo": "El cocinero nuevo y la libreta",
+      "parrafos": [
+        "Imagina que en el bar entra un cocinero nuevo cada mañana. Es buenísimo, pero no sabe cómo haces tú las croquetas. O se lo explicas todos los días, o le dejas una libreta en la cocina. **La skill es la libreta.**",
+        "Por dentro no tiene misterio: es una carpeta con un archivo de texto. Arriba pone cómo se llama y cuándo usarla. Debajo, los pasos. Claude mira solo esa primera línea de todas las que tienes y abre la que toca. Por eso puedes tener muchas sin que se líe."
+      ]
+    },
+    {
+      "rotulo": "La carta",
+      "titulo": "Las que ya vienen puestas",
+      "tarjetas": [
+        {
+          "t": "Excel",
+          "d": "Crea y toca hojas de cálculo con sus fórmulas."
+        },
+        {
+          "t": "Word",
+          "d": "Documentos con sus títulos, sus tablas y su índice."
+        },
+        {
+          "t": "PowerPoint",
+          "d": "Presentaciones que luego puedes cambiar tú."
+        },
+        {
+          "t": "PDF",
+          "d": "Los crea, los une o saca lo que llevan dentro."
+        }
+      ]
+    },
+    {
+      "rotulo": "La lista",
+      "titulo": "Las de ejemplo que publica Anthropic",
+      "parrafos": [
+        "Anthropic, la compañía de Claude, tiene un cajón abierto con skills de ejemplo. Avisa de que son para aprender y que hay que probarlas. Estas son las que más juego dan:"
+      ],
+      "puntos": [
+        "**frontend-design:** para que las webs que te hace no parezcan todas la misma.",
+        "**web-artifacts-builder:** para herramientas más grandes dentro del chat, como una calculadora con varias pantallas.",
+        "**webapp-testing:** abre tu web y comprueba que los botones hacen algo.",
+        "**brand-guidelines** y **theme-factory:** colores y letras siempre iguales en todo lo que saques.",
+        "**doc-coauthoring:** para escribir un documento largo contigo, por partes.",
+        "**canvas-design:** carteles y diseños en imagen o PDF.",
+        "**skill-creator:** la más útil para empezar. Es la skill que te ayuda a crear skills."
+      ]
+    },
+    {
+      "rotulo": "Para hacértelas tú",
+      "titulo": "Ideas según lo que hagas",
+      "parrafos": [
+        "De esto no hay una oficial. Son para que se las pidas a Claude con tus normas:"
+      ],
+      "puntos": [
+        "**Webs:** tus colores, cómo quieres los botones, que se vea bien en el móvil y una lista de comprobación antes de darla por buena.",
+        "**Apps de Android:** cómo se llama tu app, con qué está hecha, cómo se genera el archivo y qué no debe tocar nunca.",
+        "**Gastar menos:** respuestas cortas, que no relea lo que ya ha leído y que te avise cuando toque abrir un chat nuevo.",
+        "**Tu forma de escribir:** cinco textos tuyos y las palabras que no usas.",
+        "**Facturas o presupuestos:** tu plantilla y las cuentas que hay que repasar.",
+        "**Reuniones:** de unas notas sucias a quién hace qué y para cuándo.",
+        "**Estudiar:** que te pregunte antes de darte la respuesta."
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Crea la tuya hablando con Claude",
+      "pasos": [
+        "Entra en [Claude](https://claude.ai) y abre Settings → Capabilities. Enciende la opción de ejecutar código y crear archivos. Sin eso, las skills no funcionan.",
+        "Piensa en algo que le expliques a menudo. Si no lo has explicado tres veces, todavía no necesitas una skill.",
+        "Pega el primer texto de los de abajo y contesta a sus preguntas.",
+        "Lee lo que ha escrito. Tiene que ser corto y tiene que decir cuándo se usa.",
+        "Guárdala desde el propio chat. Si la tienes en un archivo ZIP, súbela en «Plugins», con «Add».",
+        "Pruébala en un chat nuevo sin nombrarla. Si no salta sola, cambia la frase que dice cuándo usarla.",
+        "Corrígela cada vez que falle. Una skill buena es una skill con remiendos."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Quiero crear una skill para [lo que haces a menudo]. Hazme de una en una las preguntas que necesites. Luego escríbela corta: cuándo se usa, los pasos y qué no hay que hacer nunca. No inventes normas que yo no te haya dado.",
+        "Mira esta conversación entera. ¿Qué te he tenido que repetir? Conviértelo en una skill para que no pase otra vez.",
+        "Voy a instalar esta skill que no es mía: [pégala]. Dime en cristiano qué hace, si ejecuta código, si se conecta a algún sitio y si hay algo que no te guste."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Una skill puede ejecutar código.** No instales la de un desconocido sin leerla. Es como darle a alguien las llaves de la cocina.",
+        "**No guardes contraseñas dentro.** Es un archivo de texto y se lee.",
+        "**Pocas y buenas.** Una para cada cosa. La que lo hace todo no hace bien nada.",
+        "**Caducan.** Si cambias de colores o de programa, cambia también la libreta."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Hay skills en ChatGPT y en Gemini?",
+          "r": "Sí, las tres tienen algo así. Lo comparamos en [asistentes a medida](/escuela/asistentes-a-medida/)."
+        },
+        {
+          "p": "¿Qué diferencia hay con un proyecto?",
+          "r": "El proyecto guarda un tema con sus documentos. La skill es una forma de hacer algo y sirve en todos los chats. Mira [proyectos](/escuela/proyectos/)."
+        },
+        {
+          "p": "¿Hay que saber programar?",
+          "r": "No para las normales, que son texto. Solo si quieres que lleven programas dentro."
+        },
+        {
+          "p": "¿Gastan más?",
+          "r": "Algo sí: cuando Claude abre una, la lee. Por eso conviene que sean cortas."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de Claude: usar skills",
+      "url": "https://support.claude.com/en/articles/12512180"
+    },
+    {
+      "nombre": "Ayuda de Claude: crear tus skills",
+      "url": "https://support.claude.com/en/articles/12512198"
+    },
+    {
+      "nombre": "GitHub: skills de ejemplo de Anthropic",
+      "url": "https://github.com/anthropics/skills"
+    }
+  ],
+  "tareas": [
+    "trabajo-y-negocio",
+    "crear-web-o-app"
+  ],
+  "clases": [
+    "asistentes-a-medida",
+    "proyectos",
+    "instrucciones-y-memoria"
+  ],
+  "trucos": []
+}

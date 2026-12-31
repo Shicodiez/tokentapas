@@ -1,0 +1,131 @@
+{
+  "slug": "corregir-un-texto-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo corregir un texto con IA sin que suene raro",
+  "titulo_google": "Cómo corregir un texto con IA sin que suene raro",
+  "descripcion": "Pídele que corrija y te diga qué ha tocado, no que lo mejore. Con textos para copiar y la lista de palabras que delatan a una IA. Gratis.",
+  "respuesta": "No le pidas que «mejore» el texto: pídele que corrija las faltas, que no cambie tu forma de hablar y que te enseñe una lista con cada cambio. Así sigue siendo tuyo. Lo hace gratis cualquier chat de IA.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Pídele solo lo que necesitas",
+      "tarjetas": [
+        {
+          "t": "Solo faltas",
+          "d": "Tildes, comas y letras bailadas. No toca ni una palabra más."
+        },
+        {
+          "t": "Faltas y frases liosas",
+          "d": "Te marca las que hay que leer dos veces y te propone otra."
+        },
+        {
+          "t": "Más corto",
+          "d": "Le dices cuánto. Es donde más te ayuda, y donde más se come cosas."
+        },
+        {
+          "t": "«Mejóralo»",
+          "d": "No lo pidas. Te devuelve un texto pulido que podría haber escrito cualquiera."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Corregir sin perder tu voz",
+      "pasos": [
+        "Guarda una copia de tu texto antes de pegarlo en ningún sitio.",
+        "Pégalo con el primer texto de los de abajo.",
+        "Mira la lista de cambios uno por uno. Acepta los que entiendas.",
+        "Si te cambia una palabra que tú sí usas, vuelve a poner la tuya.",
+        "Con un texto largo, ve por trozos de dos o tres páginas. De una vez se despista.",
+        "Lee el resultado en voz alta. Si te suena a folleto, se ha pasado.",
+        "Guarda en una nota las faltas que se repiten. En un mes ya no las haces."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Corrige las faltas de este texto: tildes, comas, letras y concordancias. No cambies palabras, ni el orden, ni el tono. Devuélveme el texto y debajo una lista con cada cambio y por qué: [pega el texto].",
+        "Señala las frases que hay que leer dos veces para entenderlas. No las cambies en el texto: ponme cada una con otra forma de decirla, usando mis mismas palabras: [pega el texto].",
+        "Este texto lo he escrito yo: [pega uno tuyo]. Este otro lo ha tocado una IA: [pega el otro]. Dime qué palabras del segundo no usaría yo nunca.",
+        "Déjalo en la mitad sin perder ningún dato. Al final, dime qué has quitado."
+      ]
+    },
+    {
+      "rotulo": "El chivato",
+      "titulo": "Palabras que huelen a máquina",
+      "parrafos": [
+        "Si aparecen y tú no las has puesto, bórralas:"
+      ],
+      "puntos": [
+        "**Los adornos:** «imprescindible», «vibrante», «enriquecedor», «todo un abanico».",
+        "**Las muletillas:** «por otro lado» en cada párrafo, «en definitiva», «dicho esto».",
+        "**Las listas de tres en cada frase.** Una vez queda bien; en cada párrafo, canta.",
+        "**El final feliz.** Ese último párrafo que repite todo lo anterior y no dice nada."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Puede cambiar lo que querías decir.** Mira los «no», las fechas y las cantidades después de cada corrección.",
+        "**No pegues papeles de otros.** Contratos, historias médicas o trabajos sin publicar, fuera.",
+        "**En clase, pregunta las normas.** Corregir faltas suele valer; que te lo escriba, casi nunca.",
+        "**Los nombres propios los «corrige» mal.** Repasa apellidos y pueblos."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA corrige mejor?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para escribir?](/que-ia-uso/escritura-creativa/)."
+        },
+        {
+          "p": "¿No basta con el corrector del móvil?",
+          "r": "Para una falta suelta, sí. No ve una coma que cambia el sentido ni una frase que no hay quien entienda."
+        },
+        {
+          "p": "¿Puedo guardar mis normas para no repetirlas?",
+          "r": "Sí. Ponlas en las instrucciones: está en [instrucciones y memoria](/escuela/instrucciones-y-memoria/)."
+        },
+        {
+          "p": "¿Vale para otro idioma?",
+          "r": "Vale, y muy bien. Pídele además que te explique cada fallo y así aprendes."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nombre": "Ayuda de Claude: uso gratis de Claude",
+      "url": "https://support.claude.com/en/articles/8602283-about-free-claude-usage"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: ¿ChatGPT dice la verdad?",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+    }
+  ],
+  "tareas": [
+    "escritura-creativa",
+    "escribir-correos-cartas-cv"
+  ],
+  "clases": [
+    "instrucciones-y-memoria",
+    "el-prompt-perfecto"
+  ],
+  "trucos": []
+}

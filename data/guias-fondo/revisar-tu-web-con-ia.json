@@ -1,0 +1,132 @@
+{
+  "slug": "revisar-tu-web-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo revisar tu web con IA, gratis y paso a paso",
+  "titulo_google": "Cómo revisar tu web con IA gratis, paso a paso",
+  "descripcion": "Qué le pides a la IA para que encuentre los fallos de tu web, qué dos herramientas de Google son gratis y por qué no debes creerte todo lo que te diga.",
+  "respuesta": "Pásale a un chat de IA la dirección de tu página y una captura, y pídele que haga de cliente que entra por primera vez. Te dirá qué no se entiende. Para saber si carga rápido o si Google la encuentra, usa las dos herramientas gratis de Google: ahí la IA solo adivina.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Qué usar para cada cosa",
+      "tarjetas": [
+        {
+          "t": "Que se entienda: el chat que ya uses",
+          "d": "ChatGPT, Claude o Gemini. Con la dirección leen el texto; el diseño lo ven mejor si les subes una captura."
+        },
+        {
+          "t": "Que cargue rápido: PageSpeed Insights",
+          "d": "Es de Google, es gratis y no pide cuenta. Pone nota en móvil y en ordenador: de 90 para arriba, bien."
+        },
+        {
+          "t": "Que Google la encuentre: Search Console",
+          "d": "También de Google y también gratis. Te dice qué busca la gente que te encuentra y qué páginas dan problemas."
+        },
+        {
+          "t": "Que funcione: tú, con tu móvil",
+          "d": "Pulsa cada botón y manda tu propio formulario. Eso no te lo hace ninguna IA mejor que tu dedo."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "La revisión, en una hora",
+      "pasos": [
+        "Abre tu web en el móvil y haz una captura de la primera pantalla, sin bajar.",
+        "Sube la captura al chat con el primer texto de los de abajo. No le digas a qué te dedicas: si no lo adivina, ya tienes el primer fallo.",
+        "Pégale la dirección y pídele la lista de fallos del texto, con la frase exacta de cada uno.",
+        "Comprueba cada fallo en tu web antes de tocar nada. Alguno se lo habrá inventado.",
+        "Entra en [PageSpeed Insights](https://pagespeed.web.dev), pega la dirección y mira la nota del móvil.",
+        "Copia los avisos que no entiendas, pégaselos a la IA y que te los explique en cristiano.",
+        "Arregla primero lo que impide comprar, llamar o reservar. Los adornos, después.",
+        "Repite la prueba con alguien de tu familia que no conozca la web. Cállate y mira dónde se atasca."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Esta captura es lo primero que se ve al entrar en una web. Sin que yo te cuente nada, dime: a qué se dedican, para quién es y qué se supone que tengo que pulsar. Si algo no queda claro en cinco segundos, dímelo.",
+        "Lee esta página: [pega la dirección]. Busca frases que no se entiendan, faltas, datos que se contradigan y preguntas de un cliente que se queden sin respuesta. Para cada fallo, copia la frase exacta y propón otra. Si no puedes abrir la página, dilo y no te inventes nada.",
+        "Haz de cliente con prisa que entra desde el móvil y quiere [comprar, reservar, pedir cita]. Cuéntame paso a paso qué harías en esta web y dónde te irías. Estas son las capturas: [súbelas].",
+        "PageSpeed Insights me da este aviso: [pégalo]. Explícamelo como si no supiera nada de webs: qué es, si importa de verdad y qué le tengo que decir a quien me la lleva."
+      ]
+    },
+    {
+      "rotulo": "Cómo lo hacemos aquí",
+      "titulo": "Tres fallos que no eran fallos",
+      "parrafos": [
+        "En TokenTapas le hemos pasado la web entera a varias IAs para que nos sacaran los colores. Encontraron cosas buenas: textos repetidos, fechas que faltaban, algún título demasiado largo.",
+        "Pero en una de esas revisiones, tres de los fallos eran falsos: había mirado una copia vieja de la página. Si llegamos a hacerle caso, rompemos lo que estaba bien. Desde entonces, primero se mira y luego se toca."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No le des la contraseña de tu web.** Para revisarla le basta con lo que ve cualquiera.",
+        "**La IA no mide la velocidad.** Si te da una nota de carga sin haber usado una herramienta, se la ha inventado.",
+        "**Pídele la frase exacta.** Un fallo sin la frase copiada no hay forma de comprobarlo.",
+        "**No lo cambies todo de golpe.** Toca una cosa, míralo y sigue. Si algo se rompe, sabrás qué fue.",
+        "**Los textos legales, con un profesional.** La IA te los explica, pero no responde por ellos."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA revisa mejor una web?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para entender fotos y capturas?](/que-ia-uso/entender-fotos-y-capturas/)."
+        },
+        {
+          "p": "¿Puede la IA arreglarme la web?",
+          "r": "Te escribe los textos nuevos y, si sabes dónde pegarlo, el código. Haz antes una copia de seguridad."
+        },
+        {
+          "p": "¿Sirve para una tienda en Instagram?",
+          "r": "El mismo truco vale para tu perfil: captura y primera petición. Lo tienes en [analizar tu Instagram con IA](/guias/analizar-instagram-con-ia/)."
+        },
+        {
+          "p": "¿Cada cuánto la reviso?",
+          "r": "Una vez al mes, y siempre que cambies algo gordo."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Google: qué mide PageSpeed Insights",
+      "url": "https://developers.google.com/speed/docs/insights/v5/about"
+    },
+    {
+      "nombre": "Ayuda de Google: qué es Search Console",
+      "url": "https://support.google.com/webmasters/answer/9128668?hl=en"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: ¿ChatGPT dice la verdad?",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+    },
+    {
+      "nombre": "Ayuda de Claude: subir archivos",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+    }
+  ],
+  "tareas": [
+    "entender-fotos-y-capturas",
+    "crear-web-o-app"
+  ],
+  "clases": [
+    "el-prompt-perfecto",
+    "quien-tiene-que"
+  ],
+  "trucos": []
+}

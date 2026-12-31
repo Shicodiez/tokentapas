@@ -14,6 +14,7 @@ import Relacionado from '../../components/Relacionado.astro';
 import Movimientos from '../../components/Movimientos.astro';
 import { deTarea } from '../../lib/relacionados';
 import { consejos } from '../../data/consejos';
+import { practicas } from '../../lib/guias-fondo';
 import { ENCARGOS } from '../../lib/barra.mjs';
 import { tareas, resultadoDe, guiaDe, preguntaTarea, iaPorSlug, fecha, rankingDe, hablaDePago, fueraDeCarta, puntoSaber, ordenarFilas, type Tarea, type Fuente } from '../../lib/data';
 
@@ -41,6 +42,7 @@ const fuera = fueraDeCarta(t, r?.ranking ?? []);
 const idx = tareas.findIndex((x) => x.slug === t.slug);
 const otras = Array.from({ length: Math.min(6, tareas.length - 1) }, (_, i) => tareas[(idx + 1 + i) % tareas.length]);
 const consejo = consejos[t.slug];
+const guiasPractica = practicas.filter((x) => x.tareas?.includes(t.slug)); // «Cómo se hace»: guías prácticas de esta tarea
 const encargo = ENCARGOS.find((e) => e.tarea === t.slug);
 const origen = fuentes[0];
 const fechaDatos = r?.fecha_datos ?? origen?.fecha_datos ?? r?.fecha;
@@ -112,6 +114,26 @@ const datosGoogle = r && r.ranking.length ? [
       </div>
     )}
 
+    {(consejo?.pasos || guiasPractica.length > 0) && (
+      <div class="raciones">
+        {consejo?.pasos && (
+          <article class="racion ancha consejo-casa">
+            <span class="rotulo">Manos a la obra</span>
+            <h2>Hazlo hoy, paso a paso</h2>
+            <ol>{consejo.pasos.map((x) => <li>{x}</li>)}</ol>
+            {consejo.mas && <><h3>Más peticiones para copiar</h3>{consejo.mas.map((x) => <blockquote>{x}</blockquote>)}</>}
+          </article>
+        )}
+        {guiasPractica.length > 0 && (
+          <article class="racion ancha">
+            <span class="rotulo">Con más calma</span>
+            <h2>Guías para hacerlo</h2>
+            <ul>{guiasPractica.map((x) => <li><a href={`/guias/${x.slug}/`}>{x.titulo}</a></li>)}</ul>
+          </article>
+        )}
+      </div>
+    )}
+
 
     {g && guiaAlDia && (g.resumen || g.por_que?.length) && (
       <div class="raciones">
@@ -170,7 +192,8 @@ const datosGoogle = r && r.ranking.length ? [
   .consejo-entrada { font-size: 1.08em; }
   .pidelo { margin: 1em 0; }
   .pidelo-titulo { font-weight: 700; margin-bottom: .3em; }
-  .pidelo blockquote { margin: 0; padding: .8em 1em; border-left: 4px solid var(--ambar, #e0a040); background: rgba(255,255,255,.05); border-radius: 6px; font-style: italic; }
+  .pidelo blockquote, .consejo-casa > blockquote { margin: 0; padding: .8em 1em; border-left: 4px solid var(--ambar, #e0a040); background: rgba(255,255,255,.05); border-radius: 6px; font-style: italic; }
   .pidelo-barra { margin: .8em 0 0; }
   .consejo-ojo { margin-top: .8em; }
+  .consejo-casa > blockquote { margin: 0 0 .7em; }
 </style>

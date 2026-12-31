@@ -1,0 +1,126 @@
+{
+  "slug": "quitar-el-fondo-de-una-foto",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo quitar el fondo de una foto con IA, gratis",
+  "titulo_google": "Cómo quitar el fondo de una foto con IA gratis",
+  "descripcion": "Cuatro formas de dejar una foto sin fondo sin pagar: Gemini, ChatGPT, Adobe Firefly y el truco del iPhone. Y cómo guardarla para que siga sin fondo.",
+  "respuesta": "Con un iPhone, mantén el dedo sobre la persona y cópiala: sale recortada. Con cualquier otro aparato, súbela a Adobe Firefly o pídeselo a Gemini o a ChatGPT. Todo se puede hacer gratis. Guárdala en PNG: en JPG el fondo vuelve, y vuelve blanco.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Cuál te conviene",
+      "tarjetas": [
+        {
+          "t": "Si tienes un iPhone: la app Fotos",
+          "d": "Desde el iPhone XS. Mantienes el dedo encima y copias. No cambia nada de la foto, solo recorta."
+        },
+        {
+          "t": "Para una tienda: Adobe Firefly",
+          "d": "Recorta limpio, también el pelo. Pide una cuenta gratis y ser mayor de 18."
+        },
+        {
+          "t": "Para cambiar además el fondo: Gemini",
+          "d": "Le pides el objeto con el fondo transparente, o uno nuevo. Ojo, que vuelve a dibujar la imagen."
+        },
+        {
+          "t": "Si ya estás en ChatGPT: ahí mismo",
+          "d": "También puede dejar el fondo transparente. Tiene un límite de imágenes."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Paso a paso, con cualquier foto",
+      "pasos": [
+        "Elige una foto en la que se distinga bien lo que quieres recortar. Negro sobre negro no lo salva nadie.",
+        "En el iPhone: abre la foto, mantén el dedo sobre la persona o la cosa y pulsa «Copiar».",
+        "En el ordenador: entra en [Adobe Firefly](https://firefly.adobe.com), sube la foto y elige quitar el fondo.",
+        "Con Gemini o ChatGPT: súbela y pega el primer texto de los de abajo.",
+        "Amplía la imagen y mira los bordes: pelo, dedos y asas.",
+        "Descárgala en PNG.",
+        "Ponla sobre un color fuerte para ver si ha quedado algún resto."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Quita el fondo de esta foto y déjalo transparente. No cambies nada de la persona o el objeto: ni la forma, ni los colores, ni la luz. Dámela en PNG.",
+        "Pon esto sobre un fondo blanco liso con una sombra suave debajo. El producto tiene que quedar idéntico, con sus letras y sus marcas.",
+        "Recorta solo [lo que quieres] y quita lo demás, también [lo que estorba]. Cuida los bordes del pelo."
+      ]
+    },
+    {
+      "rotulo": "Según para qué",
+      "titulo": "Lo que va bien en cada caso",
+      "puntos": [
+        "**Para vender algo de segunda mano:** fondo blanco y una sombra. Enseña también los arañazos, en otra foto.",
+        "**Para el currículum:** un color claro y liso. Nada de oficinas inventadas.",
+        "**Para un cartel:** PNG sin fondo y lo colocas donde quieras.",
+        "**Para una pegatina de WhatsApp:** recórtala en el móvil y compártela directamente."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**Gemini y ChatGPT pueden cambiar detalles.** Compara la etiqueta y los dibujos del producto con los de verdad.",
+        "**El JPG no guarda la transparencia.** Si te aparece un fondo blanco o negro, es eso.",
+        "**Un documento oficial tiene sus normas.** Para una foto de carné, mira qué piden antes de tocarla.",
+        "**Fotos de menores, mejor en tu móvil** y sin subirlas a ninguna web."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Cuál recorta mejor el pelo?",
+          "r": "Para eso, un recortador de los de siempre, como el de Adobe. Las que redibujan la foto se inventan mechones."
+        },
+        {
+          "p": "¿Puedo hacerlo con muchas fotos a la vez?",
+          "r": "De una en una es gratis. Para cientos hay programas aparte."
+        },
+        {
+          "p": "¿Y en Android?",
+          "r": "Usa Adobe Firefly o Gemini desde el navegador. Algunas marcas traen su propio recortador en la galería."
+        },
+        {
+          "p": "¿Puedo poner otro fondo luego?",
+          "r": "Sí. Lo tienes en [modificar imágenes con Gemini](/guias/modificar-imagenes-con-gemini/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de Apple: recortar lo que sale en una foto",
+      "url": "https://support.apple.com/en-us/102460"
+    },
+    {
+      "nombre": "Adobe Firefly: quitar el fondo",
+      "url": "https://www.adobe.com/products/firefly/features/remove-background.html"
+    },
+    {
+      "nombre": "Ayuda de Gemini: crear y editar imágenes",
+      "url": "https://support.google.com/gemini/answer/14286560?hl=en"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: imágenes en ChatGPT",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    }
+  ],
+  "tareas": [
+    "retocar-fotos",
+    "crear-imagenes"
+  ],
+  "clases": [
+    "imagenes-voz-y-video"
+  ],
+  "trucos": []
+}

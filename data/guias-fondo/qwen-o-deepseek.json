@@ -1,0 +1,156 @@
+{
+  "slug": "qwen-o-deepseek",
+  "ia": null,
+  "comparar": [
+    "qwen",
+    "deepseek"
+  ],
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Qwen o DeepSeek: ¿cuál es mejor?",
+  "titulo_google": "Qwen o DeepSeek: cuál es mejor para cada cosa",
+  "descripcion": "Qwen y DeepSeek, cara a cara: cuál hace imágenes, cuál entiende audio y vídeo, qué hacen con tus chats y cuál descargar en tu ordenador.",
+  "respuesta": "Qwen hace más cosas: crea imágenes, entiende audio y vídeo y suele ir por delante en los votos. DeepSeek es un chat sencillo para preguntar, escribir y programar, y te deja apagar el entrenamiento con tus datos, que Qwen no explica. Las dos publican modelos para descargar.",
+  "bloques": [
+    {
+      "especial": "cara-a-cara",
+      "rotulo": "El marcador",
+      "titulo": "Qwen y DeepSeek, tarea por tarea",
+      "parrafos": [
+        "Los puestos salen de votos públicos y se ponen al día solos cada mañana. Una raya quiere decir que esa IA no aparece en esa lista, no que lo haga mal."
+      ]
+    },
+    {
+      "rotulo": "Lo que no sale en la tabla",
+      "titulo": "En qué se diferencian de verdad",
+      "tarjetas": [
+        {
+          "t": "Imágenes: Qwen",
+          "d": "Describes la escena y la crea. DeepSeek no hace imágenes."
+        },
+        {
+          "t": "Audio y vídeo: Qwen",
+          "d": "Le subes una grabación o un clip y te cuenta qué hay. DeepSeek se queda en textos, documentos y fotos."
+        },
+        {
+          "t": "Apagar el entrenamiento: DeepSeek",
+          "d": "Tiene un ajuste para que no aprendan de tus chats. La política de Qwen no explica ninguno."
+        },
+        {
+          "t": "Un programa que trabaja solo: DeepSeek",
+          "d": "Se llama Harness, va en Mac, Windows y Linux y toca archivos de tu ordenador. Con cuidado."
+        }
+      ]
+    },
+    {
+      "rotulo": "En esto, tablas",
+      "titulo": "Lo que hacen las dos",
+      "oliva": true,
+      "puntos": [
+        "**Preguntar y buscar en internet.**",
+        "**Pensar despacio:** las dos tienen un modo para problemas con varios pasos.",
+        "**Leer documentos** que les subas.",
+        "**Escribir y programar.**",
+        "**Modelos abiertos:** puedes descargar los dos con programas como Ollama y usarlos sin internet."
+      ]
+    },
+    {
+      "rotulo": "Según quién seas",
+      "titulo": "Con cuál me quedo",
+      "puntos": [
+        "**Quieres probar imágenes:** Qwen.",
+        "**Hablas o lees en varios idiomas:** Qwen. Sus modelos abiertos Qwen3 trabajan con 119 idiomas y dialectos.",
+        "**Programas o haces mates:** las dos con el mismo ejercicio, y decides.",
+        "**Te preocupan tus datos:** DeepSeek con el ajuste apagado, o cualquiera de las dos en tu propio ordenador.",
+        "**Es tu primera IA:** ninguna de estas dos. Tienen poca ayuda para empezar; mira [La carta](/ias/)."
+      ]
+    },
+    {
+      "rotulo": "La prueba del algodón",
+      "titulo": "Cómo compararlas con algo tuyo",
+      "pasos": [
+        "Busca un ejercicio con trampa o un texto difícil.",
+        "Abre [Qwen](https://chat.qwen.ai) y [DeepSeek](https://chat.deepseek.com).",
+        "Pega la misma petición en las dos, sin cambiar una coma.",
+        "Mira cómo han llegado al resultado, no solo el resultado. Ahí se ve quién ha entendido."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Peticiones para enfrentarlas",
+      "prompts": [
+        "Resuelve esto y enséñame cada paso: [ejercicio]. Al final, comprueba el resultado de otra manera.",
+        "Traduce este texto y dime qué frase te ha dado más trabajo y por qué: [pégalo].",
+        "Tengo un ordenador con [memoria y tarjeta gráfica]. ¿Qué modelo abierto puedo usar en él y para qué me va a servir de verdad?"
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No les cuentes nada privado.** Las dos pueden usar lo que escribes para entrenar, después de quitar lo que te identifica.",
+        "**Sus menús pueden salir en otro idioma** o cambiar de sitio. La ayuda oficial es corta.",
+        "**El modelo pequeño de tu ordenador no es el de la web.** No esperes las mismas respuestas.",
+        "Las dos se inventan datos. Comprueba nombres, fechas y cuentas."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Son de la misma compañía?",
+          "r": "No. Qwen es de Alibaba y DeepSeek es de la compañía que lleva su nombre."
+        },
+        {
+          "p": "¿Me tengo que fiar del marcador?",
+          "r": "Sirve para orientarte. Son votos de gente que compara respuestas sin saber de quién son, no una prueba con lo tuyo."
+        },
+        {
+          "p": "¿Cuál va mejor en un portátil?",
+          "r": "Las dos tienen modelos pequeños. Empieza por uno pequeño de Qwen, que los hay de muchos tamaños."
+        },
+        {
+          "p": "¿Dónde leo más?",
+          "r": "En [qué es Qwen](/guias/que-es-qwen/) y [qué es DeepSeek](/guias/que-es-deepseek/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "LMArena: rankings públicos por votos (CC BY 4.0), adaptados por TokenTapas",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    },
+    {
+      "nombre": "Qwen Studio en Google Play",
+      "url": "https://play.google.com/store/apps/details?id=ai.qwenlm.chat.android"
+    },
+    {
+      "nombre": "Qwen: política de privacidad",
+      "url": "https://qwen.ai/privacypolicy"
+    },
+    {
+      "nombre": "Qwen: idiomas de sus modelos abiertos",
+      "url": "https://qwen.ai/blog?id=qwen3"
+    },
+    {
+      "nombre": "DeepSeek: app y programa oficiales",
+      "url": "https://www.deepseek.com/en/download/"
+    },
+    {
+      "nombre": "DeepSeek: política de privacidad",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+    }
+  ],
+  "tareas": [
+    "buscar-en-internet",
+    "programar"
+  ],
+  "clases": [
+    "quien-tiene-que",
+    "en-tu-ordenador"
+  ],
+  "trucos": []
+}

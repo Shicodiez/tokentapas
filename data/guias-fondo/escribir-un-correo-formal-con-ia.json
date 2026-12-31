@@ -1,0 +1,131 @@
+{
+  "slug": "escribir-un-correo-formal-con-ia",
+  "ia": null,
+  "practica": true,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-31",
+  "titulo": "Cómo escribir un correo formal con IA sin sonar a robot",
+  "titulo_google": "Cómo escribir un correo formal con IA, con ejemplos",
+  "descripcion": "Cuéntale a la IA a quién escribes, qué quieres y qué ha pasado, y te deja el correo listo. Con textos para copiar y los fallos que lo delatan.",
+  "respuesta": "Dile tres cosas: a quién le escribes, qué quieres conseguir y qué ha pasado hasta ahora. Pídelo corto y con el asunto. Luego quítale los adornos, pon tú los datos y léelo en voz alta. Cualquier chat de IA lo hace gratis.",
+  "bloques": [
+    {
+      "rotulo": "La carta",
+      "titulo": "Lo que tiene que saber antes de escribir",
+      "tarjetas": [
+        {
+          "t": "A quién",
+          "d": "No es lo mismo tu casero que una universidad. Dile también si os conocéis."
+        },
+        {
+          "t": "Qué quieres",
+          "d": "Una cosa, y clara: una cita, una respuesta, que te devuelvan algo."
+        },
+        {
+          "t": "Qué ha pasado",
+          "d": "Fechas, números de pedido y lo que ya has intentado. Sin eso, rellena con humo."
+        },
+        {
+          "t": "Cuánto y cómo",
+          "d": "«Diez líneas como mucho, educado, sin peloteo». Si no se lo dices, te escribe una novela."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "El correo, en cinco minutos",
+      "pasos": [
+        "Abre el chat que ya uses y pega el primer texto de los de abajo, relleno con lo tuyo.",
+        "Lee lo que te da y busca datos que no le hayas dicho. Los que se haya inventado, fuera.",
+        "Pide el cambio que haga falta: más corto, más firme, menos ceremonioso.",
+        "Quita las frases que no dirías nunca. «Espero que este mensaje le encuentre bien» es la primera.",
+        "Pon tú el nombre, los números y los adjuntos.",
+        "Léelo en voz alta. Donde te trabes, cámbialo.",
+        "Mándatelo a ti primero si es importante. En el móvil se ven fallos que en el ordenador no."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Los textos que le pegas a la IA",
+      "prompts": [
+        "Escribe un correo formal. Para: [a quién]. Quiero conseguir: [qué]. Lo que ha pasado: [cuéntalo con fechas]. Máximo diez líneas, educado y directo, con una sola petición y el asunto. No inventes ningún dato: si falta algo, pregúntamelo antes.",
+        "Este correo lo he escrito enfadado: [pégalo]. Quita el enfado y deja los hechos y lo que pido. Que suene firme, no ofendido.",
+        "Me han contestado esto: [pégalo]. Dime en dos frases qué me están diciendo de verdad y escríbeme una respuesta corta que [lo que quieres].",
+        "Corrige este correo sin cambiar mi forma de hablar: [pégalo]. Solo faltas y frases que no se entiendan. Dime qué has tocado."
+      ]
+    },
+    {
+      "rotulo": "El tono",
+      "titulo": "Cómo pedirlo sin decir «formal»",
+      "parrafos": [
+        "«Formal» le hace sacar el traje de su abuelo. Le ayudas más si le dices a qué se tiene que parecer."
+      ],
+      "puntos": [
+        "**Para una empresa:** «como un cliente educado que tiene razón».",
+        "**Para un profesor:** «respetuoso, corto y con la duda en la primera línea».",
+        "**Para recordar un pago:** «amable, pero que quede claro que lo espero esta semana».",
+        "**Para pedir trabajo:** «cercano, con una cosa concreta que sé hacer»."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "**No pegues datos de otras personas.** Ni correos enteros con nombres, ni documentos, ni teléfonos.",
+        "**Revisa las fechas y las cantidades.** Un correo bien escrito con el dato mal es peor que uno feo.",
+        "**No amenaces con leyes que no has comprobado.** Si la IA te cita una norma, búscala en una web oficial.",
+        "**Si es para un juicio o un despido,** habla antes con un profesional."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Qué IA escribe mejor los correos?",
+          "r": "La clasificación cambia a menudo. Mira la del día en [¿Qué IA uso para escribir correos, cartas o el CV?](/que-ia-uso/escribir-correos-cartas-cv/)."
+        },
+        {
+          "p": "¿Se nota que lo ha hecho una IA?",
+          "r": "Si lo dejas tal cual, sí. Con dos frases tuyas y un detalle que solo sepas tú, ya no."
+        },
+        {
+          "p": "¿Puede mandarlo por mí?",
+          "r": "Algunas pueden, si les das permiso para entrar en tu correo. Para empezar, copia, pega y dale tú."
+        },
+        {
+          "p": "¿Y si es una queja?",
+          "r": "Tienes una guía aparte: [carta de reclamación con IA](/guias/carta-de-reclamacion-con-ia/)."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: preguntas sobre el uso gratis de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nombre": "Ayuda de Claude: uso gratis de Claude",
+      "url": "https://support.claude.com/en/articles/8602283-about-free-claude-usage"
+    },
+    {
+      "nombre": "Ayuda de Gemini: límites y funciones",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en"
+    },
+    {
+      "nombre": "Ayuda de OpenAI: ¿ChatGPT dice la verdad?",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+    }
+  ],
+  "tareas": [
+    "escribir-correos-cartas-cv",
+    "papeles-y-tramites"
+  ],
+  "clases": [
+    "el-prompt-perfecto",
+    "instrucciones-y-memoria"
+  ],
+  "trucos": []
+}
