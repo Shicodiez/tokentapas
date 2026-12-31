@@ -1,0 +1,98 @@
+{
+  "slug": "analizar-documentos-con-ia",
+  "tema": "¿Cómo analizar documentos con IA?",
+  "fecha": "2026-12-31",
+  "comprobado": "2026-12-04",
+  "palabras": 752,
+  "parecido": {
+    "nombre": "guía que-es-deepseek",
+    "ratio": 0.0267022696929239
+  },
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: subir archivos",
+      "url": "https://help.openai.com/en/articles/8400625"
+    },
+    {
+      "nombre": "Ayuda de Claude: subir archivos",
+      "url": "https://support.claude.com/en/articles/9002504"
+    },
+    {
+      "nombre": "Ayuda de Gemini: adjuntar y analizar archivos",
+      "url": "https://support.google.com/gemini/answer/14903178"
+    },
+    {
+      "nombre": "Grok: preguntas frecuentes",
+      "url": "https://docs.grok.com/grok/faq"
+    },
+    {
+      "nombre": "Documentación de Mistral: subir archivos",
+      "url": "https://docs.mistral.ai/vibe/work/web/files-and-canvas"
+    }
+  ],
+  "respaldo": [
+    {
+      "afirmacion": "ChatGPT acepta documentos, hojas de cálculo, presentaciones e imágenes, con hasta 512 MB por archivo y 20 MB por imagen.",
+      "cita": "documentos, hojas de cálculo, presentaciones e imágenes, en la web y en el móvil. Hasta 512 MB por archivo y 20 MB por imagen."
+    },
+    {
+      "afirmacion": "Claude admite PDF, Word, CSV, TXT, EPUB y más, con hasta 20 archivos por chat y 500 MB cada uno.",
+      "cita": "PDF, Word, CSV, TXT, EPUB y más, e imágenes JPEG, PNG, GIF y WebP. Hasta 20 archivos por chat y 500 MB cada uno."
+    },
+    {
+      "afirmacion": "En un PDF de hasta 100 páginas Claude mira también las imágenes y gráficos; de 101 a 1000 páginas, solo el texto.",
+      "cita": "En un PDF de hasta 100 páginas mira también las imágenes y gráficos; de 101 a 1000 páginas, solo el texto."
+    },
+    {
+      "afirmacion": "En documentos que no son PDF, como un Word, Claude solo lee el texto y no ve las fotos que lleven dentro.",
+      "cita": "En los documentos que no son PDF (un Word, por ejemplo) solo lee el texto: las fotos que lleven dentro no las ve."
+    },
+    {
+      "afirmacion": "Para subir un Excel a Claude hay que activar antes la creación de archivos.",
+      "cita": "Para subir un Excel tienes que activar antes la creación de archivos."
+    },
+    {
+      "afirmacion": "Gemini acepta documentos, hojas de cálculo, fotos, vídeos y más, con hasta 10 archivos por prompt y 100 MB por archivo.",
+      "cita": "Up to 10 files (subject to availability) can be attached in the same prompt. When uploading a folder, each file inside will count towards this limit."
+    },
+    {
+      "afirmacion": "En Gemini los vídeos pueden llegar a 2 GB y 5 minutos.",
+      "cita": "Each video can be up to 2 GB. All other supported file types can be up to 100 MB. Total video length can be up to 5 minutes."
+    },
+    {
+      "afirmacion": "Gemini puede borrar imágenes y vídeos si cree que incumplen sus normas, y los chats con archivos ocupan espacio de tu actividad.",
+      "cita": "Puede borrar imágenes y vídeos si cree que incumplen sus normas. Y los chats con archivos ocupan espacio de tu actividad de Gemini: si se llena, toca borrar actividad."
+    },
+    {
+      "afirmacion": "Grok admite documentos, hojas, código, imágenes, audio y vídeo, con hasta 150 MB por archivo y unos 100 archivos a la vez en la web.",
+      "cita": "documentos, hojas, código, imágenes, audio y vídeo. Hasta 150 MB por archivo; en la web, unos 100 a la vez; en Android, 20."
+    },
+    {
+      "afirmacion": "Mistral Vibe acepta imágenes y documentos, y sus menús se están moviendo: si no encuentras algo, búscalo en «Work».",
+      "cita": "Le Chat se ha convertido en Vibe y los menús se están moviendo: si no encuentras algo, búscalo en «Work»."
+    },
+    {
+      "afirmacion": "Con muchos documentos la IA busca los trozos que cree importantes; si algo es clave, hay que decirle la página.",
+      "cita": "No lo lee todo siempre. Con muchos documentos, la IA busca los trozos que cree importantes. Si algo es clave, díselo: «mira la página 3 del contrato»."
+    },
+    {
+      "afirmacion": "La IA puede equivocarse aunque tenga tus documentos: comprueba los datos importantes.",
+      "cita": "Puede equivocarse igual. Que tenga tus documentos no la hace infalible: comprueba los datos importantes."
+    },
+    {
+      "afirmacion": "Conviene poner nombres claros a los archivos para poder referirse a ellos.",
+      "cita": "Pon nombres claros a los archivos («Presupuesto fontanero enero.pdf» mejor que «doc1.pdf»): así puedes decirle «mira el del fontanero»."
+    },
+    {
+      "afirmacion": "Antes de subir un documento hay que tachar DNI, cuentas del banco y datos de otras personas.",
+      "cita": "Revisa lo que subes. Tacha DNI, cuentas del banco y datos de otras personas antes de subir un documento."
+    }
+  ],
+  "segunda_opinion": {
+    "ok": true,
+    "disponible": true,
+    "rechaza": false,
+    "motivo": "La guía se sostiene en el DOSSIER: formatos, tamaños y límites de ChatGPT, Claude, Gemini, Grok y Mistral coinciden con las fichas y la ayuda oficial, los avisos (PDF de más de 100 páginas, Excel en Claude, borrado de archivos en Gemini, datos personales) están respaldados y las dudas rápidas no inventan nada. No hay contradicciones ni consejos peligrosos.",
+    "problemas": []
+  }
+}

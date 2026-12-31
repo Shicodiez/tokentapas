@@ -1,0 +1,125 @@
+{
+  "slug": "analizar-documentos-con-ia",
+  "ia": null,
+  "publicado": "2026-12-31",
+  "comprobado": "2026-12-04",
+  "titulo": "Analizar documentos con IA: qué archivos acepta cada una y cómo pedirlo",
+  "titulo_google": "Analizar documentos con IA: límites y archivos por IA",
+  "descripcion": "Guía para leer PDF y documentos con IA: qué archivos acepta cada asistente, cuántos y de qué tamaño, y cómo pedir un análisis útil sin sustos.",
+  "respuesta": "Puedes analizar documentos con IA subiendo el archivo al chat y pidiendo un resumen, una búsqueda o una comparación. Cada IA acepta unos formatos y unos límites distintos: ChatGPT admite hasta 512 MB por archivo, Claude hasta 20 archivos por chat y 500 MB cada uno, Gemini hasta 10 archivos por prompt y 100 MB por archivo, Grok hasta 150 MB por archivo y Mistral Vibe acepta imágenes y documentos. Los límites exactos y los cambios de cada cuenta están en la ficha de cada IA.",
+  "bloques": [
+    {
+      "rotulo": "Antes de subir nada",
+      "titulo": "Qué archivos y qué límites tiene cada IA",
+      "parrafos": [
+        "No todas las IA leen igual. ChatGPT acepta documentos, hojas de cálculo, presentaciones e imágenes, con hasta 512 MB por archivo y 20 MB por imagen. Claude admite PDF, Word, CSV, TXT, EPUB y más, con hasta 20 archivos por chat y 500 MB cada uno; en PDF de hasta 100 páginas mira también imágenes y gráficos, y de 101 a 1000 páginas solo el texto.",
+        "Gemini acepta documentos, hojas de cálculo, fotos, vídeos y más, con hasta 10 archivos por prompt y 100 MB por archivo; los vídeos pueden llegar a 2 GB y 5 minutos. Grok admite documentos, hojas, código, imágenes, audio y vídeo, con hasta 150 MB por archivo y unos 100 archivos a la vez en la web. Mistral Vibe acepta imágenes y documentos, y sus menús se están moviendo: si no encuentras algo, búscalo en «Work»."
+      ]
+    },
+    {
+      "rotulo": "Para qué sirve",
+      "titulo": "Qué puedes hacer con un documento subido",
+      "tarjetas": [
+        {
+          "t": "Resumir",
+          "d": "Pide un resumen en tres frases o por apartados para no leerte todo."
+        },
+        {
+          "t": "Buscar datos",
+          "d": "Pregunta por una cifra o una cláusula concreta y que te diga dónde está."
+        },
+        {
+          "t": "Comparar",
+          "d": "Sube dos presupuestos o dos contratos y pide diferencias claras."
+        },
+        {
+          "t": "Explicar",
+          "d": "Pide que te cuente el documento como si tuvieras prisa y poca paciencia."
+        }
+      ]
+    },
+    {
+      "rotulo": "Manos a la obra",
+      "titulo": "Cómo empezar, paso a paso",
+      "pasos": [
+        "Elige la IA según el archivo: si es un PDF largo, mira los límites de Claude; si es un vídeo, Gemini; si es una hoja de cálculo, ChatGPT o Grok.",
+        "Sube el archivo con un nombre claro, por ejemplo «Presupuesto fontanero enero.pdf», para poder decirle «mira el del fontanero».",
+        "Pide algo concreto: «resume la página 3» o «dime qué cláusula habla de plazos». Si el documento es largo, señala la página que te importa.",
+        "Revisa la respuesta y comprueba los datos importantes. La IA puede equivocarse aunque tenga el documento delante."
+      ]
+    },
+    {
+      "rotulo": "Para copiar",
+      "titulo": "Tres cosas para pedirle hoy mismo",
+      "prompts": [
+        "Te subo un contrato. Dime en cinco puntos qué obligaciones tengo y en qué página está cada una.",
+        "Compara estos dos presupuestos y hazme una tabla con lo que cambia en plazo y en lo que incluye cada uno.",
+        "Lee este PDF y explícame en lenguaje sencillo qué tengo que firmar y qué puedo negociar."
+      ]
+    },
+    {
+      "rotulo": "Que no te pille",
+      "titulo": "Ojo con esto",
+      "oliva": true,
+      "puntos": [
+        "No lo lee todo siempre: con muchos documentos busca los trozos que cree importantes. Si algo es clave, dile la página exacta.",
+        "En documentos que no son PDF, como un Word, Claude solo lee el texto y no ve las fotos que lleven dentro.",
+        "Para subir un Excel a Claude tienes que activar antes la creación de archivos.",
+        "Gemini puede borrar imágenes y vídeos si cree que incumplen sus normas. Los chats con archivos ocupan espacio de tu actividad: si se llena, toca borrar actividad.",
+        "Antes de subir un documento, tacha DNI, cuentas del banco y datos de otras personas."
+      ]
+    },
+    {
+      "rotulo": "Lo que más se pregunta",
+      "titulo": "Dudas rápidas",
+      "preguntas": [
+        {
+          "p": "¿Puedo subir un PDF de más de 100 páginas a Claude?",
+          "r": "Sí, hasta 1000 páginas, pero a partir de 101 solo lee el texto y deja de mirar imágenes y gráficos. Si el PDF es más corto, los ve."
+        },
+        {
+          "p": "¿Cuántos archivos puedo mandar a Gemini a la vez?",
+          "r": "Hasta 10 archivos por prompt, según disponibilidad. Si subes una carpeta, cada archivo dentro cuenta para ese límite."
+        },
+        {
+          "p": "¿Grok acepta audio y vídeo?",
+          "r": "Sí, además de documentos, hojas, código e imágenes. El límite es de hasta 150 MB por archivo y unos 100 archivos a la vez en la web."
+        },
+        {
+          "p": "¿Mistral Vibe sirve para leer documentos?",
+          "r": "Sí, acepta imágenes y documentos. Sus menús se están moviendo, así que si no encuentras la opción, búscala en «Work»."
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Ayuda de OpenAI: subir archivos",
+      "url": "https://help.openai.com/en/articles/8400625"
+    },
+    {
+      "nombre": "Ayuda de Claude: subir archivos",
+      "url": "https://support.claude.com/en/articles/9002504"
+    },
+    {
+      "nombre": "Ayuda de Gemini: adjuntar y analizar archivos",
+      "url": "https://support.google.com/gemini/answer/14903178"
+    },
+    {
+      "nombre": "Grok: preguntas frecuentes",
+      "url": "https://docs.grok.com/grok/faq"
+    },
+    {
+      "nombre": "Documentación de Mistral: subir archivos",
+      "url": "https://docs.mistral.ai/vibe/work/web/files-and-canvas"
+    }
+  ],
+  "tareas": [
+    "leer-pdfs-y-documentos",
+    "papeles-y-tramites"
+  ],
+  "clases": [
+    "proyectos"
+  ],
+  "trucos": []
+}
