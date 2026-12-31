@@ -21,14 +21,33 @@ const puerta = (aviso = '', estado = 200) => new Response(`<!DOCTYPE html><html 
 <body><form method="post" action="/"><h1>La cocina</h1><p>Solo personal autorizado.</p><label for="c">Contraseña</label><input id="c" name="clave" type="password" autocomplete="current-password" required autofocus><button>Entrar</button>${aviso ? `<p class="mal" role="alert">${aviso}</p>` : ''}</form></body></html>`,
   { status: estado, headers: { ...CAB, 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" } });
 
+// Intentos fallidos (31 dic 2026): 5 por conexión o 60 entre todas y se cierra 15 minutos, también para la contraseña buena.
+// Se apuntan en la caché de Cloudflare (una por centro de datos) y en la memoria. Quien ya está dentro no se entera.
+const ESPERA = 900, TOPE = 5, TOPE_TODOS = 60, memoria = new Map();
+const quien = (req) => { const ip = req.headers.get('CF-Connecting-IP') ?? 'nadie'; return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; };
+const hoja = (n) => `https://cocina-tokentapas.pages.dev/__intentos/${encodeURIComponent(n)}`;
+async function fallos(n) {
+  const ahora = Date.now() / 1000, m = memoria.get(n);
+  let c = null; try { c = await (await caches.default.match(hoja(n)))?.json(); } catch { /* sin caché vale la memoria */ }
+  return Math.max(...[m, c].map((x) => (x && x.hasta > ahora ? x.n : 0)));
+}
+async function apuntar(n) {
+  const x = { n: (await fallos(n)) + 1, hasta: Date.now() / 1000 + ESPERA };
+  if (memoria.size > 500) memoria.clear();
+  memoria.set(n, x);
+  try { await caches.default.put(hoja(n), new Response(JSON.stringify(x), { headers: { 'Cache-Control': `max-age=${ESPERA}` } })); } catch { /* sin caché vale la memoria */ }
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url); const clave = String(env.CLAVE ?? '');
     if (u.pathname !== '/') return new Response('No hay nada aquí.', { status: 404, headers: { ...CAB, 'Content-Type': 'text/plain; charset=utf-8' } });
     if (clave.length < 12) return puerta('La cocina está cerrada: falta poner una contraseña de 12 letras o más en Cloudflare.', 503);
     if (req.method === 'POST') {
+      const yo = quien(req);
+      if ((await fallos(yo)) >= TOPE || (await fallos('todos')) >= TOPE_TODOS) return puerta('Demasiados intentos. Espera 15 minutos y vuelve a probar.', 429);
       const dicha = String((await req.formData().catch(() => new FormData())).get('clave') ?? '').slice(0, 200);
-      if (!igual(await firma('cocina', dicha), await firma('cocina', clave))) { await new Promise((r) => setTimeout(r, 1500)); return puerta('Esa no es. Prueba otra vez.', 401); }
+      if (!igual(await firma('cocina', dicha), await firma('cocina', clave))) { await apuntar(yo); await apuntar('todos'); await new Promise((r) => setTimeout(r, 1500)); return puerta('Esa no es. Prueba otra vez.', 401); }
       const hasta = Math.floor(Date.now() / 1000) + DIAS * 86400;
       return new Response(null, { status: 303, headers: { ...CAB, Location: '/', 'Set-Cookie': `${GALLETA}=${hasta}.${await firma(clave, `sesion|${hasta}`)}; Path=/; Max-Age=${DIAS * 86400}; HttpOnly; Secure; SameSite=Lax` } });
     }

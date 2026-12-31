@@ -141,6 +141,14 @@ export function revisar(raiz, { hoy } = {}) {
     if (!ficha.html.includes(`href="${g.ruta}"`) || !g.html.includes(`href="${ruta}"`)) mal(ruta, `la ficha y su guía (${g.ruta}) tienen que enlazarse`);
   }
 
+  // La web solo carga programas, estilos e imágenes de sitios permitidos en public/_headers (31 dic 2026)
+  const cab = path.join(raiz, '_headers');
+  const csp = fs.existsSync(cab) ? fs.readFileSync(cab, 'utf8').match(/Content-Security-Policy: (.+)/)?.[1] ?? '' : '';
+  for (const d of ['default-src', 'script-src', 'object-src', 'frame-ancestors']) if (!csp.includes(`${d} '`)) mal('/_headers', `falta «${d}» en Content-Security-Policy`);
+  const fuera = new Map();
+  for (const p of paginas) for (const [, dir] of p.html.matchAll(/<(?:script|img|iframe|source|video|audio)\b[^>]*?\ssrc="(https?:\/\/[^"/]+)/g)) if (dir !== 'https://tokentapas.com' && !csp.includes(dir)) fuera.set(dir, p.ruta);
+  for (const [dir, ruta] of fuera) mal(ruta, `carga algo de ${dir}, que no está permitido en public/_headers: el navegador lo bloquearía`);
+
   // OpenAI retiró los GPTs el 11 dic 2026 y la web seguía diciendo que se podían usar (26 dic 2026)
   for (const p of paginas) if (/GPTs que ya existen|GPTs[^<.]{0,80}retirar|los que ya existen se pueden seguir usando/.test(p.html)) mal(p.ruta, 'dice que los GPTs de ChatGPT siguen activos: OpenAI los retiró el 11 dic 2026');
 

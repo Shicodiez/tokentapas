@@ -34,6 +34,7 @@ Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que enc
 | Test descompensado (23 dic) | Error si «¿Qué IA te pega?» sale sin el ajuste del día (`src/lib/test-ia-equilibrio.mjs`), que se recalcula en cada build para que cada IA salga entre el 7 y el 16 % de las veces. Aviso si alguna queda fuera del 5-25 %. Guardián: `agentes/pruebas/test-ia.mjs`. |
 | GPTs retirados (26 dic) | Error si una página dice que los GPTs de ChatGPT se pueden seguir usando o que OpenAI «los va a retirar»: los retiró el 11 dic 2026. |
 | Guías prácticas (26 dic) | Solo las guías con `practica: true` pueden decir «gratis». Sin precios ni nombres de planes (`agentes/pruebas/ficha-y-guia.mjs`). El Vigilante avisa si llevan más de 35 días sin comprobar. |
+| Seguridad (31 dic) | `public/_headers` solo deja cargar cosas de la propia web y del contador de Cloudflare; error si falta o si una página carga algo de fuera. La cocina: 5 contraseñas malas por conexión y se cierra 15 minutos (`cocina/online/puerta.mjs`), y solo ejecuta su programa, por huella (`montar.py`). El Vigilante mira cada día si hay paquetes con fallos. Prueba: `agentes/pruebas/seguridad.mjs`. `overrides` de `package.json`: quitarlos cuando Astro traiga ya `css-select` 7. |
 | B1 · detalles | og:locale:alternate, `lang="en"` en nombres de modelos, etiqueta accesible del selector de idioma. |
 
 Lo que **no** se puede comprobar al construir: el segundo contador de visitas que inyecta Cloudflare desde su panel (hay que apagarlo allí)

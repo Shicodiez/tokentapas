@@ -20,6 +20,7 @@ import { comparativasViejas, crearContextoGuias, DIAS_COMPARATIVA, validarGuiaFo
 import { avisosDeCamposDePago, listarJsonRecursivo, rankingParado } from './lib/datos.mjs';
 import { avisosSerieOpenrouter, RUTA_SERIE } from '../comun/serie-openrouter.mjs';
 import { avisosAnalistaSeo, pasarGuardianes } from './lib/guardianes.mjs';
+import { avisosPaquetes } from './lib/paquetes.mjs';
 import { avisoGuionistaSinPublicar, ultimaGuiaDelGuionista } from '../comun/guias-guionista.mjs';
 import { avisoIdeas } from '../ideas/index.mjs';
 import { avisosPlanGratis } from './lib/plan-gratis.mjs';
@@ -383,6 +384,7 @@ async function main() {
   // El ranking de LMArena estuvo tres días parado sin que nadie avisara (26 dic 2026): a los dos días sin descarga buena, urgente.
   const textoParado = rankingParado(await leerJson(path.join(RAIZ, 'data', 'lmarena.json'), null), hoy);
   if (textoParado) avisos.push(aviso('urgente', textoParado, 'verificador', 'ranking-parado'));
+  for (const a of avisosPaquetes([{ nombre: 'la web', carpeta: RAIZ }, { nombre: 'el Explorador', carpeta: path.join(RAIZ, 'agentes', 'explorador') }])) avisos.push(aviso(a.nivel, a.texto, 'vigilante', 'paquetes', `paquetes:${a.texto}`));
   for (const texto of pasarGuardianes()) avisos.push(aviso('urgente', texto, 'vigilante', 'guardian'));
 
   // Campos viejos de la transición de pago (pagando, modelos.pago, precios…)
