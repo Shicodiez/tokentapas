@@ -103,5 +103,40 @@
         }
       }
     }
+  },
+  {
+    "fecha": "2026-12-31",
+    "tarea": "crear-imagenes",
+    "categoria": "text_to_image:overall",
+    "apps": {
+      "chatgpt": {
+        "ranking": {
+          "posicion": 1,
+          "nota": 1428.96,
+          "modelo": "GPT-Image-2.5 Sunburst"
+        }
+      },
+      "qwen": {
+        "ranking": {
+          "posicion": 8,
+          "nota": 1338.25,
+          "modelo": "Qwen-Image-3.5"
+        }
+      },
+      "gemini": {
+        "ranking": {
+          "posicion": 9,
+          "nota": 1338.17,
+          "modelo": "Gemini Nano Banana 3"
+        }
+      },
+      "grok": {
+        "ranking": {
+          "posicion": 11,
+          "nota": 1317.23,
+          "modelo": "Grok Imagine Image 2.0"
+        }
+      }
+    }
   }
 ]
