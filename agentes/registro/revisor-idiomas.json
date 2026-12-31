@@ -1,137 +1,467 @@
 {
-  "fecha": "2026-12-31T15:49",
+  "fecha": "2026-12-31T20:34",
   "fecha_dia": "2026-12-31",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 19,
+  "resumen": "715 textos revisados y dados por buenos, 62 correcciones; quedan 0 sin sello.",
+  "segundos": 92,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 4082,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4147,
+      "por_revisar": 65,
+      "sellados": 65,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 4082,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 4147,
+      "por_revisar": 65,
+      "sellados": 65,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "On voit qu’un texte a été écrit par une IA ?",
+          "ahora": "Est-ce qu’on voit qu’un texte a été écrit par une IA ?",
+          "motivo": "falta «est-ce que» o inversión; suena a literal"
+        },
+        {
+          "antes": "Ça vaut pareil pour tous les réseaux ?",
+          "ahora": "Est-ce que ça marche pareil pour tous les réseaux ?",
+          "motivo": "«Ça vaut pareil» no es natural"
+        },
+        {
+          "antes": "L’idée oui, le texte non. Demande-lui une version pour chaque réseau et dis-lui lequel c’est.",
+          "ahora": "L’idée oui, le texte non. Demande-lui une version pour chaque réseau et dis-lui lequel.",
+          "motivo": "«dis-lui lequel c’est» ambigu; el original dice «cuál es» (la red)"
+        },
+        {
+          "antes": "<1>Du contenu à toi.</1> Instagram recommande l’original et met de côté ce qui est répété, flou ou qui porte le filigrane d’une autre appli.",
+          "ahora": "<1>Ton contenu.</1> Instagram recommande l’original et met de côté ce qui est répété, flou ou qui porte le filigrane d’une autre appli.",
+          "motivo": "«Du contenu à toi» no es natural; «ton contenu»"
+        },
+        {
+          "antes": "<1>Les mots que les gens cherchent.</1> Mets-les dans le texte de la publication et dans ta bio. L’IA te les sort si tu lui dis à qui tu veux parler.",
+          "ahora": "<1>Les mots que les gens cherchent.</1> Mets-les dans le texte de la publication et dans ta bio. L’IA te les trouve si tu lui dis à qui tu veux parler.",
+          "motivo": "«te les sort» coloquial y ambigu; «te les trouve»"
+        },
+        {
+          "antes": "<1>Les trois premières secondes.</1> Si tu fais des vidéos, c’est là qu’on gagne ou qu’on perd les gens. On t’en parle dans <2>comment faire un reel avec l’IA</2>.",
+          "ahora": "<1>Les trois premières secondes.</1> Si tu fais des vidéos, c’est là qu’on gagne ou qu’on perd les gens. On te l’explique dans <2>comment faire un reel avec l’IA</2>.",
+          "motivo": "«On t’en parle»: el original dice «Te lo contamos» (cómo hacer un reel)"
+        },
+        {
+          "antes": "<1>« Gratuit » rime parfois avec essai.</1> Si on te demande ta carte pour commencer, regarde à partir de quel jour ça commence à facturer.",
+          "ahora": "<1>« Gratuit » veut parfois dire essai.</1> Si on te demande ta carte pour commencer, regarde à partir de quel jour ça commence à facturer.",
+          "motivo": "«rime parfois avec essai» añade un juego de palabras que no está en el original"
+        },
+        {
+          "antes": "Change de temps en temps. Regarde le classement du jour dans <1>Quelle IA utiliser pour écrire ?</1>.",
+          "ahora": "Change d’IA de temps en temps. Regarde le classement du jour dans <1>Quelle IA utiliser pour écrire ?</1>.",
+          "motivo": "«Change de temps en temps»: falta el objeto (de IA)"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 6,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 4114,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4179,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Mit einem KI-Chat, Edits und dem Programmierer, den jedes Netzwerk schon mitbringt, kannst du deine Konten führen, ohne zu zahlen. Die KI spart dir Zeit bei Ideen, Texten und Antworten. Was sie nicht kann: dir allein Fol",
+          "ahora": "Mit einem KI-Chat, Edits und dem Planungstool, das jedes Netzwerk schon mitbringt, kannst du deine Konten führen, ohne zu zahlen. Die KI spart dir Zeit bei Ideen, Texten und Antworten. Was sie nicht kann: dir allein Foll",
+          "motivo": "«Programmierer» es un calco de «programador»; aquí es «Planungstool»"
+        },
+        {
+          "antes": "ChatGPT, Claude, Gemini oder einer der großen. Texte schreiben ist das, was sie am meisten gratis hergeben.",
+          "ahora": "ChatGPT, Claude, Gemini oder einer der großen Anbieter. Texte schreiben ist das, was sie am meisten gratis hergeben.",
+          "motivo": "«einer der großen» es calco; falta sustantivo"
+        },
+        {
+          "antes": "Buffer verbindet gratis {n1} Konten, mit {n2} Beiträgen in der Warteschlange pro Konto. Metricool lässt {n3} im Monat zu, aber LinkedIn und X sind nicht gratis dabei.",
+          "ahora": "Buffer verbindet gratis {n1} Konten, mit {n2} Beiträgen in der Warteschlange pro Konto. Metricool lässt {n3} Beiträge im Monat zu, aber LinkedIn und X sind nicht gratis dabei.",
+          "motivo": "«lässt {n3} im Monat zu» es ambiguo; el original dice publicaciones al mes"
+        },
+        {
+          "antes": "Plane sie im Netzwerk selbst für die ganze Woche. Bei Instagram kannst du bis zu einen Monat im Voraus vorbereiten.",
+          "ahora": "Plane sie im Netzwerk selbst für die ganze Woche. Bei Instagram kannst du bis zu einem Monat im Voraus vorbereiten.",
+          "motivo": "«bis zu einen Monat» error de caso; «bis zu einem Monat»"
+        },
+        {
+          "antes": "<1>Kauf keine Follower und nutz keine Apps, die welche verschenken.</1> Instagram löscht die falschen und kann deinen Account einschränken. Außerdem fragen dich viele nach dem Passwort.",
+          "ahora": "<1>Kauf keine Follower und nutz keine Apps, die welche verschenken.</1> Instagram löscht die falschen und kann deinen Account einschränken. Außerdem verlangen viele von dir das Passwort.",
+          "motivo": "«fragen dich viele nach dem Passwort» es incorrecto; se dice «fragen dich viele nach dem Passwort» → «verlangen von dir das Passwort» o «fragen nach deinem Pass"
+        },
+        {
+          "antes": "<1>Poste nicht das Erstbeste, was rauskommt.</1> KI-Texte ohne Handanlegen sehen alle gleich aus.",
+          "ahora": "<1>Veröffentliche nicht das Erstbeste, was rauskommt.</1> KI-Texte ohne Nachbearbeitung sehen alle gleich aus.",
+          "motivo": "«Poste nicht» mezcla anglicismo; «Handanlegen» suena raro aquí; «sehen alle gleich aus» correcto"
+        },
+        {
+          "antes": "<1>Kleb keine privaten Nachrichten von anderen</1> in den Chat. Erzähl den Fall ohne Namen.",
+          "ahora": "<1>Füg keine privaten Nachrichten von anderen</1> in den Chat ein. Erzähl den Fall ohne Namen.",
+          "motivo": "«Kleb keine privaten Nachrichten» es literal; en alemán se dice «Kopier» o «Füg keine … ein»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 8,
+      "ejemplos": [
+        {
+          "antes": "Progettare è gratis e include un po' di IA per provare. Programmare le pubblicazioni da Canva è a pagamento.",
+          "ahora": "Progettare è gratis e include un po' di IA per provare. Pianificare le pubblicazioni da Canva è a pagamento.",
+          "motivo": "«Programmare le pubblicazioni» es literal; se dice «pianificare»"
+        },
+        {
+          "antes": "Programmare: il social stesso",
+          "ahora": "Pianificare: il social stesso",
+          "motivo": "«Programmare» es literal; se dice «Pianificare»"
+        },
+        {
+          "antes": "Programmali nel social stesso per tutta la settimana. Su Instagram puoi lasciare pronto fino a un mese.",
+          "ahora": "Pianificali nel social stesso per tutta la settimana. Su Instagram puoi lasciare pronto fino a un mese.",
+          "motivo": "«Programmali» es literal; se dice «Pianificali»"
+        },
+        {
+          "antes": "Riserva dieci minuti al giorno per rispondere. È l'unica cosa che non si può lasciare programmata.",
+          "ahora": "Riserva dieci minuti al giorno per rispondere. È l'unica cosa che non si può programmare.",
+          "motivo": "«programmata» suena raro; mejor «programmare»"
+        },
+        {
+          "antes": "Mi hanno lasciato questo commento: [pégalo]. Dammi tre risposte brevi: una gentile, una con spirito e una che finisca con una domanda. Se è un reclamo, niente battute: riconosci il problema e di' qual è il passo successi",
+          "ahora": "Mi hanno lasciato questo commento: [incollalo]. Dammi tre risposte brevi: una gentile, una con spirito e una che finisca con una domanda. Se è un reclamo, niente battute: riconosci il problema e di' qual è il passo succe",
+          "motivo": "«pégalo» en español"
+        },
+        {
+          "antes": "Da sola, no. E chi te lo promette vuole venderti qualcosa. Quello che fa è toglierti lavoro di dosso per farti pubblicare più spesso e meglio. Così hai più biglietti della lotteria, ma non c'è un numero che possiamo gara",
+          "ahora": "Da sola, no. E chi te lo promette vuole venderti qualcosa. Quello che fa è toglierti lavoro di dosso per farti pubblicare più spesso e meglio. Così hai più possibilità, ma non c'è un numero che possiamo garantirti.",
+          "motivo": "«biglietti della lotteria» no existe; literal"
+        },
+        {
+          "antes": "<1>“Gratis” a volte è una prova.</1> Se ti chiede la carta per iniziare, guarda che giorno comincia a cobrare.",
+          "ahora": "<1>“Gratis” a volte è una prova.</1> Se ti chiede la carta per iniziare, guarda che giorno comincia a riscuotere.",
+          "motivo": "«cobrare» no existe; es «riscuotere»"
+        },
+        {
+          "antes": "<1>“Gratis” a volte è una prova.</1> Se ti chiede la carta per iniziare, guarda che giorno comincia a riscuotere.",
+          "ahora": "<1>“Gratis” a volte è una prova.</1> Se ti chiede la carta per iniziare, guarda che giorno comincia a addebitare.",
+          "motivo": "«riscuotere» no se usa así para cobrar; suena literal"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 13,
+      "ejemplos": [
+        {
+          "antes": "Ada alat yang bisa melakukannya. Untuk memulai, lebih baik AI yang menyiapkan dan kamu yang posting: kesalahan atas namamu kamu sendiri yang menanggungnya.",
+          "ahora": "Ada alat yang bisa melakukannya. Untuk memulai, lebih baik AI yang menyiapkan dan kamu yang memposting: kesalahan atas namamu, kamu sendiri yang menanggungnya.",
+          "motivo": "«posting» en inglés; además «kesalahan atas namamu kamu sendiri yang menanggungnya» suena forzado"
+        },
+        {
+          "antes": "Idenya sama, teksnya tidak. Minta versi untuk tiap media sosial dan sebutkan yang mana.",
+          "ahora": "Idenya sama, teksnya tidak. Minta versi untuk tiap media sosial dan sebutkan untuk yang mana.",
+          "motivo": "«sebutkan yang mana» es ambigu; el original dice «dile cuál es» (cuál es la red)"
+        },
+        {
+          "antes": "Dengan chat AI, Edits, dan fitur penjadwalan yang sudah ada di tiap platform, kamu bisa mengelola akun tanpa bayar. AI menghemat waktu untuk ide, teks, dan balasan. Yang tidak bisa dilakukannya adalah mendatangkan pengik",
+          "ahora": "Dengan chat AI, Edits, dan fitur penjadwalan yang sudah ada di tiap platform, kamu bisa mengelola akun tanpa bayar. AI menghemat waktu untuk ide, teks, dan balasan. Yang tidak bisa dilakukannya adalah mendatangkan pengik",
+          "motivo": "«programador» es «fitur penjadwalan»; «posting» en inglés"
+        },
+        {
+          "antes": "Buffer menghubungkan {n1} akun secara gratis, dengan {n2} postingan antre di tiap akun. Metricool memberi {n3} per bulan, tapi LinkedIn dan X tidak gratis.",
+          "ahora": "Buffer menghubungkan {n1} akun secara gratis, dengan {n2} postingan dalam antrean di tiap akun. Metricool memberi {n3} per bulan, tapi LinkedIn dan X tidak termasuk yang gratis.",
+          "motivo": "«antre» no concuerda; «tidak gratis» cambia el sentido (no entran en el plan gratis)"
+        },
+        {
+          "antes": "Pilih satu platform, paling banyak dua. Mengurus lima setengah-setengah itu melelahkan dan kelihatan.",
+          "ahora": "Pilih satu platform, paling banyak dua. Mengurus lima platform setengah-setengah itu melelahkan dan kelihatan.",
+          "motivo": "«lima setengah-setengah» no se entiende; falta «se nota»"
+        },
+        {
+          "antes": "Berikan ke AI bersama teks pertama di bawah, lalu simpan tiga.",
+          "ahora": "Berikan ke AI bersama teks pertama di bawah, lalu pilih tiga.",
+          "motivo": "«simpan tiga» no es «quédate con tres»"
+        },
+        {
+          "antes": "Minta tiga teksnya lalu ubah sedikit: satu detail, satu cerita, satu leluconmu.",
+          "ahora": "Minta tiga teksnya lalu ubah sedikit: satu detail, satu anekdot, satu leluconmu.",
+          "motivo": "«cerita» no es «anécdota»"
+        },
+        {
+          "antes": "Aku punya akun tentang [topikmu] dan yang mengikuti orang yang [seperti apa]. Ini sepuluh pertanyaan yang mereka tanyakan: [tempel]. Beri satu ide postingan untuk masing-masing: tentang apa, bagaimana mulainya, dan lebih",
+          "ahora": "Aku punya akun tentang [topikmu] dan yang mengikutiku adalah orang yang [seperti apa]. Ini sepuluh pertanyaan yang mereka tanyakan: [tempel]. Beri satu ide postingan untuk masing-masing: tentang apa, bagaimana mulainya, ",
+          "motivo": "«yang mengikuti orang yang» no tiene sentido; falta el verbo y el sujeto"
+        },
+        {
+          "antes": "Terus, AI bakal mendatangkan pengikut buat kamu?",
+          "ahora": "Terus, apakah AI akan mendatangkan pengikut?",
+          "motivo": "«bakal» y «buat kamu» son de chat; el original no dice «para ti»"
+        },
+        {
+          "antes": "Sendirian, tidak. Dan siapa pun yang menjanjikan itu ke kamu mau jualan sesuatu. Yang dilakukannya adalah mengurangi pekerjaanmu supaya kamu bisa lebih sering dan lebih bagus dalam posting. Dengan begitu peluangmu lebih ",
+          "ahora": "Sendirian, tidak. Dan siapa pun yang menjanjikan itu kepadamu mau menjual sesuatu. Yang dilakukannya adalah mengurangi pekerjaanmu supaya kamu bisa lebih sering dan lebih baik dalam memposting. Dengan begitu peluangmu le",
+          "motivo": "«ke kamu» suena a traducción literal; «lebih bagus dalam posting» no es natural"
+        },
+        {
+          "antes": "<1>Kata-kata yang dicari orang.</1> Taruh di teks postingan dan di bio kamu. AI bisa mencarikannya kalau kamu ceritakan mau menjangkau siapa.",
+          "ahora": "<1>Kata-kata yang dicari orang.</1> Taruh di teks postingan dan di biografimu. AI bisa mencarikannya untukmu kalau kamu ceritakan mau menjangkau siapa.",
+          "motivo": "«mencarikannya» no es natural; «bio kamu» mezcla trato"
+        },
+        {
+          "antes": "AI mengusulkan dan orang yang memberi lampu hijau",
+          "ahora": "AI mengusulkan dan seseorang memberi lampu hijau",
+          "motivo": "«orang yang memberi» sobra el verbo; falta concordancia"
+        },
+        {
+          "antes": "<1>“Gratis” kadang cuma uji coba.</1> Kalau diminta kartu untuk mulai, cek tanggal mulai ditagihnya.",
+          "ahora": "<1>“Gratis” kadang cuma uji coba.</1> Kalau kamu diminta memasukkan kartu untuk mulai, cek tanggal mulai penagihannya.",
+          "motivo": "«diminta kartu» sin sujeto; «ditagihnya» poco natural"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 12,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "<1>İlk üç saniye.</1> Video yapıyorsan insanlar orada kazanılır ya da kaybedilir. Bunu <2>yapay zekâyla reel nasıl yapılır</2> bölümünde anlatıyoruz.",
+          "ahora": "<1>İlk üç saniye.</1> Video yapıyorsan insanları orada kazanırsın ya da kaybedersin. Bunu <2>yapay zekâyla reel nasıl yapılır</2> bölümünde anlatıyoruz.",
+          "motivo": "«insanlar orada kazanılır ya da kaybedilir» es literal; en turco se dice «kaybedilir ya da kazanılır» o «insanları orada kazanırsın ya da kaybedersin»"
+        },
+        {
+          "antes": "<1>Gerçek gibi görünüyor ve yapay zekâ yaptıysa etiketle.</1> Instagram gerçekçi fotoğraf, video ve seslerde bunu bildirmeni ister.",
+          "ahora": "<1>Gerçek gibi görünüyorsa ve yapay zekâ yaptıysa etiketle.</1> Instagram gerçekçi fotoğraf, video ve seslerde bunu bildirmeni ister.",
+          "motivo": "«Gerçek gibi görünüyor ve yapay zekâ yaptıysa»: falta concordancia con «etiketle»; debe ser «Gerçek gibi görünüyorsa ve yapay zekâ yaptıysa»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Zo vaak als je vol kunt houden. Twee goede posts per week zijn meer waard dan elke dag één en daarna een maand stilte.",
+          "ahora": "Zo vaak als je het volhoudt. Twee goede posts per week zijn meer waard dan elke dag één en daarna een maand stilte.",
+          "motivo": "«Zo vaak als je vol kunt houden» es literal e incompleto; falta el verbo (publicar)."
+        },
+        {
+          "antes": "Er zijn tools die dat doen. Om te beginnen kun je beter laten voorbereiden en zelf posten: een fout met jouw naam eronder betaal jij.",
+          "ahora": "Er zijn tools die dat doen. Om te beginnen kun je het beter laten voorbereiden en zelf posten: een fout met jouw naam eronder betaal jij.",
+          "motivo": "«laten voorbereiden» sin objeto suena raro; falta «het»."
+        },
+        {
+          "antes": "De app van Instagram om video's in elkaar te zetten. Zet de ondertitels er zelf bij en slaat de video op zonder watermerk.",
+          "ahora": "De app van Instagram om video's in elkaar te zetten. Zet de ondertitels er automatisch bij en slaat de video op zonder watermerk.",
+          "motivo": "«Pone los subtítulos sola» es que los pone automáticamente, no que los añadas tú"
+        },
+        {
+          "antes": "Meerdere apps tegelijk: Buffer of Metricool",
+          "ahora": "Meerdere platforms tegelijk: Buffer of Metricool",
+          "motivo": "«redes» son plataformas, no apps"
+        },
+        {
+          "antes": "Kies één app, hooguit twee. Vijf half bijhouden is vermoeiend en dat merk je.",
+          "ahora": "Kies één platform, hooguit twee. Vijf half bijhouden is vermoeiend en dat merk je.",
+          "motivo": "«red» es plataforma, no app"
+        },
+        {
+          "antes": "<1>“Gratis” is soms een proefperiode.</1> Als je je kaart moet opgeven om te beginnen, kijk dan op welke dag het geld gaat kosten.",
+          "ahora": "<1>“Gratis” is soms een proefperiode.</1> Als je je kaart moet opgeven om te beginnen, kijk dan op welke dag er geld wordt afgeschreven.",
+          "motivo": "«het geld gaat kosten» es literal y raro"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 7,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Z czatem AI, Edits i programatorem, który ma już każda sieć, możesz prowadzić swoje konta bez płacenia. AI oszczędza ci czas przy pomysłach, tekstach i odpowiedziach. Czego nie robi, to nie zdobywa ci obserwujących samo:",
+          "ahora": "Z czatem AI, Edits i planerem, który ma już każda platforma, możesz prowadzić swoje konta bez płacenia. AI oszczędza ci czas przy pomysłach, tekstach i odpowiedziach. Nie zdobywa ci za to obserwujących sama: to zależy od",
+          "motivo": "«programatorem» es literal; «sieć» por «red social»; «Czego nie robi, to nie zdobywa» suena a traducción"
+        },
+        {
+          "antes": "ChatGPT, Claude, Gemini albo któryś z wielkich. Pisanie tekstu to to, co dają najwięcej za darmo.",
+          "ahora": "ChatGPT, Claude, Gemini albo któryś z wielkich. Pisanie tekstów to to, w czym dają najwięcej za darmo.",
+          "motivo": "«Pisanie tekstu to to, co dają najwięcej» es agramatical"
+        },
+        {
+          "antes": "Oba tworzą obrazy za darmo, z limitem. Kiedy dojdziesz do sufitu, trzeba poczekać.",
+          "ahora": "Oba tworzą obrazy za darmo, z limitem. Kiedy osiągniesz limit, trzeba poczekać.",
+          "motivo": "«dojdziesz do sufitu» es literal; «toca esperar» es «trzeba poczekać»"
+        },
+        {
+          "antes": "Projektowanie jest darmowe i ma trochę AI do przetestowania. Planowanie publikacji z Canvy jest płatne.",
+          "ahora": "Projektowanie jest darmowe i ma trochę AI do przetestowania. Planowanie publikacji w Canvie jest płatne.",
+          "motivo": "«z Canvy» declinación rara; «Programar publicaciones» es «planowanie publikacji»"
+        },
+        {
+          "antes": "Instagram, TikTok i YouTube pozwalają wybrać dzień i godzinę od środka, bez instalowania czegokolwiek.",
+          "ahora": "Instagram, TikTok i YouTube pozwalają wybrać dzień i godzinę w samej aplikacji, bez instalowania czegokolwiek.",
+          "motivo": "«od środka» es literal por «desde dentro»"
+        },
+        {
+          "antes": "Buffer łączy za darmo {n1} kont, z {n2} publikacjami w kolejce na każdym. Metricool daje {n3} miesięcznie, ale LinkedIn i X nie wchodzą za darmo.",
+          "ahora": "Buffer łączy za darmo {n1} kont, z {n2} publikacjami w kolejce na każdym z nich. Metricool daje {n3} publikacji miesięcznie, ale LinkedIn i X nie wchodzą za darmo.",
+          "motivo": "«na każdym» no concuerda con «kont»; «daje {n3} miesięcznie» falta sustantivo"
+        },
+        {
+          "antes": "Zaplanuj je w samej sieci na cały tydzień. W Instagramie możesz zostawić gotowe nawet na miesiąc.",
+          "ahora": "Zaplanuj je w samej sieci na cały tydzień. W Instagramie możesz zaplanować z wyprzedzeniem nawet na miesiąc.",
+          "motivo": "«zostawić gotowe» es literal; «en la propia red» es «w samej sieci»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 15,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Se vede că un text l-a scris un AI?",
+          "ahora": "Se vede că un text l-a scris o AI?",
+          "motivo": "«un AI» no; AI es femenino"
+        },
+        {
+          "antes": "<1>Nu cumpăra urmăritori și nu folosi aplicații care îi dăruiesc.</1> Instagram șterge conturile false și îți poate limita contul. În plus, multe îți cer parola.",
+          "ahora": "<1>Nu cumpăra urmăritori și nu folosi aplicații care îi dăruiesc.</1> Instagram șterge urmăritorii falși și îți poate limita contul. În plus, multe îți cer parola.",
+          "motivo": "«conturile false» cambia el dato: borra los seguidores falsos"
+        },
+        {
+          "antes": "ChatGPT, Claude, Gemini sau oricare dintre cei mari. Scrisul de texte e ce dau cel mai mult gratis.",
+          "ahora": "ChatGPT, Claude, Gemini sau oricare dintre cele mari. Scrisul de texte e ce dau cel mai mult gratis.",
+          "motivo": "«cei mari» no concuerda con herramientas"
+        },
+        {
+          "antes": "Amândoi creează imagini gratis, cu o limită. Când ajungi la plafon, trebuie să aștepți.",
+          "ahora": "Amândoi creează imagini gratis, cu o limită. Când ajungi la limită, trebuie să aștepți.",
+          "motivo": "«plafon» no es «tope»"
+        },
+        {
+          "antes": "Instagram, TikTok și YouTube lasă să alegi ziua și ora din interior, fără să instalezi nimic.",
+          "ahora": "Instagram, TikTok și YouTube lasă să alegi ziua și ora din aplicație, fără să instalezi nimic.",
+          "motivo": "«din interior» es literal"
+        },
+        {
+          "antes": "Cere-i cele trei texte și schimbă ceva la ele: un detaliu, o întâmplare, o glumă de-a ta.",
+          "ahora": "Cere-i cele trei texte și schimbă ceva în ele: un detaliu, o întâmplare, o glumă de-a ta.",
+          "motivo": "«la ele» suena forzado"
+        },
+        {
+          "antes": "Programează-le în chiar rețeaua pentru toată săptămâna. În Instagram poți lăsa gata până la o lună.",
+          "ahora": "Programează-le direct în rețea pentru toată săptămâna. În Instagram poți lăsa gata până la o lună.",
+          "motivo": "«în chiar rețeaua» no es natural"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 4119,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4184,
+      "por_revisar": 65,
+      "sellados": 65,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "Så ofta du orkar. Två bra publiceringar i veckan är värt mer än en om dagen i en månad och sedan tystnad.",
+          "ahora": "Så ofta du orkar. Två bra publiceringar i veckan är värda mer än en om dagen i en månad och sedan tystnad.",
+          "motivo": "concordancia: «Två publiceringar … är värt»"
+        },
+        {
+          "antes": "<1>De tre första sekunderna.</1> Gör du videor är det där folk vinner eller förlorar dig. Vi berättar mer i <2>så gör du en reel med AI</2>.",
+          "ahora": "<1>De tre första sekunderna.</1> Gör du videor är det där du vinner eller förlorar folk. Vi berättar mer i <2>så gör du en reel med AI</2>.",
+          "motivo": "«folk vinner eller förlorar dig» es literal e incomprensible"
+        },
+        {
+          "antes": "<1>Publicera inte det första som kommer ut.</1> AI-texter som inte är rörda liknar varandra allihop.",
+          "ahora": "<1>Publicera inte det första som kommer ut.</1> AI-texter som inte är redigerade liknar varandra allihop.",
+          "motivo": "«rörda» no significa «tocadas» en este sentido"
+        },
+        {
+          "antes": "<1>Ser det verkligt ut och är gjort av en AI, märk det.</1> Instagram ber dig upplysa om foton, videor och realistiska röster.",
+          "ahora": "<1>Om det ser verkligt ut och är gjort av en AI, märk det.</1> Instagram ber dig upplysa om foton, videor och realistiska röster.",
+          "motivo": "«Ser det verkligt ut» es incorrecto; debe ser «Om det ser verkligt ut»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 89,
+    "entrada": 120435,
+    "salida": 14829
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.027,
   "avisos": []
 }
