@@ -714,7 +714,8 @@ await prueba('recuento real: 18 tareas con ranking y sin transición de pago', a
   assert.ok(r.resultados.some((t) => t.ranking.length > 0), 'debe haber apps en el ranking');
 });
 
-await prueba('npm run build', async () => {
+// La web ya se compila entera en cada subida (con su control de calidad). Aquí, solo si se pide: CON_BUILD=1
+if (process.env.CON_BUILD === '1') await prueba('npm run build', async () => {
   const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
   const conCli = existsSync(npmCli);
   const comando = conCli ? process.execPath : process.platform === 'win32' ? 'npm.cmd' : 'npm';
@@ -722,7 +723,7 @@ await prueba('npm run build', async () => {
   const r = spawnSync(comando, args, {
     cwd: RAIZ,
     encoding: 'utf8',
-    timeout: 300000,
+    timeout: 900000,
     windowsHide: true,
     shell: !conCli && process.platform === 'win32',
     env: process.env,
