@@ -1,288 +1,137 @@
 {
-  "fecha": "2026-12-31T06:40",
+  "fecha": "2026-12-31T15:49",
   "fecha_dia": "2026-12-31",
   "estado": "ok",
-  "resumen": "594 textos revisados y dados por buenos, 26 correcciones; quedan 0 sin sello.",
-  "segundos": 90,
+  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 19,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 4082,
-      "por_revisar": 54,
-      "sellados": 54,
+      "por_revisar": 0,
+      "sellados": 0,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 4082,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Nem toda IA lê do mesmo jeito. O ChatGPT aceita documentos, planilhas, apresentações e imagens, com até {n1} MB por arquivo e {n2} MB por imagem. O Claude aceita PDF, Word, CSV, TXT, EPUB e mais, com até {n3} arquivos po",
-          "ahora": "Nem todas as IAs leem do mesmo jeito. O ChatGPT aceita documentos, planilhas, apresentações e imagens, com até {n1} MB por arquivo e {n2} MB por imagem. O Claude aceita PDF, Word, CSV, TXT, EPUB e mais, com até {n3} arqu",
-          "motivo": "«Nem toda IA» suena a traducción literal; lo natural es «Nem todas as IAs»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "Oui, en plus des documents, feuilles, code et images. La limite est de jusqu’à {n1} Mo par fichier et environ {n2} fichiers à la fois sur le web.",
-          "ahora": "Oui, en plus des documents, des feuilles de calcul, du code et des images. La limite est de {n1} Mo par fichier et d’environ {n2} fichiers à la fois sur le web.",
-          "motivo": "«de jusqu’à» es incorrecto; «feuilles» suena literal"
-        },
-        {
-          "antes": "Cubicles : un petit jeu web de bureau inspiré de Yoshi's Cookie",
-          "ahora": "Cubicles : un jeu web de bureau inspiré de Yoshi's Cookie",
-          "motivo": "añade «petit» que no está en el original"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 4114,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Gemini kann Bilder und Videos löschen, wenn sie gegen seine Regeln verstoßen. Chats mit Dateien belegen Platz in deiner Aktivität: Wenn es voll wird, musst du Aktivität löschen.",
-          "ahora": "Gemini kann Bilder und Videos löschen, wenn sie gegen seine Regeln verstoßen. Chats mit Dateien belegen Platz in deiner Aktivität: Wenn der voll ist, musst du Aktivität löschen.",
-          "motivo": "«Wenn es voll wird» suena literal; además falta concordancia de número"
-        },
-        {
-          "antes": "Bevor du ein Dokument hochlädst, schwärze Ausweisnummer, Bankkonten und Daten anderer Personen.",
-          "ahora": "Bevor du ein Dokument hochlädst, schwärze Ausweisnummern, Bankkonten und Daten anderer Personen.",
-          "motivo": "«Ausweisnummer» en singular; el original dice DNI (documento de identidad)"
-        },
-        {
-          "antes": "Ja, es akzeptiert Bilder und Dokumente. Die Menüs werden gerade umgestellt, wenn du die Option nicht findest, suche sie unter „Work“.",
-          "ahora": "Ja, es akzeptiert Bilder und Dokumente. Die Menüs werden gerade umgestellt, also wenn du die Option nicht findest, suche sie unter „Work“.",
-          "motivo": "«es akzeptiert» es incorrecto; falta conjunción antes de «wenn»"
-        },
-        {
-          "antes": "Lade die Datei mit einem klaren Namen hoch, zum Beispiel „Kostenvoranschlag Klempner Januar.pdf“, damit du sagen kannst „schau mal den vom Klempner an“.",
-          "ahora": "Lade die Datei mit einem klaren Namen hoch, zum Beispiel „Kostenvoranschlag Klempner Januar.pdf“, damit du sagen kannst „schau dir den vom Klempner an“.",
-          "motivo": "«schau mal den vom Klempner an» es coloquial y ambiguo; el original «mira el del fontanero» se refiere al archivo. Mejor «schau dir den vom Klempner an»."
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Sì, oltre a documenti, fogli, codice e immagini. Il limite è di fino a {n1} MB per file e circa {n2} file alla volta sul web.",
-          "ahora": "Sì, oltre a documenti, fogli, codice e immagini. Il limite è di massimo {n1} MB per file e circa {n2} file alla volta sul web.",
-          "motivo": "«fino a» tras «di» suena mal; mejor «massimo»"
-        },
-        {
-          "antes": "Guida per leggere PDF e documenti con l'IA: quali file accetta ogni assistente, quanti e di che dimensione, e come chiedere un'analisi utile senza spaventi.",
-          "ahora": "Guida per leggere PDF e documenti con l'IA: quali file accetta ogni assistente, quanti e di che dimensione, e come chiedere un'analisi utile senza sorprese.",
-          "motivo": "«spaventi» no es natural aquí; el original dice «sin sustos»"
-        },
-        {
-          "antes": "Gemini accetta documenti, fogli di calcolo, foto, video e altro, con fino a {n1} file per prompt e {n2} MB per file; i video possono arrivare a {n3} GB e {n4} minuti. Grok ammette documenti, fogli, codice, immagini, audi",
-          "ahora": "Gemini accetta documenti, fogli di calcolo, foto, video e altro, con fino a {n1} file per prompt e {n2} MB per file; i video possono arrivare a {n3} GB e {n4} minuti. Grok ammette documenti, fogli, codice, immagini, audi",
-          "motivo": "«si stanno muovendo» es literal; el original dice que los menús están cambiando"
-        },
-        {
-          "antes": "Confronta questi due preventivi e fammi una tabella con quello che cambia in scadenze e in quello che include ciascuno.",
-          "ahora": "Confronta questi due preventivi e fammi una tabella con quello che cambia nei tempi e in quello che include ciascuno.",
-          "motivo": "«in scadenze» no concuerda; el original dice «en plazo»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Ya, sampai {n1} halaman, tapi mulai {n2} halaman dia cuma membaca teksnya dan berhenti melihat gambar serta grafik. Kalau PDF-nya lebih pendek, semuanya ikut dilihat.",
-          "ahora": "Ya, sampai {n1} halaman, tapi mulai {n2} halaman dia hanya membaca teksnya dan berhenti melihat gambar serta grafik. Kalau PDF-nya lebih pendek, gambar dan grafiknya ikut dilihat.",
-          "motivo": "«cuma» y «semuanya ikut dilihat» se alejan del original"
-        },
-        {
-          "antes": "Ya, selain dokumen, spreadsheet, kode, dan gambar. Batasnya sampai {n1} MB per file dan sekitar {n2} file sekaligus di web.",
-          "ahora": "Ya, selain dokumen, lembar kerja, kode, dan gambar. Batasnya sampai {n1} MB per file dan sekitar {n2} file sekaligus di web.",
-          "motivo": "«spreadsheet» en inglés"
-        },
-        {
-          "antes": "Game web kecil yang desainnya dibuat penulisnya lima belas tahun lalu dan akhirnya berhasil dibangun dengan bantuan AI.",
-          "ahora": "Permainan web kecil yang dirancang penulisnya lima belas tahun lalu dan akhirnya berhasil dibangun dengan bantuan AI.",
-          "motivo": "«game web» en inglés y «desainnya dibuat penulisnya» suena literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 10,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Cubicles: Yoshi's Cookie'den esinlenen küçük bir ofis web oyunu",
-          "ahora": "Cubicles: Yoshi's Cookie'den esinlenen bir ofis web oyunu",
-          "motivo": "añade «pequeño» que no está en el original"
-        },
-        {
-          "antes": "Her yapay zekânın hangi dosyaları ve hangi sınırları var",
-          "ahora": "Her yapay zekânın hangi dosyaları kabul ettiği ve sınırları neler",
-          "motivo": "concordancia: «hangi dosyaları ve hangi sınırları var»"
-        },
-        {
-          "antes": "Üç cümlelik veya bölüm bölüm bir özet iste, hepsini okumayasın.",
-          "ahora": "Üç cümlelik veya bölüm bölüm bir özet iste, hepsini okumak zorunda kalmayasın diye.",
-          "motivo": "«hepsini okumayasın» raro; falta «para»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 10,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Documenten analyseren met AI: welke bestanden elk accepteert en hoe je het vraagt",
-          "ahora": "Documenten analyseren met AI: welke bestanden elke AI accepteert en hoe je het vraagt",
-          "motivo": "«elk» debe concordar con «AI» (de AI)"
-        },
-        {
-          "antes": "Ja, hij accepteert afbeeldingen en documenten. Zijn menu’s zijn nog in beweging, dus als je de optie niet vindt, zoek dan onder “Work”.",
-          "ahora": "Ja, het accepteert afbeeldingen en documenten. Zijn menu's zijn nog in beweging, dus als je de optie niet vindt, zoek dan onder “Work”.",
-          "motivo": "«hij accepteert» para Mistral Vibe suena raro; mejor «het accepteert» o «Mistral Vibe accepteert»"
-        },
-        {
-          "antes": "Cubicles: een klein webspelletje over kantoor, geïnspireerd op Yoshi's Cookie",
-          "ahora": "Cubicles: een webspelletje over kantoor, geïnspireerd op Yoshi's Cookie",
-          "motivo": "añade «klein» que no está en el original"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Czy mogę wrzucić do Claude’a PDF z ponad {n1} stronami?",
-          "ahora": "Czy mogę wrzucić do Claude’a PDF z ponad {n1} stron?",
-          "motivo": "concordancia con 100: «stron»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "<1>Cum se folosește:</1> Înlocuiește [numele proiectului] cu al tău și cere AI-ului să genereze poveștile. Verifică să sune credibil și ajustează-le cu date reale dacă le ai.",
-          "ahora": "<1>Cum se folosește:</1> Înlocuiește [numele proiectului] cu al tău și cere AI-ului să genereze poveștile. Verifică să sune credibile și ajustează-le cu date reale dacă le ai.",
-          "motivo": "«AI-ului» no; se dice «AI-ului» no, es «AI-ului» incorrecto: «AI-ului» → «AI-ului» no, se usa «AI-ului» no; correcto: «AI-ului» no, es «AI-ului» no. Además «să "
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 4119,
-      "por_revisar": 54,
-      "sellados": 54,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "I dokument som inte är PDF, som ett Word, läser Claude bara texten och ser inte bilderna som finns i.",
-          "ahora": "I dokument som inte är PDF, som ett Word, läser Claude bara texten och ser inte bilderna som finns i den.",
-          "motivo": "«som finns i» queda cojo; falta «den»"
-        },
-        {
-          "antes": "Gemini kan radera bilder och videor om den tycker att de bryter mot dess regler. Chattar med filer tar plats i din aktivitet: om det blir fullt är det bara att radera aktivitet.",
-          "ahora": "Gemini kan radera bilder och videor om den tycker att de bryter mot dess regler. Chattar med filer tar plats i din aktivitet: om det blir fullt måste du radera aktivitet.",
-          "motivo": "«är det bara att» añade matiz ausente"
-        },
-        {
-          "antes": "Original: ”Success Stories”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
-          "ahora": "Original: ”Success Stories”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
-          "motivo": "«public domain» en inglés"
-        },
-        {
-          "antes": "Analysera dokument med AI: vilka filer var och en tar emot och hur du ber om det",
-          "ahora": "Analysera dokument med AI: vilka filer varje AI tar emot och hur du ber om det",
-          "motivo": "«var och en» sin antecedente; falta «cada una»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 73,
-    "entrada": 101661,
-    "salida": 8624
+    "llamadas": 0,
+    "entrada": 0,
+    "salida": 0
   },
-  "gasto_dolares": 0.02,
+  "gasto_dolares": 0,
   "avisos": []
 }
