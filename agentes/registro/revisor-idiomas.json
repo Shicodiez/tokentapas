@@ -1,137 +1,418 @@
 {
-  "fecha": "2026-12-31T20:43",
+  "fecha": "2026-12-31T21:32",
   "fecha_dia": "2026-12-31",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 23,
+  "resumen": "671 textos revisados y dados por buenos, 52 correcciones; quedan 0 sin sello.",
+  "segundos": 85,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 4147,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4208,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "From idea to first customer: what AI can get ahead of for you, which tools are free, the prompts to copy, and what you absolutely have to do yourself.",
+          "ahora": "From idea to first customer: what AI can give you a head start on, which tools are free, the prompts to copy, and what you absolutely have to do yourself.",
+          "motivo": "«get ahead of for you» no se entiende; el original dice «qué te adelanta la IA»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 4147,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4208,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "O TokenTapas é quase todo tocado pela IA: busca, escreve e traduz. Mas o jurídico, os impostos e os pagamentos ficam com uma pessoa. Por quê? Porque se der rolo, não vão chamar a IA.",
+          "ahora": "O TokenTapas é quase todo feito pela IA: busca, escreve e traduz. Mas o jurídico, os impostos e os pagamentos ficam com uma pessoa. Por quê? Porque se houver um problema, não vão chamar a IA.",
+          "motivo": "«tocado pela IA» es literal; «der rolo» es demasiado coloquial y no corresponde a «si hay un lío»"
+        },
+        {
+          "antes": "Ela te dá ideias de monte. Saem melhores se você contar o que sabe fazer, quanto tempo tem e o que as pessoas já estão te pedindo.",
+          "ahora": "Ela te dá um monte de ideias. Saem melhores se você contar o que sabe fazer, quanto tempo tem e o que as pessoas já estão te pedindo.",
+          "motivo": "«ideias de monte» es literal; en portugués se dice «um monte de ideias»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "Cherche sur internet des entreprises qui proposent [ce que tu vends] à [ta zone]. Fais-moi un tableau avec le nom, ce qu’elles proposent, à quel prix elles le vendent et de quoi se plaignent leurs clients. Mets le lien d",
+          "ahora": "Cherche sur internet des entreprises qui proposent [ce que tu vends] dans [ta zone]. Fais-moi un tableau avec le nom, ce qu’elles proposent, à quel prix elles le vendent et de quoi se plaignent leurs clients. Mets le lie",
+          "motivo": "«à [ta zone]» no es natural; se dice «dans [ta zone]»"
+        },
+        {
+          "antes": "Combien dois-tu vendre pour ne pas perdre d’argent ?",
+          "ahora": "Combien dois-je vendre pour ne pas perdre d’argent ?",
+          "motivo": "Mezcla de trato: «dois-tu» en vez de «dois-je»"
+        },
+        {
+          "antes": "Quelle IA est la meilleure pour un business ?",
+          "ahora": "Quelle IA est la meilleure pour une entreprise ?",
+          "motivo": "«business» es anglicismo evitable; mejor «entreprise»"
+        },
+        {
+          "antes": "L’IA peut-elle me dire quel business monter ?",
+          "ahora": "L’IA peut-elle me dire quelle entreprise créer ?",
+          "motivo": "«quel business monter» mezcla inglés; mejor «quelle entreprise créer»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 4179,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4240,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Gratis, wenn du ein Ladenlokal hast oder zu den Kunden nach Hause fährst. Businesses, die nur online verkaufen, kommen nicht rein.",
+          "ahora": "Gratis, wenn du ein Ladenlokal hast oder zu den Kunden nach Hause fährst. Unternehmen, die nur online verkaufen, kommen nicht rein.",
+          "motivo": "«Businesses» es inglés; en alemán «Unternehmen»"
+        },
+        {
+          "antes": "Macht mir die KI einen Businessplan?",
+          "ahora": "Macht die KI mir einen Businessplan?",
+          "motivo": "«Macht mir» es incorrecto; debe ser «Macht mir die KI» con dativo, pero el original pregunta si la IA te hace un plan: «Macht mir die KI» suena raro; mejor «Mac"
+        },
+        {
+          "antes": "Ich will das hier aufziehen: [deine Idee in einem Satz]. Sei ein misstrauischer Kunde und ein Spielverderber-Partner. Nenn mir die fünf ernsthaftesten Gründe, warum es schiefgehen kann, und wie ich jeden davon diese Woch",
+          "ahora": "Ich will das hier aufziehen: [deine Idee in einem Satz]. Sei ein misstrauischer Kunde und ein Spielverderber als Partner. Nenn mir die fünf ernsthaftesten Gründe, warum es schiefgehen kann, und wie ich jeden davon diese ",
+          "motivo": "«Mach mir keine Mut» es incorrecto; además «Spielverderber-Partner» suena raro"
+        },
+        {
+          "antes": "Such im Internet nach Businesses, die [was du verkaufst] in [deiner Gegend] anbieten. Mach mir eine Tabelle mit Name, was sie anbieten, zu welchem Preis sie es verkaufen und worüber ihre Kunden meckern. Setz den Link zu ",
+          "ahora": "Such im Internet nach Unternehmen, die [was du verkaufst] in [deiner Gegend] anbieten. Mach mir eine Tabelle mit Name, was sie anbieten, zu welchem Preis sie es verkaufen und worüber ihre Kunden meckern. Setz den Link zu",
+          "motivo": "«Businesses» es inglés innecesario"
+        },
+        {
+          "antes": "<1>Kleb keine Kundendaten in den Chat.</1> Keine Namen, keine Telefonnummern, keine Rechnungen.",
+          "ahora": "<1>Füg keine Kundendaten in den Chat ein.</1> Keine Namen, keine Telefonnummern, keine Rechnungen.",
+          "motivo": "«Kleb keine Kundendaten» suena literal; se dice «füge ein»"
+        },
+        {
+          "antes": "<1>Niemand verdient Geld nur dadurch, dass er KI nutzt.</1> Wer dir einen Kurs verkauft, um damit reich zu werden, hat sein Geschäft schon gemacht: Du bist es.",
+          "ahora": "<1>Niemand verdient Geld nur dadurch, dass er KI nutzt.</1> Wer dir einen Kurs verkauft, um damit reich zu werden, hat sein Geschäft schon gemacht: Du bist sein Geschäft.",
+          "motivo": "«hat sein Geschäft schon gemacht» no transmite que el negocio eres tú"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "Dall'idea al primo cliente: cosa ti anticipa l'IA, quali strumenti danno gratis, i testi da copiare e cosa devi fare tu sì o sì.",
+          "ahora": "Dall'idea al primo cliente: cosa ti anticipa l'IA, quali strumenti danno gratis, i testi da copiare e cosa devi fare tu per forza.",
+          "motivo": "«sì o sì» es literal; en italiano se dice «per forza»"
+        },
+        {
+          "antes": "Scaricarla è gratis e include catalogo e risposte rapide. Qualche funzione sparsa è a pagamento.",
+          "ahora": "Scaricarla è gratis e include catalogo e risposte rapide. Qualche funzione singola è a pagamento.",
+          "motivo": "«funzione sparsa» no se dice; el original es «alguna función suelta»"
+        },
+        {
+          "antes": "Passa la frase all'IA con il primo testo qui sotto. Che ti cerchi i difetti, non che ti applauda.",
+          "ahora": "Passa la frase all'IA con il primo testo qui sotto. Chiedile di trovarti i difetti, non di applaudirti.",
+          "motivo": "«Che ti cerchi i difetti» es una construcción forzada"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 6,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "Berapa yang harus kamu jual supaya tidak rugi?",
+          "ahora": "Berapa yang harus aku jual supaya tidak rugi?",
+          "motivo": "Cambia el sujeto: el original pregunta cuánto tiene que vender él, no «tú»."
+        },
+        {
+          "antes": "Lakukan hal yang sama: biar AI yang mengerjakan sebagian besar pekerjaan, dan keputusan soal uang tetap pakai tanda tanganmu.",
+          "ahora": "Lakukan hal yang sama: biar AI yang mengerjakan sebagian pekerjaan, dan keputusan soal uang tetap pakai tanda tanganmu.",
+          "motivo": "«Sebagian besar» añade un dato que no está en el original."
+        },
+        {
+          "antes": "Dari ide sampai pelanggan pertama: apa yang bisa diramalkan AI untukmu, alat apa yang gratis, teks siap salin, dan apa yang tetap harus kamu lakukan sendiri.",
+          "ahora": "Dari ide sampai pelanggan pertama: apa yang bisa AI bantu lebih awal, alat apa yang gratis, teks siap salin, dan apa yang tetap harus kamu lakukan sendiri.",
+          "motivo": "«qué te adelanta» no es «meramalkan»; añade matiz"
+        },
+        {
+          "antes": "Berikan kalimat itu ke AI dengan teks pertama di bawah. Minta ia mencari celahnya, bukan memujimu.",
+          "ahora": "Berikan kalimat itu ke AI dengan teks pertama di bawah. Minta AI mencari celahnya, bukan memujimu.",
+          "motivo": "«Minta ia» suena raro; mejor «minta AI»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 8,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Onu anlattık: <1>sosyal medyanı yönetmene hangi yapay zekâ yardım eder</1>.",
+          "ahora": "Sana anlatıyoruz: <1>sosyal medyanı yönetmene hangi yapay zekâ yardım eder</1>.",
+          "motivo": "«Onu anlattık» no refleja «Te lo contamos»; suena a pasado"
+        },
+        {
+          "antes": "Yapay zekâ yardımıyla nasıl iş kurulur, bedava ve palavra yok",
+          "ahora": "Yapay zekâ yardımıyla nasıl iş kurulur, bedava ve abartı yok",
+          "motivo": "«palavra» es español; en turco se dice «abartı» o «şişirme»"
+        },
+        {
+          "antes": "Müşterilere bak: WhatsApp Business",
+          "ahora": "Müşterilerle ilgilen: WhatsApp Business",
+          "motivo": "«Atender a los clientes» es atenderlos, no «bakmak»"
+        },
+        {
+          "antes": "Cümleyi yapay zekâya aşağıdaki ilk metinle ver. Seni alkışlamasını değil, aksilikleri bulmasını iste.",
+          "ahora": "Cümleyi yapay zekâya aşağıdaki ilk metinle ver. Seni alkışlamasını değil, kusurları bulmasını iste.",
+          "motivo": "«pegas» son pegas/objeciones, no «aksilikler»"
+        },
+        {
+          "antes": "İnternette [ne satıyorsun] sunan işletmeleri [bölgen] için ara. Bana ad, ne sundukları, kaça sattıkları ve müşterilerinin neden şikâyet ettiğiyle bir tablo yap. Her verinin linkini koy. Bulamadığın bir şey olursa “bilmiy",
+          "ahora": "İnternette [bölgende] [ne satıyorsun] sunan işletmeleri ara. Bana ad, ne sundukları, kaça sattıkları ve müşterilerinin neden şikâyet ettiğiyle bir tablo yap. Her verinin linkini koy. Bulamadığın bir şey olursa “bilmiyoru",
+          "motivo": "«[bölgen] için ara» suena raro; el original dice «en [tu zona]»"
+        },
+        {
+          "antes": "<1>İzinler ve vergiler yaşadığın yere göre değişir.</1> Yapay zekâ sana başka bir yerin ya da eski kurallarını verebilir. Resmî siteden ya da bir mali müşavirden kontrol et.",
+          "ahora": "<1>İzinler ve vergiler yaşadığın yere göre değişir.</1> Yapay zekâ sana başka bir yerin ya da eski kuralların bilgisini verebilir. Resmî siteden ya da bir mali müşavirden kontrol et.",
+          "motivo": "«eski kurallarını» no concuerda; el original dice «unos antiguos»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 12,
+      "ejemplos": [
+        {
+          "antes": "OMPI: vragen over de wereldwijde merken database",
+          "ahora": "OMPI: vragen over de wereldwijde merkendatabase",
+          "motivo": "«merken database» separado y sin concordancia; compuesto en neerlandés"
+        },
+        {
+          "antes": "Dit zijn mijn cijfers: vaste kosten per maand [bedrag], verkoopprijs [bedrag], wat ik per verkoop uitgeef [bedrag]. Bereken hoeveel verkopen ik per maand nodig heb om geen verlies te draaien. Laat me de rekensom stap voo",
+          "ahora": "Dit zijn mijn cijfers: vaste kosten per maand [bedrag], verkoopprijs [bedrag], wat ik per verkoop uitgeef [bedrag]. Bereken hoeveel verkopen ik per maand nodig heb om geen verlies te draaien. Laat me de rekensom stap voo",
+          "motivo": "«verzint» debe ser imperativo «verzin»"
+        },
+        {
+          "antes": "<1>Kijk de rekening zelf na.</1> AI maakt ook fouten met optellen, en zegt het net zo zelfverzekerd.",
+          "ahora": "<1>Kijk de berekening zelf na.</1> AI maakt ook fouten met optellen, en zegt het net zo zelfverzekerd.",
+          "motivo": "«rekening» es factura; aquí es «berekening»"
+        },
+        {
+          "antes": "TokenTapas wordt bijna helemaal door AI gerund: zoeken, schrijven en vertalen. Maar het juridische, de belastingen en de betalingen doet een mens. Waarom? Omdat ze bij een probleem de AI niet gaan bellen.",
+          "ahora": "TokenTapas wordt bijna helemaal door AI gedaan: zoeken, schrijven en vertalen. Maar het juridische, de belastingen en de betalingen doet een mens. Waarom? Omdat ze bij een probleem de AI niet gaan bellen.",
+          "motivo": "«gerund» no existe; «gerund»→«gerund»/«gedaan»"
+        },
+        {
+          "antes": "<1>Geloof de cijfers niet zonder link.</1> Als hij zegt hoeveel een sector omzet, vraag dan de bron en open die.",
+          "ahora": "<1>Geloof de cijfers niet zonder link.</1> Als de AI zegt hoeveel een sector omzet, vraag dan de bron en open die.",
+          "motivo": "«hij» sin antecedente claro; mejor «de AI»"
+        },
+        {
+          "antes": "Hij kan je ideeën bij de vleet geven. Ze worden beter als je vertelt wat je kunt, hoeveel tijd je hebt en waar mensen nu al om vragen.",
+          "ahora": "De AI kan je ideeën bij de vleet geven. Ze worden beter als je vertelt wat je kunt, hoeveel tijd je hebt en waar mensen nu al om vragen.",
+          "motivo": "«Hij» sin antecedente claro; mejor «De AI»"
+        },
+        {
+          "antes": "ChatGPT, Claude, Gemini of een van de grote jongens. Om te praten en te schrijven heb je in het begin meer dan genoeg aan de gratis versie.",
+          "ahora": "ChatGPT, Claude, Gemini of een van de grote namen. Om te praten en te schrijven heb je in het begin meer dan genoeg aan de gratis versie.",
+          "motivo": "«de grote jongens» es coloquial y añade matiz; el original dice «cualquiera de los grandes»"
+        },
+        {
+          "antes": "Zoekt in heel veel websites en maakt een rapport met bronnen voor je. Je kunt gratis beginnen, maar het vreet aan je limiet: bewaar het voor de grote klussen.",
+          "ahora": "Zoekt in heel veel websites en maakt een rapport met bronnen voor je. Je kunt gratis beginnen, maar het kost veel van je limiet: bewaar het voor de grote klussen.",
+          "motivo": "«vreet aan je limiet» no es natural; «gasta mucho de tu límite»"
+        },
+        {
+          "antes": "De naam checken: de wereldwijde merkenbase",
+          "ahora": "De naam checken: de wereldwijde merken database",
+          "motivo": "«merkenbase» no existe; el original dice «base mundial de marcas»"
+        },
+        {
+          "antes": "Geef die zin aan de AI met de eerste tekst hieronder. Laat het de bezwaren zoeken, niet je toejuichen.",
+          "ahora": "Geef die zin aan de AI met de eerste tekst hieronder. Laat de AI de bezwaren zoeken, niet je toejuichen.",
+          "motivo": "«Laat het de bezwaren zoeken»: el sujeto es la IA, no «het»; además «toejuichen» es literal"
+        },
+        {
+          "antes": "Praat met tien mensen die je zouden kunnen kopen. Je moeder telt niet: die zegt overal ja op.",
+          "ahora": "Praat met tien mensen die iets bij je zouden kunnen kopen. Je moeder telt niet: die zegt overal ja op.",
+          "motivo": "«die je zouden kunnen kopen» es incorrecto: comprar es «kopen», pero el sujeto son personas que te compran a ti"
+        },
+        {
+          "antes": "De naam checken: de wereldwijde merken database",
+          "ahora": "De naam controleren: de wereldwijde merkendatabase",
+          "motivo": "«merken database» va separado; además «checken» es coloquial y el original dice «Comprobar»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Od pomysłu do pierwszego klienta: co AI podpowiada z góry, jakie narzędzia dają za darmo, teksty do skopiowania i to, co musisz zrobić sam(a) bez wyjątku.",
+          "ahora": "Od pomysłu do pierwszego klienta: co AI może ci powiedzieć z góry, jakie narzędzia dają za darmo, teksty do skopiowania i to, co musisz zrobić sam bez wyjątku.",
+          "motivo": "«sam(a)» no es forma neutra; además «podpowiada z góry» no es «te adelanta»"
+        },
+        {
+          "antes": "Zapisz pomysł w jednym zdaniu: co sprzedajesz, komu i jaki problem mu zdejmujesz. Jeśli nie mieści się w zdaniu, to jeszcze zielone.",
+          "ahora": "Zapisz pomysł w jednym zdaniu: co sprzedajesz, komu i jaki problem mu zdejmujesz. Jeśli nie mieści się w zdaniu, to jeszcze nie jest gotowy.",
+          "motivo": "«to jeszcze zielone» nie brzmi naturalnie"
+        },
+        {
+          "antes": "Pogadaj z dziesięcioma osobami, które mogłyby cię kupić. Mama się nie liczy: powie ci tak na wszystko.",
+          "ahora": "Pogadaj z dziesięcioma osobami, które mogłyby coś od ciebie kupić. Mama się nie liczy: powie ci tak na wszystko.",
+          "motivo": "«cię kupić» brzmi źle"
+        },
+        {
+          "antes": "Zamierzam pogadać z ludźmi, którzy mogliby mnie kupić: [co sprzedajesz]. Daj mi osiem pytań o to, co już robią dziś i za co już płacą, a nie o to, czy im się podoba mój pomysł. Krótkie i bez podpowiadania odpowiedzi.",
+          "ahora": "Zamierzam pogadać z ludźmi, którzy mogliby kupić ode mnie [co sprzedajesz]. Daj mi osiem pytań o to, co już robią dziś i za co już płacą, a nie o to, czy im się podoba mój pomysł. Krótkie i bez podpowiadania odpowiedzi.",
+          "motivo": "«kupić» significa comprar; el original dice «comprarme» (comprarme a mí)"
+        },
+        {
+          "antes": "Przykład na wymyślonych liczbach: masz {n1} stałych kosztów, bierzesz {n2}, a przy każdej sprzedaży wydajesz {n3}. Zostaje ci {n4} na sprzedaży. {n5} podzielone przez {n6} daje {n7} sprzedaży miesięcznie tylko po to, żeb",
+          "ahora": "Przykład na wymyślonych liczbach: masz {n1} stałych kosztów, bierzesz {n2}, a przy każdej sprzedaży wydajesz {n3}. Zostaje ci {n4} z każdej sprzedaży. {n5} podzielone przez {n6} daje {n7} sprzedaży miesięcznie tylko po t",
+          "motivo": "«na sprzedaży» no concuerda; «{n5} podzielone przez {n6}» es literal y poco natural"
+        },
+        {
+          "antes": "Czy AI powie mi, jaki biznes założyć?",
+          "ahora": "Czy AI może mi powiedzieć, jaki biznes założyć?",
+          "motivo": "«powie mi» es incorrecto; debe ser «powie mi» → «powie mi» no, es «powie mi» mal; correcto «powie mi» → «powie mi»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 5,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Cât trebuie să vinzi ca să nu pierzi?",
+          "ahora": "Cât trebuie să vând ca să nu pierd?",
+          "motivo": "cambia de persona: el original habla en primera persona"
+        },
+        {
+          "antes": "Ce AI e mai bun pentru o afacere?",
+          "ahora": "Ce AI e mai bună pentru o afacere?",
+          "motivo": "«AI» es femenino: «mai bună»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 14,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 4184,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 4245,
+      "por_revisar": 61,
+      "sellados": 61,
+      "corregidos": 6,
+      "ejemplos": [
+        {
+          "antes": "Söker på massor av webbplatser och gör en rapport med sina källor. Du kommer in gratis, men det tar mycket av din gräns: spara det till det stora.",
+          "ahora": "Söker på massor av webbplatser och gör en rapport med sina källor. Du kommer in gratis, men det tar mycket av din kvot: spara det till det stora.",
+          "motivo": "«din gräns» suena a traducción literal; mejor «din kvot»"
+        },
+        {
+          "antes": "Skriv idén i en mening: vad du säljer, till vem och vilket problem du löser. Om det inte får plats i en mening är den fortfarande grön.",
+          "ahora": "Skriv idén i en mening: vad du säljer, till vem och vilket problem du löser. Om det inte får plats i en mening är den fortfarande omogen.",
+          "motivo": "«fortfarande grön» no se usa así en sueco"
+        },
+        {
+          "antes": "Erbjud det i litet innan du spenderar: en beställning, en kort omgång, en helg.",
+          "ahora": "Erbjud det i liten skala innan du spenderar: en beställning, en kort omgång, en helg.",
+          "motivo": "«Erbjud det i litet» es literal; mejor «i liten skala»"
+        },
+        {
+          "antes": "<1>Gör tre versioner:</1> en bra, en normal och en dålig. Om du sjunker med den dåliga, börja mindre.",
+          "ahora": "<1>Gör tre versioner:</1> en bra, en normal och en dålig. Om du går under med den dåliga, börja mindre.",
+          "motivo": "«sjunker» no es lo que dice el original"
+        },
+        {
+          "antes": "Gör likadant: låt AI:n ta bort jobb och låt pengabesluten bära din signatur.",
+          "ahora": "Gör likadant: låt AI:n ta hand om en del av jobbet och låt pengabesluten bära din signatur.",
+          "motivo": "«ta bort jobb» suena a despedir; literal"
+        },
+        {
+          "antes": "Inte alltid. För att testa kan en sociala medier-sida och en telefon räcka. Om du vill ha en, kolla <1>vilken AI du ska använda för att skapa en webbplats</1>.",
+          "ahora": "Inte alltid. För att testa kan en sida i sociala medier och en telefon räcka. Om du vill ha en, kolla <1>vilken AI du ska använda för att skapa en webbplats</1>.",
+          "motivo": "«sociala medier-sida» mal formado"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 85,
+    "entrada": 112139,
+    "salida": 10635
   },
-  "gasto_dolares": 0,
+  "gasto_dolares": 0.023,
   "avisos": []
 }
