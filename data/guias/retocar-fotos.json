@@ -2,43 +2,43 @@
   "tarea": "retocar-fotos",
   "titulo": "¿Qué IA uso para retocar fotos?",
   "fecha": "2026-12-09",
-  "actualizado": "2026-12-17",
-  "generado": "2026-12-30",
-  "firma": "e526c55360f0f32b",
+  "actualizado": "2026-12-31",
+  "generado": "2026-12-31",
+  "firma": "501a2eed7af84e9e",
   "fuente_ranking": "lmarena",
   "aviso": null,
-  "resumen": "Para retocar fotos, hoy manda ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Gemini con Gemini Nano Banana 3, en el puesto 5 y Grok con Grok Imagine Image 2.0, en el puesto 9. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
+  "resumen": "Para retocar fotos, hoy manda ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Qwen con Qwen-Image-3.5, en el puesto 4 y Gemini con Gemini Nano Banana 3, en el puesto 6. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.",
   "ranking": [
     {
       "slug": "chatgpt",
       "nombre": "ChatGPT",
       "modelo": "GPT-Image-2.5 Sunburst",
       "posicion": 1,
-      "nota": 1518.41,
+      "nota": 1517.41,
+      "categoria": "image_edit:overall"
+    },
+    {
+      "slug": "qwen",
+      "nombre": "Qwen",
+      "modelo": "Qwen-Image-3.5",
+      "posicion": 4,
+      "nota": 1480.98,
       "categoria": "image_edit:overall"
     },
     {
       "slug": "gemini",
       "nombre": "Gemini",
       "modelo": "Gemini Nano Banana 3",
-      "posicion": 5,
-      "nota": 1470.55,
+      "posicion": 6,
+      "nota": 1469.92,
       "categoria": "image_edit:overall"
     },
     {
       "slug": "grok",
       "nombre": "Grok",
       "modelo": "Grok Imagine Image 2.0",
-      "posicion": 9,
-      "nota": 1438.43,
-      "categoria": "image_edit:overall"
-    },
-    {
-      "slug": "qwen",
-      "nombre": "Qwen",
-      "modelo": "Qwen-Image-2.1",
-      "posicion": 25,
-      "nota": 1363.39,
+      "posicion": 10,
+      "nota": 1438.33,
       "categoria": "image_edit:overall"
     }
   ],
@@ -50,19 +50,19 @@
       "Razona paso a paso",
       "Usa herramientas"
     ],
-    "gemini": [
-      "Entiende imágenes",
-      "Lee archivos y PDFs",
-      "Entiende audio",
-      "Entiende vídeo",
-      "Razona paso a paso"
-    ],
     "qwen": [
       "Entiende imágenes",
       "Lee archivos y PDFs",
       "Entiende vídeo",
       "Razona paso a paso",
       "Usa herramientas"
+    ],
+    "gemini": [
+      "Entiende imágenes",
+      "Lee archivos y PDFs",
+      "Entiende audio",
+      "Entiende vídeo",
+      "Razona paso a paso"
     ]
   },
   "fuentes": [
