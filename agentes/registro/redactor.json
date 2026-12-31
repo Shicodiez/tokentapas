@@ -1,8 +1,8 @@
 {
   "agente": "redactor",
   "version": 1,
-  "fecha": "2026-12-30T05:18:13.723Z",
-  "fecha_dia": "2026-12-30",
+  "fecha": "2026-12-31T05:19:26.324Z",
+  "fecha_dia": "2026-12-31",
   "modo": "programado (tras el Verificador)",
   "fuentes_revisadas": [
     {
@@ -178,33 +178,21 @@
     }
   ],
   "cambios_detectados": [],
-  "candidatos": 1,
-  "borradores": [
+  "candidatos": 0,
+  "borradores": [],
+  "actualizaciones": [],
+  "descartados": [
     {
-      "archivo": "2026-12-30-google-repasa-sus-60-anuncios-de-ia-de-2026-con-gemini-4-y.md",
-      "archivo_citas": "2026-12-30-google-repasa-sus-60-anuncios-de-ia-de-2026-con-gemini-4-y.json",
-      "titulo": "Google repasa sus 60 anuncios de IA de 2026, con Gemini 4 y Gemini Omni",
       "ia": "gemini",
-      "nombre": "Gemini",
+      "titulo": "60 of our biggest announcements in 2026",
+      "origen": "rss",
       "tipo": "modelo-nuevo",
-      "fuentes": [
-        "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
-      ],
-      "citas": 2,
-      "cifras_en_citas": true,
-      "ayuda_google": null
+      "motivo": "repetida: ya hay otra novedad de «gemini 4» en los últimos 7 días o en esta misma pasada"
     }
   ],
-  "actualizaciones": [],
-  "descartados": [],
   "trucos": {
     "publicados": [],
     "descartados": [
-      {
-        "ia": "kimi",
-        "url": "https://github.com/MoonshotAI/kimi-cli",
-        "motivo": "ya se había usado antes"
-      },
       {
         "ia": "chatgpt",
         "url": "https://github.com/openai/openai-cookbook",
@@ -214,7 +202,7 @@
         "ia": "chatgpt",
         "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2",
         "titulo": "Anuncio del RSS oficial de ChatGPT",
-        "motivo": "La página es una ficha técnica de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni procedimiento que un usuario…",
+        "motivo": "La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia de modelos existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú…",
         "inyeccion": false
       },
       {
@@ -266,7 +254,7 @@
         "ia": "copilot",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
         "titulo": "Anuncio del RSS oficial de Copilot",
-        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni opciones que un usuario pueda seguir para hacer un truco concreto con la IA.",
+        "motivo": "La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable.",
         "inyeccion": false
       },
       {
@@ -298,44 +286,49 @@
         "ia": "qwen",
         "url": "https://qwenlm.github.io/blog/gspo/",
         "titulo": "Anuncio del RSS oficial de Qwen",
-        "motivo": "La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco práctico ni pasos que un usuario pueda seguir con Qwen desde la app o la web. No hay…",
+        "motivo": "La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni truco práctico que un usuario pueda aplicar con Qwen; solo explica un problema de…",
         "inyeccion": false
       },
       {
         "ia": "qwen",
         "url": "https://qwenlm.github.io/blog/qwen-mt/",
         "motivo": "ya se había usado antes"
+      },
+      {
+        "ia": "kimi",
+        "url": "https://github.com/MoonshotAI/kimi-cli",
+        "motivo": "ya se había usado antes"
       }
     ],
     "ideas": {
-      "hacker_news": 11,
+      "hacker_news": 13,
       "paginas": 11,
       "repos": 9,
       "ejemplos_hn": [
         {
           "ia": "chatgpt",
           "titulo": "ChatGPT is not your friend",
-          "puntos": 145
+          "puntos": 258
         },
         {
           "ia": "chatgpt",
-          "titulo": "ChatGPT Codex accounts rerouting to \"GPT-6.2-Astra-degrade2-luna\" (GPT 5.6 Luna)",
-          "puntos": 35
+          "titulo": "ChatGPT refuses to say when Pearl Harbor was attacked to prevent mass shootings",
+          "puntos": 34
+        },
+        {
+          "ia": "claude",
+          "titulo": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+          "puntos": 1386
         },
         {
           "ia": "claude",
           "titulo": "Anthropic removes Claude feature that silently scanned your devices",
-          "puntos": 641
+          "puntos": 662
         },
         {
           "ia": "claude",
-          "titulo": "Opus 5.6 refuses to write Umber Finch",
-          "puntos": 85
-        },
-        {
-          "ia": "claude",
-          "titulo": "Claude Desktop ran hidden system checks on users' PCs",
-          "puntos": 83
+          "titulo": "Claude is refusing to do a ton of math now",
+          "puntos": 90
         },
         {
           "ia": "gemini",
@@ -343,14 +336,14 @@
           "puntos": 183
         },
         {
+          "ia": "grok",
+          "titulo": "SpaceX used Anthropic AI to train Grok",
+          "puntos": 493
+        },
+        {
           "ia": "deepseek",
           "titulo": "Attack yourself using DeepSeek API",
           "puntos": 32
-        },
-        {
-          "ia": "mistral",
-          "titulo": "Mistral AI discloses breach, asks users to rotate credentials",
-          "puntos": 168
         }
       ]
     },
@@ -359,101 +352,150 @@
       "error": null
     },
     "avisos": [
-      "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni procedimiento que un usuario….",
-      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni opciones que un usuario pueda seguir para hacer un truco concreto con la IA..",
-      "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco práctico ni pasos que un usuario pueda seguir con Qwen desde la app o la web. No hay….",
+      "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia de modelos existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú….",
+      "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+      "Truco descartado (Qwen): La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni truco práctico que un usuario pueda aplicar con Qwen; solo explica un problema de….",
       "Ningún truco confirmado hoy."
     ],
     "estado": "ok"
   },
   "trucos_gente": {
     "seleccionado": {
-      "act": "Reverse Prompt Engineer",
-      "fecha": "2026-12-30"
+      "act": "Success Stories",
+      "fecha": "2026-12-31"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/trucos-gente/propuesta.json",
-      "titulo": "Ingeniero inverso de prompts",
-      "para_que": "Sirve para adivinar qué prompt original pudo generar un texto, código o idea que ya tienes.",
-      "act": "Reverse Prompt Engineer"
+      "titulo": "Historias de éxito para tu proyecto",
+      "para_que": "Sirve para conseguir testimonios breves de usuarios que muestren el impacto real de tu proyecto.",
+      "act": "Success Stories"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de truco de la gente: «Ingeniero inverso de prompts»."
+      "Propuesta de truco de la gente: «Historias de éxito para tu proyecto»."
     ],
     "estado": "ok"
   },
   "montajes": {
     "seleccionado": {
-      "hilo_hn": "51022963",
-      "titulo": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB"
+      "hilo_hn": "51021826",
+      "titulo": "Show HN: Cubicles"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/montajes/propuesta.json",
-      "titulo": "Inferrax: motor de IA en Rust y Metal para Mac con chips Apple",
-      "hilo_hn": "https://news.ycombinator.com/item?id=51022963"
+      "titulo": "Cubicles: un juego web de oficina inspirado en Yoshi's Cookie",
+      "hilo_hn": "https://news.ycombinator.com/item?id=51021826"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de montaje: «Inferrax: motor de IA en Rust y Metal para Mac con chips Apple»."
+      "Propuesta de montaje: «Cubicles: un juego web de oficina inspirado en Yoshi's Cookie»."
     ],
     "estado": "ok"
   },
   "complementos": {
     "seleccionado": {
-      "repo": "https://github.com/s2b-dev/smart-second-brain",
-      "nombre": "smart-second-brain"
+      "repo": "https://github.com/bujue3709/GPT-Conversation-Toolkit",
+      "nombre": "GPT-Conversation-Toolkit"
     },
     "propuesta": {
       "archivo": "/home/runner/work/tokentapas/tokentapas/agentes/borradores/complementos/propuesta.json",
-      "nombre": "Smart Second Brain",
-      "repo": "https://github.com/s2b-dev/smart-second-brain"
+      "nombre": "GPT-Conversation-Toolkit",
+      "repo": "https://github.com/bujue3709/GPT-Conversation-Toolkit"
     },
     "descartados": [],
     "avisos": [
-      "Propuesta de complemento: «Smart Second Brain»."
+      "Propuesta de complemento: «GPT-Conversation-Toolkit»."
     ],
     "estado": "ok"
   },
   "guias": {
     "generadas": [
-      "dudas-del-dia-a-dia",
-      "escribir-correos-cartas-cv",
-      "escritura-creativa",
-      "mates-y-deberes",
-      "ciencia-e-historia",
-      "programar",
-      "crear-web-o-app",
       "crear-imagenes",
-      "retocar-fotos",
-      "crear-videos",
-      "leer-pdfs-y-documentos",
-      "entender-fotos-y-capturas",
-      "buscar-en-internet",
-      "traducir-e-idiomas",
-      "trabajo-y-negocio",
-      "papeles-y-tramites",
-      "temas-de-salud",
-      "ocio-deportes-cine-musica"
+      "retocar-fotos"
     ],
-    "omitidas": [],
+    "omitidas": [
+      {
+        "tarea": "dudas-del-dia-a-dia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "escribir-correos-cartas-cv",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "escritura-creativa",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "mates-y-deberes",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ciencia-e-historia",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "programar",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "crear-web-o-app",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "crear-videos",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "leer-pdfs-y-documentos",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "entender-fotos-y-capturas",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "buscar-en-internet",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "traducir-e-idiomas",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "trabajo-y-negocio",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "papeles-y-tramites",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "temas-de-salud",
+        "motivo": "no han cambiado los resultados"
+      },
+      {
+        "tarea": "ocio-deportes-cine-musica",
+        "motivo": "no han cambiado los resultados"
+      }
+    ],
     "avisos": []
   },
   "avisos": [
-    "Propuesta de truco de la gente: «Ingeniero inverso de prompts».",
-    "Propuesta de montaje: «Inferrax: motor de IA en Rust y Metal para Mac con chips Apple».",
-    "Propuesta de complemento: «Smart Second Brain».",
-    "Truco descartado (ChatGPT): La página es una ficha técnica de seguridad del modelo GPT-5.2: solo describe la familia de modelos, su enfoque de mitigación de riesgos y los datos de entrenamiento. No explica ninguna función, botón, menú ni procedimiento que un usuario….",
-    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de Copilot. No da pasos, funciones ni opciones que un usuario pueda seguir para hacer un truco concreto con la IA..",
-    "Truco descartado (Qwen): La página oficial es un artículo de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, truco práctico ni pasos que un usuario pueda seguir con Qwen desde la app o la web. No hay….",
+    "Propuesta de truco de la gente: «Historias de éxito para tu proyecto».",
+    "Propuesta de montaje: «Cubicles: un juego web de oficina inspirado en Yoshi's Cookie».",
+    "Propuesta de complemento: «GPT-Conversation-Toolkit».",
+    "Truco descartado (ChatGPT): La página es una ficha de seguridad del modelo GPT-5.2: solo explica que la familia de modelos existe, que su enfoque de mitigación de riesgos es parecido al de GPT-5 y GPT-5.1 y con qué datos se entrenó. No da ninguna función, botón, menú….",
+    "Truco descartado (Copilot): La página es un artículo de opinión sobre seguridad y regulación de la IA, no una guía práctica de uso de Copilot. No da pasos, funciones ni instrucciones que se puedan convertir en un truco honesto y verificable..",
+    "Truco descartado (Qwen): La página es un anuncio de investigación sobre un algoritmo de entrenamiento (GSPO) para modelos de lenguaje. No describe ninguna función, app, GPT, Skill ni truco práctico que un usuario pueda aplicar con Qwen; solo explica un problema de….",
     "Ningún truco confirmado hoy."
   ],
   "snapshot": {
     "anterior": "snapshot",
     "guardado": true,
-    "fecha": "2026-12-30"
+    "fecha": "2026-12-31"
   },
-  "resumen": "Ha revisado 19 fuentes de novedades. Ha dejado 1 borrador. Ningún truco confirmado hoy.",
-  "duracion_seg": 42,
+  "resumen": "Ha revisado 19 fuentes de novedades. No había nada que mereciera la pena hoy. Ningún truco confirmado hoy.",
+  "duracion_seg": 23,
   "estado": "ok"
 }
