@@ -1,1134 +1,1233 @@
 {
-  "fecha": "2026-12-31T22:47",
+  "fecha": "2026-12-31T23:02",
   "fecha_dia": "2026-12-31",
   "estado": "ojo",
-  "resumen": "5065 textos revisados y dados por buenos, 343 correcciones; quedan 4 sin sello.",
-  "segundos": 193,
+  "resumen": "5382 textos revisados y dados por buenos, 401 correcciones; quedan 6 sin sello.",
+  "segundos": 223,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 4669,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 7,
+      "en_uso": 5157,
+      "por_revisar": 488,
+      "sellados": 488,
+      "corregidos": 21,
       "ejemplos": [
         {
-          "antes": "Sure, and a good one. Also ask it to explain each mistake so you learn.",
-          "ahora": "Yes, and very well. Also ask it to explain each mistake so you learn.",
-          "motivo": "«Sure, and a good one» no responde a «¿Vale?»; suena raro"
+          "antes": "Some can, if you connect it. It's explained in <1>the connectors class</1>.",
+          "ahora": "Some can, if you connect them. It's explained in <1>the connectors lesson</1>.",
+          "motivo": "«connect it» no concuerda con «Some»; «the connectors class» suena a traducción literal"
         },
         {
-          "antes": "See which one got you the first time and which one you’d have to correct less.",
-          "ahora": "See which one understood you right away and which one you’d have to correct less.",
-          "motivo": "«got you the first time» no expresa «te ha entendido a la primera»"
+          "antes": "Change only the background to [the one you want]. The person stays the same: same face, same clothes, same pose. Make the background light match theirs.",
+          "ahora": "Change only the background to [the one you want]. The person stays the same: same face, same clothes, same pose. Make the background lighting match theirs.",
+          "motivo": "«theirs» no concuerda con «the person»; además «background light» suena raro"
         },
         {
-          "antes": "Explain [topic] to me in ten lines and then tell me which part of your answer you trust yourself least on.",
-          "ahora": "Explain [topic] to me in ten lines and then tell me which part of your answer you're least sure about.",
-          "motivo": "frase enrevesada y poco natural"
+          "antes": "<1>Watch what's in the background.</1> License plates, papers and screens go up with the photo too.",
+          "ahora": "<1>Watch what's in the background.</1> License plates, papers and screens get uploaded with the photo too.",
+          "motivo": "«go up with the photo» es literal; no se entiende"
         },
         {
-          "antes": "Look at the links they give you: open two from each and see if they say what it says.",
-          "ahora": "Look at the links they give you: open two from each and see if they say what they say.",
-          "motivo": "«lo que ella dice» no se corresponde con el original; el sujeto es «ellos»"
+          "antes": "In the editor you run your finger over what's left over and it disappears.",
+          "ahora": "In the editor you run your finger over what you want to remove and it disappears.",
+          "motivo": "«what's left over» significa «lo que sobra» en otro sentido; aquí es «lo que no quieres»"
         },
         {
-          "antes": "Be the person receiving it who has eighty more. What do you notice in ten seconds? Do you keep it or toss it? Be honest.",
-          "ahora": "Be the person receiving it, with eighty more to go through. What do you notice in ten seconds? Do you keep it or toss it? Be honest.",
-          "motivo": "«Be the person receiving it who has eighty more» es incomprensible; el original dice «tiene ochenta más» (otros currículums)."
+          "antes": "Remove [what's left over] from this photo and fill the gap with what would be behind it. Don't touch the faces, the light or the colors.",
+          "ahora": "Remove [what you don't want] from this photo and fill the gap with what would be behind it. Don't touch the faces, the light or the colors.",
+          "motivo": "«what's left over» no encaja con «lo que sobra» (lo que sobra en la foto)"
         },
         {
-          "antes": "Tell it what you have done: caring for someone, organizing a party, selling online. That counts too.",
-          "ahora": "Tell it what you have done: caring for someone, organizing parties, selling online. That counts too.",
-          "motivo": "«unas fiestas» (plural) se traduce como «a party» (singular); falta el plural."
+          "antes": "I've got all the chapters summarized. Now tell me the book in ten lines, like a friend who hasn't read it, and tell me who you wouldn't recommend it to.",
+          "ahora": "I've got all the chapters summarized. Now tell me the book in ten lines, like to a friend who hasn't read it, and tell me who you wouldn't recommend it to.",
+          "motivo": "«como a un amigo» se traduce como «like a friend», no «like to a friend»; falta «to»"
         },
         {
-          "antes": "Look at the links they give you: open two from each and see if they say what they say.",
-          "ahora": "Look at the links they give you: open two from each and see if they say what she says.",
-          "motivo": "«what they say» no concuerda con «she says»; se pierde el referente femenino"
+          "antes": "The summary, sure: ask for it in your language. The whole book, it won't fit and you shouldn't.",
+          "ahora": "The summary, sure: ask for it in your language. The whole book, it won't fit and you shouldn't ask for it.",
+          "motivo": "«ni cabe ni debes» suena literal; falta verbo en la segunda parte"
+        },
+        {
+          "antes": "If the video shows things without saying them, the summary eats them up. Nobody can summarize a recipe with no voice.",
+          "ahora": "If the video shows things without saying them, the summary misses them. Nobody can summarize a recipe with no narration.",
+          "motivo": "«the summary eats them up» es literal; «recipe with no voice» suena raro"
+        },
+        {
+          "antes": "Paste the link with the first text below.",
+          "ahora": "Paste the link with the first prompt below.",
+          "motivo": "«the first text below» suena a traducción literal"
+        },
+        {
+          "antes": "Paste the address and ask it for a list of text fails, with the exact sentence for each one.",
+          "ahora": "Paste the address and ask it for a list of problems with the text, with the exact sentence for each one.",
+          "motivo": "«text fails» suena a traducción literal"
+        },
+        {
+          "antes": "Check each fail on your website before touching anything. It'll have made some of them up.",
+          "ahora": "Check each problem on your website before touching anything. It'll have made some of them up.",
+          "motivo": "«fail» como sustantivo no se usa así en inglés"
+        },
+        {
+          "antes": "Read this page: [paste the address]. Look for sentences that don't make sense, typos, facts that contradict each other and customer questions left unanswered. For each fail, copy the exact sentence and suggest another on",
+          "ahora": "Read this page: [paste the address]. Look for sentences that don't make sense, typos, facts that contradict each other and customer questions left unanswered. For each problem, copy the exact sentence and suggest another",
+          "motivo": "«fail» como sustantivo no se usa así en inglés"
+        },
+        {
+          "antes": "Three fails that weren't fails",
+          "ahora": "Three problems that weren't problems",
+          "motivo": "«fails» como sustantivo no se usa así en inglés"
+        },
+        {
+          "antes": "At TokenTapas we ran our whole website past several AIs to have them point out our flaws. They found good stuff: repeated texts, missing dates, a title or two that was too long.",
+          "ahora": "At TokenTapas we ran our whole website past several AIs to see what they'd find wrong with it. They found some good things: repeated texts, missing dates, a title or two that was too long.",
+          "motivo": "«to have them point out our flaws» no refleja «sacaran los colores»; «good stuff» no es «cosas buenas»"
+        },
+        {
+          "antes": "But in one of those reviews, three of the fails were false: it had looked at an old copy of the page. If we'd listened to it, we'd have broken what was working. Since then, we look first and touch later.",
+          "ahora": "But in one of those reviews, three of the problems were false: it had looked at an old copy of the page. If we'd listened to it, we'd have broken what was working. Since then, we look first and touch later.",
+          "motivo": "«fails» como sustantivo no se usa así en inglés"
+        },
+        {
+          "antes": "<1>Ask for the exact sentence.</1> A fail without the copied sentence can't be checked.",
+          "ahora": "<1>Ask for the exact sentence.</1> A problem without the copied sentence can't be checked.",
+          "motivo": "«fail» como sustantivo no se usa así en inglés"
+        },
+        {
+          "antes": "Read what it’s written. It has to be short and it has to say when it’s used.",
+          "ahora": "Read what it has written. It has to be short and it has to say when it’s used.",
+          "motivo": "«Read what it’s written» es incorrecto; el original dice «Lee lo que ha escrito» (lo que ha escrito la IA)."
+        },
+        {
+          "antes": "Look at this whole conversation. What have you had to repeat to me? Turn it into a skill so it doesn’t happen again.",
+          "ahora": "Look at this whole conversation. What have I had to repeat to you? Turn it into a skill so it doesn’t happen again.",
+          "motivo": "Invierte el sentido: el original pregunta qué le ha tenido que repetir él a la IA."
+        },
+        {
+          "antes": "Creates them, merges them or pulls out what's inside.",
+          "ahora": "It creates them, merges them or pulls out what's inside.",
+          "motivo": "Falta el sujeto: el original habla de «los» (los archivos), no de un sujeto implícito «you»."
+        },
+        {
+          "antes": "Anthropic, the company behind Claude, has an open drawer of example skills. It warns that they're for learning and that you need to test them. These are the ones that get the most use:",
+          "ahora": "Anthropic, the company behind Claude, has an open collection of example skills. It warns that they're for learning and that you need to test them. These are the most useful ones:",
+          "motivo": "«get the most use» no equivale a «dan más juego»; «open drawer» suena raro."
+        },
+        {
+          "antes": "<1>Spending less:</1> short answers, don’t reread what it’s already read, and let you know when it’s time to open a new chat.",
+          "ahora": "<1>Spending less:</1> short answers, not rereading what it’s already read, and letting you know when it’s time to open a new chat.",
+          "motivo": "Mezcla de imperativos y falta de concordancia con «respuestas cortas»; «let you know» cambia el sujeto."
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 12,
+      "rechazadas": 14,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 4669,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 39,
+      "en_uso": 5159,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 28,
       "ejemplos": [
         {
-          "antes": "<1>As duas têm chats que não ficam:</1> temporário no Gemini e anônimo no Claude.",
-          "ahora": "<1>As duas têm chats que não ficam:</1> temporário no Gemini e de incógnito no Claude.",
-          "motivo": "«anônimo» no es el término de Claude; el original dice «de incógnito»"
+          "antes": "<1>O uso acaba.</1> Os limites se renovam a cada cinco horas e ainda tem um teto semanal. As imagens gastam mais que conversar.",
+          "ahora": "<1>Você fica sem uso.</1> Os limites se renovam a cada cinco horas e ainda há um teto semanal. As imagens gastam mais que conversar.",
+          "motivo": "«O uso acaba» pierde el matiz de «se te acaba»; «ainda tem» es coloquial y falta concordancia"
         },
         {
-          "antes": "Posso usar os dois?",
-          "ahora": "Posso usar as duas?",
-          "motivo": "«os dois» no concuerda con «las dos» (femenino)"
+          "antes": "Pode ter marcas de que foi feita por IA. Não tente tirar: elas estão lá para ninguém se confundir.",
+          "ahora": "Pode ter marcas de que foi feita por IA. Não tente tirar: elas estão lá para que ninguém se confunda.",
+          "motivo": "«para ninguém se confundir» suena a traducción literal"
         },
         {
-          "antes": "Uma loja, uma companhia aérea ou o banco: o que contar para a IA, o texto para copiar e como pedir para que te deem atenção. Sem leis inventadas.",
-          "ahora": "Uma loja, uma companhia aérea ou o banco: o que contar para a IA, o texto para copiar e como pedir para que te deem bola. Sem leis inventadas.",
-          "motivo": "«te deem atenção» no es «te hagan caso»"
+          "antes": "Algumas sim, se você conectar. Está explicado em <1>a aula de conectores</1>.",
+          "ahora": "Algumas sim, se você conectar nele. Está explicado em <1>a aula de conectores</1>.",
+          "motivo": "«se você conectar» añade el sujeto; el original es «si se lo conectas»"
         },
         {
-          "antes": "Dê para a IA os fatos com as datas, os números de pedido ou de contrato e o que você quer que façam. Peça uma carta curta, com um único pedido e um prazo. E que não cite nenhuma lei: se precisar de uma, você procura em u",
-          "ahora": "Dê à IA os fatos com as datas, os números de pedido ou de contrato e o que você quer que façam. Peça uma carta curta, com um único pedido e um prazo. E que não cite nenhuma lei: se precisar de uma, você procura em um sit",
-          "motivo": "«Dê para a IA» suena raro; mejor «Dê à IA»"
+          "antes": "Sim: diga quem tem em casa, o que cada um faz e peça a tabela com um nome por tarefa.",
+          "ahora": "Sim: diga quem mora em casa, o que cada um faz e peça a tabela com um nome por tarefa.",
+          "motivo": "«quem tem em casa» es incorrecto; debe ser «quem mora em casa»"
         },
         {
-          "antes": "Conte para a IA como contaria para um amigo, com o primeiro texto dos de baixo.",
-          "ahora": "Conte para a IA como contaria a um amigo, com o primeiro texto dos de baixo.",
-          "motivo": "«contaria para um amigo» no es natural; «como contaria a um amigo»"
+          "antes": "Close de [objeto] em cima de uma mesa de madeira usada. Câmera com o fundo desfocado, luz natural lateral e sombras suaves. Que apareçam a textura, alguma marca de dedo e poeira.",
+          "ahora": "Primeiro plano de [objeto] em cima de uma mesa de madeira usada. Câmera com o fundo desfocado, luz natural lateral e sombras suaves. Que apareçam a textura, alguma marca de dedo e poeira.",
+          "motivo": "«Close» está en inglés; en portugués se dice «primeiro plano»"
         },
         {
-          "antes": "Cria e retoca suas fotos. O Claude não faz fotos nem ilustrações; faz diagramas e gráficos dentro do chat.",
-          "ahora": "As cria e retoca suas fotos. O Claude não faz fotos nem ilustrações; faz diagramas e gráficos dentro do chat.",
-          "motivo": "«Cria» sin sujeto suena raro; el original dice «Las crea»"
+          "antes": "A cola",
+          "ahora": "A colinha",
+          "motivo": "«Cola» en portugués es pegamento; «chuleta» es «cola» solo en España, en Brasil es «cola» de consulta pero se dice «colinha»"
         },
         {
-          "antes": "<1>Você programa ou quer uma página pequena:</1> veja <2>criar uma página ou um app</2>.",
-          "ahora": "<1>Você programa ou quer uma web pequena:</1> veja <2>criar uma web ou um app</2>.",
-          "motivo": "«página» cambia «web»; el original dice «web pequeña»"
+          "antes": "<1>Não usa para enganar.</1> Um quarto que não existe num anúncio ou um produto que não é assim podem te trazer uma dor de cabeça séria.",
+          "ahora": "<1>Não use para enganar.</1> Um quarto que não existe num anúncio ou um produto que não é assim podem te trazer uma dor de cabeça séria.",
+          "motivo": "«Não usa» mezcla el imperativo de tú con el resto en você; debe ser «Não use»"
         },
         {
-          "antes": "É um relatório do trabalho. Quero saber o que se decide, quanto tempo tem e o que cabe a mim, que sou [seu cargo]. O resto, por cima.",
-          "ahora": "É um relatório do trabalho. Quero saber o que se decide, quanto tempo há e o que cabe a mim, que sou [seu cargo]. O resto, por cima.",
-          "motivo": "«quanto tempo tem» suena literal; mejor «quanto tempo há»"
+          "antes": "Porque ela inventa do zero. Para não começar de novo, peça mudanças na que você já gosta.",
+          "ahora": "Porque ela inventa do zero. Para não começar de novo, peça mudanças naquela de que você já gosta.",
+          "motivo": "«na que» es español; además «peça» mezcla usted con você"
         },
         {
-          "antes": "Guarde uma cópia e anote a data. Se não responderem, use o terceiro texto.",
-          "ahora": "Guarda uma cópia e anota a data. Se não responderem, usa o terceiro texto.",
-          "motivo": "mezcla usted/tú: «Guarde», «anote», «use» con «Se não responderem»"
+          "antes": "No iPhone, segure o dedo sobre a pessoa e copie: sai recortada. Em qualquer outro aparelho, sobe no Adobe Firefly ou pede ao Gemini ou ao ChatGPT. Tudo dá para fazer de graça. Salve em PNG: em JPG o fundo volta, e volta ",
+          "ahora": "No iPhone, segure o dedo sobre a pessoa e copie: sai recortada. Em qualquer outro aparelho, suba no Adobe Firefly ou peça ao Gemini ou ao ChatGPT. Tudo dá para fazer de graça. Salve em PNG: em JPG o fundo volta, e volta ",
+          "motivo": "mezcla você (segure, copie) con imperativo de usted (sobe, pede, salve)"
         },
         {
-          "antes": "Me responderam isto: [cole aqui]. Estão me dizendo sim, não ou estão me enrolando? Escreva uma resposta que volte ao que eu pedi.",
-          "ahora": "Me responderam isto: [cole aqui]. Estão me dizendo sim, não ou estão me enrolando? Escreve uma resposta que volte ao que eu pedi.",
-          "motivo": "mezcla tú/usted: «Escreva» con «Estão me dizendo»"
+          "antes": "Os dois têm modelos pequenos. Comece por um pequeno do Qwen, que tem de vários tamanhos.",
+          "ahora": "Os dois têm modelos pequenos. Comece por um pequeno do Qwen, que tem vários tamanhos.",
+          "motivo": "«que tem de vários tamanhos» suena literal"
         },
         {
-          "antes": "Reclamei em [data] e não me responderam. Escreva um segundo aviso de cinco linhas que lembre a primeira carta e diga que vou recorrer ao órgão de defesa do consumidor se não houver resposta em [data].",
-          "ahora": "Reclamei em [data] e não me responderam. Escreve um segundo aviso de cinco linhas que lembre a primeira carta e diga que vou recorrer ao órgão de defesa do consumidor se não houver resposta em [data].",
-          "motivo": "mezcla tú/usted: «Escreva» con «vou recorrer»"
+          "antes": "Você tem o detalhe em <1>analisar documentos com IA</1>.",
+          "ahora": "Você encontra os detalhes em <1>analisar documentos com IA</1>.",
+          "motivo": "«Você tem o detalhe» suena literal; falta artículo y naturalidad"
         },
         {
-          "antes": "Esta é a minha carta: [cole aqui]. Faça o papel da empresa e procure por onde ela escaparia. Depois tampe esses buracos para mim.",
-          "ahora": "Esta é a minha carta: [cole aqui]. Faz o papel da empresa e procura por onde ela escaparia. Depois tampa esses buracos para mim.",
-          "motivo": "mezcla tú/usted: «Faça» con «tampe»"
+          "antes": "Três maneiras, da mais rápida à mais caprichada",
+          "ahora": "Três maneiras, da mais rápida à mais refinada",
+          "motivo": "«caprichada» no equivale a «fina» en este contexto"
         },
         {
-          "antes": "<1>Uma loja:</1> diga se quer a troca, o conserto ou o dinheiro de volta. As fotos do defeito, em anexo.",
-          "ahora": "<1>Uma loja:</1> diz se quer a troca, o conserto ou o dinheiro de volta. As fotos do defeito, em anexo.",
-          "motivo": "mezcla tú/usted: «diga» con «quer»"
+          "antes": "Se o vídeo mostra coisas sem dizer, o resumo engole. Uma receita sem voz ninguém resume.",
+          "ahora": "Se o vídeo mostra coisas sem dizê-las, o resumo as engole. Uma receita sem voz ninguém resume.",
+          "motivo": "«o resumo engole» suena literal; falta objeto"
         },
         {
-          "antes": "<1>Uma companhia aérea:</1> voo, data, horário previsto e horário real. Guarde o cartão de embarque.",
-          "ahora": "<1>Uma companhia aérea:</1> voo, data, horário previsto e horário real. Guarda o cartão de embarque.",
-          "motivo": "mezcla tú/usted: «Guarde» con «voo»"
+          "antes": "Cole o link com o primeiro texto dos de baixo.",
+          "ahora": "Cole o link com o primeiro texto abaixo.",
+          "motivo": "«dos de baixo» es literal; en portugués se dice «abaixo»"
         },
         {
-          "antes": "<1>O locador ou um vizinho:</1> comece conversando. A carta, se não funcionar.",
-          "ahora": "<1>O locador ou um vizinho:</1> começa conversando. A carta, se não funcionar.",
-          "motivo": "mezcla tú/usted: «comece» con «conversando»"
+          "antes": "<1>Resumir para você está tudo bem.</1> Publicar o resumo como se fosse seu, não. E quem fez o vídeo agradece sua visita.",
+          "ahora": "<1>Resumir para você está tudo bem.</1> Publicar o resumo como se fosse seu, não. E quem fez o vídeo fica feliz com sua visita.",
+          "motivo": "«agradece sua visita» cambia el sentido: el original dice que le viene bien la visita"
         },
         {
-          "antes": "<1>Não cole seus dados bancários, seu documento nem seu endereço.</1> Deixe espaços em branco e preencha você mesmo.",
-          "ahora": "<1>Não cole seus dados bancários, seu documento nem seu endereço.</1> Deixa espaços em branco e preenche você mesmo.",
-          "motivo": "mezcla tú/usted: «Deixe» con «preencha»"
+          "antes": "O que vai bem em cada caso",
+          "ahora": "O que funciona bem em cada caso",
+          "motivo": "«vai bem» suena literal; en portugués se dice «funciona bem»"
         },
         {
-          "antes": "<1>Há prazos para reclamar</1> e eles mudam conforme onde você mora. Confira no site oficial de defesa do consumidor.",
-          "ahora": "<1>Há prazos para reclamar</1> e eles mudam conforme onde você mora. Confere no site oficial de defesa do consumidor.",
-          "motivo": "mezcla tú/usted: «Confira» con «você mora»"
+          "antes": "Posso fazer com muitas fotos de uma vez?",
+          "ahora": "Dá para fazer com muitas fotos de uma vez?",
+          "motivo": "«Posso fazer» no es natural; se dice «Dá para fazer»"
         },
         {
-          "antes": "A classificação muda com frequência. Veja a do dia em <1>Qual IA usar para papéis e trâmites?</1>.",
-          "ahora": "A classificação muda com frequência. Vê a do dia em <1>Qual IA usar para papéis e trâmites?</1>.",
-          "motivo": "mezcla tú/usted: «Veja» con «muda»"
+          "antes": "De uma em uma é grátis. Para centenas, tem programas à parte.",
+          "ahora": "Uma de cada vez é grátis. Para centenas, tem programas à parte.",
+          "motivo": "«De uma em uma» es literal; se dice «Uma de cada vez»"
         },
         {
-          "antes": "Sim, mas peça “firme”. Com “dura” ela fica teatral e você perde a razão.",
-          "ahora": "Sim, mas pede “firme”. Com “dura” ela fica teatral e você perde a razão.",
-          "motivo": "mezcla tú/usted: «peça» con «você perde»"
+          "antes": "Sim. Você tem em <1>modificar imagens com Gemini</1>.",
+          "ahora": "Sim. Está em <1>modificar imagens com Gemini</1>.",
+          "motivo": "«Você tem em» suena literal; se dice «Está em»"
         },
         {
-          "antes": "Não peça para ele “melhorar” o texto: peça para corrigir os erros, não mudar seu jeito de falar e te mostrar uma lista com cada mudança. Assim continua sendo seu. Qualquer chat de IA faz isso de graça.",
-          "ahora": "Não peça para ele “melhorar” o texto: peça para corrigir os erros, que não mude seu jeito de falar e que te mostre uma lista com cada mudança. Assim continua sendo seu. Qualquer chat de IA faz isso de graça.",
-          "motivo": "falta «que» antes de «não mudar»"
+          "antes": "É do Google, é grátis e não pede conta. Dá nota no celular e no computador: de {n1} para cima, tudo bem.",
+          "ahora": "É do Google, é grátis e não pede conta. Dá nota no celular e no computador: de {n1} para cima, está bom.",
+          "motivo": "«tudo bem» no equivale a «bien» como nota"
         },
         {
-          "antes": "Conta à IA o que queres anotar e o que queres que saia sozinho, como o total ou o que falta. O Claude cria-te o ficheiro de Excel, o ChatGPT pode trabalhar dentro do Excel e das Folhas de Cálculo do Google, e qualquer um",
-          "ahora": "Conta à IA o que queres anotar e o que queres que saia sozinho, como o total ou o que falta. O Claude cria o arquivo de Excel para você, o ChatGPT pode trabalhar dentro do Excel e do Google Sheets, e qualquer um te dá a ",
-          "motivo": "«Folhas de Cálculo do Google» no es el nombre; además «cria-te o ficheiro» suena a traducción literal"
+          "antes": "Abra o seu site no celular e tire um print da primeira tela, sem rolar.",
+          "ahora": "Abra o seu site no celular e tire uma captura de tela da primeira tela, sem rolar.",
+          "motivo": "«print» en inglés; mezcla de trato (abra/subir)"
         },
         {
-          "antes": "Três formas de o fazer",
-          "ahora": "Três formas de fazer isso",
-          "motivo": "«de o fazer» es portugués europeo; en Brasil se dice «de fazer»"
+          "antes": "Este print é a primeira coisa que se vê ao entrar num site. Sem eu te contar nada, me diga: a que eles se dedicam, para quem é e o que eu deveria apertar. Se algo não ficar claro em cinco segundos, me diga.",
+          "ahora": "Esta captura é a primeira coisa que se vê ao entrar num site. Sem eu te contar nada, me diga: a que eles se dedicam, para quem é e o que eu deveria apertar. Se algo não ficar claro em cinco segundos, me diga.",
+          "motivo": "«print» en inglés; mezcla de trato (diga/apertar)"
         },
         {
-          "antes": "Descreves-lho e dá-te um Excel para descarregar. É preciso ter ligada a criação de ficheiros nas definições.",
-          "ahora": "Você descreve e ele te dá um Excel para baixar. É preciso ter ligada a criação de arquivos nas configurações.",
-          "motivo": "«Descreves-lho» es portugués europeo y suena forzado"
+          "antes": "Faça de cliente com pressa que entra pelo celular e quer [comprar, reservar, marcar horário]. Me conte passo a passo o que você faria neste site e onde iria embora. Estes são os prints: [suba-os].",
+          "ahora": "Faça de cliente com pressa que entra pelo celular e quer [comprar, reservar, marcar horário]. Me conte passo a passo o que você faria neste site e onde iria embora. Estas são as capturas: [suba-as].",
+          "motivo": "«prints» en inglés; mezcla de trato (faça/conte)"
         },
         {
-          "antes": "Há um suplemento para o Excel e outro para as Folhas de Cálculo do Google. Funciona também com a conta grátis.",
-          "ahora": "Há um suplemento para o Excel e outro para o Google Sheets. Funciona também com a conta grátis.",
-          "motivo": "«Folhas de Cálculo do Google» no es el nombre del producto"
+          "antes": "No TokenTapas a gente passou o site inteiro para várias IAs para que elas nos apontassem os defeitos. Elas acharam coisas boas: textos repetidos, datas que faltavam, algum título comprido demais.",
+          "ahora": "No TokenTapas a gente passou o site inteiro para várias IAs para que elas nos apontassem os defeitos. Elas encontraram problemas: textos repetidos, datas que faltavam, algum título comprido demais.",
+          "motivo": "«coisas boas» contradice el original (defectos)"
         },
         {
-          "antes": "Dizes-lhe o que há em cada coluna e dá-te a linha para colar.",
-          "ahora": "Você diz o que há em cada coluna e ele te dá a linha para colar.",
-          "motivo": "«Dizes-lhe» es portugués europeo"
+          "antes": "Mas numa dessas revisões, três dos erros eram falsos: elas tinham olhado uma cópia velha da página. Se a gente tivesse dado bola, quebrávamos o que estava bom. Desde então, primeiro se olha e depois se mexe.",
+          "ahora": "Mas numa dessas revisões, três dos erros eram falsos: elas tinham olhado uma cópia velha da página. Se a gente tivesse feito caso, teríamos quebrado o que estava bom. Desde então, primeiro se olha e depois se mexe.",
+          "motivo": "«dado bola» no es la expresión; «quebrávamos» suena raro"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 44,
+      "rechazadas": 48,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 28,
+      "en_uso": 5196,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 30,
       "ejemplos": [
         {
-          "antes": "Explique-le à quelqu’un qui ne connaît rien au sujet. Pas de sigles sans explication. À la fin, répétez les trois idées à retenir.",
-          "ahora": "Explique-le à quelqu’un qui ne connaît rien au sujet. Pas de sigles sans explication. À la fin, répète les trois idées à retenir.",
-          "motivo": "mezcla tú y usted (répétez)"
+          "antes": "L’IA répartit à merveille les heures d’un robot : sans embouteillages, sans appels et sans fatigue. Le lundi à dix heures du matin, ce plan est déjà du papier mouillé.",
+          "ahora": "L’IA répartit à merveille les heures d’un robot : sans embouteillages, sans appels et sans fatigue. Le lundi à dix heures du matin, ce plan est déjà caduc.",
+          "motivo": "«papel mojado» es literal; en francés no se dice así"
         },
         {
-          "antes": "Concentre-toi seulement sur le chapitre [numéro]. C’est pour un examen : insistez sur les dates, les noms et ce qui se confond souvent.",
-          "ahora": "Concentre-toi seulement sur le chapitre [numéro]. C’est pour un examen : insiste sur les dates, les noms et ce qui se confond souvent.",
-          "motivo": "mezcla tú y usted (insistez)"
+          "antes": "Aide de Mistral : qu’ils n’entraînent pas leurs modèles avec tes données",
+          "ahora": "Aide de Mistral : qu’ils n’entraînent pas avec tes données",
+          "motivo": "«qu’ils n’entraînent pas leurs modèles» añade «leurs modèles» y es confuso"
         },
         {
-          "antes": "<1>Réunit plusieurs documents.</1> Sans forfait, jusqu’à {n1} tiennent dans un carnet, et la discussion les mélange.",
-          "ahora": "<1>Réunit plusieurs documents.</1> Sans plan, jusqu’à {n1} tiennent dans un carnet, et la discussion les mélange.",
-          "motivo": "«Sans forfait» no corresponde a «Sin plan»"
+          "antes": "Certaines oui, si tu le lui connectes. C’est expliqué dans <1>le cours sur les connecteurs</1>.",
+          "ahora": "Certaines oui, si tu le lui branches. C’est expliqué dans <1>le cours sur les connecteurs</1>.",
+          "motivo": "«si tu le lui connectes» no se dice; además «la clase de conectores» es «le cours sur les connecteurs»"
         },
         {
-          "antes": "<1>Il peut se tromper.</1> Google prévient que les voix et ce qu’elles disent sont générés par une IA. Si c’est pour un examen ou une signature, regarde l’original.",
-          "ahora": "<1>Il peut se tromper.</1> Google prévient que les voix et ce qu’elles disent sont générées par une IA. Si c’est pour un examen ou une signature, regarde l’original.",
-          "motivo": "concordancia: «les voix et ce qu’elles disent sont générés»"
+          "antes": "Allonge cette photo pour qu’elle soit verticale. Invente seulement le plafond et le sol ; le centre, n’y touche pas.",
+          "ahora": "Allonge cette photo pour qu’elle soit verticale. Invente seulement le plafond et le sol ; ne touche pas au centre.",
+          "motivo": "«le centre, n’y touche pas»: construcción incorrecta; debe ser «ne touche pas au centre»"
         },
         {
-          "antes": "<1>Tu écris :</1> les deux avec un texte à toi, et que ton oreille décide.",
-          "ahora": "<1>Tu écris :</1> les deux avec un texte de toi, et c’est ton oreille qui décide.",
-          "motivo": "«un texte à toi» es literal; «que ton oreille décide» calca el español"
+          "antes": "<1>Ne modifie pas les photos des autres sans permission.</1> Et encore moins pour leur faire faire quelque chose qu’ils n’ont pas fait.",
+          "ahora": "<1>Ne modifie pas les photos des autres sans permission.</1> Et encore moins pour faire croire qu’ils ont fait quelque chose qu’ils n’ont pas fait.",
+          "motivo": "«leur faire faire» es torpe y cambia el sentido: el original dice que parezca que hicieron algo"
         },
         {
-          "antes": "<1>Un PDF scanné peut mal se lire.</1> Si c’est la photo d’un papier, essaie d’abord de sélectionner une phrase avec la souris.",
-          "ahora": "<1>Un PDF scanné peut être difficile à lire.</1> Si c’est la photo d’un papier, essaie d’abord de sélectionner une phrase avec la souris.",
-          "motivo": "«peut mal se lire» suena literal; además «essaie d’abord» no refleja «prueba antes»"
+          "antes": "<1>Attention à ce qu’on voit derrière.</1> Plaques, papiers et écrans montent aussi avec la photo.",
+          "ahora": "<1>Attention à ce qu’on voit derrière.</1> Plaques, papiers et écrans apparaissent aussi sur la photo.",
+          "motivo": "«montent aussi avec la photo» es traducción literal de «suben»; no se entiende en francés"
         },
         {
-          "antes": "Ne lui demande pas d’« améliorer » le texte : demande-lui de corriger les fautes, de ne pas changer ta façon de parler et de te montrer une liste avec chaque modification. Comme ça, il reste à toi. N’importe quelle discu",
-          "ahora": "Ne lui demande pas d’« améliorer » le texte : demande-lui de corriger les fautes, de ne pas changer ta façon de parler et de te montrer une liste avec chaque changement. Comme ça, il reste à toi. N’importe quel chat d’IA",
-          "motivo": "«discussion d’IA» no es natural; «chaque modification» mejor «chaque changement»"
+          "antes": "Je peux le faire sur le téléphone ?",
+          "ahora": "Est-ce que je peux le faire sur le téléphone ?",
+          "motivo": "Falta el verbo «pouvoir» conjugado: «Je peux le faire» es afirmación, no pregunta"
         },
         {
-          "antes": "Tu lui dis combien. C’est là qu’il t’aide le plus, et aussi là qu’il en mange le plus.",
-          "ahora": "Tu lui dis combien. C’est là qu’il t’aide le plus, et aussi là qu’il en supprime le plus.",
-          "motivo": "«il en mange le plus» es literal y no se entiende"
+          "antes": "Et enlever le fond entier ?",
+          "ahora": "Et enlever tout le fond ?",
+          "motivo": "«le fond entier» no es natural; se dice «tout le fond»"
         },
         {
-          "antes": "Ne le demande pas. Il te renvoie un texte poli que n’importe qui aurait pu écrire.",
-          "ahora": "Ne le demande pas. Il te renvoie un texte lisse que n’importe qui aurait pu écrire.",
-          "motivo": "«texte poli» significa educado, no pulido"
+          "antes": "Tu lui donnes le fouillis et elle te rend un tableau par jours. Le gratuit suffit.",
+          "ahora": "Tu lui donnes le fouillis et elle te rend un tableau par jour. Le gratuit suffit.",
+          "motivo": "«par jours» es incorrecto; debe ser «par jour»"
         },
         {
-          "antes": "Cherche un vrai problème : un calcul, un mail compliqué ou une erreur de code.",
-          "ahora": "Cherche un vrai problème : une facture, un mail compliqué ou une erreur de code.",
-          "motivo": "«una cuenta» es una factura, no un cálculo"
+          "antes": "Je peux faire que ma photo rende mieux ?",
+          "ahora": "Je peux faire en sorte que ma photo rende mieux ?",
+          "motivo": "«faire que» es literal; en francés se dice «faire en sorte que» o «est-ce que je peux améliorer»"
         },
         {
-          "antes": "S’il te change un mot que tu utilises vraiment, remets le tien.",
-          "ahora": "S’il te change un mot que tu utilises, toi, remets le tien.",
-          "motivo": "«tu utilises vraiment» no traduce «tú sí usas»; suena a literal"
+          "antes": "Oui : téléverse-la et demande la retouche. Tu as ça dans <1>modifier des images avec Gemini</1>.",
+          "ahora": "Oui : téléverse-la et demande la retouche. C’est expliqué dans <1>modifier des images avec Gemini</1>.",
+          "motivo": "«Tu as ça dans» es literal; suena raro"
         },
         {
-          "antes": "Ce texte, c’est moi qui l’ai écrit : [colle un des tiens]. Cet autre, une IA y a touché : [colle l’autre]. Dis-moi quels mots du second je n’utiliserais jamais.",
-          "ahora": "Ce texte, c’est moi qui l’ai écrit : [colle un des tiens]. Cet autre, une IA l’a retouché : [colle l’autre]. Dis-moi quels mots du second je n’utiliserais jamais.",
-          "motivo": "«une IA y a touché» es literal y suena raro; además «un des tiens» no concuerda con «texte»"
+          "antes": "Si tu es déjà sur ChatGPT : là même",
+          "ahora": "Si tu es déjà sur ChatGPT : au même endroit",
+          "motivo": "«là même» no existe; se dice «au même endroit»"
         },
         {
-          "antes": "Voici ma lettre : [colle-la]. Fais comme l’entreprise et cherche par où elle s’échapperait. Ensuite, bouche-moi ces trous.",
-          "ahora": "Voici ma lettre : [colle-la]. Mets-toi à la place de l’entreprise et cherche par où elle pourrait s’en sortir. Ensuite, comble-moi ces failles.",
-          "motivo": "«Fais comme l’entreprise» y «bouche-moi ces trous» suenan a traducción literal"
+          "antes": "Il peut aussi laisser l’arrière-plan transparent. Il y a une limite d’images.",
+          "ahora": "Il peut aussi rendre l’arrière-plan transparent. Il y a une limite d’images.",
+          "motivo": "«laisser l’arrière-plan transparent» suena literal; mejor «rendre le fond transparent»"
         },
         {
-          "antes": "<1>Il y a des délais pour réclamer</1> et ils varient selon l’endroit où tu vis. Vérifie sur le site officiel de la consommation.",
-          "ahora": "<1>Il y a des délais pour réclamer</1> et ils varient selon l’endroit où tu vis. Vérifie sur le site officiel des consommateurs.",
-          "motivo": "«site officiel de la consommation» no es natural"
+          "antes": "Avec Gemini ou ChatGPT : téléverse-la et colle le premier texte de ceux ci-dessous.",
+          "ahora": "Avec Gemini ou ChatGPT : téléverse-la et colle le premier texte ci-dessous.",
+          "motivo": "«de ceux ci-dessous» sin guion; se escribe «ci-dessous»"
         },
         {
-          "antes": "Je te raconte ce que j’ai fait, dans le désordre : [déballage]. L’annonce de l’emploi, c’est celle-ci : [colle-la]. Prépare-moi un CV d’une page : coordonnées, trois lignes sur moi, expérience de la plus récente à la plu",
-          "ahora": "Je te raconte ce que j’ai fait, dans le désordre : [vas-y, lâche tout]. L’annonce de l’emploi, c’est celle-ci : [colle-la]. Prépare-moi un CV d’une page : coordonnées, trois lignes sur moi, expérience de la plus récente ",
-          "motivo": "«déballage» no es natural para soltar la información"
+          "antes": "Comment résumer un livre en PDF avec l’IA gratuitement",
+          "ahora": "Comment résumer un livre en PDF avec une IA gratuite",
+          "motivo": "«avec l’IA gratuitement» suena literal; mejor «avec une IA gratuite»"
         },
         {
-          "antes": "Dans beaucoup d’entreprises, c’est un programme qui le lit avant une personne. Les colonnes bizarres, les icônes et les petites barres de « langues : {n1} % » lui restent en travers.",
-          "ahora": "Dans beaucoup d’entreprises, c’est un programme qui le lit avant une personne. Les colonnes bizarres, les icônes et les petites barres de « langues : {n1} % » le perturbent.",
-          "motivo": "«lui restent en travers» es literal y no se dice así"
+          "antes": "Ne lui demande pas « résume-moi ce livre » : demande-le chapitre par chapitre et avec la page de chaque idée. Pour un livre entier, le plus pratique est Gemini Notebook, qui accepte jusqu’à {n1} mots par fichier et est g",
+          "ahora": "Ne lui demande pas « résume-moi ce livre » : demande-lui chapitre par chapitre et avec la page de chaque idée. Pour un livre entier, le plus pratique est Gemini Notebook, qui accepte jusqu’à {n1} mots par fichier et est ",
+          "motivo": "«demande-le chapitre par chapitre» es incorrecto; debe ser «demande-lui»"
         },
         {
-          "antes": "Raconte ta vie professionnelle à l’IA, qu’elle te la mette en ordre sur une page, et passe-la en PDF depuis le téléphone ou l’ordinateur. Gratuit et sans mentir.",
-          "ahora": "Raconte ta vie professionnelle à l’IA, qu’elle te la mette en ordre sur une page, et passe-la en PDF depuis le téléphone ou l’ordinateur. Gratuit et sans mensonges.",
-          "motivo": "«qu’elle te la mette en ordre» es incorrecto; y «sans mentir» cambia el sentido de «sin mentiras»"
+          "antes": "Sans forfait, il lit d’un coup à peu près un document long. Un livre entier, c’est plutôt pour Notebook.",
+          "ahora": "Sans abonnement, il lit d’un coup à peu près un document long. Un livre entier, mieux vaut le mettre dans Notebook.",
+          "motivo": "«Sans forfait» no corresponde a «Sin plan»; y «c’est plutôt pour Notebook» suena literal"
         },
         {
-          "antes": "Raconte-lui ce que tu as vraiment fait : t’occuper de quelqu’un, organiser une fête, vendre sur internet. Ça compte aussi.",
-          "ahora": "Raconte-lui ce que tu as vraiment fait : t’occuper de quelqu’un, organiser des fêtes, vendre sur internet. Ça compte aussi.",
-          "motivo": "«unas fiestas» es plural; la traducción dice «une fête» (singular)."
+          "antes": "Il peut me le traduire ?",
+          "ahora": "Peut-il me le traduire ?",
+          "motivo": "mezcla de trato: «me» con «Il peut»"
         },
         {
-          "antes": "Comment faire ressembler une image d’IA à une photo",
-          "ahora": "Comment faire pour qu’une image d’IA ressemble à une photo",
-          "motivo": "«Comment faire ressembler» es incorrecto; falta «pour»."
+          "antes": "Il comprend les vidéos publiques de YouTube. Il faut se connecter avec ton compte et avoir l’historique de Gemini activé.",
+          "ahora": "Il comprend les vidéos publiques de YouTube. Il faut te connecter avec ton compte et avoir l’historique de Gemini activé.",
+          "motivo": "mezcla de trato: «se connecter» con «ton compte»"
         },
         {
-          "antes": "Envoie-le-toi d’abord si c’est important. Sur le portable, on voit des fautes qu’on ne voit pas sur l’ordi.",
-          "ahora": "Envoie-le-toi d’abord si c’est important. Sur le téléphone, on voit des fautes qu’on ne voit pas sur l’ordinateur.",
-          "motivo": "«Envoie-le-toi» no es correcto; además «portable» en francés es el móvil, no el ordenador"
+          "antes": "Demande qu’il te mette la minute de chaque idée et vérifie-en deux. Si ça ne colle pas, ne te fie pas au reste.",
+          "ahora": "Demande-lui le minutage de chaque idée et vérifie deux d’entre elles. Si ça ne colle pas, ne te fie pas au reste.",
+          "motivo": "«la minute» no se usa así; «vérifie-en deux» ambiguo"
         },
         {
-          "antes": "Ce mail, je l’ai écrit en colère : [colle-le]. Enlève la colère et garde les faits et ce que je demande. Que ça sonne ferme, pas vexé.",
-          "ahora": "J’ai écrit ce courriel en colère : [colle-le]. Enlève la colère et garde les faits et ce que je demande. Que le ton soit ferme, pas vexé.",
-          "motivo": "«Ce mail, je l’ai écrit» es una construcción forzada; «Que ça sonne» es literal"
+          "antes": "Décide : soit le résumé te suffit, soit tu vas direct à la minute qui t’intéresse.",
+          "ahora": "Décide : soit le résumé te suffit, soit tu vas directement à la minute qui t’intéresse.",
+          "motivo": "«direct» sin preposición"
         },
         {
-          "antes": "L’utiliser est facultatif : si tu ne lui écris pas, elle ne fait rien. On en parle dans <1>qu’est-ce que Meta AI</1>.",
-          "ahora": "L’utiliser est facultatif : si tu ne lui écris pas, elle ne fait rien. On en parle dans <1>Qu’est-ce que Meta AI ?</1>.",
-          "motivo": "«qu’est-ce que Meta AI» no funciona como título tras «dans»"
+          "antes": "Voici la transcription d’une vidéo : [colle-la]. Sors-moi seulement les étapes, dans l’ordre et sans blabla. S’il en manque une qui se voit mais qui n’est pas dite, préviens-moi.",
+          "ahora": "Voici la transcription d’une vidéo : [colle-la]. Donne-moi seulement les étapes, dans l’ordre et sans blabla. S’il en manque une qui se voit mais qui n’est pas dite, préviens-moi.",
+          "motivo": "«Sors-moi» y «blabla» demasiado coloquiales; concordancia de «une» con «étapes»"
         },
         {
-          "antes": "Colle le lien dans Gemini ou dans Gemini Notebook et il te raconte de quoi parle la vidéo. Et s’il ne l’accepte pas, l’astuce de la transcription. Tout gratuitement.",
-          "ahora": "Colle le lien dans Gemini ou dans Gemini Notebook et il te dit de quoi parle la vidéo. Et s’il ne l’accepte pas, l’astuce de la transcription. Tout gratuitement.",
-          "motivo": "«il te raconte» suena a traducción literal; en francés se dice «il te dit»"
+          "antes": "Anthropic, la boîte de Claude, a un tiroir ouvert avec des skills d’exemple. Ils préviennent que c’est pour apprendre et qu’il faut les tester. Voici celles qui servent le plus :",
+          "ahora": "Anthropic, l’entreprise de Claude, a un tiroir ouvert avec des skills d’exemple. Elle prévient que c’est pour apprendre et qu’il faut les tester. Voici celles qui servent le plus :",
+          "motivo": "«la boîte» es coloquial y no traduce «la compañía»; «Ils préviennent» no concuerda con Anthropic"
         },
         {
-          "antes": "Ce qu’est une skill, comment l’activer sans payer, lesquelles Claude propose, des idées pour des sites, des apps, Excel ou économiser de l’usage, et comment créer la tienne en parlant avec lui.",
-          "ahora": "Ce qu’est une skill, comment l’activer sans payer, lesquelles Claude propose, des idées pour des sites, des apps, Excel ou pour économiser ton quota, et comment créer la tienne en parlant avec lui.",
-          "motivo": "«économiser de l’usage» no es natural; el original dice ahorrar uso"
+          "antes": "Fais le client pressé qui arrive depuis son mobile et veut [acheter, réserver, prendre rendez-vous]. Raconte-moi étape par étape ce que tu ferais sur ce site et où tu partirais. Voici les captures : [envoie-les].",
+          "ahora": "Fais comme un client pressé qui arrive depuis son mobile et veut [acheter, réserver, prendre rendez-vous]. Raconte-moi étape par étape ce que tu ferais sur ce site et à quel moment tu partirais. Voici les captures : [env",
+          "motivo": "«Fais le client pressé» no es natural; «où tu partirais» no expresa «dónde te irías»"
         },
         {
-          "antes": "Meta AI est déjà dans ton WhatsApp ; ChatGPT, il faut l’ouvrir à part. Ce que fait chacune, ce qui arrive à ce que tu écris et avec laquelle rester.",
-          "ahora": "Meta AI est déjà dans ton WhatsApp ; ChatGPT, il faut l’ouvrir à part. Ce que fait chacune, ce qui arrive à ce que tu écris et laquelle choisir.",
-          "motivo": "«avec laquelle rester» es literal; falta naturalidad"
+          "antes": "Pense à un truc que tu lui expliques souvent. Si tu ne l’as pas expliqué trois fois, tu n’as pas encore besoin d’une skill.",
+          "ahora": "Pense à un truc que tu expliques souvent. Si tu ne l’as pas expliqué trois fois, tu n’as pas encore besoin d’une skill.",
+          "motivo": "«lui» añade un complemento que no está en el original"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 60,
+      "rechazadas": 39,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 4701,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 29,
+      "en_uso": 5191,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 59,
       "ejemplos": [
         {
-          "antes": "Ja, aber sag „bestimmt“. Bei „hart“ wird sie theatralisch, und du verlierst dein Recht.",
-          "ahora": "Ja, aber sag „bestimmt“. Bei „hart“ wird sie theatralisch, und du bekommst nicht recht.",
-          "motivo": "«te quitan la razón» no es alemán natural; además «bestimmt» no es «firme»"
+          "antes": "Taucht das für eine Familie?",
+          "ahora": "Geht das auch, um eine Familie zu organisieren?",
+          "motivo": "«Taucht das» no existe; falta el verbo «valer»"
         },
         {
-          "antes": "Erstellt sie und bearbeitet deine Fotos. Claude macht keine Fotos oder Illustrationen; es macht Diagramme und Grafiken im Chat.",
-          "ahora": "Sie erstellt sie und bearbeitet deine Fotos. Claude macht keine Fotos oder Illustrationen; es macht Diagramme und Grafiken im Chat.",
-          "motivo": "«Erstellt sie» sin sujeto claro; el original dice «Las crea»"
+          "antes": "Das von jeher",
+          "ahora": "Das Übliche",
+          "motivo": "«Das von jeher» no es una expresión natural aquí"
         },
         {
-          "antes": "„Verbesser es“",
-          "ahora": "„Verbessere es“",
-          "motivo": "«Verbesser es» es incorrecto; imperativo de verbessern es «Verbessere es»"
+          "antes": "Sag mir aus dieser Liste, was ich nicht tun kann, was jemand anderes tun kann und was mich weniger als fünf Minuten kostet: [Liste einfügen].",
+          "ahora": "Sag mir aus dieser Liste, was ich weglassen kann, was jemand anderes tun kann und was mich weniger als fünf Minuten kostet: [Liste einfügen].",
+          "motivo": "«was ich nicht tun kann» cambia el sentido de «qué puedo no hacer»"
         },
         {
-          "antes": "Zwei Stimmen besprechen das Dokument und verbinden die eine Idee mit der anderen. Das ist die, die wie ein Podcast klingt.",
-          "ahora": "Zwei Stimmen besprechen das Dokument und verknüpfen die Ideen miteinander. Das ist die Variante, die wie ein Podcast klingt.",
-          "motivo": "«die eine Idee mit der anderen» suena literal; además «Das ist die, die» es ambiguo"
+          "antes": "Der Fehler von immer",
+          "ahora": "Der übliche Fehler",
+          "motivo": "«Der Fehler von immer» no es alemán natural"
         },
         {
-          "antes": "Konzentrier dich nur auf das Kapitel [Nummer]. Es ist für eine Prüfung: Besteht auf den Daten, den Namen und dem, was man leicht verwechselt.",
-          "ahora": "Konzentrier dich nur auf das Kapitel [Nummer]. Es ist für eine Prüfung: Legt Wert auf die Termine, die Namen und das, was man leicht verwechselt.",
-          "motivo": "«Besteht auf den Daten» es literal y confunde Daten (fechas) con datos"
+          "antes": "Deshalb fragst du nach freien Lücken und sagst ihr, wann du Feierabend machst. Eine schlappe Woche, die klappt, schlägt eine aus der Zeitschrift, die du hinschmeißt.",
+          "ahora": "Deshalb bittest du sie um freie Lücken und sagst ihr, wann du Feierabend machst. Eine schlappe Woche, die klappt, schlägt eine Bilderbuchwoche, die du hinschmeißt.",
+          "motivo": "«fragst du nach freien Lücken» suena literal; «aus der Zeitschrift» es ambiguo"
         },
         {
-          "antes": "Hol mehr raus",
-          "ahora": "Hol mehr daraus",
-          "motivo": "«Hol mehr raus» no es idiomático"
+          "antes": "<1>Du willst eine zweite Meinung aus einem anderen Haus:</1> Vibe.",
+          "ahora": "<1>Du magst eine zweite Meinung aus einem anderen Haus:</1> Vibe.",
+          "motivo": "«Te gusta tener» es «du magst es, zu haben», no «du willst»"
         },
         {
-          "antes": "<1>Die Füllwörter:</1> „andererseits“ in jedem Absatz, „letztlich“, „gesagt sei“.",
-          "ahora": "<1>Die Füllwörter:</1> „andererseits“ in jedem Absatz, „letztlich“, „abgesehen davon“.",
-          "motivo": "«gesagt sei» klingt unnatürlich"
+          "antes": "Stell [das Objekt] auf einen glatten weißen Hintergrund, mit einem weichen Schatten darunter, wie in einem Onlineshop.",
+          "ahora": "Stell [das Objekt] vor einen glatten weißen Hintergrund, mit einem weichen Schatten darunter, wie in einem Onlineshop.",
+          "motivo": "«Stell» es de tú, pero el resto no concuerda; además «auf einen Hintergrund stellen» suena raro"
         },
         {
-          "antes": "Der Stolperstein Nummer eins",
-          "ahora": "Das Problem Nummer eins",
-          "motivo": "«Stolperstein» es un falso amigo; el original habla de un atasco o problema frecuente"
+          "antes": "Verlängere dieses Foto, damit es hochkant wird. Erfinde nur die Decke und den Boden; die Mitte nicht anfassen.",
+          "ahora": "Verlängere dieses Foto, damit es hochkant wird. Erfinde nur die Decke und den Boden; die Mitte lass in Ruhe.",
+          "motivo": "«die Mitte nicht anfassen» es infinitivo suelto, no frase alemana"
         },
         {
-          "antes": "Sie versucht es und liegt meist richtig, aber prüf jede Zahl. Ein {n1} und ein {n2} von Hand sind Cousins.",
-          "ahora": "Sie versucht es und liegt meist richtig, aber prüf jede Zahl. Ein {n1} und ein {n2} von Hand sind Primzahlen.",
-          "motivo": "«Cousins» no es lo que dice el original: «primos» aquí significa números primos"
+          "antes": "<1>Es will nicht.</1> Bei Kindern, Promis oder Marken sagt es meistens Nein. Dreh dich nicht im Kreis, das ist seine Regel.",
+          "ahora": "<1>Es will nicht.</1> Bei Kindern, Promis oder Marken sagt es meistens Nein. Mach dir keine Gedanken darüber, das ist seine Regel.",
+          "motivo": "«Dreh dich nicht im Kreis» no significa «no le des vueltas»"
         },
         {
-          "antes": "DeepSeek und ChatGPT im direkten Vergleich bei {n1} Aufgaben: Wer macht Bilder, wer merkt sich dich, was machen sie mit deinen Chats und mit wem bleibst du.",
-          "ahora": "DeepSeek und ChatGPT im direkten Vergleich bei {n1} Aufgaben: Wer macht Bilder, wer merkt sich dich, was machen sie mit deinen Chats und für wen du dich entscheiden solltest.",
-          "motivo": "«mit wem bleibst du» es una traducción literal que no se entiende; el original pregunta con cuál quedarte"
+          "antes": "<1>Es taugt nicht als Beweis.</1> Ein retuschiertes Foto in einer Versicherung oder einer Mietanzeige ist ein Betrug.",
+          "ahora": "<1>Es gilt nicht als Beweis.</1> Ein retuschiertes Foto bei einer Versicherung oder in einer Mietanzeige ist ein Betrug.",
+          "motivo": "«Es taugt nicht als Beweis» es literal; «in einer Versicherung» no se entiende"
         },
         {
-          "antes": "Verlange die Änderung, die nötig ist: kürzer, fester, weniger steif.",
-          "ahora": "Verlange die Änderung, die nötig ist: kürzer, bestimmter, weniger steif.",
-          "motivo": "«fester» no se usa así para el tono; suena raro"
+          "antes": "Es können Markierungen drin sein, dass eine KI es gemacht hat. Versuch nicht, sie zu entfernen: Sie sind da, damit niemand sich täuscht.",
+          "ahora": "Es können Markierungen enthalten sein, dass eine KI es gemacht hat. Versuch nicht, sie zu entfernen: Sie sind da, damit niemand sich täuscht.",
+          "motivo": "«Es können Markierungen drin sein, dass…» gramaticalmente incorrecto"
         },
         {
-          "antes": "Grok macht Videos, ChatGPT nicht mehr. Dafür kommt ChatGPT in mehr Programme rein, etwa Excel, Word oder Google Sheets, und liegt bei öffentlichen Abstimmungen meist vorn. Wenn du auf X unterwegs bist und Clips willst, p",
-          "ahora": "Grok macht Videos, ChatGPT nicht mehr. Dafür ist ChatGPT in mehr Programme integriert, etwa Excel, Word oder Google Sheets, und liegt bei öffentlichen Abstimmungen meist vorn. Wenn du auf X unterwegs bist und Clips wills",
-          "motivo": "«kommt in mehr Programme rein» suena coloquial-literal"
+          "antes": "Gib der KI alles, was du offen hast, ohne es zu sortieren, und sag ihr, wie viele Stunden du wirklich hast. Sie verteilt es auf die Tage und sagt dir, was nicht reinpasst. Das ist gratis in jedem Chat. Du entscheidest, w",
+          "ahora": "Gib der KI alles, was du noch zu erledigen hast, ohne es zu sortieren, und sag ihr, wie viele Stunden du wirklich hast. Sie verteilt es auf die Tage und sagt dir, was nicht reinpasst. Das ist gratis in jedem Chat. Du ent",
+          "motivo": "«was du offen hast» es literal; «Das weiß sonst niemand» cambia el sentido"
         },
         {
-          "antes": "Steckt im sozialen Netzwerk, um zu fragen, worüber gerade geredet wird. Hat auch eigene Website und App.",
-          "ahora": "Es steckt im sozialen Netzwerk, um zu fragen, worüber gerade geredet wird. Hat auch eigene Website und App.",
-          "motivo": "«Steckt im sozialen Netzwerk» sin sujeto, suena telegráfico"
+          "antes": "<1>Prüfe Hände, Buchstaben und Spiegelungen</1>, bevor du es für gut hältst.",
+          "ahora": "<1>Prüfe Hände, Buchstaben und Spiegelungen</1>, bevor du das Bild für gut hältst.",
+          "motivo": "«es für gut halten» no es idiomático; el original se refiere a la imagen"
         },
         {
-          "antes": "<1>Du machst Bilder für ein Geschäft:</1> ChatGPT, wegen des Wasserzeichens.",
-          "ahora": "<1>Du machst Bilder für ein Unternehmen:</1> ChatGPT, wegen des Wasserzeichens.",
-          "motivo": "«Geschäft» para negocio suena raro; mejor «Unternehmen»"
+          "antes": "Mistral: Was ist Vibe",
+          "ahora": "Mistral: Was ist Vibe?",
+          "motivo": "Falta el verbo; suena a calco"
         },
         {
-          "antes": "<1>Es ist für ein Kind:</1> Bei Grok brauchst du zwischen {n1} und {n2} die Erlaubnis eines Erwachsenen. Schau dir die Regeln von beiden an.",
-          "ahora": "<1>Es ist für Minderjährige:</1> Bei Grok brauchst du zwischen {n1} und {n2} die Erlaubnis eines Erwachsenen. Schau dir die Regeln von beiden an.",
-          "motivo": "«Es ist für ein Kind» no refleja «Es para un menor»; además falta el sujeto en la frase alemana"
+          "antes": "Lade das Foto bei Gemini hoch und sag in einem Satz, was du änderst und was gleich bleibt. Es gibt auch einen Editor, um mit dem Finger wegzuwischen, den Stil oder die Größe zu ändern. Mit einem Google-Konto ist es koste",
+          "ahora": "Lade das Foto bei Gemini hoch und sag in einem Satz, was du änderst und was gleich bleibt. Es gibt auch einen Editor, um mit dem Finger zu radieren, den Stil oder die Größe zu ändern. Mit einem Google-Konto ist es kosten",
+          "motivo": "«wegwischen» no es borrar con el dedo; «weg» es coloquial"
         },
         {
-          "antes": "Wie du mit KI einen Lebenslauf machst und ihn als PDF speicherst",
-          "ahora": "Wie du mit KI einen Lebenslauf machst und ihn in PDF umwandelst",
-          "motivo": "«als PDF speicherst» no es «pasarlo a PDF»"
+          "antes": "Nur einen Teil anfassen",
+          "ahora": "Nur einen Teil bearbeiten",
+          "motivo": "«anfassen» no es tocar una parte de la imagen"
         },
         {
-          "antes": "Erzähl der KI deinen Werdegang, lass sie ihn auf einer Seite ordnen und speichere ihn vom Handy oder Computer als PDF. Kostenlos und ohne Lügen.",
-          "ahora": "Erzähl der KI deinen Werdegang, lass sie ihn auf einer Seite ordnen und wandle ihn vom Handy oder Computer in PDF um. Kostenlos und ohne Lügen.",
-          "motivo": "«als PDF speicherst» no es «pasarla a PDF»"
+          "antes": "Schreib die Änderung und was nicht angefasst wird: „Entfern den Mülleimer rechts und lass alles andere gleich.“",
+          "ahora": "Schreib die Änderung und was nicht angefasst wird: „Entferne den Mülleimer rechts und lass alles andere gleich.“",
+          "motivo": "«Entfern» es incorrecto; «lass» es coloquial"
         },
         {
-          "antes": "Wie du mit KI einen schicken Lebenslauf machst und ihn als PDF speicherst",
-          "ahora": "Wie du mit KI einen schicken Lebenslauf machst und ihn in PDF umwandelst",
-          "motivo": "«als PDF speicherst» no es «pasarlo a PDF»"
+          "antes": "Wenn es zu weit gegangen ist, sag, dass es zurück soll, und werd konkreter.",
+          "ahora": "Wenn es zu weit gegangen ist, sag, dass es rückgängig gemacht werden soll, und werd konkreter.",
+          "motivo": "«sag, dass es zurück soll» suena a calco"
         },
         {
-          "antes": "Erzähl ihr, was du doch gemacht hast: jemanden pflegen, eine Feier organisieren, im Internet verkaufen. Das zählt auch.",
-          "ahora": "Erzähl ihr, was du schon gemacht hast: jemanden pflegen, eine Feier organisieren, im Internet verkaufen. Das zählt auch.",
-          "motivo": "«Erzähl ihr»: la IA no tiene género fijado; además «was du doch gemacht hast» suena raro"
+          "antes": "Lad es runter und behalte immer das Original.",
+          "ahora": "Lade es herunter und behalte immer das Original.",
+          "motivo": "«Lad es runter» es coloquial"
         },
         {
-          "antes": "Was ein Skill ist, wie du ihn ohne zu zahlen aktivierst, welche Claude mitbringt, Ideen für Websites, Apps, Excel oder zum Sparen von Nutzung, und wie du deinen eigenen im Gespräch mit ihm erstellst.",
-          "ahora": "Was ein Skill ist, wie du ihn ohne zu zahlen aktivierst, welche Claude mitbringt, Ideen für Websites, Apps, Excel oder um Nutzung zu sparen, und wie du deinen eigenen erstellst, indem du mit ihm sprichst.",
-          "motivo": "«zum Sparen von Nutzung» es literal; «im Gespräch mit ihm» ambiguo"
+          "antes": "Entfern [was zu viel ist] aus diesem Foto und füll die Lücke mit dem, was dahinter wäre. Lass Gesichter, Licht und Farben in Ruhe.",
+          "ahora": "Entferne [was zu viel ist] aus diesem Foto und füll die Lücke mit dem, was dahinter wäre. Lass Gesichter, Licht und Farben in Ruhe.",
+          "motivo": "«Entfern» es incorrecto"
         },
         {
-          "antes": "Du lädst einen Bericht oder eine Tabelle hoch und fragst nach dem, was drinsteht. Es kommt auch in Excel und Word rein.",
-          "ahora": "Du lädst einen Bericht oder eine Tabelle hoch und fragst nach dem, was drinsteht. Es funktioniert auch in Excel und Word.",
-          "motivo": "«Es kommt auch in Excel und Word rein» suena a calco"
+          "antes": "<1>Für einen WhatsApp-Sticker:</1> schneide es auf dem Handy aus und teile es direkt.",
+          "ahora": "<1>Für einen WhatsApp-Sticker:</1> schneide ihn auf dem Handy aus und teile ihn direkt.",
+          "motivo": "«Sticker» es masculino: «ihn»"
         },
         {
-          "antes": "Es hat einen Code-Modus für die Terminal, für VS Code und für seine Desktop-App. ChatGPT hat dafür Codex.",
-          "ahora": "Es hat einen Code-Modus für das Terminal, für VS Code und für seine Desktop-App. ChatGPT hat dafür Codex.",
-          "motivo": "«die Terminal» es incorrecto; en alemán es «das Terminal»"
+          "antes": "Eins nach dem anderen ist gratis. Für Hunderte gibt es eigene Programme.",
+          "ahora": "Einzeln ist es gratis. Für Hunderte gibt es eigene Programme.",
+          "motivo": "«Eins nach dem anderen» no expresa «de una en una» (fotos)"
         },
         {
-          "antes": "Ich habe diese Nachricht bekommen: [ohne Namen einfügen]. Ist das ein Betrug? Sag mir, was dich misstrauisch macht, und was ich jetzt tun soll.",
-          "ahora": "Ich habe diese Nachricht bekommen: [füge sie ohne Namen ein]. Ist das ein Betrug? Sag mir, was dich misstrauisch macht, und was ich jetzt tun soll.",
-          "motivo": "«[ohne Namen einfügen]» no reproduce «[pégalo sin nombres]»"
+          "antes": "Weil sie es von null auf neu erfindet. Damit du nicht wieder von vorn anfängst, verlange die Änderungen an dem Bild, das dir schon gefällt.",
+          "ahora": "Weil sie es von Grund auf neu erfindet. Damit du nicht wieder von vorn anfängst, bitte um die Änderungen an dem Bild, das dir schon gefällt.",
+          "motivo": "«von null auf neu erfindet» es una frase hecha que no existe; además «verlange» suena a orden"
         },
         {
-          "antes": "Die Nutzung ist freiwillig: Wenn du ihm nicht schreibst, macht es nichts. Wir erklären das in <1>Was ist Meta AI</1>.",
-          "ahora": "Die Nutzung ist freiwillig: Wenn du ihr nicht schreibst, macht sie nichts. Wir erklären das in <1>Was ist Meta AI</1>.",
-          "motivo": "«ihm» no concuerda con «Meta AI» (femenino: «ihr»); «Was ist Meta AI» como rótulo de enlace suena a calco"
+          "antes": "Ja: Lade es hoch und verlange die Retusche. Das findest du unter <1>Bilder mit Gemini bearbeiten</1>.",
+          "ahora": "Ja: Lade es hoch und bitte um die Retusche. Das findest du unter <1>Bilder mit Gemini bearbeiten</1>.",
+          "motivo": "«verlange die Retusche» suena a orden; mejor «bitte um»"
         },
         {
-          "antes": "Meta AI taucht in den öffentlichen Rankings nicht auf, die wir in den anderen Vergleichen nutzen. Ihm eine Note zu geben, wäre erfunden.",
-          "ahora": "Meta AI taucht in den öffentlichen Rankings nicht auf, die wir in den anderen Vergleichen nutzen. Ihr eine Note zu geben, wäre erfunden.",
-          "motivo": "«Ihm eine Note zu geben» no concuerda con «Meta AI» (femenino: «Ihr»)"
+          "antes": "Schneidet sauber frei, auch Haare. Leg dir ein kostenloses Konto an und sei älter als {n1}.",
+          "ahora": "Schneidet sauber aus, auch Haare. Leg dir ein kostenloses Konto an und du musst älter als {n1} sein.",
+          "motivo": "«sei älter als {n1}» suena a orden; el original dice «ser mayor de»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 25,
+      "rechazadas": 45,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 23,
+      "en_uso": 5196,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 26,
       "ejemplos": [
         {
-          "antes": "Gemini crea immagini e si intende con le tue cose di Google. Claude non fa foto, ma lavora con documenti lunghi e ti monta piccoli strumenti dentro la chat. Se hai tutta la tua vita in Gmail e Android, Gemini. Se passi l",
-          "ahora": "Gemini crea immagini e si integra con le tue cose di Google. Claude non fa foto, ma lavora con documenti lunghi e ti monta piccoli strumenti dentro la chat. Se hai tutta la tua vita in Gmail e Android, Gemini. Se passi l",
-          "motivo": "«se intende con le tue cose» es literal; «cose» suena raro"
+          "antes": "Confronta queste tre opzioni: [incollale]. In una tabella, con il buono, il cattivo e la domanda che dovrei fare prima di decidere.",
+          "ahora": "Confronta queste tre opzioni: [incollale]. In una tabella, con i pro, i contro e la domanda che dovrei fare prima di decidere.",
+          "motivo": "«il buono, il cattivo» suena literal; en italiano se dice «i pro e i contro»"
         },
         {
-          "antes": "Un negozio, una compagnia aerea o la banca: cosa raccontare all'IA, il testo da copiare e come chiederlo per farti dare ascolto. Senza leggi inventate.",
-          "ahora": "Un negozio, una compagnia aerea o la banca: cosa raccontare all'IA, il testo da copiare e come chiederlo per farti ascoltare. Senza leggi inventate.",
-          "motivo": "«la banca» suena raro; mejor «la banca»→«la banca» no, «la banca» es correcto pero «la banca» como entidad; «farti dare ascolto» es literal"
+          "antes": "Aiuto di Mistral: che non addestrino con i tuoi dati",
+          "ahora": "Aiuto di Mistral: che non si addestrino con i tuoi dati",
+          "motivo": "frase poco naturale; «que no entrenen» es «che non si addestrino»"
         },
         {
-          "antes": "“Aspetto una vostra risposta entro il giorno tale”. Senza data, nessuna fretta.",
-          "ahora": "“Aspetto una vostra risposta entro il giorno tale”. Senza data, non c'è fretta.",
-          "motivo": "«Senza data, nessuna fretta» es literal y no suena natural"
+          "antes": "Carica la foto su Gemini e digli in una frase cosa cambi e cosa resta uguale. Ha anche un editor per cancellare con il dito, cambiare lo stile o il formato. È gratis con un account Google, con un limite d'uso, e per modi",
+          "ahora": "Carica la foto su Gemini e digli in una frase cosa cambi e cosa resta uguale. Ha anche un editor per cancellare con il dito, cambiare lo stile o le dimensioni. È gratis con un account Google, con un limite d'uso, e per m",
+          "motivo": "«formato» cambia el dato (tamaño); «account» en inglés"
         },
         {
-          "antes": "Metti tu i dati personali, ormai fuori dalla chat.",
-          "ahora": "Metti tu i dati personali, già fuori dalla chat.",
-          "motivo": "«ormai fuori dalla chat» cambia el sentido de «ya fuera»"
+          "antes": "Nell'editor passi il dito sopra quello che avanza e sparisce.",
+          "ahora": "Nell'editor passi il dito sopra quello che non serve e sparisce.",
+          "motivo": "«quello che avanza» no significa «lo que sobra» aquí"
         },
         {
-          "antes": "Se qualcosa ti suona strano, chiediglielo nella chat del quaderno: ti mostra da che parte del PDF l'ha tirato fuori.",
-          "ahora": "Se qualcosa ti suona strano, chiediglielo nella chat del quaderno: ti mostra da che parte del PDF l'ha preso.",
-          "motivo": "«tirato fuori» es demasiado coloquial para «sacado»"
+          "antes": "Togli [quello che avanza] da questa foto e riempi il vuoto con quello che ci sarebbe dietro. Non toccare le facce, la luce né i colori.",
+          "ahora": "Togli [quello che non serve] da questa foto e riempi il vuoto con quello che ci sarebbe dietro. Non toccare le facce, la luce né i colori.",
+          "motivo": "«quello che avanza» no significa «lo que sobra» aquí"
         },
         {
-          "antes": "È un rapporto del lavoro. Voglio sapere cosa si decide, quanto tempo c'è e cosa tocca fare a me, che sono [tu puesto]. Il resto, di sfuggita.",
-          "ahora": "È un report di lavoro. Voglio sapere cosa si decide, quanto tempo c'è e cosa tocca fare a me, che sono [tu puesto]. Il resto, di passaggio.",
-          "motivo": "«rapporto del lavoro» suena literal; «di sfuggita» no es «por encima»"
+          "antes": "Segna tre cose che devono uscire sì o sì. Solo tre.",
+          "ahora": "Segna tre cose che devono uscire per forza. Solo tre.",
+          "motivo": "«sì o sì» es español; en italiano no se dice así"
         },
         {
-          "antes": "Pubblica i suoi modelli in aperto. Se hai un buon computer, puoi usarli senza mandare niente a internet.",
-          "ahora": "Pubblica i suoi modelli in open source. Se hai un buon computer, puoi usarli senza mandare niente a internet.",
-          "motivo": "«in aperto» no se dice; además «pubblica» sin sujeto claro"
+          "antes": "L'IA spartisce che è una meraviglia le ore di un robot: senza ingorghi, senza telefonate e senza stanchezza. Lunedì alle dieci di mattina quel piano è già carta straccia.",
+          "ahora": "L'IA distribuisce che è una meraviglia le ore di un robot: senza ingorghi, senza telefonate e senza stanchezza. Lunedì alle dieci di mattina quel piano è già carta straccia.",
+          "motivo": "«spartisce che è una meraviglia» es literal y no natural"
         },
         {
-          "antes": "Ho questo problema: [raccontalo]. Prima di rispondere, dimmi cosa hai capito e cosa ti manca per saperne di più. Poi risolvilo passo passo.",
-          "ahora": "Ho questo problema: [raccontalo]. Prima di rispondere, dimmi cosa hai capito e cosa ti manca da sapere. Poi risolvilo passo passo.",
-          "motivo": "«cosa ti manca per saperne di più» cambia el sentido"
+          "antes": "Ritaglia pulito, anche i capelli. Chiedi un account gratuito ed essere maggiorenne di {n1}.",
+          "ahora": "Ritaglia pulito, anche i capelli. Serve un account gratuito ed essere maggiorenne di {n1}.",
+          "motivo": "«Chiedi un account gratuito ed essere maggiorenne» no es italiano correcto"
         },
         {
-          "antes": "Dille tre cose: a chi scrivi, cosa vuoi ottenere e cosa è successo finora. Chiedila corta e con l'oggetto. Poi togli gli fronzoli, metti tu i dati e leggila ad alta voce. Qualsiasi chat di IA lo fa gratis.",
-          "ahora": "Dille tre cose: a chi scrivi, cosa vuoi ottenere e cosa è successo finora. Chiediglielo corto e con l'oggetto. Poi togli gli fronzoli, metti tu i dati e leggilo ad alta voce. Qualsiasi chat di IA lo fa gratis.",
-          "motivo": "«Chiedila» no concuerda; «gli fronzoli» incorrecto; «metti tu» ambiguo"
+          "antes": "Cambia solo lo sfondo con [quello che vuoi]. La persona resta uguale: stessa faccia, stessi vestiti, stessa posa. Che la luce dello sfondo si accordi con la sua.",
+          "ahora": "Cambia solo lo sfondo con [quello che vuoi]. La persona resta uguale: stessa faccia, stessi vestiti, stessa posa. Fai in modo che la luce dello sfondo si accordi con la sua.",
+          "motivo": "«Che la luce...» suena a calco del español; en italiano se usa «Fai in modo che» o «Assicurati che»"
         },
         {
-          "antes": "Non è lo stesso il tuo padrone di casa che un'università. Dille anche se vi conoscete.",
-          "ahora": "Non è lo stesso il tuo padrone di casa che un'università. Digli anche se vi conoscete.",
-          "motivo": "«Dille» no concuerda con «padrone di casa»"
+          "antes": "Può portare marchi che l'ha fatta un'IA. Non provare a toglierli: servono a non far confondere nessuno.",
+          "ahora": "Può portare marchi che indicano che l'ha fatta un'IA. Non provare a toglierli: servono a non far confondere nessuno.",
+          "motivo": "«marchi che l'ha fatta un'IA»: concordancia y sintaxis incorrectas"
         },
         {
-          "antes": "Gli dici quanto. È dove ti aiuta di più, e dove si mangia più cose.",
-          "ahora": "Gli dici quanto. È dove ti aiuta di più, e dove si perde più cose.",
-          "motivo": "«si mangia più cose» es literal; en italiano no se dice así"
+          "antes": "Anche: ce l'hai in <1>togliere lo sfondo di una foto</1>.",
+          "ahora": "Anche questo: lo trovi in <1>togliere lo sfondo di una foto</1>.",
+          "motivo": "«Anche: ce l'hai in» es calco; suena a traducción literal"
         },
         {
-          "antes": "L'inciampo numero uno",
-          "ahora": "Il blocco numero uno",
-          "motivo": "«inciampo» no es el sentido de «atasco» (bloqueo)"
+          "antes": "<1>Un romanzo,</1> così così. Ti racconta cosa succede e si lascia il bello. Chiedigli chi è chi, senza spoiler.",
+          "ahora": "<1>Un romanzo,</1> così così. Ti racconta cosa succede e si perde il bello. Chiedigli chi è chi, senza spoiler.",
+          "motivo": "«se deja lo bueno» es literal; en italiano no se dice así"
         },
         {
-          "antes": "Assistenza di OpenAI: ChatGPT in Excel e nei fogli di Google",
-          "ahora": "Aiuto di OpenAI: ChatGPT in Excel e nei fogli di Google",
-          "motivo": "«Assistenza di OpenAI» suena a servicio de asistencia; el original es «Ayuda de OpenAI» (página de ayuda)"
+          "antes": "<1>I testi legali, con un professionista.</1> L'IA te li spiega, ma non risponde di loro.",
+          "ahora": "<1>I testi legali, con un professionista.</1> L'IA te li spiega, ma non ne risponde.",
+          "motivo": "«non risponde di loro» suena literal; en italiano se dice «non ne risponde»"
         },
         {
-          "antes": "Assistenza di Claude: usare le skills",
-          "ahora": "Aiuto di Claude: usare le skills",
-          "motivo": "«Assistenza di Claude» igual que arriba"
+          "antes": "Ogni quanto lo revisiono?",
+          "ahora": "Ogni quanto la controllo?",
+          "motivo": "«lo revisiono» no es italiano natural; el original no tiene objeto masculino"
         },
         {
-          "antes": "Grok fa i video e ChatGPT no. In cambio, ChatGPT entra in più posti, come Excel, Word o i fogli di Google, e di solito è avanti nei voti pubblici. Se vivi su X e vuoi dei clip, prova Grok. Per studiare e lavorare, inizia",
-          "ahora": "Grok fa i video e ChatGPT non più. In cambio, ChatGPT entra in più posti, come Excel, Word o i fogli di Google, e di solito è avanti nei voti pubblici. Se vivi su X e vuoi dei clip, prova Grok. Per studiare e lavorare, i",
-          "motivo": "«ChatGPT no» omite «ya no»"
+          "antes": "Il riassunto sì: chiediglielo nella tua lingua. Il libro intero non ci sta e non si deve.",
+          "ahora": "Il riassunto sì: chiediglielo nella tua lingua. Il libro intero non ci sta e non devi.",
+          "motivo": "«non si deve» cambia el sentido"
         },
         {
-          "antes": "Dentro i tuoi documenti: ChatGPT",
-          "ahora": "Nei tuoi documenti: ChatGPT",
-          "motivo": "«Dentro i tuoi documenti» suena literal; mejor «Nei tuoi documenti»"
+          "antes": "Lo metti in un quaderno e ti risponde mostrandoti da che parte lo prende.",
+          "ahora": "Lo metti in un quaderno e ti risponde mostrandoti da quale punto lo prende.",
+          "motivo": "«da che parte» es literal"
         },
         {
-          "antes": "Chiedi la modifica che serve: più corto, più fermo, meno cerimonioso.",
-          "ahora": "Chiedi la modifica che serve: più corto, più deciso, meno cerimonioso.",
-          "motivo": "«più fermo» no es natural para un tono; mejor «più deciso»"
+          "antes": "Questa è la trascrizione di un video: [incollala]. Tirane fuori solo i passaggi, in ordine e senza chiacchiere. Se manca qualcuno che si vede ma non si dice, avvisami.",
+          "ahora": "Questa è la trascrizione di un video: [incollala]. Estraimi solo i passaggi, in ordine e senza chiacchiere. Se manca qualcuno che si vede ma non si dice, avvisami.",
+          "motivo": "«Tirane fuori» y «senza chiacchiere» suenan literales"
         },
         {
-          "antes": "<1>Per cercare lavoro:</1> “alla mano, con una cosa concreta che so fare”.",
-          "ahora": "<1>Per cercare lavoro:</1> “cercano, con una cosa concreta che so fare”.",
-          "motivo": "«alla mano» no existe en italiano; el original dice «cercano» (cercano trabajo)"
+          "antes": "Chiedi due versioni molto diverse e tieni quella che ti si avvicina di più, anche se ha dei difetti.",
+          "ahora": "Chiedi due versioni molto diverse e tieni quella che si avvicina di più, anche se ha dei difetti.",
+          "motivo": "«ti si avvicina» es literal; mejor «si avvicina di più»"
         },
         {
-          "antes": "Ti racconto quello che ho fatto, senza ordine: [buttalo giù]. L’annuncio di lavoro è questo: [incollalo]. Prepararmi un curriculum di una pagina: dati, tre righe su di me, esperienza dall’ultima alla prima, studi e lingu",
-          "ahora": "Ti racconto quello che ho fatto, senza ordine: [buttalo giù]. L’annuncio di lavoro è questo: [incollalo]. Preparami un curriculum di una pagina: dati, tre righe su di me, esperienza dall’ultima alla prima, studi e lingue",
-          "motivo": "«Prepararmi» es incorrecto; debe ser imperativo «Preparami»"
+          "antes": "Scrivi su un foglio cosa deve poter fare chi entra: chiamarti, vedere gli orari, prenotare. Una cosa principale, due al massimo.",
+          "ahora": "Scrivi su un foglio cosa deve poter fare chi entra: chiamarti, vedere l'orario, prenotare. Una cosa principale, due al massimo.",
+          "motivo": "«gli orari» cambia el singular del original"
         },
         {
-          "antes": "No. Grok, con la K, è la chat. Groq, con la Q, è un'altra azienda.",
-          "ahora": "No. Grok, con la K, è il chatbot. Groq, con la Q, è un'altra azienda.",
-          "motivo": "«la chat» suena raro; mejor «il chatbot»"
+          "antes": "Falla vedere a qualcuno che non l'ha mai vista e non spiegargli niente. Dove si ferma, c'è da sistemare.",
+          "ahora": "Fagliela vedere a qualcuno che non l'ha mai vista e non spiegargli niente. Dove si ferma, c'è da sistemare.",
+          "motivo": "«Falla vedere» es incorrecto; debe ser «Fagliela vedere»"
         },
         {
-          "antes": "Come far sembrare una foto una foto vera con l'IA",
-          "ahora": "Come far sembrare una foto un'immagine IA",
-          "motivo": "«foto» repetido; el original dice «una imagen de IA»"
+          "antes": "Questo sito me l'hai fatto tu e non funziona questo: [cosa vedi]. Io mi aspettavo [cosa volevi]. Dimmi prima perché succede e poi sistemalo toccando il minimo.",
+          "ahora": "Questo sito me l'hai fatto tu e c'è questo problema: [cosa vedi]. Io mi aspettavo [cosa volevi]. Dimmi prima perché succede e poi sistemalo toccando il minimo.",
+          "motivo": "«non funziona questo» suena a traducción literal"
         },
         {
-          "antes": "Fai un’immagine di [scena divertente] per un gruppo di amici. Senza lettere e senza facce di nessuno che conosci.",
-          "ahora": "Fai un’immagine di [scena divertente] per un gruppo di amici. Senza lettere e senza facce di persone conosciute.",
-          "motivo": "«facce di nessuno che conosci» cambia el sentido: el original dice «caras de nadie conocido»"
+          "antes": "Per chi è, per cosa e cosa hai già. Con un semplice “aiutami” ti dà fumo.",
+          "ahora": "Per chi è, per cosa e cosa hai già. Con un semplice “aiutami” ti dà aria fritta.",
+          "motivo": "«ti dà fumo» no existe en italiano"
         },
         {
-          "antes": "Ci prova e di solito ci azzecca, ma ricontrolla ogni numero. Un {n1} e un {n2} a mano sono cugini.",
-          "ahora": "Ci prova e di solito ci azzecca, ma ricontrolla ogni numero. Un {n1} e un {n2} a mano sono primi.",
-          "motivo": "«cugini» no es «primos» (números primos = numeri primi)"
+          "antes": "Pensa a qualcosa che gli spieghi spesso. Se non l'hai spiegato tre volte, una skill non ti serve ancora.",
+          "ahora": "Pensa a qualcosa che spieghi spesso. Se non l'hai spiegato tre volte, una skill non ti serve ancora.",
+          "motivo": "«gli» sin antecedente; el original no dice «a él»"
+        },
+        {
+          "antes": "Google consiglia proprio questo nella sua guida: pensare come un fotografo e nominare l'angolo, l'obiettivo, la luce e i dettagli.",
+          "ahora": "Google consiglia proprio questo nella sua guida: pensare come un fotografo e indicare l'angolo, l'obiettivo, la luce e i dettagli.",
+          "motivo": "«nominare» no se usa así en italiano"
+        },
+        {
+          "antes": "<1>Per le persone:</1> di spalle, in movimento, che guardano da un'altra parte. Le facce di fronte sono dove si nota di più.",
+          "ahora": "<1>Per le persone:</1> di spalle, in movimento, che guardano da un'altra parte. I volti di fronte sono dove si nota di più.",
+          "motivo": "«facce» suena coloquial; mejor «volti»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 27,
+      "rechazadas": 33,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 57,
+      "en_uso": 5196,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 58,
       "ejemplos": [
         {
-          "antes": "Bisa membuat dan meretus fotomu. Claude tidak bikin foto atau ilustrasi; dia bikin diagram dan grafik di dalam chat.",
-          "ahora": "Bisa membuat dan mengedit fotomu. Claude tidak bikin foto atau ilustrasi; dia bikin diagram dan grafik di dalam chat.",
-          "motivo": "«meretus» no existe; es «meretus»→«mengedit»/«meretus» mal escrito"
+          "antes": "Memindahkan ke kalender: Gemini",
+          "ahora": "Pindahkan ke kalender: Gemini",
+          "motivo": "«Pasarlo» es una orden; la traducción usa gerundio"
         },
         {
-          "antes": "Periksa dua data di aslinya. Yang salah satu meleset, kalah.",
-          "ahora": "Periksa dua fakta di aslinya. Yang salah satu gagal, kalah.",
-          "motivo": "«data» en singular no es natural; «meleset» no traduce «fallar»"
+          "antes": "Mengingatkan: ChatGPT",
+          "ahora": "Ingatkan kamu: ChatGPT",
+          "motivo": "«Recordártelo» es una orden; la traducción usa gerundio"
         },
         {
-          "antes": "Sebuah {o1} dan {o2} posisi hampir sama. Perhatikan baris yang jaraknya besar.",
-          "ahora": "Sebuah {o1} dan sebuah {o2} yang dipasang hampir sama. Perhatikan baris yang jaraknya besar.",
-          "motivo": "«Sebuah {o1} dan {o2} posisi» no concuerda ni suena natural"
+          "antes": "Ada tugas terjadwal yang memberi tahu kamu. Tergantung akun dan aplikasimu, bisa jadi tidak muncul.",
+          "ahora": "Ada tugas terjadwal yang mengingatkanmu. Tergantung akun dan aplikasimu, bisa jadi tidak muncul.",
+          "motivo": "«memberi tahu kamu» suena a traducción literal"
         },
         {
-          "antes": "Dilakukan oleh Gemini Notebook dari Google (dulu namanya NotebookLM). Kamu unggah PDF, tekan “Audio Overview”, dan sebentar lagi ada dua orang mengobrol soal itu. Gratis dengan akun Google, bisa lebih dari {n1} bahasa, d",
-          "ahora": "Dilakukan oleh Gemini Notebook dari Google (dulu namanya NotebookLM). Kamu unggah PDF, tekan “Audio Overview”, dan sebentar lagi ada dua orang mengobrol soal itu. Gratis dengan akun Google, mendukung lebih dari {n1} baha",
-          "motivo": "«bisa lebih dari {n1} bahasa» no concuerda con el original"
+          "antes": "Catatan tempel di kulkas. Kalau berhasil buat kamu, jangan dipensiunkan.",
+          "ahora": "Catatan tempel di kulkas. Kalau berhasil untukmu, jangan dipensiunkan.",
+          "motivo": "«berhasil buat kamu» no es natural"
         },
         {
-          "antes": "<1>Hiasan:</1> “wajib”, “bergetar”, “memperkaya”, “segala macam pilihan”.",
-          "ahora": "<1>Hiasan:</1> “wajib”, “bersemangat”, “memperkaya”, “segala macam pilihan”.",
-          "motivo": "«bergetar» no traduce «vibrante» en este sentido"
+          "antes": "Aku harus [tugas besar] untuk [tanggal] dan tidak tahu harus mulai dari mana. Pecah jadi langkah setengah jam. Yang pertama, buat yang gampang banget sampai aku malu kalau tidak mengerjakannya.",
+          "ahora": "Aku harus [tugas besar] untuk [tanggal] dan tidak tahu harus mulai dari mana. Pecah jadi langkah setengah jam. Yang pertama, buat yang sangat mudah sampai aku malu kalau tidak mengerjakannya.",
+          "motivo": "«gampang banget» es forma de chat"
         },
         {
-          "antes": "<1>Daftar tiga hal di setiap kalimat.</1> Sekali masih oke; di setiap paragraf, bikin jengkel.",
-          "ahora": "<1>Daftar tiga hal di setiap kalimat.</1> Sekali masih oke; di setiap paragraf, terasa berlebihan.",
-          "motivo": "«bikin jengkel» añade matiz y es coloquial"
+          "antes": "AI sangat jago membagi jam kerja untuk robot: tanpa macet, tanpa telepon, dan tanpa lelah. Senin jam sepuluh pagi, rencana itu sudah jadi kertas basah.",
+          "ahora": "AI sangat pandai membagi jam kerja untuk robot: tanpa macet, tanpa telepon, dan tanpa lelah. Senin jam sepuluh pagi, rencana itu sudah tidak berlaku.",
+          "motivo": "«jadi kertas basah» es literal; «jago» es coloquial de chat"
         },
         {
-          "antes": "Saya sudah mengeluh pada [tanggal] dan belum dijawab. Tulis peringatan kedua lima baris yang mengingatkan surat pertama dan bilang saya akan ke kantor perlindungan konsumen kalau tidak ada jawaban pada [tanggal].",
-          "ahora": "Saya sudah mengeluh pada [tanggal] dan belum dijawab. Tulis peringatan kedua sepanjang lima baris yang mengingatkan surat pertama dan menyebut bahwa saya akan ke kantor perlindungan konsumen kalau tidak ada jawaban pada ",
-          "motivo": "«lima baris» debe concordar: «lima baris» tras «peringatan kedua»"
+          "antes": "AI mana yang paling bagus untuk meretus?",
+          "ahora": "AI mana yang paling bagus untuk mengedit foto?",
+          "motivo": "«meretus» no es palabra indonesia; el original dice «retoca»"
         },
         {
-          "antes": "<1>Toko:</1> bilang kalau kamu mau tukar, perbaiki, atau uangnya kembali. Sertakan foto barang yang rusak.",
-          "ahora": "<1>Toko:</1> bilang kalau kamu mau tukar, perbaiki, atau uangnya dikembalikan. Sertakan foto kerusakannya.",
-          "motivo": "«uangnya kembali» añade matiz; «foto barang yang rusak» cambia «fotos del fallo»"
+          "antes": "Peringkatnya sering berubah. Lihat peringkat hari ini di <1>AI mana yang cocok untuk meretus foto?</1>.",
+          "ahora": "Peringkatnya sering berubah. Lihat peringkat hari ini di <1>AI mana yang cocok untuk mengedit foto?</1>.",
+          "motivo": "«meretus» no es palabra indonesia"
         },
         {
-          "antes": "<1>Ada batas waktu untuk mengajukan klaim</1> dan beda-beda tergantung tempat tinggalmu. Cek di situs resmi perlindungan konsumen.",
-          "ahora": "<1>Ada batas waktu untuk mengajukan keluhan</1> dan berbeda-beda tergantung tempat tinggalmu. Cek di situs resmi perlindungan konsumen.",
-          "motivo": "«klaim» no es «reclamar» en este contexto; «beda-beda» coloquial"
+          "antes": "Cara mengatur mingguanmu dengan AI gratis",
+          "ahora": "Cara mengatur minggu kamu dengan AI gratis",
+          "motivo": "«mingguanmu» suena forzado; el original dice «tu semana»"
         },
         {
-          "antes": "Yang meninggalkan bukti kapan kamu mengirimnya dan apa isinya.",
-          "ahora": "Yang membuktikan kapan kamu mengirimnya dan apa isinya.",
-          "motivo": "«Lo que deje constancia» es una respuesta nominal; la traducción pierde el sentido de recomendación"
+          "antes": "Kamu kasih kekacauannya, dia balikin tabel per hari. Cukup yang gratis.",
+          "ahora": "Kamu kasih kekacauannya, dia mengembalikan tabel per hari. Cukup yang gratis.",
+          "motivo": "«balikin» es forma de chat; el original dice «devuelve»"
         },
         {
-          "antes": "Bisa minta nada yang lebih keras?",
-          "ahora": "Bisakah saya minta nada yang lebih keras?",
-          "motivo": "«Bisa minta» demasiado coloquial; falta sujeto"
+          "antes": "Di editor, geser jari di atas bagian yang berlebih dan bagian itu hilang.",
+          "ahora": "Di editor, usap jari di atas bagian yang tidak diinginkan dan bagian itu hilang.",
+          "motivo": "«pasas el dedo por encima» no es «geser jari di atas»; «bagian yang berlebih» suena literal"
         },
         {
-          "antes": "Kalau email biasa, tanpa keluhan?",
-          "ahora": "Bagaimana dengan email biasa, tanpa keluhan?",
-          "motivo": "«Kalau email biasa» no refleja la pregunta"
+          "antes": "Kalau kelewatan, minta kembali ke sebelumnya dan bilang lebih spesifik.",
+          "ahora": "Kalau kelewatan, minta agar dikembalikan ke sebelumnya dan bilang lebih spesifik.",
+          "motivo": "«pide que vuelva atrás» no es «minta kembali ke sebelumnya»"
         },
         {
-          "antes": "Cari masalah yang nyata: hitungan, email yang sulit, atau error kode.",
-          "ahora": "Cari masalah yang nyata: tagihan, email yang sulit, atau error kode.",
-          "motivo": "«hitungan» no es «una cuenta» (factura)"
+          "antes": "Cocok: bilang siapa saja di rumah, apa yang dilakukan masing-masing, dan minta tabel dengan satu nama per tugas.",
+          "ahora": "Ya: bilang siapa saja di rumah, apa yang dilakukan masing-masing, dan minta tabel dengan satu nama per tugas.",
+          "motivo": "«Cocok» no traduce «Sí»"
         },
         {
-          "antes": "Tidak cukup dengan korektor di ponsel?",
-          "ahora": "Apakah korektor di ponsel tidak cukup?",
-          "motivo": "«Tidak cukup» suena a negación; falta el verbo y el tono de pregunta"
+          "antes": "Yang membocorkan gambar AI",
+          "ahora": "Yang membongkar gambar AI",
+          "motivo": "«Membocorkan» no es lo que delata una imagen"
         },
         {
-          "antes": "Untuk salah ketik sesekali, cukup. Ia tidak melihat koma yang mengubah makna atau kalimat yang tidak ada yang paham.",
-          "ahora": "Untuk salah tulis sesekali, cukup. Ia tidak melihat koma yang mengubah makna atau kalimat yang tidak bisa dipahami siapa pun.",
-          "motivo": "«salah ketik» cambia el sentido; «tidak ada yang paham» es literal"
+          "antes": "Cahaya datang dari mana-mana",
+          "ahora": "Cahaya datang dari segala arah",
+          "motivo": "«Dari mana-mana» no es natural"
         },
         {
-          "antes": "Jelaskan apa yang mau kamu pantau, lalu minta dia membuat tabelnya lengkap dengan rumus. Tiga cara gratis, teks untuk disalin, dan jebakan titik koma.",
-          "ahora": "Jelaskan apa yang ingin kamu pantau, lalu minta dia membuat tabelnya lengkap dengan rumus. Tiga cara gratis, teks untuk disalin, dan kesalahan titik koma.",
-          "motivo": "«jebakan» no es «fallo»; «mau» demasiado coloquial"
+          "antes": "<1>Dokumen resmi punya aturannya sendiri.</1> Untuk foto paspor, cek dulu syaratnya sebelum diedit.",
+          "ahora": "<1>Dokumen resmi punya aturannya sendiri.</1> Untuk foto identitas, cek dulu syaratnya sebelum diedit.",
+          "motivo": "«foto de carné» es foto de carné/identidad, no «foto paspor»"
         },
         {
-          "antes": "Ceritakan ke AI apa yang mau kamu catat dan apa yang mau muncul otomatis, seperti total atau sisanya. Claude membuatkan file Excel, ChatGPT bisa bekerja di dalam Excel dan Google Sheets, dan siapa pun bisa memberimu rumu",
-          "ahora": "Ceritakan ke AI apa yang ingin kamu catat dan apa yang ingin muncul otomatis, seperti total atau sisanya. Claude membuatkan file Excel, ChatGPT bisa bekerja di dalam Excel dan Google Sheets, dan siapa pun bisa memberimu ",
-          "motivo": "«mau» coloquial; «ketiga cara itu» cambia «en los tres casos»"
+          "antes": "Kalau di Android?",
+          "ahora": "Bagaimana dengan Android?",
+          "motivo": "«Kalau di Android?» no es pregunta natural"
         },
         {
-          "antes": "Dibuatkan filenya: Claude",
-          "ahora": "Minta dibuatkan filenya: Claude",
-          "motivo": "«Dibuatkan filenya» no refleja «Que te haga el archivo»"
+          "antes": "Qwen bisa lebih banyak: membuat gambar, memahami audio dan video, dan biasanya unggul dalam voting. DeepSeek itu chat sederhana untuk bertanya, menulis, dan coding, dan kamu bisa mematikan pelatihan dengan datamu, yang t",
+          "ahora": "Qwen bisa lebih banyak: membuat gambar, memahami audio dan video, dan biasanya unggul dalam pemungutan suara. DeepSeek itu chat sederhana untuk bertanya, menulis, dan pemrograman, dan kamu bisa mematikan pelatihan dengan",
+          "motivo": "«voting» en inglés; «coding» en inglés"
         },
         {
-          "antes": "Kamu jelaskan, dia kasih Excel untuk diunduh. Pembuatan file di pengaturannya harus aktif.",
-          "ahora": "Kamu jelaskan, dia memberimu Excel untuk diunduh. Pembuatan file di pengaturannya harus aktif.",
-          "motivo": "«kasih» coloquial; orden de la frase poco natural"
+          "antes": "Sebutkan cahaya dan waktunya: “cahaya jendela dari kiri, sore menjelang”.",
+          "ahora": "Sebutkan cahaya dan waktunya: “cahaya jendela dari kiri, pertengahan sore”.",
+          "motivo": "«sore menjelang» no es «media tarde»"
         },
         {
-          "antes": "Kamu bilang isi tiap kolom, dia kasih baris rumus untuk ditempel.",
-          "ahora": "Kamu katakan isi tiap kolom, dia memberimu baris rumus untuk ditempel.",
-          "motivo": "«bilang» coloquial"
+          "antes": "Foto diambil dengan ponsel, tanpa persiapan, tentang [apa yang terlihat]. Setinggi mata, cahaya jendela dari kiri, sore menjelang. Ada barang berantakan di latar belakang, sedikit grain, dan satu sudut agak terpotong. Bu",
+          "ahora": "Foto diambil dengan ponsel, tanpa persiapan, tentang [apa yang terlihat]. Setinggi mata, cahaya jendela dari kiri, pertengahan sore. Ada barang berantakan di latar belakang, sedikit bintik, dan satu sudut agak terpotong.",
+          "motivo": "«grain» en inglés; «sore menjelang» no es «media tarde»"
         },
         {
-          "antes": "Tulis di kertas apa yang mau kamu catat tiap hari. Empat atau lima kolom, jangan dua puluh.",
-          "ahora": "Tulis di kertas apa yang ingin kamu catat tiap hari. Empat atau lima kolom, jangan dua puluh.",
-          "motivo": "«mau» coloquial"
+          "antes": "Close-up [objek] di atas meja kayu yang sudah terpakai. Kamera dengan latar belakang buram, cahaya alami dari samping, dan bayangan lembut. Teksturnya kelihatan, ada bekas sidik jari dan debu.",
+          "ahora": "Foto jarak dekat [objek] di atas meja kayu yang sudah terpakai. Kamera dengan latar belakang buram, cahaya alami dari samping, dan bayangan lembut. Pastikan teksturnya kelihatan, ada bekas sidik jari dan debu.",
+          "motivo": "«Close-up» en inglés; falta «que se vean»"
         },
         {
-          "antes": "Buatkan aku lembar kerja untuk [apa yang mau kamu pantau]. Aku mau mencatat: [kolom]. Aku mau muncul otomatis: [total, peringatan]. Buat supaya bisa dipakai orang yang tidak paham Excel: satu tab, warna lembut, dan sel b",
-          "ahora": "Buatkan aku lembar kerja untuk [apa yang mau kamu pantau]. Aku mau mencatat: [kolom]. Aku mau hasilnya muncul otomatis: [total, peringatan]. Buat supaya bisa dipakai orang yang tidak paham Excel: satu tab, warna lembut, ",
-          "motivo": "«Aku mau muncul otomatis» no concuerda; el original dice «Quiero que salga solo»"
+          "antes": "<1>Untuk framing:</1> wide shot, close-up, dari atas, setinggi lantai.",
+          "ahora": "<1>Untuk komposisi:</1> bidikan lebar, bidikan dekat, dari atas, setinggi lantai.",
+          "motivo": "«wide shot», «close-up» en inglés"
         },
         {
-          "antes": "Rumus ini error: [tempel]. Pesan errornya: [tempel]. Bilang apa yang salah dan kasih yang benar.",
-          "ahora": "Rumus ini error: [tempel]. Pesan errornya: [tempel]. Kasih tahu apa yang salah dan kasih yang benar.",
-          "motivo": "«Bilang apa yang salah» suena a traducción literal; falta «kasih tahu»"
+          "antes": "<1>Untuk cahaya:</1> backlight, cahaya lampu jalan, flash langsung, langit mendung.",
+          "ahora": "<1>Untuk cahaya:</1> cahaya dari belakang, cahaya lampu jalan, lampu kilat langsung, langit mendung.",
+          "motivo": "«backlight», «flash» en inglés"
         },
         {
-          "antes": "Ini tabelnya: [tempel]. Sebutkan tiga hal yang kelihatan dari angkanya dan satu yang kelihatan salah catat.",
-          "ahora": "Ini tabelnya: [tempel]. Sebutkan tiga hal yang terlihat dari angkanya dan satu yang sepertinya salah catat.",
-          "motivo": "«kelihatan salah catat» no es natural; el original dice «parece un error al apuntar»"
+          "antes": "<1>Beri label kalau kamu memublikasikannya.</1> Instagram dan Facebook meminta pemberitahuan kalau sesuatu yang realistis dibuat oleh AI.",
+          "ahora": "<1>Beri label kalau kamu memublikasikannya.</1> Instagram dan Facebook meminta kamu memberi tahu kalau sesuatu yang realistis dibuat oleh AI.",
+          "motivo": "«meminta pemberitahuan» no es «piden avisar»"
         },
         {
-          "antes": "Kamu salin rumusnya, tempel, lalu error. Hampir selalu sepele: tergantung bahasa programnya, bagian rumus dipisah koma atau titik koma, dan namanya juga berubah. SUMA dalam bahasa Spanyol adalah SUM dalam bahasa Inggris.",
-          "ahora": "Kamu salin rumusnya, tempel, lalu error. Hampir selalu penyebabnya sepele: tergantung bahasa programnya, bagian rumus dipisah koma atau titik koma, dan namanya juga berubah. SUMA dalam bahasa Spanyol adalah SUM dalam bah",
-          "motivo": "«Hampir selalu sepele» no concuerda con «es una tontería»; falta sujeto"
+          "antes": "Karena dia membuatnya dari nol. Supaya tidak mulai lagi dari awal, minta perubahan pada yang sudah kamu suka.",
+          "ahora": "Karena kamu membuatnya dari nol. Supaya tidak mulai lagi dari awal, minta perubahan pada yang sudah kamu suka.",
+          "motivo": "«dia» suena a traducción literal de «la»; en indonesio no se usa así"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 63,
+      "rechazadas": 81,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 49,
+      "en_uso": 5196,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 38,
       "ejemplos": [
         {
-          "antes": "Sıralama sık sık değişir. Güncel olanına <1>Evrak ve işlemler için hangi yapay zekâyı kullanayım?</1> sayfasından bak.",
-          "ahora": "Sıralama sık sık değişir. Günün sıralamasına <1>Evrak ve işlemler için hangi yapay zekâyı kullanayım?</1> sayfasından bak.",
-          "motivo": "«Güncel olanına» no concuerda con «sıralama»; además el original dice «la del día»"
+          "antes": "Şu üç seçeneği karşılaştır: [buraya yapıştır]. Bir tabloda; iyisi, kötüsü ve karar vermeden önce sormam gereken soruyla birlikte.",
+          "ahora": "Şu üç seçeneği karşılaştır: [buraya yapıştır]. Bir tabloda; iyisi, kötüsü ve karar vermeden önce sorması gereken soruyla birlikte.",
+          "motivo": "«sormam gereken soru» cambia el sujeto del original"
         },
         {
-          "antes": "Evet, ama “kararlı” de. “Sert” deyince sahneye çıkıyor ve haklıyken haksız oluyorsun.",
-          "ahora": "Evet, ama “kararlı” de. “Sert” deyince teatralleşiyor ve haklıyken haksız oluyorsun.",
-          "motivo": "«Sahneye çıkıyor» no es lo que dice el original («se pone teatral»)"
+          "antes": "Sıralama sık sık değişiyor. Güncel olanına <1>Fotoğraf rötuşu için hangi yapay zekâyı kullanayım?</1> bölümünden bak.",
+          "ahora": "Sıralama sık sık değişiyor. Günün sıralamasına <1>Fotoğraf rötuşu için hangi yapay zekâyı kullanayım?</1> bölümünden bak.",
+          "motivo": "«Güncel olanına» no concuerda; el original dice «la del día»"
         },
         {
-          "antes": "<1>Skills:</1> bir şeyi nasıl istediğini bir kez öğretirsin. <2>asistentes a medida</2> bölümünde.",
-          "ahora": "<1>Skills:</1> bir şeyi nasıl istediğini bir kez öğretirsin. <2>Özel asistanlar</2> bölümünde.",
-          "motivo": "enlace sin traducir"
+          "antes": "Aklındaki her şeyi düzensizce yapay zekâya dök, gerçekten kaç saatin olduğunu da söyle. Sana günlere bölüp dağıtır ve neyin sığmadığını söyler. Herhangi bir sohbet uygulamasında ücretsiz. Neyin önemli olduğuna sen karar ",
+          "ahora": "Yapay zekâya yapman gereken her şeyi düzensizce dök, gerçekten kaç saatin olduğunu da söyle. Sana günlere bölüp dağıtır ve neyin sığmadığını söyler. Herhangi bir sohbet uygulamasında ücretsiz. Neyin önemli olduğuna sen k",
+          "motivo": "«Aklındaki her şeyi» no es «todo lo que tienes pendiente»"
         },
         {
-          "antes": "Şapkalar, virgüller ve karışmış harfler. Tek kelimeye daha dokunmaz.",
-          "ahora": "Tildeler, virgüller ve karışmış harfler. Tek kelimeye daha dokunmaz.",
-          "motivo": "«Tildes» son tildes, no şapkalar"
+          "antes": "Eskiden beri olan yöntem",
+          "ahora": "Her zamanki yöntem",
+          "motivo": "«Eskiden beri olan yöntem» suena a traducción literal; no es una expresión natural"
         },
         {
-          "antes": "Orijinalde iki bilgiyi kontrol et. Birini kaçıran kaybeder.",
-          "ahora": "Orijinalde iki bilgiyi kontrol et. Birini yanlış bulan kaybeder.",
-          "motivo": "«kaçıran» no es «fallar»; se pierde el dato"
+          "antes": "Buzdolabına yapıştırılmış bir not. İşe yarıyorsa emekliye ayırma.",
+          "ahora": "Buzdolabına yapıştırılmış bir not. İşe yarıyorsa kaldırma.",
+          "motivo": "«Emekliye ayırma» no encaja con una nota; el original dice que no la jubiles"
         },
         {
-          "antes": "Bu belgeyi oku ve bilmem gereken beş şeyi söyle, her biri hangi sayfada ve neyi varsaydın.",
-          "ahora": "Bu belgeyi oku ve bilmem gereken beş şeyi söyle, her biri hangi sayfada ve neyi varsaydığını da söyle.",
-          "motivo": "frase incompleta y sin concordancia"
+          "antes": "Telefonu dikteye al ve yapman gereken her şeyi yüksek sesle söyle. Sırasız ve filtresiz.",
+          "ahora": "Telefonun dikte özelliğini aç ve yapman gereken her şeyi yüksek sesle söyle. Sırasız ve filtresiz.",
+          "motivo": "«Telefonu dikteye al» no es natural en turco"
         },
         {
-          "antes": "{o1}. ve {o2}. sıra neredeyse aynı. Farkın büyük olduğu satırlara dikkat et.",
-          "ahora": "{o1}. ve {o2}. sıra neredeyse aynı. Mesafenin büyük olduğu satırlara dikkat et.",
-          "motivo": "«Farkın» no es «distancia»; falta concordancia con {o1} y {o2}"
+          "antes": "Çarşamba günü ne yaptığını ve neyi yapamadığını söyle, kalanı yeniden düzenlesin.",
+          "ahora": "Çarşamba günü ne yaptığını ve neyi yapmadığını söyle, kalanı yeniden düzenlesin.",
+          "motivo": "«Neyi yapamadığını» añade matiz; el original dice qué no has hecho"
         },
         {
-          "antes": "PDF’yi kelime kelime okumak. Yorumluyor, okumuyor.",
-          "ahora": "PDF’yi kelime kelime oku. Yorumluyor, okumuyor.",
-          "motivo": "«PDF’yi kelime kelime okumak» no concuerda con el original (imperativo)"
+          "antes": "Bu listeden bana neyi yapmamam gerektiğini, neyi başka birinin yapabileceğini ve neyin beş dakikadan az süreceğini söyle: [listeyi yapıştır].",
+          "ahora": "Bu listeden bana neyi yapmayabileceğimi, neyi başka birinin yapabileceğini ve neyin beş dakikadan az süreceğini söyle: [listeyi yapıştır].",
+          "motivo": "«Yapmamam gerektiğini» cambia el sentido: es lo que puedo no hacer"
         },
         {
-          "antes": "Oluşturmaya bas ve başka işine bak. Biraz sürer; kapatıp sonra dönebilirsin.",
-          "ahora": "Oluşturmaya başla ve başka işine bak. Biraz sürer; kapatıp sonra dönebilirsin.",
-          "motivo": "«Oluşturmaya bas»: falta «başla»"
+          "antes": "Yapay zekâ bir robotun saatlerini harika dağıtır: tıkanma yok, telefon yok, yorgunluk yok. Pazartesi sabahı saat onda o plan çoktan kâğıt üstünde kalmış olur.",
+          "ahora": "Yapay zekâ bir robotun saatlerini harika dağıtır: tıkanma yok, telefon yok, yorgunluk yok. Pazartesi sabahı saat onda o plan çoktan çöpe gitmiş olur.",
+          "motivo": "«Kâğıt üstünde kalmış olur» no equivale a «papel mojado» (plan arruinado)"
         },
         {
-          "antes": "Orada dinle, istersen daha hızlı, ya da yanına almak için indir.",
-          "ahora": "Orada dinle, istersen daha hızlı, ya da yanında götürmek için indir.",
-          "motivo": "«Orada dinle» y «yanına almak için» suenan literales"
+          "antes": "Bu görsel bir yapay zekâ tarafından yapılmış gibi duruyor. Beni ele veren beş şeyi söyle; en barizinden en az belli olanına doğru.",
+          "ahora": "Bu görsel bir yapay zekâ tarafından yapılmış gibi duruyor. Onu ele veren beş şeyi söyle; en barizinden en az belli olanına doğru.",
+          "motivo": "«Beni ele veren» cambia el sentido: son las cosas que delatan la imagen"
         },
         {
-          "antes": "Konuyu hiç bilmeyen birine anlatır gibi anlat. Açıklanmadan kısaltma yok. Sonunda hatırlanması gereken üç fikri tekrarlayın.",
-          "ahora": "Konuyu hiç bilmeyen birine anlatır gibi anlat. Açıklanmadan kısaltma yok. Sonunda hatırlanması gereken üç fikri tekrarla.",
-          "motivo": "Mezcla de trato: «anlat» (tú) y «tekrarlayın» (usted)"
+          "antes": "<1>İnsanlar için:</1> sırtı dönük, hareket halinde, başka yana bakan. En çok yüzlerde belli olur.",
+          "ahora": "<1>İnsanlar için:</1> sırtı dönük, hareket halinde, başka yana bakan. En çok önden görünen yüzlerde belli olur.",
+          "motivo": "«En çok yüzlerde belli olur» omite «de frente»"
         },
         {
-          "antes": "Yalnızca [numara]. bölüme odaklan. Sınav için: tarihlerde, isimlerde ve sık karıştırılanlarda ısrar edin.",
-          "ahora": "Yalnızca [numara] bölümüne odaklan. Sınav için: tarihlerde, isimlerde ve sık karıştırılanlarda ısrar et.",
-          "motivo": "«[numara]. bölüme»: punto mal puesto; mezcla tú/usted"
+          "antes": "Hayır. Türkçe anlıyor. Bir kamera terimini anlamazsa o terimi İngilizce dene.",
+          "ahora": "Hayır. İspanyolca anlıyor. Bir kamera terimini anlamazsa o terimi İngilizce dene.",
+          "motivo": "«Türkçe anlıyor» cambia el original: en español te entiende"
         },
         {
-          "antes": "Bu bir iş raporu. Ne kararlaştırıldığını, ne kadar süre olduğunu ve [senin görevin] olan bana ne düştüğünü bilmek istiyorum. Gerisi üstünkörü.",
-          "ahora": "Bu bir iş raporu. Ne kararlaştırıldığını, ne kadar süre olduğunu ve [senin görevin] olarak bana ne düştüğünü bilmek istiyorum. Gerisi ikinci planda.",
-          "motivo": "«[senin görevin] olan bana» y «Gerisi üstünkörü» suenan forzados"
+          "antes": "İşin sırrı, bir fotoğrafçının isteyeceği gibi istemek: nereden çekiliyor, ışık nasıl, saat kaç ve hangi kusurları var. “Gerçekçi fotoğraf” ona bir şey anlatmaz. En çok göze batan şey kusursuzluk, o yüzden toz, kırışık ve",
+          "ahora": "Püf noktası, bir fotoğrafçının isteyeceği gibi istemek: nereden çekiliyor, ışık nasıl, saat kaç ve hangi kusurları var. “Gerçekçi fotoğraf” ona hiçbir şey ifade etmez. En çok göze batan şey kusursuzluk, o yüzden toz, kır",
+          "motivo": "«İşin sırrı» y «ona bir şey anlatmaz» suenan literales"
         },
         {
-          "antes": "<1>Hata yapabilir.</1> Google, seslerin ve söylenenlerin bir yapay zekâ tarafından üretildiğini söylüyor. Sınav ya da imza için kullanacaksan aslına bak.",
-          "ahora": "<1>Hata yapabilir.</1> Google, seslerin ve söylenenlerin bir yapay zekâ tarafından üretildiğini söylüyor. Sınav ya da imza için kullanacaksan orijinaline bak.",
-          "motivo": "«aslına bak» no transmite «mira el original»"
+          "antes": "Koyu bir rengin üzerine koy, kalıntı kalmış mı diye bak.",
+          "ahora": "Güçlü bir rengin üzerine koy, kalıntı kalmış mı diye bak.",
+          "motivo": "«Koyu» es oscuro, no fuerte"
         },
         {
-          "antes": "Formülü kopyalıyorsun, yapıştırıyorsun, hata veriyor. Neredeyse hep küçük bir şeydir: programın diline göre formülün parçaları virgülle ya da noktalı virgülle ayrılır, adlar da değişir. Türkçede TOPLA, İngilizcede SUM ol",
-          "ahora": "Formülü kopyalıyorsun, yapıştırıyorsun, hata veriyor. Neredeyse hep küçük bir şeydir: programın diline göre formülün parçaları virgülle ya da noktalı virgülle ayrılır, adlar da değişir. İspanyolcada SUMA, İngilizcede SUM",
-          "motivo": "«Türkçede TOPLA» añade dato que no está en el original (SUMA en español)"
+          "antes": "<1>Belge okumak</1> için yüklediklerini okur.",
+          "ahora": "<1>Belge okumak</1>: yüklediğin belgeleri okur.",
+          "motivo": "«Belge okumak için yüklediklerini okur» no reproduce el original y suena raro"
         },
         {
-          "antes": "Dener ve genelde tutturur, ama her sayıyı bir daha gözden geçir. Elle yazılmış bir {n1} ile bir {n2} kardeş gibidir.",
-          "ahora": "Dener ve genelde tutturur, ama her sayıyı bir daha gözden geçir. Elle yazılmış bir {n1} ile bir {n2} neredeyse aynıdır.",
-          "motivo": "«kardeş gibidir» no corresponde a «son primos» (son casi iguales)"
+          "antes": "Her durumda ne iyi gider",
+          "ahora": "Her duruma ne iyi gider",
+          "motivo": "«Her durumda» cambia el sentido de «en cada caso»"
         },
         {
-          "antes": "Evet. Talimatlara yaz: <1>talimatlar ve bellek</1> bölümünde.",
-          "ahora": "Evet. Bunları talimatlara koy: <1>talimatlar ve bellek</1> bölümünde.",
-          "motivo": "«Talimatlara yaz» no es «ponlas»; falta verbo"
+          "antes": "<1>Gemini ve ChatGPT ayrıntıları değiştirebilir.</1> Ürünün etiketini ve desenlerini gerçekleriyle karşılaştır.",
+          "ahora": "<1>Gemini ve ChatGPT ayrıntıları değiştirebilir.</1> Ürünün etiketini ve desenlerini gerçek ürünle karşılaştır.",
+          "motivo": "«gerçekleriyle» suena raro; el original dice «los de verdad»"
         },
         {
-          "antes": "Anlatırsın, sana indirilecek bir Excel verir. Ayarlarında dosya oluşturmanın açık olması gerekir.",
-          "ahora": "Anlatırsın, sana indirilecek bir Excel verir. Ayarlarında dosya oluşturma özelliğinin açık olması gerekir.",
-          "motivo": "«dosya oluşturmanın»: es la creación de archivos de la IA"
+          "antes": "Onun için her zamanki kırpıcılardan biri, mesela Adobe'ninki. Fotoğrafı yeniden çizenler tutam uyduruyor.",
+          "ahora": "Onun için her zamanki kesme araçlarından biri, mesela Adobe'ninki. Fotoğrafı yeniden çizenler saç tutamları uyduruyor.",
+          "motivo": "«kırpıcı» no es el término; «tutam» no es «mechones»"
         },
         {
-          "antes": "Kafadan hesapla. Tutmuyorsa beklediğin sayıyı söyle.",
-          "ahora": "Kafadan hesapla. Tutmuyorsa ona beklediğin sayıyı söyle.",
-          "motivo": "«Tutmuyorsa beklediğin sayıyı söyle» omite «díselo»"
+          "antes": "Tarayıcıdan Adobe Firefly ya da Gemini kullan. Bazı markalar galeride kendi kırpıcısını getiriyor.",
+          "ahora": "Tarayıcıdan Adobe Firefly ya da Gemini kullan. Bazı markaların galerisinde kendi kesme aracı var.",
+          "motivo": "«getiriyor» suena a traducción literal de «traen»"
         },
         {
-          "antes": "Şöyle bir sorunum var: [anlat]. Cevap vermeden önce ne anladığını ve neyi bilmen gerektiğini söyle. Sonra adım adım çöz.",
-          "ahora": "Şöyle bir sorunum var: [anlat]. Cevap vermeden önce ne anladığını ve daha neyi bilmen gerektiğini söyle. Sonra adım adım çöz.",
-          "motivo": "«neyi bilmen gerektiğini» cambia el sentido: es lo que le falta por saber a la IA"
+          "antes": "Qwen ve DeepSeek, iş iş",
+          "ahora": "Qwen ve DeepSeek, işe göre",
+          "motivo": "«iş iş» no es una expresión natural"
         },
         {
-          "antes": "Aşağıdakilerden ilk metinle birlikte yapıştır.",
-          "ahora": "Aşağıdaki metinlerden ilkiyle birlikte yapıştır.",
-          "motivo": "«Aşağıdakilerden ilk metinle» anlaşılmıyor; original: «con el primer texto de los de abajo»"
+          "antes": "Görüntüyü sohbet yükle ve aşağıdaki metinlerden ilkini yaz. Ne iş yaptığını söyleme: tahmin edemezse ilk hatanı buldun demektir.",
+          "ahora": "Görüntüyü sohbete yükle ve aşağıdaki metinlerden ilkini kullan. Ne iş yaptığını söyleme: tahmin edemezse ilk hatanı buldun demektir.",
+          "motivo": "«sohbet yükle» falta «-e»; «ilkini yaz» añade dato"
         },
         {
-          "antes": "Anlamak için iki kez okunması gereken cümleleri işaretle. Metinde değiştirme: her birini benim kendi kelimelerimle başka bir söyleyişle yaz: [metni yapıştır].",
-          "ahora": "Anlamak için iki kez okunması gereken cümleleri işaretle. Metinde değiştirme: her birini aynı kelimelerimi kullanarak başka bir söyleyişle yaz: [metni yapıştır].",
-          "motivo": "«benim kendi kelimelerimle» tekrar; original: «usando mis mismas palabras»"
+          "antes": "Bunun resmî bir tarifi yok. Bunlar, Claude’a kendi kurallarını dayatarak isteyesin diye:",
+          "ahora": "Bunun resmî bir sürümü yok. Bunlar, Claude’a kendi kurallarınla istemen için:",
+          "motivo": "«tarifi» añade dato; «dayatarak» cambia el sentido"
         },
         {
-          "antes": "İhbar memuru",
-          "ahora": "İhbar eden",
-          "motivo": "«İhbar memuru» no es «el chivato» (el que avisa/se chiva)"
+          "antes": "<1>Senin yazma tarzın:</1> senden beş metin ve kullanmadığın kelimeler.",
+          "ahora": "<1>Senin yazma tarzın:</1> senin beş metnin ve kullanmadığın kelimeler.",
+          "motivo": "«senden beş metin» no es natural"
         },
         {
-          "antes": "<1>Dolgu sözler:</1> her paragrafta “öte yandan”, “sonuç olarak”, “bununla birlikte”.",
-          "ahora": "<1>Dolgu sözler:</1> her paragrafta “öte yandan”, “sonuç olarak”, “bunu söyledikten sonra”.",
-          "motivo": "«dicho esto» traducido como «bununla birlikte», que es «por otro lado»; debe ser «bunu söyledikten sonra»"
+          "antes": "[Ne duyuruyorsun] için dikey bir afiş. Tek renkli zemin, ortada [ne] büyük bir çizim ve üstte “{tu texto}” yazısı; kalın ve uzaktan kolay okunan harflerle. Başka bir şey yok.",
+          "ahora": "[Ne duyuruyorsun] için dikey bir afiş. Tek renkli zemin, ortada [ne] büyük bir çizim ve üstte “[metnin]” yazısı; kalın ve uzaktan kolay okunan harflerle. Başka bir şey yok.",
+          "motivo": "Deja «{tu texto}» sin traducir y cambia las comillas"
         },
         {
-          "antes": "<1>Okulda kuralları sor.</1> Hataları düzeltmek genelde serbest; yazıyı sana yazdırmak neredeyse hiç değil.",
-          "ahora": "<1>Okulda kuralları sor.</1> Hataları düzeltmek genelde serbest; yazıyı senin yerine yazması neredeyse hiç değil.",
-          "motivo": "«yazıyı sana yazdırmak» cambia el sentido: «que te lo escriba» = que la IA te lo escriba"
+          "antes": "<1>Yasal metinler, bir uzmanla.</1> Yapay zekâ sana açıklar ama onların sorumluluğunu almaz.",
+          "ahora": "<1>Yasal metinler, bir uzmanla.</1> Yapay zekâ sana açıklar ama onların sorumluluğunu üstlenmez.",
+          "motivo": "«onların sorumluluğunu almaz»: la IA no responde por ellos, no asume su responsabilidad"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 42,
+      "rechazadas": 49,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 22,
+      "en_uso": 5193,
+      "por_revisar": 487,
+      "sellados": 487,
+      "corregidos": 45,
       "ejemplos": [
         {
-          "antes": "<1>Er zijn termijnen om te klagen</1> en die verschillen per waar je woont. Kijk het na op de officiële website van de consumentenautoriteit.",
-          "ahora": "<1>Er zijn termijnen om te klagen</1> en die verschillen per woonplaats. Kijk het na op de officiële website van de consumentenautoriteit.",
-          "motivo": "«per waar je woont» es incorrecto"
+          "antes": "In de stemmen wel. Maar die lijst beoordeelt losse antwoorden, niet hoe het met je apps werkt. Meer info in het <1>profiel</1>.",
+          "ahora": "In de stemmen wel. Maar die lijst beoordeelt losse antwoorden, niet hoe hij met je apps werkt. Meer info in het <1>profiel</1>.",
+          "motivo": "«het» debe concordar con «die lijst» (de lijst)"
         },
         {
-          "antes": "Vraag niet om het tekst te “verbeteren”: vraag om de fouten te corrigeren, je manier van praten niet te veranderen en je een lijst te geven met elke wijziging. Zo blijft het van jou. Elke AI-chat doet dit gratis.",
-          "ahora": "Vraag niet om de tekst te “verbeteren”: vraag om de fouten te corrigeren, je manier van praten niet te veranderen en je een lijst te geven met elke wijziging. Zo blijft het van jou. Elke AI-chat doet dit gratis.",
-          "motivo": "«het tekst» debe ser «de tekst»"
+          "antes": "Upload de foto naar Gemini en zeg in één zin wat je verandert en wat hetzelfde blijft. Het heeft ook een editor om met je vinger weg te gummen, de stijl of het formaat te veranderen. Het is gratis met een Google-account,",
+          "ahora": "Upload de foto naar Gemini en zeg in één zin wat je verandert en wat hetzelfde blijft. Er is ook een editor om met je vinger weg te gummen, de stijl of het formaat te veranderen. Het is gratis met een Google-account, met",
+          "motivo": "«Het heeft» suena raro; mejor «Er is»"
         },
         {
-          "antes": "Prima, en serio. Vraag hem ook om elke fout uit te leggen, dan leer je ervan.",
-          "ahora": "Ja, en heel goed. Vraag hem ook om elke fout uit te leggen, dan leer je ervan.",
-          "motivo": "«Prima, en serio» no traduce «y muy bien»; añade matiz"
+          "antes": "<1>Het wil het niet doen.</1> Bij kinderen, beroemdheden of merken weigert het vaak. Blijf niet aandringen, het is een regel van hen.",
+          "ahora": "<1>Het wil het niet doen.</1> Bij kinderen, beroemdheden of merken weigert het vaak. Blijf niet aandringen, het is een regel van het systeem.",
+          "motivo": "«van hen» no concuerda con «het»; suena raro"
         },
         {
-          "antes": "Nee. Google Spreadsheets openen die bestanden en je hebt genoeg aan een account.",
-          "ahora": "Nee. Google Sheets openen die bestanden en je hebt genoeg aan een account.",
-          "motivo": "«Google Spreadsheets» no es el nombre en neerlandés; se dice «Google Sheets»"
+          "antes": "<1>Het dient niet als bewijs.</1> Een bewerkte foto bij een verzekering of in een huurwoningadvertentie is bedrog.",
+          "ahora": "<1>Het geldt niet als bewijs.</1> Een bewerkte foto bij een verzekering of in een advertentie voor een huurwoning is bedrog.",
+          "motivo": "«dient niet als bewijs» es literal; «huurwoningadvertentie» es compuesto raro"
         },
         {
-          "antes": "Hulp van OpenAI: ChatGPT in Excel en in Google Spreadsheets",
-          "ahora": "Hulp van OpenAI: ChatGPT in Excel en in Google Sheets",
-          "motivo": "«Google Spreadsheets» no es el nombre en neerlandés; se dice «Google Sheets»"
+          "antes": "<1>Label het als het echt lijkt en je het plaatst.</1> De netwerken van Meta vragen erom.",
+          "ahora": "<1>Zet er een label op als het echt lijkt en je het plaatst.</1> De platforms van Meta vragen erom.",
+          "motivo": "«Label het» ambigu; «netwerken van Meta» literal"
         },
         {
-          "antes": "DeepSeek en ChatGPT, kop aan kop in {n1} taken: welke maakt afbeeldingen, welke onthoudt jou, wat ze met je chats doen en met welke je blijft.",
-          "ahora": "DeepSeek en ChatGPT, kop aan kop in {n1} taken: welke maakt afbeeldingen, welke onthoudt jou, wat ze met je chats doen en welke je het beste kunt houden.",
-          "motivo": "«met welke je blijft» suena literal; mejor «welke je het beste kunt houden»"
+          "antes": "Er kunnen merken op staan dat een AI hem heeft gemaakt. Probeer ze niet weg te halen: ze zijn er zodat niemand zich vergist.",
+          "ahora": "Er kunnen watermerken op staan dat een AI de foto heeft gemaakt. Probeer ze niet weg te halen: ze zijn er zodat niemand zich vergist.",
+          "motivo": "«merken» ambigu (marcas); «hem» sin antecedente claro"
         },
         {
-          "antes": "Meerdere stemmen en sfeer. Het komt beetje bij beetje en is alleen voor mensen boven de {n1}.",
-          "ahora": "Meerdere stemmen en sfeer. Het komt beetje bij beetje en is alleen voor mensen van {n1} jaar en ouder.",
-          "motivo": "«boven de {n1}» no concuerda con «mensen»; falta «een beetje»"
+          "antes": "Zeg vanaf waar het gemaakt is: op ooghoogte, van bovenaf, heel dichtbij.",
+          "ahora": "Zeg van waaruit het is gemaakt: op ooghoogte, van bovenaf, heel dichtbij.",
+          "motivo": "«vanaf waar het gemaakt is» suena a traducción literal"
         },
         {
-          "antes": "Het is een werkverslag. Ik wil weten wat er besloten wordt, hoeveel tijd er is en wat ik moet doen, ik ben [jouw functie]. De rest, kort door de bocht.",
-          "ahora": "Het is een werkverslag. Ik wil weten wat er besloten wordt, hoeveel tijd er is en wat ik moet doen, ik ben [jouw plaats]. De rest, overslaan.",
-          "motivo": "«kort door de bocht» cambia el sentido; «functie» por «puesto»"
+          "antes": "Een briefje op de koelkast. Als het voor je werkt, laat het dan niet gaan.",
+          "ahora": "Een briefje op de koelkast. Als het voor je werkt, gooi het dan niet weg.",
+          "motivo": "«laat het dan niet gaan» no es lo que dice el original"
         },
         {
-          "antes": "Deze tekst heb ik zelf geschreven: [plak er een van jezelf]. Deze andere heeft een AI aangeraakt: [plak de andere]. Zeg me welke woorden uit de tweede ik nooit zou gebruiken.",
-          "ahora": "Deze tekst heb ik zelf geschreven: [plak er een van jezelf]. Deze andere is door een AI aangeraakt: [plak de andere]. Zeg me welke woorden uit de tweede ik nooit zou gebruiken.",
-          "motivo": "«heeft een AI aangeraakt» suena raro; el original es «lo ha tocado una IA»"
+          "antes": "Vraag om lege gaten. Als het je hele dag vult, loop je dinsdag al achter.",
+          "ahora": "Vraag om lege plekken. Als het je hele dag vult, loop je dinsdag al achter.",
+          "motivo": "«lege gaten» suena literal; mejor «lege plekken»"
         },
         {
-          "antes": "Komt in Excel, in Google Spreadsheets en in Word met een add-on. DeepSeek koppelt niet aan je mail of je agenda.",
-          "ahora": "Komt in Excel, in Google Sheets en in Word met een add-on. DeepSeek koppelt niet aan je mail of je agenda.",
-          "motivo": "«Google Spreadsheets» no es el nombre; es Google Sheets"
+          "antes": "Woensdag zeg je wat je hebt gedaan en wat niet, en vraag je het overblijvende opnieuw in te delen.",
+          "ahora": "Woensdag zeg je wat je hebt gedaan en wat niet, en vraag je het restant opnieuw in te delen.",
+          "motivo": "«het overblijvende» es forzado; «opnieuw in te delen» poco natural"
         },
         {
-          "antes": "<1>Er zijn veel apps die zich voordoen als hen.</1> Ga via hun officiële website.",
-          "ahora": "<1>Er zijn veel apps die zich voordoen als die AI's.</1> Ga via hun officiële website.",
-          "motivo": "«als hen» suena raro; mejor «als die AI's»"
+          "antes": "Dit is alles wat ik nog moet doen: [gooi het er gewoon in]. Mijn vrije uren zijn: [dag en uren]. Verdeel het over de dagen in een tabel. Wat een datum heeft, eerst. Vul niet meer dan de helft van elk gat en zet apart wat",
+          "ahora": "Dit is alles wat ik nog moet doen: [gooi het er gewoon in]. Mijn vrije uren zijn: [dag en uren]. Verdeel het over de dagen in een tabel. Wat een datum heeft, eerst. Vul niet meer dan de helft van elk blok en zet apart wa",
+          "motivo": "«gat» no encaja aquí; «apart» sin complemento"
         },
         {
-          "antes": "In de wereldwijde lijst staan veel versies van de grote namen vlak achter elkaar, en dat maakt het verschil groter. Bij een gewone vraag merk je dat niet zo erg als het lijkt.",
-          "ahora": "In de wereldwijde lijst staan veel versies van de grote namen vlak achter elkaar, en dat vergroot de afstand. Bij een gewone vraag merk je dat niet zo erg als het lijkt.",
-          "motivo": "«maakt het verschil groter» no refleja «alarga la distancia»"
+          "antes": "De fout van altijd",
+          "ahora": "De eeuwige fout",
+          "motivo": "«De fout van altijd» no es natural"
         },
         {
-          "antes": "Praat me uit mijn mening: [jouw mening]. Met serieuze argumenten en zonder me naar de mond te praten.",
-          "ahora": "Overtuig me van het tegendeel van wat ik denk: [jouw mening]. Met serieuze argumenten en zonder me naar de mond te praten.",
-          "motivo": "«Convénceme de lo contrario de lo que pienso» no es «Praat me uit mijn mening»; falta el matiz de lo contrario"
+          "antes": "AI verdeelt de uren van een robot geweldig: geen files, geen telefoontjes en geen vermoeidheid. Maandag om tien uur ’s ochtends is dat plan al waardeloos.",
+          "ahora": "AI verdeelt de uren van een robot geweldig: geen files, geen telefoontjes en geen vermoeidheid. Maandag om tien uur ’s ochtends is dat plan al achterhaald.",
+          "motivo": "«waardeloos» es más fuerte que «papel mojado»"
         },
         {
-          "antes": "Die maakt het op basis van een zin of een afbeelding. ChatGPT niet: OpenAI sloot Sora, hun generator, in {n1}.",
-          "ahora": "Die maakt het op basis van een zin of een afbeelding. ChatGPT niet: OpenAI sloot Sora, zijn generator, in {n1}.",
-          "motivo": "«hun generator»: OpenAI is het bedrijf, niet meervoud"
+          "antes": "<1>Controleer de data.</1> Hij vergist zich vaker in weekdagen dan je denkt. Kijk ze na in een agenda.",
+          "ahora": "<1>Controleer de datums.</1> Het vergist zich vaker in weekdagen dan je denkt. Kijk ze na in een agenda.",
+          "motivo": "«Hij» sin antecedente claro; «data» mejor «datums»"
         },
         {
-          "antes": "Zit in het sociale netwerk om te vragen waar mensen het over hebben. Heeft ook eigen web en app.",
-          "ahora": "Zit in het sociale netwerk om te vragen waar mensen het over hebben. Heeft ook een eigen website en app.",
-          "motivo": "«Heeft ook eigen web en app» is ongrammaticaal"
+          "antes": "<1>Voor mensen:</1> van achteren, in beweging, kijkend naar de andere kant. Bij gezichten recht vooruit valt het het meest op.",
+          "ahora": "<1>Voor mensen:</1> van achteren, in beweging, die een andere kant op kijken. Bij gezichten recht vooruit valt het het meest op.",
+          "motivo": "«kijkend naar de andere kant» es literal; mejor «die een andere kant op kijken»"
         },
         {
-          "antes": "<1>Foto, alleen als dat gebruikelijk is</1> waar je het naartoe stuurt. Zet je er een, dan je eigen en zonder je gezicht te bewerken.",
-          "ahora": "<1>Foto, alleen als dat gebruikelijk is</1> waar je het naartoe stuurt. Zet je er een, dan is het je eigen foto en zonder je gezicht te bewerken.",
-          "motivo": "«Zet je er een» no concuerda; falta «is»"
+          "antes": "Nee. In het Nederlands begrijpt het je. Als een cameraterm niet overkomt, probeer die dan in het Engels.",
+          "ahora": "Nee. In het Spaans begrijpt het je. Als een cameraterm niet overkomt, probeer die dan in het Engels.",
+          "motivo": "el original dice «En español», no «In het Nederlands»"
         },
         {
-          "antes": "Merk je dat een AI het heeft gedaan?",
-          "ahora": "Hebben ze door dat een AI het heeft gedaan?",
-          "motivo": "«Merk je» cambia el sentido: el original pregunta si ellos se dan cuenta"
+          "antes": "Omdat hij hem vanaf nul verzint. Wil je niet opnieuw beginnen, vraag dan om aanpassingen op de versie die je al bevalt.",
+          "ahora": "Omdat hij die vanaf nul verzint. Wil je niet opnieuw beginnen, vraag dan om aanpassingen op de versie die je al bevalt.",
+          "motivo": "«hij hem» concuerda mal con «de afbeelding»"
         },
         {
-          "antes": "<1>Zich met veel zekerheid vergissen.</1> Daarin staan ze gelijk.",
-          "ahora": "<1>Zich met veel zekerheid vergissen.</1> Daarin zijn ze aan elkaar gewaagd.",
-          "motivo": "«Daarin staan ze gelijk» no traduce «Ahí van empatadas»"
+          "antes": "Zo haal je gratis de achtergrond van een foto met AI",
+          "ahora": "Zo haal je gratis de achtergrond van een foto weg met AI",
+          "motivo": "«met AI» suena a traducción literal; en neerlandés se dice «met AI» pero el orden «gratis de achtergrond van een foto met AI» es forzado"
         },
         {
-          "antes": "Het koppelt met meer dan honderd diensten, laat je elke stap zien en vraagt toestemming voordat het iets gevoeligs doet.",
-          "ahora": "Het koppelt met meer dan honderd diensten, laat je elke stap zien en vraagt toestemming voordat het iets delicaats doet.",
-          "motivo": "«iets gevoeligs» no es natural; el original dice «lo delicado»"
+          "antes": "Op een iPhone houd je je vinger op de persoon en kopieer je hem: dan komt hij uitgesneden tevoorschijn. Op elk ander apparaat upload je hem naar Adobe Firefly of vraag je het aan Gemini of ChatGPT. Alles kan gratis. Sla ",
+          "ahora": "Op een iPhone houd je je vinger op de persoon en kopieer je hem: dan krijg je hem uitgesneden. Op elk ander apparaat upload je hem naar Adobe Firefly of vraag je het aan Gemini of ChatGPT. Alles kan gratis. Sla hem op al",
+          "motivo": "«Op elk ander apparaat» y «dan komt hij uitgesneden tevoorschijn» suenan forzados; «en dan wit» es te letterlijk"
         },
         {
-          "antes": "Meta AI of ChatGPT: welke is beter voor wat",
-          "ahora": "Meta AI of ChatGPT: welke is beter waarvoor",
-          "motivo": "«voor wat» es literal; mejor «waarvoor»"
+          "antes": "Snijdt netjes uit, ook het haar. Vraag een gratis account aan en wees ouder dan {n1}.",
+          "ahora": "Snijdt netjes uit, ook het haar. Vraag een gratis account aan en je moet ouder zijn dan {n1}.",
+          "motivo": "«Snijdt netjes uit» sin sujeto y «wees ouder dan» es imperativo de u, mezcla de trato"
         },
         {
-          "antes": "Projecten bewaren je documenten en je instructies in een aparte la.",
-          "ahora": "Projecten bewaren je documenten en je instructies in een aparte lade.",
-          "motivo": "«la» (cajón) es español; en neerlandés, «lade»"
+          "antes": "Zo vat je een boek in pdf gratis samen met AI",
+          "ahora": "Zo vat je gratis een boek in pdf samen met AI",
+          "motivo": "orden y «pdf» en minúscula; falta «met AI»"
         },
         {
-          "antes": "Het is een werkverslag. Ik wil weten wat er besloten wordt, hoeveel tijd er is en wat ik moet doen, ik ben [jouw plaats]. De rest, overslaan.",
-          "ahora": "Het is een werkverslag. Ik wil weten wat er besloten wordt, hoeveel tijd er is en wat ik moet doen, ik ben [jouw plaats]. De rest sla ik over.",
-          "motivo": "«Lo demás, por encima» mal traducido; «overslaan» no concuerda con «de rest»"
+          "antes": "Tot {n1} woorden of {n2} MB per bestand. Antwoordt alleen met wat je hebt gegeven en laat zien waar het vandaan komt.",
+          "ahora": "Tot {n1} woorden of {n2} MB per bestand. Het antwoordt alleen met wat je hebt gegeven en laat zien waar het vandaan komt.",
+          "motivo": "falta sujeto; «Antwoordt» suena a traducción literal"
+        },
+        {
+          "antes": "Kan hij het voor me vertalen?",
+          "ahora": "Kun je het voor me vertalen?",
+          "motivo": "«hij» no corresponde a «me lo»; el original no especifica sujeto"
+        },
+        {
+          "antes": "Drie manieren, van de snelste tot de fijnste",
+          "ahora": "Drie manieren, van de snelste tot de meest grondige",
+          "motivo": "«fijnste» no es natural aquí"
+        },
+        {
+          "antes": "Vraag om het minuutnummer bij elk idee en controleer er twee. Komen die niet uit, vertrouw dan de rest ook niet.",
+          "ahora": "Vraag om het minuutnummer bij elk idee en controleer er twee. Kloppen die niet, vertrouw dan de rest ook niet.",
+          "motivo": "«Komen die niet uit» no es natural"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 38,
+      "rechazadas": 51,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 4704,
-      "por_revisar": 459,
-      "sellados": 455,
-      "corregidos": 44,
+      "en_uso": 5193,
+      "por_revisar": 493,
+      "sellados": 487,
+      "corregidos": 41,
       "ejemplos": [
         {
-          "antes": "Zamówienie, umowa, lot lub faktura. To szukają najpierw.",
-          "ahora": "Zamówienie, umowa, lot lub faktura. Tego szukają najpierw.",
-          "motivo": "Falta el verbo: «To szukają najpierw» es agramatical"
+          "antes": "Sztuczka polega na tym, żeby zamówić go tak, jak zamówiłby je fotograf: skąd się robi, przy jakim świetle, o której godzinie i jakie ma wady. „Realistyczne zdjęcie” nic mu nie mówi. Najbardziej zdradza perfekcja, więc po",
+          "ahora": "Sztuczka polega na tym, żeby zamówić ją tak, jak zamówiłby ją fotograf: skąd się robi, przy jakim świetle, o której godzinie i jakie ma wady. „Realistyczne zdjęcie” nic jej nie mówi. Najbardziej zdradza perfekcja, więc p",
+          "motivo": "«obraz» es masculino; el original habla de la imagen (femenino) y de la foto"
         },
         {
-          "antes": "<1>Masz Androida i używasz Gmaila:</1> Gemini. Już ją masz.",
-          "ahora": "<1>Masz Androida i używasz Gmaila:</1> Gemini. Już ją masz wbudowaną.",
-          "motivo": "«Już ją masz» no refleja «ya la llevas puesta»"
+          "antes": "<1>Oznacz je, jeśli wygląda realistycznie i je publikujesz.</1> Sieci Meta tego wymagają.",
+          "ahora": "<1>Oznacz ją, jeśli wygląda realistycznie i ją publikujesz.</1> Sieci Meta tego wymagają.",
+          "motivo": "«je» no tiene antecedente claro; el original habla de la foto"
         },
         {
-          "antes": "W typie „Immersive” możesz poprosić o akcent i ton. W pozostałych są te, które ma.",
-          "ahora": "W typie „Immersive” możesz poprosić o akcenty i ton. W pozostałych są te, które ma.",
-          "motivo": "«akcent i ton» en singular; el original dice acentos y tono"
+          "antes": "Powiększ obraz i obejrzyj brzegi: włosy, palce i uszy.",
+          "ahora": "Powiększ obraz i obejrzyj brzegi: włosy, palce i uchwyty.",
+          "motivo": "«asas» es «uchwyty», no «uszy»"
         },
         {
-          "antes": "Kreski, przecinki i pomylone litery. Nie rusza ani jednego słowa więcej.",
-          "ahora": "Tildes, przecinki i przestawione litery. Nie rusza ani jednego słowa więcej.",
-          "motivo": "«Kreski» no es tildes; «pomylone litery» no es «letras bailadas»"
+          "antes": "Pobierz w PNG.",
+          "ahora": "Pobierz ją w PNG.",
+          "motivo": "falta el objeto «ją»"
         },
         {
-          "antes": "Z tymi liczbami, [wklej je], zrób mi wykres, który zrozumie moja mama, i jedno zdanie pod spodem, co z niego widać.",
-          "ahora": "Z tymi liczbami, [wklej je], zrób mi wykres, który zrozumie moja mama, i jedno zdanie pod spodem mówiące, co z niego widać.",
-          "motivo": "«co z niego widać» – niejasne; oryginał: zdanie mówiące, co widać"
+          "antes": "Połóż na mocnym kolorze, żeby zobaczyć, czy zostały jakieś resztki.",
+          "ahora": "Połóż ją na mocnym kolorze, żeby zobaczyć, czy zostały jakieś resztki.",
+          "motivo": "falta el objeto «ją»"
         },
         {
-          "antes": "{o1} miejsce i {o2} miejsce to prawie to samo. Zwróć uwagę na wiersze, gdzie różnica jest duża.",
-          "ahora": "{o1} miejsce i {o2} miejsce to prawie to samo. Zwróć uwagę na wiersze, w których różnica jest duża.",
-          "motivo": "«{o1} miejsce» – po liczbie porządkowej nie stawia się rzeczownika «miejsce»; «wiersze, gdzie» – potocznie, lepiej «w których»"
+          "antes": "Tak. Masz to w <1>modify images with Gemini</1>.",
+          "ahora": "Tak. Masz to w <1>modyfikowaniu obrazów z Gemini</1>.",
+          "motivo": "enlace sin traducir"
         },
         {
-          "antes": "Robi to Gemini Notebook od Google (wcześniej nazywał się NotebookLM). Wrzucasz PDF, klikasz „Audio Overview” i po chwili masz dwie osoby rozmawiające o nim. Jest darmowe z kontem Google, mówi w ponad {n1} językach i może",
-          "ahora": "Robi to Gemini Notebook od Google (wcześniej nazywał się NotebookLM). Wrzucasz PDF, klikasz „Audio Overview” i po chwili masz dwie osoby rozmawiające o nim. Jest darmowe z kontem Google, obsługuje ponad {n1} języków i mo",
-          "motivo": "«z kontem Google» – niepoprawna forma; «mówi w ponad {n1} językach» – kalka"
+          "antes": "Jeśli przesadzi, poproś o powrót i napisz to konkretniej.",
+          "ahora": "Jeśli przesadzi, poproś, żeby cofnął zmianę, i napisz to konkretniej.",
+          "motivo": "«poproś o powrót» es literal; natural «poproś, żeby cofnął zmianę»"
         },
         {
-          "antes": "Dwa głosy komentują dokument i łączą jedne pomysły z drugimi. To ten, który brzmi jak podcast.",
-          "ahora": "Dwa głosy komentują dokument i łączą pomysły ze sobą. To ten, który brzmi jak podcast.",
-          "motivo": "«łączą jedne pomysły z drugimi» suena literal; mejor «łączą pomysły ze sobą»"
+          "antes": "Ma ustawienie, żeby nie uczyły się z twoich czatów. Polityka Qwen nie wyjaśnia żadnego.",
+          "ahora": "Ma ustawienie, żeby nie uczyły się z twoich czatów. Polityka Qwen nie wyjaśnia żadnego z nich.",
+          "motivo": "«żadnego» no concuerda con «ustawienie» (neutro) ni con «polityka»"
         },
         {
-          "antes": "Kliknij generowanie i zajmij się czymś innym. Trochę to trwa; możesz zamknąć i wrócić.",
-          "ahora": "Kliknij, żeby wygenerować, i zajmij się czymś innym. Trochę to trwa; możesz zamknąć i wrócić.",
-          "motivo": "«Kliknij generowanie» suena raro"
+          "antes": "Nie. Po polsku też rozumie. Jeśli nie łapie jakiegoś terminu z aparatu, spróbuj tego po angielsku.",
+          "ahora": "Nie. Po hiszpańsku też rozumie. Jeśli nie łapie jakiegoś terminu z aparatu, spróbuj tego po angielsku.",
+          "motivo": "«En español» cambiado por «po polsku»"
         },
         {
-          "antes": "Jeśli coś brzmi dziwnie, zapytaj o to w czacie zeszytu: pokaże ci, z której części PDF to wzięło.",
-          "ahora": "Jeśli coś brzmi dziwnie, zapytaj o to w czacie zeszytu: pokaże ci, z której części PDF-a to wzięło.",
-          "motivo": "«z której części PDF to wzięło» suena literal"
+          "antes": "Tak: wgraj je i poproś o retusz. Masz to w <1>modifying images with Gemini</1>.",
+          "ahora": "Tak: wgraj je i poproś o retusz. Masz to w <1>modyfikowaniu obrazów z Gemini</1>.",
+          "motivo": "enlace en inglés"
         },
         {
-          "antes": "Wyjaśnij to komuś, kto nie zna tematu. Żadnych skrótów bez wyjaśnienia. Na koniec powtórz trzy rzeczy, które trzeba zapamiętać.",
-          "ahora": "Wyjaśnij to komuś, kto nie zna tematu. Żadnych skrótów bez wyjaśnienia. Na koniec powtórzcie trzy rzeczy, które trzeba zapamiętać.",
-          "motivo": "«powtórz» cambia el plural del original"
+          "antes": "Co ci pasuje",
+          "ahora": "Które ci się przyda",
+          "motivo": "«Co ci pasuje» nie oddaje «cuál te conviene»"
         },
         {
-          "antes": "Skup się tylko na rozdziale [numer]. To na egzamin: nacisk na daty, nazwiska i to, co się zwykle myli.",
-          "ahora": "Skup się tylko na rozdziale [numer]. To na egzamin: połóż nacisk na daty, nazwiska i to, co się zwykle myli.",
-          "motivo": "«nacisk na» es telegráfico; falta verbo"
+          "antes": "Wycina czysto, także włosy. Załóż darmowe konto i miej ukończone {n1} lat.",
+          "ahora": "Wycina czysto, także włosy. Załóż darmowe konto i musisz mieć ukończone {n1} lat.",
+          "motivo": "«miej ukończone» brzmi źle"
         },
         {
-          "antes": "To raport z pracy. Chcę wiedzieć, co się ustala, ile jest czasu i co mam zrobić ja, czyli [twoje stanowisko]. Reszta tylko po łebkach.",
-          "ahora": "To raport z pracy. Chcę wiedzieć, co się ustala, ile jest czasu i co mam zrobić ja, czyli [twoje stanowisko]. Reszta tylko pobieżnie.",
-          "motivo": "«po łebkach» es coloquial pero cambia el matiz de «por encima»"
+          "antes": "Żeby ładuje się szybko: PageSpeed Insights",
+          "ahora": "Żeby ładowała się szybko: PageSpeed Insights",
+          "motivo": "«Żeby ładuje się»: falta «się» y el verbo debe ir en presente de subjuntivo o infinitivo"
         },
         {
-          "antes": "Pomysły, żeby nie użyć tego tylko raz",
-          "ahora": "Pomysły, żeby nie używać tego tylko raz",
-          "motivo": "«żeby nie użyć tego tylko raz» suena literal"
+          "antes": "Zrób z klienta w pośpiechu, który wchodzi z telefonu i chce [kupić, zarezerwować, umówić wizytę]. Opowiedz mi krok po kroku, co byś zrobił na tej stronie i gdzie byś się wyniósł. Oto zrzuty: [wrzuć je].",
+          "ahora": "Udawaj klienta w pośpiechu, który wchodzi z telefonu i chce [kupić, zarezerwować, umówić wizytę]. Opowiedz mi krok po kroku, co byś zrobił na tej stronie i gdzie byś się poddał. Oto zrzuty: [wrzuć je].",
+          "motivo": "«Zrób z klienta» es literal; «wyniósł się» suena raro"
         },
         {
-          "antes": "<1>Najpierw posłuchaj, potem czytaj.</1> Wchodzisz do dokumentu i wiesz, o co chodzi, a wydaje się o połowę krótszy.",
-          "ahora": "<1>Najpierw posłuchaj, potem czytaj.</1> Wchodzisz w dokument, wiedząc, o co chodzi, a wydaje się o połowę krótszy.",
-          "motivo": "«Wchodzisz do dokumentu i wiesz» pierde el matiz de «entras sabiendo»"
+          "antes": "Mam komputer z [pamięć i karta graficzna]. Jaki otwarty model mogę na nim użyć i do czego naprawdę mi się przyda?",
+          "ahora": "Mam komputer z [pamięć i karta graficzna]. Jaki otwarty model mogę na nim uruchomić i do czego naprawdę mi się przyda?",
+          "motivo": "«użyć» no rige «na nim»; suena literal"
         },
         {
-          "antes": "<1>Może się mylić.</1> Google ostrzega, że głosy i to, co mówią, tworzy AI. Jeśli to na egzamin albo podpis, sprawdź oryginał.",
-          "ahora": "<1>Może się mylić.</1> Google ostrzega, że głosy i to, co mówią, tworzy AI. Jeśli to na egzamin albo do firmy, sprawdź oryginał.",
-          "motivo": "«podpis» no es «firma» en este contexto"
+          "antes": "<1>Nie opowiadaj im nic prywatnego.</1> Obie mogą używać tego, co piszesz, do trenowania, po usunięciu tego, co cię identyfikuje.",
+          "ahora": "<1>Nie zdradzaj im nic prywatnego.</1> Obie mogą używać tego, co piszesz, do trenowania, po usunięciu tego, co cię identyfikuje.",
+          "motivo": "«opowiadaj» no encaja con «cuentes nada privado»"
         },
         {
-          "antes": "Wiedza, co ma ci powiedzieć tabela. Tego AI nie wie.",
-          "ahora": "Trzeba wiedzieć, co ma ci powiedzieć tabela. Tego AI nie wie.",
-          "motivo": "«Wiedza, co ma ci powiedzieć» suena a traducción literal; falta verbo"
+          "antes": "Ile zmieści się z książki",
+          "ahora": "Ile książki się zmieści",
+          "motivo": "«Ile zmieści się z książki» no tiene sentido"
         },
         {
-          "antes": "Próbuje i zwykle trafia, ale sprawdź każdą liczbę. {n1} i {n2} z ręki to kuzyni.",
-          "ahora": "Próbuje i zwykle trafia, ale sprawdź każdą liczbę. {n1} i {n2} na oko to kuzyni.",
-          "motivo": "«z ręki» no es natural; se dice «na oko»"
+          "antes": "A jeśli jest w papierze?",
+          "ahora": "A jeśli jest na papierze?",
+          "motivo": "«w papierze» suena literal; mejor «na papierze»"
         },
         {
-          "antes": "Zapisz w notatce błędy, które się powtarzają. Po miesiącu już ich nie robisz.",
-          "ahora": "Zapisz w notatce błędy, które się powtarzają. Po miesiącu już ich nie popełniasz.",
-          "motivo": "«już ich nie robisz» es literal; en polaco se dice «nie popełniasz»"
+          "antes": "Najszybciej jest z Gemini: wklej link i poproś o streszczenie. Jeśli film jest długi i chcesz o niego dopytywać, użyj Gemini Notebook. A jeśli żadne go nie złapie, skopiuj transkrypcję, którą daje YouTube, i wklej ją w d",
+          "ahora": "Najszybciej jest z Gemini: wklej link i poproś o streszczenie. Jeśli film jest długi i chcesz o niego dopytywać, użyj Gemini Notebook. A jeśli żadne go nie obsłuży, skopiuj transkrypcję, którą daje YouTube, i wklej ją w ",
+          "motivo": "«żadne go nie złapie» es literal; «dopytywać o niego» suena raro"
         },
         {
-          "antes": "<1>Wypełniacze:</1> „z drugiej strony” w każdym akapicie, „podsumowując”, „mówiąc to”.",
-          "ahora": "<1>Wypełniacze:</1> „z drugiej strony” w każdym akapicie, „podsumowując”, „to powiedziawszy”.",
-          "motivo": "«mówiąc to» no equivale a «dicho esto»; mejor «to powiedziawszy»"
+          "antes": "Jeśli film pokazuje rzeczy, których nie mówi, streszczenie je zjada. Przepisu bez głosu nikt nie streści.",
+          "ahora": "Jeśli film pokazuje rzeczy, których nie mówi, streszczenie je pomija. Przepisu bez głosu nikt nie streści.",
+          "motivo": "«streszczenie je zjada» es literal; «nikt nie streści» no concuerda con «przepisu»"
         },
         {
-          "antes": "Powiedz trzy rzeczy: do kogo piszesz, co chcesz osiągnąć i co się dotąd stało. Poproś o krótko i z tematem. Potem usuń ozdobniki, sam wpisz dane i przeczytaj na głos. Każdy czat AI zrobi to za darmo.",
-          "ahora": "Powiedz trzy rzeczy: do kogo piszesz, co chcesz osiągnąć i co się dotąd stało. Poproś, żeby było krótko i z tematem. Potem usuń ozdobniki, wpisz dane i przeczytaj na głos. Każdy czat AI zrobi to za darmo.",
-          "motivo": "«Poproś o krótko» es agramatical; además «sam wpisz» cambia el sentido (el original dice «pon tú»)."
+          "antes": "Przyjmuje pliki, z limitem, którego nie podaje w stronach. Lepiej kawałek po kawałku.",
+          "ahora": "Przyjmuje pliki, z limitem, którego nie podaje na stronach. Lepiej kawałek po kawałku.",
+          "motivo": "«en páginas» no es «w stronach»"
         },
         {
-          "antes": "Jednej rzeczy i jasno: spotkania, odpowiedzi, zwrotu czegoś.",
-          "ahora": "Jedną rzecz i jasno: spotkanie, odpowiedź, zwrot czegoś.",
-          "motivo": "«Jednej rzeczy i jasno» es agramatical; el original pide una cosa clara."
+          "antes": "Sprawdź, czy PDF ma tekst: spróbuj zaznaczyć jakieś zdanie. Jeśli się nie da, to zdjęcia stron i coś się wysypie.",
+          "ahora": "Sprawdź, czy PDF ma tekst: spróbuj zaznaczyć jakieś zdanie. Jeśli się nie da, to zdjęcia stron i nie zadziała.",
+          "motivo": "«fallará» es que fallará, no «coś się wysypie»"
         },
         {
-          "antes": "Pamiętanie o tobie: ChatGPT",
-          "ahora": "Pamięć o tobie: ChatGPT",
-          "motivo": "«Pamiętanie o tobie» brzmi nienaturalnie; el original es un rótulo"
+          "antes": "Najpierw poproś o spis treści z numerami stron. Jeśli wyjdzie źle, stop: nie czyta tego dobrze.",
+          "ahora": "Najpierw poproś o spis treści z numerami stron. Jeśli wyjdzie źle, przestań: nie czyta tego dobrze.",
+          "motivo": "«stop» en inglés"
         },
         {
-          "antes": "<1>Robisz plakaty, zdjęcia albo reklamy:</1> ChatGPT, bez dłuższego zastanawiania się.",
-          "ahora": "<1>Robisz plakaty, zdjęcia albo reklamy:</1> ChatGPT, bez zbędnego kombinowania.",
-          "motivo": "«bez dłuższego zastanawiania się» es literal; el original es «sin darle más vueltas»"
+          "antes": "Tworzy i grzebie w arkuszach kalkulacyjnych z ich formułami.",
+          "ahora": "Tworzy i pracuje na arkuszach kalkulacyjnych z ich formułami.",
+          "motivo": "«grzebie» es coloquial y añade matiz; el original dice «toca» (trabaja con)"
         },
         {
-          "antes": "Sprawdź, która zrozumiała cię od razu, a w której musisz mniej poprawiać.",
-          "ahora": "Sprawdź, która zrozumiała cię od razu, a którą musisz mniej poprawiać.",
-          "motivo": "«w której musisz mniej poprawiać» no concuerda con el original («cuál tendrías que corregir menos»)"
+          "antes": "<1>skill-creator:</1> najbardziej przydatny na start. To skill, który pomaga ci tworzyć skills.",
+          "ahora": "<1>skill-creator:</1> najbardziej przydatna na start. To skill, który pomaga ci tworzyć skills.",
+          "motivo": "«skill» es masculino en el original («la skill»); concordancia"
         }
       ],
       "propuestas": [],
       "sin_sello": [
+        {
+          "es": "El miércoles, dile qué has hecho y qué no, y que te rehaga lo que queda.",
+          "tr": "W środę powiedz, co zrobisz, a czego nie, i niech przerobi to, co zostaje."
+        },
         {
           "es": "Qué compraste, cuándo, qué pasó y qué te dijeron. Sin adjetivos.",
           "tr": "Co kupujesz, kiedy, co się stało i co ci powiedzieli. Bez przymiotników."
@@ -1144,265 +1243,261 @@
         {
           "es": "Cuéntale a la IA lo que has hecho, aunque sea desordenado, y pégale el anuncio del trabajo. Que te lo deje en una página",
           "tr": "Opowiedz AI, co robisz, choćby chaotycznie, i wklej ogłoszenie o pracę. Niech ułoży to na jednej stronie. Potem wrzuć w "
+        },
+        {
+          "es": "Esta web me la has hecho tú y falla esto: [qué ves]. Yo esperaba [qué querías]. Dime primero por qué pasa y luego cámbia",
+          "tr": "Tę stronę zrobiła dla ciebie AI i coś tu nie działa: [co widzisz]. Ja oczekuję czegoś innego: [czego chcesz]. Najpierw p"
         }
       ],
-      "rechazadas": 60,
-      "quedan": 4
+      "rechazadas": 64,
+      "quedan": 6
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 19,
+      "en_uso": 5196,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 17,
       "ejemplos": [
         {
-          "antes": "Îi ceri un calculator sau un site simplu și apare lângă chat, gata de atins și de împărtășit.",
-          "ahora": "Îi ceri un calculator sau un site simplu și apare lângă chat, gata de atins și de partajat.",
-          "motivo": "«de împărtășit» es literal; en rumano se dice «de partajat»"
+          "antes": "Merge pentru a organiza o familie?",
+          "ahora": "Merge să organizezi o familie?",
+          "motivo": "«para a organiza» es calco; en rumano no se usa «a» delante del infinitivo"
         },
         {
-          "antes": "<1>Skills:</1> îi arăți o dată cum vrei ceva. E la <2>asistenți la comandă</2>.",
-          "ahora": "<1>Skills:</1> îi arăți o dată cum vrei ceva. E la <2>asistenți personalizați</2>.",
-          "motivo": "«asistenți la comandă» no es «asistentes a medida»"
+          "antes": "Greșeala de mereu",
+          "ahora": "Greșeala de totdeauna",
+          "motivo": "«de mereu» no es natural; se dice «de totdeauna»"
         },
         {
-          "antes": "Explică pentru cineva care nu știe nimic despre subiect. Fără sigle neexplicate. La final, repetați cele trei idei de reținut.",
-          "ahora": "Explică pentru cineva care nu știe nimic despre subiect. Fără sigle neexplicate. La final, repetă cele trei idei de reținut.",
-          "motivo": "mezcla de tratos: «Explică» (tú) y «repetați» (vosotros)"
+          "antes": "<1>Memento-urile importante, în două locuri.</1> Un medicament sau un zbor nu se lasă doar pe mâna unui AI.",
+          "ahora": "<1>Memento-urile importante, în două locuri.</1> Un medicament sau un zbor nu se lasă doar pe mâna unei AI.",
+          "motivo": "«unui AI» no; se dice «unei AI»"
         },
         {
-          "antes": "Concentrează-te doar pe capitolul [număr]. E pentru un examen: insistați pe date, nume și pe ce se confundă de obicei.",
-          "ahora": "Concentrează-te doar pe capitolul [număr]. E pentru un examen: insistă pe date, nume și pe ce se confundă de obicei.",
-          "motivo": "mezcla de tratos: «Concentrează-te» (tú) y «insistați» (vosotros)"
+          "antes": "Ajutor pentru Mistral: să nu te antreneze cu datele tale",
+          "ahora": "Ajutor Mistral: să nu se antreneze cu datele tale",
+          "motivo": "«Ajutor pentru Mistral» suena a traducción literal; y «să nu te antreneze» es incorrecto"
         },
         {
-          "antes": "<1>Ascultă întâi, citește după.</1> Intri în document știind despre ce e vorba și ți se pare pe jumătate mai lung.",
-          "ahora": "<1>Ascultă întâi, citește după.</1> Intri în document știind despre ce e vorba și ți se pare pe jumătate mai scurt.",
-          "motivo": "«pe jumătate mai lung» invierte el sentido: el original dice «la mitad de largo»"
+          "antes": "Cele trei blocaje de mereu",
+          "ahora": "Cele trei blocaje de totdeauna",
+          "motivo": "«de mereu» no es natural; el original dice «de siempre»"
         },
         {
-          "antes": "Acest text l-am scris eu: [lipește unul al tău]. Pe acesta l-a atins un AI: [lipește celălalt]. Spune-mi ce cuvinte din al doilea nu le-aș folosi eu niciodată.",
-          "ahora": "Acest text l-am scris eu: [lipește unul al tău]. Pe acesta l-a atins o AI: [lipește celălalt]. Spune-mi ce cuvinte din al doilea nu le-aș folosi eu niciodată.",
-          "motivo": "«un AI» no; es femenino: «o AI»"
+          "antes": "<1>Eticheteaz-o dacă pare real și îl publici.</1> Rețelele Meta cer asta.",
+          "ahora": "<1>Eticheteaz-o dacă pare real și o publici.</1> Rețelele Meta cer asta.",
+          "motivo": "«îl publici» no concuerda con «poza» (femenino)"
         },
         {
-          "antes": "Cere-i să corecteze și să-ți spună ce a atins, nu să-l îmbunătățească. Cu texte de copiat și lista de cuvinte care dau de gol o AI. Gratis.",
-          "ahora": "Cere-i să corecteze și să-ți spună ce a atins, nu să o îmbunătățească. Cu texte de copiat și lista de cuvinte care dau de gol o AI. Gratis.",
-          "motivo": "«să-l îmbunătățească»: el texto es femenino (AI)"
+          "antes": "Cere-i mai întâi cuprinsul, cu paginile. Dacă îl face prost, oprește-te: nu o citește bine.",
+          "ahora": "Cere-i mai întâi cuprinsul, cu paginile. Dacă îl face greșit, oprește-te: nu îl citește bine.",
+          "motivo": "«îl face prost» suena literal; «nu o citește» concuerda mal con «cuprinsul»"
         },
         {
-          "antes": "Spune-i AI-ului ce vrei să notezi și ce vrei să iasă singur, cum ar fi totalul sau ce mai rămâne. Claude îți creează fișierul de Excel, ChatGPT poate lucra în Excel și în Foi de calcul Google, iar oricare îți dă formula ",
-          "ahora": "Spune-i AI-ului ce vrei să notezi și ce vrei să iasă singur, cum ar fi totalul sau ce mai rămâne. Claude îți creează fișierul de Excel, ChatGPT poate lucra în Excel și în Google Sheets, iar oricare îți dă formula de lipi",
-          "motivo": "«AI-ului» no; se dice «AI-ului» no, sino «AI» femenino: «Spune-i AI-ului» → «Spune-i AI-ului» no es correcto; además «Foi de calcul Google» suena a traducción l"
+          "antes": "<1>Cu cât e mai lung, cu atât te pierzi mai tare.</1> Dacă iei cartea dintr-o bucată, sari peste mijloc.",
+          "ahora": "<1>Cu cât e mai lung, cu atât se pierde mai tare.</1> Dacă iei cartea dintr-o bucată, sare peste mijloc.",
+          "motivo": "«te pierzi» cambia el sujeto del original (el modelo)"
         },
         {
-          "antes": "Există un supliment pentru Excel și altul pentru Foi de calcul Google. Funcționează și cu contul gratuit.",
-          "ahora": "Există un supliment pentru Excel și altul pentru Google Sheets. Funcționează și cu contul gratuit.",
-          "motivo": "«Foi de calcul Google» suena a traducción literal"
+          "antes": "Pe TokenTapas am dat site-ul întreg pe mâna mai multor AI-uri ca să ne scoată în evidență. Au găsit lucruri bune: texte repetate, date lipsă, vreun titlu prea lung.",
+          "ahora": "Pe TokenTapas am dat site-ul întreg pe mâna mai multor AI ca să ne scoată la iveală. Au găsit lucruri bune: texte repetate, date lipsă, vreun titlu prea lung.",
+          "motivo": "«AI-uri» no; plural es «AI» y «a ne scoate în evidență» cambia el sentido de «sacarnos los colores»"
         },
         {
-          "antes": "Copiezi formula, o lipești și dă eroare. Aproape mereu e o prostioară: în funcție de limba programului, părțile formulei se separă cu virgulă sau cu punct și virgulă, iar numele se schimbă și ele. SUMA în română e SUM în",
-          "ahora": "Copiezi formula, o lipești și dă eroare. Aproape mereu e o prostioară: în funcție de limba programului, părțile formulei se separă cu virgulă sau cu punct și virgulă, iar numele se schimbă și ele. SUMA în spaniolă e SUM ",
-          "motivo": "«SUMA en español» se cambió por «SUMA în română»"
+          "antes": "Același truc merge și pentru profilul tău: captură și prima cerere. Îl ai la <1>analizarea Instagram cu AI</1>.",
+          "ahora": "Același truc merge și pentru profilul tău: captură și prima cerere. Îl ai la <1>analiza Instagram cu AI</1>.",
+          "motivo": "«analizarea Instagram cu AI» suena raro; el original dice «analizar tu Instagram con IA»"
         },
         {
-          "antes": "<1>Fă o copie înainte să se atingă de ea.</1> Mai ales dacă lucrează în fișierul tău.",
-          "ahora": "<1>Fă o copie înainte să o modifice.</1> Mai ales dacă lucrează în fișierul tău.",
-          "motivo": "«înainte să se atingă de ea» suena literal; el original dice «antes de que la toque»"
+          "antes": "Caută-l pe al tău pentru…",
+          "ahora": "Caută-o pe a ta pentru…",
+          "motivo": "«Caută-l pe al tău» no concuerda con «la tuya» (la IA)"
         },
         {
-          "antes": "DeepSeek și ChatGPT, față în față la {n1} de sarcini: care face imagini, care își aduce aminte de tine, ce fac cu chat-urile tale și cu care să rămâi.",
-          "ahora": "DeepSeek și ChatGPT, față în față la {n1} sarcini: care face imagini, care își aduce aminte de tine, ce fac cu chat-urile tale și cu care să rămâi.",
-          "motivo": "«la {n1} de sarcini» no concuerda con el número indicado"
+          "antes": "Predai la școală? Ai un <1>afiș de imprimat</1>, cu normele și un cod QR.",
+          "ahora": "Predai? Ai un <1>afiș de imprimat</1>, cu normele și un cod QR.",
+          "motivo": "«Predai la școală?» suena raro; el original dice «¿Das clase?»"
         },
         {
-          "antes": "Se vede că l-a făcut un AI?",
-          "ahora": "Se vede că l-a făcut o AI?",
-          "motivo": "«un AI» no; es «o AI»"
+          "antes": "Gândește-te la ceva ce-i explici des. Dacă nu i-ai explicat de trei ori, încă nu ai nevoie de un skill.",
+          "ahora": "Gândește-te la ceva ce explici des. Dacă nu l-ai explicat de trei ori, încă nu ai nevoie de un skill.",
+          "motivo": "«ce-i explici» suena a «qué le explicas»; el original es «que le expliques»"
         },
         {
-          "antes": "Grok și ChatGPT, față în față la {n1} de sarcini: care face videoclipuri, care lasă marcă de apă, ce se întâmplă cu chat-urile tale și cu care îți convine să rămâi.",
-          "ahora": "Grok și ChatGPT, față în față la {n1} sarcini: care face videoclipuri, care lasă marcă de apă, ce se întâmplă cu chat-urile tale și cu care îți convine să rămâi.",
-          "motivo": "«{n1} de sarcini» sobra «de» si el número es menor de 20"
+          "antes": "Da, toate trei au ceva asemănător. Le comparăm în <1>asistenți pe măsură</1>.",
+          "ahora": "Da, toate trei au ceva de genul ăsta. Le comparăm în <1>asistenți pe măsură</1>.",
+          "motivo": "«toate trei» cambia «las tres» (las tres herramientas); «asemănător» es literal de «algo así»"
         },
         {
-          "antes": "Povestește-i AI-ului ce ai făcut, chiar dacă e în dezordine, și lipește-i anunțul de angajare. Să ți-l lase pe o pagină. Apoi pune-l într-un șablon gratuit din Google Docs și descarcă-l în PDF. Ce n-ai făcut, nu pune: la",
-          "ahora": "Povestește-i AI-ului ce ai făcut, chiar dacă e în dezordine, și lipește-i anunțul de angajare. Să ți-l lase pe o pagină. Apoi pune-l într-un șablon gratuit din Google Docs și descarcă-l în PDF. Ce n-ai făcut, nu pune: la",
-          "motivo": "«AI-ului» no se usa; además «se prăbușește» no es lo que dice el original"
+          "antes": "Ai îndoieli între două? <1>DeepSeek sau ChatGPT: care e mai bun?</1>",
+          "ahora": "Ești în dilemă între două? <1>DeepSeek sau ChatGPT: care e mai bun?</1>",
+          "motivo": "«Ai îndoieli între două?» es literal de «¿Dudas entre dos?»; en rumano se dice «Ești în dilemă între două?»"
         },
         {
-          "antes": "Dictează sau scrie tot ce ai făcut: joburi, cursuri, limbi și și ce ai făcut fără contract.",
-          "ahora": "Dictează sau scrie tot ce ai făcut: joburi, cursuri, limbi și ce ai făcut fără contract.",
-          "motivo": "«și și» duplicado"
+          "antes": "Ai îndoieli între două? <1>Grok sau ChatGPT: care e mai bun?</1>",
+          "ahora": "Ești în dilemă între două? <1>Grok sau ChatGPT: care e mai bun?</1>",
+          "motivo": "«Ai îndoieli între două?» es literal de «¿Dudas entre dos?»; en rumano se dice «Ești în dilemă între două?»"
         },
         {
-          "antes": "Își dau seama că l-a făcut un AI?",
-          "ahora": "Își dau seama că l-a făcut o AI?",
-          "motivo": "«un AI» es masculino; debe ser «o AI»"
-        },
-        {
-          "antes": "<1>Într-un grup, ceilalți văd întrebarea ta</1> și și ce răspunde.",
-          "ahora": "<1>Într-un grup, ceilalți văd întrebarea ta</1> și ce răspunde.",
-          "motivo": "«și și» duplicado"
-        },
-        {
-          "antes": "Intră în ambele cu un supliment și și în foile Google.",
-          "ahora": "Intră în ambele cu un supliment și în foile Google.",
-          "motivo": "«și și» repetido"
+          "antes": "<1>Pentru lumină:</1> contrajour, lumină de felinar, flash direct, cer înnorat.",
+          "ahora": "<1>Pentru lumină:</1> contralumină, lumină de felinar, flash direct, cer înnorat.",
+          "motivo": "«contrajour» es francés; en rumano, «contralumină»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 20,
+      "rechazadas": 35,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 4706,
-      "por_revisar": 461,
-      "sellados": 461,
-      "corregidos": 26,
+      "en_uso": 5196,
+      "por_revisar": 490,
+      "sellados": 490,
+      "corregidos": 38,
       "ejemplos": [
         {
-          "antes": "Ja, men be om ”bestämd”. Med ”hård” blir den teatralisk och du tappar rätten på din sida.",
-          "ahora": "Ja, men be om ”bestämd”. Med ”hård” blir den teatralisk och du får inte rätt.",
-          "motivo": "«tappar rätten på din sida» no se entiende; el original dice que te quitan la razón"
+          "antes": "De tre vanliga stoppen",
+          "ahora": "De tre vanliga blockeringarna",
+          "motivo": "«atascos» no es «stopp»; son los bloqueos de siempre"
         },
         {
-          "antes": "Läs det här dokumentet och säg de fem viktigaste sakerna, på vilken sida var och en står och vad du har antagit.",
-          "ahora": "Läs det här dokumentet och säg de fem saker jag behöver veta, på vilken sida var och en står och vad du har antagit.",
-          "motivo": "«las cinco cosas que tengo que saber» no es «de fem viktigaste sakerna»"
+          "antes": "För att sudda något för hand, tryck på bilden, öppna redigeraren och använd sudda-alternativet.",
+          "ahora": "För att sudda något för hand, tryck på bilden, öppna redigeraren och använd raderingsalternativet.",
+          "motivo": "«sudda-alternativet» suena raro; mejor «raderingsalternativet»"
         },
         {
-          "antes": "Det står i raden för dokument i tabellen. Men testa med en egen, det är den som spelar roll för dig.",
-          "ahora": "Det står i raden för dokument i tabellen. Men testa med ett eget, det är det som spelar roll för dig.",
-          "motivo": "«uno tuyo» es «en egen» (dokument), no «en egen» utan substantiv"
+          "antes": "Funkar det för att organisera en familj?",
+          "ahora": "Funkar det för att hålla ordning i en familj?",
+          "motivo": "«organisera» es calco; en sueco se dice «organisera» solo en otros sentidos, aquí «ordna» o «hålla ordning på»"
         },
         {
-          "antes": "Flera röster och stämning. Den kommer lite i taget och är bara för dig som är över {n1}.",
-          "ahora": "Flera röster och stämning. Den kommer lite i taget och är bara för personer över {n1}.",
-          "motivo": "«över {n1}» no concuerda con «mayores de»; además «dig som är» añade un dato"
+          "antes": "Foto taget med en mobil, oförberett, av [vad man ser]. I ögonhöjd, fönsterljus från vänster, tidig eftermiddag. Det ska vara stökigt i bakgrunden, lite korn och ett hörn som är lite avskuret. Inget studio, inget perfekt.",
+          "ahora": "Foto taget med en mobil, oförberett, av [vad man ser]. I ögonhöjd, fönsterljus från vänster, tidig eftermiddag. Det ska vara stökigt i bakgrunden, lite korn och ett hörn som är lite avskuret. Ingen studio, inget perfekt.",
+          "motivo": "«Foto taget» no concuerda; «Inget studio» suena raro"
         },
         {
-          "antes": "Tryck på ”Add sources” och ladda upp PDF:en. Det får plats upp till {n1} MB eller {n2} ord.",
-          "ahora": "Tryck på ”Add sources” och ladda upp PDF:en. Den rymmer upp till {n1} MB eller {n2} ord.",
-          "motivo": "«Det får plats upp till» es literal y raro"
+          "antes": "Nej. Den förstår svenska. Om den inte fattar en kameraterm, prova den på engelska.",
+          "ahora": "Nej. Den förstår spanska. Om den inte fattar en kameraterm, prova den på engelska.",
+          "motivo": "cambia el dato: el original dice español"
         },
         {
-          "antes": "Lyssna där direkt, snabbare om du vill, eller ladda ner det och ta med dig det.",
-          "ahora": "Lyssna direkt där, snabbare om du vill, eller ladda ner det och ta med dig det.",
-          "motivo": "«Lyssna där direkt» y «ta med dig det» suenan forzados"
+          "antes": "Säg hur många timmar du faktiskt har: när du jobbar, när du hämtar barnen och när du inte orkar mer.",
+          "ahora": "Säg dina riktiga tider: när du jobbar, när du hämtar barnen och när du inte orkar mer.",
+          "motivo": "«horas de verdad» no es «cuántas horas tienes»"
         },
         {
-          "antes": "<1>Slå ihop flera dokument.</1> Utan plan får det plats upp till {n1} i ett anteckningsblock, och chatten blandar dem.",
-          "ahora": "<1>Slå ihop flera dokument.</1> Utan plan ryms upp till {n1} i ett anteckningsblock, och chatten blandar dem.",
-          "motivo": "«Utan plan får det plats upp till {n1}» es literal y no concuerda"
+          "antes": "Markera tre saker som måste bli av, punkt slut. Bara tre.",
+          "ahora": "Markera tre saker som måste bli av. Bara tre.",
+          "motivo": "añade «punkt slut»"
         },
         {
-          "antes": "<1>Lyssna först, läs sen.</1> Du går in i dokumentet och vet vad det handlar om, och det känns hälften så långt.",
-          "ahora": "<1>Lyssna först, läs sen.</1> Du går in i dokumentet med koll på vad det handlar om, och det känns hälften så långt.",
-          "motivo": "«Du går in i dokumentet och vet» no refleja «Entras al documento sabiendo»"
+          "antes": "Det här är allt jag har att göra: [släpp ut det precis som det är]. Mina lediga timmar är: [dag och timmar]. Fördela det över dagarna i en tabell. Det som har ett datum först. Fyll inte mer än halva varje lucka och lägg ",
+          "ahora": "Det här är allt jag har att göra: [skriv ner det precis som det är]. Mina lediga timmar är: [dag och timmar]. Fördela det över dagarna i en tabell. Det som har ett datum först. Fyll inte mer än halva varje lucka och lägg",
+          "motivo": "«släpp ut det» suena raro; «tal cual» es «precis som det är»"
         },
         {
-          "antes": "<1>Den kan ha fel.</1> Google varnar för att rösterna och det de säger görs av en AI. Ska det till ett prov eller en underskrift, kolla originalet.",
-          "ahora": "<1>Den kan ha fel.</1> Google varnar för att rösterna och det de säger görs av en AI. Ska det användas till ett prov eller en underskrift, kolla originalet.",
-          "motivo": "«Ska det till ett prov eller en underskrift» es literal y raro"
+          "antes": "AI:n fördelar en robots timmar jättebra: inga köer, inga samtal och ingen trötthet. På måndag förmiddag är den planen redan dammig.",
+          "ahora": "AI:n fördelar en robots timmar jättebra: inga köer, inga samtal och ingen trötthet. På måndag förmiddag är den planen redan överspelad.",
+          "motivo": "«dammig» no es «papel mojado»"
         },
         {
-          "antes": "Berätta för AI:n vad du vill bokföra och vad som ska räknas ut automatiskt, som summan eller vad som återstår. Claude skapar Excel-filen åt dig, ChatGPT kan jobba inne i Excel och Google Kalkylark, och vilken som helst g",
-          "ahora": "Berätta för AI:n vad du vill bokföra och vad som ska räknas ut automatiskt, som summan eller vad som återstår. Claude skapar Excel-filen åt dig, ChatGPT kan jobba inne i Excel och Google Kalkylark, och vilken AI som hels",
-          "motivo": "«vilken som helst» no traduce «cualquiera» (cualquier IA)"
+          "antes": "Till det behövs en vanlig beskärningsapp, som Adobes. De som ritar om fotot hittar på hårstrån.",
+          "ahora": "Till det behövs ett vanligt beskärningsverktyg, som Adobes. De som ritar om fotot hittar på hårstrån.",
+          "motivo": "«recortador» es «beskärningsverktyg/app», no «beskärningsapp»; «de los de siempre» se pierde"
         },
         {
-          "antes": "Bara formeln: vilken som helst",
-          "ahora": "Bara formeln: vilken AI som helst",
-          "motivo": "«vilken som helst» no traduce «cualquiera» (cualquier IA)"
+          "antes": "<1>Du pratar eller läser på flera språk:</1> Qwen. Deras öppna modeller Qwen3 fungerar på {n1} språk och dialekter.",
+          "ahora": "<1>Du pratar eller läser på flera språk:</1> Qwen. Qwens öppna modeller Qwen3 fungerar på {n1} språk och dialekter.",
+          "motivo": "«Deras» no concuerda: Qwen es singular"
         },
         {
-          "antes": "Den här texten har jag skrivit själv: [klistra in en av dina]. Den här andra har en AI rört: [klistra in den andra]. Säg vilka ord i den andra som jag aldrig skulle använda.",
-          "ahora": "Den här texten har jag skrivit själv: [klistra in en av dina texter]. Den här andra har en AI ändrat: [klistra in den andra]. Säg vilka ord i den andra som jag aldrig skulle använda.",
-          "motivo": "«en av dina» sin sustantivo y «rört» poco natural"
+          "antes": "För att den hittar på den från scratch. För att inte börja om igen, be om ändringar på den du redan gillar.",
+          "ahora": "För att den skapar den från noll. För att inte börja om igen, be om ändringar på den du redan gillar.",
+          "motivo": "«från scratch» es inglés; «hittar på» no es «inventa de cero»"
         },
         {
-          "antes": "Gör ett kalkylark åt mig för [vad du vill hålla koll på]. Jag ska bokföra: [kolumner]. Jag vill att det räknas ut automatiskt: [summor, varningar]. Det ska gå att använda för någon som inte kan Excel: en flik, mjuka färg",
-          "ahora": "Gör ett kalkylark åt mig för [vad du vill hålla koll på]. Jag ska fylla i: [kolumner]. Jag vill att det räknas ut automatiskt: [summor, varningar]. Det ska gå att använda för någon som inte kan Excel: en flik, mjuka färg",
-          "motivo": "«bokföra» es contabilidad, no apuntar"
+          "antes": "Klipper rent, även håret. Skaffa ett gratiskonto och var över {n1}.",
+          "ahora": "Klipper rent, även håret. Skaffa ett gratiskonto och var över {n1} år.",
+          "motivo": "«var över {n1}» no concuerda; se dice «vara över {n1} år»"
         },
         {
-          "antes": "Här är tabellen: [klistra in den]. Säg tre saker som syns i siffrorna och en som ser ut som ett bokföringsmiss.",
-          "ahora": "Här är tabellen: [klistra in den]. Säg tre saker som syns i siffrorna och en som ser ut som ett fel när man skrev in den.",
-          "motivo": "«bokföringsmiss» no es error al apuntar"
+          "antes": "Med Gemini eller ChatGPT: ladda upp den och klistra in den första texten av dem nedan.",
+          "ahora": "Med Gemini eller ChatGPT: ladda upp den och klistra in den första av texterna nedan.",
+          "motivo": "«den första texten av dem nedan» es traducción literal"
         },
         {
-          "antes": "Du kopierar formeln, klistrar in den och får fel. Nästan alltid är det något dumt: beroende på programmets språk skiljs delarna i formeln åt med komma eller semikolon, och namnen ändras också. SUMA på spanska är SUM på e",
-          "ahora": "Du kopierar formeln, klistrar in den och får fel. Nästan alltid är det något enkelt: beroende på programmets språk separeras delarna i formeln med komma eller semikolon, och namnen ändras också. SUMA på spanska är SUM på",
-          "motivo": "«något dumt» suena raro; «skiljs åt» mejor «separeras»"
+          "antes": "Båda har små modeller. Börja med en liten Qwen, det finns i många storlekar.",
+          "ahora": "Båda har små modeller. Börja med en liten Qwen-modell, det finns i många storlekar.",
+          "motivo": "«det finns i många storlekar» no concuerda; falta «modell»"
         },
         {
-          "antes": "Säg tre saker: vem du skriver till, vad du vill uppnå och vad som har hänt hittills. Be om kort text och med ämnesrad. Ta sedan bort utsmyckningarna, sätt in uppgifterna själv och läs det högt. Vilken AI-chatt som helst ",
-          "ahora": "Säg tre saker: vem du skriver till, vad du vill uppnå och vad som har hänt hittills. Be om en kort text med ämnesrad. Ta sedan bort utsmyckningarna, sätt in uppgifterna själv och läs det högt. Vilken AI-chatt som helst g",
-          "motivo": "«Be om kort text och med ämnesrad» gramaticalmente roto"
+          "antes": "Be inte om ”sammanfatta den här boken”: be om det kapitel för kapitel och med sidan för varje idé. För en hel bok är Gemini Notebook det smidigaste, det tar emot upp till {n1} ord per fil och är gratis. Claude fungerar o",
+          "ahora": "Be inte om ”sammanfatta den här boken”: be om det kapitel för kapitel och med sidan för varje idé. För en hel bok är Gemini Notebook det smidigaste, den tar emot upp till {n1} ord per fil och är gratis. Claude fungerar o",
+          "motivo": "«tar emot upp till» suena raro; «det tar emot» ambiguo"
         },
         {
-          "antes": "<1>Det är för en minderårig:</1> i Grok krävs en vuxens tillstånd mellan {n1} och {n2} år. Kolla reglerna för båda.",
-          "ahora": "<1>Det är för en minderårig:</1> i Grok krävs en vuxens tillstånd för den som är mellan {n1} och {n2} år. Kolla reglerna för båda.",
-          "motivo": "«mellan {n1} och {n2} år» no concuerda con «krävs»; el original dice que hace falta permiso entre esas edades"
+          "antes": "Sammanfatta bara kapitel [nummer]. Ge mig huvudidén i en mening, de tre punkterna som bär den med sidnummer och ett exempel från boken själv. Om något inte står i texten, ta inte med det.",
+          "ahora": "Sammanfatta bara kapitel [nummer]. Ge mig huvudidén i en mening, de tre punkterna som bär den med sidnummer och ett exempel från själva boken. Om något inte står i texten, ta inte med det.",
+          "motivo": "«från boken själv» es literal; suena a traducción"
         },
         {
-          "antes": "<1>Videor drar mycket mer än att prata.</1> Gränserna kommer att nå dig tidigare.",
-          "ahora": "<1>Videor drar mycket mer än att prata.</1> Du kommer att nå gränserna tidigare.",
-          "motivo": "«Gränserna kommer att nå dig» suena a traducción literal"
+          "antes": "Jag har alla kapitel sammanfattade. Berätta nu boken för mig i tio rader, som för en kompis som inte har läst den, och säg till vem du inte skulle rekommendera den.",
+          "ahora": "Jag har alla kapitel sammanfattade. Berätta nu om boken i tio rader, som för en kompis som inte har läst den, och säg till vem du inte skulle rekommendera den.",
+          "motivo": "«Berätta nu boken för mig» no es natural en sueco"
         },
         {
-          "antes": "Var personen som tar emot det och har åttio till. Vad lägger du märke till på tio sekunder? Sparar du det eller slänger du det? Var ärlig.",
-          "ahora": "Låtsas vara personen som tar emot det och har åttio till. Vad lägger du märke till på tio sekunder? Sparar du det eller slänger du det? Var ärlig.",
-          "motivo": "«Haz de la persona» = «Var personen» no es natural; se dice «Låtsas vara personen»"
+          "antes": "<1>En roman,</1> sådär. Den berättar vad som händer och hoppar över det bra. Be om vem som är vem, utan spoilers.",
+          "ahora": "<1>En roman,</1> sådär. Den berättar vad som händer och utelämnar det bästa. Be om vem som är vem, utan spoilers.",
+          "motivo": "«hoppar över det bra» es ambiguo y literal"
         },
         {
-          "antes": "I många företag läser ett program det före en människa. Konstiga kolumner, ikoner och staplar för ”språk: {n1} %” fastnar i halsen på dem.",
-          "ahora": "I många företag läser ett program det före en människa. Konstiga kolumner, ikoner och staplar för ”språk: {n1} %” ställer till problem för dem.",
-          "motivo": "«fastnar i halsen på dem» es literal; en sueco se dice «ställer till problem för dem»"
+          "antes": "<1>Ladda bara upp böcker som är dina eller fritt tillgängliga.</1> Och publicera inte kapitel-för-kapitel-sammanfattningen av en bok som säljs.",
+          "ahora": "<1>Ladda bara upp böcker som är dina eller fritt tillgängliga.</1> Och publicera inte sammanfattningen kapitel för kapitel av en bok som säljs.",
+          "motivo": "«kapitel-för-kapitel-sammanfattningen» compuesto mal formado"
         },
         {
-          "antes": "Be om ändringen som behövs: kortare, fastare, mindre högtidligt.",
-          "ahora": "Be om den ändring som behövs: kortare, mer bestämd, mindre högtidlig.",
-          "motivo": "«fastare» no traduce «más firme»; falta concordancia con «ändringen»"
+          "antes": "<1>Ju längre, desto mer tappar den bort sig.</1> Med hela boken hoppar den över mitten.",
+          "ahora": "<1>Ju längre, desto mer tappar den tråden.</1> Med hela boken hoppar den över mitten.",
+          "motivo": "«tappar bort sig» no es idiomático; «despista» es distraerse"
         },
         {
-          "antes": "Sätt dit namnet, siffrorna och bilagorna själv.",
-          "ahora": "Sätt in namnet, siffrorna och bilagorna själv.",
-          "motivo": "«Sätt dit» suena a colocar; el original es «pon tú»"
+          "antes": "<1>Ge inte bort lösenordet till din webbplats.</1> För att granska den räcker det den ser som alla andra.",
+          "ahora": "<1>Ge inte bort lösenordet till din webbplats.</1> För att granska den räcker det med det som alla andra ser.",
+          "motivo": "«lo que ve cualquiera» mal traducido; falta «det som»"
         },
         {
-          "antes": "”Formellt” får den att ta fram farfars kostym. Du hjälper den mer om du säger vad det ska likna.",
-          "ahora": "”Formellt” får den att ta fram sin farfars kostym. Du hjälper den mer om du säger vad det ska likna.",
-          "motivo": "«farfars» cambia el dato: el original dice «su abuelo»"
+          "antes": "<1>Att sammanfatta åt dig är okej.</1> Att publicera sammanfattningen som din egen, inte. Och den som gjorde videon mår bra av ditt besök.",
+          "ahora": "<1>Att sammanfatta åt dig är okej.</1> Att publicera sammanfattningen som din egen, inte. Och den som gjorde videon blir glad för ditt besök.",
+          "motivo": "«mår bra av» no es natural; el original dice que le viene bien la visita"
         },
         {
-          "antes": "<1>För att påminna om en betalning:</1> ”vänligt, men det ska stå klart att jag väntar mig den den här veckan”.",
-          "ahora": "<1>För att påminna om en betalning:</1> ”vänligt, men det ska stå klart att jag väntar mig den här veckan”.",
-          "motivo": "«väntar mig den den här veckan» repite «den»"
+          "antes": "Räkna inte med det. Med transkriberingen inklistrad sammanfattar den den åt dig, och det gör den väldigt bra.",
+          "ahora": "Räkna inte med det. Med transkriberingen inklistrad sammanfattar den åt dig, och det gör den väldigt bra.",
+          "motivo": "«den den» repetido"
         },
         {
-          "antes": "<1>För att söka jobb:</1> ”nära, med en konkret sak jag kan”.",
-          "ahora": "<1>För att söka jobb:</1> ”personligt, med en konkret sak jag kan”.",
-          "motivo": "«nära» no es «cercano» en este contexto"
+          "antes": "Lägg in den i Gemini Notebook. Den klarar väldigt långa texter och sen frågar du på.",
+          "ahora": "Lägg in den i Gemini Notebook. Den klarar väldigt långa texter och sen kan du fråga på den.",
+          "motivo": "«frågar du på» no es natural"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 36,
+      "rechazadas": 13,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 579,
-    "entrada": 726857,
-    "salida": 72799
+    "llamadas": 609,
+    "entrada": 766948,
+    "salida": 82345
   },
-  "gasto_dolares": 0.153,
+  "gasto_dolares": 0.164,
   "avisos": [
-    "Bahasa Indonesia: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 931 (line 1 column 932)"
+    "English: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1762 (line 1 column 1763)",
+    "Italiano: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 929 (line 1 column 930)",
+    "Polski: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 2159 (line 1 column 2160)"
   ]
 }
