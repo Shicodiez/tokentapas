@@ -1,0 +1,50 @@
+name: Indexación en Google
+
+# Qué páginas tiene Google guardadas. Solo lee. Los lunes, después del Analista, o a mano.
+on:
+  schedule:
+    - cron: "40 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: indexacion
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Compilar (para tener el sitemap)
+        timeout-minutes: 15
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Pedir permiso a Google (solo lectura, sin claves)
+        id: google-auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: "projects/108179937319/locations/global/workloadIdentityPools/github/providers/github-actions"
+          service_account: "analista-search-console@tokentapas-analista.iam.gserviceaccount.com"
+          token_format: access_token
+          access_token_scopes: "https://www.googleapis.com/auth/webmasters.readonly"
+      - name: Preguntar a Google
+        env:
+          SEARCH_CONSOLE_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
+        run: node agentes/analista/indexacion.mjs
+      - name: Guardar
+        run: |
+          git config user.name "Analista TokenTapas"
+          git config user.email "analista@tokentapas.com"
+          git add control/indexacion.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Indexación en Google: $(date -u +%F)"
+          git push || (git pull --rebase && git push)
