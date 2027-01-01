@@ -14,7 +14,7 @@ Desde el 22 dic 2026 (auditoría de Perplexity, nota 6,1/10). Cada fallo que enc
 | C3 · sin datos estructurados | Toda página indexable lleva Organization (con logo y redes) y su tipo de página. Novedades, trucos y guías: Article con headline, datePublished, author, image y logo del editor. Tareas: ItemList y Dataset (licencia, crédito, fecha). Fichas: about. Portada: WebSite. Guías con dudas: FAQPage (solo en español). |
 | A1 · cinco puertas a lo mismo | «Por temática» ahora es «Herramientas de IA especializadas». Menú con nombres literales. |
 | A2 · autoría | author/reviewedBy (Person) en artículos y fichas; enlaza a «Cómo lo hacemos». |
-| A3 · idiomas | hreflang con el código real (pt-BR) y x-default a la versión española. Se mantienen los 12 idiomas (decisión de Sergio). |
+| A3 · idiomas | hreflang con el código real (pt-BR) y x-default a la versión española. Se mantienen los 12 idiomas (decisión de Sergio); desde el 1 ene 2027, a Google solo se le enseñan español e inglés (ver `IDIOMAS.md`). |
 | A4 · sitemap sin fechas | `lastmod` real en cada dirección (fechas de los datos o del último commit; en un clon parcial, sin fecha antes que inventarla). Imágenes de novedades, trucos y guías. Aviso si más del 20 % va sin fecha; error si una fecha está mal escrita o en el futuro. |
 | A5 · caché, analítica, letras | `/_astro/*` un año e `immutable` (`public/_headers`). Precarga de las dos letras principales. Error si hay más de un contador de visitas en el HTML o algún script de fuera que no sea el de Cloudflare. |
 | A6 · volver y medir | Buscador (Pagefind, en `npm run build`), página de Contacto, 404 con buscador y tareas. |

@@ -22,6 +22,8 @@ Otra IA con el encargo contrario: leer cada texto en uso y buscar fallos. Lo bue
 ## Filtro para Google (`integraciones/idiomas.mjs`)
 Llevan `noindex` y no salen en el sitemap ni en hreflang: las páginas traducidas con algún texto sin sello, las noticias y trucos de menos de 200 palabras (también en español; no cuentan los enlaces de «Sigue por aquí») y «Lo que se cuece» en los demás idiomas (es una recopilación traducida). Se siguen viendo en la web.
 
+**Solo para Google (1 ene 2027):** lleva `<meta name="googlebot" content="noindex">` todo lo que no sea español o inglés, y las noticias sueltas. El 21 dic Google pasó de 928 apariciones al día a unas 5, sin castigo manual: 1.441 direcciones en tres semanas, casi todas traducciones. La web sigue entera en los 12 idiomas para la gente y para Bing. Para volver a enseñar un idioma: añadir su código a `EN_GOOGLE` en `integraciones/idiomas.mjs`. De uno en uno, y solo cuando `control/indexacion.json` mejore.
+
 ## Títulos para Google (16 dic 2026)
 Google enseña unas 65 letras. El `<title>` (y el título al compartir) puede ser distinto del titular de la página; el titular y la dirección no se tocan.
 - En español: `src/data/titulos-google.ts` (clave: la dirección de la página).

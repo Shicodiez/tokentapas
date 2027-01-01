@@ -61,6 +61,8 @@ export function revisar(raiz, { hoy } = {}) {
     if (xdef && /\/(en|pt|fr|de|it|id|tr|nl|pl|ro|sv)\//.test(new URL(xdef[1]).pathname)) mal(p.ruta, `x-default apunta a ${xdef[1]} y no a la versión española`);
     if (/hreflang="pt"/.test(p.html)) mal(p.ruta, 'hreflang «pt»: el portugués de la web es pt-BR');
 
+    // Lo que se le esconde solo a Google (1 ene 2027): en español, únicamente las noticias sueltas
+    if (/<html lang="es"/.test(p.html) && /name="googlebot" content="noindex"/.test(p.html) && !/^\/novedades\/[^/]+\/$/.test(p.ruta)) mal(p.ruta, 'escondida a Google sin motivo');
     if (noindex || p.ruta === '/404/') continue;
     const t = tipos(ld);
     if (!t.has('Organization')) mal(p.ruta, 'falta Organization en los datos estructurados');

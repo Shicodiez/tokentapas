@@ -22,6 +22,13 @@ import { esPatron, porPatron, textosDePatrones } from '../src/idiomas/patrones.m
 // Las noticias y trucos muy cortos tampoco se le enseñan en español.
 export const sello = (es, tr) => crypto.createHash('sha1').update(`${es}\0${tr}`).digest('hex').slice(0, 12);
 const CORTA = 200;
+// Qué se le enseña a Google (Claude, 1 ene 2027, a petición de Sergio: «mirar por qué no entran en la web y solucionarlo»).
+// El 21 dic 2026 Google dejó de enseñar la web casi del todo: 1.441 direcciones en tres semanas, 1.320 de ellas traducciones hechas con IA,
+// y su norma contra el «contenido a gran escala» nombra justo eso. Sin castigo manual. La web sigue entera y en los 12 idiomas para la gente
+// y para los demás buscadores; solo Google deja de contar lo que no esté aquí. Para volver a enseñarle un idioma, añadir su código.
+const EN_GOOGLE = new Set(['es', 'en']);
+const FUERA_DE_GOOGLE = /^\/novedades\/./; // noticias sueltas: resumen de un anuncio ajeno. La portada de Novedades sí sale.
+const SIN_GOOGLE = '<meta name="googlebot" content="noindex" />';
 const SOLO_ORIGINAL = new Set(['/lo-que-se-cuece/']);
 const palabras = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<section class="racion ancha relacionado"[\s\S]*?<\/section>|<aside class="compartir"[\s\S]*?<\/aside>/g, ' ').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
@@ -72,7 +79,8 @@ export default function idiomas() {
         }).filter((p) => p.html.includes('data-idiomas')); // /guias/ solo redirige: no lleva plantilla
         for (const p of paginas) { p.segs = segmentos(p.html); p.noindex = /<meta name="robots" content="noindex"/.test(p.html);
           p.corta = /^\/(novedades|trucos)\/./.test(p.ruta) && palabras(p.html) < CORTA;
-          p.oculta = { [ORIGEN.codigo]: p.noindex || p.corta }; // por idioma: ¿lleva noindex?
+          p.tapada = { [ORIGEN.codigo]: p.noindex || p.corta }; // por idioma: ¿lleva noindex para todos los buscadores?
+          p.oculta = { [ORIGEN.codigo]: p.tapada.es || FUERA_DE_GOOGLE.test(p.ruta) }; // por idioma: ¿Google no la cuenta?
         }
 
         // 2. Qué páginas existen en cada idioma y con qué dirección
@@ -157,7 +165,8 @@ export default function idiomas() {
               if (!enUso.has(s.es)) enUso.set(s.es, { es: s.es, tr: t, pagina: p.ruta });
               if (!sellos.has(sello(s.es, t))) sinRevisar += 1;
             }
-            p.oculta[idioma.codigo] = p.oculta.es || sinRevisar > 0 || SOLO_ORIGINAL.has(p.ruta);
+            p.tapada[idioma.codigo] = p.tapada.es || sinRevisar > 0 || SOLO_ORIGINAL.has(p.ruta);
+            p.oculta[idioma.codigo] = p.tapada[idioma.codigo] || p.oculta.es || !EN_GOOGLE.has(idioma.codigo);
           }
           for (const t of [...SUELTOS, ...textosDePatrones(idioma.codigo)]) if (tr(t) !== null && !enUso.has(t)) enUso.set(t, { es: t, tr: tr(t), pagina: '(texto suelto)' });
           for (const p of paginas) {
@@ -211,9 +220,9 @@ export default function idiomas() {
         const vestir = (html, p, codigo, etiqueta) => conMarca(html).replace(/(<meta name="description" content=")([^"]*)/, (_, a, t) => a + recortar(t))
           .replaceAll('href="https://wa.me/"', () => `href="${whatsapp(html)}"`)
           .replace(/(<meta property="og:locale" content="[^"]*"\s*\/?>)/, (m) => m + localesOtros(p.ruta, codigo).map((l) => `<meta property="og:locale:alternate" content="${l}" />`).join(''))
-          .replace(/<meta name="robots" content="max-image-preview:large"\/?>/, (m) => (p.oculta[codigo] ? '' : m))
+          .replace(/<meta name="robots" content="max-image-preview:large"\/?>/, (m) => (p.tapada[codigo] ? '' : m))
           .replace(/<div data-idiomas[^>]*><\/div>/, () => selector(p.ruta, codigo, etiqueta))
-          .replace('</head>', () => `${p.oculta[codigo] && !p.noindex ? '<meta name="robots" content="noindex" />' : ''}${p.oculta[codigo] ? '' : alternas(p.ruta).map(([c, u]) => `<link rel="alternate" hreflang="${c}" href="${u}" />`).join('')}</head>`)
+          .replace('</head>', () => `${p.tapada[codigo] ? (p.noindex ? '' : '<meta name="robots" content="noindex" />') : p.oculta[codigo] ? SIN_GOOGLE : ''}${p.oculta[codigo] ? '' : alternas(p.ruta).map(([c, u]) => `<link rel="alternate" hreflang="${c}" href="${u}" />`).join('')}</head>`)
           .replace(/ data-idioma="[^"]*"/g, '');
 
         // 4. Escribir las traducidas
@@ -279,7 +288,7 @@ export default function idiomas() {
         if (fs.existsSync(rss)) {
           const original = fs.readFileSync(rss, 'utf8');
           const leer = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-          fs.writeFileSync(rss, original.replace(/<item>[\s\S]*?<\/item>\n?/g, (item) => (porRuta.get(item.match(/<link>([^<]+)<\/link>/)[1].slice(sitio.length))?.oculta.es ? '' : item))); // fuera las muy cortas
+          fs.writeFileSync(rss, original.replace(/<item>[\s\S]*?<\/item>\n?/g, (item) => (porRuta.get(item.match(/<link>([^<]+)<\/link>/)[1].slice(sitio.length))?.tapada.es ? '' : item))); // fuera las muy cortas
           for (const { idioma, tr, rutas } of listos) {
             if (!rutas.size) continue;
             const texto = (t) => { const s = segmentoSuelto(leer(t)); const v = tr(s.es); return v === null ? null : escaparAttr(montar(s, v, idioma.formato)).replace(/&quot;/g, '"'); };
@@ -287,7 +296,7 @@ export default function idiomas() {
               const ruta = item.match(/<link>([^<]+)<\/link>/)[1].slice(sitio.length);
               const [, tit] = item.match(/<title>([^<]*)<\/title>/), [, des] = item.match(/<description>([^<]*)<\/description>/);
               const t = texto(tit), d = texto(des);
-              if (!rutas.has(ruta) || porRuta.get(ruta).oculta[idioma.codigo] || !t || !d) return '';
+              if (!rutas.has(ruta) || porRuta.get(ruta).tapada[idioma.codigo] || !t || !d) return '';
               return item.replace(`<title>${tit}<`, () => `<title>${t}<`).replace(`<description>${des}<`, () => `<description>${d}<`).replaceAll(`${sitio}${ruta}<`, `${sitio}${rutas.get(ruta)}<`);
             }).replace(/<description>([^<]*)<\/description>/, (todo, d) => `<description>${texto(d) ?? 'TokenTapas'}</description>`)
               .replace(`<link>${sitio}/</link>`, `<link>${sitio}/${idioma.codigo}/</link>`).replace('<language>es<', `<language>${idioma.html.toLowerCase()}<`).replace(`${sitio}/rss.xml"`, `${sitio}/${idioma.codigo}/rss.xml"`);
