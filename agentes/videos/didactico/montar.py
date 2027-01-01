@@ -73,7 +73,7 @@ def ventana(c, titulo):
     for i, col in enumerate((ROJO, MOSTAZA, VERDE)): dib.P(c, 13+i).blob(44+i*44, 42, 14, 14, col)
     texto(c, titulo, 172, 46, 46, '#fff2d6', izq=True); texto(c, 'tokentapas.com', PW-150, 46, 40, MOSTAZA)
 def numero(c, n, t, ini):
-    e = rebote(t-ini); c.save(); c.translate(88, 190); c.scale(e, e); c.rotate(-.1); q = dib.P(c, 30+n); q.blob(5, 8, 70, 70, '#000000' if 0 else '#7b2018'); q.blob(0, 0, 68, 68, ROJO); mano(c, str(n), 0, 4, 100, '#fffaf0'); c.restore()
+    e = max(.01, rebote(t-ini)); c.save(); c.translate(88, 190); c.scale(e, e); c.rotate(-.1); q = dib.P(c, 30+n); q.blob(5, 8, 70, 70, '#000000' if 0 else '#7b2018'); q.blob(0, 0, 68, 68, ROJO); mano(c, str(n), 0, 4, 100, '#fffaf0'); c.restore()
 def ondas(c, x, y, w, k, n=26, alto=70, col=VERDE, viva=True):
     for i in range(n): h = 10+(alto*abs(math.sin(i*1.7+k*.9)*math.cos(i*.6-k*.5)) if viva else alto*.3); dib.P(c, 50+i).line(x+w*i/n, y-h, x+w*i/n, y+h, col, 10)
 def charlan(c, quien, x, y, k_, t, k, toca):
@@ -88,7 +88,7 @@ def sc_que(c, t, k):
     if q < a+.25:
         for i in range(6): p = rebote(q-.1-i*.09); hoja(c, 470+(i-2.5)*30, 560+900*(1-p)+i*4, (i-2.5)*.07+math.sin(k*.4+i)*.02, 1.5, seed=3+i)
     else:
-        z = suave((q-a-.25)/.45); hoja(c, 200, 520, -.08, 1.5-.25*z); 
+        z = max(.01, suave((q-a-.25)/.45)); hoja(c, 200, 520, -.08, 1.5-.25*z); 
         for i in range(3): dib.P(c, 60+i).poly([(340+i*52, 480), (372+i*52, 520), (340+i*52, 560)], ROJO if (k//2) % 3 == i else '#d8c6a2', 2)
         c.save(); c.translate(700, 520); c.scale(z, z); dib.P(c, 66).blob(0, 0, 200, 150, MOSTAZA); dib.P(c, 66).poly([(-60, 120), (20, 130), (-90, 220)], MOSTAZA, 2); ondas(c, -130, 0, 280, k, 12, 80); c.restore()
         texto(c, 'de papel…', 200, 730, 54); texto(c, '…a charla', 700, 790, 54)
@@ -100,7 +100,7 @@ def sc_p1(c, t, k):
     else:
         p = min(1, q/.3); y = -300+830*p*p-(math.sin(min(1, max(0, (q-.3)/.25))*math.pi)*40 if q > .3 else 0); hoja(c, 225, y, .05*math.sin(k*.5), 1.35)
         if q > .35: texto(c, 'informe.pdf', 365, 450, 58, izq=True); c.rectangle(365, 510, 440, 42); c.set_source_rgb(*G['hexc']('#cdbf9d')); c.fill(); dib.P(c, 5).poly([(365, 510), (365+440*suave((q-.35)/.7), 510), (365+440*suave((q-.35)/.7), 552), (365, 552)], VERDE, 1)
-        if q > 1.0: e = rebote(q-1.0); c.save(); c.translate(585, 650); c.scale(e, e); texto(c, '¡Dentro!', 0, 0, 80, VERDE); c.restore()
+        if q > 1.0: e = max(.01, rebote(q-1.0)); c.save(); c.translate(585, 650); c.scale(e, e); texto(c, '¡Dentro!', 0, 0, 80, VERDE); c.restore()
     dedo(c, 800, 700, 560, 205, t, P['anadir'])
 def sc_p2(c, t, k):
     f = F['p2']; ventana(c, 'Studio'); numero(c, 2, t, f['ini']); idi = P['idioma']-.35
