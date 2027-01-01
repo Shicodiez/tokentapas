@@ -1,15 +1,15 @@
 {
-  "fecha": "2027-01-01T01:30",
+  "fecha": "2027-01-01T06:29",
   "fecha_dia": "2027-01-01",
   "estado": "ok",
-  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
-  "segundos": 25,
+  "resumen": "94 textos revisados y dados por buenos, 2 correcciones; quedan 0 sin sello.",
+  "segundos": 82,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 5159,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5163,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,20 +18,26 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 5159,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5163,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "<1>Como usar:</1> Copie o prompt na sua IA e troque a pergunta final pela que você quiser fazer. Se te interessar outro matemático ou conceito, peça com o mesmo formato.",
+          "ahora": "<1>Como usar:</1> Copie o prompt na sua IA e troque a pergunta final pela que você quiser fazer. Se você se interessar por outro matemático ou conceito, peça com o mesmo formato.",
+          "motivo": "Mezcla de tratamiento: «Copie» y «peça» (usted) con «você» y «te» (tú)."
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -40,9 +46,9 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -51,20 +57,21 @@
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -73,20 +80,21 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5195,
+      "por_revisar": 4,
+      "sellados": 4,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -95,43 +103,53 @@
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Chcę, żebyś wcieliła się w nauczyciela historii matematyki i podała mi informacje o tym, jak ewoluowały pojęcia matematyczne i co wnieśli różni matematycy. Podawaj tylko informacje, nie rozwiązuj zadań matematycznych. Uż",
+          "ahora": "Chcę, żebyś wcielił się w nauczyciela historii matematyki i podał mi informacje o tym, jak ewoluowały pojęcia matematyczne i co wnieśli różni matematycy. Podawaj tylko informacje, nie rozwiązuj zadań matematycznych. Używ",
+          "motivo": "«wcieliła się» y «podała» obligan a género femenino; usa imperativo"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 5196,
-      "por_revisar": 0,
-      "sellados": 0,
+      "en_uso": 5200,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 1,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 0,
-    "entrada": 0,
-    "salida": 0
+    "llamadas": 22,
+    "entrada": 22635,
+    "salida": 1971
   },
-  "gasto_dolares": 0,
-  "avisos": []
+  "gasto_dolares": 0.005,
+  "avisos": [
+    "Français: DeepSeek no devolvió un JSON válido: La respuesta no contiene un objeto JSON"
+  ]
 }
