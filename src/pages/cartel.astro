@@ -84,7 +84,7 @@ const guion = [
         <section>
           <h3>1. Caza la mentira</h3>
           <p>Hazle a una IA tres preguntas sobre algo que conozcas bien: tu barrio, tu deporte, tu grupo favorito. Comprueba cada respuesta en otro sitio.</p>
-          <table><thead><tr><th>Lo que le pregunto</th><th>Lo que contesta</th><th>Dónde lo he mirado</th><th>¿Es verdad?</th></tr></thead>
+          <table><thead><tr><th>Pregunto</th><th>Contesta</th><th>La fuente</th><th>¿Verdad?</th></tr></thead>
             <tbody>{[1, 2, 3].map(() => <tr><td></td><td></td><td></td><td></td></tr>)}</tbody></table>
         </section>
         <section>
@@ -184,7 +184,7 @@ const guion = [
   .ficha .f-plan strong { color: #B4552D; }
   .ficha .f-sol { counter-reset: t; }
   .ficha .f-sol li { counter-increment: t; display: flex; gap: 10px; margin-bottom: 6px; line-height: 1.35; }
-  @media (max-width: 620px) { .ficha th { font-size: .7rem; padding: 5px 4px; } .ficha .f-test, .ficha .f-norma { grid-template-columns: 1fr; } .ficha .f-norma p { min-height: 70px; } }
+  @media (max-width: 620px) { .ficha th { font-size: .85rem; padding: 5px 3px; } .ficha .f-test, .ficha .f-norma { grid-template-columns: 1fr; } .ficha .f-norma p { min-height: 70px; } }
   @media (max-width: 620px) { .hojaclase .c-reglas, .hojaclase .c-abajo { grid-template-columns: 1fr; } .hojaclase figure { margin: 0 auto; } }
   @media print {
     @page { size: A4; margin: 0; }
