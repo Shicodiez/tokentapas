@@ -1,0 +1,34 @@
+name: Aviso a Bing (IndexNow)
+
+# Una vez al día, cuando ya se ha publicado lo de la mañana, avisa a Bing de las páginas que han cambiado. A Google no le llega nada.
+on:
+  schedule:
+    - cron: "37 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avisar-buscadores
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Avisar
+        run: node agentes/analista/avisar-buscadores.mjs
+      - name: Guardar
+        run: |
+          git config user.name "Analista TokenTapas"
+          git config user.email "analista@tokentapas.com"
+          git add control/indexnow.json || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "[CF-Pages-Skip] Aviso a Bing: $(date -u +%F)"
+          git push || (git pull --rebase && git push)

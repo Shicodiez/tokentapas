@@ -1,5 +1,5 @@
 """Hace los QR y los PDF del cartel de clase en todos los idiomas (Claude, 31 dic 2026).
-Uso, con la web ya compilada (npm run build):  python3 agentes/cartel/hacer.py qr   |   python3 agentes/cartel/hacer.py pdf
+Uso, con la web ya compilada (npm run build):  python3 agentes/cartel/hacer.py qr   |   python3 agentes/cartel/hacer.py pdf   |   python3 agentes/cartel/hacer.py pack
 Necesita: pip install segno playwright. «qr» va antes de compilar; «pdf», después (y luego se compila otra vez para que entren)."""
 import functools, http.server, json, pathlib, sys, threading
 
@@ -24,7 +24,7 @@ def qr():
     for c in CODIGOS:
         segno.make('https://tokentapas.com' + ruta(c, 'que-ia-uso'), error='m').save(FUERA / f'qr-{c}.svg', scale=8, border=1, dark='#1B1410', light='#FFFDF7')
 
-def pdf():
+def pdf(pack=False):
     from playwright.sync_api import sync_playwright
     manejador = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(RAIZ / 'dist'))
     http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
@@ -37,6 +37,16 @@ def pdf():
             g.goto(f'http://127.0.0.1:{s.server_port}{ruta(c, "cartel")}', wait_until='networkidle')
             g.emulate_media(media='print')
             g.evaluate('document.fonts.ready')
+            if pack:   # las tres hojas de clase: si en ese idioma no caben, se encoge la letra
+                sobra = g.evaluate("""() => [...document.querySelectorAll('.hojaclase.ficha')].map((e) => {
+                  let pt = 12; const falta = () => e.scrollHeight - e.clientHeight;
+                  while (falta() > 0 && pt > 10) { pt -= .25; e.style.fontSize = pt + 'pt'; }
+                  const t = e.querySelector('h2'); let h = 36; while ((falta() > 0 || t.scrollWidth > t.clientWidth) && h > 22) t.style.fontSize = --h + 'pt';
+                  return [falta(), pt, h];
+                })""")
+                if len(sobra) == 3: g.pdf(path=str(FUERA / f'pack-{c}.pdf'), prefer_css_page_size=True, print_background=True, page_ranges='2-4')
+                print(c, 'SIN HOJAS' if len(sobra) != 3 else 'SOBRA TEXTO' if any(x[0] > 2 for x in sobra) else 'cabe', sobra)
+                g.close(); continue
             # Si en ese idioma no cabe, se encoge el título hasta que quepa
             alto = g.evaluate("""() => {
               const e = document.querySelector('.hojaclase'), t = e.querySelector('h2');
@@ -48,8 +58,9 @@ def pdf():
             }""")
             g.pdf(path=str(FUERA / f'cartel-{c}.pdf'), prefer_css_page_size=True, print_background=True, page_ranges='1')
             print(c, 'sobra texto' if alto > 2 else 'cabe', alto)
+            g.close()
         b.close()
 
 if __name__ == '__main__':
     FUERA.mkdir(parents=True, exist_ok=True)
-    {'qr': qr, 'pdf': pdf}[sys.argv[1]]()
+    {'qr': qr, 'pdf': pdf, 'pack': lambda: pdf(True)}[sys.argv[1]]()

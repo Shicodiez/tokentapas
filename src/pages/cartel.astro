@@ -12,6 +12,35 @@ const reglas = [
   ['Hazlo tuyo', 'Que te explique, que te corrija y que te pregunte. Si te lo hace entero, no has aprendido nada.'],
   ['Di que la has usado', 'En clase y en el trabajo. Pregunta antes qué está permitido.'],
 ];
+// Pack para clase (1 ene 2027): ficha, test y hoja de quien da la clase. PDF en public/cartel/pack-<código>.pdf, también con hacer.py.
+const conPack = ['es'];   // idiomas que ya tienen su PDF del pack
+const test = [
+  ['La IA te da una fecha para un trabajo. ¿Qué haces?', ['La copio: lo sabe todo', 'La busco en otro sitio fiable', 'Le pregunto si está segura']],
+  ['¿Qué petición funciona mejor?', ['«Ayúdame con historia»', '«Hazme el trabajo»', '«Explícame las causas en cinco líneas y luego hazme tres preguntas»']],
+  ['¿Qué no hay que escribirle nunca?', ['La contraseña o los datos de un amigo', 'Una duda que te da vergüenza', 'Un texto escrito por ti']],
+  ['La IA contesta muy segura. Eso quiere decir que…', ['es verdad', 'lo ha comprobado', 'nada: también se equivoca así']],
+  ['Te atascas en un problema de mates. ¿Qué le pides?', ['El resultado', 'Que te explique el paso en el que te has perdido', 'Que lo haga entero y lo copias']],
+  ['Has usado la IA para un trabajo. ¿Qué haces?', ['Digo para qué la he usado', 'No digo nada', 'Digo que la idea era mía']],
+  ['Quieres hacer una imagen con la foto de un compañero.', ['Si es una broma, vale', 'Le pido permiso antes', 'La hago y luego se lo cuento']],
+  ['Dos IAs se contradicen. ¿Con cuál te quedas?', ['Con la que más me gusta', 'Con la que escribe mejor', 'Con ninguna hasta mirarlo en una fuente fiable']],
+];
+const soluciones = [
+  ['b', 'Preguntarle si está segura no sirve: puede decir que sí y seguir equivocada.'],
+  ['c', 'Dice qué quiere, cuánto y qué viene después.'],
+  ['a', 'Lo que se escribe puede guardarse. Los datos de otros no son tuyos.'],
+  ['c', 'El tono no demuestra nada. Lo demuestra la fuente.'],
+  ['b', 'Así aprendes. Con el resultado en la mano te quedas igual.'],
+  ['a', 'Y mejor si cuentas también qué has cambiado.'],
+  ['b', 'Una broma con la cara de otro puede hacer mucho daño.'],
+  ['c', 'Que no se pongan de acuerdo es la pista de que hay que mirar.'],
+];
+const guion = [
+  ['5 minutos', 'El cartel en la pared y una pregunta: ¿quién la ha usado esta semana y para qué?'],
+  ['20 minutos', '«Caza la mentira», por parejas. Al final, cada pareja cuenta la más gorda.'],
+  ['10 minutos', '«Pídelo mejor». Se leen dos en voz alta: la primera versión y la buena.'],
+  ['10 minutos', 'El test, cada cual el suyo. Se corrige entre todos y se discuten las dudas.'],
+  ['5 minutos', '«La norma de la clase». Se vota a mano alzada y se cuelga al lado del cartel.'],
+];
 ---
 <Base titulo="Cartel para clase: ¿Qué IA uso?" descripcion="Un cartel en PDF para imprimir y colgar en clase, en la biblioteca o en la oficina: seis normas para usar bien la IA y un QR con la mejor para cada cosa." migas={[{ nombre: 'Cartel para clase', url: '/cartel/' }]}>
   <section class="cabeza-pagina facetas no-papel">
@@ -44,6 +73,53 @@ const reglas = [
       </div>
       <footer translate="no">tokentapas.com</footer>
     </article>
+    <div class="pack" data-idioma="completa">
+      <div class="no-papel lectura">
+        <h2>Una clase entera, preparada</h2>
+        <p>Tres hojas para acompañar el cartel: una ficha para hacer por parejas, un test de ocho preguntas y la hoja de quien da la clase, con las soluciones y el plan para 50 minutos. Se pueden fotocopiar y compartir.</p>
+        <p class="botones" id="pack-boton"><a class="boton" id="pack-pdf" href="/cartel/pack-es.pdf" download>Descargar las tres hojas en PDF</a></p>
+      </div>
+      <article class="hojaclase ficha" aria-label="Ficha para clase">
+        <header><p class="c-pre">Ficha para hacer por parejas</p><h2>La IA, a prueba</h2><p class="f-nombre">Nombres:</p></header>
+        <section>
+          <h3>1. Caza la mentira</h3>
+          <p>Hazle a una IA tres preguntas sobre algo que conozcas bien: tu barrio, tu deporte, tu grupo favorito. Comprueba cada respuesta en otro sitio.</p>
+          <table><thead><tr><th>Lo que le pregunto</th><th>Lo que contesta</th><th>Dónde lo he mirado</th><th>¿Es verdad?</th></tr></thead>
+            <tbody>{[1, 2, 3].map(() => <tr><td></td><td></td><td></td><td></td></tr>)}</tbody></table>
+        </section>
+        <section>
+          <h3>2. Pídelo mejor</h3>
+          <p>«Ayúdame con el trabajo de ciencias». Con eso te da humo. Escribe una petición buena: para quién es, para qué, qué tienes ya y cómo lo quieres.</p>
+          <div class="f-rayas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </section>
+        <section>
+          <h3>3. La norma de la clase</h3>
+          <div class="f-norma"><p>Sí se puede usar para…</p><p>No se puede usar para…</p><p>Cuando la use, lo diré así…</p></div>
+        </section>
+        <footer translate="no">tokentapas.com</footer>
+      </article>
+      <article class="hojaclase ficha" aria-label="Test para clase">
+        <header><p class="c-pre">Ocho preguntas, una sola respuesta buena</p><h2>¿La usas bien?</h2><p class="f-nombre">Nombre:</p></header>
+        <ol class="f-test">{test.map(([p, op]) => <li><strong>{p}</strong><ul>{op.map((o, i) => <li><b translate="no">{'abc'[i]}</b><span>{o}</span></li>)}</ul></li>)}</ol>
+        <footer translate="no">tokentapas.com</footer>
+      </article>
+      <article class="hojaclase ficha" aria-label="Hoja para quien da la clase">
+        <header><p class="c-pre">Para quien da la clase</p><h2>Plan y soluciones</h2></header>
+        <section>
+          <h3>Antes de empezar</h3>
+          <p>Mira la edad mínima de la IA que vayas a usar y las normas del centro. Si no se puede usar en clase, hazlo tú en la pantalla y que decidan ellos qué preguntar.</p>
+        </section>
+        <section>
+          <h3>La clase en 50 minutos</h3>
+          <ul class="f-plan">{guion.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}</ul>
+        </section>
+        <section>
+          <h3>Soluciones del test</h3>
+          <ol class="f-sol">{soluciones.map(([a, b]) => <li><strong translate="no">{a}</strong><span>{b}</span></li>)}</ol>
+        </section>
+        <footer translate="no">tokentapas.com</footer>
+      </article>
+    </div>
     <div class="no-papel lectura">
       <h2>Ideas para usarlo en clase</h2>
       <ul>
@@ -54,10 +130,13 @@ const reglas = [
       <p>Si quieres ir más despacio, empieza por <a href="/escuela/">La escuela</a> o por <a href="/que-ia-uso/">¿Qué IA uso para…?</a></p>
     </div>
   </div>
-  <script is:inline>
+  <script is:inline define:vars={{ conPack }}>
     (function () {
       var c = document.documentElement.lang.slice(0, 2);
       if (c === 'es') return;
+      var k = document.getElementById('pack-pdf'), b = document.getElementById('pack-boton');
+      if (k) k.href = '/cartel/pack-' + c + '.pdf';
+      if (b && conPack.indexOf(c) < 0) b.hidden = true;
       var a = document.getElementById('cartel-pdf'), q = document.getElementById('cartel-qr');
       if (a) a.href = '/cartel/cartel-' + c + '.pdf';
       if (q) q.src = '/cartel/qr-' + c + '.svg';
@@ -83,6 +162,29 @@ const reglas = [
   .hojaclase figure img { width: 190px; height: 190px; display: block; }
   .hojaclase figcaption { font-family: var(--mano); font-weight: 700; font-size: 1.05rem; line-height: 1.15; margin-top: 6px; color: #1B1410; }
   .hojaclase footer { margin-top: 18px; text-align: center; font: 800 1.5rem/1 var(--titulos); color: #1B1410; background: none; border: 0; padding: 0; }
+  .ficha h2 { font-size: clamp(2rem, 6vw, 3.1rem); }
+  .ficha h3 { font-family: var(--titulos); font-size: 1.35rem; line-height: 1.15; margin: 20px 0 6px; color: #1B1410; }
+  .ficha p { margin: 0 0 10px; line-height: 1.4; }
+  .ficha .f-nombre { border-bottom: 2px solid #1B1410; padding-bottom: 4px; font-weight: 700; }
+  .ficha table { display: table; width: 100%; min-width: 0; max-width: none; border-collapse: collapse; table-layout: fixed; }
+  .ficha tr { display: table-row; }
+  .ficha th, .ficha td { border: 2px solid #1B1410; padding: 6px 8px; font-size: .92rem; line-height: 1.2; text-align: left; background: none; color: #1B1410; overflow-wrap: break-word; }
+  .ficha td { height: 62px; }
+  .ficha .f-rayas i { display: block; height: 34px; border-bottom: 2px solid #C9B8A4; }
+  .ficha .f-norma { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ficha .f-norma p { border: 2px solid #1B1410; min-height: 120px; padding: 8px 10px; margin: 0; font-weight: 700; }
+  .ficha ol, .ficha ul { list-style: none; margin: 0; padding: 0; }
+  .ficha .f-test { counter-reset: t; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin-top: 18px; }
+  .ficha .f-test > li { counter-increment: t; }
+  .ficha .f-test > li > strong { display: block; line-height: 1.25; margin-bottom: 6px; }
+  .ficha .f-test > li > strong::before, .ficha .f-sol li::before { content: counter(t) ". "; color: #B4552D; font-weight: 800; }
+  .ficha .f-test ul li { display: flex; gap: 8px; align-items: baseline; margin: 0 0 5px; line-height: 1.3; }
+  .ficha .f-test b { flex: none; width: 24px; height: 24px; border: 2px solid #1B1410; border-radius: 50%; text-align: center; font-size: .85rem; line-height: 21px; }
+  .ficha .f-plan li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; margin-bottom: 8px; line-height: 1.35; }
+  .ficha .f-plan strong { color: #B4552D; }
+  .ficha .f-sol { counter-reset: t; }
+  .ficha .f-sol li { counter-increment: t; display: flex; gap: 10px; margin-bottom: 6px; line-height: 1.35; }
+  @media (max-width: 620px) { .ficha th { font-size: .7rem; padding: 5px 4px; } .ficha .f-test, .ficha .f-norma { grid-template-columns: 1fr; } .ficha .f-norma p { min-height: 70px; } }
   @media (max-width: 620px) { .hojaclase .c-reglas, .hojaclase .c-abajo { grid-template-columns: 1fr; } .hojaclase figure { margin: 0 auto; } }
   @media print {
     @page { size: A4; margin: 0; }
@@ -90,6 +192,7 @@ const reglas = [
     body > *:not(main), main > *:not(.cartel-marco), .no-papel { display: none !important; }
     .cartel-marco { padding: 0 !important; max-width: none !important; margin: 0 !important; }
     .hojaclase { box-sizing: border-box; width: 210mm; height: 296.9mm; max-width: none; margin: 0; border-width: 5mm; border-radius: 0; padding: 9mm 11mm 6mm; display: flex; flex-direction: column; justify-content: space-between; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hojaclase { break-after: page; }
     .hojaclase h2 { font-size: 68pt; }
     .hojaclase .c-pre { font-size: 20pt; }
     .hojaclase .c-reglas { grid-template-columns: 1fr 1fr; gap: 7mm 9mm; }
@@ -99,5 +202,16 @@ const reglas = [
     .hojaclase .c-tareas { font-size: 10.5pt; columns: 2; }
     .hojaclase figure, .hojaclase figure img { width: 48mm; }
     .hojaclase figure img { height: 48mm; }
+    .hojaclase.ficha { font-size: 12pt; }
+    .hojaclase.ficha h2 { font-size: 36pt; }
+    .hojaclase.ficha h3 { font-size: 16pt; margin: 0 0 1.5mm; }
+    .hojaclase.ficha th, .hojaclase.ficha td { font-size: 10.5pt; }
+    .hojaclase.ficha td { height: 17mm; }
+    .hojaclase.ficha .f-rayas i { height: 9mm; }
+    .hojaclase.ficha .f-norma { grid-template-columns: repeat(3, 1fr); }
+    .hojaclase.ficha .f-norma p { min-height: 38mm; }
+    .hojaclase.ficha .f-test { grid-template-columns: 1fr 1fr; gap: 7mm 9mm; }
+    .hojaclase.ficha .f-plan li { grid-template-columns: 30mm 1fr; }
+    .ficha:last-of-type { break-after: auto; }
   }
 </style>
