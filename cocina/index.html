@@ -1085,7 +1085,7 @@ function pintarVideos(){
     <article class="comanda video${v.estado === "mirar" ? "" : " decidida"}" data-video="${esc(v.id)}">
       <div class="cabeza"><span class="quien">${v.largo ? "Recopilatorio, solo para YouTube" : "El camarero"}</span><span class="num">${esc(v.ficha.fecha || "")}${v.ficha.dur ? " · " + Math.round(v.ficha.dur) + " s" : ""}</span></div>
       <h3>${esc(v.truco || (t.youtube && t.youtube.titulo) || v.id)}</h3>
-      <button class="pantalla" data-vid="ver">▶ Ver el vídeo</button>
+      <button class="pantalla" data-vid="ver">▶ Ver el vídeo</button>${v.archivos?.instagram ? `<button class="pantalla" data-vid="ver" data-red="instagram">▶ Ver el de Instagram (acaba en «Comenta GILDA»)</button>` : ""}
       ${v.estado === "mirar" && !sinLlave ? pintarEditores(v) : `${FRASES_VIDEO.some(([k]) => g[k]) ? `<details><summary>Lo que dicen</summary>${FRASES_VIDEO.filter(([k]) => g[k]).map(([k, q]) => `<div class="bloque"><b>${q}</b>${esc(g[k])}</div>`).join("")}</details>` : ""}
       <details><summary>Lo que se escribe en las redes</summary>
         <div class="textored">${esc(t.instagram || t.youtube && t.youtube.descripcion || "")}</div>
@@ -1327,8 +1327,9 @@ $("#lista-videos").addEventListener("click", async e => {
   if (que === "ver"){
     b.disabled = true; b.textContent = v.largo ? "Cargando… (unos 70 MB)" : "Cargando… (unos 20 MB)";
     try {
-      if (!String(v.archivo).startsWith("https://raw.githubusercontent.com/" + REPO + "/")) throw new Error("el vídeo no está en tu repositorio");
-      const r = await fetch(v.archivo, {cache:"no-store"}); if (!r.ok) throw new Error("GitHub ha respondido " + r.status);
+      const cual = b.dataset.red ? v.archivos?.[b.dataset.red] : v.archivo;
+      if (!String(cual).startsWith("https://raw.githubusercontent.com/" + REPO + "/")) throw new Error("el vídeo no está en tu repositorio");
+      const r = await fetch(cual, {cache:"no-store"}); if (!r.ok) throw new Error("GitHub ha respondido " + r.status);
       const el = document.createElement("video");
       el.className = "pantalla"; el.controls = true; el.playsInline = true; el.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type:"video/mp4"}));
       b.replaceWith(el); el.play().catch(() => {});

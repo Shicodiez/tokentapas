@@ -14,18 +14,22 @@ const PIEZAS = ['etiquetas', 'boton', 'campo', 'iconos', 'lista', 'terminal', 'b
 // Lo que busca la gente (Sergio, 1 ene 2027). Cada vídeo promete al menos una de las tres, y se tiene que oír en las dos primeras frases.
 const BUSCA = { novedad: /\bnuev[oa]s?\b|acaba de|ha sacado|\bya\b|estrena/i, ahorro: /gratis|gasta|ahorr|minutos|segundos|en un momento|sin (pagar|instalar)|de una vez/i, utilidad: null };
 
+const DE_ANTES = new Set(['didactico-pdf-en-charla', 'didactico-quitar-fondo-foto', 'didactico-chatgpt-ve-por-la-camara', 'didactico-nanolize-nvidia']);
+
 export async function pendientes(raiz) {
   const hechos = new Set((await leerJson(path.join(raiz, 'agentes/registro/videos.json'), { hechos: [] })).hechos.map((h) => h.id));
   const g = await Promise.all((await readdir(path.join(raiz, CARPETA))).filter((f) => f.endsWith('.json')).map(async (f) => ({ f, g: await leerJson(path.join(raiz, CARPETA, f)) })));
   return g.filter((x) => !hechos.has(x.g.id)).sort((a, b) => (a.g.orden ?? 50) - (b.g.orden ?? 50)).map((x) => `${CARPETA}/${x.f}`);
 }
 export function fallosDidactico(g, hoy = hoyMadrid()) {
-  const f = []; const dicho = (g.frases ?? []).map((x) => x.texto); const escrito = [g.titulo, g.entradilla, g.alt, ...(g.rotulo ?? []), ...(g.pizarra ?? [])].map(String);
+  const f = []; const dicho = (g.frases ?? []).map((x) => x.texto); if (g.final_instagram) { if (!/\bGILDA\b/.test(g.final_instagram)) f.push('final_instagram: tiene que pedir que comenten GILDA'); if (/[\d@#/<>]/.test(g.final_instagram)) f.push('final_instagram: números y signos, con letras'); } const escrito = [g.titulo, g.entradilla, g.alt, ...(g.rotulo ?? []), ...(g.pizarra ?? [])].map(String);
   if (!/^didactico-[a-z0-9-]+$/.test(g.id ?? '')) f.push('id: tiene que empezar por «didactico-»');
   if (!['fácil', 'medio', 'avanzado'].includes(g.nivel)) f.push('nivel: fácil, medio o avanzado');
   if (!/^¿Sabías que /.test(dicho[0] ?? '') && !g.sin_sabias) f.push('la primera frase empieza por «¿Sabías que…?» (o «sin_sabias»: true si el vídeo va de algo que falla)');
   const b = g.busca ?? []; if (!b.length || b.some((x) => !(x in BUSCA))) f.push('busca: di qué le da a la gente (novedad, ahorro, utilidad)');
   const entrada = dicho.slice(0, 2).join(' '); for (const x of b) if (BUSCA[x] && !BUSCA[x].test(entrada)) f.push(`promete ${x}, pero no se oye en las dos primeras frases`);
+  // Portada (1 ene 2027): «¿Sabías que…?» se dice; en grande va la promesa concreta. Los cuatro primeros son de antes de esta norma.
+  if (/sab[ií]as que/i.test((g.rotulo ?? []).join(' ')) && !DE_ANTES.has(g.id)) f.push('rotulo: en grande va la promesa en 3 o 4 palabras, no «¿Sabías que…?»');
   if (g.frases?.[0]?.escena !== 'gancho' || g.frases?.at(-1)?.escena !== 'final') f.push('empieza con «gancho» y acaba con «final»');
   if (!g.frases?.some((x) => x.escena === 'avisos')) f.push('falta el aviso de lo que puede salir mal');
   if (!g.fuentes?.length || !g.fuentes.every((u) => /^https:\/\//.test(u))) f.push('fuentes: los enlaces oficiales donde se han comprobado los pasos');
@@ -40,13 +44,18 @@ export function fallosDidactico(g, hoy = hoyMadrid()) {
   for (const m of motivosPeligrosos([...dicho, ...escrito])) f.push(`consejo peligroso: ${m}`);
   return [...new Set(f)];
 }
+// Instagram acaba distinto: el camarero pide que comenten GILDA, porque allí el enlace no se pulsa y el privado sale solo (agentes/redes/comentarios.mjs).
+export const finalInstagram = (g) => ({ ...g.frases.at(-1), texto: g.final_instagram ?? 'Guárdatelo. Y si comentas GILDA, te paso el enlace.', comenta: 'GILDA' });
 export async function preparar(raiz, archivo, salida) {
   const g = await leerJson(path.join(raiz, archivo)); const f = fallosDidactico(g); if (f.length) throw new Error(`${archivo}: ${f.join('; ')}`);
   if (await existe(path.join(raiz, 'dist')) && !(await existe(path.join(raiz, 'dist', g.pagina, 'index.html')))) throw new Error(`${archivo}: la página ${g.pagina} no existe`);
   const textos = textosRedes(g, { titulo: g.truco, pagina: g.pagina, nombra: g.nombra ?? [] }, 'didactico');
   // En Instagram y TikTok el enlace no se pulsa: va la dirección corta, que enseña /videos/ con el último arriba. En las demás, la página del vídeo.
   for (const [red, m] of [['instagram', 'ig'], ['tiktok', 'tt']]) textos[red] = textos[red].replace(/Entero, paso a paso: \S+/, `Paso a paso y para copiar: tokentapas.com/${m}`);
-  await escribirJson(salida, { ...g, fecha: hoyMadrid(), tipo: 'didactico', ia: null, cliente: 'camarero', invita: 'didactico', nota: { modelo: 'Claude' }, textos });
+  const ig = finalInstagram(g); const todo = { ...g, fecha: hoyMadrid(), tipo: 'didactico', ia: null, cliente: 'camarero', invita: 'didactico', nota: { modelo: 'Claude' }, textos, instagram: true };
+  await escribirJson(salida, todo);
+  await escribirJson(salida.replace(/\.json$/, '-ig.json'), { ...todo, frases: [...g.frases.slice(0, -1), { ...ig, id: 'fin_ig' }] });
+  await escribirJson(salida.replace(/\.json$/, '-voz.json'), { ...todo, frases: [...g.frases, { ...ig, id: 'fin_ig' }] });
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [que, a, b] = process.argv.slice(2);

@@ -204,6 +204,14 @@ def cae_icono(nombre, col, x=245, y=1215):
         if p > 0: c.save(); c.translate(x, y-(1-p*p)*1400-b); c.rotate(math.sin(k*.4)*.05-.08); caja(c, -165, -175, 330, 350, col, 90); icono(c, nombre, 0, 0, 1.35, '#fffaf0', col); c.restore()
     return f
 CAE = dict(papeles=cae_papeles, foto=cae_icono('foto', AZUL), movil=cae_icono('movil', VERDE), ojo=cae_icono('ojo', ROJO), programa=cae_icono('engranaje', VERDE), altavoz=cae_icono('altavoz', AZUL), lupa=cae_icono('lupa', VERDE), robot=cae_icono('robot', AZUL), libro=cae_icono('libro', ROJO), sobre=cae_icono('sobre', AZUL), musica=cae_icono('altavoz', ROJO), carpeta=cae_icono('carpeta', MOSTAZA), mundo=cae_icono('mundo', AZUL))
+def antes_despues(c, e, t, k):
+    """el antes y el después, a los lados del camarero, desde el primer segundo"""
+    for i, (L, x, ini, col, tinta) in enumerate(((e['antes'], 232, -.3, ROJO, '#fffaf0'), (e['despues'], 838, .75, '#fffdf4', TINTA))):
+        z = rebote(t-ini)
+        if z <= 0: continue
+        c.save(); c.translate(x, 1235); c.scale(max(.01, z), max(.01, z)); c.rotate((-.07, .05)[i]+math.sin(k*.35+i)*.012); caja(c, -195, -175, 390, 350, col, 92+i); texto(c, ('ANTES', 'DESPUÉS')[i], 0, -128, 44, MOSTAZA if i == 0 else VERDE)
+        for j, l in enumerate(L): texto(c, l, 0, -52+j*66, ajusta(c, l, 54, 345), tinta)
+        c.restore()
 VENTANAS = [e for e in g['frases'] if e['escena'] == 'ventana']
 
 def escena(k):
@@ -221,7 +229,7 @@ def escena(k):
         z = dict(gancho=1.42-.22*suave(q/.5), avisos=1.1+.05*q/6, final=1.02)[tipo]; c.save(); c.translate(540, 1000); c.scale(z, z); c.rotate(math.sin(k*.2)*.01); c.translate(-540, -1000)
         c.set_source_surface(S['fondo-camarero'], -PAD, -PAD); c.paint(); c.save(); c.translate(92, 470 if tipo != 'final' else 690); c.scale(1.12, 1.12); monigote(c, PZ['camarero'], 'camarero', ps); c.restore()
         c.set_source_surface(S['barra-camarero'], -PAD, -PAD+(0 if tipo != 'final' else 215)); c.paint(); c.restore()
-        if tipo == 'gancho': CAE[e_.get('cae', 'papeles')](c, t, k)
+        if tipo == 'gancho': antes_despues(c, e_, t, k) if e_.get('antes') else CAE[e_.get('cae', 'papeles')](c, t, k)
         if tipo == 'avisos':
             cs = e_['carteles']
             for i, q_ in enumerate(cs):
@@ -231,7 +239,9 @@ def escena(k):
             e = rebote(q*1.3); y = 505-1100*(1-e); carton(c, 540, y, 900, 620, [], 44, math.sin(k*.3)*.008, '#f6efd9', hilos=(1, 1)); c.save(); c.translate(540, y)
             texto(c, e_['titulo'].upper(), 0, -240, min(80, 1350/len(e_['titulo'])), ROJO)
             for i, l in enumerate(e_['pasos']): l = f'{i+1}. {l}'; texto(c, l, -400, -125+i*92, min(62, 1560/len(l)), izq=True)
-            dib.P(c, 4).line(-400, 155, 400, 155, '#b9ad98', 5); texto(c, 'tokentapas.com/videos', 0, 232, 74, ROJO); c.restore()
+            dib.P(c, 4).line(-400, 155, 400, 155, '#b9ad98', 5)
+            if e_.get('comenta'): caja(c, -330, 176, 660, 104, ROJO, 46); texto(c, 'Comenta '+e_['comenta'], 0, 230, 78, '#fffaf0')
+            else: texto(c, 'tokentapas.com/videos', 0, 232, 74, ROJO); c.restore()
     return np.frombuffer(s.get_data(), np.uint8).reshape(H, s.get_stride())[:, :W*4].reshape(H, W, 4)[..., :3].copy(), dict(tipo='camarero', fr=tipo)
 # los subtítulos van donde no tapan: debajo de la pantalla en los pasos, abajo en lo demás
 rot = src[src.index('def rotulos'):]; rot = rot.replace('linea(partes, 1545,', 'linea(partes, SUB_Y,').replace('(1420, 1660)', '(SUB_Y-125, SUB_Y+115)'); exec(compile(rot, 'rotulos', 'exec'), G)

@@ -49,6 +49,9 @@ async function probarRedes(nombres, contexto) {
   };
 }
 
+// Instagram puede llevar su propio final («Comenta GILDA»), pero solo si el envío por privado está encendido: no se promete lo que no se manda.
+export const archivoDe = (v, red, gilda) => (red === 'instagram' && !gilda ? v.archivo : v.archivos?.[red] ?? v.archivo);
+
 async function publicarVideo(v, activas, registro, contexto, opciones, ensayo) {
   if (!ensayo && v.aprobado !== true) throw new Error(`El vídeo «${v.id}» no está aprobado.`);
   const hechas = registro.publicados.filter((p) => p.video === v.id).map((p) => p.red);
@@ -62,7 +65,7 @@ async function publicarVideo(v, activas, registro, contexto, opciones, ensayo) {
     const sesion = await REDES[n].entrar(contexto);
     await REDES[n].probar(sesion);
     // Instagram, Threads, Pinterest y TikTok preparan el vídeo antes: si lo rechazan, no sale en ninguna.
-    return REDES[n].preparar ? REDES[n].preparar(sesion, { ...v, video }, opciones) : sesion;
+    return REDES[n].preparar ? REDES[n].preparar(sesion, { ...v, archivo: archivoDe(v, n, contexto.gilda), video }, opciones) : sesion;
   });
   if (previa.mal.length) throw new Error(`No se publica en ninguna red. ${previa.mal.join(' | ')}`);
 
@@ -87,7 +90,8 @@ export async function ejecutar({ raiz, claves = {}, pedir = fetch, opciones } = 
   if (!orden.accion || orden.accion === 'ninguna') return { estado: 'ok', resumen: 'Sin nada que hacer.' };
 
   const registro = await leerJson(ruta('agentes/registro/redes.json'), { agente: 'redes', publicados: [] });
-  const contexto = { claves, pedir };
+  const com = await leerJson(ruta('agentes/redes/comentarios.json'), {});
+  const contexto = { claves, pedir, gilda: com.activo === true && com.gilda === true };
   let resultado;
   try {
     const nombres = orden.red ? [orden.red] : await leerJson(ruta('agentes/redes/activas.json'), []);

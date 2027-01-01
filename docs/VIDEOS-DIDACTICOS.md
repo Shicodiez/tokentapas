@@ -33,7 +33,9 @@ Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las vis
 - La mayoría de sus vídeos se quedan en pocos miles: hacen muchos y unos pocos revientan. Con 11.000 seguidores se llega a 1 M.
 - Subproceso sube el mismo vídeo con tres portadas: 10.400, 1.561 y 1.249.
 
-**Por hacer antes de los guiones del 4 de enero:** final propio para Instagram con «Comenta GILDA y te paso el enlace», dicho y en el cartel. El envío por privado está encendido (`agentes/redes/comentarios.json`) pero solo va en Instagram: en las demás redes no se promete. Hace falta un segundo archivo de vídeo para Instagram.
+**Final de Instagram:** cada vídeo sale en dos archivos, `<id>.mp4` e `<id>-ig.mp4`. El de Instagram acaba con «Comenta GILDA y te paso el enlace», dicho y en el cartel (`final_instagram` en el guion cambia la frase). Las demás redes llevan el normal. Si el envío por privado está apagado en `agentes/redes/comentarios.json`, Instagram también lleva el normal. Los cuatro primeros solo tienen el normal.
+
+**Antes y después:** en la frase del gancho, `antes` y `despues` (hasta 3 líneas cortas cada uno) sacan dos carteles a los lados desde el primer segundo. Ejemplo: `reclamar-con-ia.json`.
 
 ## Cómo se hace uno
 1. Elegir tema en `control/radar-videos.json` (programas nacidos hace 45 días o menos y novedades de 10 días) o en las guías. El radar **no recomienda**: las estrellas se compran.
