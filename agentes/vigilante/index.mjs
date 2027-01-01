@@ -1,3 +1,4 @@
+import { avisosGoogle } from './lib/google.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -611,6 +612,11 @@ async function main() {
         'calidad',
       ));
     }
+  }
+
+  // Alarma de Google (1 ene 2027)
+  for (const g of avisosGoogle(await leerJson(path.join(RAIZ, 'control', 'indexacion.json'), null), hoy)) {
+    avisos.push(aviso(g.nivel, g.texto, 'analista', 'google', g.clave));
   }
 
   // Avisos nuevos del bloque 5: guía, temas, comprobados, hoja mensual, truco.

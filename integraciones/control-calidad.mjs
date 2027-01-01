@@ -208,6 +208,14 @@ export default function controlCalidad() {
         const raiz = fileURLToPath(dir);
         const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
         const r = revisar(raiz, { hoy });
+        // Freno de Google (1 ene 2027): nada de tandas. Si quien compila es una persona o Claude, falla; en Cloudflare y en los agentes
+        // solo avisa, para no dejar la web parada (allí vigila agentes/vigilante/lib/google.mjs).
+        const tope = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'control', 'tope-google.json'), 'utf8'));
+        const direcciones = (fs.readFileSync(path.join(raiz, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length;
+        if (direcciones > tope.direcciones + tope.margen) {
+          const t = `Google vería ${direcciones} direcciones y el tope es ${tope.direcciones} + ${tope.margen}. Nada de publicar en tanda: docs/ANTES-DE-PUBLICAR.md`;
+          (process.env.CF_PAGES || process.env.GITHUB_ACTIONS ? r.avisos : r.errores).push(t);
+        }
         fs.writeFileSync(path.join(raiz, 'calidad.json'), JSON.stringify({ fecha: hoy, ...r }, null, 1));
         for (const a of r.avisos.slice(0, 30)) logger.warn(a);
         if (r.avisos.length > 30) logger.warn(`… y ${r.avisos.length - 30} avisos más (dist/calidad.json)`);

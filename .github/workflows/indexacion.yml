@@ -1,10 +1,17 @@
 name: Indexación en Google
 
-# Qué páginas tiene Google guardadas. Solo lee. Los lunes, después del Analista, o a mano.
+# Solo lee. Cada mañana, las apariciones por día (alimentan la alarma del Vigilante: agentes/vigilante/lib/google.mjs).
+# Los lunes, o a mano, también pregunta página por página cuáles tiene guardadas.
 on:
   schedule:
+    - cron: "52 3 * * *"
     - cron: "40 10 * * 1"
   workflow_dispatch:
+    inputs:
+      solo:
+        description: "Solo las búsquedas por día (rápido)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +33,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Compilar (para tener el sitemap)
+        if: github.event.schedule != '52 3 * * *' && !inputs.solo
         timeout-minutes: 15
         run: npm ci --no-audit --no-fund && npm run build
       - name: Pedir permiso a Google (solo lectura, sin claves)
@@ -39,12 +47,12 @@ jobs:
       - name: Preguntar a Google
         env:
           SEARCH_CONSOLE_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
-        run: node agentes/analista/indexacion.mjs
+        run: node agentes/analista/indexacion.mjs ${{ (github.event.schedule == '52 3 * * *' || inputs.solo) && '--solo-busquedas' || '' }}
       - name: Guardar
         run: |
           git config user.name "Analista TokenTapas"
           git config user.email "analista@tokentapas.com"
           git add control/indexacion.json
           git diff --cached --quiet && exit 0
-          git commit -m "Indexación en Google: $(date -u +%F)"
+          git commit -m "[CF-Pages-Skip] Indexación en Google: $(date -u +%F)"
           git push || (git pull --rebase && git push)

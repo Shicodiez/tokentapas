@@ -211,6 +211,11 @@ export function evaluarCalidad(tipo, pieza, contexto = {}) {
   const hoy = contexto.hoy ?? null;
   const datos = pieza && typeof pieza === 'object' ? pieza : {};
 
+  // La web es para gente normal: un truco de programar se ve, pero no se le enseña a Google (1 ene 2027).
+  if (tipo === 'truco' && /^avanzad[oa]$/i.test(String(datos.dificultad ?? ''))) {
+    motivos.push('para programadores: no es para el público de la web');
+  }
+
   if (contexto.fuenteComprobada !== true) {
     motivos.push('la fuente no se ha comprobado');
   }
