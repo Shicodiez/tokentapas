@@ -1,477 +1,137 @@
 {
-  "fecha": "2027-01-01T13:36",
+  "fecha": "2027-01-01T14:00",
   "fecha_dia": "2027-01-01",
   "estado": "ok",
-  "resumen": "825 textos revisados y dados por buenos, 63 correcciones; quedan 0 sin sello.",
-  "segundos": 90,
+  "resumen": "0 textos revisados y dados por buenos, 0 correcciones; quedan 0 sin sello.",
+  "segundos": 25,
   "idiomas": {
     "en": {
       "nombre": "English",
       "en_uso": 5238,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "I check it somewhere reliable",
-          "ahora": "I look it up somewhere reliable",
-          "motivo": "«La busco» es buscar la respuesta; «check it» no lo recoge y suena a traducción literal"
-        },
-        {
-          "antes": "it checked",
-          "ahora": "it has checked it",
-          "motivo": "«lo ha comprobado» es que lo ha verificado; «it checked» no lo dice"
-        },
-        {
-          "antes": "The answer",
-          "ahora": "The result",
-          "motivo": "«El resultado» es el resultado, no la respuesta"
-        },
-        {
-          "antes": "That’s how you learn. With the result in your hand, you’re no better off.",
-          "ahora": "That’s how you learn. With the result in your hand, you’re none the wiser.",
-          "motivo": "«te quedas igual» no es «you’re no better off»; suena literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 9,
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
       "en_uso": 5238,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "“Me ajude com o trabalho de ciências”. Com isso, ela te dá fumaça. Escreva um pedido bom: para quem é, para quê, o que você já tem e como você quer.",
-          "ahora": "“Me ajude com o trabalho de ciências”. Com isso, ela não te ajuda em nada. Escreva um pedido bom: para quem é, para quê, o que você já tem e como você quer.",
-          "motivo": "«te dá fumaça» es literal; en Brasil no se dice así"
-        },
-        {
-          "antes": "“Peça melhor”. Leem-se dois em voz alta: a primeira versão e a boa.",
-          "ahora": "“Peça melhor”. Leem-se duas em voz alta: a primeira versão e a boa.",
-          "motivo": "«Leem-se dois» no concuerda; son dos versiones"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 2,
-      "ejemplos": [
-        {
-          "antes": "« La règle de la classe ». On vote à main levée et on l’affiche à côté de l’affiche.",
-          "ahora": "« La règle de la classe ». On vote à main levée et on l’affiche à côté du panneau.",
-          "motivo": "«l’affiche à côté de l’affiche» repite affiche; el original dice «cartel»"
-        },
-        {
-          "antes": "Ce qui est écrit peut être conservé. Les données des autres ne sont pas à toi.",
-          "ahora": "Ce qui est écrit peut être conservé. Les données des autres ne t’appartiennent pas.",
-          "motivo": "«ne sont pas à toi» suena literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 5,
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 9,
-      "ejemplos": [
-        {
-          "antes": "„Hilf mir bei der Bio-Hausaufgabe“. Damit kommst du nicht weit. Schreib eine gute Anfrage: für wen sie ist, wofür, was du schon hast und wie du es haben willst.",
-          "ahora": "„Hilf mir bei der Hausaufgabe in Naturwissenschaften“. Damit kommst du nicht weit. Schreib eine gute Anfrage: für wen sie ist, wofür, was du schon hast und wie du es haben willst.",
-          "motivo": "«Bio-Hausaufgabe» añade un dato que no está en el original"
-        },
-        {
-          "antes": "Ich such's woanders nach, auf einer verlässlichen Seite",
-          "ahora": "Ich suche woanders, auf einer verlässlichen Seite",
-          "motivo": "«such's» es coloquial y suena raro; además «nach» sobra"
-        },
-        {
-          "antes": "nichts: Sie irrt sich genauso",
-          "ahora": "nichts: sie irrt sich genauso",
-          "motivo": "«Sie» con mayúscula tras dos puntos no concuerda con el estilo; mejor minúscula"
-        },
-        {
-          "antes": "Schau nach dem Mindestalter der KI, die du nutzen willst, und nach den Regeln der Schule. Wenn sie im Unterricht nicht erlaubt ist, mach es selbst auf dem Bildschirm und lass sie entscheiden, was sie fragen.",
-          "ahora": "Schau auf das Mindestalter der KI, die du nutzen willst, und auf die Regeln der Schule. Wenn sie im Unterricht nicht erlaubt ist, mach es selbst auf dem Bildschirm und lass die Schüler entscheiden, was sie fragen.",
-          "motivo": "«nach dem Mindestalter» y «nach den Regeln» suenan raro; «lass sie» ambiguo"
-        },
-        {
-          "antes": "„Fang die Lüge“, in Paaren. Am Ende erzählt jedes Paar die dickste.",
-          "ahora": "„Fang die Lüge“, in Partnerarbeit. Am Ende erzählt jedes Paar die dickste Lüge.",
-          "motivo": "«in Paaren» es literal; «die dickste» sin sustantivo"
-        },
-        {
-          "antes": "„Bestell es besser“. Zwei werden laut vorgelesen: die erste Version und die gute.",
-          "ahora": "„Bestell es besser“. Zwei Versionen werden laut vorgelesen: die erste und die gute.",
-          "motivo": "«Bestell es besser» suena literal; «Zwei» sin sustantivo"
-        },
-        {
-          "antes": "Der Test, jede und jeder den eigenen. Wird gemeinsam korrigiert, und die Zweifel werden besprochen.",
-          "ahora": "Der Test, jede und jeder den eigenen. Er wird gemeinsam korrigiert, und die Zweifel werden besprochen.",
-          "motivo": "frase incompleta y sin sujeto claro"
-        },
-        {
-          "antes": "Sie zu fragen, ob sie sich sicher ist, bringt nichts: Sie kann Ja sagen und trotzdem falschliegen.",
-          "ahora": "Sie zu fragen, ob sie sich sicher ist, bringt nichts: Sie kann ja sagen und trotzdem falsch liegen.",
-          "motivo": "«falschliegen» se escribe junto; «Ja sagen» mejor en minúscula"
-        },
-        {
-          "antes": "Dass sie sich nicht einig werden, ist der Hinweis, dass man genauer hinschauen muss.",
-          "ahora": "Dass sie sich nicht einig sind, ist das Zeichen, dass man genauer hinschauen muss.",
-          "motivo": "«einig werden» no es lo adecuado; «der Hinweis» mejor «das Zeichen»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 5,
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Tre fogli per accompagnare il menù: una scheda da fare in coppia, un test di otto domande e il foglio di chi tiene la lezione, con le soluzioni e il piano per {n1} minuti. Si possono fotocopiare e condividere.",
-          "ahora": "Tre fogli per accompagnare il cartello: una scheda da fare in coppia, un test di otto domande e il foglio di chi tiene la lezione, con le soluzioni e il piano per {n1} minuti. Si possono fotocopiare e condividere.",
-          "motivo": "«menù» en vez de «cartel»"
-        },
-        {
-          "antes": "“Aiutami con il lavoro di scienze”. Così ti dà fumo. Scrivi una richiesta fatta bene: per chi è, a cosa serve, cosa hai già e come lo vuoi.",
-          "ahora": "“Aiutami con il lavoro di scienze”. Così non ne cavi nulla. Scrivi una richiesta fatta bene: per chi è, a cosa serve, cosa hai già e come lo vuoi.",
-          "motivo": "«ti dà fumo» no existe en italiano"
-        },
-        {
-          "antes": "Guarda l'età minima dell'IA che vuoi usare e le regole della scuola. Se in classe non si può usare, fallo tu sullo schermo e lascia che decidano loro cosa chiedere.",
-          "ahora": "Controlla l'età minima dell'IA che userai e le regole della scuola. Se in classe non si può usare, fallo tu sullo schermo e lascia che decidano loro cosa chiedere.",
-          "motivo": "«Guarda» es «mira» (imperativo), no «mira» en el sentido de consultar; «vuoi usare» cambia el original"
-        },
-        {
-          "antes": "Il cartello al muro e una domanda: chi l'ha usata questa settimana e per cosa?",
-          "ahora": "Il cartello sul muro e una domanda: chi l'ha usata questa settimana e per cosa?",
-          "motivo": "«al muro» suena a traducción literal; en italiano es «al muro» solo en sentido físico, mejor «sul muro»"
-        },
-        {
-          "antes": "E meglio ancora se racconti anche cosa hai cambiato.",
-          "ahora": "È meglio ancora se racconti anche cosa hai cambiato.",
-          "motivo": "«E meglio ancora» falta la tilde: «È meglio ancora»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Dia bilang apa yang kamu mau, berapa banyak, dan apa yang terjadi setelahnya.",
-          "ahora": "Dia bilang apa yang dia mau, berapa banyak, dan apa yang terjadi setelahnya.",
-          "motivo": "«Dice» es la IA, no «kamu»"
-        },
-        {
-          "antes": "Kamu macet di soal matematika. Apa yang kamu minta?",
-          "ahora": "Kamu bingung di soal matematika. Apa yang kamu minta?",
-          "motivo": "«macet» no se usa así para atascarse en un problema"
-        },
-        {
-          "antes": "Minta dijelaskan langkah yang bikin kamu tersesat",
-          "ahora": "Minta dijelaskan langkah yang membuat kamu bingung",
-          "motivo": "«tersesat» no equivale a perderse en un paso; suena literal"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 10,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 6,
-      "ejemplos": [
-        {
-          "antes": "Test, herkes kendininkini yapar. Hep birlikte düzeltilir ve soru işaretleri tartışılır.",
-          "ahora": "Test, herkes kendininkini yapar. Hep birlikte düzeltilir ve şüpheler tartışılır.",
-          "motivo": "«soru işaretleri» no es «dudas»; suena raro"
-        },
-        {
-          "antes": "Emin misin diye sormak işe yaramaz: evet deyip yanılmaya devam edebilir.",
-          "ahora": "Ona emin olup olmadığını sormak işe yaramaz: evet deyip yanılmaya devam edebilir.",
-          "motivo": "«Emin misin diye sormak» cambia el sujeto: el original es preguntarle a la IA"
-        },
-        {
-          "antes": "Menüye eşlik eden üç sayfa: ikili çalışma için bir künye, sekiz soruluk bir test ve dersi verenin sayfası; içinde cevaplar ve {n1} dakikalık plan var. Fotokopi çekilip paylaşılabilir.",
-          "ahora": "Afişe eşlik eden üç sayfa: ikili çalışma için bir form, sekiz soruluk bir test ve dersi verenin sayfası; içinde cevaplar ve {n1} dakikalık plan var. Fotokopi çekilip paylaşılabilir.",
-          "motivo": "«Menüye» no aparece en el original; «künye» no es «ficha»"
-        },
-        {
-          "antes": "Sınıf künyesi",
-          "ahora": "Sınıf formu",
-          "motivo": "«Künye» no es «ficha»"
-        },
-        {
-          "antes": "İkili çalışma künyesi",
-          "ahora": "İkili çalışma formu",
-          "motivo": "«Künye» no es «ficha»"
-        },
-        {
-          "antes": "“Fen ödevimde bana yardım et.” Bununla ancak duman çıkar. İyi bir istek yaz: kime, ne için, elinde ne var ve nasıl olsun.",
-          "ahora": "“Fen ödevimde bana yardım et.” Bununla pek bir şey elde edemezsin. İyi bir istek yaz: kime, ne için, elinde ne var ve nasıl olsun.",
-          "motivo": "«Bununla ancak duman çıkar» no es una expresión natural en turco"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "nl": {
       "nombre": "Nederlands",
       "en_uso": 5270,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 6,
-      "ejemplos": [
-        {
-          "antes": "Ik vraag of die het zeker weet",
-          "ahora": "Ik vraag of zij het zeker weet",
-          "motivo": "«die» suena raro para una persona; mejor «zij»"
-        },
-        {
-          "antes": "niets: zo gaat het ook de fout in",
-          "ahora": "niets: zo gaat het ook mis",
-          "motivo": "«zo gaat het ook de fout in» es incorrecto"
-        },
-        {
-          "antes": "De kaart aan de muur en één vraag: wie heeft hem deze week gebruikt en waarvoor?",
-          "ahora": "De poster aan de muur en één vraag: wie heeft hem deze week gebruikt en waarvoor?",
-          "motivo": "«cartel» es el póster, no «kaart» (la carta)"
-        },
-        {
-          "antes": "“Vraag het beter”. Er worden er twee hardop gelezen: de eerste versie en de goede.",
-          "ahora": "“Vraag het beter”. We lezen er twee hardop voor: de eerste versie en de goede.",
-          "motivo": "«Se leen dos»: falta el sujeto claro; «er worden er twee» es forzado"
-        },
-        {
-          "antes": "Ik maak het en vertel het daarna",
-          "ahora": "Ik maak het en vertel het ze daarna",
-          "motivo": "«se lo cuento» es «vertel het ze», no «vertel het»"
-        },
-        {
-          "antes": "Twee AI’s spreken elkaar tegen. Bij welke blijf je?",
-          "ahora": "Twee AI’s spreken elkaar tegen. Bij welke blijf je staan?",
-          "motivo": "«Bij welke blijf je» no es natural; falta el verbo «quedarse»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 10,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 12,
-      "ejemplos": [
-        {
-          "antes": "Trzy strony do towarzystwa karty: karta do pracy w parach, test z ośmiu pytań i strona dla osoby prowadzącej zajęcia, z rozwiązaniami i planem na {n1} minut. Można je kserować i udostępniać.",
-          "ahora": "Trzy strony do towarzyszenia plakatowi: karta do pracy w parach, test z ośmiu pytań i strona dla osoby prowadzącej zajęcia, z rozwiązaniami i planem na {n1} minut. Można je kserować i udostępniać.",
-          "motivo": "«do towarzystwa karty» suena raro; el original dice «para acompañar el cartel»"
-        },
-        {
-          "antes": "„Pomóż mi z pracą z przyrody”. Z tym dostajesz samą mgłę. Napisz dobre polecenie: dla kogo to jest, po co, co już masz i jak to ma wyglądać.",
-          "ahora": "„Pomóż mi z zadaniem z przyrody”. Z tym dostajesz samą papkę. Napisz dobre polecenie: dla kogo to jest, po co, co już masz i jak to ma wyglądać.",
-          "motivo": "«dostajesz samą mgłę» no es natural; «praca z przyrody» es calco"
-        },
-        {
-          "antes": "Hasła albo danych kolegi",
-          "ahora": "Hasło albo dane kolegi",
-          "motivo": "«danych» no concuerda con «Hasła»; el original es singular"
-        },
-        {
-          "antes": "Wątpliwości, których się wstydzisz",
-          "ahora": "Wątpliwość, której się wstydzisz",
-          "motivo": "falta concordancia con «Una duda» (singular)"
-        },
-        {
-          "antes": "Tekstu napisanego przez siebie",
-          "ahora": "Tekst napisany przez siebie",
-          "motivo": "falta concordancia con «Un texto» (singular)"
-        },
-        {
-          "antes": "Chcesz zrobić obrazek z zdjęciem kolegi.",
-          "ahora": "Chcesz zrobić obrazek ze zdjęciem kolegi.",
-          "motivo": "«z zdjęciem» debe ser «ze zdjęciem»"
-        },
-        {
-          "antes": "Robię i potem mu mówię",
-          "ahora": "Robię to i potem mu o tym mówię",
-          "motivo": "«se lo cuento» es «le cuento eso», no «mu mówię»"
-        },
-        {
-          "antes": "Dwie AI się sprzeczają. Z którą się zgadzasz?",
-          "ahora": "Dwie AI się sprzeczają. Którą wybierasz?",
-          "motivo": "«quedarse con» es «wybrać», no «zgadzać się»"
-        },
-        {
-          "antes": "„Złap kłamstwo”, w parach. Na koniec każda para opowiada to najgrubsze.",
-          "ahora": "„Złap kłamstwo”, w parach. Na koniec każda para opowiada największe.",
-          "motivo": "«la más gorda» es «największe kłamstwo», no «to najgrubsze»"
-        },
-        {
-          "antes": "Pytanie, czy jest pewna, nic nie daje: może powiedzieć, że tak, i dalej się mylić.",
-          "ahora": "Zapytać ją, czy jest pewna, nic nie daje: może powiedzieć, że tak, i dalej się mylić.",
-          "motivo": "«Preguntarle» es «zapytać ją», no «pytanie»"
-        },
-        {
-          "antes": "Tak się uczysz. Z wynikiem w ręku zostajesz z niczym.",
-          "ahora": "Tak się uczysz. Z wynikiem w ręku i tak nic się nie zmienia.",
-          "motivo": "«te quedas igual» es «zostajesz z niczym»? no: es «nic się nie zmienia»"
-        },
-        {
-          "antes": "Żart z czyjąś twarzą może zrobić wiele krzywdy.",
-          "ahora": "Żart z czyjąś twarzą może bardzo skrzywdzić.",
-          "motivo": "«zrobić krzywdę» es «skrzywdzić», no «zrobić wiele krzywdy»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 5,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 9,
-      "ejemplos": [
-        {
-          "antes": "Cu cel care îmi place mai mult",
-          "ahora": "Cu cea care îmi place mai mult",
-          "motivo": "concordancia: «la» es femenino, «AI» también"
-        },
-        {
-          "antes": "Cu cel care scrie mai bine",
-          "ahora": "Cu cea care scrie mai bine",
-          "motivo": "concordancia femenina"
-        },
-        {
-          "antes": "Cu niciunul până nu verific într-o sursă de încredere",
-          "ahora": "Cu niciuna până nu verific într-o sursă de încredere",
-          "motivo": "concordancia femenina"
-        },
-        {
-          "antes": "„Prinde minciuna”, în perechi. La final, fiecare pereche spune cea mai mare.",
-          "ahora": "„Prinde minciuna”, în perechi. La final, fiecare pereche spune cea mai mare minciună.",
-          "motivo": "«cea mai mare» sin sustantivo; falta «minciuna»"
-        },
-        {
-          "antes": "Spune ce vrei, cât și ce urmează după.",
-          "ahora": "Spune ce vrei, cât de mult și ce urmează după.",
-          "motivo": "«cât» sin sustantivo; falta «cât de mult»"
-        },
-        {
-          "antes": "Trei foi care însoțesc meniul: o fișă de făcut în perechi, un test cu opt întrebări și foaia celui care ține lecția, cu răspunsurile și planul pentru {n1} de minute. Se pot fotocopia și împărtăși.",
-          "ahora": "Trei foi care însoțesc afișul: o fișă de făcut în perechi, un test cu opt întrebări și foaia celui care ține lecția, cu răspunsurile și planul pentru {n1} de minute. Se pot fotocopia și distribui.",
-          "motivo": "«meniul» en vez de «cartel»; «împărtăși» no es natural aquí"
-        },
-        {
-          "antes": "Când îl folosesc, o spun așa…",
-          "ahora": "Când o folosesc, o spun așa…",
-          "motivo": "«îl folosesc» no; AI es femenino"
-        },
-        {
-          "antes": "Îl folosești bine?",
-          "ahora": "O folosești bine?",
-          "motivo": "«Îl folosești» no; AI es femenino"
-        },
-        {
-          "antes": "Îl întreb dacă e sigur",
-          "ahora": "O întreb dacă e sigură",
-          "motivo": "«Îl» no concuerda con «dacă e sigur»; el original dice «si está segura»"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 5,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
       "en_uso": 5275,
-      "por_revisar": 75,
-      "sellados": 75,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Tre blad som hör till menyn: en profil att göra i par, ett test med åtta frågor och bladet för den som håller lektionen, med facit och planen för {n1} minuter. De går att kopiera och dela.",
-          "ahora": "Tre blad som hör till affischen: ett blad att göra i par, ett test med åtta frågor och bladet för den som håller lektionen, med facit och planen för {n1} minuter. De går att kopiera och dela.",
-          "motivo": "«menyn» en vez de «cartel»; «profil» en vez de «ficha»"
-        },
-        {
-          "antes": "Åtta frågor, bara ett bra svar",
-          "ahora": "Åtta frågor, ett enda rätt svar",
-          "motivo": "«una sola respuesta buena» es «ett enda rätt svar»"
-        },
-        {
-          "antes": "Jag kollar det på en annan pålitlig sida",
-          "ahora": "Jag kollar upp den på en annan pålitlig sida",
-          "motivo": "«La busco» es femenino (la IA); «det» no concuerda"
-        },
-        {
-          "antes": "Jag frågar om den är säker",
-          "ahora": "Jag frågar henne om hon är säker",
-          "motivo": "«Le pregunto si está segura»: falta el sujeto y «segura» es femenino"
-        },
-        {
-          "antes": "”Fånga lögnen”, i par. Till slut berättar varje par den värsta.",
-          "ahora": "”Fånga lögnen”, i par. Till slut berättar varje par den värsta lögnen.",
-          "motivo": "«la más gorda» es «den värsta»; se pierde el matiz de mentira gorda"
-        }
-      ],
+      "por_revisar": 0,
+      "sellados": 0,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 99,
-    "entrada": 92370,
-    "salida": 8627
+    "llamadas": 0,
+    "entrada": 0,
+    "salida": 0
   },
-  "gasto_dolares": 0.019,
-  "avisos": [
-    "Türkçe: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1218 (line 1 column 1219)",
-    "Nederlands: DeepSeek no devolvió un JSON válido: Unexpected non-whitespace character after JSON at position 1304 (line 1 column 1305)"
-  ]
+  "gasto_dolares": 0,
+  "avisos": []
 }
