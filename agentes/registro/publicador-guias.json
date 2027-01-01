@@ -1,21 +1,10 @@
 {
   "agente": "publicador-guias",
   "version": 1,
-  "fecha": "2026-12-31T05:20:39.928Z",
-  "fecha_dia": "2026-12-31",
+  "fecha": "2027-01-01T05:18:04.116Z",
+  "fecha_dia": "2027-01-01",
   "revisadas": 18,
-  "publicadas": [
-    {
-      "tarea": "crear-imagenes",
-      "archivo": "data/guias/crear-imagenes.json",
-      "anterior": "{\n  \"tarea\": \"crear-imagenes\",\n  \"titulo\": \"¿Qué IA uso para crear imágenes?\",\n  \"fecha\": \"2026-12-09\",\n  \"actualizado\": \"2026-12-17\",\n  \"generado\": \"2026-12-30\",\n  \"firma\": \"ecdc7927395e6259\",\n  \"fuente_ranking\": \"lmarena\",\n  \"aviso\": null,\n  \"resumen\": \"Para crear imágenes, lo que mejor funciona ahora es ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Gemini con Gemini Nano Banana 3, en el puesto 8 y Grok con Grok Imagine Image 2.0, en el puesto 10. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.\",\n  \"ranking\": [\n    {\n      \"slug\": \"chatgpt\",\n      \"nombre\": \"ChatGPT\",\n      \"modelo\": \"GPT-Image-2.5 Sunburst\",\n      \"posicion\": 1,\n      \"nota\": 1428.46,\n      \"categoria\": \"text_to_image:overall\"\n    },\n    {\n      \"slug\": \"gemini\",\n      \"nombre\": \"Gemini\",\n      \"modelo\": \"Gemini Nano Banana 3\",\n      \"posicion\": 8,\n      \"nota\": 1340.87,\n      \"categoria\": \"text_to_image:overall\"\n    },\n    {\n      \"slug\": \"grok\",\n      \"nombre\": \"Grok\",\n      \"modelo\": \"Grok Imagine Image 2.0\",\n      \"posicion\": 10,\n      \"nota\": 1317.76,\n      \"categoria\": \"text_to_image:overall\"\n    },\n    {\n      \"slug\": \"qwen\",\n      \"nombre\": \"Qwen\",\n      \"modelo\": \"Qwen-Image-3.0-Pro\",\n      \"posicion\": 18,\n      \"nota\": 1253.45,\n      \"categoria\": \"text_to_image:overall\"\n    }\n  ],\n  \"que_sabe_hacer\": {\n    \"chatgpt\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"gemini\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\"\n    ],\n    \"qwen\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ]\n  },\n  \"fuentes\": [\n    {\n      \"nombre\": \"LMArena\",\n      \"url\": \"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-29\",\n      \"atribucion\": \"LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0\"\n    }\n  ]\n}\n"
-    },
-    {
-      "tarea": "retocar-fotos",
-      "archivo": "data/guias/retocar-fotos.json",
-      "anterior": "{\n  \"tarea\": \"retocar-fotos\",\n  \"titulo\": \"¿Qué IA uso para retocar fotos?\",\n  \"fecha\": \"2026-12-09\",\n  \"actualizado\": \"2026-12-17\",\n  \"generado\": \"2026-12-30\",\n  \"firma\": \"e526c55360f0f32b\",\n  \"fuente_ranking\": \"lmarena\",\n  \"aviso\": null,\n  \"resumen\": \"Para retocar fotos, hoy manda ChatGPT con GPT-Image-2.5 Sunburst, en el puesto 1. Le siguen Gemini con Gemini Nano Banana 3, en el puesto 5 y Grok con Grok Imagine Image 2.0, en el puesto 9. Los números vienen de los votos públicos de LMArena. No son una prueba nuestra.\",\n  \"ranking\": [\n    {\n      \"slug\": \"chatgpt\",\n      \"nombre\": \"ChatGPT\",\n      \"modelo\": \"GPT-Image-2.5 Sunburst\",\n      \"posicion\": 1,\n      \"nota\": 1518.41,\n      \"categoria\": \"image_edit:overall\"\n    },\n    {\n      \"slug\": \"gemini\",\n      \"nombre\": \"Gemini\",\n      \"modelo\": \"Gemini Nano Banana 3\",\n      \"posicion\": 5,\n      \"nota\": 1470.55,\n      \"categoria\": \"image_edit:overall\"\n    },\n    {\n      \"slug\": \"grok\",\n      \"nombre\": \"Grok\",\n      \"modelo\": \"Grok Imagine Image 2.0\",\n      \"posicion\": 9,\n      \"nota\": 1438.43,\n      \"categoria\": \"image_edit:overall\"\n    },\n    {\n      \"slug\": \"qwen\",\n      \"nombre\": \"Qwen\",\n      \"modelo\": \"Qwen-Image-2.1\",\n      \"posicion\": 25,\n      \"nota\": 1363.39,\n      \"categoria\": \"image_edit:overall\"\n    }\n  ],\n  \"que_sabe_hacer\": {\n    \"chatgpt\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ],\n    \"gemini\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende audio\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\"\n    ],\n    \"qwen\": [\n      \"Entiende imágenes\",\n      \"Lee archivos y PDFs\",\n      \"Entiende vídeo\",\n      \"Razona paso a paso\",\n      \"Usa herramientas\"\n    ]\n  },\n  \"fuentes\": [\n    {\n      \"nombre\": \"LMArena\",\n      \"url\": \"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset\",\n      \"licencia\": \"CC BY 4.0\",\n      \"fecha_datos\": \"2026-12-29\",\n      \"atribucion\": \"LMArena (lmarena-ai/leaderboard-dataset), CC BY 4.0\"\n    }\n  ]\n}\n"
-    }
-  ],
+  "publicadas": [],
   "omitidas": [
     {
       "archivo": "buscar-en-internet.json",
@@ -23,6 +12,10 @@
     },
     {
       "archivo": "ciencia-e-historia.json",
+      "motivo": "ya estaba publicada igual"
+    },
+    {
+      "archivo": "crear-imagenes.json",
       "motivo": "ya estaba publicada igual"
     },
     {
@@ -70,6 +63,10 @@
       "motivo": "ya estaba publicada igual"
     },
     {
+      "archivo": "retocar-fotos.json",
+      "motivo": "ya estaba publicada igual"
+    },
+    {
       "archivo": "temas-de-salud.json",
       "motivo": "ya estaba publicada igual"
     },
@@ -83,10 +80,10 @@
     }
   ],
   "build": {
-    "ok": true,
+    "ok": null,
     "error": null
   },
-  "resumen": "Ha publicado 2 guías.",
+  "resumen": "No había guías nuevas aprobadas que publicar.",
   "estado": "ok",
-  "duracion_seg": 235
+  "duracion_seg": 0
 }
