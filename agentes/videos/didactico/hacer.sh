@@ -5,7 +5,8 @@ set -uo pipefail
 RAMA="$1"; TOPE="${2:-4}"; A=agentes/videos; D=$A/didactico; REPO="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}"; malos=0
 subir() { git add agentes/registro/videos.json agentes/redes/videos.json; git commit -qm "[CF-Pages-Skip] $1" || return 0
   for i in 1 2 3 4; do git push -q origin "HEAD:$RAMA" && return 0; git pull -q --rebase origin "$RAMA" || { git rebase --abort; return 1; }; sleep $((i*3)); done; return 1; }
-while read -r G; do
+# la lista va por el canal 3: ffmpeg lee de la entrada normal y se comía las primeras letras del siguiente
+while read -r G <&3; do
   [ -n "$G" ] || continue
   T=$(mktemp -d /tmp/didactico-XXXX); echo "== $G"
   node $D/preparar.mjs guion "$G" "$T/guion.json" || { malos=1; continue; }
@@ -21,5 +22,5 @@ while read -r G; do
     git checkout -q --orphan limpia; git add -A; git commit -qm "[CF-Pages-Skip] Últimos vídeos"; git push -qf "$REPO" HEAD:videos ) || { malos=1; continue; }
   node $A/index.mjs guardar "$T" "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/videos/$ID.mp4" || { malos=1; continue; }
   subir "Vídeo didáctico: $ID" || malos=1
-done < <(node $D/preparar.mjs pendientes | head -n "$TOPE")
+done 3< <(node $D/preparar.mjs pendientes | head -n "$TOPE")
 exit $malos
