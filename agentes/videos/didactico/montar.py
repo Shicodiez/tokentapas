@@ -16,7 +16,7 @@ def cuando(fr, palabra, mas=0.):
 src = open(VID+'/render.py', encoding='utf-8').read().split("ESC = json.load(open(sys.argv[1]")[0]
 G = dict(__name__='render', __file__=VID+'/render.py'); exec(compile(src, 'render.py', 'exec'), G)
 G['ESC'] = dict(semilla=g['semilla'], decorado=dict(espejo=['NO SE ADMITEN', 'QUEJAS'], puerta=['WC', 'OCUPADO'], tapas='(de ayer)'), pizarra=['TRUCO DE HOY', 'UN PDF QUE', 'SE ESCUCHA'],
-    voz=[dict(quien='camarero', ini=f['ini'], fin=f['fin'], trozos=f['trozos']) for f in FS], gestos=[dict(quien='camarero', ini=DUR-.4, fin=DUR, abre=.9, modo='arriba')], rotulo=dict(lineas=['¿80 PÁGINAS?', 'NI LOCO'], fin=F['gancho']['fin']), props=dict(cartel=1e9))
+    voz=[dict(quien='camarero', ini=f['ini'], fin=f['fin'], trozos=f['trozos']) for f in FS], gestos=[dict(quien='camarero', ini=DUR-.4, fin=DUR, abre=.9, modo='arriba')], rotulo=dict(lineas=['¿SABÍAS QUE', 'TU PDF HABLA?'], fin=F['gancho']['fin']), props=dict(cartel=1e9))
 cairo, W, H, FPS, PASO, dib, anim, iconos, mano, carton, celo, monigote, bicho, rebote, suave = (G[k] for k in 'cairo W H FPS PASO dib anim iconos mano carton celo monigote bicho rebote suave'.split())
 PERS = {p['id']: p for p in json.load(open(VID+'/piezas/personajes.json', encoding='utf-8'))}
 PZ = {q: anim.piezas(PERS[q], 1000+i*31) for i, q in enumerate(('camarero', 'cliente-01', 'clienta-01'))}; [G['ensuciar'](PZ[q], q) for q in PZ]
