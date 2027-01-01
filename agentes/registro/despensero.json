@@ -1,13 +1,13 @@
 {
   "agente": "despensero",
   "version": 1,
-  "fecha": "2026-12-31T06:40:46.214Z",
-  "fecha_dia": "2026-12-31",
+  "fecha": "2027-01-01T06:40:45.688Z",
+  "fecha_dia": "2027-01-01",
   "modo": "programado",
   "descubrimiento": {
-    "candidatos": 4,
+    "candidatos": 3,
     "propuestas": 0,
-    "descartes": 20,
+    "descartes": 21,
     "fuentes": [
       "https://openai.com/news/rss.xml",
       "https://blog.google/products/gemini/rss/",
@@ -46,6 +46,11 @@
     {
       "nombre": "Strict",
       "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+      "motivo": "el título no habla de IA"
+    },
+    {
+      "nombre": "Raxis",
+      "url": "https://github.com/pgmesa/raxis",
       "motivo": "el título no habla de IA"
     },
     {
@@ -139,11 +144,6 @@
       "motivo": "es una noticia del blog de una compañía, no una herramienta"
     },
     {
-      "nombre": "OpenAI and Target team",
-      "url": "https://openai.com/index/target-partnership",
-      "motivo": "es una noticia del blog de una compañía, no una herramienta"
-    },
-    {
       "nombre": "Uncraq",
       "url": "https://omalled.com/projects/apps/uncraq/",
       "motivo": "sin Wikidata: revisión a mano de Claude"
@@ -164,5 +164,5 @@
   },
   "resumen": "Ha dejado 7 propuestas para Claude. 1 aviso.",
   "estado": "ok",
-  "duracion_seg": 2
+  "duracion_seg": 4
 }
