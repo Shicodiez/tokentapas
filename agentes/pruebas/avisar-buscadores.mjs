@@ -1,13 +1,13 @@
-import assert from 'node:assert/strict'; import { mkdtemp, mkdir, readFile, readdir } from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
+import assert from 'node:assert/strict'; import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { CLAVE, avisar, cambiadas, delMapa } from '../analista/avisar-buscadores.mjs';
 const ok = (t) => console.log(`OK   ${t}`);
 const xml = (f) => `<urlset><url><loc>https://tokentapas.com/a/</loc><lastmod>${f}</lastmod></url><url><loc>https://tokentapas.com/b/</loc></url><url><loc>https://otra.com/</loc></url></urlset>`;
 assert.deepEqual(delMapa(xml('2027-01-01')), { 'https://tokentapas.com/a/': '2027-01-01', 'https://tokentapas.com/b/': '' }); ok('lee el sitemap y deja fuera lo que no es nuestro');
 assert.equal((await readFile(`public/${CLAVE}.txt`, 'utf8')).trim(), CLAVE); ok('la clave publicada es la del programa');
-const raiz = await mkdtemp(path.join(os.tmpdir(), 'inx-')); await mkdir(path.join(raiz, 'control')); let f = '2027-01-01'; let envios = []; let estado = 202;
-const pedir = async (u, o) => u.endsWith('sitemap.xml') ? new Response(xml(f)) : u.endsWith('.txt') ? new Response(CLAVE) : (envios.push(JSON.parse(o.body)), new Response('', { status: estado }));
+const raiz = await mkdtemp(path.join(os.tmpdir(), 'inx-')); await mkdir(path.join(raiz, 'control')); await mkdir(path.join(raiz, 'dist')); const pon = (x) => writeFile(path.join(raiz, 'dist/sitemap.xml'), xml(x)); await pon('2027-01-01'); let envios = []; let estado = 202;
+const pedir = async (u, o) => (envios.push(JSON.parse(o.body)), new Response('', { status: estado }));
 assert.equal((await avisar({ raiz, pedir })).avisadas, 2); assert.equal((await avisar({ raiz, pedir })).avisadas, 0); assert.equal(envios.length, 1); ok('avisa una vez y no repite');
-f = '2027-01-02'; await avisar({ raiz, pedir }); assert.deepEqual(envios[1].urlList, ['https://tokentapas.com/a/']); ok('si cambia una, avisa solo de esa');
-f = '2027-01-03'; estado = 403; await assert.rejects(avisar({ raiz, pedir }), /403/); estado = 200; assert.equal((await avisar({ raiz, pedir })).avisadas, 1); ok('si lo rechazan, lo dice y lo vuelve a intentar');
+await pon('2027-01-02'); await avisar({ raiz, pedir }); assert.deepEqual(envios[1].urlList, ['https://tokentapas.com/a/']); ok('si cambia una, avisa solo de esa');
+await pon('2027-01-03'); estado = 403; await assert.rejects(avisar({ raiz, pedir }), /403/); estado = 200; assert.equal((await avisar({ raiz, pedir })).avisadas, 1); ok('si lo rechazan, lo dice y lo vuelve a intentar');
 assert.equal(cambiadas(Object.fromEntries(Array.from({ length: 900 }, (_, i) => [`u${i}`, ''])), {}).length, 300); ok('nunca más de 300 de golpe');
 console.log('Todo bien');

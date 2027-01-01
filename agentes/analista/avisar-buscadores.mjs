@@ -2,6 +2,7 @@
 // Google no usa IndexNow: a Google no le llega nada de aquí. Solo se avisa de lo que está en el sitemap y ha cambiado de fecha desde el último aviso.
 // La clave es pública por diseño: está en la raíz de la web para demostrar que el aviso es nuestro.
 // Uso: node agentes/analista/avisar-buscadores.mjs [--prueba]
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escribirJson, leerJson } from '../comun/util.mjs';
@@ -13,10 +14,8 @@ export const delMapa = (xml) => Object.fromEntries([...xml.matchAll(/<url>([\s\S
 export const cambiadas = (mapa, avisadas) => Object.keys(mapa).filter((u) => !(u in avisadas) || avisadas[u] !== mapa[u]).slice(0, TOPE);
 
 export async function avisar({ raiz, prueba = false, pedir = fetch }) {
-  const r = await pedir(`${WEB}/sitemap.xml`, { headers: { 'user-agent': 'TokenTapas (aviso a buscadores)' } });
-  if (!r.ok) throw new Error(`El sitemap contesta ${r.status}`);
-  const mapa = delMapa(await r.text()); if (!Object.keys(mapa).length) throw new Error('El sitemap no trae direcciones');
-  const k = await pedir(`${WEB}/${CLAVE}.txt`); if (!k.ok || (await k.text()).trim() !== CLAVE) throw new Error('La clave no está publicada en la web');
+  // De la web compilada, no de la publicada: Cloudflare no deja pasar a los ordenadores de GitHub (403), y esa protección no se toca.
+  const mapa = delMapa(await readFile(path.join(raiz, 'dist/sitemap.xml'), 'utf8')); if (!Object.keys(mapa).length) throw new Error('El sitemap no trae direcciones');
   const antes = await leerJson(path.join(raiz, RUTA), {}); const avisadas = antes.avisadas ?? {}; const lista = cambiadas(mapa, avisadas);
   if (!lista.length || prueba) return { avisadas: 0, pendientes: lista.length };
   const s = await pedir('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: 'tokentapas.com', key: CLAVE, urlList: lista }) });
