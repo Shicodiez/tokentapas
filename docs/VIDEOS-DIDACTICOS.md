@@ -13,6 +13,28 @@ Desde el 1 de enero de 2027 los vídeos enseñan a hacer algo. Arriba, una panta
   Si un tema no da ninguna de las tres, no se hace.
 - Todos esperan su Vale en La cocina.
 
+## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
+Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las visitas pueden llevar publicidad pagada: desde fuera no se sabe.
+
+| Vídeo | Visitas | Qué promete |
+|---|---|---|
+| Lynx: tu videojuego con Claude | 1,9 M | antes y después en pantalla, 8 pasos |
+| Lynx: tu wifi más rápido | 1,3 M | ahorro en algo que todos tienen en casa |
+| Tomás: Claude dentro de un altavoz Alexa viejo | 1 M | aprovechar un trasto de casa |
+| Bhawna: buscar trabajo con una hoja hecha sola | 1,6 M | ahorro de tiempo (fijado, 22 semanas) |
+| Subproceso: 4 diferencias de Opus 5.6, el mismo día que salió | 180.000 | novedad |
+| Lynx: su propio producto | 5.079 | nada para quien mira |
+
+- **Un objeto de todos los días** (wifi, altavoz, factura) gana a «5 herramientas» y a los nombres técnicos.
+- **El resultado o el problema se VE en el primer segundo**, no solo se dice.
+- **Portada con la promesa en 3 o 4 palabras.** «¿Sabías que…?» se dice con la voz; en grande va lo concreto, para que no salgan todas iguales.
+- **«Comenta X y te lo mando»**: dicho y escrito en pantalla. Todos los grandes lo llevan (de 3.500 a 37.000 comentarios).
+- Dicen el pero (si es de pago, si depende de tu casa). Nosotros también.
+- La mayoría de sus vídeos se quedan en pocos miles: hacen muchos y unos pocos revientan. Con 11.000 seguidores se llega a 1 M.
+- Subproceso sube el mismo vídeo con tres portadas: 10.400, 1.561 y 1.249.
+
+**Por hacer antes de los guiones del 4 de enero:** final propio para Instagram con «Comenta GILDA y te paso el enlace», dicho y en el cartel. El envío por privado está encendido (`agentes/redes/comentarios.json`) pero solo va en Instagram: en las demás redes no se promete. Hace falta un segundo archivo de vídeo para Instagram.
+
 ## Cómo se hace uno
 1. Elegir tema en `control/radar-videos.json` (programas nacidos hace 45 días o menos y novedades de 10 días) o en las guías. El radar **no recomienda**: las estrellas se compran.
 2. **Comprobar en la fuente oficial** los pasos, el nombre de cada botón en español, si va en la cuenta gratis y qué puede salir mal. De un programa de GitHub: quién está detrás, licencia, qué permisos pide. Nada que maneje el ordenador o pida claves sin decirlo en el vídeo.
