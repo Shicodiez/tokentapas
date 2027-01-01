@@ -1,0 +1,49 @@
+// Vídeos didácticos (Sergio, 1 ene 2027). Uso:
+//   node preparar.mjs pendientes              -> los guiones de guiones/ que aún no son vídeo, uno por línea
+//   node preparar.mjs guion <archivo> <salida> -> comprueba el guion y le pone los textos de las redes
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { escribirJson, existe, hoyMadrid, leerJson } from '../../comun/util.mjs';
+import { paisMencionado } from '../../comun/paises.mjs';
+import { motivosPeligrosos } from '../../comun/piezas-peligrosas.mjs';
+import { textosRedes } from '../lib/reglas.mjs';
+const CARPETA = 'agentes/videos/didactico/guiones';
+const PIEZAS = ['etiquetas', 'boton', 'campo', 'iconos', 'lista', 'terminal', 'barra', 'opcion', 'audio', 'charla', 'fregar', 'retrato', 'movil', 'compara', 'texto'];
+
+export async function pendientes(raiz) {
+  const hechos = new Set((await leerJson(path.join(raiz, 'agentes/registro/videos.json'), { hechos: [] })).hechos.map((h) => h.id));
+  const g = await Promise.all((await readdir(path.join(raiz, CARPETA))).filter((f) => f.endsWith('.json')).map(async (f) => ({ f, g: await leerJson(path.join(raiz, CARPETA, f)) })));
+  return g.filter((x) => !hechos.has(x.g.id)).sort((a, b) => (a.g.orden ?? 50) - (b.g.orden ?? 50)).map((x) => `${CARPETA}/${x.f}`);
+}
+export function fallosDidactico(g, hoy = hoyMadrid()) {
+  const f = []; const dicho = (g.frases ?? []).map((x) => x.texto); const escrito = [g.titulo, g.entradilla, g.alt, ...(g.rotulo ?? []), ...(g.pizarra ?? [])].map(String);
+  if (!/^didactico-[a-z0-9-]+$/.test(g.id ?? '')) f.push('id: tiene que empezar por «didactico-»');
+  if (!['fácil', 'medio', 'avanzado'].includes(g.nivel)) f.push('nivel: fácil, medio o avanzado');
+  if (!/^¿Sabías que /.test(dicho[0] ?? '') && !g.sin_sabias) f.push('la primera frase empieza por «¿Sabías que…?» (o «sin_sabias»: true si el vídeo va de algo que falla)');
+  if (g.frases?.[0]?.escena !== 'gancho' || g.frases?.at(-1)?.escena !== 'final') f.push('empieza con «gancho» y acaba con «final»');
+  if (!g.frases?.some((x) => x.escena === 'avisos')) f.push('falta el aviso de lo que puede salir mal');
+  if (!g.fuentes?.length || !g.fuentes.every((u) => /^https:\/\//.test(u))) f.push('fuentes: los enlaces oficiales donde se han comprobado los pasos');
+  const dias = (Date.parse(hoy) - Date.parse(g.comprobado ?? '')) / 864e5; if (!(dias >= 0 && dias <= 30)) f.push('comprobado: hace más de 30 días, hay que volver a mirarlo');
+  if (!/^\/.*\/$/.test(g.pagina ?? '')) f.push('pagina: la dirección de nuestra web, con barras');
+  for (const x of g.frases ?? []) for (const p of x.piezas ?? []) if (!PIEZAS.includes(p.tipo)) f.push(`${x.id}: no hay ninguna pieza «${p.tipo}»`);
+  for (const t of dicho) if (/[\d@#/\\()[\]{}<>]|https?:|\p{Extended_Pictographic}/u.test(t)) f.push(`«${t.slice(0, 40)}»: números y signos, con letras`);
+  for (const t of [...dicho, ...escrito]) { const l = paisMencionado(t); if (l) f.push(`nombra un lugar (${l})`); if (/[€$]|\b\d+ ?(euros?|d[oó]lares)\b/i.test(t)) f.push('habla de precios'); }
+  const n = dicho.join(' ').split(/\s+/).length; if (n < 50 || n > 135) f.push(`tiene ${n} palabras y van de 50 a 135`);
+  if (g.titulo?.length < 15 || g.titulo?.length > 90) f.push('titulo: de 15 a 90 letras');
+  if (g.entradilla?.length < 40 || g.entradilla?.length > 220) f.push('entradilla: de 40 a 220 letras'); if (g.alt?.length < 80 || g.alt?.length > 480) f.push('alt: de 80 a 480 letras');
+  for (const m of motivosPeligrosos([...dicho, ...escrito])) f.push(`consejo peligroso: ${m}`);
+  return [...new Set(f)];
+}
+export async function preparar(raiz, archivo, salida) {
+  const g = await leerJson(path.join(raiz, archivo)); const f = fallosDidactico(g); if (f.length) throw new Error(`${archivo}: ${f.join('; ')}`);
+  if (await existe(path.join(raiz, 'dist')) && !(await existe(path.join(raiz, 'dist', g.pagina, 'index.html')))) throw new Error(`${archivo}: la página ${g.pagina} no existe`);
+  const textos = textosRedes(g, { titulo: g.truco, pagina: g.pagina, nombra: g.nombra ?? [] }, 'didactico');
+  // En Instagram y TikTok el enlace no se pulsa: va la dirección corta, que enseña /videos/ con el último arriba. En las demás, la página del vídeo.
+  for (const [red, m] of [['instagram', 'ig'], ['tiktok', 'tt']]) textos[red] = textos[red].replace(/Entero, paso a paso: \S+/, `Paso a paso y para copiar: tokentapas.com/${m}`);
+  await escribirJson(salida, { ...g, fecha: hoyMadrid(), tipo: 'didactico', ia: null, cliente: 'camarero', invita: 'didactico', nota: { modelo: 'Claude' }, textos });
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [que, a, b] = process.argv.slice(2);
+  if (que === 'pendientes') console.log((await pendientes(process.cwd())).join('\n')); else if (que === 'guion') await preparar(process.cwd(), a, b); else throw new Error('Uso: pendientes | guion');
+}

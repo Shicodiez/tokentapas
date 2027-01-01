@@ -80,7 +80,7 @@ const otros = otrosTrucos(t);
       <section class="racion ancha" aria-labelledby="t-fuentes">
         <span class="rotulo">De dónde sale</span>
         <h2 id="t-fuentes">Fuente oficial</h2>
-        <p>Los pasos salen de la guía oficial{ia ? ` de ${ia.nombre}` : ''}. Las apps cambian a menudo: si un botón no se llama igual, mira la guía.</p>
+        <p>Los pasos salen de la guía oficial{ia && !/^https:\/\/github\.com\/NVlabs\//.test(t.enlace ?? '') ? ` de ${ia.nombre}` : ''}. Las apps cambian a menudo: si un botón no se llama igual, mira la guía.</p>
         <ul>{t.fuentes.map((f: string) => <li><a href={f} rel="noopener nofollow"><span translate="no">{new URL(f).hostname}</span></a></li>)}</ul>
       </section>
       <Relacionado {...deTruco(t)} />

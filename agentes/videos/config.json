@@ -1,12 +1,20 @@
 {
   "nota": "dias: 1 lunes ... 7 domingo. publicar_solo: si es false, el vídeo se hace y se guarda, pero no sale en ninguna red. Solo lo pone en true Sergio (o Claude con su sí).",
   "series_nota": "Día fijo de cada serie (1 lunes ... 7 domingo): error = «No le pidas esto a una IA», cunado = el cuñado, duelo = dos IAs y vota el público, gratis = el abuelo de la boina, que solo quiere lo gratis (desde el 2 de enero de 2027: «series_desde»). Los demás días sale lo que toque, y antes que nada las dudas del público.",
-  "series": { "1": "error", "3": "cunado", "5": "duelo", "6": "gratis" },
-  "series_desde": { "6": "2027-01-02" },
-  "dias": [1, 2, 3, 4, 5, 6, 7],
+  "series": {
+    "1": "error",
+    "3": "cunado",
+    "5": "duelo",
+    "6": "gratis"
+  },
+  "series_desde": {
+    "6": "2027-01-02"
+  },
+  "dias": [],
   "ritmo_nota": "ritmo_nuevo: el problema en las primeras palabras y el truco hacia el segundo 6 o 7 (Sergio, 24 dic 2026). Con false vuelven los guiones de antes.",
   "ritmo_nuevo": true,
   "solo_nota": "solo_cliente: los guiones de Gemini siguen la fórmula de Sergio (26 dic 2026): un cliente y el camarero, una situación que crece y una fresca al final. Los guiones que él aprueba en La cocina (control/guiones.json) van siempre antes que los de Gemini.",
   "solo_cliente": true,
-  "publicar_solo": false
+  "publicar_solo": false,
+  "dias_nota_2027": "Desde el 1 de enero de 2027 no se hacen vídeos de chistes (Sergio): solo didácticos, con didacticos.yml. Para volver: dias [1..7]."
 }

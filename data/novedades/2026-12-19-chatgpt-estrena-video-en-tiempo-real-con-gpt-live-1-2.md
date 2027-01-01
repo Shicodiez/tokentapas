@@ -24,7 +24,9 @@ Antes, si querías que ChatGPT viera algo, tenías que subir una foto o un víde
 
 ## Cómo probarlo
 
-Los pasos para probarlo están en el anuncio oficial, enlazado abajo. Si no lo ves aún, mira su ayuda.
+En la app del móvil, empieza una conversación por voz y toca el icono de vídeo, arriba a la derecha. Para que vea tu pantalla, abre el menú «+» y elige compartir pantalla.
+
+Ojo: con la cuenta gratuita, de momento, solo hay voz. Para la cámara y la pantalla hace falta una cuenta superior. Y OpenAI avisa de que puede leer mal la letra pequeña o perderse un movimiento rápido.
 
 ## Para quién es
 

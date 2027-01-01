@@ -1,0 +1,210 @@
+{
+ "id": "didactico-pdf-en-charla",
+ "nivel": "fácil",
+ "semilla": 4127,
+ "truco": "Guía en vídeo: convertir un PDF en una charla",
+ "pagina": "/guias/convertir-un-pdf-en-podcast/",
+ "nombra": [
+  "Gemini"
+ ],
+ "rotulo": [
+  "¿SABÍAS QUE",
+  "TU PDF HABLA?"
+ ],
+ "pizarra": [
+  "PDF QUE",
+  "HABLA"
+ ],
+ "titulo": "Convierte un PDF en una charla para escuchar con IA, gratis",
+ "entradilla": "Gemini Notebook convierte tu PDF en una charla entre dos voces. Tres pasos, gratis con una cuenta de Google y en tu idioma.",
+ "alt": "Dibujos animados de papel recortado en un bar. El camarero explica cómo convertir un PDF en una charla con Gemini Notebook: añadir fuentes, pulsar en resumen de audio y darle a generar. Avisa de que la charla comenta el documento, no lo lee entero, y de que puede equivocarse.",
+ "fuentes": [
+  "https://support.google.com/notebooklm/answer/16212820?hl=es",
+  "https://support.google.com/notebooklm/answer/16215270?hl=es"
+ ],
+ "comprobado": "2027-01-01",
+ "frases": [
+  {
+   "id": "gancho",
+   "personaje": "camarero",
+   "escena": "gancho",
+   "texto": "¿Sabías que un PDF de ochenta páginas se puede escuchar?",
+   "cae": "papeles"
+  },
+  {
+   "id": "que",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Gemini Notebook es de Google, es gratis y te lo convierte en una charla.",
+   "titulo": "Gemini Notebook",
+   "piezas": [
+    {
+     "tipo": "etiquetas",
+     "textos": [
+      "DE GOOGLE",
+      "GRATIS"
+     ]
+    },
+    {
+     "tipo": "iconos",
+     "de": [
+      "papel",
+      "tu PDF"
+     ],
+     "a": [
+      "altavoz",
+      "una charla"
+     ],
+     "en": "convierte"
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Uno. Crea un cuaderno, dale a añadir fuentes y sube el PDF.",
+   "titulo": "Cuaderno nuevo",
+   "piezas": [
+    {
+     "tipo": "boton",
+     "texto": "+  Añadir fuentes",
+     "en": "añadir",
+     "pulsa": true
+    },
+    {
+     "tipo": "texto",
+     "texto": "informe.pdf",
+     "en": "sube"
+    },
+    {
+     "tipo": "barra",
+     "en": "sube",
+     "mas": 0.2
+    },
+    {
+     "tipo": "lista",
+     "textos": [
+      "¡Dentro!"
+     ],
+     "en": "PDF."
+    }
+   ],
+   "numero": 1
+  },
+  {
+   "id": "p2",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Dos. Pulsa en resumen de audio y elige el idioma.",
+   "titulo": "Studio",
+   "piezas": [
+    {
+     "tipo": "boton",
+     "texto": "Resumen de audio",
+     "color": "verde",
+     "en": "resumen",
+     "pulsa": true
+    },
+    {
+     "tipo": "opcion",
+     "titulo": "Idioma",
+     "de": "English",
+     "a": "Español",
+     "en": "idioma.",
+     "mas": -0.2
+    },
+    {
+     "tipo": "texto",
+     "texto": "y más de 80 idiomas",
+     "color": "suave",
+     "tam": 50
+    }
+   ],
+   "numero": 2
+  },
+  {
+   "id": "p3",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Tres. Dale a generar y vete a fregar, que tarda un rato.",
+   "titulo": "Resumen de audio",
+   "piezas": [
+    {
+     "tipo": "boton",
+     "texto": "Generar",
+     "color": "rojo",
+     "en": "generar",
+     "pulsa": true
+    },
+    {
+     "tipo": "barra",
+     "en": "generar",
+     "mas": 0.3
+    },
+    {
+     "tipo": "fregar",
+     "en": "fregar,",
+     "mas": -0.15
+    }
+   ],
+   "numero": 3
+  },
+  {
+   "id": "res",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Y ya tienes a dos personas charlando de tu PDF. Hasta te lo puedes descargar.",
+   "titulo": "informe.pdf, en charla",
+   "piezas": [
+    {
+     "tipo": "charla"
+    },
+    {
+     "tipo": "audio"
+    },
+    {
+     "tipo": "boton",
+     "texto": "Descargar",
+     "en": "descargar.",
+     "pulsa": true
+    }
+   ]
+  },
+  {
+   "id": "ojo",
+   "personaje": "camarero",
+   "escena": "avisos",
+   "texto": "Pero ojo: lo comentan, no te lo leen entero. Y a veces meten la pata. Lo importante, míralo en el original.",
+   "carteles": [
+    {
+     "en": "comentan,",
+     "texto": "Lo comentan",
+     "sub": "no lo leen entero"
+    },
+    {
+     "en": "pata.",
+     "texto": "Se equivocan",
+     "sub": "a veces"
+    },
+    {
+     "en": "original.",
+     "texto": "Mira el original",
+     "sub": "si es importante"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "personaje": "camarero",
+   "escena": "final",
+   "texto": "Guárdatelo, que luego no te acuerdas. Lo tienes paso a paso en tokentapas.com.",
+   "titulo": "De PDF a charla",
+   "pasos": [
+    "Añadir fuentes: tu PDF",
+    "Resumen de audio",
+    "Generar y a esperar"
+   ]
+  }
+ ]
+}

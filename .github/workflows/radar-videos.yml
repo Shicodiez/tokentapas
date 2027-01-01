@@ -1,0 +1,31 @@
+name: Radar de lo recién salido
+
+# Cada mañana, después de la Cadena, busca programas de IA recién nacidos y las últimas novedades. Solo deja una lista (control/radar-videos.json).
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node agentes/videos/didactico/radar.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Guardar
+        run: |
+          git config user.name "Videos TokenTapas"
+          git config user.email "videos@tokentapas.com"
+          git add control/radar-videos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "[CF-Pages-Skip] Radar de vídeos: $(date -u +%F)"
+          git push || (git pull --rebase && git push)

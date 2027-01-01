@@ -11,7 +11,8 @@ def main(video, guion, escena, informe, hoja):
     dat.update(dur=round(dur, 2), mb=round(os.path.getsize(video)/1e6, 1))
     if (v['width'], v['height'], v['codec_name'], v['pix_fmt']) != (1080, 1920, 'h264', 'yuv420p'): mal.append('el formato no es 1080x1920 H.264')
     if not a or a['codec_name'] != 'aac': mal.append('no lleva sonido AAC')
-    if not 14 <= dur <= 34: mal.append(f'dura {dur:.1f} s y va de 14 a 34')
+    tope = 60 if g.get('tipo') == 'didactico' else 34
+    if not 14 <= dur <= tope: mal.append(f'dura {dur:.1f} s y va de 14 a {tope}')
     if abs(dur-e['dur']) > .25: mal.append('el vídeo no dura lo que la escena')
     if dat['mb'] > 45: mal.append(f"pesa {dat['mb']} MB")
     s = subprocess.run(['ffmpeg', '-hide_banner', '-i', video, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Summary:')[-1]

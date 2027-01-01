@@ -1,0 +1,183 @@
+{
+ "id": "didactico-chatgpt-ve-por-la-camara",
+ "nivel": "medio",
+ "semilla": 2206,
+ "truco": "Guía en vídeo: ChatGPT ve por la cámara del móvil",
+ "pagina": "/novedades/2026-12-19-chatgpt-estrena-video-en-tiempo-real-con-gpt-live-1-2/",
+ "nombra": [
+  "ChatGPT"
+ ],
+ "rotulo": [
+  "¿SABÍAS QUE",
+  "AHORA TE VE?"
+ ],
+ "pizarra": [
+  "CHATGPT",
+  "TE VE"
+ ],
+ "titulo": "ChatGPT ya ve por la cámara de tu móvil: cómo se usa",
+ "entradilla": "Enséñale algo con la cámara mientras habláis, sin hacer fotos. Salió el 18 de diciembre y solo va con plan de pago.",
+ "alt": "Dibujos animados de papel recortado en un bar. El camarero explica cómo enseñarle algo a ChatGPT con la cámara del móvil: empezar una conversación por voz, tocar el icono de vídeo y preguntar. Avisa de que solo va con plan de pago y de que puede leer mal la letra pequeña.",
+ "fuentes": [
+  "https://openai.com/index/introducing-gpt-live-1-2"
+ ],
+ "comprobado": "2027-01-01",
+ "frases": [
+  {
+   "id": "gancho",
+   "personaje": "camarero",
+   "escena": "gancho",
+   "texto": "¿Sabías que ChatGPT ya ve por la cámara de tu móvil?",
+   "cae": "movil"
+  },
+  {
+   "id": "que",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Es nuevo. Ve lo que le enseñas mientras habláis, sin hacer ni una foto.",
+   "titulo": "Novedad de diciembre",
+   "piezas": [
+    {
+     "tipo": "etiquetas",
+     "textos": [
+      "NUEVO",
+      "SIN FOTOS"
+     ]
+    },
+    {
+     "tipo": "movil",
+     "ve": "planta",
+     "en": "enseñas",
+     "alto": 500,
+     "dice": [
+      [
+       "¿Qué le pasa?",
+       "izq"
+      ],
+      [
+       "Tiene sed",
+       "der"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Uno. Abre ChatGPT y empieza una conversación por voz.",
+   "titulo": "En el móvil",
+   "piezas": [
+    {
+     "tipo": "movil",
+     "en": "voz.",
+     "alto": 620
+    }
+   ],
+   "numero": 1
+  },
+  {
+   "id": "p2",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Dos. Toca el icono de vídeo, arriba a la derecha.",
+   "titulo": "Conversación por voz",
+   "piezas": [
+    {
+     "tipo": "movil",
+     "boton": "video",
+     "en": "vídeo,",
+     "alto": 620
+    }
+   ],
+   "numero": 2
+  },
+  {
+   "id": "p3",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Tres. Enséñale lo que sea y pregúntale: una planta, la lavadora o el menú.",
+   "titulo": "Cámara encendida",
+   "piezas": [
+    {
+     "tipo": "movil",
+     "ve": "planta",
+     "en": "planta,",
+     "mas": -1.0,
+     "alto": 560,
+     "dice": [
+      [
+       "¿La riego?",
+       "izq"
+      ],
+      [
+       "Sí, hoy",
+       "der"
+      ]
+     ]
+    }
+   ],
+   "numero": 3
+  },
+  {
+   "id": "res",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "¿Quieres que vea tu pantalla? Dale al más, y a compartir pantalla.",
+   "titulo": "Tu pantalla",
+   "piezas": [
+    {
+     "tipo": "boton",
+     "texto": "+",
+     "en": "más,",
+     "pulsa": true
+    },
+    {
+     "tipo": "boton",
+     "texto": "Compartir pantalla",
+     "color": "verde",
+     "en": "compartir",
+     "pulsa": true
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ve tu móvil, no la cámara",
+     "en": "pantalla.",
+     "color": "suave"
+    }
+   ]
+  },
+  {
+   "id": "ojo",
+   "personaje": "camarero",
+   "escena": "avisos",
+   "texto": "Pero ojo: la cámara solo va con plan de pago. Y la letra pequeña la puede leer mal.",
+   "carteles": [
+    {
+     "en": "pago.",
+     "mas": -0.5,
+     "texto": "Con plan de pago",
+     "sub": "gratis, solo voz"
+    },
+    {
+     "en": "pequeña",
+     "texto": "Letra pequeña",
+     "sub": "la puede leer mal"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "personaje": "camarero",
+   "escena": "final",
+   "texto": "Guárdatelo, que acaba de salir. Más novedades, en tokentapas.com.",
+   "titulo": "Que ChatGPT lo vea",
+   "pasos": [
+    "Conversación por voz",
+    "Icono de vídeo",
+    "Enséñale y pregunta"
+   ]
+  }
+ ]
+}

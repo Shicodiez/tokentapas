@@ -1,5 +1,45 @@
 [
   {
+    "fecha": "2027-01-01",
+    "titulo": "Encoge un proyecto de código con nanolize y Claude Code",
+    "titulo_google": "nanolize: encoge tu proyecto con Claude Code o Codex",
+    "texto": "nanolize es una herramienta libre de NVIDIA. Tu agente de programar reescribe el proyecto en una versión más pequeña, en una rama aparte, y tú marcas las funciones que se quedan.",
+    "para_que_te_sirve": "Si tu proyecto ha crecido mucho, el agente gasta un montón solo en leerlo. Con una versión pequeña que haga lo que de verdad usas, leerla y cambiarla le cuesta menos. También sirve para entender un proyecto ajeno quedándote con lo esencial.",
+    "categoria": "GitHub",
+    "dificultad": "Avanzado",
+    "ia": "claude",
+    "enlace": "https://github.com/NVlabs/nanolize",
+    "fuentes": [
+      "https://github.com/NVlabs/nanolize"
+    ],
+    "pasos": [
+      "Ten instalados Git, Python 3.11 o posterior y Claude Code con la sesión iniciada.",
+      "Instala la herramienta: uv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git",
+      "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+      "Instala el plugin: claude plugin install nanolize@nanolize",
+      "Dentro de Claude Code, escribe /nanolize:nanolize y la ruta de tu proyecto.",
+      "Se abre una página en tu ordenador: marca las funciones que quieres conservar y pulsa Submit.",
+      "Pasa tus pruebas a la versión pequeña, que queda en la carpeta nanolize-runs, antes de usarla."
+    ],
+    "necesitas": [
+      "Saber usar la terminal y tener el proyecto en Git, sin cambios a medias.",
+      "Con Claude Code hace falta además bubblewrap (bwrap).",
+      "También funciona con Codex y con Gemini: sus órdenes están en la página del proyecto."
+    ],
+    "ojo_con": [
+      "Las cifras de ahorro son de sus autores: compruébalo con tu proyecto.",
+      "Solo conserva lo que marques: el original puede hacer más cosas.",
+      "No toca tu rama ni sube nada, salvo que se lo pidas."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/NVlabs/nanolize",
+      "fecha": null
+    },
+    "indexar": false,
+    "motivo_no_indexar": "para programadores: no es para el público de la web"
+  },
+  {
     "fecha": "2026-12-27",
     "titulo": "Prueba ejemplos de la API de OpenAI con ChatGPT Cookbook",
     "titulo_google": "OpenAI Cookbook: ejemplos de la API de OpenAI",

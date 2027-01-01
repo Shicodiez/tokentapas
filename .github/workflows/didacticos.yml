@@ -1,0 +1,59 @@
+name: Vídeos didácticos
+
+# Hace los vídeos de agentes/videos/didactico/guiones que falten y los deja en La cocina para el Vale de Sergio. No publica nada.
+on:
+  push:
+    branches: [main]
+    paths: ["agentes/videos/didactico/guiones/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "15 6 * * *"   # repesca, por si alguno no salió
+
+permissions:
+  contents: write
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ver si falta alguno
+        id: falta
+        run: |
+          [ -f agentes/PARADA ] && { echo "Freno echado."; exit 0; }
+          n=$(node agentes/videos/didactico/preparar.mjs pendientes | grep -c . || true); echo "Faltan $n"; echo "n=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.falta.outputs.n > 0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agentes/videos/requirements.txt
+      - uses: actions/cache@v4
+        if: steps.falta.outputs.n > 0
+        with:
+          path: ~/.cache/huggingface
+          key: voces-qwen06-whisper-small-v1
+      - name: Instalar lo que hace falta
+        if: steps.falta.outputs.n > 0
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg libcairo2 fonts-dejavu-core
+          mkdir -p ~/.fonts && cp agentes/videos/fuentes/*.ttf ~/.fonts/ && fc-cache -f
+          pip install -q -r agentes/videos/requirements.txt
+      - name: Hacerlos
+        if: steps.falta.outputs.n > 0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Videos TokenTapas"
+          git config user.email "videos@tokentapas.com"
+          agentes/videos/didactico/hacer.sh main

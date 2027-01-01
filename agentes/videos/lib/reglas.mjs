@@ -23,6 +23,7 @@ export const INVITACIONES = {
 export const FINALES = {
   ...INVITACIONES,
   duelo: { pagina: null, corto: 'Los dos, cara a cara:', largo: 'Vota en los comentarios. Y la comparativa entera', frase: '¿Tú con cuál te quedas? Vota en los comentarios.', cartel: '¿Con cuál te quedas?' },
+  didactico: { pagina: null, corto: 'Paso a paso:', largo: 'Guárdatelo para cuando te haga falta. Y lo tienes entero', frase: 'Guárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.', cartel: 'Paso a paso' },
   publico: { ...BARRA, frase: '¿Tienes otra duda? Déjala en los comentarios.', cartel: 'Deja tu duda' },
 };
 export const FRASES = ['gancho', 'pulla', 'repregunta', 'solucion', 'reaccion', 'remate'];
