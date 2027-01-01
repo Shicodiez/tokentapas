@@ -6,11 +6,11 @@ Desde el 1 de enero de 2027 los vídeos enseñan a hacer algo. Arriba, una panta
 - Empiezan por **«¿Sabías que…?»** y lo sorprendente va justo detrás. Solo si el vídeo va de algo que falla, `"sin_sabias": true`.
 - Todos útiles, tipo guía, y **para todos los niveles** (fácil, medio, avanzado).
 - **Primero, lo recién salido:** funciones nuevas y programas de GitHub. De ahí sale el radar.
-- **Contar lo que la gente busca: novedad, ahorro o utilidad.** Cada guion lleva `busca` con una o más, y la promesa se oye en las dos primeras frases (lo comprueba `preparar.mjs`):
+- **Novedad, ahorro Y utilidad: LAS TRES, o no se graba** (Sergio, 1 ene 2027, noche: «prefiero que tenga los 3 requisitos para que se grabe el vídeo»). Cada guion lleva `busca` con las tres, `salio` (fecha y fuente oficial) y `porque` (qué se ahorra y qué resuelve); novedad y ahorro se oyen en las dos primeras frases. `preparar.mjs` bloquea el que no cumpla; solo se libran los cuatro primeros, aprobados antes:
   - *novedad*: qué acaba de salir y desde cuándo. Solo si es cierto: hace 45 días o menos.
   - *ahorro*: de dinero o de tiempo. Decir «gratis» solo si la cuenta gratuita lo trae; las cifras de ahorro, con quién las da.
   - *utilidad*: un problema de verdad, resuelto al acabar el vídeo.
-  Si un tema no da ninguna de las tres, no se hace.
+  Antes de escribir el guion, contestar las tres por separado. Si una cojea, se busca otro tema: «reclamar con IA» se retiró porque no era nuevo ni ahorraba dinero.
 - Todos esperan su Vale en La cocina.
 
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
@@ -35,17 +35,17 @@ Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las vis
 
 **Final de Instagram:** cada vídeo sale en dos archivos, `<id>.mp4` e `<id>-ig.mp4`. El de Instagram acaba con «Comenta GILDA y te paso el enlace», dicho y en el cartel (`final_instagram` en el guion cambia la frase). Las demás redes llevan el normal. Si el envío por privado está apagado en `agentes/redes/comentarios.json`, Instagram también lleva el normal. Los cuatro primeros solo tienen el normal.
 
-**Antes y después:** en la frase del gancho, `antes` y `despues` (hasta 3 líneas cortas cada uno) sacan dos carteles a los lados desde el primer segundo. Ejemplo: `reclamar-con-ia.json`.
+**Antes y después:** en la frase del gancho, `antes` y `despues` (hasta 3 líneas cortas cada uno) sacan dos carteles a los lados desde el primer segundo. Ejemplo: `editor-fotos-bleed.json`.
 
 ## Cómo se hace uno
-1. Elegir tema en `control/radar-videos.json` (programas nacidos hace 45 días o menos y novedades de 10 días) o en las guías. El radar **no recomienda**: las estrellas se compran.
+1. Elegir tema en `control/radar-videos.json` (programas nacidos hace 45 días o menos y novedades de 10 días) . Las guías antiguas ya no valen solas: no son novedad. El radar **no recomienda**: las estrellas se compran.
 2. **Comprobar en la fuente oficial** los pasos, el nombre de cada botón en español, si va en la cuenta gratis y qué puede salir mal. De un programa de GitHub: quién está detrás, licencia, qué permisos pide. Nada que maneje el ordenador o pida claves sin decirlo en el vídeo.
 3. Que exista **una página nuestra con los mismos pasos** (guía, truco o novedad). Si no existe, se escribe antes.
 4. Escribir `agentes/videos/didactico/guiones/<nombre>.json`. Copiar uno de los que hay.
 5. `node agentes/pruebas/didacticos.mjs`, compilar y subir. `didacticos.yml` le pone voz, lo monta, lo controla y lo deja en La cocina (unos 15 minutos por vídeo).
 
 ## El guion
-`id` (`didactico-…`), `nivel`, `busca`, `rotulo` (2 líneas), `pizarra` (2 líneas de 10 letras), `titulo`, `entradilla`, `alt`, `pagina`, `nombra`, `fuentes`, `comprobado`, `orden` (menor, antes) y `frases`. Entre 50 y 135 palabras; los números, con letras.
+`id` (`didactico-…`), `nivel`, `busca`, `salio`, `porque`, `rotulo` (2 líneas), `pizarra` (2 líneas de 10 letras), `titulo`, `entradilla`, `alt`, `pagina`, `nombra`, `fuentes`, `comprobado`, `orden` (menor, antes) y `frases`. Entre 50 y 135 palabras; los números, con letras.
 
 Cada frase lleva `id`, `personaje: "camarero"`, `texto` y `escena`:
 - `gancho`: el camarero en grande y algo que cae en la barra (`cae`: papeles, foto, movil, ojo, programa, altavoz, lupa, robot, libro, sobre, musica, carpeta, mundo).

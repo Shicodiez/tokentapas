@@ -1,6 +1,45 @@
 [
   {
     "fecha": "2027-01-01",
+    "titulo": "Edita fotos gratis con Bleed, sin cuenta ni instalar nada",
+    "titulo_google": "Bleed: editor de fotos gratis y sin cuenta",
+    "texto": "Bleed es un editor de fotos y de diseño recién salido, del 29 de diciembre. Se abre en el navegador del ordenador, es gratis y no pide cuenta. Quita el fondo de una foto con un clic y las fotos se quedan en tu ordenador.",
+    "para_que_te_sirve": "Para la foto de lo que vendes de segunda mano, un cartel o una invitación, sin pagar una cuota ni aprender un programa grande. También abre archivos de Photoshop (.psd) y PDF, por si te mandan uno y no tienes con qué.",
+    "categoria": "GitHub",
+    "dificultad": "Fácil",
+    "ia": null,
+    "enlace": "https://bleed.build/app",
+    "fuentes": [
+      "https://github.com/anomalyco/bleed",
+      "https://bleed.build/"
+    ],
+    "pasos": [
+      "En el ordenador, entra en bleed.build/app. Se abre con una muestra: no hace falta registrarse.",
+      "Arrastra tu foto encima de la página. También vale «Import», en la pantalla de inicio.",
+      "Con la foto seleccionada, pulsa «Remove BG», arriba. Quita el fondo.",
+      "Para guardarla, pulsa el logo de arriba a la izquierda, «File» y «Export…».",
+      "Deja «PNG» y pulsa «Export 1 file». En JPG, el hueco se rellena."
+    ],
+    "necesitas": [
+      "Un ordenador con un navegador al día. Si pone «Graphics unavailable», ese navegador no le sirve: prueba con otro.",
+      "Nada más: ni cuenta ni instalación."
+    ],
+    "ojo_con": [
+      "Está en inglés.",
+      "Acaba de salir y cambia cada día. Descarga lo que hagas: se guarda en ese navegador, y si borras sus datos se pierde.",
+      "Mira los bordes: si la foto lleva letras, pueden quedar restos.",
+      "Si conectas un agente de IA o compartes un enlace, eso sí sale de tu ordenador."
+    ],
+    "respaldo": {
+      "tipo": "github",
+      "url": "https://github.com/anomalyco/bleed",
+      "fecha": null
+    },
+    "indexar": false,
+    "motivo_no_indexar": "página de apoyo del vídeo: muy corta para Google"
+  },
+  {
+    "fecha": "2027-01-01",
     "titulo": "Encoge un proyecto de código con nanolize y Claude Code",
     "titulo_google": "nanolize: encoge tu proyecto con Claude Code o Codex",
     "texto": "nanolize es una herramienta libre de NVIDIA. Tu agente de programar reescribe el proyecto en una versión más pequeña, en una rama aparte, y tú marcas las funciones que se quedan.",

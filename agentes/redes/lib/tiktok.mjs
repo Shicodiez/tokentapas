@@ -88,7 +88,8 @@ async function ultimos(sesion) {
 export async function preparar(sesion, { id, video, textos }, { espera = 5000, intentos = 12 } = {}) {
   const previo = (await ultimos(sesion)).find((p) => igual(p.text) === igual(textos.tiktok));
   if (previo) return { ...sesion, previo };
-  const r = await sesion.pedir(SUBIDA, {
+  // Buffer falla a ratos (520, el 1 ene 2027, y no salió en ninguna red): se intenta tres veces. Subir no publica, así que no se repite nada.
+  const subir = () => sesion.pedir(SUBIDA, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${sesion.token}`,
@@ -100,6 +101,8 @@ export async function preparar(sesion, { id, video, textos }, { espera = 5000, i
     body: video,
     signal: AbortSignal.timeout(300000),
   });
+  let r = await subir();
+  for (let i = 1; r.status >= 500 && i < 3; i++) { await dormir(espera * 2 ** i); r = await subir(); }
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.id) throw fallo(sesion, 'subir el vídeo', `${r.status} ${d.message ?? d.error ?? ''}`.trim());
   let estado = d.status;

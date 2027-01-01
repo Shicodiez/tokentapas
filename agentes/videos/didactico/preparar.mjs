@@ -11,7 +11,8 @@ import { textosRedes } from '../lib/reglas.mjs';
 const CARPETA = 'agentes/videos/didactico/guiones';
 const PIEZAS = ['etiquetas', 'boton', 'campo', 'iconos', 'lista', 'terminal', 'barra', 'opcion', 'audio', 'charla', 'fregar', 'retrato', 'movil', 'compara', 'texto'];
 
-// Lo que busca la gente (Sergio, 1 ene 2027). Cada vídeo promete al menos una de las tres, y se tiene que oír en las dos primeras frases.
+// Lo que busca la gente. Sergio, 1 ene 2027 (noche): sin LAS TRES no se graba. Se oyen en las dos primeras frases, y la novedad lleva fecha y fuente (`salio`).
+const DIAS_NUEVO = 45;
 const BUSCA = { novedad: /\bnuev[oa]s?\b|acaba de|ha sacado|\bya\b|estrena/i, ahorro: /gratis|gasta|ahorr|minutos|segundos|en un momento|sin (pagar|instalar)|de una vez/i, utilidad: null };
 
 const DE_ANTES = new Set(['didactico-pdf-en-charla', 'didactico-quitar-fondo-foto', 'didactico-chatgpt-ve-por-la-camara', 'didactico-nanolize-nvidia']);
@@ -27,6 +28,11 @@ export function fallosDidactico(g, hoy = hoyMadrid()) {
   if (!['fácil', 'medio', 'avanzado'].includes(g.nivel)) f.push('nivel: fácil, medio o avanzado');
   if (!/^¿Sabías que /.test(dicho[0] ?? '') && !g.sin_sabias) f.push('la primera frase empieza por «¿Sabías que…?» (o «sin_sabias»: true si el vídeo va de algo que falla)');
   const b = g.busca ?? []; if (!b.length || b.some((x) => !(x in BUSCA))) f.push('busca: di qué le da a la gente (novedad, ahorro, utilidad)');
+  if (!DE_ANTES.has(g.id)) {
+    const faltan = Object.keys(BUSCA).filter((x) => !b.includes(x)); if (faltan.length) f.push(`no se graba: le falta ${faltan.join(' y ')} (hacen falta las tres)`);
+    const d = (Date.parse(hoy) - Date.parse(g.salio?.fecha ?? '')) / 864e5; if (!(d >= 0 && d <= DIAS_NUEVO) || !/^https:\/\//.test(g.salio?.fuente ?? '')) f.push(`salio: fecha (${DIAS_NUEVO} días o menos) y fuente oficial de la novedad`);
+    for (const x of ['ahorro', 'utilidad']) if (!(g.porque?.[x]?.length >= 15)) f.push(`porque.${x}: di en una frase qué se ahorra o qué resuelve`);
+  }
   const entrada = dicho.slice(0, 2).join(' '); for (const x of b) if (BUSCA[x] && !BUSCA[x].test(entrada)) f.push(`promete ${x}, pero no se oye en las dos primeras frases`);
   // Portada (1 ene 2027): «¿Sabías que…?» se dice; en grande va la promesa concreta. Los cuatro primeros son de antes de esta norma.
   if (/sab[ií]as que/i.test((g.rotulo ?? []).join(' ')) && !DE_ANTES.has(g.id)) f.push('rotulo: en grande va la promesa en 3 o 4 palabras, no «¿Sabías que…?»');
