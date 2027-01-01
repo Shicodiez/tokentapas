@@ -1,15 +1,15 @@
 {
-  "fecha": "2027-01-01T16:28",
+  "fecha": "2027-01-01T22:04",
   "fecha_dia": "2027-01-01",
   "estado": "ok",
-  "resumen": "66 textos revisados y dados por buenos, 7 correcciones; quedan 0 sin sello.",
-  "segundos": 71,
+  "resumen": "176 textos revisados y dados por buenos, 7 correcciones; quedan 0 sin sello.",
+  "segundos": 70,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 5244,
-      "por_revisar": 6,
-      "sellados": 6,
+      "en_uso": 5260,
+      "por_revisar": 16,
+      "sellados": 16,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,37 +18,54 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 5244,
-      "por_revisar": 6,
-      "sellados": 6,
+      "en_uso": 5260,
+      "por_revisar": 16,
+      "sellados": 16,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 3,
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "<1>Pour qui :</1> Pour celles et ceux qui programment avec Claude Code, Codex ou Gemini et qui explosent leur quota sur de gros projets.",
-          "ahora": "<1>Pour qui :</1> Pour celles et ceux qui programment avec Claude Code, Codex ou Gemini et qui épuisent leur usage sur de gros projets.",
-          "motivo": "«explosent leur quota» añade un dato que no está en el original"
-        },
+          "antes": "Bleed ist ein brandneuer Foto- und Designeditor, seit dem {n1}. Dezember. Er läuft im Browser am Computer, ist kostenlos und verlangt kein Konto. Mit einem Klick nimmst du den Hintergrund eines Fotos weg, und die Fotos b",
+          "ahora": "Bleed ist ein brandneuer Foto- und Designeditor, seit dem {n1}. Dezember draußen. Er läuft im Browser am Computer, ist kostenlos und verlangt kein Konto. Mit einem Klick nimmst du den Hintergrund eines Fotos weg, und die",
+          "motivo": "«seit dem 29. Dezember» sin año y sin verbo; el original dice «recién salido, del 29 de diciembre»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 1,
+      "ejemplos": [
         {
-          "antes": "<1>Attention :</1> Les chiffres d’économie viennent de ses auteurs. Fais passer tes tests sur la version réduite avant de l’utiliser pour de vrai.",
-          "ahora": "<1>Attention :</1> Les chiffres d’économie viennent de leurs auteurs. Fais passer tes tests sur la version réduite avant de l’utiliser pour de vrai.",
-          "motivo": "«ses auteurs» no concuerda con «les chiffres»"
-        },
-        {
-          "antes": "Attention : avec le compte gratuit, pour l’instant, il n’y a que la voix. Pour la caméra et l’écran, il faut un compte supérieur. Et OpenAI prévient qu’elle peut mal lire les petits caractères ou rater un mouvement rapid",
-          "ahora": "Attention : avec le compte gratuit, pour l’instant, il n’y a que la voix. Pour la caméra et l’écran, il faut un compte payant. Et OpenAI prévient qu’elle peut mal lire les petits caractères ou rater un mouvement rapide.",
-          "motivo": "«compte supérieur» suena a traducción literal; «elle» sin antecedente claro"
+          "antes": "Per la foto di quello che vendi usato, un cartello o un invito, senza pagare un abbonamento né imparare un programmone. Apre anche file di Photoshop (.psd) e PDF, nel caso te ne mandino uno e non hai con cosa aprirlo.",
+          "ahora": "Per la foto di quello che vendi di seconda mano, un cartello o un invito, senza pagare un abbonamento né imparare un programmone. Apre anche file di Photoshop (.psd) e PDF, nel caso te ne mandino uno e non hai con cui ap",
+          "motivo": "«vendi usato» ambiguo; «non hai con cosa aprirlo» literal"
         }
       ],
       "propuestas": [],
@@ -56,58 +73,45 @@
       "rechazadas": 2,
       "quedan": 0
     },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "Bleed adalah editor foto dan desain yang baru saja rilis, {n1} Desember. Dibuka di browser komputer, gratis, dan tidak minta akun. Latar foto bisa dihapus dengan satu klik, dan fotomu tetap di komputermu.",
+          "ahora": "Bleed adalah editor foto dan desain yang baru saja dirilis, {n1} Desember. Dibuka di browser komputer, gratis, dan tidak meminta akun. Latar foto bisa dihapus dengan satu klik, dan fotomu tetap di komputermu.",
+          "motivo": "«tidak minta akun» es coloquial y calco; «rilis» mejor «dirilis»"
+        },
+        {
+          "antes": "Baru saja rilis dan berubah tiap hari. Unduh hasil kerjamu: tersimpan di browser itu, dan kalau datanya dihapus, hilang.",
+          "ahora": "Baru saja dirilis dan berubah setiap hari. Unduh hasil kerjamu: tersimpan di browser itu, dan kalau datanya dihapus, hilang.",
+          "motivo": "«rilis» coloquial; «berubah tiap hari» mejor «berubah setiap hari»"
+        },
+        {
+          "antes": "Perhatikan tepinya: kalau fotonya ada tulisan, bisa tersisa bekasnya.",
+          "ahora": "Perhatikan tepinya: kalau di fotonya ada tulisan, bisa tersisa bekasnya.",
+          "motivo": "«kalau fotonya ada tulisan» falta «di»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
+      "rechazadas": 4,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 2,
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "<1>Kime göre:</1> Claude Code, Codex ya da Gemini ile kod yazan ve büyük projelerde kullanımı uçanlara.",
-          "ahora": "<1>Kimler için:</1> Claude Code, Codex ya da Gemini ile kod yazan ve büyük projelerde kullanımı uçanlara.",
-          "motivo": "«Kime göre» significa «según quién»; debe ser «Kimler için»"
-        },
-        {
-          "antes": "<1>Dikkat:</1> Tasarruf rakamları yazarlarının. Ciddi kullanmadan önce testlerini küçük sürümde çalıştır.",
-          "ahora": "<1>Dikkat:</1> Tasarruf rakamları yazarlarının. Ciddi olarak kullanmadan önce testlerini küçük sürümde çalıştır.",
-          "motivo": "«Ciddi kullanmadan» suena raro; mejor «ciddi olarak kullanmadan»"
+          "antes": "İkinci el sattığın şeyin fotoğrafı, bir afiş ya da davetiye için; aidat ödemeden, koca bir program öğrenmeden. Photoshop (.psd) ve PDF dosyalarını da açıyor; biri sana birini yolladıysa ve açacak bir şeyin yoksa iyi olur",
+          "ahora": "İkinci el sattığın şeyin fotoğrafı, bir afiş ya da davetiye için; ücret ödemeden, koca bir program öğrenmeden. Photoshop (.psd) ve PDF dosyalarını da açıyor; biri sana birini yolladıysa ve açacak bir şeyin yoksa diye.",
+          "motivo": "«aidat» no es cuota; «iyi olur» añade matiz"
         }
       ],
       "propuestas": [],
@@ -116,27 +120,20 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 5276,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Van NVIDIA. Je programmeeragent herschrijft een project naar een kleinere versie, in een aparte branch, zodat lezen en aanpassen minder verbruikt. Jij markeert welke functies blijven.",
-          "ahora": "Van NVIDIA. Je programmeeragent herschrijft een project naar een kleinere versie, in een aparte branch, zodat lezen en aanpassen minder kost. Jij markeert welke functies blijven.",
-          "motivo": "«programmeeragent» y «verbruikt» suenan raro; el original dice «agente de programar» y «gasta menos»"
-        }
-      ],
+      "en_uso": 5292,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -145,38 +142,37 @@
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Atenție: cu contul gratuit, deocamdată, e doar voce. Pentru cameră și ecran trebuie un cont superior. Și OpenAI avertizează că poate citi greșit literele mici sau pierde o mișcare rapidă.",
-          "ahora": "Atenție: cu contul gratuit, deocamdată, e doar voce. Pentru cameră și ecran trebuie un cont superior. Și OpenAI avertizează că poate citi greșit textul mărunt sau să piardă o mișcare rapidă.",
-          "motivo": "«literele mici» no es «letra pequeña» (texto pequeño); y «pierde o mișcare rapidă» necesita «să piardă»."
-        }
-      ],
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 5281,
-      "por_revisar": 6,
-      "sellados": 6,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5297,
+      "por_revisar": 16,
+      "sellados": 16,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Bleed är en ny fotoredigerare och designverktyg, från {n1} december. Det öppnas i datorns webbläsare, är gratis och ber inte om något konto. Ta bort bakgrunden på ett foto med ett klick, och fotona stannar på din dator.",
+          "ahora": "Bleed är en ny fotoredigerare och ett nytt designverktyg, från {n1} december. Det öppnas i datorns webbläsare, är gratis och ber inte om något konto. Ta bort bakgrunden på ett foto med ett klick, och fotona stannar på di",
+          "motivo": "concordancia: «en ny fotoredigerare och designverktyg»"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 25,
-    "entrada": 22854,
-    "salida": 2137
+    "llamadas": 23,
+    "entrada": 28285,
+    "salida": 1867
   },
   "gasto_dolares": 0.005,
   "avisos": []
