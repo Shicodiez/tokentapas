@@ -11,6 +11,9 @@ import { textosRedes } from '../lib/reglas.mjs';
 const CARPETA = 'agentes/videos/didactico/guiones';
 const PIEZAS = ['etiquetas', 'boton', 'campo', 'iconos', 'lista', 'terminal', 'barra', 'opcion', 'audio', 'charla', 'fregar', 'retrato', 'movil', 'compara', 'texto'];
 
+// Lo que busca la gente (Sergio, 1 ene 2027). Cada vídeo promete al menos una de las tres, y se tiene que oír en las dos primeras frases.
+const BUSCA = { novedad: /\bnuev[oa]s?\b|acaba de|ha sacado|\bya\b|estrena/i, ahorro: /gratis|gasta|ahorr|minutos|segundos|en un momento|sin (pagar|instalar)|de una vez/i, utilidad: null };
+
 export async function pendientes(raiz) {
   const hechos = new Set((await leerJson(path.join(raiz, 'agentes/registro/videos.json'), { hechos: [] })).hechos.map((h) => h.id));
   const g = await Promise.all((await readdir(path.join(raiz, CARPETA))).filter((f) => f.endsWith('.json')).map(async (f) => ({ f, g: await leerJson(path.join(raiz, CARPETA, f)) })));
@@ -21,6 +24,8 @@ export function fallosDidactico(g, hoy = hoyMadrid()) {
   if (!/^didactico-[a-z0-9-]+$/.test(g.id ?? '')) f.push('id: tiene que empezar por «didactico-»');
   if (!['fácil', 'medio', 'avanzado'].includes(g.nivel)) f.push('nivel: fácil, medio o avanzado');
   if (!/^¿Sabías que /.test(dicho[0] ?? '') && !g.sin_sabias) f.push('la primera frase empieza por «¿Sabías que…?» (o «sin_sabias»: true si el vídeo va de algo que falla)');
+  const b = g.busca ?? []; if (!b.length || b.some((x) => !(x in BUSCA))) f.push('busca: di qué le da a la gente (novedad, ahorro, utilidad)');
+  const entrada = dicho.slice(0, 2).join(' '); for (const x of b) if (BUSCA[x] && !BUSCA[x].test(entrada)) f.push(`promete ${x}, pero no se oye en las dos primeras frases`);
   if (g.frases?.[0]?.escena !== 'gancho' || g.frases?.at(-1)?.escena !== 'final') f.push('empieza con «gancho» y acaba con «final»');
   if (!g.frases?.some((x) => x.escena === 'avisos')) f.push('falta el aviso de lo que puede salir mal');
   if (!g.fuentes?.length || !g.fuentes.every((u) => /^https:\/\//.test(u))) f.push('fuentes: los enlaces oficiales donde se han comprobado los pasos');

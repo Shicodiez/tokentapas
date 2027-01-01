@@ -39,7 +39,8 @@ export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '
   const toca = horaDe(horario, hoy);
   const largo = hora >= toca && conVale.find((v) => aparte.has(v.id) && !en(v.id).length);
   if (largo) return { video: largo.id, motivo: `Sale «${largo.id}», solo en ${largo.redes.join(', ')}.` };
-  const nuevo = conVale.find((v) => !aparte.has(v.id) && !en(v.id).length);
+  // «solo» (Sergio, 1 ene 2027): de momento salen nada más que los didácticos. Los demás conservan su Vale y esperan.
+  const nuevo = conVale.find((v) => !aparte.has(v.id) && !en(v.id).length && v.id.startsWith(horario?.solo ?? ''));
   if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
   if (publicados.some((p) => p.fecha.startsWith(hoy) && !aparte.has(p.video))) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
   if (hora < toca) return { video: null, motivo: `«${nuevo.id}» sale hoy a partir de las ${toca}.` };

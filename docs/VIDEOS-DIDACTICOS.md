@@ -6,6 +6,11 @@ Desde el 1 de enero de 2027 los vídeos enseñan a hacer algo. Arriba, una panta
 - Empiezan por **«¿Sabías que…?»** y lo sorprendente va justo detrás. Solo si el vídeo va de algo que falla, `"sin_sabias": true`.
 - Todos útiles, tipo guía, y **para todos los niveles** (fácil, medio, avanzado).
 - **Primero, lo recién salido:** funciones nuevas y programas de GitHub. De ahí sale el radar.
+- **Contar lo que la gente busca: novedad, ahorro o utilidad.** Cada guion lleva `busca` con una o más, y la promesa se oye en las dos primeras frases (lo comprueba `preparar.mjs`):
+  - *novedad*: qué acaba de salir y desde cuándo. Solo si es cierto: hace 45 días o menos.
+  - *ahorro*: de dinero o de tiempo. Decir «gratis» solo si la cuenta gratuita lo trae; las cifras de ahorro, con quién las da.
+  - *utilidad*: un problema de verdad, resuelto al acabar el vídeo.
+  Si un tema no da ninguna de las tres, no se hace.
 - Todos esperan su Vale en La cocina.
 
 ## Cómo se hace uno
@@ -16,7 +21,7 @@ Desde el 1 de enero de 2027 los vídeos enseñan a hacer algo. Arriba, una panta
 5. `node agentes/pruebas/didacticos.mjs`, compilar y subir. `didacticos.yml` le pone voz, lo monta, lo controla y lo deja en La cocina (unos 15 minutos por vídeo).
 
 ## El guion
-`id` (`didactico-…`), `nivel`, `rotulo` (2 líneas), `pizarra` (2 líneas de 10 letras), `titulo`, `entradilla`, `alt`, `pagina`, `nombra`, `fuentes`, `comprobado`, `orden` (menor, antes) y `frases`. Entre 50 y 135 palabras; los números, con letras.
+`id` (`didactico-…`), `nivel`, `busca`, `rotulo` (2 líneas), `pizarra` (2 líneas de 10 letras), `titulo`, `entradilla`, `alt`, `pagina`, `nombra`, `fuentes`, `comprobado`, `orden` (menor, antes) y `frases`. Entre 50 y 135 palabras; los números, con letras.
 
 Cada frase lleva `id`, `personaje: "camarero"`, `texto` y `escena`:
 - `gancho`: el camarero en grande y algo que cae en la barra (`cae`: papeles, foto, movil, ojo, programa, altavoz, lupa, robot, libro, sobre, musica, carpeta, mundo).
