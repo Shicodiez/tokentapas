@@ -13,10 +13,10 @@ export const REMATES = ['jamon', 'botella', 'microfono', 'cucarachas', 'paloma',
 const TEST = { pagina: 'que-ia-te-pega', corto: '¿Qué IA te pega?', largo: '¿Y a ti qué IA te pega? Haz el test' };
 const BARRA = { pagina: 'pregunta-en-la-barra', corto: 'Pide lo tuyo:', largo: 'Di qué necesitas y te decimos qué IA usar y qué escribirle' };
 export const INVITACIONES = {
-  'test-1': { ...TEST, frase: '¿Y a ti cuál te pega? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
-  'barra-1': { ...BARRA, frase: '¿Tienes otro lío? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
-  'test-2': { ...TEST, frase: '¿No sabes cuál usar? Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
-  'barra-2': { ...BARRA, frase: '¿Y tú qué necesitas? Pregunta en la barra, en tokentapas.com.', cartel: 'Pregunta en la barra' },
+  'test-1': { ...TEST, frase: 'Haz el test en tokentapas.com.', cartel: '¿Qué IA te pega?' },
+  'barra-1': { ...BARRA, frase: '¿Otro lío? Pregunta en tokentapas.com.', cartel: 'Pregunta en la barra' },
+  'test-2': { ...TEST, frase: '¿Cuál te pega? Míralo en tokentapas.com.', cartel: '¿Qué IA te pega?' },
+  'barra-2': { ...BARRA, frase: '¿Y lo tuyo? Pregunta en tokentapas.com.', cartel: 'Pregunta en la barra' },
 };
 // Finales propios de una serie (17 dic 2026): no entran en el turno, van siempre con su tipo de vídeo (TIPOS en temas.mjs).
 // Con «pagina: null» se enlaza la página de la que sale el vídeo.

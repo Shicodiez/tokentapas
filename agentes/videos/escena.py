@@ -40,7 +40,8 @@ def main(guion, carpeta, sal_escena, sal_voz):
         if f['id'] == 'cierre': t += .78 if g['gag'] == 'apagon' else .3
         if f['id'] == 'remate': t += .04
         d = v[f['id']]; fs.append(dict(id=f['id'], quien=f['personaje'], archivo=d['archivo'], ini=t, fin=t+d['dur'], trozos=[[[p, u+t, w+t, n] for p, u, w, n in tr] for tr in trocear(d['palabras'])])); t += d['dur']+.15
-    F = {f['id']: f for f in fs}; total = round((fs[-1]['fin']+.62)*30)/30; sol = F['solucion']; rem = F['remate']; cie = F['cierre']
+    F = {f['id']: f for f in fs}; total = round((fs[-1]['fin']+.4)*30)/30; sol = F['solucion']; rem = F['remate']; cie = F['cierre']
+    # el final es corto (.4) para que el vídeo vuelva a empezar antes de que se vayan
     # --- cacharros ---
     pal = [p for tr in sol['trozos'] for p in tr]
     def cuando(palabra, desde=0):

@@ -309,7 +309,8 @@ def pelicula(im, f, plano):
     return im
 # Título: dentro del recorte 3:4 (y 240-1680) que enseñan Instagram, TikTok y YouTube en la cuadrícula del perfil.
 # Antes iba a 205 y salía cortado por arriba (Sergio, 18 dic 2026).
-TITULO_Y = 370
+TITULO_Y = 388
+LETRERO_Y = 268   # letrero fijo con la web: por debajo de la cabecera de Instagram y TikTok, y dentro del recorte 3:4
 def rotulos(im, f):
     """subtítulos y título: encima de la película, para que se lean siempre"""
     t = f/FPS; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); hay = False
@@ -323,6 +324,10 @@ def rotulos(im, f):
                 if vuelta: c.set_line_width(borde*(1.9 if vuelta == 2 else 1)); c.set_source_rgb(*hexc(b2 if vuelta == 2 else '#150b06')); c.stroke()
                 else: c.set_source_rgb(*hexc(col)); c.fill()
         c.restore()
+    # La web, a la vista desde el primer segundo (Claude, 1 ene 2027): la gente aguanta unos 6 segundos y «tokentapas.com» no salía hasta el 15.
+    # Se quita cuando baja el cartel del final, que ya la lleva.
+    if t < ESC['props']['cartel']:
+        hay = True; carton(c, 540, LETRERO_Y, 450, 86, [('tokentapas.com', 2, 56)], 61, -.02+(.008 if int(t*6) % 2 else 0), '#f1e7b4', '#a3241c'); celo(c, 335, LETRERO_Y-30, -.6, 60); celo(c, 745, LETRERO_Y-32, .6, 60)
     R = ESC['rotulo']
     if t < R['fin']:
         hay = True; e = 1+.5*max(0, 1-(t*12//1)/2) if t < .17 else 1; k = int(t*12)
@@ -334,7 +339,7 @@ def rotulos(im, f):
         partes = [(w.upper() if 'tokentapas' not in w else w, '#ff5a36' if i == act else '#fff2b0', 12 if i == act else 0) for i, w in enumerate(ws)]
         c.set_font_size(tam); an = sum(c.text_extents(q[0])[4] for q in partes)+tam*.24*(len(ws)-1); tam = min(tam, tam*850/an); linea(partes, 1545, tam, borde=tam*.2)
     if not hay: return im
-    a = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4); y0, y1 = (TITULO_Y-170, TITULO_Y+420), (1420, 1660)
+    a = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4); y0, y1 = (LETRERO_Y-90, TITULO_Y+420), (1420, 1660)
     for u, v in (y0, y1):
         q = a[u:v]; al = cv2.cvtColor(255-q[..., 3], cv2.COLOR_GRAY2BGR); im[u:v] = cv2.add(cv2.multiply(im[u:v], al, scale=1/255), q[..., :3])
     return im
