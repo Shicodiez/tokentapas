@@ -740,7 +740,8 @@ function tematicas(){
   }).filter(h => h.dominio);
 }
 
-/* Vídeos: "mirar" (sin decidir), "cola" (con Vale, sin salir), "medias", "fuera" (ya publicado), "no" o "caducado" (novedad que no salió a tiempo: agentes/redes/cola.mjs) */
+/* Vídeos: "mirar" (sin decidir), "cola" (con Vale, sin salir), "medias", "fuera" (ya publicado) o "no". Dos colas: primero las novedades en plazo (`hasta`), luego las demás (agentes/redes/cola.mjs) */
+const esNovedad = v => !!v.hasta && v.hasta >= ahoraMadrid().slice(0, 10);
 const NOMBRE_RED = {bluesky:"Bluesky", youtube:"YouTube", instagram:"Instagram", threads:"Threads", pinterest:"Pinterest", tiktok:"TikTok"};
 const FRASES_VIDEO = [["gancho","Cliente"],["pulla","Camarero"],["repregunta","Cliente"],["solucion","Camarero"],["reaccion","Cliente"],["remate","Camarero"]];
 function listaVideos(){
@@ -749,7 +750,7 @@ function listaVideos(){
   return datos.videos.filter(v => v && v.id).map(v => {
     const d = dichas[v.id] || null, salidas = datos.salidos.filter(p => p.video === v.id);
     const faltan = datos.redes.filter(n => (Array.isArray(v.redes) ? v.redes : datos.redes).includes(n) && !salidas.some(p => p.red === n));
-    const estado = salidas.length ? (faltan.length ? "medias" : "fuera") : d && d.orden === "vale" ? (v.hasta && v.hasta < ahoraMadrid().slice(0, 10) ? "caducado" : "cola") : d && d.orden === "no" ? "no" : v.hasta && v.hasta < ahoraMadrid().slice(0, 10) ? "caducado" : "mirar";
+    const estado = salidas.length ? (faltan.length ? "medias" : "fuera") : d && d.orden === "vale" ? "cola" : d && d.orden === "no" ? "no" : "mirar";
     return {...v, estado, salidas, faltan, puesto:d ? d.puesto : 0, mensaje:d && d.mensaje || "", ficha:datos.fichas.find(f => f.id === v.id) || {}};
   });
 }
@@ -1058,7 +1059,7 @@ function pintarEditores(v){
 function pintarVideos(){
   const cont = $("#lista-videos"), todos = listaVideos();
   const de = e => todos.filter(v => v.estado === e);
-  const nov = (a, b) => String(b.hasta || "").localeCompare(String(a.hasta || ""));
+  const plazo = v => esNovedad(v) ? v.hasta : "", nov = (a, b) => plazo(b).localeCompare(plazo(a));
   const cola = de("cola").sort((a, b) => nov(a, b) || a.puesto - b.puesto);
   /* Solo lo pendiente (Sergio, 24 dic 2026). Los devueltos se quedan el mismo día, por si se arrepiente. */
   const hoy = ahoraMadrid().slice(0, 10), devueltoHoy = v => { const d = [...datos.decisiones].reverse().find(x => x.tipo === "video" && x.id === v.id); return !!d && String(d.fecha || "").startsWith(hoy); };
@@ -1074,10 +1075,10 @@ function pintarVideos(){
     const g = v.ficha.guion || {}, t = v.textos || {}, puesto = cola.indexOf(v) + 1;
     const pie = v.estado === "fuera" || v.estado === "medias"
       ? `<div class="sello si">${v.estado === "fuera" ? "¡Publicado!" : "A medias"}</div><div class="bloque">${v.salidas.map(p => `<a href="${esc(enlaceBueno(p.enlace))}" target="_blank" rel="noopener noreferrer">${esc(NOMBRE_RED[p.red] || p.red)} ↗</a>`).join(" · ")}${v.faltan.length ? `<br>Falta: ${esc(v.faltan.map(n => NOMBRE_RED[n] || n).join(", "))}` : ""}</div>`
-      : v.estado === "cola" ? `<div class="sello si">¡Marchando!</div><div class="bloque">${v.hasta ? "Es novedad: va la primera y sale en cuanto toque, entre las 8:00 y las 23:00." : `Puesto ${puesto} de la cola.`}</div><div class="acciones"><button class="btn peq" data-vid="esperar" ${sinLlave?"disabled":""}>Sacarlo de la cola</button></div>`
+      : v.estado === "cola" ? `<div class="sello si">¡Marchando!</div><div class="bloque">${esNovedad(v) ? "Es novedad: va la primera y sale en cuanto toque, entre las 8:00 y las 23:00." : `Puesto ${puesto} de la cola. Las novedades pasan delante.`}</div><div class="acciones"><button class="btn peq" data-vid="esperar" ${sinLlave?"disabled":""}>Sacarlo de la cola</button></div>`
       : v.estado === "no" ? `<div class="sello no">Devuelto</div>${v.mensaje ? `<div class="bloque">«${esc(v.mensaje)}»</div>` : ""}<div class="acciones"><button class="btn peq" data-vid="esperar" ${sinLlave?"disabled":""}>Me lo he pensado mejor</button></div>`
       : estadoRehacer(v.id) && estadoRehacer(v.id).espera ? `<div class="bloque">El «Vale» y el «No» vuelven cuando esté rehecho.</div>`
-      : `${v.hasta ? `<div class="bloque"><b>⏰ Novedad: ${v.hasta === hoy ? "solo vale hoy" : "vale hoy y mañana"}</b>Sale en cuanto le des el Vale. Después ya no se publica.</div>` : ""}<div class="acciones">
+      : `${esNovedad(v) ? `<div class="bloque"><b>⏰ Novedad: ${v.hasta === hoy ? "hoy es el último día" : "hoy o mañana"}</b>Sale en cuanto le des el Vale. Si se pasa el plazo, va a la otra cola y espera su turno.</div>` : ""}<div class="acciones">
           <button class="btn si" data-vid="vale" ${sinLlave?"disabled":""}>✔ Vale, publícalo</button>
           <button class="btn no" data-vid="no" ${sinLlave?"disabled":""}>✘ No</button>
         </div>

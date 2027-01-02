@@ -2,7 +2,8 @@
 // Sale UNO al día, el que lleve más tiempo con su Vale. Si uno se quedó a medias en alguna red, se termina antes.
 // Los vídeos con «redes» (el recopilatorio del mes, solo para YouTube) salen aparte: no le quitan el sitio al del día.
 // LAS NOVEDADES VAN PRIMERO (Sergio, 2 ene 2027: «si una novedad sale hoy, quiero el vídeo hoy o como muy tarde al día siguiente»). Un vídeo con
-// `hasta` (último día en que puede salir) no espera hora ni turno: sale en cuanto tiene el Vale, la más reciente antes. Pasado ese día, no sale.
+// `hasta` (último día en que es novedad) no espera hora ni turno: sale en cuanto tiene el Vale, la más reciente antes.
+// DOS COLAS (Sergio, 2 ene 2027): la de novedades manda. Pasado `hasta`, el vídeo no se pierde: pasa a la otra, que sale cuando no hay novedades.
 // La hora cambia cada día (agentes/redes/horario.json) para saber cuál funciona mejor. Si ya ha pasado, sale en cuanto se mire.
 //   node agentes/redes/cola.mjs   -> si toca, aprueba el vídeo en videos.json, deja la orden y escribe publicar=si en GITHUB_OUTPUT
 import { appendFile } from 'node:fs/promises';
@@ -58,7 +59,7 @@ export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '
     else return { video: novedad.id, motivo: `Sale «${novedad.id}»: es novedad y va primero.` };
     return { video: null, motivo: `«${novedad.id}» es novedad y va primero, pero ${espera}.` };
   }
-  const nuevo = esperan.find((v) => !v.hasta);
+  const nuevo = esperan[0];   // aquí ya no queda ninguna novedad en plazo: las pasadas esperan su turno con las demás
   if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
   if (salidosHoy.size) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
   if (hora < toca) return { video: null, motivo: `«${nuevo.id}» sale hoy a partir de las ${toca}.` };
