@@ -23,6 +23,16 @@
     "ve": 1,
     "total": 1
    }
+  },
+  {
+   "prueba": "factura-mal",
+   "vez": 3,
+   "fecha": "2027-01-02",
+   "respuesta": "Hay un error en la suma (subtotal).\nCálculo correcto de las partidas:\nMano de obra: 3 × 32 € = 96,00 € (correcto)\nGrifo: 1 × 48,50 € = 48,50 € (correcto)\nLatiguillos: 4 × 6,25 € = 25,00 € (correcto)\nSuma correcta: 96 + 48,50 + 25 = 169,50 €\n(En la factura pone 179,50 € → se han sumado 10 € de más).\nIVA 21 % correcto sobre 169,50 €:\n169,50 × 0,21 = 35,595 € → se redondea a 35,60 €.\nTotal correcto: 169,50 + 35,60 = 205,10 €.\nDeberías pagar 205,10 euros (en lugar de los 217,20 € de la factura).",
+   "puntos": {
+    "ve": 1,
+    "total": 1
+   }
   }
  ]
 }
