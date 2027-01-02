@@ -24,6 +24,7 @@ Sale de nuestras cifras de Instagram (16 vídeos, 2.215 personas): en los dos di
 - **Un paso por frase**, y la imagen cambia con cada una.
 - **Un motivo para mandarlo:** la última frase dice «Mándaselo a quien…» con una persona concreta (quien vende, quien estudia, quien tiene un bar). También en `final_instagram`, y en `manda` (cartel, 22 letras). GILDA se queda, pero detrás.
 - `etiquetas`: de 2 a 4, con las palabras que la gente escribe al buscar («quitar fondo foto»). El `titulo`, igual.
+- Ojo al oído: «y sin cuenta» suena a «cincuenta»; mejor «sin registrarte». Leer siempre `oido` en el informe.
 - Ejemplo: `quita-el-fondo-bleed.json`. Los cinco primeros son de antes y no cambian.
 
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
