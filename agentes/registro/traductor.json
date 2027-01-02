@@ -1,14 +1,14 @@
 {
-  "fecha": "2027-01-01T22:03",
-  "fecha_dia": "2027-01-01",
+  "fecha": "2027-01-02T06:31",
+  "fecha_dia": "2027-01-02",
   "estado": "ojo",
-  "resumen": "165 textos traducidos en 11 idiomas; quedan 22.",
-  "segundos": 89,
+  "resumen": "142 textos traducidos en 11 idiomas; quedan 23.",
+  "segundos": 74,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -26,31 +26,35 @@
     },
     "pt": {
       "nombre": "Português",
-      "faltaban": 16,
-      "hechas": 15,
+      "faltaban": 14,
+      "hechas": 12,
       "corregidas": 0,
       "rechazadas": [
         {
           "es": "Instala el plugin: claude plugin install nanolize@nanolize",
+          "fallo": "se ha quedado en español"
+        },
+        {
+          "es": "Chorus Review: revisar código escrito por IA con contexto visual",
           "fallo": "se ha quedado en español"
         }
       ],
       "titulos_largos": 0,
       "titulos_acortados": 0,
-      "quedan": 1
+      "quedan": 2
     },
     "fr": {
       "nombre": "Français",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
-          "es": "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+          "es": "Instala el plugin: claude plugin install nanolize@nanolize",
           "fallo": "se ha quedado en español"
         },
         {
-          "es": "Instala el plugin: claude plugin install nanolize@nanolize",
+          "es": "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
           "fallo": "se ha quedado en español"
         }
       ],
@@ -60,8 +64,8 @@
     },
     "de": {
       "nombre": "Deutsch",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -79,17 +83,17 @@
     },
     "it": {
       "nombre": "Italiano",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
-          "es": "Instala el plugin: claude plugin install nanolize@nanolize",
-          "fallo": "quedan palabras en español: el"
-        },
-        {
           "es": "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
           "fallo": "se ha quedado en español"
+        },
+        {
+          "es": "Instala el plugin: claude plugin install nanolize@nanolize",
+          "fallo": "quedan palabras en español: el"
         }
       ],
       "titulos_largos": 0,
@@ -98,9 +102,9 @@
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "faltaban": 17,
-      "hechas": 15,
-      "corregidas": 0,
+      "faltaban": 15,
+      "hechas": 13,
+      "corregidas": 1,
       "rechazadas": [
         {
           "es": "Instala el plugin: claude plugin install nanolize@nanolize",
@@ -117,8 +121,8 @@
     },
     "tr": {
       "nombre": "Türkçe",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -136,9 +140,9 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "faltaban": 18,
-      "hechas": 15,
-      "corregidas": 0,
+      "faltaban": 16,
+      "hechas": 13,
+      "corregidas": 1,
       "rechazadas": [
         {
           "es": "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
@@ -159,8 +163,8 @@
     },
     "pl": {
       "nombre": "Polski",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -178,16 +182,16 @@
     },
     "ro": {
       "nombre": "Română",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
-          "es": "Instala el plugin: claude plugin install nanolize@nanolize",
+          "es": "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
           "fallo": "se ha quedado en español"
         },
         {
-          "es": "Añade su tienda a Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+          "es": "Instala el plugin: claude plugin install nanolize@nanolize",
           "fallo": "se ha quedado en español"
         }
       ],
@@ -197,8 +201,8 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "faltaban": 17,
-      "hechas": 15,
+      "faltaban": 15,
+      "hechas": 13,
       "corregidas": 0,
       "rechazadas": [
         {
@@ -216,10 +220,10 @@
     }
   },
   "uso": {
-    "llamadas": 88,
-    "entrada": 108471,
-    "salida": 13571
+    "llamadas": 90,
+    "entrada": 112686,
+    "salida": 12895
   },
-  "gasto_dolares": 0.024,
+  "gasto_dolares": 0.025,
   "avisos": []
 }

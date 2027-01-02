@@ -1,15 +1,15 @@
 {
-  "fecha": "2027-01-01T22:04",
-  "fecha_dia": "2027-01-01",
+  "fecha": "2027-01-02T06:32",
+  "fecha_dia": "2027-01-02",
   "estado": "ok",
-  "resumen": "176 textos revisados y dados por buenos, 7 correcciones; quedan 0 sin sello.",
-  "segundos": 70,
+  "resumen": "139 textos revisados y dados por buenos, 8 correcciones; quedan 0 sin sello.",
+  "segundos": 57,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 5260,
-      "por_revisar": 16,
-      "sellados": 16,
+      "en_uso": 5264,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -19,8 +19,8 @@
     "pt": {
       "nombre": "Português",
       "en_uso": 5260,
-      "por_revisar": 16,
-      "sellados": 16,
+      "por_revisar": 9,
+      "sellados": 9,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -29,89 +29,72 @@
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Original : « Literary Critic ». <1>Voir sur prompts.chat</1>. Licence : domaine public (CC0 {n1} Universal).",
+          "ahora": "Original : «Literary Critic». <1>Voir sur prompts.chat</1>. Licence : domaine public (CC0 {n1} Universal).",
+          "motivo": "espacios dentro de las comillas francesas"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "de": {
       "nombre": "Deutsch",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Bleed ist ein brandneuer Foto- und Designeditor, seit dem {n1}. Dezember. Er läuft im Browser am Computer, ist kostenlos und verlangt kein Konto. Mit einem Klick nimmst du den Hintergrund eines Fotos weg, und die Fotos b",
-          "ahora": "Bleed ist ein brandneuer Foto- und Designeditor, seit dem {n1}. Dezember draußen. Er läuft im Browser am Computer, ist kostenlos und verlangt kein Konto. Mit einem Klick nimmst du den Hintergrund eines Fotos weg, und die",
-          "motivo": "«seit dem 29. Dezember» sin año y sin verbo; el original dice «recién salido, del 29 de diciembre»"
-        }
-      ],
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "it": {
       "nombre": "Italiano",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Per la foto di quello che vendi usato, un cartello o un invito, senza pagare un abbonamento né imparare un programmone. Apre anche file di Photoshop (.psd) e PDF, nel caso te ne mandino uno e non hai con cosa aprirlo.",
-          "ahora": "Per la foto di quello che vendi di seconda mano, un cartello o un invito, senza pagare un abbonamento né imparare un programmone. Apre anche file di Photoshop (.psd) e PDF, nel caso te ne mandino uno e non hai con cui ap",
-          "motivo": "«vendi usato» ambiguo; «non hai con cosa aprirlo» literal"
-        }
-      ],
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
+      "rechazadas": 1,
       "quedan": 0
     },
     "id": {
       "nombre": "Bahasa Indonesia",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
-      "corregidos": 3,
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Bleed adalah editor foto dan desain yang baru saja rilis, {n1} Desember. Dibuka di browser komputer, gratis, dan tidak minta akun. Latar foto bisa dihapus dengan satu klik, dan fotomu tetap di komputermu.",
-          "ahora": "Bleed adalah editor foto dan desain yang baru saja dirilis, {n1} Desember. Dibuka di browser komputer, gratis, dan tidak meminta akun. Latar foto bisa dihapus dengan satu klik, dan fotomu tetap di komputermu.",
-          "motivo": "«tidak minta akun» es coloquial y calco; «rilis» mejor «dirilis»"
-        },
-        {
-          "antes": "Baru saja rilis dan berubah tiap hari. Unduh hasil kerjamu: tersimpan di browser itu, dan kalau datanya dihapus, hilang.",
-          "ahora": "Baru saja dirilis dan berubah setiap hari. Unduh hasil kerjamu: tersimpan di browser itu, dan kalau datanya dihapus, hilang.",
-          "motivo": "«rilis» coloquial; «berubah tiap hari» mejor «berubah setiap hari»"
-        },
-        {
-          "antes": "Perhatikan tepinya: kalau fotonya ada tulisan, bisa tersisa bekasnya.",
-          "ahora": "Perhatikan tepinya: kalau di fotonya ada tulisan, bisa tersisa bekasnya.",
-          "motivo": "«kalau fotonya ada tulisan» falta «di»"
+          "antes": "Aku mau kamu berperan sebagai kritikus sastra [bahasa]. Aku akan memberimu beberapa potongan dari sebuah karya sastra. Analisislah dalam konteks yang aku sebutkan, perhatikan genre, tema, struktur alur, tokoh, bahasa dan",
+          "ahora": "Aku mau kamu berperan sebagai kritikus sastra [bahasa]. Aku akan memberimu beberapa potongan dari sebuah karya sastra. Analisislah dalam konteks yang aku sebutkan, perhatikan genre, tema, struktur alur, tokoh, bahasa dan",
+          "motivo": "«Ser o no ser» se traduce como «Ada atau tidak ada»; falta el sujeto «menjadi»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 4,
       "quedan": 0
     },
     "tr": {
       "nombre": "Türkçe",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "İkinci el sattığın şeyin fotoğrafı, bir afiş ya da davetiye için; aidat ödemeden, koca bir program öğrenmeden. Photoshop (.psd) ve PDF dosyalarını da açıyor; biri sana birini yolladıysa ve açacak bir şeyin yoksa iyi olur",
-          "ahora": "İkinci el sattığın şeyin fotoğrafı, bir afiş ya da davetiye için; ücret ödemeden, koca bir program öğrenmeden. Photoshop (.psd) ve PDF dosyalarını da açıyor; biri sana birini yolladıysa ve açacak bir şeyin yoksa diye.",
-          "motivo": "«aidat» no es cuota; «iyi olur» añade matiz"
+          "antes": "[dil] dilinde bir edebiyat eleştirmeni gibi davranmanı istiyorum. Sana bir edebî eserden birkaç parça vereceğim. Bunları belirttiğim bağlam içinde, tür, tema, olay örgüsünün yapısı, karakterler, dil ve üslup ile tarihsel",
+          "ahora": "[dil] dilinde bir edebiyat eleştirmeni gibi davranmanı istiyorum. Sana bir edebî eserden birkaç parça vereceğim. Bunları belirttiğim bağlam içinde, tür, tema, olay örgüsünün yapısı, karakterler, dil ve üslup ile tarihsel",
+          "motivo": "«bitir» no concuerda con «kavrayışla»; suena a calco"
         }
       ],
       "propuestas": [],
@@ -120,48 +103,72 @@
     },
     "nl": {
       "nombre": "Nederlands",
-      "en_uso": 5292,
-      "por_revisar": 16,
-      "sellados": 16,
+      "en_uso": 5296,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 3,
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Chcę, żebyś wcieliła się w krytyka literackiego języka [idioma]. Dam ci kilka fragmentów dzieła literackiego. Przeanalizuj je w kontekście, który podam, zwracając uwagę na gatunek, temat, strukturę fabuły, postacie, języ",
+          "ahora": "Chcę, żebyś wcielił się w krytyka literackiego języka [idioma]. Dam ci kilka fragmentów dzieła literackiego. Przeanalizuj je w kontekście, który podam, zwracając uwagę na gatunek, temat, strukturę fabuły, postacie, język",
+          "motivo": "«wcieliła się» obliga a marcar género; usa forma sin género"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "<1>Cum se folosește:</1> Înlocuiește [idiomă] cu limba în care vrei analiza și lipește fragmentul pe care vrei să-l studiezi. Dacă ai nevoie, adaugă contextul operei înainte de a trimite.",
+          "ahora": "<1>Cum se folosește:</1> Înlocuiește [idiomă] cu limba în care vrei să faci analiza și lipește fragmentul pe care vrei să-l studiezi. Dacă ai nevoie, adaugă contextul operei înainte de a-l trimite.",
+          "motivo": "«vrei analiza» falta «să»; «a trimite» suena literal"
+        },
+        {
+          "antes": "<1>De ce merită:</1> Când AI-ul scrie mult cod, verificarea devine un gât de sticlă; aici vezi de ce s-a făcut schimbarea, nu doar diff-ul.",
+          "ahora": "<1>De ce merită:</1> Când AI scrie mult cod, verificarea devine un punct de blocaj; aici vezi de ce s-a făcut schimbarea, nu doar diff-ul.",
+          "motivo": "«AI-ul» no; «gât de sticlă» es literal, se dice «gât de sticlă» no: «punct de blocaj»"
+        },
+        {
+          "antes": "<1>Pentru cine:</1> Pentru cine vrea să automatizeze sarcini web fără să migreze de pe browser.",
+          "ahora": "<1>Pentru cine:</1> Pentru cei care vor să automatizeze sarcini web fără să migreze de pe browser.",
+          "motivo": "«Pentru cine» repetido y poco natural"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
+      "rechazadas": 2,
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 5297,
-      "por_revisar": 16,
-      "sellados": 16,
+      "en_uso": 5301,
+      "por_revisar": 13,
+      "sellados": 13,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Bleed är en ny fotoredigerare och designverktyg, från {n1} december. Det öppnas i datorns webbläsare, är gratis och ber inte om något konto. Ta bort bakgrunden på ett foto med ett klick, och fotona stannar på din dator.",
-          "ahora": "Bleed är en ny fotoredigerare och ett nytt designverktyg, från {n1} december. Det öppnas i datorns webbläsare, är gratis och ber inte om något konto. Ta bort bakgrunden på ett foto med ett klick, och fotona stannar på di",
-          "motivo": "concordancia: «en ny fotoredigerare och designverktyg»"
+          "antes": "Original: ”Literary Critic”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
+          "ahora": "Original: ”Literary Critic”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
+          "motivo": "«public domain» en inglés"
         }
       ],
       "propuestas": [],
@@ -170,10 +177,10 @@
     }
   },
   "uso": {
-    "llamadas": 23,
-    "entrada": 28285,
-    "salida": 1867
+    "llamadas": 26,
+    "entrada": 29787,
+    "salida": 1886
   },
-  "gasto_dolares": 0.005,
+  "gasto_dolares": 0.006,
   "avisos": []
 }
