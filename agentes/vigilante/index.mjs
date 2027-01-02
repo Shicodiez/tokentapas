@@ -627,7 +627,9 @@ async function main() {
     : null;
   // Solo las del Guionista: las de Claude taparían que él se ha parado.
   const ultimaGuiaFecha = ultimaGuiaDelGuionista(temasGuionista, hoy)?.fecha ?? null;
-  if (ultimaGuiaFecha && pendientesTemas > 0) {
+  // En pausa (agentes/guionista/PAUSA, con la fecha en que se reanuda) no es un fallo; se le da una semana más para la primera guía.
+  const pausa = String((await leerTexto(path.join(RAIZ, 'agentes', 'guionista', 'PAUSA')).catch(() => '')) ?? '').slice(0, 10); const enPausa = /^\d{4}-\d{2}-\d{2}$/.test(pausa) && diasEntre(pausa, hoy) < 8;
+  if (ultimaGuiaFecha && pendientesTemas > 0 && !enPausa) {
     const dias = diasEntre(ultimaGuiaFecha, hoy);
     if (dias !== null && dias > 9) {
       avisos.push(

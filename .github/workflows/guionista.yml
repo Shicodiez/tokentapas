@@ -51,6 +51,9 @@ jobs:
             echo "parado=true" >> "$GITHUB_OUTPUT"
             echo "### Freno echado" >> "$GITHUB_STEP_SUMMARY"
             echo "Existe el archivo agentes/PARADA, así que el Guionista no hace nada." >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f agentes/guionista/PAUSA ] && [[ "$(TZ=Europe/Madrid date +%F)" < "$(head -c 10 agentes/guionista/PAUSA)" ]]; then
+            echo "parado=true" >> "$GITHUB_OUTPUT"
+            echo "En pausa hasta el $(head -c 10 agentes/guionista/PAUSA): agentes/guionista/PAUSA dice por qué." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "parado=false" >> "$GITHUB_OUTPUT"
           fi
