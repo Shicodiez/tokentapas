@@ -67,10 +67,13 @@ export const novedades: Novedad[] = Object.entries(mdFiles)
     indexar: m.frontmatter.indexar !== false,
     // «repetida: se ha juntado con <slug>»: su noticia ya sale como «Actualización» en la principal.
     juntadaCon: (String(m.frontmatter.motivo_no_indexar ?? '').match(/se ha juntado con ([a-z0-9-]+)/) ?? [])[1] ?? null,
+    conVideo: typeof m.frontmatter.con_video === 'string',
     texto: typeof m.rawContent === 'function' ? m.rawContent() : '',
   }))
-  .filter((n) => n.tipo !== null && !novedadConPago(n.titulo, n.resumen, n.texto))
-  .map(({ texto, ...n }) => n as Novedad)
+  // Los artículos que acompañan a un vídeo de novedad (`con_video`) pueden decir «gratis», «sin pagar» o «suscripción», igual que las guías: el ahorro es parte
+  // de la noticia (Sergio, 1 y 2 ene 2027). Precios, monedas y nombres de planes siguen sin pasar.
+  .filter((n) => n.tipo !== null && !novedadConPago(...[n.titulo, n.resumen, n.texto].map((t) => (n.conVideo ? String(t ?? '').replace(/gratis|de pago|suscripci[oó]n(es)?|sin pagar/gi, ' ') : t))))
+  .map(({ texto, conVideo, ...n }) => n as Novedad)
   .sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 
 // Para las listas (portada, /novedades/, fichas): sin las juntadas, que ya salen dentro de la principal.

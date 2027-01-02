@@ -42,6 +42,8 @@ export function fallosDidactico(g, hoy = hoyMadrid()) {
   if (!g.frases?.some((x) => x.escena === 'avisos')) f.push('falta el aviso de lo que puede salir mal');
   if (!g.fuentes?.length || !g.fuentes.every((u) => /^https:\/\//.test(u))) f.push('fuentes: los enlaces oficiales donde se han comprobado los pasos');
   const dias = (Date.parse(hoy) - Date.parse(g.comprobado ?? '')) / 864e5; if (!(dias >= 0 && dias <= 30)) f.push('comprobado: hace más de 30 días, hay que volver a mirarlo');
+  // Novedad = vídeo Y artículo (Sergio, 2 ene 2027): el vídeo lleva a su artículo de /novedades/, con qué es, qué se ahorra, los pasos y las pegas.
+  if (!DE_ANTES.has(g.id) && !TARDE.has(g.id) && !/^\/novedades\/[a-z0-9-]+\/$/.test(g.pagina ?? '')) f.push('pagina: una novedad lleva a su artículo de /novedades/');
   if (!/^\/.*\/$/.test(g.pagina ?? '')) f.push('pagina: la dirección de nuestra web, con barras');
   for (const x of g.frases ?? []) for (const p of x.piezas ?? []) if (!PIEZAS.includes(p.tipo)) f.push(`${x.id}: no hay ninguna pieza «${p.tipo}»`);
   for (const t of dicho) if (/[\d@#/\\()[\]{}<>]|https?:|\p{Extended_Pictographic}/u.test(t)) f.push(`«${t.slice(0, 40)}»: números y signos, con letras`);
