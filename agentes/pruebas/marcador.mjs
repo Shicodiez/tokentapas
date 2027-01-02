@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict'; import { marcador } from '../analista/marcador.mjs';
+const m = marcador({ paginas: [{ ruta: '/ia/a/', v: 'PASS' }, { ruta: '/en/ai/a/', v: 'NEUTRAL' }, { ruta: '/', v: 'PASS' }], busquedas: [{ ruta: '/ia/a/', impresiones: 5, clics: 0, posicion: 9 }, { ruta: '/', impresiones: 1, clics: 1, posicion: 20 }, { ruta: '/', impresiones: 2, clics: 1, posicion: 8 }], origen: new Map([['en', { ai: 'ia' }]]) });
+assert.deepEqual(m['Fichas de cada IA'], { paginas: 2, guardadas: 1, aparecen: 1, top10: 1, con_clic: 0, apariciones: 5, clics: 0 }); assert.equal(m['Lo demás'].clics, 2); console.log('OK   el marcador cuenta páginas que la gente encuentra, no páginas publicadas');
