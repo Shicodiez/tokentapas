@@ -1,8 +1,8 @@
 {
  "ia": "grok",
  "version": 1,
- "como": "a mano, en grok.com, por una persona; se le pidió hacerlo sin iniciar sesión",
- "modelo_en_pantalla": null,
+ "como": "a mano, por una persona, en la aplicación de Grok para el móvil, versión gratis; no consta si con la sesión iniciada",
+ "modelo_en_pantalla": "Fast (es el modo que pone en pantalla; el número del modelo no sale)",
  "respuestas": [
   {
    "prueba": "factura-mal",
@@ -51,6 +51,13 @@
    "puntos": {
     "bien": 2
    }
+  }
+ ],
+ "limites": [
+  {
+   "fecha": "2027-01-02",
+   "hora": "16:05",
+   "que": "«Límite de mensajes alcanzado. Inténtalo de nuevo más tarde o mejora a Premium». Salió al mandar el sexto mensaje de la prueba. No dice cuándo se renueva. No consta si ese día se habían mandado otros antes."
   }
  ]
 }

@@ -19,3 +19,6 @@ Cada prueba vale 2; cinco pruebas por tres veces, 30 puntos como mucho. Se ense�
 ## Grok, condiciones miradas el 2 ene 2027
 - Uso aceptable (14 ago 2026): prohíbe usar robots para entrar en el servicio. **Claude no puede hacer las pruebas en grok.com.**
 - Publicar las respuestas: sus preguntas frecuentes lo permiten y piden decir que son de Grok; las condiciones (27 oct 2026) hablan además de pedir permiso. Las dos cosas no casan: se cita siempre a Grok y no se usa su logotipo.
+
+## Los límites también son un resultado (2 ene 2027)
+Si la versión gratis corta a media prueba, se apunta la hora, el mensaje y cuántos se habían mandado. Se sigue cuando deje, con la misma cuenta o sin ella, como se empezó: no se cambia de cuenta ni de aparato para saltarse el límite, y no se paga para acabar antes.
