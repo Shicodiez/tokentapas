@@ -41,6 +41,9 @@ Sale de nuestras cifras de Instagram (16 vídeos, 2.215 personas): en los dos di
 
 **Si un vídeo se vuelve a grabar**, antes se hace `git pull` y se mira si ya tiene el Vale en `control/decisiones.json`. Si lo tiene, no se sustituye: se hace otro con otro `id`. Por si acaso, un Vale anterior a `grabado` no cuenta, ni en la cola ni en La cocina.
 
+## Idea por probar: la línea del tiempo con banderas (2 ene 2027)
+Vista en un vídeo de otro que pasó Sergio (59 segundos; 522 «me gusta», 501 comentarios, 1.777 guardados). Abajo hay una línea que avanza, con una bandera por cada paso dado y otra por delante que pone «PRUEBA ?» desde la mitad: se ve que falta algo por contar. Se puede hacer con nuestro estilo (sin copiar su dibujo ni sus textos) en los que llevan `intriga`. Probarla en uno solo y mirar la nota.
+
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
 Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las visitas pueden llevar publicidad pagada: desde fuera no se sabe.
 

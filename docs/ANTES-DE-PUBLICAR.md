@@ -22,3 +22,6 @@ Se le dice **antes**, en una frase y con el dato, y se le propone la versión se
 - Ver en vivo lo que ha cambiado.
 - Apuntarlo en `historial.md` con la fecha, para poder comparar.
 - La alarma (`agentes/vigilante/lib/google.mjs`) avisa si las apariciones caen a menos de la mitad, si Google suelta páginas o si aparecen demasiadas de golpe.
+
+## Intercambios de enlaces: no (2 ene 2027)
+Ni Distribb ni otra red que cambie enlaces por enlaces, los ponga sola o los venda. Google lo pone como ejemplo de abuso («Link to me and I'll link to you») y avisa de que esas webs pueden bajar o desaparecer de los resultados. Los enlaces se consiguen pidiéndolos a quien le pueda servir la página (los correos) y publicando datos propios que otros quieran citar (el laboratorio).
