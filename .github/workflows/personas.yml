@@ -1,0 +1,37 @@
+name: Visitas de personas
+
+# Cada mañana: cuántas visitas de los últimos 30 días son de personas y no de robots. Sin IA y sin coste.
+on:
+  schedule:
+    - cron: "20 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: personas
+  cancel-in-progress: false
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Contar
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: node agentes/analista/personas.mjs
+      - name: Guardar
+        run: |
+          git config user.name "Analista TokenTapas"
+          git config user.email "analista@tokentapas.com"
+          git add control/personas.json
+          git diff --cached --quiet && exit 0
+          git commit -m "[CF-Pages-Skip] Visitas de personas: $(date -u +%F)"
+          git push || (git pull --rebase && git push)
