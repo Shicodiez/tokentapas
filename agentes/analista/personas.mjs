@@ -5,7 +5,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escribirJson, leerJson } from '../comun/util.mjs';
-import { elegirSitio, listarSitios, redDe } from './lib/cloudflare.mjs';
+import { redDe } from './lib/cloudflare.mjs';
 
 const ESPANOL = new Set(['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'EC', 'VE', 'UY', 'PY', 'BO', 'CR', 'PA', 'DO', 'GT', 'HN', 'SV', 'NI', 'CU', 'PR']);
 const PROPIOS = /(^|\.)tokentapas\.(com|pages\.dev)$/;
@@ -35,9 +35,9 @@ async function pedir({ token, account, siteTag, desde, hasta }) {
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const token = process.env.CF_API_TOKEN, account = process.env.CF_ACCOUNT_ID, dia = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
-  const sitios = await listarSitios({ token, account }); const sitio = elegirSitio(sitios, 'tokentapas.pages.dev'); if (!sitio) throw new Error('No encuentro la web en Cloudflare');
+  const siteTag = process.env.CF_SITE_TAG; if (!siteTag) throw new Error('Falta CF_SITE_TAG');
   // De día en día: así Cloudflare no corta ni redondea los números.
-  const filas = []; for (let n = -30; n <= -1; n++) filas.push(...await pedir({ token, account, siteTag: sitio.site_tag, desde: dia(n), hasta: dia(n) }));
+  const filas = []; for (let n = -30; n <= -1; n++) filas.push(...await pedir({ token, account, siteTag, desde: dia(n), hasta: dia(n) }));
   const ruta = path.join(process.cwd(), 'control/personas.json'); const antes = await leerJson(ruta, {});
   const mes = contar(filas), semana = contar(filas.filter((f) => f.dimensions.date >= dia(-7)));
   const historia = { ...(antes.historia ?? {}), [dia(0)]: mes.personas };
