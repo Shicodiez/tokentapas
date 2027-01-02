@@ -1,156 +1,43 @@
 {
-  "fecha": "2027-01-02T06:32",
+  "fecha": "2027-01-02T10:41",
   "fecha_dia": "2027-01-02",
   "estado": "ok",
-  "resumen": "139 textos revisados y dados por buenos, 8 correcciones; quedan 0 sin sello.",
-  "segundos": 57,
+  "resumen": "213 textos revisados y dados por buenos, 27 correcciones; quedan 0 sin sello.",
+  "segundos": 96,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 5264,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
+      "en_uso": 5283,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "Have Git, Python {n1} or later, and Claude Code with your session signed in installed.",
+          "ahora": "Have Git, Python {n1} or later, and Claude Code installed, with your session signed in.",
+          "motivo": "Orden de palabras forzado; suena a traducción literal"
+        }
+      ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 5260,
-      "por_revisar": 9,
-      "sellados": 9,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "fr": {
-      "nombre": "Français",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
+      "en_uso": 5283,
+      "por_revisar": 23,
+      "sellados": 23,
+      "corregidos": 2,
       "ejemplos": [
         {
-          "antes": "Original : « Literary Critic ». <1>Voir sur prompts.chat</1>. Licence : domaine public (CC0 {n1} Universal).",
-          "ahora": "Original : «Literary Critic». <1>Voir sur prompts.chat</1>. Licence : domaine public (CC0 {n1} Universal).",
-          "motivo": "espacios dentro de las comillas francesas"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 1,
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Aku mau kamu berperan sebagai kritikus sastra [bahasa]. Aku akan memberimu beberapa potongan dari sebuah karya sastra. Analisislah dalam konteks yang aku sebutkan, perhatikan genre, tema, struktur alur, tokoh, bahasa dan",
-          "ahora": "Aku mau kamu berperan sebagai kritikus sastra [bahasa]. Aku akan memberimu beberapa potongan dari sebuah karya sastra. Analisislah dalam konteks yang aku sebutkan, perhatikan genre, tema, struktur alur, tokoh, bahasa dan",
-          "motivo": "«Ser o no ser» se traduce como «Ada atau tidak ada»; falta el sujeto «menjadi»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "[dil] dilinde bir edebiyat eleştirmeni gibi davranmanı istiyorum. Sana bir edebî eserden birkaç parça vereceğim. Bunları belirttiğim bağlam içinde, tür, tema, olay örgüsünün yapısı, karakterler, dil ve üslup ile tarihsel",
-          "ahora": "[dil] dilinde bir edebiyat eleştirmeni gibi davranmanı istiyorum. Sana bir edebî eserden birkaç parça vereceğim. Bunları belirttiğim bağlam içinde, tür, tema, olay örgüsünün yapısı, karakterler, dil ve üslup ile tarihsel",
-          "motivo": "«bitir» no concuerda con «kavrayışla»; suena a calco"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 5296,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 3,
-      "quedan": 0
-    },
-    "pl": {
-      "nombre": "Polski",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Chcę, żebyś wcieliła się w krytyka literackiego języka [idioma]. Dam ci kilka fragmentów dzieła literackiego. Przeanalizuj je w kontekście, który podam, zwracając uwagę na gatunek, temat, strukturę fabuły, postacie, języ",
-          "ahora": "Chcę, żebyś wcielił się w krytyka literackiego języka [idioma]. Dam ci kilka fragmentów dzieła literackiego. Przeanalizuj je w kontekście, który podam, zwracając uwagę na gatunek, temat, strukturę fabuły, postacie, język",
-          "motivo": "«wcieliła się» obliga a marcar género; usa forma sin género"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "ro": {
-      "nombre": "Română",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "<1>Cum se folosește:</1> Înlocuiește [idiomă] cu limba în care vrei analiza și lipește fragmentul pe care vrei să-l studiezi. Dacă ai nevoie, adaugă contextul operei înainte de a trimite.",
-          "ahora": "<1>Cum se folosește:</1> Înlocuiește [idiomă] cu limba în care vrei să faci analiza și lipește fragmentul pe care vrei să-l studiezi. Dacă ai nevoie, adaugă contextul operei înainte de a-l trimite.",
-          "motivo": "«vrei analiza» falta «să»; «a trimite» suena literal"
+          "antes": "Um app para revisar mudanças de código com especificações, diagramas, pré-visualizações e percursos de código num só lugar.",
+          "ahora": "Um aplicativo para revisar mudanças de código com especificações, diagramas, pré-visualizações e navegação pelo código num só lugar.",
+          "motivo": "«Um app» no es natural en portugués de Brasil; además «percursos de código» suena literal"
         },
         {
-          "antes": "<1>De ce merită:</1> Când AI-ul scrie mult cod, verificarea devine un gât de sticlă; aici vezi de ce s-a făcut schimbarea, nu doar diff-ul.",
-          "ahora": "<1>De ce merită:</1> Când AI scrie mult cod, verificarea devine un punct de blocaj; aici vezi de ce s-a făcut schimbarea, nu doar diff-ul.",
-          "motivo": "«AI-ul» no; «gât de sticlă» es literal, se dice «gât de sticlă» no: «punct de blocaj»"
-        },
-        {
-          "antes": "<1>Pentru cine:</1> Pentru cine vrea să automatizeze sarcini web fără să migreze de pe browser.",
-          "ahora": "<1>Pentru cine:</1> Pentru cei care vor să automatizeze sarcini web fără să migreze de pe browser.",
-          "motivo": "«Pentru cine» repetido y poco natural"
+          "antes": "Se seu projeto cresceu muito, o agente gasta um monte só para ler. Com uma versão menor que faça o que você de fato usa, ler e alterar custa menos. Também serve para entender um projeto alheio ficando com o essencial.",
+          "ahora": "Se seu projeto cresceu muito, o agente gasta um monte só para lê-lo. Com uma versão menor que faça o que você de fato usa, lê-la e alterá-la custa menos. Também serve para entender um projeto alheio ficando com o essenci",
+          "motivo": "«gasta um monte só para ler» y «ler e alterar custa menos» suenan literales; falta el objeto de «ler»"
         }
       ],
       "propuestas": [],
@@ -158,29 +45,246 @@
       "rechazadas": 2,
       "quedan": 0
     },
-    "sv": {
-      "nombre": "Svenska",
-      "en_uso": 5301,
-      "por_revisar": 13,
-      "sellados": 13,
+    "fr": {
+      "nombre": "Français",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 3,
+      "ejemplos": [
+        {
+          "antes": "Aie Git, Python {n1} ou plus récent et Claude Code installés, avec la session ouverte.",
+          "ahora": "Aie Git, Python {n1} ou plus récent et Claude Code installés, avec la session connectée.",
+          "motivo": "«Aie… installés» es incorrecto; «session ouverte» no es «sesión iniciada»"
+        },
+        {
+          "antes": "Les chiffres d’économie viennent de ses auteurs : vérifie avec ton projet.",
+          "ahora": "Les chiffres d’économie viennent de leurs auteurs : vérifie avec ton projet.",
+          "motivo": "«ses auteurs» no concuerda con «chiffres»"
+        },
+        {
+          "antes": "Ne touche pas à ta branche et ne pousse rien, sauf si tu le demandes.",
+          "ahora": "Il ne touche pas à ta branche et ne pousse rien, sauf si tu le demandes.",
+          "motivo": "«Ne touche pas» y «ne pousse rien» sin sujet suenan a imperativo"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 5,
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 7,
+      "ejemplos": [
+        {
+          "antes": "Ein Codeprojekt mit nanolize und Claude Code schrumpfen",
+          "ahora": "Ein Codeprojekt mit nanolize und Claude Code verkleinern",
+          "motivo": "«schrumpfen» suena literal; mejor «verkleinern»"
+        },
+        {
+          "antes": "nanolize: Schrumpfe dein Projekt mit Claude Code oder Codex",
+          "ahora": "nanolize: Verkleinere dein Projekt mit Claude Code oder Codex",
+          "motivo": "«Schrumpfe» suena literal; mejor «Verkleinere»"
+        },
+        {
+          "antes": "nanolize ist ein freies Tool von NVIDIA. Dein Programmier-Agent schreibt das Projekt in einer kleineren Version auf einem eigenen Branch neu, und du markierst die Funktionen, die bleiben.",
+          "ahora": "nanolize ist ein quelloffenes Tool von NVIDIA. Dein Coding-Agent schreibt das Projekt in einer kleineren Version auf einem eigenen Branch neu, und du markierst die Funktionen, die bleiben.",
+          "motivo": "«Programmier-Agent» ungebräuchlich; «freies Tool» klingt nach Gratis-Tool"
+        },
+        {
+          "antes": "Füge seinen Store zu Claude Code hinzu: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+          "ahora": "Füge seinen Marktplatz zu Claude Code hinzu: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+          "motivo": "«Store» statt «Marktplatz»"
+        },
+        {
+          "antes": "Lass deine Tests über die kleine Version laufen, die im Ordner nanolize-runs liegt, bevor du sie einsetzt.",
+          "ahora": "Lass deine Tests gegen die kleine Version laufen, die im Ordner nanolize-runs liegt, bevor du sie einsetzt.",
+          "motivo": "«Lass deine Tests über die kleine Version laufen» unklar; «bevor du sie einsetzt» verändert den Bezug"
+        },
+        {
+          "antes": "Die Sparzahlen stammen von den Entwicklern: Prüf es mit deinem Projekt.",
+          "ahora": "Die Sparzahlen stammen von den Autoren: Prüf es mit deinem Projekt.",
+          "motivo": "«Entwickler» statt «Autoren»"
+        },
+        {
+          "antes": "Es bleibt nur, was du markierst: Das Original kann mehr.",
+          "ahora": "Es bleibt nur das, was du markierst: Das Original kann mehr.",
+          "motivo": "«Es bleibt nur, was du markierst» unidiomatisch"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Fai passare i tuoi test sulla versione piccola, che resta nella cartella nanolize-runs, prima di usarla.",
+          "ahora": "Esegui i tuoi test sulla versione piccola, che resta nella cartella nanolize-runs, prima di usarla.",
+          "motivo": "«fai passare i test» no es natural"
+        },
+        {
+          "antes": "Non tocca il tuo ramo né carica niente, a meno che tu non glielo chieda.",
+          "ahora": "Non tocca il tuo ramo né fa push di niente, a meno che tu non glielo chieda.",
+          "motivo": "«carica» ambiguo; mejor «non fa push»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
       "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Original: ”Literary Critic”. <1>Se på prompts.chat</1>. Licens: public domain (CC0 {n1} Universal).",
-          "ahora": "Original: ”Literary Critic”. <1>Se på prompts.chat</1>. Licens: allmän egendom (CC0 {n1} Universal).",
-          "motivo": "«public domain» en inglés"
+          "antes": "nanolize adalah alat bebas dari NVIDIA. Agen pemrogramanmu menulis ulang proyek jadi versi yang lebih kecil, di cabang terpisah, dan kamu menandai fungsi yang dipertahankan.",
+          "ahora": "nanolize adalah alat sumber terbuka dari NVIDIA. Agen pemrogramanmu menulis ulang proyek jadi versi yang lebih kecil, di cabang terpisah, dan kamu menandai fungsi yang dipertahankan.",
+          "motivo": "«bebas» no es «libre» (open source); «programar» es verbo, no sustantivo"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 4,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "nanolize, NVIDIA'nın ücretsiz bir aracı. Kodlama ajanın projeyi ayrı bir dalda daha küçük bir sürüme yeniden yazar, sen de hangi fonksiyonların kalacağını işaretlersin.",
+          "ahora": "nanolize, NVIDIA'nın ücretsiz bir aracı. Programlama ajanın projeyi ayrı bir dalda daha küçük bir sürüme yeniden yazar, sen de hangi fonksiyonların kalacağını işaretlersin.",
+          "motivo": "«Kodlama ajanın» raro; «programar» es «programlama»"
+        },
+        {
+          "antes": "Projen çok büyüdüyse ajan sadece okumak için bile bir sürü harcıyor. Gerçekten kullandığın şeyi yapan küçük bir sürümü okumak ve değiştirmek ona daha az maliyetli gelir. Başkasının projesini anlamak için de işe yarar; öz",
+          "ahora": "Projen çok büyüdüyse ajan sadece okumak için bile bir sürü harcıyor. Gerçekten kullandığın şeyi yapan küçük bir sürümü okumak ve değiştirmek ona daha az maliyetli olur. Başkasının projesini anlamak için de işe yarar; özü",
+          "motivo": "«ona daha az maliyetli gelir» literal; «özü tutarsın» raro"
+        },
+        {
+          "antes": "Tasarruf rakamları yazarlarının: kendi projenle dene.",
+          "ahora": "Tasarruf rakamları yazarlarının verileri: kendi projenle dene.",
+          "motivo": "«yazarlarının» incompleto; falta «verileri»"
+        },
+        {
+          "antes": "Gemini'de bunlara defter deniyor ve gemini.google.com menüsünde. Kaynaklarını, talimatlarını ve sohbetlerini saklar. <1>Resmî sitesine bak</1>.",
+          "ahora": "Gemini'de bunlara defter deniyor ve gemini.google.com menüsünde bulunuyor. Kaynaklarını, talimatlarını ve sohbetlerini saklar. <1>Resmî sitesine bak</1>.",
+          "motivo": "«bunlara defter deniyor» y «menüsünde» incompleto"
+        },
+        {
+          "antes": "ChatGPT’de bunlara Projeler deniyor: kenar çubuğunda “Projeler”in yanındaki “+”. İçine sadece o konuya özel sohbetler, dosyalar ve talimatlar koyarsın. <1>Resmî sitesinden bak</1>.",
+          "ahora": "ChatGPT’de bunlara Projeler deniyor: kenar çubuğunda “Projeler”in yanındaki “+”. İçine sadece o konuya özel sohbetler, dosyalar ve talimatlar koyarsın. <1>Resmî sitesine bak</1>.",
+          "motivo": "«Resmî sitesinden bak» incorrecto; debe ser «Resmî sitesine bak»"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 3,
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 5315,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 5,
+      "ejemplos": [
+        {
+          "antes": "Klein een codeproject in met nanolize en Claude Code",
+          "ahora": "Verklein een codeproject met nanolize en Claude Code",
+          "motivo": "«Klein» no es verbo; falta concordancia"
+        },
+        {
+          "antes": "nanolize: klein je project in met Claude Code of Codex",
+          "ahora": "nanolize: verklein je project met Claude Code of Codex",
+          "motivo": "«Klein» no es verbo"
+        },
+        {
+          "antes": "Als je project flink is gegroeid, verbruikt de agent een hoop alleen al met lezen. Met een kleine versie die doet wat je echt gebruikt, kost lezen en aanpassen minder. Het is ook handig om een andermans project te begrij",
+          "ahora": "Als je project flink is gegroeid, verbruikt de agent een hoop alleen al met lezen. Met een kleine versie die doet wat je echt gebruikt, kost lezen en aanpassen minder. Het is ook handig om andermans project te begrijpen ",
+          "motivo": "«een andermans project» is ongrammaticaal"
+        },
+        {
+          "antes": "Zorg dat Git, Python {n1} of nieuwer en Claude Code met een ingelogde sessie geïnstalleerd zijn.",
+          "ahora": "Zorg dat Git, Python {n1} of nieuwer en Claude Code geïnstalleerd zijn, met Claude Code ingelogd.",
+          "motivo": "«met een ingelogde sessie» klinkt vertaald; «geïnstalleerd zijn» met opsomming"
+        },
+        {
+          "antes": "Voeg zijn winkel toe aan Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+          "ahora": "Voeg de marketplace toe aan Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
+          "motivo": "«winkel» is geen marketplace"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 4,
+      "quedan": 0
+    },
+    "pl": {
+      "nombre": "Polski",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 6,
+      "quedan": 0
+    },
+    "ro": {
+      "nombre": "Română",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 1,
+      "ejemplos": [
+        {
+          "antes": "În Gemini se numesc cuadernos și sunt în meniul de pe gemini.google.com. Îți păstrează sursele, instrucțiunile și conversațiile. <1>Vezi pe site-ul lor oficial</1>.",
+          "ahora": "În Gemini se numesc caiete și sunt în meniul de pe gemini.google.com. Îți păstrează sursele, instrucțiunile și conversațiile. <1>Vezi pe site-ul lor oficial</1>.",
+          "motivo": "«cuadernos» está en español; en rumano es «caiete»"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
+    },
+    "sv": {
+      "nombre": "Svenska",
+      "en_uso": 5320,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 26,
-    "entrada": 29787,
-    "salida": 1886
+    "llamadas": 32,
+    "entrada": 40720,
+    "salida": 5346
   },
-  "gasto_dolares": 0.006,
+  "gasto_dolares": 0.009,
   "avisos": []
 }
