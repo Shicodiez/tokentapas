@@ -1,43 +1,32 @@
 {
-  "fecha": "2027-01-02T10:41",
+  "fecha": "2027-01-02T11:14",
   "fecha_dia": "2027-01-02",
   "estado": "ok",
-  "resumen": "213 textos revisados y dados por buenos, 27 correcciones; quedan 0 sin sello.",
-  "segundos": 96,
+  "resumen": "209 textos revisados y dados por buenos, 16 correcciones; quedan 0 sin sello.",
+  "segundos": 67,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 5283,
+      "en_uso": 5301,
       "por_revisar": 19,
       "sellados": 19,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Have Git, Python {n1} or later, and Claude Code with your session signed in installed.",
-          "ahora": "Have Git, Python {n1} or later, and Claude Code installed, with your session signed in.",
-          "motivo": "Orden de palabras forzado; suena a traducción literal"
-        }
-      ],
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 5283,
-      "por_revisar": 23,
-      "sellados": 23,
-      "corregidos": 2,
+      "en_uso": 5301,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Um app para revisar mudanças de código com especificações, diagramas, pré-visualizações e percursos de código num só lugar.",
-          "ahora": "Um aplicativo para revisar mudanças de código com especificações, diagramas, pré-visualizações e navegação pelo código num só lugar.",
-          "motivo": "«Um app» no es natural en portugués de Brasil; además «percursos de código» suena literal"
-        },
-        {
-          "antes": "Se seu projeto cresceu muito, o agente gasta um monte só para ler. Com uma versão menor que faça o que você de fato usa, ler e alterar custa menos. Também serve para entender um projeto alheio ficando com o essencial.",
-          "ahora": "Se seu projeto cresceu muito, o agente gasta um monte só para lê-lo. Com uma versão menor que faça o que você de fato usa, lê-la e alterá-la custa menos. Também serve para entender um projeto alheio ficando com o essenci",
-          "motivo": "«gasta um monte só para ler» y «ler e alterar custa menos» suenan literales; falta el objeto de «ler»"
+          "antes": "Se você só usa o celular, melhor procurar outra opção: foi pensado para a tela do computador. E se for guardar ali trabalhos importantes, baixe sempre uma cópia. É um programa recém-nascido, muda todo dia e o que você fa",
+          "ahora": "Se você só usa o celular, melhor procurar outra opção: foi pensado para a tela do computador. E se for guardar ali trabalhos importantes, baixe sempre uma cópia. É um programa recém-nascido, muda todo dia e o que você fa",
+          "motivo": "trato de você: «Se você só usa» y «se for guardar» mezclan; además «perde» sin sujeto"
         }
       ],
       "propuestas": [],
@@ -47,73 +36,25 @@
     },
     "fr": {
       "nombre": "Français",
-      "en_uso": 5320,
+      "en_uso": 5338,
       "por_revisar": 19,
       "sellados": 19,
       "corregidos": 3,
       "ejemplos": [
         {
-          "antes": "Aie Git, Python {n1} ou plus récent et Claude Code installés, avec la session ouverte.",
-          "ahora": "Aie Git, Python {n1} ou plus récent et Claude Code installés, avec la session connectée.",
-          "motivo": "«Aie… installés» es incorrecto; «session ouverte» no es «sesión iniciada»"
+          "antes": "Bleed est un programme pour retoucher des photos et faire des designs qui tourne dans le navigateur. Il est sorti le {n1} décembre, il est gratuit et ne demande pas de t’inscrire. On l’a testé sur un ordinateur sous Wind",
+          "ahora": "Bleed est un programme pour retoucher des photos et créer des visuels qui tourne dans le navigateur. Il est sorti le {n1} décembre, il est gratuit et ne demande pas de t’inscrire. On l’a testé sur un ordinateur sous Wind",
+          "motivo": "«faire des designs» suena a calco; mejor «créer des visuels»"
         },
         {
-          "antes": "Les chiffres d’économie viennent de ses auteurs : vérifie avec ton projet.",
-          "ahora": "Les chiffres d’économie viennent de leurs auteurs : vérifie avec ton projet.",
-          "motivo": "«ses auteurs» no concuerda con «chiffres»"
+          "antes": "Sur l’ordinateur, va sur bleed.build/app. Tu verras un design d’exemple ; pas besoin de compte.",
+          "ahora": "Sur l’ordinateur, va sur bleed.build/app. Tu verras un modèle d’exemple ; pas besoin de compte.",
+          "motivo": "«design d’exemple» es calco; «un modèle d’exemple»"
         },
         {
-          "antes": "Ne touche pas à ta branche et ne pousse rien, sauf si tu le demandes.",
-          "ahora": "Il ne touche pas à ta branche et ne pousse rien, sauf si tu le demandes.",
-          "motivo": "«Ne touche pas» y «ne pousse rien» sin sujet suenan a imperativo"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 5320,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 7,
-      "ejemplos": [
-        {
-          "antes": "Ein Codeprojekt mit nanolize und Claude Code schrumpfen",
-          "ahora": "Ein Codeprojekt mit nanolize und Claude Code verkleinern",
-          "motivo": "«schrumpfen» suena literal; mejor «verkleinern»"
-        },
-        {
-          "antes": "nanolize: Schrumpfe dein Projekt mit Claude Code oder Codex",
-          "ahora": "nanolize: Verkleinere dein Projekt mit Claude Code oder Codex",
-          "motivo": "«Schrumpfe» suena literal; mejor «Verkleinere»"
-        },
-        {
-          "antes": "nanolize ist ein freies Tool von NVIDIA. Dein Programmier-Agent schreibt das Projekt in einer kleineren Version auf einem eigenen Branch neu, und du markierst die Funktionen, die bleiben.",
-          "ahora": "nanolize ist ein quelloffenes Tool von NVIDIA. Dein Coding-Agent schreibt das Projekt in einer kleineren Version auf einem eigenen Branch neu, und du markierst die Funktionen, die bleiben.",
-          "motivo": "«Programmier-Agent» ungebräuchlich; «freies Tool» klingt nach Gratis-Tool"
-        },
-        {
-          "antes": "Füge seinen Store zu Claude Code hinzu: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
-          "ahora": "Füge seinen Marktplatz zu Claude Code hinzu: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
-          "motivo": "«Store» statt «Marktplatz»"
-        },
-        {
-          "antes": "Lass deine Tests über die kleine Version laufen, die im Ordner nanolize-runs liegt, bevor du sie einsetzt.",
-          "ahora": "Lass deine Tests gegen die kleine Version laufen, die im Ordner nanolize-runs liegt, bevor du sie einsetzt.",
-          "motivo": "«Lass deine Tests über die kleine Version laufen» unklar; «bevor du sie einsetzt» verändert den Bezug"
-        },
-        {
-          "antes": "Die Sparzahlen stammen von den Entwicklern: Prüf es mit deinem Projekt.",
-          "ahora": "Die Sparzahlen stammen von den Autoren: Prüf es mit deinem Projekt.",
-          "motivo": "«Entwickler» statt «Autoren»"
-        },
-        {
-          "antes": "Es bleibt nur, was du markierst: Das Original kann mehr.",
-          "ahora": "Es bleibt nur das, was du markierst: Das Original kann mehr.",
-          "motivo": "«Es bleibt nur, was du markierst» unidiomatisch"
+          "antes": "Avec une affiche qui avait du texte, l’objet est resté correct, mais on voyait des restes des lettres. Regarde bien les bords avant d’utiliser l’image.",
+          "ahora": "Avec une affiche qui avait du texte, l’objet est resté correct, mais on voyait des restes du texte. Regarde bien les bords avant d’utiliser l’image.",
+          "motivo": "«restes des lettres» no concuerda con el original («restos del texto»)"
         }
       ],
       "propuestas": [],
@@ -121,78 +62,121 @@
       "rechazadas": 2,
       "quedan": 0
     },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 5320,
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 5338,
       "por_revisar": 19,
       "sellados": 19,
-      "corregidos": 2,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 5338,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 3,
       "ejemplos": [
         {
-          "antes": "Fai passare i tuoi test sulla versione piccola, che resta nella cartella nanolize-runs, prima di usarla.",
-          "ahora": "Esegui i tuoi test sulla versione piccola, che resta nella cartella nanolize-runs, prima di usarla.",
-          "motivo": "«fai passare i test» no es natural"
+          "antes": "Per rendere presentabile la foto di qualcosa che vendi usato, o per fare un cartello, di solito finisci in un programma con abbonamento o in un sito che ti chiede l'email prima di lasciarti scaricare. Qui salti entrambe ",
+          "ahora": "Per rendere presentabile la foto di qualcosa che vendi di seconda mano, o per fare un cartello, di solito finisci in un programma con abbonamento o in un sito che ti chiede l'email prima di lasciarti scaricare. Qui salti",
+          "motivo": "«vendi usato» no se dice así; «di seconda mano»"
         },
         {
-          "antes": "Non tocca il tuo ramo né carica niente, a meno che tu non glielo chieda.",
-          "ahora": "Non tocca il tuo ramo né fa push di niente, a meno che tu non glielo chieda.",
-          "motivo": "«carica» ambiguo; mejor «non fa push»"
+          "antes": "Lascia selezionato “PNG” e premi “Export {n1} file”. In JPG non va, perché quel formato non salva la trasparenza.",
+          "ahora": "Lascia selezionato “PNG” e premi “Export {n1} file”. In JPG non funziona, perché quel formato non salva la trasparenza.",
+          "motivo": "«non va» suena raro; «non funziona»"
+        },
+        {
+          "antes": "Cosa abbiamo visto provandolo",
+          "ahora": "Quello che abbiamo visto provandolo",
+          "motivo": "Falta el artículo: «Quello che abbiamo visto»"
         }
       ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 2,
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 5338,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 4,
+      "ejemplos": [
+        {
+          "antes": "Bleed: editor foto gratis, tanpa akun dan tanpa instal",
+          "ahora": "Bleed: editor foto gratis, tanpa akun dan tanpa perlu instal",
+          "motivo": "«editor foto» y «instal» poco naturales"
+        },
+        {
+          "antes": "Bleed adalah program untuk mengedit foto dan membuat desain yang berjalan di dalam browser. Dirilis {n1} Desember, gratis, dan tidak minta kamu mendaftar. Kami sudah mencobanya di komputer Windows: terbuka dalam beberapa",
+          "ahora": "Bleed adalah program untuk mengedit foto dan membuat desain yang berjalan di dalam browser. Dirilis {n1} Desember, gratis, dan tidak meminta kamu mendaftar. Kami sudah mencobanya di komputer Windows: terbuka dalam bebera",
+          "motivo": "«program» y «tidak minta kamu mendaftar» suenan literales"
+        },
+        {
+          "antes": "Untuk membuat foto barang yang kamu jual bekas terlihat rapi, atau untuk membuat poster, biasanya kamu berakhir di program berlangganan atau di situs yang minta email sebelum mengizinkan unduh. Di sini kamu melewati kedu",
+          "ahora": "Untuk membuat foto barang yang kamu jual bekas terlihat rapi, atau untuk membuat poster, biasanya kamu berakhir di program berlangganan atau di situs yang meminta email sebelum mengizinkanmu mengunduh. Di sini kamu melew",
+          "motivo": "«program berlangganan» y «mengizinkan unduh» suenan a traducción"
+        },
+        {
+          "antes": "Dengan objek di atas latar polos, hasil potongannya bersih sejak percobaan pertama.",
+          "ahora": "Dengan figur di atas latar polos, hasil potongannya bersih sejak percobaan pertama.",
+          "motivo": "«objek» no es lo que dice el original (figura)"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 5,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 5338,
+      "por_revisar": 19,
+      "sellados": 19,
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "rechazadas": 1,
       "quedan": 0
     },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 5320,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "nanolize adalah alat bebas dari NVIDIA. Agen pemrogramanmu menulis ulang proyek jadi versi yang lebih kecil, di cabang terpisah, dan kamu menandai fungsi yang dipertahankan.",
-          "ahora": "nanolize adalah alat sumber terbuka dari NVIDIA. Agen pemrogramanmu menulis ulang proyek jadi versi yang lebih kecil, di cabang terpisah, dan kamu menandai fungsi yang dipertahankan.",
-          "motivo": "«bebas» no es «libre» (open source); «programar» es verbo, no sustantivo"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 4,
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 5320,
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 5333,
       "por_revisar": 19,
       "sellados": 19,
       "corregidos": 5,
       "ejemplos": [
         {
-          "antes": "nanolize, NVIDIA'nın ücretsiz bir aracı. Kodlama ajanın projeyi ayrı bir dalda daha küçük bir sürüme yeniden yazar, sen de hangi fonksiyonların kalacağını işaretlersin.",
-          "ahora": "nanolize, NVIDIA'nın ücretsiz bir aracı. Programlama ajanın projeyi ayrı bir dalda daha küçük bir sürüme yeniden yazar, sen de hangi fonksiyonların kalacağını işaretlersin.",
-          "motivo": "«Kodlama ajanın» raro; «programar» es «programlama»"
+          "antes": "Kwam uit op {n1} december. Je opent hem in de browser op je computer, haalt de achtergrond van een foto met één klik weg en de foto blijft op je eigen apparaat.",
+          "ahora": "Verscheen op {n1} december. Je opent hem in de browser op je computer, haalt de achtergrond van een foto met één klik weg en de foto blijft op je eigen apparaat.",
+          "motivo": "«Kwam uit op» es literal; falta concordancia con 29 (getal)."
         },
         {
-          "antes": "Projen çok büyüdüyse ajan sadece okumak için bile bir sürü harcıyor. Gerçekten kullandığın şeyi yapan küçük bir sürümü okumak ve değiştirmek ona daha az maliyetli gelir. Başkasının projesini anlamak için de işe yarar; öz",
-          "ahora": "Projen çok büyüdüyse ajan sadece okumak için bile bir sürü harcıyor. Gerçekten kullandığın şeyi yapan küçük bir sürümü okumak ve değiştirmek ona daha az maliyetli olur. Başkasının projesini anlamak için de işe yarar; özü",
-          "motivo": "«ona daha az maliyetli gelir» literal; «özü tutarsın» raro"
+          "antes": "Bleed is een programma om foto’s te bewerken en ontwerpen te maken dat in de browser werkt. Het kwam uit op {n1} december, is gratis en vraagt niet om je aan te melden. We hebben het geprobeerd op een computer met Window",
+          "ahora": "Bleed is een programma om foto’s te bewerken en ontwerpen te maken dat in de browser werkt. Het verscheen op {n1} december, is gratis en vraagt niet om je aan te melden. We hebben het geprobeerd op een computer met Windo",
+          "motivo": "«Het kwam uit op» es literal; concordancia con 29."
         },
         {
-          "antes": "Tasarruf rakamları yazarlarının: kendi projenle dene.",
-          "ahora": "Tasarruf rakamları yazarlarının verileri: kendi projenle dene.",
-          "motivo": "«yazarlarının» incompleto; falta «verileri»"
+          "antes": "Het opent ook Photoshop-bestanden (.psd) en PDF’s. Handig als iemand je er een stuurt en je niets hebt om hem mee te bekijken.",
+          "ahora": "Het opent ook Photoshop-bestanden (.psd) en PDF’s. Handig als iemand je er een stuurt en je niets hebt om het mee te bekijken.",
+          "motivo": "«hem» no concuerda con «een» (archivo)."
         },
         {
-          "antes": "Gemini'de bunlara defter deniyor ve gemini.google.com menüsünde. Kaynaklarını, talimatlarını ve sohbetlerini saklar. <1>Resmî sitesine bak</1>.",
-          "ahora": "Gemini'de bunlara defter deniyor ve gemini.google.com menüsünde bulunuyor. Kaynaklarını, talimatlarını ve sohbetlerini saklar. <1>Resmî sitesine bak</1>.",
-          "motivo": "«bunlara defter deniyor» y «menüsünde» incompleto"
+          "antes": "Laat “PNG” geselecteerd staan en klik op “Export {n1} file”. In JPG werkt het niet, want dat format bewaart geen transparantie.",
+          "ahora": "Laat “PNG” geselecteerd staan en klik op “Export {n1} file”. In JPG werkt het niet, want dat formaat bewaart geen transparantie.",
+          "motivo": "«dat format»: falta la -t."
         },
         {
-          "antes": "ChatGPT’de bunlara Projeler deniyor: kenar çubuğunda “Projeler”in yanındaki “+”. İçine sadece o konuya özel sohbetler, dosyalar ve talimatlar koyarsın. <1>Resmî sitesinden bak</1>.",
-          "ahora": "ChatGPT’de bunlara Projeler deniyor: kenar çubuğunda “Projeler”in yanındaki “+”. İçine sadece o konuya özel sohbetler, dosyalar ve talimatlar koyarsın. <1>Resmî sitesine bak</1>.",
-          "motivo": "«Resmî sitesinden bak» incorrecto; debe ser «Resmî sitesine bak»"
+          "antes": "Het is in het Engels, maar voor dit heb je maar drie knoppen nodig.",
+          "ahora": "Het is in het Engels, maar hiervoor heb je maar drie knoppen nodig.",
+          "motivo": "«voor dit» suena raro."
         }
       ],
       "propuestas": [],
@@ -200,91 +184,46 @@
       "rechazadas": 3,
       "quedan": 0
     },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 5315,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 5,
-      "ejemplos": [
-        {
-          "antes": "Klein een codeproject in met nanolize en Claude Code",
-          "ahora": "Verklein een codeproject met nanolize en Claude Code",
-          "motivo": "«Klein» no es verbo; falta concordancia"
-        },
-        {
-          "antes": "nanolize: klein je project in met Claude Code of Codex",
-          "ahora": "nanolize: verklein je project met Claude Code of Codex",
-          "motivo": "«Klein» no es verbo"
-        },
-        {
-          "antes": "Als je project flink is gegroeid, verbruikt de agent een hoop alleen al met lezen. Met een kleine versie die doet wat je echt gebruikt, kost lezen en aanpassen minder. Het is ook handig om een andermans project te begrij",
-          "ahora": "Als je project flink is gegroeid, verbruikt de agent een hoop alleen al met lezen. Met een kleine versie die doet wat je echt gebruikt, kost lezen en aanpassen minder. Het is ook handig om andermans project te begrijpen ",
-          "motivo": "«een andermans project» is ongrammaticaal"
-        },
-        {
-          "antes": "Zorg dat Git, Python {n1} of nieuwer en Claude Code met een ingelogde sessie geïnstalleerd zijn.",
-          "ahora": "Zorg dat Git, Python {n1} of nieuwer en Claude Code geïnstalleerd zijn, met Claude Code ingelogd.",
-          "motivo": "«met een ingelogde sessie» klinkt vertaald; «geïnstalleerd zijn» met opsomming"
-        },
-        {
-          "antes": "Voeg zijn winkel toe aan Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
-          "ahora": "Voeg de marketplace toe aan Claude Code: claude plugin marketplace add https://github.com/NVlabs/nanolize.git",
-          "motivo": "«winkel» is geen marketplace"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 4,
-      "quedan": 0
-    },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 5320,
+      "en_uso": 5338,
       "por_revisar": 19,
       "sellados": 19,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 6,
       "quedan": 0
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 5320,
+      "en_uso": 5338,
       "por_revisar": 19,
       "sellados": 19,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "În Gemini se numesc cuadernos și sunt în meniul de pe gemini.google.com. Îți păstrează sursele, instrucțiunile și conversațiile. <1>Vezi pe site-ul lor oficial</1>.",
-          "ahora": "În Gemini se numesc caiete și sunt în meniul de pe gemini.google.com. Îți păstrează sursele, instrucțiunile și conversațiile. <1>Vezi pe site-ul lor oficial</1>.",
-          "motivo": "«cuadernos» está en español; en rumano es «caiete»"
-        }
-      ],
+      "corregidos": 0,
+      "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
       "quedan": 0
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 5320,
+      "en_uso": 5338,
       "por_revisar": 19,
       "sellados": 19,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 1,
+      "rechazadas": 2,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 32,
-    "entrada": 40720,
-    "salida": 5346
+    "llamadas": 25,
+    "entrada": 38005,
+    "salida": 3274
   },
-  "gasto_dolares": 0.009,
+  "gasto_dolares": 0.008,
   "avisos": []
 }
