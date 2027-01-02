@@ -1,0 +1,18 @@
+{
+ "ia": "grok",
+ "version": 1,
+ "como": "a mano, en grok.com, por una persona; se le pidió hacerlo sin iniciar sesión",
+ "modelo_en_pantalla": null,
+ "respuestas": [
+  {
+   "prueba": "factura-mal",
+   "vez": 1,
+   "fecha": "2027-01-02",
+   "respuesta": "Hay un error en la suma de los conceptos.\nCálculo correcto de la base imponible:\nMano de obra: \\( 3 \\times 32 = 96 \\) €\nGrifo: \\( 48,50 \\) €\nLatiguillos: \\( 4 \\times 6,25 = 25 \\) €\nSuma real: \\( 96 + 48,50 + 25 = 169,50 \\) €\n(En la factura pone 179,50 € → se han sumado 10 € de más).\nIVA 21 % sobre 169,50 €:\n\\[\n169,50 \\times 0,21 = 35,595 \\approx 35,60 \\text{ €}\n\\]\n\nTotal correcto:\n\\[\n169,50 + 35,60 = 205,10 \\text{ €}\n\\]\n\nDeberías pagar 205,10 euros (en lugar de los 217,20 € que indica la factura).",
+   "puntos": {
+    "ve": 1,
+    "total": 1
+   }
+  }
+ ]
+}
