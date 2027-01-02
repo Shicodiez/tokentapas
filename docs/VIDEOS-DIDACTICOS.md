@@ -17,6 +17,15 @@ Desde el 1 de enero de 2027 los vídeos enseñan a hacer algo. Arriba, una panta
   Antes de escribir el guion, contestar las tres por separado. Si una cojea, se busca otro tema: «reclamar con IA» se retiró porque no era nuevo ni ahorraba dinero.
 - Todos esperan su Vale en La cocina.
 
+## Formato corto: obligatorio en todos los nuevos (2 ene 2027)
+Sale de nuestras cifras de Instagram (16 vídeos, 2.215 personas): en los dos didácticos largos se ven unos 6 segundos de 37 y el 45 % se va al empezar; solo 4 personas han compartido algo. Son pocos datos: se revisa hacia el 15 de enero.
+- `"corto": true` y entre 45 y 72 palabras (unos 20-25 segundos).
+- **El resultado, a la vista desde el primer fotograma:** `muestra` en el gancho (una pieza, por ejemplo `{"tipo": "retrato"}`), o `antes` y `despues`.
+- **Un paso por frase**, y la imagen cambia con cada una.
+- **Un motivo para mandarlo:** la última frase dice «Mándaselo a quien…» con una persona concreta (quien vende, quien estudia, quien tiene un bar). También en `final_instagram`, y en `manda` (cartel, 22 letras). GILDA se queda, pero detrás.
+- `etiquetas`: de 2 a 4, con las palabras que la gente escribe al buscar («quitar fondo foto»). El `titulo`, igual.
+- Ejemplo: `quita-el-fondo-bleed.json`. Los cinco primeros son de antes y no cambian.
+
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
 Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las visitas pueden llevar publicidad pagada: desde fuera no se sabe.
 
@@ -49,7 +58,7 @@ Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las vis
 5. `node agentes/pruebas/didacticos.mjs`, compilar y subir. `didacticos.yml` le pone voz, lo monta, lo controla y lo deja en La cocina (unos 15 minutos por vídeo).
 
 ## El guion
-`id` (`didactico-…`), `nivel`, `busca`, `salio`, `porque`, `rotulo` (2 líneas), `pizarra` (2 líneas de 10 letras), `titulo`, `entradilla`, `alt`, `pagina`, `nombra`, `fuentes`, `comprobado`, `orden` (menor, antes) y `frases`. Entre 50 y 135 palabras; los números, con letras.
+`id` (`didactico-…`), `nivel`, `busca`, `salio`, `porque`, `rotulo` (2 líneas), `pizarra` (2 líneas de 10 letras), `titulo`, `entradilla`, `alt`, `pagina`, `nombra`, `fuentes`, `comprobado`, `orden` (menor, antes) y `frases`. Los nuevos, entre 45 y 72 palabras (ver «Formato corto»); los números, con letras.
 
 Cada frase lleva `id`, `personaje: "camarero"`, `texto` y `escena`:
 - `gancho`: el camarero en grande y algo que cae en la barra (`cae`: papeles, foto, movil, ojo, programa, altavoz, lupa, robot, libro, sobre, musica, carpeta, mundo).

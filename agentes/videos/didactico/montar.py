@@ -10,7 +10,7 @@ g = json.load(open(sys.argv[1], encoding='utf-8')); voz = sys.argv[2]; V = {f['i
 t = .05; FS = []
 for f in g['frases']:
     d = V[f['id']]; FS.append(dict(id=f['id'], quien='camarero', archivo=d['archivo'], ini=t, fin=t+d['dur'], trozos=[[[p, u+t, w+t, n] for p, u, w, n in tr] for tr in esc.trocear(d['palabras'])])); t += d['dur']+.16
-F = {f['id']: f for f in FS}; DUR = round((FS[-1]['fin']+.5)*30)/30; WAV = sys.argv[3]+'.wav'
+F = {f['id']: f for f in FS}; CORTO = bool(g.get('corto')); DUR = round((FS[-1]['fin']+(.12 if CORTO else .5))*30)/30; WAV = sys.argv[3]+'.wav'
 def cuando(fr, palabra, mas=0.):
     k = ''.join(esc.llano(palabra)); return next((p[1] for tr in F[fr]['trozos'] for p in tr if ''.join(esc.llano(p[0])) == k), F[fr]['ini'])+mas
 # --- render.py hasta donde empieza a dibujar por su cuenta ---
@@ -212,6 +212,10 @@ def antes_despues(c, e, t, k):
         c.save(); c.translate(x, 1235); c.scale(max(.01, z), max(.01, z)); c.rotate((-.07, .05)[i]+math.sin(k*.35+i)*.012); caja(c, -195, -175, 390, 350, col, 92+i); texto(c, ('ANTES', 'DESPUÉS')[i], 0, -128, 44, MOSTAZA if i == 0 else VERDE)
         for j, l in enumerate(L): texto(c, l, 0, -52+j*66, ajusta(c, l, 54, 345), tinta)
         c.restore()
+def muestra(c, e, t, k):
+    """el resultado, en grande y desde el primer fotograma (Sergio, 2 ene 2027: en los tres primeros segundos se nos va casi la mitad)"""
+    m = e['muestra']; v = 1.12+.1*math.exp(-(t/.12)**2); c.save(); c.translate(540, 1185); c.scale(v, v); c.rotate(-.03+math.sin(k*.3)*.01)
+    q = dict(m, en='x', t=.3 if t < 2.2 else 2.5); q.setdefault('alto', 430); alto = ALTO[m['tipo']](q); globals()['pz_'+m['tipo']](c, q, -400, -alto/2, 800, t, k); c.restore()
 VENTANAS = [e for e in g['frases'] if e['escena'] == 'ventana']
 
 def escena(k):
@@ -222,14 +226,14 @@ def escena(k):
     if tipo == 'ventana':
         c.save(); c.translate(540, 900); c.scale(1.08, 1.08); c.translate(-540, -900); c.set_source_surface(S['fondo-camarero'], -PAD, -PAD); c.paint(); c.restore(); c.set_source_rgba(.07, .03, .02, .45); c.paint()
         c.save(); c.translate(178, 1168); c.scale(.9, .9); monigote(c, PZ['camarero'], 'camarero', ps); c.restore(); c.set_source_surface(S['barra-camarero'], -PAD, -PAD+300); c.paint()
-        baja = 1-rebote(q*1.5) if e_ is VENTANAS[0] else 0; c.save(); c.translate(PX, PY-1300*baja); c.translate(PW/2, 0); c.rotate(math.sin(k*.25)*.006); c.translate(-PW/2, 0)
+        baja = 1-rebote(q*1.5) if e_ is VENTANAS[0] else 0; lado = (1-rebote(q*1.9))*(1 if VENTANAS.index(e_) % 2 else -1)*1150 if CORTO and not baja and e_ is not VENTANAS[0] else 0; c.save(); c.translate(PX+lado, PY-1300*baja); c.translate(PW/2, 0); c.rotate(math.sin(k*.25)*.006); c.translate(-PW/2, 0)
         for x in (150, PW-150): dib.P(c, 2).line(x, 10, x, -700, '#f4f0e2', 6)
         pantalla(c, e_, t, k); c.restore()
     else:
         z = dict(gancho=1.42-.22*suave(q/.5), avisos=1.1+.05*q/6, final=1.02)[tipo]; c.save(); c.translate(540, 1000); c.scale(z, z); c.rotate(math.sin(k*.2)*.01); c.translate(-540, -1000)
         c.set_source_surface(S['fondo-camarero'], -PAD, -PAD); c.paint(); c.save(); c.translate(92, 470 if tipo != 'final' else 690); c.scale(1.12, 1.12); monigote(c, PZ['camarero'], 'camarero', ps); c.restore()
         c.set_source_surface(S['barra-camarero'], -PAD, -PAD+(0 if tipo != 'final' else 215)); c.paint(); c.restore()
-        if tipo == 'gancho': antes_despues(c, e_, t, k) if e_.get('antes') else CAE[e_.get('cae', 'papeles')](c, t, k)
+        if tipo == 'gancho': muestra(c, e_, t, k) if e_.get('muestra') else antes_despues(c, e_, t, k) if e_.get('antes') else CAE[e_.get('cae', 'papeles')](c, t, k)
         if tipo == 'avisos':
             cs = e_['carteles']
             for i, q_ in enumerate(cs):
@@ -240,7 +244,9 @@ def escena(k):
             texto(c, e_['titulo'].upper(), 0, -240, min(80, 1350/len(e_['titulo'])), ROJO)
             for i, l in enumerate(e_['pasos']): l = f'{i+1}. {l}'; texto(c, l, -400, -125+i*92, min(62, 1560/len(l)), izq=True)
             dib.P(c, 4).line(-400, 155, 400, 155, '#b9ad98', 5)
-            if e_.get('comenta'): caja(c, -330, 176, 660, 104, ROJO, 46); texto(c, 'Comenta '+e_['comenta'], 0, 230, 78, '#fffaf0')
+            if e_.get('manda') and e_.get('comenta'): [(caja(c, x, 176, 400, 104, col, 46+i), texto(c, l, x+200, 230, ajusta(c, l, 66, 360), '#fffaf0')) for i, (x, col, l) in enumerate(((-415, VERDE, 'Mándaselo'), (15, ROJO, 'Comenta '+e_['comenta'])))]
+            elif e_.get('manda'): caja(c, -400, 176, 800, 104, ROJO, 46); texto(c, e_['manda'], 0, 230, ajusta(c, e_['manda'], 74, 740), '#fffaf0')
+            elif e_.get('comenta'): caja(c, -330, 176, 660, 104, ROJO, 46); texto(c, 'Comenta '+e_['comenta'], 0, 230, 78, '#fffaf0')
             else: texto(c, 'tokentapas.com/videos', 0, 232, 74, ROJO); c.restore()
     return np.frombuffer(s.get_data(), np.uint8).reshape(H, s.get_stride())[:, :W*4].reshape(H, W, 4)[..., :3].copy(), dict(tipo='camarero', fr=tipo)
 # los subtítulos van donde no tapan: debajo de la pantalla en los pasos, abajo en lo demás

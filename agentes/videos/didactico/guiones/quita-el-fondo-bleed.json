@@ -1,0 +1,156 @@
+{
+ "id": "didactico-quita-el-fondo-bleed",
+ "nivel": "fácil",
+ "busca": [
+  "novedad",
+  "ahorro",
+  "utilidad"
+ ],
+ "salio": {
+  "fecha": "2026-12-29",
+  "fuente": "https://github.com/anomalyco/bleed"
+ },
+ "porque": {
+  "ahorro": "la cuota mensual de un editor de fotos: este es gratis y sin cuenta",
+  "utilidad": "dejar lista la foto de lo que vendes, sin fondo y en un clic"
+ },
+ "semilla": 6231,
+ "orden": 11,
+ "truco": "Quitar el fondo a una foto, gratis y sin cuenta",
+ "pagina": "/novedades/2027-01-02-bleed-editor-de-fotos-gratis/",
+ "nombra": [],
+ "rotulo": [
+  "FUERA EL FONDO",
+  "GRATIS"
+ ],
+ "pizarra": [
+  "NUEVO:",
+  "BLEED"
+ ],
+ "titulo": "Quitar el fondo a una foto gratis y sin cuenta",
+ "entradilla": "Con Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.",
+ "alt": "Dibujos animados de papel recortado en un bar. Se ve una foto que pierde el fondo y el camarero cuenta cómo hacerlo con Bleed, un editor recién salido, gratis y sin cuenta: arrastrar la foto, pulsar Remove BG y exportar en PNG. Avisa de que está en inglés y de que conviene descargar lo que hagas.",
+ "fuentes": [
+  "https://github.com/anomalyco/bleed",
+  "https://bleed.build/"
+ ],
+ "comprobado": "2027-01-01",
+ "final_instagram": "Mándaselo a quien venda cosas de segunda mano. Y si comentas GILDA, te paso el enlace.",
+ "frases": [
+  {
+   "id": "gancho",
+   "personaje": "camarero",
+   "escena": "gancho",
+   "texto": "¿Sabías que acaba de salir un editor que quita el fondo, gratis y sin cuenta?",
+   "muestra": {
+    "tipo": "retrato"
+   }
+  },
+  {
+   "id": "p1",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Se llama Bleed. Ábrelo en el ordenador y arrastra tu foto.",
+   "titulo": "Tu foto",
+   "piezas": [
+    {
+     "tipo": "campo",
+     "texto": "bleed.build/app",
+     "en": "Bleed."
+    },
+    {
+     "tipo": "retrato",
+     "en": null,
+     "alto": 400
+    }
+   ],
+   "numero": 1
+  },
+  {
+   "id": "p2",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Pulsa este botón, y fuera el fondo.",
+   "titulo": "Fuera el fondo",
+   "piezas": [
+    {
+     "tipo": "boton",
+     "texto": "Remove BG",
+     "en": "Pulsa",
+     "pulsa": true
+    },
+    {
+     "tipo": "retrato",
+     "alto": 400,
+     "en": "fuera"
+    }
+   ],
+   "numero": 2
+  },
+  {
+   "id": "p3",
+   "personaje": "camarero",
+   "escena": "ventana",
+   "texto": "Expórtala en PNG, y lista para vender.",
+   "titulo": "A tu ordenador",
+   "piezas": [
+    {
+     "tipo": "boton",
+     "texto": "File y Export",
+     "color": "verde",
+     "en": "Expórtala",
+     "pulsa": true
+    },
+    {
+     "tipo": "texto",
+     "texto": "En PNG, no en JPG",
+     "color": "suave",
+     "en": "PNG,"
+    },
+    {
+     "tipo": "retrato",
+     "sin": true,
+     "alto": 330
+    }
+   ],
+   "numero": 3
+  },
+  {
+   "id": "ojo",
+   "personaje": "camarero",
+   "escena": "avisos",
+   "texto": "Pero ojo: está en inglés y acaba de nacer. Descarga lo que hagas.",
+   "carteles": [
+    {
+     "en": "inglés",
+     "texto": "Está en inglés",
+     "sub": "son tres botones"
+    },
+    {
+     "en": "Descarga",
+     "texto": "Descarga lo tuyo",
+     "sub": "no lo dejes dentro"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "personaje": "camarero",
+   "escena": "final",
+   "texto": "Mándaselo a quien venda cosas de segunda mano. Los pasos, en tokentapas.com.",
+   "titulo": "Fuera el fondo",
+   "pasos": [
+    "Arrastra tu foto",
+    "Pulsa «Remove BG»",
+    "Exporta en PNG"
+   ],
+   "manda": "Mándaselo a quien vende"
+  }
+ ],
+ "corto": true,
+ "etiquetas": [
+  "quitar fondo foto",
+  "editar fotos gratis",
+  "vender en internet"
+ ]
+}
