@@ -1,6 +1,8 @@
 // La cola de los vídeos con el «Vale» de Sergio, que se da en La cocina (control/decisiones.json, tipo "video").
 // Sale UNO al día, el que lleve más tiempo con su Vale. Si uno se quedó a medias en alguna red, se termina antes.
 // Los vídeos con «redes» (el recopilatorio del mes, solo para YouTube) salen aparte: no le quitan el sitio al del día.
+// LAS NOVEDADES VAN PRIMERO (Sergio, 2 ene 2027: «si una novedad sale hoy, quiero el vídeo hoy o como muy tarde al día siguiente»). Un vídeo con
+// `hasta` (último día en que puede salir) no espera hora ni turno: sale en cuanto tiene el Vale, la más reciente antes. Pasado ese día, no sale.
 // La hora cambia cada día (agentes/redes/horario.json) para saber cuál funciona mejor. Si ya ha pasado, sale en cuanto se mire.
 //   node agentes/redes/cola.mjs   -> si toca, aprueba el vídeo en videos.json, deja la orden y escribe publicar=si en GITHUB_OUTPUT
 import { appendFile } from 'node:fs/promises';
@@ -27,6 +29,10 @@ export function horaDe(horario, dia) {
   return horas[((n % horas.length) + horas.length) % horas.length];
 }
 
+// Una novedad no sale de madrugada, ni pegada a otro vídeo, ni hace que salgan más de dos en un día.
+const NOVEDAD = { abre: '08:00', cierra: '23:00', separacion: 3 * 60, alDia: 2 };
+const minutos = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+
 export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '23:59', horario = null }) {
   const dichas = decisionesVideos(decisiones); const publicados = registro?.publicados ?? [];
   const en = (id) => publicados.filter((p) => p.video === id);
@@ -40,9 +46,21 @@ export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '
   const largo = hora >= toca && conVale.find((v) => aparte.has(v.id) && !en(v.id).length);
   if (largo) return { video: largo.id, motivo: `Sale «${largo.id}», solo en ${largo.redes.join(', ')}.` };
   // «solo» (Sergio, 1 ene 2027): de momento salen nada más que los didácticos. Los demás conservan su Vale y esperan.
-  const nuevo = conVale.find((v) => !aparte.has(v.id) && !en(v.id).length && v.id.startsWith(horario?.solo ?? ''));
+  const esperan = conVale.filter((v) => !aparte.has(v.id) && !en(v.id).length && v.id.startsWith(horario?.solo ?? ''));
+  const salidosHoy = new Map(publicados.filter((p) => p.fecha.startsWith(hoy) && !aparte.has(p.video)).map((p) => [p.video, p.fecha.slice(11, 16)]));
+  const novedad = esperan.filter((v) => v.hasta && v.hasta >= hoy).sort((a, b) => b.hasta.localeCompare(a.hasta))[0];
+  if (novedad) {
+    let espera;
+    const ultima = [...salidosHoy.values()].sort().at(-1);
+    if (salidosHoy.size >= NOVEDAD.alDia) espera = 'hoy ya han salido dos vídeos';
+    else if (hora < NOVEDAD.abre || hora >= NOVEDAD.cierra) espera = `las novedades salen de ${NOVEDAD.abre} a ${NOVEDAD.cierra}`;
+    else if (ultima && minutos(hora) - minutos(ultima) < NOVEDAD.separacion) espera = `ha salido otro a las ${ultima} y se dejan tres horas`;
+    else return { video: novedad.id, motivo: `Sale «${novedad.id}»: es novedad y va primero.` };
+    return { video: null, motivo: `«${novedad.id}» es novedad y va primero, pero ${espera}.` };
+  }
+  const nuevo = esperan.find((v) => !v.hasta);
   if (!nuevo) return { video: null, motivo: 'No hay vídeos con Vale esperando.' };
-  if (publicados.some((p) => p.fecha.startsWith(hoy) && !aparte.has(p.video))) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
+  if (salidosHoy.size) return { video: null, motivo: `Hoy ya ha salido un vídeo. «${nuevo.id}» espera en la cola.` };
   if (hora < toca) return { video: null, motivo: `«${nuevo.id}» sale hoy a partir de las ${toca}.` };
   return { video: nuevo.id, motivo: `Sale «${nuevo.id}».` };
 }

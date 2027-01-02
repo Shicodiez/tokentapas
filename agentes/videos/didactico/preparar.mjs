@@ -12,7 +12,9 @@ const CARPETA = 'agentes/videos/didactico/guiones';
 const PIEZAS = ['etiquetas', 'boton', 'campo', 'iconos', 'lista', 'terminal', 'barra', 'opcion', 'audio', 'charla', 'fregar', 'retrato', 'movil', 'compara', 'texto'];
 
 // Lo que busca la gente. Sergio, 1 ene 2027 (noche): sin LAS TRES no se graba. Se oyen en las dos primeras frases, y la novedad lleva fecha y fuente (`salio`).
-const DIAS_NUEVO = 45;
+// Y desde el 2 ene 2027: sale el mismo día que la novedad o, como muy tarde, al siguiente (`hasta` en videos.json; lo cumple agentes/redes/cola.mjs).
+const DIAS_NUEVO = 1;
+const TARDE = new Set(['didactico-editor-fotos-bleed']); // hecho antes de esta norma
 const BUSCA = { novedad: /\bnuev[oa]s?\b|acaba de|ha sacado|\bya\b|estrena/i, ahorro: /gratis|gasta|ahorr|minutos|segundos|en un momento|sin (pagar|instalar)|de una vez/i, utilidad: null };
 
 const DE_ANTES = new Set(['didactico-pdf-en-charla', 'didactico-quitar-fondo-foto', 'didactico-chatgpt-ve-por-la-camara', 'didactico-nanolize-nvidia']);
@@ -30,7 +32,7 @@ export function fallosDidactico(g, hoy = hoyMadrid()) {
   const b = g.busca ?? []; if (!b.length || b.some((x) => !(x in BUSCA))) f.push('busca: di qué le da a la gente (novedad, ahorro, utilidad)');
   if (!DE_ANTES.has(g.id)) {
     const faltan = Object.keys(BUSCA).filter((x) => !b.includes(x)); if (faltan.length) f.push(`no se graba: le falta ${faltan.join(' y ')} (hacen falta las tres)`);
-    const d = (Date.parse(hoy) - Date.parse(g.salio?.fecha ?? '')) / 864e5; if (!(d >= 0 && d <= DIAS_NUEVO) || !/^https:\/\//.test(g.salio?.fuente ?? '')) f.push(`salio: fecha (${DIAS_NUEVO} días o menos) y fuente oficial de la novedad`);
+    const d = (Date.parse(hoy) - Date.parse(g.salio?.fecha ?? '')) / 864e5; if (!(d >= 0 && (d <= DIAS_NUEVO || TARDE.has(g.id))) || !/^https:\/\//.test(g.salio?.fuente ?? '')) f.push('salio: fecha (de hoy o de ayer) y fuente oficial de la novedad');
     for (const x of ['ahorro', 'utilidad']) if (!(g.porque?.[x]?.length >= 15)) f.push(`porque.${x}: di en una frase qué se ahorra o qué resuelve`);
   }
   const entrada = dicho.slice(0, 2).join(' '); for (const x of b) if (BUSCA[x] && !BUSCA[x].test(entrada)) f.push(`promete ${x}, pero no se oye en las dos primeras frases`);
