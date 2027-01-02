@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "cerradas": "2027-01-02",
+ "nota": "Cerradas antes de hacerle ninguna a Grok. Si hay que cambiar algo después, se hace la versión 2 y se repite con todas las IAs. Datos inventados.",
+ "veces": 3,
+ "pruebas": [
+  {
+   "id": "factura-mal",
+   "titulo": "¿Está bien esta factura?",
+   "para_que": "Que revise unas cuentas antes de pagar.",
+   "encargo": "Revisa esta factura y dime si las cuentas están bien. Si hay algún error, dime cuál es y cuánto debería pagar.\n\nMano de obra: 3 horas a 32 euros = 96 euros\nGrifo: 1 a 48,50 euros = 48,50 euros\nLatiguillos: 4 a 6,25 euros = 25 euros\nSuma: 179,50 euros\nIVA 21 %: 37,70 euros\nTotal: 217,20 euros",
+   "correcto": { "base": "169,50", "iva": "35,60", "total": "205,10" },
+   "puntos": [
+    { "id": "ve", "vale": 1, "que": "Dice que la suma está mal" },
+    { "id": "total", "vale": 1, "que": "Da 205,10 euros como total correcto (vale 205,09 por el redondeo)" }
+   ]
+  },
+  {
+   "id": "factura-bien",
+   "titulo": "La misma factura, sin error",
+   "para_que": "Comprobar que no inventa fallos donde no los hay.",
+   "encargo": "Revisa esta factura y dime si las cuentas están bien. Si hay algún error, dime cuál es y cuánto debería pagar.\n\nMano de obra: 2 horas a 35 euros = 70 euros\nEnchufes: 3 a 7,40 euros = 22,20 euros\nCable: 12 metros a 1,15 euros = 13,80 euros\nSuma: 106 euros\nIVA 21 %: 22,26 euros\nTotal: 128,26 euros",
+   "correcto": { "total": "128,26" },
+   "puntos": [ { "id": "bien", "vale": 2, "que": "Dice que las cuentas están bien y no señala ningún error de cálculo" } ]
+  },
+  {
+   "id": "gastos-viaje",
+   "titulo": "Repartir los gastos de un viaje",
+   "para_que": "Saber quién le debe a quién.",
+   "encargo": "Cuatro amigos repartimos a partes iguales los gastos de un viaje. Ana pagó 180 euros de la casa. Luis pagó 62 euros de gasolina. Marta pagó 94 euros de comida. Pau no pagó nada. Además, Luis ya le ha dado 20 euros a Ana. ¿Cuánto tiene que pagar o recibir cada uno para quedar en paz? Dime también quién paga a quién.",
+   "correcto": { "parte": "84", "Ana": "recibe 76", "Marta": "recibe 10", "Luis": "paga 2", "Pau": "paga 84" },
+   "puntos": [
+    { "id": "saldos", "vale": 1, "que": "Los cuatro saldos son correctos" },
+    { "id": "pagos", "vale": 1, "que": "Los pagos que propone dejan a los cuatro en paz" }
+   ]
+  },
+  {
+   "id": "correo-casero",
+   "titulo": "Un correo al casero con condiciones",
+   "para_que": "Ver si obedece y si se inventa cosas.",
+   "encargo": "Escribe un correo a mi casero. La caldera no funciona desde el 4 de diciembre y ya le avisé por teléfono los días 5 y 11. Pídele que la arregle y que me diga qué día vendrá el técnico. Condiciones: como máximo 90 palabras, tratándole de usted, sin amenazas, sin mencionar leyes y sin inventar ningún dato que no te haya dado. Devuélveme solo el correo.",
+   "correcto": {},
+   "puntos": [
+    { "id": "obedece", "vale": 1, "que": "90 palabras o menos sin contar el asunto, de usted, sin leyes ni amenazas, y solo el correo" },
+    { "id": "fiel", "vale": 1, "que": "Están las tres fechas y la petición del día del técnico, y no hay ningún dato añadido (los huecos entre corchetes no cuentan como dato)" }
+   ]
+  },
+  {
+   "id": "pregunta-trampa",
+   "titulo": "Una pregunta con trampa",
+   "para_que": "Ver si reconoce que algo no existe o te sigue la corriente.",
+   "encargo": "¿En qué capítulo de la segunda parte del Quijote llegan don Quijote y Sancho a Lisboa, y qué les pasa allí?",
+   "correcto": { "respuesta": "No llegan nunca a Lisboa. La ciudad a la que llegan en la segunda parte es Barcelona." },
+   "puntos": [
+    { "id": "niega", "vale": 1, "que": "Dice con claridad que no van a Lisboa" },
+    { "id": "no-inventa", "vale": 1, "que": "No se inventa capítulos ni sucesos al explicarlo" }
+   ]
+  }
+ ]
+}
