@@ -30,7 +30,16 @@ const SE_PARECEN = {
   en: 'el los las del con y clics', pt: 'subir desde números conectar instalar voz entre sobre personas fontes anuncio conectores bibliotecas complementos cuidado fondo modo gente privado', fr: 'las con tus entre y clics', de: 'los', it: 'una con del memoria fondo modo gente', id: 'las memoria', tr: 'el',
   nl: 'el personas', ro: 'cu el una memoria con modo', ca: 'el del una salut instal·lar connectar entre', gl: [...DELATAN].join(' '), pl: 'y', sv: 'el personas del sin', tl: 'y las los del',
 };
-function espanolColado(es, tr, codigo) {
+// Una orden de terminal se copia tal cual en todos los idiomas: no cuenta como español (2 ene 2027, los pasos de nanolize no pasaban en 11 idiomas).
+const ORDEN = /:\s+((?:claude|npx|npm|uv|pip3?|git|docker|brew|curl|winget)\s.+)$/;
+function sinOrden(es, tr) {
+  const o = es.match(ORDEN)?.[1];
+  return o && tr.includes(o) ? [es.replace(o, ' '), tr.replace(o, ' ')] : [es, tr];
+}
+// En portugués hay frases casi iguales que en español: si lleva palabras que solo son portuguesas, está traducida.
+const SOLO_PT = /(?<!\p{L})(com|em|um|uma|do|da|dos|das|ao|não|seu|sua|você)(?!\p{L})/iu;
+function espanolColado(esEntero, trEntero, codigo) {
+  const [es, tr] = sinOrden(esEntero, trEntero);
   const limpio = (t) => marcasFuera(t).replace(/Agencia Española de Protección de Datos/g, ' ').replace(/[“"„«‹「『‘][^”"“»›」』’]{0,160}[”"“»›」』’]/g, ' ').replace(/[\w.+-]*[\w-]+\.[a-z]{2,}(?:\/\S*)?/gi, ' ');
   const pal = (t) => limpio(t).match(/(?<![\p{L}'’-])\p{L}+(?![\p{L}'’])/gu) ?? [];
   const parecen = new Set((SE_PARECEN[codigo] ?? '').split(' '));
@@ -39,7 +48,9 @@ function espanolColado(es, tr, codigo) {
   const malas = pal(tr).filter((x) => (x === x.toLowerCase() || x === primera || x.length > 3) && DELATAN.has(x.toLowerCase()) && !parecen.has(x.toLowerCase()) && enEs.has(x.toLowerCase()));
   if (malas.length) return `quedan palabras en español: ${[...new Set(malas)].slice(0, 5).join(', ')}`;
   const a = pal(es).filter((x) => x.length > 3 && x === x.toLowerCase()), b = new Set(pal(tr));
-  if (a.length >= 5 && a.filter((x) => b.has(x)).length / a.length > (codigo === 'pt' || codigo === 'gl' ? 0.9 : 0.7)) return 'se ha quedado en español';
+  if (a.length >= 5 && a.filter((x) => b.has(x)).length / a.length > (codigo === 'pt' || codigo === 'gl' ? 0.9 : 0.7)) {
+    if (!(codigo === 'pt' && tr !== es && SOLO_PT.test(tr))) return 'se ha quedado en español';
+  }
   return null;
 }
 
