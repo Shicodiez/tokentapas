@@ -1,15 +1,15 @@
 {
-  "fecha": "2027-01-02T11:14",
+  "fecha": "2027-01-02T13:22",
   "fecha_dia": "2027-01-02",
   "estado": "ok",
-  "resumen": "209 textos revisados y dados por buenos, 16 correcciones; quedan 0 sin sello.",
-  "segundos": 67,
+  "resumen": "77 textos revisados y dados por buenos, 3 correcciones; quedan 0 sin sello.",
+  "segundos": 55,
   "idiomas": {
     "en": {
       "nombre": "English",
-      "en_uso": 5301,
-      "por_revisar": 19,
-      "sellados": 19,
+      "en_uso": 5308,
+      "por_revisar": 7,
+      "sellados": 7,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -18,127 +18,9 @@
     },
     "pt": {
       "nombre": "Português",
-      "en_uso": 5301,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 1,
-      "ejemplos": [
-        {
-          "antes": "Se você só usa o celular, melhor procurar outra opção: foi pensado para a tela do computador. E se for guardar ali trabalhos importantes, baixe sempre uma cópia. É um programa recém-nascido, muda todo dia e o que você fa",
-          "ahora": "Se você só usa o celular, melhor procurar outra opção: foi pensado para a tela do computador. E se for guardar ali trabalhos importantes, baixe sempre uma cópia. É um programa recém-nascido, muda todo dia e o que você fa",
-          "motivo": "trato de você: «Se você só usa» y «se for guardar» mezclan; además «perde» sin sujeto"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 2,
-      "quedan": 0
-    },
-    "fr": {
-      "nombre": "Français",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Bleed est un programme pour retoucher des photos et faire des designs qui tourne dans le navigateur. Il est sorti le {n1} décembre, il est gratuit et ne demande pas de t’inscrire. On l’a testé sur un ordinateur sous Wind",
-          "ahora": "Bleed est un programme pour retoucher des photos et créer des visuels qui tourne dans le navigateur. Il est sorti le {n1} décembre, il est gratuit et ne demande pas de t’inscrire. On l’a testé sur un ordinateur sous Wind",
-          "motivo": "«faire des designs» suena a calco; mejor «créer des visuels»"
-        },
-        {
-          "antes": "Sur l’ordinateur, va sur bleed.build/app. Tu verras un design d’exemple ; pas besoin de compte.",
-          "ahora": "Sur l’ordinateur, va sur bleed.build/app. Tu verras un modèle d’exemple ; pas besoin de compte.",
-          "motivo": "«design d’exemple» es calco; «un modèle d’exemple»"
-        },
-        {
-          "antes": "Avec une affiche qui avait du texte, l’objet est resté correct, mais on voyait des restes des lettres. Regarde bien les bords avant d’utiliser l’image.",
-          "ahora": "Avec une affiche qui avait du texte, l’objet est resté correct, mais on voyait des restes du texte. Regarde bien les bords avant d’utiliser l’image.",
-          "motivo": "«restes des lettres» no concuerda con el original («restos del texto»)"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 2,
-      "quedan": 0
-    },
-    "de": {
-      "nombre": "Deutsch",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 0,
-      "ejemplos": [],
-      "propuestas": [],
-      "sin_sello": [],
-      "quedan": 0
-    },
-    "it": {
-      "nombre": "Italiano",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 3,
-      "ejemplos": [
-        {
-          "antes": "Per rendere presentabile la foto di qualcosa che vendi usato, o per fare un cartello, di solito finisci in un programma con abbonamento o in un sito che ti chiede l'email prima di lasciarti scaricare. Qui salti entrambe ",
-          "ahora": "Per rendere presentabile la foto di qualcosa che vendi di seconda mano, o per fare un cartello, di solito finisci in un programma con abbonamento o in un sito che ti chiede l'email prima di lasciarti scaricare. Qui salti",
-          "motivo": "«vendi usato» no se dice así; «di seconda mano»"
-        },
-        {
-          "antes": "Lascia selezionato “PNG” e premi “Export {n1} file”. In JPG non va, perché quel formato non salva la trasparenza.",
-          "ahora": "Lascia selezionato “PNG” e premi “Export {n1} file”. In JPG non funziona, perché quel formato non salva la trasparenza.",
-          "motivo": "«non va» suena raro; «non funziona»"
-        },
-        {
-          "antes": "Cosa abbiamo visto provandolo",
-          "ahora": "Quello che abbiamo visto provandolo",
-          "motivo": "Falta el artículo: «Quello che abbiamo visto»"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 2,
-      "quedan": 0
-    },
-    "id": {
-      "nombre": "Bahasa Indonesia",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 4,
-      "ejemplos": [
-        {
-          "antes": "Bleed: editor foto gratis, tanpa akun dan tanpa instal",
-          "ahora": "Bleed: editor foto gratis, tanpa akun dan tanpa perlu instal",
-          "motivo": "«editor foto» y «instal» poco naturales"
-        },
-        {
-          "antes": "Bleed adalah program untuk mengedit foto dan membuat desain yang berjalan di dalam browser. Dirilis {n1} Desember, gratis, dan tidak minta kamu mendaftar. Kami sudah mencobanya di komputer Windows: terbuka dalam beberapa",
-          "ahora": "Bleed adalah program untuk mengedit foto dan membuat desain yang berjalan di dalam browser. Dirilis {n1} Desember, gratis, dan tidak meminta kamu mendaftar. Kami sudah mencobanya di komputer Windows: terbuka dalam bebera",
-          "motivo": "«program» y «tidak minta kamu mendaftar» suenan literales"
-        },
-        {
-          "antes": "Untuk membuat foto barang yang kamu jual bekas terlihat rapi, atau untuk membuat poster, biasanya kamu berakhir di program berlangganan atau di situs yang minta email sebelum mengizinkan unduh. Di sini kamu melewati kedu",
-          "ahora": "Untuk membuat foto barang yang kamu jual bekas terlihat rapi, atau untuk membuat poster, biasanya kamu berakhir di program berlangganan atau di situs yang meminta email sebelum mengizinkanmu mengunduh. Di sini kamu melew",
-          "motivo": "«program berlangganan» y «mengizinkan unduh» suenan a traducción"
-        },
-        {
-          "antes": "Dengan objek di atas latar polos, hasil potongannya bersih sejak percobaan pertama.",
-          "ahora": "Dengan figur di atas latar polos, hasil potongannya bersih sejak percobaan pertama.",
-          "motivo": "«objek» no es lo que dice el original (figura)"
-        }
-      ],
-      "propuestas": [],
-      "sin_sello": [],
-      "rechazadas": 5,
-      "quedan": 0
-    },
-    "tr": {
-      "nombre": "Türkçe",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
+      "en_uso": 5308,
+      "por_revisar": 7,
+      "sellados": 7,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -146,49 +28,96 @@
       "rechazadas": 1,
       "quedan": 0
     },
-    "nl": {
-      "nombre": "Nederlands",
-      "en_uso": 5333,
-      "por_revisar": 19,
-      "sellados": 19,
-      "corregidos": 5,
+    "fr": {
+      "nombre": "Français",
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 1,
       "ejemplos": [
         {
-          "antes": "Kwam uit op {n1} december. Je opent hem in de browser op je computer, haalt de achtergrond van een foto met één klik weg en de foto blijft op je eigen apparaat.",
-          "ahora": "Verscheen op {n1} december. Je opent hem in de browser op je computer, haalt de achtergrond van een foto met één klik weg en de foto blijft op je eigen apparaat.",
-          "motivo": "«Kwam uit op» es literal; falta concordancia con 29 (getal)."
-        },
-        {
-          "antes": "Bleed is een programma om foto’s te bewerken en ontwerpen te maken dat in de browser werkt. Het kwam uit op {n1} december, is gratis en vraagt niet om je aan te melden. We hebben het geprobeerd op een computer met Window",
-          "ahora": "Bleed is een programma om foto’s te bewerken en ontwerpen te maken dat in de browser werkt. Het verscheen op {n1} december, is gratis en vraagt niet om je aan te melden. We hebben het geprobeerd op een computer met Windo",
-          "motivo": "«Het kwam uit op» es literal; concordancia con 29."
-        },
-        {
-          "antes": "Het opent ook Photoshop-bestanden (.psd) en PDF’s. Handig als iemand je er een stuurt en je niets hebt om hem mee te bekijken.",
-          "ahora": "Het opent ook Photoshop-bestanden (.psd) en PDF’s. Handig als iemand je er een stuurt en je niets hebt om het mee te bekijken.",
-          "motivo": "«hem» no concuerda con «een» (archivo)."
-        },
-        {
-          "antes": "Laat “PNG” geselecteerd staan en klik op “Export {n1} file”. In JPG werkt het niet, want dat format bewaart geen transparantie.",
-          "ahora": "Laat “PNG” geselecteerd staan en klik op “Export {n1} file”. In JPG werkt het niet, want dat formaat bewaart geen transparantie.",
-          "motivo": "«dat format»: falta la -t."
-        },
-        {
-          "antes": "Het is in het Engels, maar voor dit heb je maar drie knoppen nodig.",
-          "ahora": "Het is in het Engels, maar hiervoor heb je maar drie knoppen nodig.",
-          "motivo": "«voor dit» suena raro."
+          "antes": "Cinq étapes pour la mettre prête à vendre",
+          "ahora": "Cinq étapes pour la préparer à la vente",
+          "motivo": "«mettre prête» no se dice; falta concordancia"
         }
       ],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 3,
+      "quedan": 0
+    },
+    "de": {
+      "nombre": "Deutsch",
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 1,
+      "quedan": 0
+    },
+    "it": {
+      "nombre": "Italiano",
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "id": {
+      "nombre": "Bahasa Indonesia",
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 2,
+      "ejemplos": [
+        {
+          "antes": "Foto siang hari, dekat jendela, tanpa flash. Dengan cahaya bagus, warnanya terlihat asli.",
+          "ahora": "Ambil foto pada siang hari, dekat jendela, dan tanpa flash. Dengan cahaya yang bagus, warnanya terlihat asli.",
+          "motivo": "frase telegráfica, no suena natural"
+        },
+        {
+          "antes": "Pastikan bendanya masuk semua dan memenuhi hampir seluruh foto. Bagian yang terpotong tidak bisa dikembalikan.",
+          "ahora": "Pastikan bendanya terlihat utuh dan memenuhi hampir seluruh foto. Bagian yang terpotong tidak bisa dikembalikan.",
+          "motivo": "«masuk semua» poco natural"
+        }
+      ],
+      "propuestas": [],
+      "sin_sello": [],
+      "rechazadas": 4,
+      "quedan": 0
+    },
+    "tr": {
+      "nombre": "Türkçe",
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
+      "quedan": 0
+    },
+    "nl": {
+      "nombre": "Nederlands",
+      "en_uso": 5340,
+      "por_revisar": 7,
+      "sellados": 7,
+      "corregidos": 0,
+      "ejemplos": [],
+      "propuestas": [],
+      "sin_sello": [],
       "quedan": 0
     },
     "pl": {
       "nombre": "Polski",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -197,9 +126,9 @@
     },
     "ro": {
       "nombre": "Română",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
@@ -208,22 +137,21 @@
     },
     "sv": {
       "nombre": "Svenska",
-      "en_uso": 5338,
-      "por_revisar": 19,
-      "sellados": 19,
+      "en_uso": 5345,
+      "por_revisar": 7,
+      "sellados": 7,
       "corregidos": 0,
       "ejemplos": [],
       "propuestas": [],
       "sin_sello": [],
-      "rechazadas": 2,
       "quedan": 0
     }
   },
   "uso": {
-    "llamadas": 25,
-    "entrada": 38005,
-    "salida": 3274
+    "llamadas": 17,
+    "entrada": 16236,
+    "salida": 676
   },
-  "gasto_dolares": 0.008,
+  "gasto_dolares": 0.003,
   "avisos": []
 }
