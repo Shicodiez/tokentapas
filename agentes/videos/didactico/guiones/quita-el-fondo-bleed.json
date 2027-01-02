@@ -35,28 +35,29 @@
   "https://bleed.build/"
  ],
  "comprobado": "2027-01-01",
- "final_instagram": "Mándaselo a quien venda cosas de segunda mano. Y si comentas GILDA, te paso el enlace.",
+ "final_instagram": "Comenta GILDA y te mando los cinco pasos para venderla mejor.",
  "frases": [
   {
    "id": "gancho",
    "personaje": "camarero",
    "escena": "gancho",
-   "texto": "¿Sabías que acaba de salir un editor que quita el fondo, gratis y sin registrarte?",
+   "texto": "¿Sabías que este botón nuevo te borra el fondo gratis?",
    "muestra": {
-    "tipo": "retrato"
+    "tipo": "retrato",
+    "boton": "Remove BG"
    }
   },
   {
    "id": "p1",
    "personaje": "camarero",
    "escena": "ventana",
-   "texto": "Se llama Bleed. Ábrelo en el ordenador y arrastra tu foto.",
+   "texto": "Tiene una trampa, ahora te la cuento. Abre Bleed en el ordenador y arrastra tu foto.",
    "titulo": "Tu foto",
    "piezas": [
     {
      "tipo": "campo",
      "texto": "bleed.build/app",
-     "en": "Bleed."
+     "en": "Bleed"
     },
     {
      "tipo": "retrato",
@@ -70,13 +71,13 @@
    "id": "p2",
    "personaje": "camarero",
    "escena": "ventana",
-   "texto": "Pulsa este botón, y fuera el fondo.",
+   "texto": "Pulsas aquí, y fuera el fondo.",
    "titulo": "Fuera el fondo",
    "piezas": [
     {
      "tipo": "boton",
      "texto": "Remove BG",
-     "en": "Pulsa",
+     "en": "Pulsas",
      "pulsa": true
     },
     {
@@ -91,21 +92,21 @@
    "id": "p3",
    "personaje": "camarero",
    "escena": "ventana",
-   "texto": "Expórtala en PNG, y lista para vender.",
-   "titulo": "A tu ordenador",
+   "texto": "¿La trampa? Guárdalo en PNG. En JPG deja de ser transparente.",
+   "titulo": "La trampa",
    "piezas": [
     {
      "tipo": "boton",
      "texto": "File y Export",
      "color": "verde",
-     "en": "Expórtala",
+     "en": "Guárdalo",
      "pulsa": true
     },
     {
      "tipo": "texto",
      "texto": "En PNG, no en JPG",
      "color": "suave",
-     "en": "PNG,"
+     "en": "JPG"
     },
     {
      "tipo": "retrato",
@@ -119,7 +120,7 @@
    "id": "ojo",
    "personaje": "camarero",
    "escena": "avisos",
-   "texto": "Pero ojo: está en inglés y acaba de nacer. Descarga lo que hagas.",
+   "texto": "Está en inglés, pero son tres botones. Y descarga siempre lo tuyo.",
    "carteles": [
     {
      "en": "inglés",
@@ -127,7 +128,7 @@
      "sub": "son tres botones"
     },
     {
-     "en": "Descarga",
+     "en": "descarga",
      "texto": "Descarga lo tuyo",
      "sub": "no lo dejes dentro"
     }
@@ -137,14 +138,13 @@
    "id": "fin",
    "personaje": "camarero",
    "escena": "final",
-   "texto": "Mándaselo a quien venda cosas de segunda mano. Los pasos, en tokentapas.com.",
+   "texto": "¿Tú qué foto arreglarías? Dímelo. Y en tokentapas.com, cinco pasos para venderla.",
    "titulo": "Fuera el fondo",
    "pasos": [
     "Arrastra tu foto",
     "Pulsa «Remove BG»",
     "Exporta en PNG"
-   ],
-   "manda": "Mándaselo a quien vende"
+   ]
   }
  ],
  "corto": true,
@@ -152,5 +152,15 @@
   "quitar fondo foto",
   "editar fotos gratis",
   "vender en internet"
- ]
+ ],
+ "intriga": {
+  "abre": "Tiene una trampa",
+  "cierra": "¿La trampa?"
+ },
+ "pregunta": "¿Tú qué foto arreglarías?",
+ "mandar": "Mándaselo a quien venda cosas de segunda mano.",
+ "premio": {
+  "dice": "cinco pasos para venderla",
+  "seccion": "Cinco pasos para dejarla lista para vender"
+ }
 }

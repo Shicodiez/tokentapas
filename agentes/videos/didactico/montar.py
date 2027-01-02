@@ -215,7 +215,9 @@ def antes_despues(c, e, t, k):
 def muestra(c, e, t, k):
     """el resultado, en grande y desde el primer fotograma (Sergio, 2 ene 2027: en los tres primeros segundos se nos va casi la mitad)"""
     m = e['muestra']; v = 1.12+.1*math.exp(-(t/.12)**2); c.save(); c.translate(540, 1185); c.scale(v, v); c.rotate(-.03+math.sin(k*.3)*.01)
-    q = dict(m, en='x', t=.3 if t < 2.2 else 2.5); q.setdefault('alto', 430); alto = ALTO[m['tipo']](q); globals()['pz_'+m['tipo']](c, q, -400, -alto/2, 800, t, k); c.restore()
+    q = dict(m, en='x', t=.3 if t < 2.2 else 2.5); q.setdefault('alto', 430); alto = ALTO[m['tipo']](q); globals()['pz_'+m['tipo']](c, q, -400, -alto/2, 800, t, k)
+    if m.get('boton'): boton(c, m['boton'], -225, -alto/2-72, 450, 96, AZUL, t, q['t']-.3, 23, 50); dedo(c, 330, alto/2+60, 60, -alto/2-10, t, q['t']-.3)
+    c.restore()
 VENTANAS = [e for e in g['frases'] if e['escena'] == 'ventana']
 
 def escena(k):
@@ -247,6 +249,7 @@ def escena(k):
             if e_.get('manda') and e_.get('comenta'): [(caja(c, x, 176, 400, 104, col, 46+i), texto(c, l, x+200, 230, ajusta(c, l, 66, 360), '#fffaf0')) for i, (x, col, l) in enumerate(((-415, VERDE, 'Mándaselo'), (15, ROJO, 'Comenta '+e_['comenta'])))]
             elif e_.get('manda'): caja(c, -400, 176, 800, 104, ROJO, 46); texto(c, e_['manda'], 0, 230, ajusta(c, e_['manda'], 74, 740), '#fffaf0')
             elif e_.get('comenta'): caja(c, -330, 176, 660, 104, ROJO, 46); texto(c, 'Comenta '+e_['comenta'], 0, 230, 78, '#fffaf0')
+            elif CORTO: caja(c, -400, 176, 800, 104, ROJO, 46); texto(c, 'tokentapas.com', 0, 230, 78, '#fffaf0')
             else: texto(c, 'tokentapas.com/videos', 0, 232, 74, ROJO); c.restore()
     return np.frombuffer(s.get_data(), np.uint8).reshape(H, s.get_stride())[:, :W*4].reshape(H, W, 4)[..., :3].copy(), dict(tipo='camarero', fr=tipo)
 # los subtítulos van donde no tapan: debajo de la pantalla en los pasos, abajo en lo demás

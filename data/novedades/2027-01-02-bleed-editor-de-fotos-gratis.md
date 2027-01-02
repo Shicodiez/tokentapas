@@ -29,6 +29,16 @@ Según sus autores, el recorte se hace en tu propio ordenador y los archivos se 
 4. Pulsa el logo de arriba a la izquierda, luego «File» y «Export…».
 5. Deja elegido «PNG» y pulsa «Export 1 file». En JPG no vale, porque ese formato no guarda transparencias.
 
+## Cinco pasos para dejarla lista para vender
+
+1. Haz la foto de día, cerca de una ventana y sin flash. Con buena luz se ve el color de verdad.
+2. Pon el objeto sobre algo liso y de otro color: una sábana o una pared valen. Así el recorte sale más limpio.
+3. Que salga entero y ocupe casi toda la foto. Lo que queda cortado no se puede recuperar.
+4. Quita el fondo, acerca la imagen y repasa los bordes por si han quedado restos.
+5. Añade otra foto sin retocar en la que se vean los arañazos o defectos. Te ahorras preguntas y discusiones.
+
+Antes de publicar el anuncio, mira cómo queda: algunas webs cambian lo transparente por un color.
+
 ## Lo que hemos visto al probarlo
 
 - Con una figura sobre un fondo liso, el recorte salió limpio a la primera.

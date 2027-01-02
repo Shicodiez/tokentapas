@@ -22,10 +22,20 @@ Sale de nuestras cifras de Instagram (16 vídeos, 2.215 personas): en los dos di
 - `"corto": true` y entre 45 y 72 palabras (unos 20-25 segundos).
 - **El resultado, a la vista desde el primer fotograma:** `muestra` en el gancho (una pieza, por ejemplo `{"tipo": "retrato"}`), o `antes` y `despues`.
 - **Un paso por frase**, y la imagen cambia con cada una.
-- **Un motivo para mandarlo:** la última frase dice «Mándaselo a quien…» con una persona concreta (quien vende, quien estudia, quien tiene un bar). También en `final_instagram`, y en `manda` (cartel, 22 letras). GILDA se queda, pero detrás.
 - `etiquetas`: de 2 a 4, con las palabras que la gente escribe al buscar («quitar fondo foto»). El `titulo`, igual.
 - Ojo al oído: «y sin cuenta» suena a «cincuenta»; mejor «sin registrarte». Leer siempre `oido` en el informe.
 - Ejemplo: `quita-el-fondo-bleed.json`. Los cinco primeros son de antes y no cambian.
+
+## El examen: requisito indispensable (Sergio, 2 ene 2027)
+«Tenemos que empezar a crear vídeos de manera experta y que enganche a la gente a que se quede, que comente y que vaya a la web.» `preparar.mjs` (`examen`) no deja grabar el que no cumpla los cuatro:
+1. **Engancha:** primera frase de 11 palabras como mucho, que le hable a quien mira (te, tu, puedes) y con el resultado ya en pantalla. Nada de presentaciones ni del nombre del programa: eso, en la segunda.
+2. **Retiene:** `intriga.abre` promete algo en las dos primeras frases («Tiene una trampa, ahora te la cuento») e `intriga.cierra` lo resuelve en una de las tres últimas. La promesa tiene que ser cierta y valer la espera: nunca un anzuelo vacío.
+3. **Hace comentar:** `pregunta`, que se conteste en dos palabras («¿Tú qué foto arreglarías?»). Se dice en la última frase.
+4. **Lleva a la web:** `premio`, algo útil que solo está en el artículo (`dice`, como suena; `seccion`, el título exacto del apartado, que se escribe antes). En Instagram, «Comenta GILDA y te mando…» con ese premio: comentar y recibir el enlace es lo mismo.
+
+**Una sola petición al final.** `mandar` («Mándaselo a quien…») va en el texto, no en la voz.
+
+**Antes de escribir otro guion: `node agentes/videos/didactico/nota.mjs`.** Pone nota a cada vídeo con las cifras de Instagram. Metas nuestras: que al empezar se vaya el 30 % o menos y que se vea al menos la mitad. El 2 de enero suspendían los 16. Si los dos últimos cortos suspenden en lo mismo, el siguiente cambia eso: otro tipo de arranque si no engancha, menos segundos si no retiene. No repetir el arranque que ha suspendido.
 
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
 Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las visitas pueden llevar publicidad pagada: desde fuera no se sabe.
