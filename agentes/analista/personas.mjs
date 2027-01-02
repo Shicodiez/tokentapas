@@ -9,10 +9,13 @@ import { redDe } from './lib/cloudflare.mjs';
 
 const ESPANOL = new Set(['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'EC', 'VE', 'UY', 'PY', 'BO', 'CR', 'PA', 'DO', 'GT', 'HN', 'SV', 'NI', 'CU', 'PR']);
 const PROPIOS = /(^|\.)tokentapas\.(com|pages\.dev)$/;
+const BUSCADOR = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|chatgpt\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com)$/;
 export function tipoDe(d) {
   const nav = String(d.userAgentBrowser ?? ''), pais = String(d.countryName ?? ''), de = String(d.refererHost ?? '').toLowerCase();
   if (!nav || /unknown|bot|crawl|headless/i.test(nav) || pais === 'CN' || /(^|\.)baidu\.com$/.test(de)) return 'robot';
-  if (/mobile|tablet/i.test(String(d.deviceType ?? '')) || ESPANOL.has(pais) || (de && !PROPIOS.test(de))) return 'persona';
+  if (/(^|\.)facebook\.com$/.test(de) && !ESPANOL.has(pais)) return 'robot';   // los revisores de enlaces de Facebook: Estados Unidos, Irlanda y Suecia
+  if (nav === 'ChromeDerivative') return 'dudosa';   // así sale el navegador con el que trabaja Claude
+  if (/mobile|tablet/i.test(String(d.deviceType ?? '')) || ESPANOL.has(pais) || BUSCADOR.test(de)) return 'persona';
   return 'dudosa';   // ordenador, de fuera y sin decir de dónde viene: casi siempre un robot que se hace pasar por Chrome
 }
 export function contar(filas) {
