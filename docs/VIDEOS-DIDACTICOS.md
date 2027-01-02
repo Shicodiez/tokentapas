@@ -35,7 +35,9 @@ Sale de nuestras cifras de Instagram (16 vídeos, 2.215 personas): en los dos di
 
 **Una sola petición al final.** `mandar` («Mándaselo a quien…») va en el texto, no en la voz.
 
-**Antes de escribir otro guion: `node agentes/videos/didactico/nota.mjs`.** Pone nota a cada vídeo con las cifras de Instagram. Metas nuestras: que al empezar se vaya el 30 % o menos y que se vea al menos la mitad. El 2 de enero suspendían los 16. Si los dos últimos cortos suspenden en lo mismo, el siguiente cambia eso: otro tipo de arranque si no engancha, menos segundos si no retiene. No repetir el arranque que ha suspendido.
+**Antes de escribir otro guion: `node agentes/videos/didactico/nota.mjs`.** Pone nota a cada vídeo con las cifras de Instagram. Metas nuestras: que al empezar se vaya el 30 % o menos y que se vea al menos la mitad. El 2 de enero suspendían los 16. Si los dos últimos cortos suspenden en lo mismo, el siguiente cambia eso: otro tipo de arranque si no engancha, menos segundos si no retiene. No repetir el arranque que ha suspendido. También dice en qué frase se cansan, de media, los que pasan el arranque (cálculo aproximado): esa frase y la anterior son las que hay que acortar o adelantar en el siguiente.
+
+**La barrera de los 10 segundos (2 ene 2027).** En 15 de los 16 primeros, duren 19 o 39 segundos, quien pasa el arranque aguanta de media entre 7 y 12 segundos. En los dos didácticos, justo cuando empieza el paso uno. Por eso: lo bueno (el paso que da el resultado) tiene que llegar antes del segundo 10, y ahí mismo otra razón para seguir. Explicar qué es el programa, en media frase.
 
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
 Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las visitas pueden llevar publicidad pagada: desde fuera no se sabe.
