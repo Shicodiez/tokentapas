@@ -59,7 +59,7 @@ export async function guardar({ raiz, carpeta, url }) {
   // Solo se aprueba sin Sergio si él lo ha activado y todos los controles, también el de Gemini, han dicho que sí.
   // Un vídeo rehecho con el guion de Sergio no pasa por Gemini: vuelve siempre a La cocina para su Vale.
   const aprobado = !g.rehecho && solo === true && inf.bien === true && Boolean(inf.ojo) && !inf.ojo.error;
-  const v = { id: g.id, aprobado, truco: g.truco, archivo: url, ...(g.instagram && { archivos: { instagram: url.replace(/\.mp4$/, '-ig.mp4') } }), ...(g.salio?.fecha && { salio: g.salio.fecha, hasta: sumarDias(g.salio.fecha, 1) }), ancho: 1080, alto: 1920, idioma: 'es', alt: g.alt, textos: g.textos };
+  const v = { id: g.id, aprobado, grabado: fechaHoraMadrid(), truco: g.truco, archivo: url, ...(g.instagram && { archivos: { instagram: url.replace(/\.mp4$/, '-ig.mp4') } }), ...(g.salio?.fecha && { salio: g.salio.fecha, hasta: sumarDias(g.salio.fecha, 1) }), ancho: 1080, alto: 1920, idioma: 'es', alt: g.alt, textos: g.textos };
   const malos = Object.entries(REDES).flatMap(([n, c]) => c({ ...v, bytes: Math.round((inf.mb ?? 1) * 1e6) }).map((f) => `${n}: ${f}`));
   if (malos.length) throw new Error(`Los textos no valen. ${malos.join('; ')}`);
   await escribirJson(path.join(raiz, 'agentes/redes/videos.json'), [...lista.filter((x) => x.id !== g.id), v].slice(-30));

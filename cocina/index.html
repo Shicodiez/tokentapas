@@ -748,7 +748,7 @@ function listaVideos(){
   const dichas = {};
   datos.decisiones.forEach((d, i) => { if (d && d.tipo === "video" && d.id) dichas[d.id] = d.orden === "esperar" ? null : {...d, puesto:i}; });
   return datos.videos.filter(v => v && v.id).map(v => {
-    const d = dichas[v.id] || null, salidas = datos.salidos.filter(p => p.video === v.id);
+    const dicho = dichas[v.id] || null, d = dicho && dicho.orden === "vale" && v.grabado && String(dicho.fecha || "") < v.grabado ? null : dicho, salidas = datos.salidos.filter(p => p.video === v.id);
     const faltan = datos.redes.filter(n => (Array.isArray(v.redes) ? v.redes : datos.redes).includes(n) && !salidas.some(p => p.red === n));
     const estado = salidas.length ? (faltan.length ? "medias" : "fuera") : d && d.orden === "vale" ? "cola" : d && d.orden === "no" ? "no" : "mirar";
     return {...v, estado, salidas, faltan, puesto:d ? d.puesto : 0, mensaje:d && d.mensaje || "", ficha:datos.fichas.find(f => f.id === v.id) || {}};

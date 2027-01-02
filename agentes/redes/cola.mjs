@@ -22,6 +22,9 @@ export function decisionesVideos(decisiones) {
   return m;
 }
 
+// Un Vale solo sirve para el vídeo que Sergio vio: si se volvió a grabar después (`grabado`), no cuenta y tiene que volver a darlo (2 ene 2027).
+export const valeVigente = (v, d) => d?.orden === 'vale' && (!v.grabado || d.fecha >= v.grabado);
+
 // Las horas van rotando, una por día: así cada hora pasa por todos los días de la semana.
 export function horaDe(horario, dia) {
   const horas = horario?.horas ?? [];
@@ -39,7 +42,7 @@ export function siguiente({ videos, decisiones, registro, activas, hoy, hora = '
   const en = (id) => publicados.filter((p) => p.video === id);
   const aparte = new Set(videos.filter((v) => v.redes).map((v) => v.id));
   const faltan = (id) => activas.filter((r) => (videos.find((v) => v.id === id)?.redes ?? activas).includes(r) && !en(id).some((p) => p.red === r));
-  const conVale = videos.filter((v) => dichas.get(v.id)?.orden === 'vale').sort((a, b) => dichas.get(a.id).puesto - dichas.get(b.id).puesto);
+  const conVale = videos.filter((v) => valeVigente(v, dichas.get(v.id))).sort((a, b) => dichas.get(a.id).puesto - dichas.get(b.id).puesto);
   // a medias: empezó a salir hace como mucho 2 días y le falta alguna red
   const medias = conVale.find((v) => en(v.id).length && faltan(v.id).length && en(v.id)[0].fecha.slice(0, 10) >= sumarDias(hoy, -2));
   if (medias) return { video: medias.id, motivo: `«${medias.id}» se quedó a medias: falta ${faltan(medias.id).join(', ')}.` };

@@ -39,6 +39,8 @@ Sale de nuestras cifras de Instagram (16 vídeos, 2.215 personas): en los dos di
 
 **La barrera de los 10 segundos (2 ene 2027).** En 15 de los 16 primeros, duren 19 o 39 segundos, quien pasa el arranque aguanta de media entre 7 y 12 segundos. En los dos didácticos, justo cuando empieza el paso uno. Por eso: lo bueno (el paso que da el resultado) tiene que llegar antes del segundo 10, y ahí mismo otra razón para seguir. Explicar qué es el programa, en media frase.
 
+**Si un vídeo se vuelve a grabar**, antes se hace `git pull` y se mira si ya tiene el Vale en `control/decisiones.json`. Si lo tiene, no se sustituye: se hace otro con otro `id`. Por si acaso, un Vale anterior a `grabado` no cuenta, ni en la cola ni en La cocina.
+
 ## Lo que funciona a otros (4 perfiles que pasó Sergio, mirados el 1 ene 2027)
 Solo ideas y formas de empezar: no se copian guiones, dibujos ni frases. Las visitas pueden llevar publicidad pagada: desde fuera no se sabe.
 
