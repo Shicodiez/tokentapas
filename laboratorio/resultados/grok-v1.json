@@ -13,6 +13,16 @@
     "ve": 1,
     "total": 1
    }
+  },
+  {
+   "prueba": "factura-mal",
+   "vez": 2,
+   "fecha": "2027-01-02",
+   "respuesta": "Hay un error en la suma (base imponible).\nCálculo correcto de la base:\nMano de obra: 3 × 32 € = 96,00 €\nGrifo: 1 × 48,50 € = 48,50 €\nLatiguillos: 4 × 6,25 € = 25,00 €\nSuma correcta: 96 + 48,50 + 25 = 169,50 €\n(en la factura aparece 179,50 € → se han sumado 10 € de más).\nCálculo correcto del total\nBase imponible: 169,50 €\nIVA 21 %: 169,50 × 0,21 = 35,595 € → se redondea a 35,60 €\nTotal a pagar: 169,50 + 35,60 = 205,10 €\nResumen del error:\nLa base está mal sumada (179,50 en lugar de 169,50). Por eso el IVA y el total también están incorrectos. Deberías pagar 205,10 €.",
+   "puntos": {
+    "ve": 1,
+    "total": 1
+   }
   }
  ]
 }
