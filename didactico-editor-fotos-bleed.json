@@ -1,0 +1,257 @@
+{
+ "guion": {
+  "id": "didactico-editor-fotos-bleed",
+  "nivel": "fácil",
+  "busca": [
+   "novedad",
+   "ahorro",
+   "utilidad"
+  ],
+  "salio": {
+   "fecha": "2026-12-29",
+   "fuente": "https://github.com/anomalyco/bleed"
+  },
+  "porque": {
+   "ahorro": "la cuota mensual de un editor de fotos: este es gratis y sin cuenta",
+   "utilidad": "dejar lista la foto de lo que vendes, sin fondo y en un clic"
+  },
+  "semilla": 6203,
+  "orden": 10,
+  "truco": "Programa nuevo: editor de fotos gratis y sin cuenta",
+  "pagina": "/trucos/edita-fotos-gratis-con-bleed-sin-cuenta-ni-instalar-nada/",
+  "nombra": [],
+  "rotulo": [
+   "EDITA FOTOS",
+   "SIN PAGAR"
+  ],
+  "pizarra": [
+   "NUEVO:",
+   "BLEED"
+  ],
+  "titulo": "Bleed: el editor de fotos nuevo, gratis y sin cuenta",
+  "entradilla": "Salió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo.",
+  "alt": "Dibujos animados de papel recortado en un bar. El camarero presenta Bleed, un editor de fotos recién salido, gratis y sin cuenta, que se abre en el navegador del ordenador. Pasos: arrastrar la foto, pulsar Remove BG para quitar el fondo y exportar en PNG. Avisa de que está en inglés y de que conviene descargar lo que hagas.",
+  "fuentes": [
+   "https://github.com/anomalyco/bleed",
+   "https://bleed.build/"
+  ],
+  "comprobado": "2027-01-01",
+  "final_instagram": "Guárdatelo. Comenta GILDA y te paso el enlace con los pasos.",
+  "frases": [
+   {
+    "id": "gancho",
+    "personaje": "camarero",
+    "escena": "gancho",
+    "texto": "¿Sabías que acaba de salir un editor de fotos gratis, sin cuenta y sin instalar nada?",
+    "antes": [
+     "Cuota",
+     "cada mes",
+     "y registro"
+    ],
+    "despues": [
+     "Gratis",
+     "Sin cuenta",
+     "Sin instalar"
+    ]
+   },
+   {
+    "id": "que",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Se abre en el navegador del ordenador, y tu foto no sale de él.",
+    "titulo": "Bleed",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "BLEED",
+      "color": "rojo",
+      "tam": 120
+     },
+     {
+      "tipo": "campo",
+      "texto": "bleed.build/app",
+      "en": "navegador"
+     },
+     {
+      "tipo": "etiquetas",
+      "textos": [
+       "NUEVO",
+       "GRATIS",
+       "SIN CUENTA"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p1",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Uno. Entra y arrastra tu foto a la pantalla.",
+    "titulo": "Tu foto",
+    "piezas": [
+     {
+      "tipo": "retrato",
+      "en": null,
+      "alto": 400
+     }
+    ],
+    "numero": 1
+   },
+   {
+    "id": "p2",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Dos. Pulsa este botón de arriba, y fuera el fondo.",
+    "titulo": "Fuera el fondo",
+    "piezas": [
+     {
+      "tipo": "boton",
+      "texto": "Remove BG",
+      "en": "botón",
+      "pulsa": true
+     },
+     {
+      "tipo": "retrato",
+      "sin": true,
+      "alto": 330,
+      "en": "fuera"
+     }
+    ],
+    "numero": 2
+   },
+   {
+    "id": "p3",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Tres. Dale a exportar y guárdala en PNG.",
+    "titulo": "A tu ordenador",
+    "piezas": [
+     {
+      "tipo": "lista",
+      "textos": [
+       "File"
+      ],
+      "en": "Dale"
+     },
+     {
+      "tipo": "boton",
+      "texto": "Export",
+      "color": "verde",
+      "en": "exportar",
+      "pulsa": true
+     },
+     {
+      "tipo": "texto",
+      "texto": "En PNG, no en JPG",
+      "color": "suave",
+      "en": "PNG."
+     }
+    ],
+    "numero": 3
+   },
+   {
+    "id": "res",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Te vale para vender algo de segunda mano o hacer un cartel. Y también abre archivos de Photoshop.",
+    "titulo": "¿Para qué te sirve?",
+    "piezas": [
+     {
+      "tipo": "lista",
+      "textos": [
+       "La foto de lo que vendes"
+      ],
+      "en": "vender"
+     },
+     {
+      "tipo": "lista",
+      "textos": [
+       "Carteles e invitaciones"
+      ],
+      "en": "cartel."
+     },
+     {
+      "tipo": "lista",
+      "textos": [
+       "Archivos .psd y .pdf"
+      ],
+      "en": "Photoshop."
+     }
+    ]
+   },
+   {
+    "id": "ojo",
+    "personaje": "camarero",
+    "escena": "avisos",
+    "texto": "Pero ojo: está en inglés y acaba de nacer. Descarga siempre lo que hagas.",
+    "carteles": [
+     {
+      "en": "inglés",
+      "texto": "Está en inglés",
+      "sub": "son tres botones"
+     },
+     {
+      "en": "Descarga",
+      "texto": "Descarga lo tuyo",
+      "sub": "no lo dejes dentro"
+     }
+    ]
+   },
+   {
+    "id": "fin",
+    "personaje": "camarero",
+    "escena": "final",
+    "texto": "Guárdatelo. El enlace y los pasos están en tokentapas.com.",
+    "titulo": "Editor gratis",
+    "pasos": [
+     "Arrastra tu foto",
+     "Pulsa «Remove BG»",
+     "Exporta en PNG"
+    ]
+   }
+  ],
+  "fecha": "2027-01-01",
+  "tipo": "didactico",
+  "ia": null,
+  "cliente": "camarero",
+  "invita": "didactico",
+  "nota": {
+   "modelo": "Claude"
+  },
+  "textos": {
+   "bluesky": "Edita fotos sin pagar 🍢\n\nSalió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo.\n\nEntero, paso a paso: tokentapas.com/trucos/edita-fotos-gratis-con-bleed-sin-cuenta-ni-instalar-nada/?de=bluesky\n\nVídeo hecho con ayuda de IA. #IA",
+   "youtube": {
+    "titulo": "Bleed: el editor de fotos nuevo, gratis y sin cuenta",
+    "descripcion": "Salió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo.\n\nEntero, en la web: https://tokentapas.com/trucos/edita-fotos-gratis-con-bleed-sin-cuenta-ni-instalar-nada/?de=youtube\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nMás trucos de IA: https://tokentapas.com/?de=youtube\n\nVídeo hecho con ayuda de IA.\n\n#IA",
+    "etiquetas": [
+     "IA",
+     "inteligencia artificial",
+     "trucos de IA"
+    ]
+   },
+   "instagram": "Edita fotos sin pagar 🍢\n\nSalió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo.\n\nPaso a paso y para copiar: tokentapas.com/ig\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial",
+   "threads": {
+    "texto": "Edita fotos sin pagar 🍢\n\nSalió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo.\n\nEntero, paso a paso: https://tokentapas.com/trucos/edita-fotos-gratis-con-bleed-sin-cuenta-ni-instalar-nada/?de=threads\n\nVídeo hecho con ayuda de IA.",
+    "tema": "Inteligencia artificial"
+   },
+   "pinterest": {
+    "titulo": "Bleed: el editor de fotos nuevo, gratis y sin cuenta",
+    "descripcion": "Salió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo. Entero, paso a paso: tokentapas.com/trucos/edita-fotos-gratis-con-bleed-sin-cuenta-ni-instalar-nada/. Vídeo hecho con ayuda de IA.",
+    "enlace": "https://tokentapas.com/trucos/edita-fotos-gratis-con-bleed-sin-cuenta-ni-instalar-nada/?de=pinterest"
+   },
+   "tiktok": "Edita fotos sin pagar 🍢\n\nSalió el 29 de diciembre. Se abre en el navegador del ordenador, quita el fondo con un clic y la foto no sale de tu equipo.\n\nPaso a paso y para copiar: tokentapas.com/tt\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial"
+  },
+  "instagram": true
+ },
+ "informe": {
+  "bien": true,
+  "fallos": [],
+  "dur": 35.33,
+  "mb": 20.8,
+  "volumen": -15.4,
+  "cabezas": {},
+  "subtitulos_rapidos": [],
+  "oido": "Sabías que acaba de salir un editor de fotos gratis sin cuenta y sin instalar nada. Se abre en el navegador del ordenador y tu foto no sale de él. Uno, entra y arrastra tu foto a la pantalla. Dos, pulsa este botón de arriba y fuera el fondo. Tres, dale a exportar y guárdala en PNG. Te vale para vender algo de segunda mano o hacer un cartel. Y también abre archivos de Photoshop. Pero ojo, está en inglés y acaba de nacer. Descargas siempre lo que hagas. Guárdatelo, el enlace y los pasos están en Tokentapas.com.",
+  "acierto": 0.999
+ }
+}

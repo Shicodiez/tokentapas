@@ -1,0 +1,237 @@
+{
+ "guion": {
+  "id": "didactico-quitar-fondo-foto",
+  "nivel": "fácil",
+  "semilla": 731,
+  "truco": "Guía en vídeo: quitar el fondo de una foto",
+  "pagina": "/guias/quitar-el-fondo-de-una-foto/",
+  "nombra": [
+   "Gemini",
+   "ChatGPT"
+  ],
+  "rotulo": [
+   "¿SABÍAS QUE",
+   "BORRA FONDOS?"
+  ],
+  "pizarra": [
+   "FOTOS SIN",
+   "FONDO"
+  ],
+  "titulo": "Quita el fondo de una foto con Gemini o ChatGPT, gratis",
+  "entradilla": "Súbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta.",
+  "alt": "Dibujos animados de papel recortado en un bar. El camarero explica cómo quitar el fondo de una foto: subirla a Gemini o a ChatGPT, pedir que quite el fondo sin cambiar nada más y descargarla en PNG. Avisa de que la IA puede cambiar detalles de la foto.",
+  "fuentes": [
+   "https://support.apple.com/en-us/102460",
+   "https://support.google.com/gemini/answer/14286560?hl=en",
+   "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+  ],
+  "comprobado": "2026-12-31",
+  "frases": [
+   {
+    "id": "gancho",
+    "personaje": "camarero",
+    "escena": "gancho",
+    "texto": "¿Sabías que la IA le quita el fondo a tus fotos en un momento?",
+    "cae": "foto"
+   },
+   {
+    "id": "que",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Se lo puedes pedir a Gemini o a ChatGPT. Y gratis.",
+    "titulo": "Tu foto",
+    "piezas": [
+     {
+      "tipo": "retrato",
+      "en": "ChatGPT."
+     },
+     {
+      "tipo": "etiquetas",
+      "textos": [
+       "GEMINI",
+       "CHATGPT",
+       "GRATIS"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p1",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Uno. Dale al más y sube la foto al chat.",
+    "titulo": "Chat nuevo",
+    "piezas": [
+     {
+      "tipo": "boton",
+      "texto": "+  Subir foto",
+      "en": "más",
+      "pulsa": true
+     },
+     {
+      "tipo": "retrato",
+      "en": null,
+      "alto": 330
+     },
+     {
+      "tipo": "barra",
+      "en": "sube"
+     }
+    ],
+    "numero": 1
+   },
+   {
+    "id": "p2",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Dos. Escríbele: quita el fondo y no cambies nada más.",
+    "titulo": "Pídeselo así",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "Copia esto:",
+      "color": "suave"
+     },
+     {
+      "tipo": "campo",
+      "texto": "Quita el fondo y déjalo transparente.",
+      "en": "quita"
+     },
+     {
+      "tipo": "campo",
+      "texto": "No cambies nada más.",
+      "en": "cambies"
+     },
+     {
+      "tipo": "campo",
+      "texto": "Dámela en PNG.",
+      "en": "más."
+     }
+    ],
+    "numero": 2
+   },
+   {
+    "id": "p3",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Tres. Descárgala en PNG. En JPG, el fondo vuelve.",
+    "titulo": "Tu foto, sin fondo",
+    "piezas": [
+     {
+      "tipo": "retrato",
+      "sin": true,
+      "alto": 300
+     },
+     {
+      "tipo": "boton",
+      "texto": "Descargar en PNG",
+      "color": "verde",
+      "en": "PNG.",
+      "pulsa": true
+     },
+     {
+      "tipo": "texto",
+      "texto": "En JPG, no",
+      "color": "rojo",
+      "en": "JPG,"
+     }
+    ],
+    "numero": 3
+   },
+   {
+    "id": "res",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "¿Tienes un iPhone? Deja el dedo encima de la persona y dale a copiar.",
+    "titulo": "¿Tienes un iPhone?",
+    "piezas": [
+     {
+      "tipo": "retrato",
+      "en": "dedo",
+      "alto": 380
+     },
+     {
+      "tipo": "boton",
+      "texto": "Copiar",
+      "en": "copiar.",
+      "pulsa": true
+     }
+    ]
+   },
+   {
+    "id": "ojo",
+    "personaje": "camarero",
+    "escena": "avisos",
+    "texto": "Pero ojo: la IA a veces vuelve a dibujar la foto. Mira bien las manos y las letras.",
+    "carteles": [
+     {
+      "en": "dibujar",
+      "texto": "La redibuja",
+      "sub": "a veces"
+     },
+     {
+      "en": "manos",
+      "texto": "Manos y letras",
+      "sub": "míralas con lupa"
+     }
+    ]
+   },
+   {
+    "id": "fin",
+    "personaje": "camarero",
+    "escena": "final",
+    "texto": "Guárdatelo para cuando vendas la bici. Lo tienes entero en tokentapas.com.",
+    "titulo": "Foto sin fondo",
+    "pasos": [
+     "Sube la foto al chat",
+     "Quita el fondo y nada más",
+     "Descárgala en PNG"
+    ]
+   }
+  ],
+  "fecha": "2027-01-01",
+  "tipo": "didactico",
+  "ia": null,
+  "cliente": "camarero",
+  "invita": "didactico",
+  "nota": {
+   "modelo": "Claude"
+  },
+  "textos": {
+   "bluesky": "¿Sabías que borra fondos? 🍢\n\nSúbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta.\n\nEntero, paso a paso: tokentapas.com/guias/quitar-el-fondo-de-una-foto/?de=bluesky\n\nVídeo hecho con ayuda de IA. #IA",
+   "youtube": {
+    "titulo": "Quita el fondo de una foto con Gemini o ChatGPT, gratis",
+    "descripcion": "Súbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta.\n\nEntero, en la web: https://tokentapas.com/guias/quitar-el-fondo-de-una-foto/?de=youtube\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nMás trucos de IA: https://tokentapas.com/?de=youtube\n\nVídeo hecho con ayuda de IA.\n\n#IA #Gemini #ChatGPT",
+    "etiquetas": [
+     "IA",
+     "inteligencia artificial",
+     "Gemini",
+     "ChatGPT",
+     "trucos de IA"
+    ]
+   },
+   "instagram": "¿Sabías que borra fondos? 🍢\n\nSúbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta.\n\nPaso a paso y para copiar: tokentapas.com/ig\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #Gemini #ChatGPT",
+   "threads": {
+    "texto": "¿Sabías que borra fondos? 🍢\n\nSúbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta.\n\nEntero, paso a paso: https://tokentapas.com/guias/quitar-el-fondo-de-una-foto/?de=threads\n\nVídeo hecho con ayuda de IA.",
+    "tema": "Inteligencia artificial"
+   },
+   "pinterest": {
+    "titulo": "Quita el fondo de una foto con Gemini o ChatGPT, gratis",
+    "descripcion": "Súbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta. Entero, paso a paso: tokentapas.com/guias/quitar-el-fondo-de-una-foto/. Vídeo hecho con ayuda de IA.",
+    "enlace": "https://tokentapas.com/guias/quitar-el-fondo-de-una-foto/?de=pinterest"
+   },
+   "tiktok": "¿Sabías que borra fondos? 🍢\n\nSúbela al chat, pídele que quite el fondo y descárgala en PNG. Y si tienes un iPhone, ni eso te hace falta.\n\nPaso a paso y para copiar: tokentapas.com/tt\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #Gemini #ChatGPT"
+  }
+ },
+ "informe": {
+  "bien": true,
+  "fallos": [],
+  "dur": 35.3,
+  "mb": 20.8,
+  "volumen": -15.2,
+  "cabezas": {},
+  "subtitulos_rapidos": [],
+  "oido": "Sabías que la IA le quita el fondo a tus fotos en un momento. Se lo puedes pedir a Gemini o a ChatGPT y gratis. 1. Dale al más y sube la foto al chat. 2. Escríbele. Quita el fondo y no cambies nada más. 3. Descarga la MPN. G. En JPG el fondo vuelve. ¿Tienes un iPhone? Deja el dedo encima de la persona y dale a copiar. Pero ojo, la IA a veces vuelve a dibujar la foto. Mira bien las manos y las letras. Guárdatelo para cuando vendas la bici. Lo tienes entero en toquentapas.com.",
+  "acierto": 0.996
+ }
+}

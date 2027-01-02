@@ -1,0 +1,284 @@
+{
+ "guion": {
+  "id": "didactico-reclamar-con-ia",
+  "nivel": "fácil",
+  "busca": [
+   "ahorro",
+   "utilidad"
+  ],
+  "semilla": 5511,
+  "orden": 10,
+  "truco": "Guía en vídeo: reclamar con IA",
+  "pagina": "/guias/carta-de-reclamacion-con-ia/",
+  "nombra": [],
+  "rotulo": [
+   "TU QUEJA,",
+   "BIEN ESCRITA"
+  ],
+  "pizarra": [
+   "RECLAMAR",
+   "CON IA"
+  ],
+  "titulo": "Reclama con IA cuando algo te falla: la carta, en tres pasos",
+  "entradilla": "Cuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis.",
+  "alt": "Dibujos animados de papel recortado en un bar. El camarero explica cómo escribir una reclamación con IA: contar los hechos con fechas, pedir una sola cosa con un plazo y pedirle que no se invente nada. Avisa de que a veces se inventa leyes y de que los plazos se miran en la web oficial de consumo.",
+  "fuentes": [
+   "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+   "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+  ],
+  "comprobado": "2026-12-31",
+  "final_instagram": "Guárdatelo para el próximo disgusto. Comenta GILDA y te paso el enlace con las frases para copiar.",
+  "frases": [
+   {
+    "id": "gancho",
+    "personaje": "camarero",
+    "escena": "gancho",
+    "texto": "¿Sabías que la IA te escribe una reclamación gratis y en un momento?",
+    "antes": [
+     "¡¡SOIS UNOS",
+     "LADRONES!!",
+     "(y ya)"
+    ],
+    "despues": [
+     "Los hechos",
+     "Qué pido",
+     "Mi plazo"
+    ]
+   },
+   {
+    "id": "que",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "La cafetera que falla, el vuelo con retraso o la factura que no cuadra.",
+    "titulo": "¿Te suena?",
+    "piezas": [
+     {
+      "tipo": "lista",
+      "textos": [
+       "Una compra que falla"
+      ],
+      "en": "cafetera"
+     },
+     {
+      "tipo": "lista",
+      "textos": [
+       "Un vuelo con retraso"
+      ],
+      "en": "vuelo"
+     },
+     {
+      "tipo": "lista",
+      "textos": [
+       "Una factura rara"
+      ],
+      "en": "factura"
+     },
+     {
+      "tipo": "iconos",
+      "de": [
+       "papel",
+       "tu enfado"
+      ],
+      "a": [
+       "sobre",
+       "tu carta"
+      ],
+      "en": "cuadra.",
+      "mas": -0.5
+     }
+    ]
+   },
+   {
+    "id": "p1",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Uno. Cuéntaselo con fechas: qué compraste, qué pasó y qué te dijeron.",
+    "titulo": "Cuéntaselo",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "Como a un amigo",
+      "color": "suave",
+      "tam": 52
+     },
+     {
+      "tipo": "campo",
+      "texto": "El día 3 compré una cafetera.",
+      "en": "compraste,",
+      "mas": -0.4
+     },
+     {
+      "tipo": "campo",
+      "texto": "El día 9 dejó de funcionar.",
+      "en": "pasó",
+      "mas": -0.2
+     },
+     {
+      "tipo": "campo",
+      "texto": "En la tienda dicen que no.",
+      "en": "qué",
+      "vez": 3
+     }
+    ],
+    "numero": 1
+   },
+   {
+    "id": "p2",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Dos. Pide una sola cosa y ponle un plazo.",
+    "titulo": "Qué pides",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "Una, no cuatro",
+      "color": "suave",
+      "tam": 52
+     },
+     {
+      "tipo": "campo",
+      "titulo": "Quiero:",
+      "texto": "Que me la cambien por otra.",
+      "en": "Pide"
+     },
+     {
+      "tipo": "campo",
+      "titulo": "Plazo:",
+      "texto": "Respuesta antes del día 20.",
+      "en": "ponle"
+     }
+    ],
+    "numero": 2
+   },
+   {
+    "id": "p3",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Tres. Dile que no se invente nada: si le falta un dato, que te lo pregunte.",
+    "titulo": "Y la frase clave",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "Copia esto:",
+      "color": "suave",
+      "tam": 52
+     },
+     {
+      "tipo": "campo",
+      "texto": "No cites leyes ni inventes nada.",
+      "en": "invente",
+      "mas": -0.3
+     },
+     {
+      "tipo": "campo",
+      "texto": "Si te falta un dato, pregúntamelo.",
+      "en": "falta"
+     }
+    ],
+    "numero": 3
+   },
+   {
+    "id": "res",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Pon tus datos al final, fuera del chat, y mándala por correo para que quede constancia.",
+    "titulo": "Tu carta",
+    "piezas": [
+     {
+      "tipo": "lista",
+      "textos": [
+       "Tu nombre y tu dirección, fuera del chat"
+      ],
+      "en": "fuera"
+     },
+     {
+      "tipo": "boton",
+      "texto": "Enviar",
+      "color": "verde",
+      "en": "mándala",
+      "pulsa": true
+     },
+     {
+      "tipo": "texto",
+      "texto": "Y guarda una copia",
+      "en": "constancia.",
+      "color": "suave"
+     }
+    ]
+   },
+   {
+    "id": "ojo",
+    "personaje": "camarero",
+    "escena": "avisos",
+    "texto": "Pero ojo: las leyes a veces se las inventa. Y los plazos, míralos en la web oficial de consumo.",
+    "carteles": [
+     {
+      "en": "leyes",
+      "texto": "Se inventa leyes",
+      "sub": "a veces"
+     },
+     {
+      "en": "plazos,",
+      "texto": "Mira los plazos",
+      "sub": "en la web de consumo"
+     }
+    ]
+   },
+   {
+    "id": "fin",
+    "personaje": "camarero",
+    "escena": "final",
+    "texto": "Guárdatelo para el próximo disgusto. Las frases para copiar están en tokentapas.com.",
+    "titulo": "Tu reclamación",
+    "pasos": [
+     "Los hechos, con fechas",
+     "Una sola cosa y un plazo",
+     "Que no se invente nada"
+    ]
+   }
+  ],
+  "fecha": "2027-01-01",
+  "tipo": "didactico",
+  "ia": null,
+  "cliente": "camarero",
+  "invita": "didactico",
+  "nota": {
+   "modelo": "Claude"
+  },
+  "textos": {
+   "bluesky": "Tu queja, bien escrita 🍢\n\nCuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis.\n\nEntero, paso a paso: tokentapas.com/guias/carta-de-reclamacion-con-ia/?de=bluesky\n\nVídeo hecho con ayuda de IA. #IA",
+   "youtube": {
+    "titulo": "Reclama con IA cuando algo te falla: la carta, en tres pasos",
+    "descripcion": "Cuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis.\n\nEntero, en la web: https://tokentapas.com/guias/carta-de-reclamacion-con-ia/?de=youtube\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nMás trucos de IA: https://tokentapas.com/?de=youtube\n\nVídeo hecho con ayuda de IA.\n\n#IA",
+    "etiquetas": [
+     "IA",
+     "inteligencia artificial",
+     "trucos de IA"
+    ]
+   },
+   "instagram": "Tu queja, bien escrita 🍢\n\nCuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis.\n\nPaso a paso y para copiar: tokentapas.com/ig\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial",
+   "threads": {
+    "texto": "Tu queja, bien escrita 🍢\n\nCuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis.\n\nEntero, paso a paso: https://tokentapas.com/guias/carta-de-reclamacion-con-ia/?de=threads\n\nVídeo hecho con ayuda de IA.",
+    "tema": "Inteligencia artificial"
+   },
+   "pinterest": {
+    "titulo": "Reclama con IA cuando algo te falla: la carta, en tres pasos",
+    "descripcion": "Cuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis. Entero, paso a paso: tokentapas.com/guias/carta-de-reclamacion-con-ia/. Vídeo hecho con ayuda de IA.",
+    "enlace": "https://tokentapas.com/guias/carta-de-reclamacion-con-ia/?de=pinterest"
+   },
+   "tiktok": "Tu queja, bien escrita 🍢\n\nCuéntale a la IA qué pasó, con fechas, pide una sola cosa y que no se invente nada. Tienes las frases para copiar, gratis.\n\nPaso a paso y para copiar: tokentapas.com/tt\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial"
+  },
+  "instagram": true
+ },
+ "informe": {
+  "bien": true,
+  "fallos": [],
+  "dur": 42.38,
+  "mb": 25,
+  "volumen": -15.2,
+  "cabezas": {},
+  "subtitulos_rapidos": [],
+  "oido": "Sabías que la IA te escribe una reclamación gratis y en un momento. La cafetera que falla, el vuelo con retraso o la factura que no cuadra. 1. Cuéntaselo con fechas. ¿Qué compraste? ¿Qué pasó? ¿Y qué te dijeron? 2. Pide una sola cosa y ponle un plazo. 3. Dile que no se invente nada. Si le falta un dato, que te lo pregunte. Pon tus datos al final fuera del chat y mandala por correo para que quede constancia. Pero ojo, las leyes a veces se las inventa y los plazos, míralos en la web oficial de consumo. Guárdatelo para el próximo disgusto. Las frases para copiar están en toquentapas.com.",
+  "acierto": 1
+ }
+}

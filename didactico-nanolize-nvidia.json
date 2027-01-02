@@ -1,0 +1,259 @@
+{
+ "guion": {
+  "id": "didactico-nanolize-nvidia",
+  "nivel": "avanzado",
+  "semilla": 905,
+  "truco": "Herramienta nueva: nanolize, de NVIDIA",
+  "pagina": "/trucos/encoge-un-proyecto-de-codigo-con-nanolize-y-claude-code/",
+  "nombra": [
+   "Claude"
+  ],
+  "rotulo": [
+   "¿SABÍAS QUE",
+   "TU APP ENCOGE?"
+  ],
+  "pizarra": [
+   "NANOLIZE",
+   "(NVIDIA)"
+  ],
+  "titulo": "nanolize, de NVIDIA: tu programa en pequeño para gastar menos",
+  "entradilla": "Una herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión más pequeña, en una rama aparte.",
+  "alt": "Dibujos animados de papel recortado en un bar. El camarero presenta nanolize, una herramienta gratis de NVIDIA que reescribe un programa en una versión más pequeña. Enseña la línea de instalación, el plugin y la orden, y avisa de que hay que pasar las pruebas antes de fiarse.",
+  "fuentes": [
+   "https://github.com/NVlabs/nanolize"
+  ],
+  "comprobado": "2027-01-01",
+  "frases": [
+   {
+    "id": "gancho",
+    "personaje": "camarero",
+    "escena": "gancho",
+    "texto": "¿Sabías que NVIDIA ha sacado una herramienta gratis que encoge tus programas?",
+    "cae": "programa"
+   },
+   {
+    "id": "que",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Se llama nanolize. Tu agente reescribe el proyecto en pequeño, para gastar menos.",
+    "titulo": "nanolize",
+    "piezas": [
+     {
+      "tipo": "etiquetas",
+      "textos": [
+       "DE NVIDIA",
+       "GRATIS"
+      ]
+     },
+     {
+      "tipo": "compara",
+      "en": "pequeño,",
+      "barras": [
+       [
+        "Tu proyecto",
+        1
+       ],
+       [
+        "En pequeño",
+        0.5
+       ]
+      ]
+     },
+     {
+      "tipo": "texto",
+      "texto": "Dibujo: depende del proyecto",
+      "color": "suave",
+      "tam": 44
+     }
+    ]
+   },
+   {
+    "id": "p1",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Uno. Con Python y Git puestos, la instalas con esta línea.",
+    "titulo": "Terminal",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "Con Python y Git puestos",
+      "color": "suave",
+      "tam": 50
+     },
+     {
+      "tipo": "terminal",
+      "en": "Git",
+      "lineas": [
+       "$ uv tool install --python 3.12 \\",
+       "  git+https://github.com/NVlabs/",
+       "  nanolize.git",
+       "$ nanolize --version"
+      ]
+     }
+    ],
+    "numero": 1
+   },
+   {
+    "id": "p2",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Dos. Le añades el plugin a Claude Code, a Codex o a Gemini.",
+    "titulo": "Tu agente",
+    "piezas": [
+     {
+      "tipo": "texto",
+      "texto": "En Claude Code:",
+      "color": "suave",
+      "tam": 50
+     },
+     {
+      "tipo": "terminal",
+      "en": "plugin",
+      "lineas": [
+       "$ claude plugin marketplace add \\",
+       "  https://github.com/NVlabs/nanolize.git",
+       "$ claude plugin install \\",
+       "  nanolize@nanolize"
+      ]
+     },
+     {
+      "tipo": "lista",
+      "textos": [
+       "También Codex y Gemini"
+      ],
+      "en": "Codex"
+     }
+    ],
+    "numero": 2
+   },
+   {
+    "id": "p3",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Tres. Le dices qué proyecto, y marcas las funciones que quieres conservar.",
+    "titulo": "Tu proyecto",
+    "piezas": [
+     {
+      "tipo": "terminal",
+      "en": "proyecto,",
+      "mas": -0.4,
+      "lineas": [
+       "> /nanolize:nanolize mi-app"
+      ]
+     },
+     {
+      "tipo": "lista",
+      "en": "funciones",
+      "textos": [
+       "Entrar con mi cuenta",
+       "Buscar",
+       "Guardar en PDF"
+      ]
+     }
+    ],
+    "numero": 3
+   },
+   {
+    "id": "res",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Trabaja en una rama aparte. Tu código ni lo toca.",
+    "titulo": "Rama aparte",
+    "piezas": [
+     {
+      "tipo": "iconos",
+      "de": [
+       "carpeta",
+       "tu código"
+      ],
+      "a": [
+       "carpeta",
+       "copia pequeña"
+      ],
+      "en": "aparte."
+     },
+     {
+      "tipo": "lista",
+      "en": "código",
+      "textos": [
+       "El original, intacto"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ojo",
+    "personaje": "camarero",
+    "escena": "avisos",
+    "texto": "Pero ojo: lo de gastar la mitad lo dice NVIDIA. Pásale tus pruebas antes de fiarte.",
+    "carteles": [
+     {
+      "en": "mitad",
+      "texto": "La mitad",
+      "sub": "según NVIDIA"
+     },
+     {
+      "en": "pruebas",
+      "texto": "Pasa tus pruebas",
+      "sub": "antes de fiarte"
+     }
+    ]
+   },
+   {
+    "id": "fin",
+    "personaje": "camarero",
+    "escena": "final",
+    "texto": "Guárdatelo. Las órdenes, para copiar, están en tokentapas.com.",
+    "titulo": "Encoge tu programa",
+    "pasos": [
+     "Instala nanolize",
+     "Añade el plugin",
+     "Marca lo que se queda"
+    ]
+   }
+  ],
+  "fecha": "2027-01-01",
+  "tipo": "didactico",
+  "ia": null,
+  "cliente": "camarero",
+  "invita": "didactico",
+  "nota": {
+   "modelo": "Claude"
+  },
+  "textos": {
+   "bluesky": "¿Sabías que tu app encoge? 🍢\n\nUna herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión…\n\nEntero, paso a paso: tokentapas.com/trucos/encoge-un-proyecto-de-codigo-con-nanolize-y-claude-code/?de=bluesky\n\nVídeo hecho con ayuda de IA. #IA #Claude",
+   "youtube": {
+    "titulo": "nanolize, de NVIDIA: tu programa en pequeño para gastar menos",
+    "descripcion": "Una herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión más pequeña, en una rama aparte.\n\nEntero, en la web: https://tokentapas.com/trucos/encoge-un-proyecto-de-codigo-con-nanolize-y-claude-code/?de=youtube\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nMás trucos de IA: https://tokentapas.com/?de=youtube\n\nVídeo hecho con ayuda de IA.\n\n#IA #Claude",
+    "etiquetas": [
+     "IA",
+     "inteligencia artificial",
+     "Claude",
+     "trucos de IA"
+    ]
+   },
+   "instagram": "¿Sabías que tu app encoge? 🍢\n\nUna herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión más pequeña, en una rama aparte.\n\nPaso a paso y para copiar: tokentapas.com/ig\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #Claude",
+   "threads": {
+    "texto": "¿Sabías que tu app encoge? 🍢\n\nUna herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión más pequeña, en una rama aparte.\n\nEntero, paso a paso: https://tokentapas.com/trucos/encoge-un-proyecto-de-codigo-con-nanolize-y-claude-code/?de=threads\n\nVídeo hecho con ayuda de IA.",
+    "tema": "Inteligencia artificial"
+   },
+   "pinterest": {
+    "titulo": "nanolize, de NVIDIA: tu programa en pequeño para gastar menos",
+    "descripcion": "Una herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión más pequeña, en una rama aparte. Entero, paso a paso: tokentapas.com/trucos/encoge-un-proyecto-de-codigo-con-nanolize-y-claude-code/. Vídeo hecho con ayuda de IA.",
+    "enlace": "https://tokentapas.com/trucos/encoge-un-proyecto-de-codigo-con-nanolize-y-claude-code/?de=pinterest"
+   },
+   "tiktok": "¿Sabías que tu app encoge? 🍢\n\nUna herramienta gratis para quien programa con Claude Code, Codex o Gemini: reescribe tu proyecto en una versión más pequeña, en una rama aparte.\n\nPaso a paso y para copiar: tokentapas.com/tt\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #Claude"
+  }
+ },
+ "informe": {
+  "bien": true,
+  "fallos": [],
+  "dur": 38.3,
+  "mb": 22.5,
+  "volumen": -15.4,
+  "cabezas": {},
+  "subtitulos_rapidos": [],
+  "oido": "Sabías que NVIDIA ha sacado una herramienta gratis que encoge tus programas. Se llama NanoLies. Tu agente reescribe el proyecto en pequeño para gastar menos. 1. Con Python y Git puestos. La instalas con esta línea. 2. Le añades el plugin a Cloud Code, a Codex o a Gemini. 3. Le dices que proyecto y marcas las funciones que quieres conservar. Trabaja en una rama aparte. Tu código ni lo toca. Pero ojo, lo de gastar la mitad lo dice envidia. Pásale tus pruebas antes de fiarte. Guárdatelo, las órdenes para copiar están en toquentapas.com.",
+  "acierto": 0.993
+ }
+}

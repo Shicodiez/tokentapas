@@ -1,0 +1,214 @@
+{
+ "guion": {
+  "id": "didactico-quita-el-fondo-bleed",
+  "nivel": "fácil",
+  "busca": [
+   "novedad",
+   "ahorro",
+   "utilidad"
+  ],
+  "salio": {
+   "fecha": "2026-12-29",
+   "fuente": "https://github.com/anomalyco/bleed"
+  },
+  "porque": {
+   "ahorro": "la cuota mensual de un editor de fotos: este es gratis y sin cuenta",
+   "utilidad": "dejar lista la foto de lo que vendes, sin fondo y en un clic"
+  },
+  "semilla": 6231,
+  "orden": 11,
+  "truco": "Quitar el fondo a una foto, gratis y sin cuenta",
+  "pagina": "/novedades/2027-01-02-bleed-editor-de-fotos-gratis/",
+  "nombra": [],
+  "rotulo": [
+   "FUERA EL FONDO",
+   "GRATIS"
+  ],
+  "pizarra": [
+   "NUEVO:",
+   "BLEED"
+  ],
+  "titulo": "Quitar el fondo a una foto gratis y sin cuenta",
+  "entradilla": "Con Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.",
+  "alt": "Dibujos animados de papel recortado en un bar. Se ve una foto que pierde el fondo y el camarero cuenta cómo hacerlo con Bleed, un editor recién salido, gratis y sin cuenta: arrastrar la foto, pulsar Remove BG y exportar en PNG. Avisa de que está en inglés y de que conviene descargar lo que hagas.",
+  "fuentes": [
+   "https://github.com/anomalyco/bleed",
+   "https://bleed.build/"
+  ],
+  "comprobado": "2027-01-01",
+  "final_instagram": "Comenta GILDA y te mando los cinco pasos para venderla mejor.",
+  "frases": [
+   {
+    "id": "gancho",
+    "personaje": "camarero",
+    "escena": "gancho",
+    "texto": "¿Sabías que este botón nuevo te borra el fondo gratis?",
+    "muestra": {
+     "tipo": "retrato",
+     "boton": "Remove BG"
+    }
+   },
+   {
+    "id": "p1",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Tiene una trampa, ahora te la cuento. Abre Bleed en el ordenador y arrastra tu foto.",
+    "titulo": "Tu foto",
+    "piezas": [
+     {
+      "tipo": "campo",
+      "texto": "bleed.build/app",
+      "en": "Bleed"
+     },
+     {
+      "tipo": "retrato",
+      "en": null,
+      "alto": 400
+     }
+    ],
+    "numero": 1
+   },
+   {
+    "id": "p2",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "Pulsas aquí, y fuera el fondo.",
+    "titulo": "Fuera el fondo",
+    "piezas": [
+     {
+      "tipo": "boton",
+      "texto": "Remove BG",
+      "en": "Pulsas",
+      "pulsa": true
+     },
+     {
+      "tipo": "retrato",
+      "alto": 400,
+      "en": "fuera"
+     }
+    ],
+    "numero": 2
+   },
+   {
+    "id": "p3",
+    "personaje": "camarero",
+    "escena": "ventana",
+    "texto": "¿La trampa? Guárdalo en PNG. En JPG deja de ser transparente.",
+    "titulo": "La trampa",
+    "piezas": [
+     {
+      "tipo": "boton",
+      "texto": "File y Export",
+      "color": "verde",
+      "en": "Guárdalo",
+      "pulsa": true
+     },
+     {
+      "tipo": "texto",
+      "texto": "En PNG, no en JPG",
+      "color": "suave",
+      "en": "JPG"
+     },
+     {
+      "tipo": "retrato",
+      "sin": true,
+      "alto": 330
+     }
+    ],
+    "numero": 3
+   },
+   {
+    "id": "ojo",
+    "personaje": "camarero",
+    "escena": "avisos",
+    "texto": "Está en inglés, pero son tres botones. Y descarga siempre lo tuyo.",
+    "carteles": [
+     {
+      "en": "inglés",
+      "texto": "Está en inglés",
+      "sub": "son tres botones"
+     },
+     {
+      "en": "descarga",
+      "texto": "Descarga lo tuyo",
+      "sub": "no lo dejes dentro"
+     }
+    ]
+   },
+   {
+    "id": "fin",
+    "personaje": "camarero",
+    "escena": "final",
+    "texto": "¿Tú qué foto arreglarías? Dímelo. Y en tokentapas.com, cinco pasos para venderla.",
+    "titulo": "Fuera el fondo",
+    "pasos": [
+     "Arrastra tu foto",
+     "Pulsa «Remove BG»",
+     "Exporta en PNG"
+    ]
+   }
+  ],
+  "corto": true,
+  "etiquetas": [
+   "quitar fondo foto",
+   "editar fotos gratis",
+   "vender en internet"
+  ],
+  "intriga": {
+   "abre": "Tiene una trampa",
+   "cierra": "¿La trampa?"
+  },
+  "pregunta": "¿Tú qué foto arreglarías?",
+  "mandar": "Mándaselo a quien venda cosas de segunda mano.",
+  "premio": {
+   "dice": "cinco pasos para venderla",
+   "seccion": "Cinco pasos para dejarla lista para vender"
+  },
+  "fecha": "2027-01-02",
+  "tipo": "didactico",
+  "ia": null,
+  "cliente": "camarero",
+  "invita": "didactico",
+  "nota": {
+   "modelo": "Claude"
+  },
+  "textos": {
+   "bluesky": "Fuera el fondo gratis 🍢\n\nCon Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.\n\nEntero, paso a paso: tokentapas.com/novedades/2027-01-02-bleed-editor-de-fotos-gratis/?de=bluesky\n\nVídeo hecho con ayuda de IA. #IA",
+   "youtube": {
+    "titulo": "Quitar el fondo a una foto gratis y sin cuenta",
+    "descripcion": "Con Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.\n\nEntero, en la web: https://tokentapas.com/novedades/2027-01-02-bleed-editor-de-fotos-gratis/?de=youtube\n\nGuárdatelo para cuando te haga falta. ¿Qué quieres que te enseñemos? Dilo en los comentarios.\n\nMás trucos de IA: https://tokentapas.com/?de=youtube\n\nVídeo hecho con ayuda de IA.\n\n#IA",
+    "etiquetas": [
+     "IA",
+     "inteligencia artificial",
+     "trucos de IA",
+     "quitar fondo foto",
+     "editar fotos gratis",
+     "vender en internet"
+    ]
+   },
+   "instagram": "Fuera el fondo gratis 🍢\n\nCon Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.\n\nPaso a paso y para copiar: tokentapas.com/ig\n\n¿Tú qué foto arreglarías? Mándaselo a quien venda cosas de segunda mano.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #QuitarFondoFoto #EditarFotosGratis #VenderEnInternet",
+   "threads": {
+    "texto": "Fuera el fondo gratis 🍢\n\nCon Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.\n\nEntero, paso a paso: https://tokentapas.com/novedades/2027-01-02-bleed-editor-de-fotos-gratis/?de=threads\n\nVídeo hecho con ayuda de IA.",
+    "tema": "Inteligencia artificial"
+   },
+   "pinterest": {
+    "titulo": "Quitar el fondo a una foto gratis y sin cuenta",
+    "descripcion": "Con Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo. Entero, paso a paso: tokentapas.com/novedades/2027-01-02-bleed-editor-de-fotos-gratis/. Vídeo hecho con ayuda de IA.",
+    "enlace": "https://tokentapas.com/novedades/2027-01-02-bleed-editor-de-fotos-gratis/?de=pinterest"
+   },
+   "tiktok": "Fuera el fondo gratis 🍢\n\nCon Bleed, que salió el 29 de diciembre: se abre en el navegador del ordenador, pulsas un botón y la foto no sale de tu equipo.\n\nPaso a paso y para copiar: tokentapas.com/tt\n\n¿Tú qué foto arreglarías? Mándaselo a quien venda cosas de segunda mano.\n\nVídeo hecho con ayuda de IA.\n\n#IA #InteligenciaArtificial #QuitarFondoFoto #EditarFotosGratis #VenderEnInternet"
+  },
+  "instagram": true
+ },
+ "informe": {
+  "bien": true,
+  "fallos": [],
+  "dur": 26.9,
+  "mb": 15.7,
+  "volumen": -15.6,
+  "cabezas": {},
+  "subtitulos_rapidos": [],
+  "oido": "¿Sabías que este botón nuevo te borra el fondo gratis? Tiene una trampa, ahora te la cuento. Abre bleed en el ordenador y arrastra tu foto. Pulsas aquí y fuera el fondo. La trampa, guárdalo en PNG. En JPG deja de ser transparente. Está en inglés, pero son tres botones y descarga siempre lo tuyo. ¿Tú qué foto arreglarías? Dímelo. Y en toquentapas.com, cinco pasos para venderla.",
+  "acierto": 1
+ }
+}
